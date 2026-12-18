@@ -1,0 +1,551 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        
+	<!-- Objeto de magnetic card-->
+	<record model="ir.ui.view" id="df_magnetic_card_form_view">
+        <field name="name">df.energy.magnetic.card.form</field>
+        <field name="model">df.energy.magnetic.card</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Magnetic Card">
+                <field name="name" attrs="{'readonly':[('state','=','assigned'),('save','=',True)]}"/>
+                <field name="supplier_id" attrs="{'readonly':[('state','=','assigned'),('save','=',True)]}"/>
+                <field name="energy_source_id" attrs="{'readonly':[('state','=','assigned'),('save','=',True)]}"/>
+                <field name="worker_id" attrs="{'readonly':[('state','=','assigned'),('save','=',True)]}"/>
+                <field name="current_balance" attrs="{'readonly':[('state','=','assigned')]}"/>
+                <field name="dates_expiration" />
+                <field name="type" readonly="True"/>
+                <field name="card_reservation" />
+                <field name="state" invisible="1" />
+                <field name="save" invisible="1" />
+                <field name="company_id" groups="base.group_multi_company"/>
+            </form>
+        </field>
+    </record>
+    
+	<record model="ir.ui.view" id="df_energy_magnetic_card_tree_view">
+        <field name="name">df.energy.magnetic.card.tree</field>
+        <field name="model">df.energy.magnetic.card</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree colors="red:state == 'new'; black:state == 'assigned'" string="Magnetic Cards">
+                <field name="name"/>
+                <field name="energy_source_id"/>
+                <field name="worker_id" />
+                <field name="current_balance"/>
+                <field name="state" invisible="1" />
+                <field name="active" />
+            </tree>
+        </field>
+    </record>
+        
+     <record id="df_energy_magnetic_card_search_view" model="ir.ui.view">
+        <field name="name">df.magnetic.card.search</field>
+        <field name="model">df.energy.magnetic.card</field>
+        <field name="type">search</field>
+        <field name="arch" type="xml">
+            <search string="Search Magnetic Cards">
+                <separator orientation="vertical"/>
+                <field name="name" />
+                <field name="energy_source_id" />
+                <field name="worker_id" />
+                <field name="current_balance" />
+               
+                <newline/>                         
+                <group expand="0" string="Group By...">
+                    
+                   <filter string="Energy Source" icon="terp-tools"
+                        domain="[]" help="Energy Source"
+                        context="{'group_by':'energy_source_id'}" />
+               
+               	   <separator orientation="vertical"/>
+                
+                	<filter string="Responsible" icon="terp-tools"
+                        domain="[]" help="Responsible"
+                        context="{'group_by':'worker_id'}" />
+                	
+               </group>
+            </search>
+        </field>
+    </record>
+    
+    <record model="ir.actions.act_window" id="df_action_energy_magnetic_card_form">
+        <field name="res_model">df.energy.magnetic.card</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>   
+    <!-- Fin objeto de magnetic card -->
+    
+    <!-- Objeto magnetic card consume line -->
+    <record id="df_product_tree_view" model="ir.ui.view">
+	        <field name="name">df.magnetic.card.consume.line.tree.1</field>
+	        <field name="model">df.magnetic.card.consume.line</field>
+	        <field name="inherit_id" ref="df_magnetic_card.df_magnetic_card_consume_line_tree_view"/>
+	        <field name="type">form</field>
+	        <field name="arch" type="xml">
+	            <field name="amount" position="after">
+	                <field name="chauffeur_id"/>
+	                <field name="vehicle_id"/>
+	                <field name="ccost_id"/>
+	            </field>
+	        </field>
+    </record>
+
+		<record id="df_energy_magnetic_card_consume_line_form_view" model="ir.ui.view">
+	        <field name="name">df.magnetic.card.consume.line.form.1</field>
+	        <field name="model">df.magnetic.card.consume.line</field>
+	        <field name="inherit_id" ref="df_magnetic_card.df_magnetic_card_consume_line_form_view"/>
+	        <field name="type">form</field>
+	        <field name="arch" type="xml">
+	            <field name="updated_balance_card" position="after">
+	                <field name="chauffeur_id" on_change="onchange_chauffeur(chauffeur_id)"/>
+	                <field name="vehicle_id" on_change="onchange_vehicle(vehicle_id)"/>
+                 	<field name="activity_id"/>
+	                <field name="ccost_id"/>
+	            </field>
+	        </field>
+    </record>
+    <!-- Fin objeto magnetic card consume line -->
+    
+    <!-- Objeto de deliver -->
+	<record id="df_magnetic_card_deliver_give_back_form_view" model="ir.ui.view">
+	        <field name="name">df.magnetic.card.deliver.form.1</field>
+	        <field name="model">df.magnetic.card.deliver</field>
+	        <field name="inherit_id" ref="df_magnetic_card.df_magnetic_card_deliver_give_back_form_view"/>
+	        <field name="type">form</field>
+	        <field name="arch" type="xml">
+	            <field name="giveback_balance" position="after">
+	                <field name="chauffeur_id"/>
+	                <field name="vehicle_id"/>
+	                <group col="12" colspan="9">
+						<field name="state" widget="statusbar"
+							statusbar_visible="draft,waiting,
+								confirmed,done"
+							statusbar_colors='{"draft":"darkred",
+								"waiting":"red","confirmed":"blue"}' />
+						<button name="df_magnetic_card_deliver_btn_waiting"
+							states="draft"
+							string="Confirm deliver"														
+							icon="gtk-apply"
+							help="Confirm deliver" />
+						<button name="df_magnetic_card_deliver_btn_new"
+							states="waiting"
+							string="Cancel deliver"														
+							icon="gtk-apply" 
+							help="Cancel deliver" />
+						<button name="df_magnetic_card_deliver_btn_close"
+							states="waiting"
+							string="Confirm devolution"														
+							icon="gtk-apply" 
+							help="Confirm devolution" />
+						<button name="df_magnetic_card_deliver_btn_waiting2"
+							states="confirmed"
+							string="Cancel devolution"														
+							icon="gtk-apply" 
+							help="Cancel devolution" />
+					</group>
+	            </field>
+	        </field>
+    </record>
+    
+    <record id="df_magnetic_card_deliver_give_back_tree_view" model="ir.ui.view">
+	        <field name="name">df.magnetic.card.deliver.tree.1</field>
+	        <field name="model">df.magnetic.card.deliver</field>
+	        <field name="inherit_id" ref="df_magnetic_card.df_magnetic_card_deliver_give_back_tree_view"/>
+	        <field name="type">form</field>
+	        <field name="arch" type="xml">
+	            <field name="giveback_balance" position="after">
+	                <field name="state" />
+                     
+	            </field>
+	        </field>
+    </record>
+    
+	
+    <record model="ir.actions.act_window" id="df_action_magnetic_card_deliver_give_back_form">
+        <field name="res_model">df.magnetic.card.deliver</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!-- Fin objeto de magnetic card -->
+    
+    <!-- Objeto de magnetic card change energy -->
+	<record model="ir.ui.view" id="df_energy_card_change_energy_form_view">
+    <field name="name">df.energy.card.change.energy.form</field>
+    <field name="model">df.energy.card.change.energy</field>
+    <field name="type">form</field>     
+    <field name="arch" type="xml">
+        <form string="Change of energy source">
+        	<field name="magnetic_card_id" attrs="{'readonly':[('visibility','=',False)]}" on_change="onchange_magnetic_card(magnetic_card_id)" domain="[('state','=','assigned')]"/>
+            <field name="old_energy_source" attrs="{'invisible':[('visibility','=',False)]}"/>
+            <field name="energy_source_id"  attrs="{'readonly':[('visibility','=',False)]}" />
+            <field name="date" />
+          	<field name="visibility"  invisible="1"/>
+          	<group col="12" colspan="9">
+				<field name="state" widget="statusbar"
+					statusbar_visible="draft,done"
+					statusbar_colors='{"draft":"darkred",
+						"confirmed":"blue"}' />				
+				</group>                            
+        </form>
+    </field>
+    </record>
+    
+    <record model="ir.ui.view" id="df_energy_card_change_energy_tree_view">
+        <field name="name">df.energy.card.change.energy.tree</field>
+        <field name="model">df.energy.card.change.energy</field>
+        <field name="type">tree</field>        
+        <field name="arch" type="xml">
+            <tree string="Changes of energy source">
+            	<field name="magnetic_card_id" />            	
+            	<field name="energy_source_id" />
+                <field name="date"/>
+            </tree>
+        </field>
+    </record>
+    
+    <record id="df_energy_card_change_energy_search_view" model="ir.ui.view">
+        <field name="name">df.energy.card.change.energy.search</field>
+        <field name="model">df.energy.card.change.energy</field>
+        <field name="type">search</field>
+        <field name="arch" type="xml">
+            <search string="Search Magnetic Cards">
+                <separator orientation="vertical"/>
+                <field name="magnetic_card_id" />
+                <field name="energy_source_id" />
+                <field name="date" />
+               
+                <newline/>                         
+                <group expand="0" string="Group By...">
+                    
+                   <filter string="Magnetic Card" icon="terp-tools"
+                        domain="[]" help="Magnetic Card"
+                        context="{'group_by':'magnetic_card_id'}" />
+               
+               	   <separator orientation="vertical"/>
+                
+                	<filter string="Energy Source" icon="terp-tools"
+                        domain="[]" help="Energy Source"
+                        context="{'group_by':'energy_source_id'}" />
+                	
+               </group>
+            </search>
+        </field>
+    </record>
+    
+    <record model="ir.actions.act_window" id="df_action_energy_card_change_energy_form">
+        <field name="res_model">df.energy.card.change.energy</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+        <field name = "domain">[('date', '>', '2000-01-01 00:00:00')]</field>
+    </record>
+    <!-- Fin objeto de magnetic card change energy -->
+    
+    
+    <!-- Objeto de energy magnetic card account -->
+	<record model="ir.ui.view" id="df_energy_card_account_form_view">
+    <field name="name">df.energy.magnetic.card.account.form</field>
+    <field name="model">df.energy.magnetic.card.account</field>
+    <field name="type">form</field>     
+    <field name="arch" type="xml">
+        <form string="Setup accounts">
+        	<field name="account_id" domain="[('type','&lt;&gt;','view')]" />
+        	<field name="account_type"  on_change="onchange_account_type(account_type)" />
+            <field name="magnetic_card_id" />
+            <field name="energy_source_id"   />
+            <field name="supplier_id" />
+          	<field name="worker_id" />
+            <field name="dependence_id" />
+            <field colspan="4" name="account_line_id" nolabel="1" widget="one2many_list" attrs="{'invisible':[('account_type','!=','G')]}">
+			</field>                            
+        </form>
+    </field>
+    </record>
+    
+    <record model="ir.ui.view" id="df_energy_card_account_tree_view">
+        <field name="name">df.energy.magnetic.card.account.tree</field>
+        <field name="model">df.energy.magnetic.card.account</field>
+        <field name="type">tree</field>        
+        <field name="arch" type="xml">
+            <tree string="Setup accounts">
+            	<field name="account_id"  />
+            	<field name="account_type" />
+           		<field name="magnetic_card_id" />
+           		<field name="energy_source_id"   />
+            	<field name="supplier_id" />
+            	<field name="worker_id" />
+            	<field name="dependence_id" />
+            </tree>
+        </field>
+    </record>
+    
+    <record id="df_energy_card_account_search_view" model="ir.ui.view">
+        <field name="name">df.energy.magnetic.card.account.search</field>
+        <field name="model">df.energy.magnetic.card.account</field>
+        <field name="type">search</field>
+        <field name="arch" type="xml">
+            <search string="Setup accounts">
+                <separator orientation="vertical"/>
+                <field name="account_id"  />
+                <field name="account_type" />
+            	
+           		<newline/>                         
+                <group expand="0" string="Group By...">
+                    
+                   <filter string="Account Type" icon="terp-tools"
+                        domain="[]" help="Account Type"
+                        context="{'group_by':'account_type'}" />
+                   	
+               </group>
+             </search>
+        </field>
+    </record>
+    
+    <record model="ir.actions.act_window" id="df_action_energy_card_account_form">
+        <field name="res_model">df.energy.magnetic.card.account</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+        
+    </record>
+    <!-- Fin objeto de magnetic card account -->
+    
+    <!-- Objeto magnetic card account line -->
+    <record id="df_energy_magnetic_card_account_line_tree_view" model="ir.ui.view">
+	        <field name="name">df.magnetic.card.account.line.tree</field>
+	        <field name="model">df.magnetic.card.account.line</field>
+	        <field name="type">tree</field>
+	        <field name="arch" type="xml">
+	         <tree string="Cost Centers">    
+	                <field name="ccost_id"/>
+	         </tree>     
+	           
+	        </field>
+    </record>
+
+	<record id="df_energy_magnetic_card_account_line_form_view" model="ir.ui.view">
+	        <field name="name">df.magnetic.card.account.line.form</field>
+	        <field name="model">df.magnetic.card.account.line</field>
+	        <field name="type">form</field>
+	        <field name="arch" type="xml">
+	            <form string="Cost Centers">
+	                 <field name="ccost_id"/>
+	           </form>  
+	        </field>
+    </record>
+    <!-- Fin objeto magnetic card account line -->
+    
+    <!-- Magnetic card load -->
+    <record id="df_energy_magnetic_card_load_form_view" model="ir.ui.view">
+            <field name="name">df.magnetic.card.load.form.inherit.1</field>
+            <field name="model">df.magnetic.card.load</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="df_magnetic_card.df_magnetic_card_load_form_view"/>
+            <field name="arch" type="xml">
+                <field name="visibility" position="after">
+                    <group col="12" colspan="9">
+						<field name="state" widget="statusbar"
+							statusbar_visible="draft,
+								confirmed,done"
+							statusbar_colors='{"draft":"darkred",
+								"confirmed":"blue"}' />
+						<button name="df_magnetic_card_load_btn_close"
+							states="draft"
+							string="Confirm"														
+							icon="gtk-apply" 
+							help="Confirm this load" />
+						<button name="df_magnetic_card_load_btn_new"
+							states="confirmed"
+							string="Cancel confirmation"														
+							icon="gtk-cancel" 
+							help="Cancel this load" />
+					</group>
+                </field>
+            </field>
+    </record>
+    
+    <record id="df_energy_magnetic_card_load_tree_view" model="ir.ui.view">
+            <field name="name">df.magnetic.card.load.tree.inherit.1</field>
+            <field name="model">df.magnetic.card.load</field>
+            <field name="type">tree</field>
+            <field name="inherit_id" ref="df_magnetic_card.df_magnetic_card_load_tree_view"/>
+            <field name="arch" type="xml">
+                <field name="state" position="after">
+                    <button name="df_magnetic_card_load_btn_close"
+						states="draft"
+						string="Confirm"													
+						icon="gtk-apply" 
+						help="Confirm this load" />
+						
+					<button name="df_magnetic_card_load_btn_new"
+						states="confirmed"
+						string="Cancel confirmation"													
+						icon="gtk-cancel" 
+						help="Cancel confirmation" />
+                </field>
+            </field>
+    </record>
+    <!-- End Magnetic card load -->
+    
+    <!-- Magnetic card transfer dependence -->
+    <record id="df_energy_magnetic_card_transfer_dependence_form_view" model="ir.ui.view">
+            <field name="name">df.magnetic.card.transfer.dependence.form.inherit.1</field>
+            <field name="model">df.magnetic.card.transfer.dependence</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="df_magnetic_card.df_magnetic_card_transfer_dependence_form_view"/>
+            <field name="arch" type="xml">
+                <field name="visibility" position="after">
+                    <group col="12" colspan="9">
+						<field name="state" widget="statusbar"
+							statusbar_visible="draft,
+								confirmed,done"
+							statusbar_colors='{"draft":"darkred",
+								"confirmed":"blue"}' />
+						<button name="df_magnetic_card_transfer_dependence_btn_close"
+							states="draft"
+							string="Confirm"														
+							icon="gtk-apply" 
+							help="Confirm this transfer" />
+						<button name="df_magnetic_card_transfer_dependence_btn_new"
+							states="confirmed"
+							string="Cancel confirmation"														
+							icon="gtk-cancel" 
+							help="Cancel this transfer" />
+					</group>
+                </field>
+            </field>
+    </record>
+    
+    <record id="df_energy_magnetic_card_transfer_dependence_tree_view" model="ir.ui.view">
+            <field name="name">df.magnetic.card.transfer.dependence.tree.inherit.1</field>
+            <field name="model">df.magnetic.card.transfer.dependence</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="df_magnetic_card.df_magnetic_card_transfer_dependence_tree_view"/>
+            <field name="arch" type="xml">
+                <field name="dependence_id" position="after">
+                    <field name="state" />
+                    <button name="df_magnetic_card_transfer_dependence_btn_close"
+						states="draft"
+						string="Cancel confirmation"													
+						icon="gtk-apply" 
+						help="Confirm this transfer" />
+						
+					<button name="df_magnetic_card_transfer_dependence_btn_new"
+						states="confirmed"
+						string="New"													
+						icon="gtk-cancel" 
+						help="Cancel this transfer" />
+                </field>
+            </field>
+    </record>
+    <!-- End Magnetic card transfer amount -->
+    
+        <!-- Magnetic card consume -->
+    <record id="df_energy_magnetic_card_consume_form_view" model="ir.ui.view">
+            <field name="name">df.magnetic.card.consume.form.inherit.1</field>
+            <field name="model">df.magnetic.card.consume</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="df_magnetic_card.df_magnetic_card_consume_form_view"/>
+            <field name="arch" type="xml">
+                <field name="consume_line_id" position="after">
+                    <group col="12" colspan="9">
+						<field name="state" widget="statusbar"
+							statusbar_visible="draft,
+								confirmed,done"
+							statusbar_colors='{"draft":"darkred",
+								"confirmed":"blue"}' />
+						<button name="df_magnetic_card_consume_btn_close"
+							states="draft"
+							string="Confirm"														
+							icon="gtk-apply" 
+							help="Confirm this consume" />						
+						<button name="df_magnetic_card_consume_btn_new"
+							states="confirmed"
+							string="Cancel confirmation"													
+							icon="gtk-cancel" 
+							help="Cancel this consume" />
+					</group>
+                </field>
+            </field>
+    </record>
+    
+    <record id="df_energy_magnetic_card_consume_tree_view" model="ir.ui.view">
+            <field name="name">df.magnetic.card.consume.tree.inherit.1</field>
+            <field name="model">df.magnetic.card.consume</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="df_magnetic_card.df_magnetic_card_consume_tree_view"/>
+            <field name="arch" type="xml">
+                <field name="observations" position="after">
+                    <field name="state" />
+                    <button name="df_magnetic_card_consume_btn_close"
+						states="draft"
+						string="Confirm"													
+						icon="gtk-apply" 
+						help="Confirm this consume" />
+						
+					<button name="df_magnetic_card_consume_btn_new"
+						states="confirmed"
+						string="Cancel confirmation"													
+						icon="gtk-cancel" 
+						help="Cancel confirmation" />
+                </field>
+            </field>
+    </record>
+    <!-- End Magnetic card consume -->
+
+    <!-- Magnetic card adjustment amount -->
+    <record id="df_energy_magnetic_card_adjustment_amount_form_view" model="ir.ui.view">
+            <field name="name">df.magnetic.card.adjustment.amount.form.inherit.1</field>
+            <field name="model">df.magnetic.card.adjustment.amount</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="df_magnetic_card.df_magnetic_card_adjustment_amount_form_view"/>
+            <field name="arch" type="xml">
+                <field name="ccost_id" position="after">
+                    <group col="12" colspan="9">
+						<field name="state" widget="statusbar"
+							statusbar_visible="draft,
+								confirmed,done"
+							statusbar_colors='{"draft":"darkred",
+								"confirmed":"blue"}' />
+						<button name="df_magnetic_card_adjustment_amount_btn_close"
+							states="draft"
+							string="Confirm"														
+							icon="gtk-apply" 
+							help="Confirm this adjustment" />
+						
+						<button name="df_magnetic_card_adjustment_amount_btn_new"
+							states="confirmed"
+							string="Cancel confirmation"														
+							icon="gtk-cancel" 
+							help="Cancel this adjustment" />
+					</group>
+        			
+                </field>
+            </field>
+    </record>
+    
+    <record id="df_energy_magnetic_card_adjustment_amount_tree_view" model="ir.ui.view">
+            <field name="name">df.magnetic.card.adjustment.amount.tree.inherit.1</field>
+            <field name="model">df.magnetic.card.adjustment.amount</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="df_magnetic_card.df_magnetic_card_adjustment_amount_tree_view"/>
+            <field name="arch" type="xml">
+                <field name="lower_amount" position="after">
+                    <field name="state" />
+                    <button name="df_magnetic_card_adjustment_amount_btn_close"
+						states="draft"
+						string="Confirm"													
+						icon="gtk-apply" 
+						help="Confirm this adjustment" />
+						
+					<button name="df_magnetic_card_adjustment_amount_btn_new"
+						states="confirmed"
+						string="Cancel confirmation"													
+						icon="gtk-cancel" 
+						help="Cancel this adjustment" />
+                </field>
+            </field>
+    </record>
+    <!-- End Magnetic card transfer amount -->
+  </data>
+</openerp> 

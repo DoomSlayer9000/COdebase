@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    
+    <!-- Finance document inherit-->
+    	<!-- Form -->
+    	<record id="df_finance_document_form_view_inherit" model="ir.ui.view">
+            <field name="name">finance.document.inherit.form</field>
+            <field name="model">df.finance.document</field>
+            <field name="inherit_id" ref="df_finance.df_finance_document_form_view"/>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+	            <xpath expr="/form/group/button[@name='document_pend_depos']" position="replace">
+                    <button name="document_pend_signature" invisible="True"/>
+                </xpath>
+	            <xpath expr="/form/group/button[@name='document_deposited']" position="replace">
+	                <button name="document_deposited" invisible="True"/>
+                </xpath>
+            </field>
+        </record>
+    	<!-- End Form -->
+    	
+    	<!-- Tree -->
+        <record id="df_finance_document_tree_view_inherit" model="ir.ui.view">
+            <field name="name">finance.document.inherit.tree</field>
+            <field name="model">df.finance.document</field>
+            <field name="inherit_id" ref="df_finance.df_finance_document_tree_view"/>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <xpath expr="/tree/button[@name='document_pend_depos']" position="replace">
+                    <button name="document_pend_signature" invisible="True"/>
+                </xpath>
+                <xpath expr="/tree/button[@name='document_deposited']" position="replace">
+                    <button name="document_deposited" invisible="True"/>
+                </xpath>
+            </field>
+        </record>
+        <!-- End Tree -->
+        
+        <!-- <delete model="ir.ui.menu" search="[('name','=','Check'),('parent_id','=','Customers payments')]" /> -->        
+    	
+    </data>
+</openerp>

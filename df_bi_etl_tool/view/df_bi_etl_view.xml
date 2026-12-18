@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <!--******************************************* Herramienta ETL *******************************************-->
+
+        <!--*******************Client Action *********************** -->
+
+        <record model="ir.actions.client" id="action_bi_etl_tool">
+            <field name="name">ETL TOOL</field>
+            <field name="tag">df.bi.etl.tools.ui</field>
+        </record>
+
+        <!--******************* Start Node **************************-->
+
+        <record id="start_view" model="ir.ui.view">
+            <field name="model">ir.cron</field>
+            <field name="type">form</field>
+            <field name="priority">18</field>
+            <field name="arch" type="xml">
+                <form string="">
+                    <newline/>
+                    <field name="name"/>
+                    <field name="active"/>
+                    <field name="user_id"/>
+                    <field name="priority"/>
+                    <notebook colspan="4">
+                        <page string="Information">
+                            <field name="interval_number" options='{"regex":"^\\d+(\\d)*$", "invalidMsg": "El campo no debe estar vacío ni contener números negativos."}'/>
+                            <field name="interval_type"/>
+                            <newline/>
+                            <field name="nextcall" options='{"greaterThan": "0","ge": "1"}'/>
+                            <field name="doall"/>
+                        </page>
+                    </notebook>
+                </form>
+            </field>
+        </record>
+
+        <!--***** Save file view(CSVTargetNode)*****-->
+
+        <record id="csv_out" model="ir.ui.view">
+            <field name="model">df.bi.etl.tool.csv.target</field>
+            <field name="type">form</field>
+            <field name="priority">18</field>
+            <field name="arch" type="xml">
+                <form string="Save CSV File">
+                    <field name="path" colspan="4"/>
+                </form>
+            </field>
+        </record>
+
+        <!--************************* SQL Source ***********************-->
+        <record id="vista_formulario_fuente" model="ir.ui.view">
+            <field name="model">df.bi.etl.tool.source</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="">
+                    <group colspan="4">
+                        <field colspan="4" name="name"/>
+                    </group>
+                    <newline/>
+                    <notebook colspan="4">
+                        <page string="Connection">
+                            <group colspan="2">
+                                <field name="database" on_change="onChangeDatabase(database)"/>
+                            </group>
+                        </page>
+                        <page string="Table">
+                            <group>
+                                <field name="table" attrs="{'readonly': [('query', '!=', False)]}"
+                                       on_change="onChangeTable(table)"/>
+                                <field name="schema"/>
+                            </group>
+                        </page>
+                        <page string="Query">
+                            <group colspan="4">
+                                <field name="query" attrs="{'readonly': [('table', '!=', False)]}"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </form>
+            </field>
+        </record>
+
+        <!--*************** CSV Source**************-->
+        <record id="vista_formulario_csv_fuente" model="ir.ui.view">
+            <field name="model">df.bi.etl.tool.csv.source</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="">
+                    <group colspan="4">
+                        <field colspan="4" name="name"/>
+                    </group>
+                    <notebook colspan="4">
+                        <page string="CSV Input">
+                            <field name="path" options='{"fileType": "text/csv"}'/>
+                            <field name="read_headers"/>
+                        </page>
+                    </notebook>
+                </form>
+            </field>
+        </record>
+        <!--*************** Calculator *************-->
+        <record id="vista_form_calculator" model="ir.ui.view">
+            <field name="model">df.bi.etl.tool.derive</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="">
+                    <group colspan="4">
+                        <field colspan="4" name="name"/>
+                    </group>
+                    <notebook colspan="4">
+                        <page string="Fields">
+                            <group colspan="1">
+                                <field name="new_field"/>
+                                <field name="type"/>
+                            </group>
+                        </page>
+                        <page string="Calculations">
+                            <group colspan="1">
+                                <field name="formula"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </form>
+            </field>
+        </record>
+        <!--************* Select/Rename Values ************-->
+        <record id="vista_form_select" model="ir.ui.view">
+            <field name="model">df.bi.etl.tool.select.value</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="">
+                    <group colspan="2">
+                        <field colspan="4" name="name"/>
+                    </group>
+                    <newline/>
+                    <notebook colspan="2">
+                        <page string="Delete">
+                            <field name="drop_fields_ids" colspan="4" nolabel="1"
+                                   attrs="{'readonly': [('keep_fields_ids', '!=', False)]}">
+                                <tree editable="top">
+                                    <field name="name"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Keep">
+                            <field name="keep_fields_ids" colspan="4" nolabel="1"
+                                   attrs="{'readonly': [('drop_fields_ids', '!=', False)]}">
+                                <tree editable="top">
+                                    <field name="name"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Rename">
+                            <field name="fields_ids" colspan="4" nolabel="1">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="value"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </form>
+            </field>
+        </record>
+        <!--************ Filter rows ************-->
+        <record id="vista_form_filter" model="ir.ui.view">
+            <field name="model">df.bi.etl.tool.filter.row</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="">
+                    <group colspan="4">
+                        <field colspan="4" name="name"/>
+                    </group>
+                    <newline/>
+                    <notebook colspan="4">
+                        <page string="Fields">
+                            <field name="fields_ids" colspan="4" nolabel="1">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Condition">
+                            <group colspan="2">
+                                <field name="condition"/>
+                            </group>
+                            <field name="discard"/>
+                        </page>
+                    </notebook>
+                </form>
+            </field>
+        </record>
+        <!--************ Date generator ************-->
+        <record id="view_form_date_generator" model="ir.ui.view">
+            <field name="model">df.bi.etl.tool.date.generator</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="">
+                    <group colspan="2">
+                        <field colspan="4" name="name"/>
+                    </group>
+                    <newline/>
+                    <notebook colspan="2">
+                        <page string="Date selection">
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                        </page>
+                    </notebook>
+                </form>
+            </field>
+        </record>
+        <!--*************** CSV Target**************-->
+        <record id="vista_formulario_csv_target" model="ir.ui.view">
+            <field name="model">df.bi.etl.tool.csv.target</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="">
+                    <group colspan="4">
+                        <field colspan="4" name="name"/>
+                    </group>
+                    <notebook colspan="4">
+                        <page string="CSV Output">
+                            <field name="write_headers"/>
+						</page>
+                        <page string="Download File" attrs="{'invisible': [('file', '==', False)]}">
+                        	<field name="file_name" invisible="1"/>
+                            <field name="file" nolabel="1" readonly="1" filename="file_name" colspan="4"/>
+                        </page>
+					</notebook>
+				</form>
+			</field>
+		</record>
+		<!--*************** SQL Target**************-->
+		<record id="vista_formulario_target" model="ir.ui.view">
+			<field name="model">df.bi.etl.tool.target</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="" >
+					<group colspan="4">
+						<field colspan="4" name="name"/>
+					</group>
+					<newline/>
+					<notebook colspan="4">
+						<page string="Connection">
+							<group colspan="2">
+								<field name="database"/>
+								<field name="table"/>
+							</group>
+							<field name="schema"/>
+						</page>
+                        <page string="Other Configurations">
+                            <group colspan="2">
+                                <field name="create"/>
+                                <field name="truncate"/>
+                            </group>
+                            <field name="replace"/>
+                        </page>
+                    </notebook>
+                </form>
+            </field>
+        </record>
+
+        <!--*************** Job Node **************-->
+        <record id="vista_job_node" model="ir.ui.view">
+            <field name="name">df.bi.etl.tool.node.job.form</field>
+            <field name="model">df.bi.etl.tool.node.job</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="">
+                    <field name="name"/>
+                    <field name="job_id" widget="selection"/>
+                </form>
+            </field>
+        </record>
+        <record id="vista_transf_node" model="ir.ui.view">
+            <field name="name">df.bi.etl.tool.node.transf.form</field>
+            <field name="model">df.bi.etl.tool.node.transf</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="">
+                    <field name="name"/>
+                    <field name="transf_id" widget="selection"/>
+                </form>
+         </field>
+      </record>   
+      
+      <!-- Transformations -->
+      <record model="ir.ui.view" id="df_bi_etl_tool_transformation_tree">
+        <field name="name">df.bi.etl.tool.transformation.tree</field>
+        <field name="model">df.bi.etl.tool.transformation</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Transformations">
+                <field name="name" select = "1"/>
+                <field name="description" select = "1"/>
+                <button icon="gtk-edit" string="Edit in the designer" name="edit_update" type="object" invisible="not context.get('xml',False)"/>                    
+            </tree>
+        </field>
+      </record> 
+      
+      <record  model="ir.ui.view" id="df_bi_etl_tool_transformation_form">
+            <field name="name">df.bi.etl.tool.transformation.form</field>
+            <field name="model">df.bi.etl.tool.transformation</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Save transfomation" >               
+					<field colspan="4" name="name"/><newline/>
+					<field colspan="4" name="description"/>												
+               </form>
+         </field>
+      </record>
+	  <record model="ir.actions.act_window" id="action_open_transformation">
+          <field name="res_model">df.bi.etl.tool.transformation</field>
+          <field name="view_mode">tree,form</field>  
+          <field name="context">{'xml': True}</field>      
+          
+      </record>  
+      
+       <!-- Jobs -->
+      
+      <record model="ir.ui.view" id="df_bi_etl_tool_jobs_tree">
+      	
+        <field name="name">df.bi.etl.tool.jobs.tree</field>
+        <field name="model">df.bi.etl.tool.jobs</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Jobs">
+                <field name="name" select = "1"/>
+                <field name="description" select = "1"/>    
+                <button icon="gtk-edit" string="Edit in the designer" name="edit_update" type="object" invisible="not context.get('xml',False)"/>                
+            </tree>
+        </field>
+    </record> 
+    <record id="df_bi_etl_tool_jobs_form" model="ir.ui.view">
+            <field name="name">df.bi.etl.tool.jobs.form</field>
+            <field name="model">df.bi.etl.tool.jobs</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Save job">
+                    <field colspan="4" name="name"/>
+                    <newline/>
+                    <field colspan="4" name="description"/>
+                </form>
+            </field>
+        </record>
+        <record model="ir.actions.act_window" id="action_open_job">
+            <field name="res_model">df.bi.etl.tool.jobs</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'xml': True}</field>
+
+        </record>
+
+
+    </data>
+</openerp>

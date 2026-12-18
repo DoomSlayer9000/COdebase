@@ -1,0 +1,28 @@
+<openerp>
+    <data>
+                
+        <!--  Cash income receipt Document Action -->
+        <record id="df_action_cash_income_receipt_form" model="ir.actions.act_window">
+            <field name="name">Cash income receipt</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.cash.document</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('type','=','cash_income_receipt')]</field>
+            <field name="context">{'ab_i':True,'ad_i':True,'fund_type':['deposit','mixed'],'fund_state':'constituted','nature':'credit','type':'cash_income_receipt','dda_i':0}</field>
+        </record>
+        <!-- End Cash income receipt Action -->      
+                                     
+        <!-- Cash Document Menu-->
+        <menuitem id="df_cash_income_receipt_item_menu" 
+            name="Cash income receipt "
+            parent="df_cash_group_menu" 
+            action="df_action_cash_income_receipt_form" 
+            sequence="4" />
+        <!-- End Cash Document Menu -->
+        
+        
+                
+        
+    </data>
+</openerp>

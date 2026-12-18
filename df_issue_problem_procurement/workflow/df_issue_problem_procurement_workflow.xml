@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+
+        <record id="wkf_df_issue_problem_procurement" model="workflow">
+            <field name="name">df.issue.asset.basic</field>
+            <field name="osv">df.issue.asset</field>
+            <field name="on_create">True</field>
+        </record>
+        
+        <record id="act_new" model="workflow.activity">
+            <field name="wkf_id" ref="wkf_df_issue_problem_procurement"/>
+            <field name="flow_start">True</field>
+            <field name="name">new</field>
+        </record>
+        <record id="act_wait" model="workflow.activity">
+            <field name="wkf_id" ref="wkf_df_issue_problem_procurement"/>
+            <field name="name">wait</field>
+            <field name="kind">function</field>
+            <field name="action">action_wait()</field>
+        </record>
+        <record id="act_done" model="workflow.activity">
+            <field name="wkf_id" ref="wkf_df_issue_problem_procurement"/>
+            <field name="name">done</field>
+            <field name="kind">function</field>
+            <field name="action">action_done()</field>
+            <field name="flow_stop">True</field>
+        </record>
+
+        <record id="trans_new_wait" model="workflow.transition">
+            <field name="act_from" ref="act_new"/>
+            <field name="act_to" ref="act_wait"/>
+            <field name="signal">button_wait</field>
+        </record>
+        <record id="trans_new_done" model="workflow.transition">
+            <field name="act_from" ref="act_new"/>
+            <field name="act_to" ref="act_done"/>
+            <field name="signal">button_done</field>
+        </record>
+        <record id="trans_wait_done" model="workflow.transition">
+            <field name="act_from" ref="act_wait"/>
+            <field name="act_to" ref="act_done"/>
+            <field name="signal">button_done</field>
+        </record>
+
+    </data>
+</openerp>

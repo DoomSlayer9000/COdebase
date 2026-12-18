@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    
+    <!-- 
+        ========== 
+        Meter Readings Views
+        ========== 
+    -->
+        <record id="df_reading_record_form_view" model="ir.ui.view">
+            <field name="name">df.reading.record.form.view</field>
+            <field name="model">df.reading.record</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+               <form string="Meter Reading"> 
+                    <group col="20" colspan="20" string="Resource and Meter Data"> 
+                        <group col="2" colspan="12"> 
+                             <field name="resource_id" align="0.0" attrs="{'readonly': [('history_ids', '!=', False)]}"/> 
+                        </group> 
+                        <group colspan="1" col="1"> 
+                        </group> 
+                        <group col="2" colspan="5"> 
+                             <field name="uom_id" colspan="2" align="0.0" attrs="{'readonly': [('history_ids', '!=', False)]}"/> 
+                        </group> 
+                        <group colspan="1" col="1"> 
+                        </group> 
+                        <group col="2" colspan="1"> 
+                             <field name="average_value" align="0.0" /> 
+                       </group> 
+                    </group>
+                    <notebook colspan="4">
+                        <page string="Meter Reading Data">
+                          <group col="6" colspan="6">
+                               <group col="2" colspan="3" string="Meter Data"> 
+                                    <field name="base_value"/> 
+                                    <field name="accumulated_value"/> 
+                               </group> 
+                               <group col="2" colspan="3" string="Reading Data"> 
+                                    <field name="reading_date" attrs="{'readonly': [('history_ids', '!=', False)]}"/> 
+                                    <field name="reading_value" attrs="{'readonly': [('history_ids', '!=', False)]}"/> 
+                               </group>
+                           </group> 
+                           <separator string="" colspan="4"/>
+                         <group colspan="6" col="5" > 
+                             <button icon="STOCK_ADD" string="Update Reading" name="%(df_action_reading_record_add_form)d" context="{'op' : 'update', 'reading_id': id}" type="action"/> 
+                             <button icon="gtk-ok" name="delete_last" string="Delete Last Reading" type="object" attrs="{'readonly': [('history_ids', '&lt;', 2)]}" confirm="This action will delete the last meter reading record and establish the reading previous to the last as the new last registered meter reading. Please confirm intention to do so."/>
+                             <button icon="STOCK_REFRESH" string="Reset Meter" name="%(df_action_reading_record_reset_form)d" context="{'op' : 'reset', 'reading_id': id}" type="action"/> 
+                             <button icon="STOCK_EXECUTE" string="Calculate Usage" name="%(df_action_reading_record_usage_form)d" type="action" context="{'reading_id': id}" attrs="{'readonly': [('history_ids', '&lt;', 2)]}"/> 
+                         </group>
+                       </page>
+                       <page string="Meter Reading History">
+                           <field name="history_ids" readonly="True" nolabel = "1"/>
+                       </page>
+                   </notebook>
+               </form>
+            </field>
+        </record>
+
+        <record id="df_reading_record_tree_view" model="ir.ui.view">
+            <field name="name">df.reading.record.tree.view</field>
+            <field name="model">df.reading.record</field>
+            <field name="type">tree</field>
+            <field name="priority" eval="5" />
+            <field name="arch" type="xml">
+                <tree string="Meter Readings Record">
+                   <field name="resource_id"/>
+                   <field name="uom_id"/>
+                   <field name="reading_date"/>
+                   <field name="reading_value"/> 
+                   <field name="average_value"/>
+                   <field name="base_value"/>
+                   <field name="accumulated_value"/>
+                   <button icon="STOCK_ADD" string="Update Reading" name="%(df_action_reading_record_add_form)d" context="{'op' : 'update'}" type="action"/> 
+                   <button icon="STOCK_REFRESH" string="Reset Meter" name="%(df_action_reading_record_reset_form)d" context="{'op' : 'reset'}" type="action"/> 
+                   <button icon="terp-folder-yellow" string="Show History" name="%(df_action_reading_record_history_form)d" type="action" />
+                 </tree>
+            </field>
+        </record>
+        
+        <record id="df_reading_record_search_view" model="ir.ui.view">
+            <field name="name">df.reading.record.view.search</field>
+            <field name="model">df.reading.record</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Search Meter Reading Records">
+                    <field name="resource_id"/>
+                   <field name="uom_id"/>
+                   <field name="reading_date"/>
+                    <newline/>
+                    <group expand="0" string="Group By..." groups="base.group_extended">
+                        <filter string="Resource" icon="terp-accessories-archiver" context="{'group_by':'resource_id'}" help="This allow to group by Resource"/>
+                        <filter string="Meter" icon="terp-stock_symbol-selection" context="{'group_by':'uom_id'}" help="This allow to group by Meter"/>
+                        <filter string="Reading Date" icon="terp-go-month" context="{'group_by':'reading_date'}" help="This allow to group by Reading Date"/>
+                   </group>
+               </search>
+            </field>
+        </record> 
+        
+         <record id="df_action_reading_record_tree" model="ir.actions.act_window">            
+            <field name="res_model">df.reading.record</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="df_reading_record_search_view"/>
+            <field name="help">In order to control the usability of a Maintenance Object you must create a Meter reading for each one, also you must update the meter each time that you use the resource.</field> 
+        </record>
+        
+        <record id="df_reading_history_tree_view" model="ir.ui.view">
+            <field name="name">df.reading.history.tree.view</field>
+            <field name="model">df.reading.history</field>
+            <field name="type">tree</field>
+            <field name="priority" eval="5" />
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="reading_date"/>
+                    <field name="action"/>
+                    <field name="base_value"/>
+                    <field name="accumulated_value"/>
+                    <field name="reading_value"/>                    
+                </tree>
+            </field>
+        </record> 
+    </data>
+</openerp>

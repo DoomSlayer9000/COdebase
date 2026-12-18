@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<!-- Customer Invoices -->
+		<record id="df_invoice_contract_form" model="ir.ui.view">
+			<field name="name">df.contract.invoice.form</field>
+			<field name="inherit_id" ref="df_invoice.df_invoice_form" />
+			<field name="model">account.invoice</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml"> 			
+				<field name="account_id" position="after">
+					<field name="contract_id" required="1" options='{"nocreate":true}' 
+						attrs="{'readonly':['|',('state','!=','draft'),('partner_id','==',False)]}" 
+						domain="[('state','=','active'),('sales','=',True),('partner_id','=',partner_id),('supplement_amount','!=','reduction')]"
+						on_change="onchange_contract(contract_id,partner_id,currency_id,context)" />
+				</field>
+			</field>
+		</record>
+		
+		<!-- Supplier Invoice -->
+		<record id="df_supplier_invoice_contract_form" model="ir.ui.view">
+			<field name="name">df.contract.invoice.form</field>
+			<field name="inherit_id" ref="df_invoice.df_invoice_supplier_form" />
+			<field name="model">account.invoice</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<field name="account_id" position="after">
+					<field name="contract_id" required="1" options='{"nocreate":true}' 
+						attrs="{'readonly':['|',('state','!=','draft'),('partner_id','==',False)]}" 
+						domain="[('purchases','=',True),('state','=','active'),('partner_id','=',partner_id),('supplement_amount','!=','reduction')]" 
+						on_change="onchange_contract(contract_id,partner_id,currency_id,context)" />
+				</field>
+			</field>
+		</record>
+		
+	<!--	<record id="df_ivoice_contract_form1" model="ir.ui.view">
+            <field name="name">df_contract_invoice_form1</field>
+            <field name="model">df.contract</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="df_contract.view_contract_proform_form" />
+            <field name="arch" type="xml">
+                <page string="Information" position="after">
+                    <page string="Invoices" attrs="{'invisible': ['|',('state','not in',['active','done'])]}">
+                        <field colspan="4" name="invoice_ids" nolabel="1" readonly="1"/>
+                    </page>
+                </page>
+            </field>
+            </record>-->
+            
+            <act_window 
+	         
+	        id="act_df_invoice_contract_opened" 
+	        name="Invoices" 
+	        res_model="account.invoice" 
+	        src_model="df.contract"/>
+		
+	</data>
+</openerp>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<openerp>
+    <data>
+
+        <report
+            id="report_energy_stock_receive"
+            string="Energy Sources Reception"
+            model="df.energy.stock.receive"
+            name="df.energy.stock.reception"
+            auto="False"
+            multi="True"
+            header="False"            
+            rml="df_energy_stock/report/energy_stock_reception.rml"
+            menu = "False"
+         />
+         
+         <report
+            id="report_energy_stock_consume"
+            string="Energy Sources Consume"
+            model="df.energy.stock.consume"
+            name="df.energy.stock.consumption"
+            auto="False"
+            multi="True"
+            header="False"            
+            rml="df_energy_stock/report/energy_stock_consumption.rml"
+            menu = "False"
+         />
+         
+         <report
+            id="report_energy_stock_consume_activity"
+            string="Energy Sources Consume by activity"
+            model="df.energy.stock.consume"
+            name="df.energy.stock.consumption.activity"
+            auto="False"
+            multi="True"
+            header="False"            
+            rml="df_energy_stock/report/energy_stock_consumption_activity.rml"
+            menu = "False"
+         />
+         
+         <report
+            id="report_energy_stock_consume_ccost"
+            string="Energy Sources Consume by c. cost"
+            model="df.energy.stock.consume"
+            name="df.energy.stock.consumption.ccost"
+            auto="False"
+            multi="True"
+            header="False"            
+            rml="df_energy_stock/report/energy_stock_consumption_ccost.rml"
+            menu = "False"
+         />
+
+    </data>
+</openerp>

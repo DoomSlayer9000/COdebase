@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<record model="ir.ui.view" id="view_payment_order_purchase_form">
+			<field name="name">df.payment.order.purchase.form</field>
+			<field name="model">purchase.order</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="df_purchase.purchase_order_line_form_view" />
+			<field name="arch" type="xml">
+				<xpath expr="//button[@name='convert_account_advance']" position="replace" />
+			</field>
+		</record>
+		<delete model="ir.ui.menu" search="[('name','=','Account Advance Payment')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Supplier Payment')]" />
+	</data>
+</openerp>

@@ -1,0 +1,30 @@
+<openerp>
+    <data>
+	<!--
+    =========================
+    Account inherit
+    =========================
+    -->
+		<!--  Form     -->
+		<record id="df_view_account_fiscalyear_form_innherit" model="ir.ui.view">
+            <field name="name">df.view_account.fiscalyear.form.innherit</field>
+            <field name="model">account.fiscalyear</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="account.view_account_fiscalyear_form" />
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='period_ids']" position="after">
+                    <field name="periods_flag" invisible="1"/>
+                </xpath>
+                <xpath expr="//field[@name='date_start']" position="attributes">
+                    <attribute name="attrs">{'readonly':[('periods_flag','=',True)]}</attribute>
+                </xpath>
+                <xpath expr="//button[@string='Create Monthly Periods']" position="replace">
+                    <button name="create_period" states="draft" string="Create Monthly Periods" type="object" context="{'execute':'True'}" icon="terp-document-new"/>
+                </xpath>
+                <xpath expr="//button[@string='Create 3 Months Periods']" position="replace">
+                    <button name="create_period3" states="draft" string="Create 3 Months Periods" type="object" context="{'execute':'True'}" icon="terp-document-new"/>
+                </xpath>
+            </field>
+        </record>
+  	</data>
+</openerp>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+		<record model="audittrail.rule" id="budget_plan_finance_crud_trail_rule">
+			<field name="name">Budget Plan Finance CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.budget.plan.finance')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+	</data>
+</openerp>

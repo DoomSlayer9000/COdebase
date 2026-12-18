@@ -1,0 +1,628 @@
+#close_preview{background: url(../img/close.png) no-repeat;}
+.dashboard_button{
+    float:right;
+    width:16px;
+    height:16px;
+    margin-top:3px;
+    margin-right: 2px;
+    margin-left: 1px;
+}
+#preview-zoom-screen li{
+    list-style: none outside none;
+}
+#preview-zoom {
+    float: right;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+}
+.dialog_question img{ width:50px; height:50px; float:left; padding-right: 10px;}
+.dialog_question div b#dashboard_name { color: rgb(0, 0, 150);}
+.dialog_question div b#note {color: rgb(150, 0, 0);}
+#dashboard-information{
+    float:right;
+}
+
+/******************        States          *****************/
+#dashboard-information ul li{margin-top: 1px;}
+#dashboard-information ul li span.no-first{	margin-left: -3px;}
+#dashboard-information ul li span.oe-arrow-list-after{margin-left: -3px;}
+#errors_1 {
+    color: red;
+}
+#ref {
+    color: blue;
+}
+#errors_0{
+    color: blue;
+}
+#date_0 {
+    color: blue;
+}
+#date_1 {
+    color: red;
+}
+#dialog-confirm {
+    display: none;
+}
+#dialog-confirm-cache{
+    display: none;
+}
+.component {
+
+    opacity: 0.8;
+    filter: alpha(opacity=80);
+    background-color: white;
+    color: black;
+    font-family: helvetica;
+    padding: 0.5em;
+}
+.node {
+    border: 1px solid #346789;
+    height: 20px;
+    width: 20px;
+}
+.node_selected {
+    background-color: #d2d0d0;
+}
+.label {
+    border: 1px solid #346789;
+    padding: 8px;
+    padding: 8px;
+}
+.tree {
+    font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    padding: 10px;
+    white-space: nowrap;
+}
+.tree img {
+    border: 0px;
+    height: 18px;
+    vertical-align: text-bottom;
+}
+.tree a {
+    color: #000;
+    text-decoration: none;
+}
+.tree a:hover {
+    color: #345373;
+}
+#etl-container {
+	margin: 0;
+    padding: 0;
+    font-family: Ubuntu, Helvetica, sans-serif;
+    font-size: 12px;
+    background-color: #f0eeee;
+    
+	width: 100%;
+	height:100%;
+    min-width: 700px;
+    
+	display: -webkit-box;      /* OLD - iOS 6-, Safari 3.1-6 */
+	display: -moz-box;         /* OLD - Firefox 19- (buggy but mostly works) */
+	display: -ms-flexbox;      /* TWEENER - IE 10 */
+	display: -webkit-flex;     /* NEW - Chrome */
+	display: flex;             /* NEW, Spec - Opera 12.1, Firefox 20+ */
+}
+div#etl-left, div#etl-right{
+    height: 100%;
+}
+div#etl-left {
+    /*float: left;*/
+    width: 20%;
+    min-width: 170px;
+    background: url(../img/sep-vert.gif) 100% 0 repeat-y;
+}
+div#etl-right {
+    /*float: right;
+    width: 80%;*/
+    
+	-webkit-box-flex: 1;      /* OLD - iOS 6-, Safari 3.1-6 */
+	-moz-box-flex: 1;         /* OLD - Firefox 19- */
+	width: 20%;               /* For old syntax, otherwise collapses. */
+	-webkit-flex: 1;          /* Chrome */
+	-ms-flex: 1;              /* IE 10 */
+	flex: 1;                  /* NEW, Spec - Opera 12.1, Firefox 20+ */
+}
+div#etl-left-header, div#etl-right-header{
+    height: 28px;
+    background: url(../img/sep-hor.gif) 0 100% repeat-x;
+}
+div#etl-log-palette{
+    height: 28px;
+    background: url(../img/sep-hor.gif) 0 100% repeat-x;
+}
+#etl-left-content {
+    /*background: url ("../img/sep-vert.gif") 100% 0 repeat-y;*/
+}
+#etl-left-header {
+    margin: 0;
+}
+#etl-left-header > h2, #transf-name {
+    padding: 5px 0 0 10px;
+    margin: 0;
+    font-size: 1.15em;
+    /*color: #8E8E8E;*/
+    text-shadow: white 0 1px 0;
+    font-weight: bold;
+    color: #4C4C4C;
+}
+
+#transf-name{
+    text-align: center;
+    list-style: none;
+    display: block;
+    text-decoration: none;
+    width: 500px;
+    float: right;
+}
+
+
+#etl-left-content h2 {
+    margin: 0;
+    font-size: 13px;
+    color: #8E8E8E;
+    text-shadow: white 0 1px 0;
+    padding-left: 25px;
+    padding-right: 21px;
+    height: 21px;
+    background: #ffffff; /* Old browsers */
+    background: -moz-linear-gradient(top, #ffffff 0%, #ebe9e9 100%); /* FF3.6+ */
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#ebe9e9)); /* Chrome,Safari4+ */
+    background: -webkit-linear-gradient(top, #ffffff 0%,#ebe9e9 100%); /* Chrome10+,Safari5.1+ */
+    background: -o-linear-gradient(top, #ffffff 0%,#ebe9e9 100%); /* Opera11.10+ */
+    background: -ms-linear-gradient(top, #ffffff 0%,#ebe9e9 100%); /* IE10+ */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#FFFFFF', endColorstr='#EBE9E9',GradientType=0 ); /* IE6-9 */
+    background: linear-gradient(top, #ffffff 0%,#ebe9e9 100%); /* W3C */
+    border: 1px solid #D2CFCF;
+    border-right-width: 0;
+    border-left-width: 0;
+    margin-right: 2px;
+    border-radius: 0 0 0 0;
+}
+
+#etl-left-content h2:first-of-type {
+    border-top: 0;
+    margin-top: -1px;
+}
+
+#etl-left-content ul {
+    margin: 0;
+    padding: 0;
+    display: block;
+}
+
+.span.ui-icon .ui-icon-circle-triangle-e {
+    margin-top: -9px !important;
+}
+
+#etl-left-content ul > li{
+    list-style: none;
+    display: block;
+    padding-left: 20px;
+    color: #555;
+    text-decoration: none;
+    margin: 2px 0 5px 22px;
+    padding:0 0 0 20px;
+    z-index: 300;
+}
+#etl-left-content ul > li#sql_source {
+    background: url("../img/thumbs/sql_source_node_thumb.png") no-repeat;
+}
+#etl-left-content ul > li#csv_source {
+    background: url("../img/thumbs/csv_file_source_node_thumb.png") no-repeat;
+}
+#etl-left-content ul > li#cache {
+    background: url("../img/thumbs/clear_cache_thumb.png") no-repeat;
+}
+#etl-left-content ul > li#fil {
+    background: url("../img/thumbs/select_node_thumb.png") no-repeat;
+}
+#etl-left-content ul > li#derive {
+    background: url("../img/thumbs/derive_node_thumb.png") no-repeat;
+}
+#etl-left-content ul > li#select {
+    background: url("../img/thumbs/field_map_node_thumb.png") no-repeat;
+}
+#etl-left-content ul > li#sql_target {
+    background: url("../img/thumbs/sql_table_target_thumb.png") no-repeat;
+}
+#etl-left-content ul > li#csv_target {
+    background: url("../img/thumbs/csv_out_thumb.png") no-repeat;
+}
+#etl-left-content ul > li#start {
+    background: url("../img/thumbs/start_thumb.png") no-repeat;
+}
+#etl-left-content ul > li#transf {
+    background: url("../img/thumbs/transf_thumb.png") no-repeat;
+}
+#etl-left-content ul > li#job {
+    background: url("../img/thumbs/end_thumb.png") no-repeat;
+}
+#etl-left-content ul > li#date_generator {
+    background: url("../img/thumbs/date_generator_thumb.png") no-repeat;
+}
+#etl-left-content ul > li > img {
+    width: 15px;
+    height: 15px;
+}
+#etl-left-content ul > li > a:hover {
+    cursor: move;
+    color: black;
+}
+
+#etl-right-content {
+    padding-left: 3px;
+    padding-right: 5px;
+}
+#etl-right-header > #etl-execute-div {
+    float: left;
+    height: 16px;
+    width: 16px;
+    text-indent: -9999px;
+    margin: 3px 0 0 5px;
+    background: url(../img/wheels1.png) no-repeat;
+    cursor: pointer;
+}
+#preview_button{
+    float: left;
+    cursor: pointer;
+}
+#etl-right-header > #etl-save-div {
+    float: left;
+    height: 16px;
+    width: 16px;
+    text-indent: -9999px;
+    margin: 3px 0 0 5px;
+    background: url(../img/document-save.png) no-repeat;
+    cursor: pointer;
+}
+#etl-right-header > #etl-edit-div {
+    background: url(../img/edit.png) no-repeat;
+}
+.buttons_style{
+    float: left;
+    height: 16px;
+    width: 16px;
+    text-indent: -9999px;
+    margin: 3px 0 0 5px;
+    cursor: pointer;
+}
+#exit>button{
+    background: linear-gradient(#B5B9FF, #B5B9FF) repeat scroll 0 0 transparent;
+    border: 1px solid black;
+    color: black;
+    border-radius: 4px 4px 4px 4px;
+    cursor: pointer;
+    display: inline-block;
+    padding: 4px 10px;
+    font-family: Ubuntu,Helvetica,sans-serif;
+    font-size: 12px;
+}
+#etl-save-log-div{
+    background: url(../img/export-log-file.png) no-repeat;
+}
+#etl-clear-log-div{
+    background: url(../img/clear.png) no-repeat;
+}
+#etl-new-div {
+    background: url(../img/clear.png) no-repeat;
+}
+#etl-open-div {
+    background: url(../img/open_t.png) no-repeat;
+}
+.button_vertical_separator_etl {
+    background: url("/df_bi_dashboard_designer/static/src/css/../img/sep-vert.gif") repeat-y scroll 100% 0 transparent;
+    float: left;
+    height: 18px;
+    margin-left: 4px;
+    margin-top: 4px;
+    width: 3px;
+}
+#etl-open-job-div {
+    background: url(../img/open_j.png) no-repeat;
+}
+#etl-help-div {
+    background: url(../img/help.png) no-repeat;
+}
+#etl-tips-div {
+    float: left;
+    height: 16px;
+    width: 16px;
+    margin: 1px 1px 1px 1px;
+    cursor: pointer;
+}
+/****Draggables nodes***/
+#etl-sql_source-div, #etl-csv_source-div, #etl-cache-div, #etl-fil-div,
+#etl-derive-div, #etl-select-div, #etl-sql_target-div ,
+#etl-csv_target-div, #etl-start-div, #etl-job-div, #etl-transf-div, #etl-date_generator-div  {
+    /*float: left;*/
+    height: 40px;
+    width: 40px;
+    text-indent: -9999px;
+    margin: 3px 3px 3px 3px;
+}
+#etl-sql_source-div {
+    background: url(../img/sql_source_node.png) no-repeat;
+    margin-top:5px;
+}
+#etl-date_generator-div {
+    background: url(../img/date_generator.png) no-repeat;
+    margin-top:5px;
+}
+#etl-csv_source-div {
+    background: url(../img/csv_file_source_node.png) no-repeat;
+    margin-top:5px;
+}
+#etl-cache-div {
+    background: url(../img/clear_cache.png) no-repeat;
+}
+#etl-fil-div {
+    background: url(../img/select_node.png) no-repeat;
+}
+#etl-derive-div {
+    background: url(../img/derive_node.png) no-repeat;
+}
+#etl-select-div {
+    background: url(../img/field_map_node.png) no-repeat;
+}
+#etl-sql_target-div {
+    background: url(../img/sql_table_target.png) no-repeat;
+    cursor: pointer;
+}
+#etl-csv_target-div {
+    background: url(../img/csv_out.png) no-repeat;
+    margin-left: 3px;
+    margin-top: 6px;
+}
+#etl-start-div {
+    background: url(../img/start.png) no-repeat;
+    margin-left: 7px;
+    margin-top: 6px;
+}
+#etl-job-div {
+    background: url(../img/end.png) no-repeat;
+    margin-left: 7px;
+    margin-top: 6px;
+}
+#etl-transf-div {
+    background: url(../img/transf.png) no-repeat;
+    margin-left: 7px;
+    margin-top: 6px;
+}
+div[id^="label_"]{
+    font-size: 11px;
+    margin: 10px 0 0 -10px;
+    padding-top: 5px;
+    text-align: center;
+    width: 70px;
+    word-wrap: break-word;
+}
+
+/**End***/
+#etl-right-header > #etl-arrow-div.open {
+    background: url(../img/arrow-open.png) no-repeat;
+}
+.icon-zoom-in {
+    float: left !important;
+    height: 15px !important;
+    width: 15px !important;
+    text-indent: -9999px !important;
+    margin: 5px 0 0 5px !important;
+    background: url('../img/zoom-in.png') no-repeat !important;
+    cursor: pointer !important;
+
+}
+.preview{
+    float: left !important;
+    height: 15px !important;
+    width: 15px !important;
+    text-indent: -9999px !important;
+    margin: 5px 0 0 5px !important;
+    background: url('../img/preview-icon.png') no-repeat !important;
+    cursor: pointer !important;
+
+}
+.icon-zoom-out {
+    float: left !important;
+    height: 15px !important;
+    width: 15px !important;
+    text-indent: -9999px !important;
+    margin: 5px 0 0 5px !important;
+    background: url('../img/zoom-in.png') no-repeat !important;
+    cursor: pointer !important;
+}
+#etl-filter-div {
+    float: right;
+}
+#etl-filter-div a {
+    float: left;
+    margin: 3px 5px 0 0;
+    text-align: center;
+    display: block;
+    height: 18px;
+    padding: 0 8px 0 8px;
+    width: auto;
+    background: #3366cc; /* Old browsers */
+    background: -moz-linear-gradient(top, #3366cc 0%, #3366cc 60%); /* FF3.6+ */
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#3366cc), color-stop(60%,#3366cc)); /* Chrome,Safari4+ */
+    background: -webkit-linear-gradient(top, #3366cc 0%,#3366cc 60%); /* Chrome10+,Safari5.1+ */
+    background: -o-linear-gradient(top, #3366cc 0%,#3366cc 60%); /* Opera11.10+ */
+    background: -ms-linear-gradient(top, #3366cc 0%,#3366cc 60%); /* IE10+ */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#3366cc', endColorstr='#3366cc',GradientType=0 ); /* IE6-9 */
+    background: linear-gradient(top, #3366cc 0%,#3366cc 60%); /* W3C */
+    border: 1px solid #003366;
+    border-radius: 4px;
+    -moz-border-radius: 4px;
+    -webkit-border-radius: 4px;
+    color: #eee;
+    text-shadow: #222 0 1px 0;
+    text-decoration: none;
+    text-transform: uppercase;
+    line-height: 18px;
+    font-weight: bold;
+    font-size: 10px;
+    white-space: nowrap;
+}
+#etl-bottom-content {
+    border: 2px solid #dbd7d7;
+    min-height: 50px;
+    width: 100%;
+    background-color: #FFFFFF;
+    overflow:auto;
+    z-index: 50;
+    position: relative;
+ 
+}
+#separatorrr {
+    /*background:url(../img/sep-hor.gif) 0 100% repeat-x;*/
+    width: 100%;
+    height: 3px;
+}
+#etl-bottom-content-info {
+    border: 2px solid #dbd7d7;
+    height: 98px;
+    width: 100%;
+    background-color: #FFFFFF;
+    overflow: scroll;
+    padding-bottom: 10px;
+}
+
+#etl-filter-div a:hover, #etl-filter-div a focus, #etl-filter-div a:active {
+    background: #c6c6c6; /* Old browsers */
+    background: -moz-linear-gradient(top, #c6c6c6 0%, #5c5c5c 7%, #969595 86%); /* FF3.6+ */
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#c6c6c6), color-stop(7%,#5c5c5c), color-stop(86%,#969595)); /* Chrome,Safari4+ */
+    background: -webkit-linear-gradient(top, #c6c6c6 0%,#5c5c5c 7%,#969595 86%); /* Chrome10+,Safari5.1+ */
+    background: -o-linear-gradient(top, #c6c6c6 0%,#5c5c5c 7%,#969595 86%); /* Opera11.10+ */
+    background: -ms-linear-gradient(top, #c6c6c6 0%,#5c5c5c 7%,#969595 86%); /* IE10+ */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#C6C6C6', endColorstr='#969595',GradientType=0 ); /* IE6-9 */
+    background: linear-gradient(top, #c6c6c6 0%,#5c5c5c 7%,#969595 86%); /* W3C */
+    /* for ie */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#5c5c5c', endColorstr='#969595',GradientType=0 ); /* IE6-9 */
+    color: #fff;
+}
+#etl-bottom-content-info li {
+    float: left;
+    width: 96px;
+    padding: 0.4em;
+    margin: 0 0.4em 0.4em 0;
+    text-align: center;
+}
+#etl-bottom-content-info li h5 {
+    margin: 0 0 0.4em;
+    cursor: move;
+}
+#etl-bottom-content-info li a {
+    float: right;
+}
+#etl-bottom-content-info li a.ui-icon-link {
+    float: right;
+}
+#etl-bottom-content-info li img {
+    width: 100%;
+    cursor: move;
+}
+.button_disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+.button_enabled {
+    opacity: 1;
+    cursor: pointer;
+}
+.ep {
+    float: right;
+    cursor: pointer;
+}
+.t {
+    float: left;
+    cursor: pointer;
+}
+.w {
+    border: 1px solid #346789;
+    position: relative;
+    cursor: move;
+}
+.t {
+    border: 1px solid #346789;
+    position: relative;
+    cursor: move;
+}
+#headers {
+    padding: 5px 0 0 10px;
+    margin: 0;
+    font-size: 1.0em;
+    /*color: #8E8E8E;*/
+    text-shadow: white 0 1px 0;
+    font-weight: bold;
+    color: #4C4C4C;
+}
+.label_etl_nodes{
+    color: #4C4C4C;
+    display: block;
+    font-size: 10px;
+    font-weight: normal;
+    text-align: center;
+}
+.preview_style{
+    overflow: auto;
+}
+.spinner_c{
+    width: 300px;
+    float: left;
+}
+DIV.spinner_c > input{
+    width: 60px;
+}
+.node_error{
+    border: 1px solid #ff0000 !important;
+}
+.aLabel {
+    background-color:white;
+    border:1px dotted gray;
+    opacity:0.8;
+    width: 10px;
+    height: 10px;
+    cursor: pointer;
+}
+
+/***********AYUDA******************/
+#etl-help {
+	width:807px;
+	height: 497px; 
+	padding: 0;
+	overflow: hidden; /* Allows the slides to be viewed using scrollbar if Javascript isn't available */
+	position: relative; z-index: 5;
+	margin: 0 auto;
+}
+
+#etl-help ul#etl-slides {
+	list-style: none;
+	width: 807px;
+	padding: 0;
+	margin:0;
+}
+
+#etl-help ul#etl-slides li {
+	margin: 0;
+}
+#list {
+    text-align:center;
+    display:none;
+    font-size:90%;
+    position:absolute;
+    width:250px;
+    left:30%;
+    top:100px;
+    background-color:white;
+    padding:5px;
+    border:1px solid #456;
+    opacity:0.8;
+}
+#list table { width:100%; text-align:left;}
+
+/* PARA QUE EL CONTENEDOR NO MUESTRE SCROLLS AL CARGAR UNA TRANSFORMACION GRANDE*/
+/* body.openerp{
+	overflow: hidden;
+} */

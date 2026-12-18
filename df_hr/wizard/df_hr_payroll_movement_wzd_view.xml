@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+			
+        <!-- ==================== Payroll Movement Wizard==================== -->
+		<record id="df_hr_payroll_movement_wzd_view_form" model="ir.ui.view">
+			<field name="name">df.hr.payroll.movement.wzd.view.form</field>
+			<field name="model">df.hr.payroll.movement.wzd</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				  <form string="Payroll Movement">
+				      <group colspan="4" col="8">
+					    <field name="employee_id" colspan="2" readonly="1" options='{"nocreate": true}'/>
+					    <field name="contract_id" invisible="1"/>
+					    <field name="type_code" invisible="1"/>
+						<field name="date" colspan="2" attrs="{'readonly':[('type_code','=','1')]}"/> 
+						<newline />
+						<field name="type_id" required="1" options='{"nocreate": true}'  attrs="{'readonly':[('type_code','in',('1','2','5','6','7'))]}" colspan="2" on_change="onchange_type(type_id)"/>  
+						<field name="motive_id" required="1" options='{"nocreate": true}' colspan="2"/>
+						<newline />
+				        <notebook colspan="4">
+							<page string="Other Informations" name="other_info">
+								<group colspan="2" col="4">
+								    <separator colspan="4" string="Job Information" />
+									<newline />
+								    <field name="job_id" colspan="4" invisible="1"/>
+									<field name="position_id" colspan="4" readonly="1"/>
+									<newline />
+								    <field name="department_id" colspan="4" readonly="1"/>
+								    <field name="dep_id" invisible="1"/>
+									<newline/>
+									<field name="occupational_cat_id" readonly="1" />
+									<newline/>
+									<field name="salarial_group_id" readonly="1"/>
+									<field name="salary_scale" readonly="1"/>
+									<newline/>
+								    <field name="basic_salary" readonly="1"/>
+								    <field name="total_salary" readonly="1"/>
+									<newline/>
+									<field name="working_hours_id" readonly="1" colspan="4"/>
+									<newline/>
+									<field name="method_pay" readonly="1"/>
+									<field name="schedule_pay" readonly="1"/>
+								</group>
+								<group colspan="2" col="4">
+									<separator colspan="4" string="Additional Pays" />
+									<newline />
+									<field name="other_payment_ids" nolabel="1" colspan="4" readonly="1">
+									    <tree>
+									        <field name="concept_id"/>
+									        <field name="amount"/>
+									    </tree>
+									    <form>
+									        <field name="concept_id"/>
+									        <field name="amount"/>
+									    </form>
+									</field>
+								</group>
+							</page>
+							<page string="Notes">
+								<field name="notes" nolabel="1" />
+							</page>
+						</notebook>
+				    </group>
+				    <newline/>
+				    <group colspan="4" col="8">
+				        <field name="show_btn" invisible="1"/>
+			            <button icon="terp-camera_test" string="Accept" name="approved_payroll_movement" type="object" groups="df_hr.group_hr_approve_contract" attrs ="{'invisible':[('show_btn','=',False)]}"/>
+	                    <button icon="terp-camera_test" string="Accept" name="save_payroll_movement" type="object" groups="df_hr.group_hr_approve_contract" attrs ="{'invisible':[('show_btn','=',True)]}"/>
+	                </group>
+				  </form>
+			</field>
+		</record>
+		
+		<!-- ==================== Working Trajectory Wizard==================== -->
+		<record id="df_hr_working_trajectory_wzd_view_form" model="ir.ui.view">
+			<field name="name">df.hr.employee.working.trajectory.wzd.view.form</field>
+			<field name="model">df.hr.employee.working.trajectory.wzd</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				  <form string="Working Trajectory">
+				    <group colspan="4" col="8">
+					    <field name="employee_id" readonly='1' required="1"/>
+					    <newline />	
+					    <field name="date_start" readonly='1' required="1"/>
+						<field name="date_end" readonly='1' required="1"/> 
+						<newline/>
+						<field name="job" required="1" readonly='1'/>
+						<field name="entity" required="1" readonly='1'/> 
+						<newline/>
+					 	<field name="change" required="1" colspan="4"/>
+					 	<newline/>
+					 	<field name="function" colspan="4"/>
+				    </group>
+				    <newline/>
+				    <group colspan="4" col="8">
+				        <button string="Cancel" special="cancel" icon="gtk-cancel"/>
+			            <button string="Accept" name="save_info" type="object" icon="terp-camera_test"/>
+	                </group>
+				  </form>
+			</field>
+		</record>
+		
+	</data>
+</openerp>

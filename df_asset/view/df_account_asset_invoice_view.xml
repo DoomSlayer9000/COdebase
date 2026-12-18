@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<openerp>
+<data>
+    <record model="ir.ui.view" id="view_account_invoice_asset_form">
+        <field name="name">account.invoice.line.form</field>
+        <field name="model">account.invoice.line</field>
+        <field name="inherit_id" ref="account_asset.view_account_invoice_asset_form"/>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <field name="asset_category_id" position="replace">
+            </field>
+        </field>
+    </record>
+</data>
+</openerp>

@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>		
+		<!--Risk -->
+		<!--Category -->
+		<!-- Search View-->
+	    <record model="ir.ui.view" id="df_category_risk_search_view">
+	        <field name="name">df.category.risk.search</field>
+	        <field name="model">df.project.category.risk</field>
+	        <field name="type">search</field>
+	        <field name="arch" type="xml">
+	            <search string="Category">
+	            	<field name="name" string="Category Name"/>
+	                <field name="description" string="Description"/>	    
+	                <field name="state" string="State"/> 
+					<newline/>						
+					<group expand="0" string="Group By...">											
+						<filter string="State" domain="[]" context="{'group_by':'state'}"						
+							help="Group by state" />									
+					</group>	                           	            
+	            </search>
+	        </field>
+    	</record>
+	
+		<!-- Form View -->
+		<record model="ir.ui.view" id="df_category_risk_form_view">
+			<field name="name">df.category.risk.form</field>
+			<field name="model">df.project.category.risk</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Category" col="8">
+					<field colspan="8" name="name" string="Category Name" required="True"/>
+					<field colspan="8" name="description" string="Description" />
+					<field colspan="8" name="state" string="State" required="True"/>
+					
+				</form>
+			</field>
+		</record>
+		
+		<!-- Tree View -->
+		<record model="ir.ui.view" id="df_category_risk_tree_view">
+			<field name="name">df.category.risk.tree</field>
+			<field name="model">df.project.category.risk</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Categories">
+					<field name="name" string="Category Name"/>
+					<field name="description" string="Description"/>
+					<field name="state" string="State"/>
+				</tree>
+			</field>
+		</record>
+
+		<!-- Action -->
+		<record model="ir.actions.act_window" id="df_category_risk_view">
+			<field name="res_model">df.project.category.risk</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="help">The nomenclature of Category is used when the qualitative and quantitative analysis of risk as a criterion for prioritizing it within the Project Risk Register.</field>
+		</record>
+		
+		<!--Impact-->
+		<!-- Search View-->
+	    <record model="ir.ui.view" id="df_impact_risk_search_view">
+	        <field name="name">df.impact.risk.search</field>
+	        <field name="model">df.project.impact.risk</field>
+	        <field name="type">search</field>
+	        <field name="arch" type="xml">
+	            <search string="Impact">
+	            	<field name="name"/>
+	            </search>
+	        </field>
+    	</record>
+	
+		<!-- Form View -->
+<!-- 		<record model="ir.ui.view" id="df_impact_risk_form_view"> -->
+<!-- 			<field name="name">df.impact.risk.form</field> -->
+<!-- 			<field name="model">df.project.impact.risk</field> -->
+<!-- 			<field name="type">form</field> -->
+<!-- 			<field name="arch" type="xml"> -->
+<!-- 				<form string="Impact" col="8"> -->
+<!-- 					<field colspan="4" name="name" options='{"regex": "^[A-Z a-z áéíóúÁÉÍÓÚ]+$", "msgRegex": "It should only contain strings"}' required="True"/> -->
+<!-- 				</form> -->
+<!-- 			</field> -->
+<!-- 		</record> -->
+		
+		<!-- Tree View -->
+		<record model="ir.ui.view" id="df_impact_risk_tree_view">
+			<field name="name">df.impact.risk.tree</field>
+			<field name="model">df.project.impact.risk</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Impacts" editable="top">
+					<field name="name" options='{"regex": "^[A-Z a-z áéíóúÁÉÍÓÚ]+$", "msgRegex": "It should only contain strings"}' required="True"/>
+				</tree>
+			</field>
+		</record>
+
+		<!-- Action -->
+		<record model="ir.actions.act_window" id="df_action_impact_risk_view">
+			<field name="res_model">df.project.impact.risk</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="help">The nomenclature of Impact is used when the qualitative and quantitative analysis of risk as a criterion for prioritizing it within the Project Risk Register.</field>
+		</record>
+		
+		<!--Importance-->
+		<!-- Search View-->
+	    <record model="ir.ui.view" id="df_importance_risk_search_view">
+	        <field name="name">df.importance.risk.search</field>
+	        <field name="model">df.project.importance.risk</field>
+	        <field name="type">search</field>
+	        <field name="arch" type="xml">
+	            <search string="Importance">
+	            	<field name="name"/>
+	            </search>
+	        </field>
+    	</record>
+	
+		<!-- Form View -->
+<!-- 		<record model="ir.ui.view" id="df_importance_risk_form_view"> -->
+<!-- 			<field name="name">df.importance.risk.form</field> -->
+<!-- 			<field name="model">df.project.importance.risk</field> -->
+<!-- 			<field name="type">form</field> -->
+<!-- 			<field name="arch" type="xml"> -->
+<!-- 				<form string="Importance" col="8"> -->
+<!-- 					<field colspan="4" name="name" options='{"regex": "^[A-Z a-z áéíóúÁÉÍÓÚ]+$", "msgRegex": "It should only contain strings"}' required="True"/> -->
+<!-- 				</form> -->
+<!-- 			</field> -->
+<!-- 		</record> -->
+		
+		<!-- Tree View -->
+		<record model="ir.ui.view" id="df_importance_risk_tree_view">
+			<field name="name">df.importance.risk.tree</field>
+			<field name="model">df.project.importance.risk</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Importances" editable="top" >
+					<field name="name" options='{"regex": "^[A-Z a-z áéíóúÁÉÍÓÚ]+$", "msgRegex": "It should only contain strings"}' required="True"/>
+				</tree>
+			</field>
+		</record>
+
+		<!-- Action -->
+		<record model="ir.actions.act_window" id="df_action_importance_risk_view">
+			<field name="res_model">df.project.importance.risk</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="help">The nomenclature of Importance is used when the qualitative and quantitative analysis of risk as a criterion for prioritizing it within the Project Risk Register.</field>
+		</record>
+		
+		<!--Probability-->
+		<!-- Search View-->
+	    <record model="ir.ui.view" id="df_probability_risk_search_view">
+	        <field name="name">df.probability.risk.search</field>
+	        <field name="model">df.project.probability.risk</field>
+	        <field name="type">search</field>
+	        <field name="arch" type="xml">
+	            <search string="Probability">
+	            	<field name="name"/>
+	            </search>
+	        </field>
+    	</record>
+	
+		<!-- Form View -->
+<!-- 		<record model="ir.ui.view" id="df_probability_risk_form_view"> -->
+<!-- 			<field name="name">df.probability.risk.form</field> -->
+<!-- 			<field name="model">df.project.probability.risk</field> -->
+<!-- 			<field name="type">form</field> -->
+<!-- 			<field name="arch" type="xml"> -->
+<!-- 				<form string="Probability" col="8"> -->
+<!-- 					<field colspan="4" name="name" options='{"regex": "^[A-Z a-z áéíóúÁÉÍÓÚ]+$", "msgRegex": "It should only contain strings"}' required="True"/> -->
+<!-- 				</form> -->
+<!-- 			</field> -->
+<!-- 		</record> -->
+		
+		<!-- Tree View -->
+		<record model="ir.ui.view" id="df_probability_risk_tree_view">
+			<field name="name">df.probability.risk.tree</field>
+			<field name="model">df.project.probability.risk</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Probabilities" editable="top">
+					<field name="name" options='{"regex": "^[A-Z a-z áéíóúÁÉÍÓÚ]+$", "msgRegex": "It should only contain strings"}' required="True"/>
+				</tree>
+			</field>
+		</record>
+
+		<!-- Action -->
+		<record model="ir.actions.act_window" id="df_action_probability_risk_view">
+			<field name="res_model">df.project.probability.risk</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="help">The nomenclature of Probability is used when the qualitative and quantitative analysis of risk as a criterion for prioritizing it within the Project Risk Register.</field>
+		</record>
+		
+		<!--Urgency-->
+		<!-- Search View-->
+	    <record model="ir.ui.view" id="df_urgency_risk_search_view">
+	        <field name="name">df.urgency.risk.search</field>
+	        <field name="model">df.project.urgency.risk</field>
+	        <field name="type">search</field>
+	        <field name="arch" type="xml">
+	            <search string="Urgency">
+	            	<field name="name"/>
+	            </search>
+	        </field>
+    	</record>
+	
+		<!-- Form View -->
+<!-- 		<record model="ir.ui.view" id="df_urgency_risk_form_view"> -->
+<!-- 			<field name="name">df.urgency.risk.form</field> -->
+<!-- 			<field name="model">df.project.urgency.risk</field> -->
+<!-- 			<field name="type">form</field> -->
+<!-- 			<field name="arch" type="xml"> -->
+<!-- 				<form string="Urgency" col="8"> -->
+<!-- 					<field colspan="4" name="name" options='{"regex": "^[A-Z a-z áéíóúÁÉÍÓÚ]+$", "msgRegex": "It should only contain strings"}' required="True"/> -->
+<!-- 				</form> -->
+<!-- 			</field> -->
+<!-- 		</record> -->
+		
+		<!-- Tree View -->
+		<record model="ir.ui.view" id="df_urgency_risk_tree_view">
+			<field name="name">df.urgency.risk.tree</field>
+			<field name="model">df.project.urgency.risk</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Urgencies" editable="top">
+					<field name="name" options='{"regex": "^[A-Z a-z áéíóúÁÉÍÓÚ]+$", "msgRegex": "It should only contain strings"}' required="True"/>
+				</tree>
+			</field>
+		</record>
+
+		<!-- Action -->
+		<record model="ir.actions.act_window" id="df_action_urgency_risk_view">
+			<field name="res_model">df.project.urgency.risk</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="help">The nomenclature of Urgency is used when the qualitative and quantitative analysis of risk as a criterion for prioritizing it within the Project Risk Register.</field>
+		</record>
+		<!--NRisk -->
+		<!-- Search View-->
+	    <record model="ir.ui.view" id="df_nrisk_search_view">
+	        <field name="name">df.nrisk.search</field>
+	        <field name="model">df.project.nrisk</field>
+	        <field name="type">search</field>
+	        <field name="arch" type="xml">
+	            <search string="Risk">
+	            	<field name="name" string="Risk Name"/>
+	            	<field name="category_id" select="1"/>
+	                <field name="description" string="Description"/>
+	                <newline/>	
+	                <group expand="0" string="Group By...">
+						<filter string="Category" domain="[]" context="{'group_by':'category_id'}"
+							help="Group by category" />										
+					</group>    
+	                         	            
+	            </search>
+	        </field>
+    	</record>
+	
+		<!-- Form View -->
+		<record model="ir.ui.view" id="df_nrisk_form_view">
+			<field name="name">df.nrisk.form</field>
+			<field name="model">df.project.nrisk</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Risk" col="8">
+					<field colspan="8" name="name" string="Risk Name" required="True"/>
+					<field colspan="8" name="description" string="Description" />
+					<field colspan="8" name="category_id" string="Category" />			
+				</form>
+			</field>
+		</record>
+		
+		<!-- Tree View -->
+		<record model="ir.ui.view" id="df_nrisk_tree_view">
+			<field name="name">df.nrisk.tree</field>
+			<field name="model">df.project.nrisk</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Risks">
+					<field name="name" string="Risk Name"/>
+					<field name="category_id" string="Category"/>
+					<field name="description" string="Description"/>
+				</tree>
+			</field>
+		</record>
+
+		<!-- Action -->
+		<record model="ir.actions.act_window" id="df_nrisk_view">
+			<field name="res_model">df.project.nrisk</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="help"></field>
+		</record>
+		
+		<!--Type of nonconformity -->
+		<!-- Search View-->
+	    <record model="ir.ui.view" id="df_nonconformity_type_search_view">
+	        <field name="name">df.nonconformity.type.search</field>
+	        <field name="model">df.project.nonconformity.type</field>
+	        <field name="type">search</field>
+	        <field name="arch" type="xml">
+	            <search string="Type of NonConformity">
+	            	<field name="name" string="Type of Nonconformity"/>
+	                <field name="description" string="Description"/>	    
+	                        	            
+	            </search>
+	        </field>
+    	</record>
+	
+		<!-- Form View -->
+		<record model="ir.ui.view" id="df_nonconformity_type_form_view">
+			<field name="name">df.nonconformity.type.form</field>
+			<field name="model">df.project.nonconformity.type</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Type of NonConformity" col="8">
+					<field colspan="4" name="name" string="Type of NonConformity" required="True"/>
+					<field colspan="8" name="description" string="Description" />
+					
+					
+				</form>
+			</field>
+		</record>
+		
+		<!-- Tree View -->
+		<record model="ir.ui.view" id="df_nonconformity_type_tree_view">
+			<field name="name">df.nonconformity.type.tree</field>
+			<field name="model">df.project.nonconformity.type</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Types of NonConformities">
+					<field name="name" string="Type of NonConformity"/>
+					<field name="description" string="Description"/>
+					
+				</tree>
+			</field>
+		</record>
+
+		<!-- Action -->
+		<record model="ir.actions.act_window" id="df_actions_nonconformity_type_view">
+			<field name="res_model">df.project.nonconformity.type</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="help"></field>
+		</record>
+		
+		
+		<!--Main Menu-->
+		<!--Risk-->
+		<menuitem id="df_risk_top_menu" parent="project.menu_definitions" sequence="1" name="Risks"/>
+		<menuitem id="df_risk_item_menu" name="Risks" action="df_action_risk_view" parent="project.menu_project_management" sequence="4"/>
+		
+		
+		<!--Category-->
+		<menuitem id="df_category_item_menu" parent="df_risk_top_menu" sequence="1" action="df_category_risk_view" name="Categories"/>
+		
+		<!--Impact-->
+		<menuitem id="df_impact_ite_menu" parent="df_risk_top_menu" sequence="1" action="df_action_impact_risk_view" name="Impacts"/>
+		
+		<!--Importance-->
+		<menuitem id="df_importance_item_menu" parent="df_risk_top_menu" sequence="1" action="df_action_importance_risk_view" name="Importances"/>
+		
+		<!--Probability-->
+		<menuitem id="df_probability_item_menu" name="Probabilities" parent="df_risk_top_menu" sequence="1" action="df_action_probability_risk_view"/>
+		
+		<!--Urgency-->
+		<menuitem id="df_urgency_item_menu" parent="df_risk_top_menu" sequence="1" action="df_action_urgency_risk_view" name="Urgencies"/>
+		
+		<!--NRisk-->
+		<menuitem id="df_rik_item_menu" parent="df_risk_top_menu" sequence="1" action="df_nrisk_view" name="Risks"/>
+
+		<!--Main Menu-->
+		<!--Type of NonConformity-->
+<!--	    <menuitem id="df_nonconformity_type_top_menu" name="Types of NonConformities" action="df_actions_nonconformity_type_view" parent="project.menu_definitions" sequence="4"/-->
+	    
+	</data>
+</openerp> 
+

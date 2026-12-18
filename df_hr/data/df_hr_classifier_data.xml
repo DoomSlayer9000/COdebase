@@ -1,0 +1,434 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+
+		<!-- ================== Payroll movement type ================== -->
+		<record id="alta_id" model="df.hr.classifier.payroll.movement.type">
+			<field name="code">1</field>
+			<field name="name">Alta</field>
+		</record>
+
+		<record id="baja_id" model="df.hr.classifier.payroll.movement.type">
+			<field name="code">2</field>
+			<field name="name">Baja</field>
+		</record>
+
+		<record id="reub_tmp_id" model="df.hr.classifier.payroll.movement.type">
+			<field name="code">3</field>
+			<field name="name">Reubicación temporal</field>
+		</record>
+
+		<record id="reub_perm_id" model="df.hr.classifier.payroll.movement.type">
+			<field name="code">4</field>
+			<field name="name">Reubicación permanente</field>
+		</record>
+		
+		<record id="cam_cargo_id" model="df.hr.classifier.payroll.movement.type">
+			<field name="code">5</field>
+			<field name="name">Cambio de cargo</field>
+		</record>
+
+		<record id="cam_dep_id" model="df.hr.classifier.payroll.movement.type">
+			<field name="code">6</field>
+			<field name="name">Cambio de departamento</field>
+		</record>
+
+		<record id="mod_sal_id" model="df.hr.classifier.payroll.movement.type">
+			<field name="code">7</field>
+			<field name="name">Modificación salarial</field>
+		</record>
+        
+          
+		<!-- ================== Payroll movement motive ================== -->
+		<record id="motive_00" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">00</field>
+			<field name="name">Por voluntad de las partes</field>
+			<field name="fluctuation">True</field>
+		</record>
+		
+		<record id="motive_01" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">01</field>
+			<field name="name">Por cambio de ocupación o cargo</field>
+			<field name="fluctuation">True</field>
+		</record>
+		
+		<record id="motive_02" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">02</field>
+			<field name="name">Por cambio en la naturaleza de la actividad</field>
+			<field name="fluctuation">True</field>
+		</record>
+		
+		<record id="motive_03" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">03</field>
+			<field name="name">Por las estipulaciones en los contratos colectivo de trabajo</field>
+			<field name="fluctuation">True</field>
+		</record>
+		
+		<record id="motive_04" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">04</field>
+			<field name="name">Por disposición legal</field>
+			<field name="fluctuation">True</field>
+		</record>
+		
+		<record id="motive_05" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">05</field>
+			<field name="name">Por movimientos internos entre unidades de forma permanente</field>
+			<field name="fluctuation">True</field>
+		</record>
+		
+		<record id="motive_06" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">06</field>
+			<field name="name">Por movimientos internos entre unidades de forma temporal</field>
+			<field name="fluctuation">True</field>
+		</record>
+		
+		<record id="motive_07" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">07</field>
+			<field name="name">Por sanción laboral permanente</field>
+			<field name="fluctuation">True</field>
+		</record>
+		
+		<record id="motive_08" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">08</field>
+			<field name="name">Por sanción laboral temporal</field>
+			<field name="fluctuation">True</field>
+		</record>
+		
+		<record id="motive_09" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">09</field>
+			<field name="name">Por vencimiento de la sanción laboral</field>
+			<field name="fluctuation">True</field>
+		</record>
+		
+		<record id="motive_010" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">010</field>
+			<field name="name">Para rectificar errores cometidos en el movimiento anterior.</field>
+			<field name="fluctuation">True</field>
+		</record>
+		
+		<record id="motive_1" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">1</field>
+			<field name="name">Por necesidad de la producción o los servicios</field>
+			<field name="fluctuation">True</field>
+		</record>
+
+		<record id="motive_2" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">2</field>
+			<field name="name">Cubrir plaza vacante</field>
+		</record>
+		
+		<record id="motive_3" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">3</field>
+			<field name="name">Término o cierre del contrato</field>
+			<field name="fluctuation">True</field>
+		</record>
+		
+		<record id="motive_4" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">4</field>
+			<field name="name">Jubilación</field>
+			<field name="fluctuation">True</field>
+		</record>
+		
+		<record id="motive_5" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">5</field>
+			<field name="name">Fallecimiento</field>
+			<field name="fluctuation">True</field>
+		</record>
+		
+		<record id="motive_6" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">6</field>
+			<field name="name">Salida del país</field>
+			<field name="fluctuation">True</field>
+		</record>
+		
+		<record id="motive_7" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">7</field>
+			<field name="name">Traslado a otra división</field>
+			<field name="fluctuation">True</field>
+		</record>
+		
+		<record id="motive_8" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">8</field>
+			<field name="name">Liberación del cargo</field>
+			<field name="fluctuation">True</field>
+		</record>
+		
+		<record id="motive_9" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">9</field>
+			<field name="name">Trabajar por cuenta propia</field>
+			<field name="fluctuation">False</field>
+		</record>
+		
+		<record id="motive_10" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">10</field>
+			<field name="name">Problemas familiares o personales</field>
+			<field name="fluctuation">False</field>
+		</record>
+		
+		<record id="motive_11" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">11</field>
+			<field name="name">Lejanía del centro</field>
+			<field name="fluctuation">False</field>
+		</record>
+		
+		<record id="motive_12" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">12</field>
+			<field name="name">Traslado a otra provincia o municipio</field>
+			<field name="fluctuation">False</field>
+		</record>
+		
+		<record id="motive_13" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">13</field>
+			<field name="name">Problemas de salud</field>
+			<field name="fluctuation">False</field>
+		</record>
+		
+		<record id="motive_14" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">14</field>
+			<field name="name">Por medida disciplinaria</field>
+			<field name="fluctuation">False</field>
+		</record>
+		
+		<record id="motive_15" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">15</field>
+			<field name="name">Otras causas</field>
+		</record>
+
+		<record id="motive_16" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">16</field>
+			<field name="name">Salarial</field>
+			<field name="fluctuation">True</field>
+		</record>		
+		
+		<record id="motive_17" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">17</field>
+			<field name="name">Invalidez total</field>
+			<field name="fluctuation">True</field>
+		</record>
+		
+		<record id="motive_18" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">18</field>
+			<field name="name">Invalidez parcial</field>
+			<field name="fluctuation">True</field>
+		</record>
+		
+		<record id="motive_19" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">19</field>
+			<field name="name">Privación de libertad</field>
+			<field name="fluctuation">True</field>
+		</record>
+		
+		<record id="motive_20" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">20</field>
+			<field name="name">Paso a formas no estatales</field>
+			<field name="fluctuation">True</field>
+		</record>
+		
+		<record id="motive_21" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">21</field>
+			<field name="name">Proceso de disponibilidad</field>
+			<field name="fluctuation">True</field>
+		</record>
+		
+		<record id="motive_22" model="df.hr.classifier.payroll.movement.motive">
+			<field name="code">22</field>
+			<field name="name">Sanción administrativa</field>
+			<field name="fluctuation">True</field>
+		</record>
+		
+
+		<!-- ================== Employee Relative ================== -->
+		<record id="md" model="df.hr.classifier.employee.relative">
+			<field name="name">Madre</field>
+		</record>
+		<record id="pd" model="df.hr.classifier.employee.relative">
+			<field name="name">Padre</field>
+		</record>
+		<record id="hj" model="df.hr.classifier.employee.relative">
+			<field name="name">Hijo(a)</field>
+		</record>
+		<record id="her" model="df.hr.classifier.employee.relative">
+			<field name="name">Hermano(a)</field>
+		</record>
+		<record id="ti" model="df.hr.classifier.employee.relative">
+			<field name="name">Tío(a)</field>
+		</record>
+		<record id="cy" model="df.hr.classifier.employee.relative">
+			<field name="name">Cónyuge</field>
+		</record>
+		<record id="sg" model="df.hr.classifier.employee.relative">
+			<field name="name">Suegro(a)</field>
+		</record>
+
+		<!-- ================== Political Affiliation ================== -->
+		<record id="pcc" model="df.hr.classifier.political.affiliation">
+			<field name="name">PCC</field>
+		</record>
+		<record id="ujc" model="df.hr.classifier.political.affiliation">
+			<field name="name">UJC</field>
+		</record>
+		
+		<!-- ================== Driving License Types ================== -->
+		<record id="a1" model="df.hr.classifier.driving.license.type">
+			<field name="name">A-1</field>
+			<field name="description">Ciclomotor</field>
+		</record>
+		<record id="a" model="df.hr.classifier.driving.license.type">
+			<field name="name">A</field>
+			<field name="description">Motocicletas</field>
+		</record>
+		<record id="b" model="df.hr.classifier.driving.license.type">
+			<field name="name">B</field>
+			<field name="description">Automóvil hasta 3,500 Kg</field>
+		</record>
+		<record id="c1" model="df.hr.classifier.driving.license.type">
+			<field name="name">C-1</field>
+			<field name="description">Camión hasta 7,500 Kg</field>
+		</record>
+		<record id="c" model="df.hr.classifier.driving.license.type">
+			<field name="name">C</field>
+			<field name="description">Camión más de 7,500 Kg</field>
+		</record>
+		<record id="d1" model="df.hr.classifier.driving.license.type">
+			<field name="name">D-1</field>
+			<field name="description">Microbus hasta 17 asientos</field>
+		</record>
+		<record id="d" model="df.hr.classifier.driving.license.type">
+			<field name="name">D</field>
+			<field name="description">Ómnibus más de 17 asientos</field>
+		</record>
+		<record id="e" model="df.hr.classifier.driving.license.type">
+			<field name="name">E</field>
+			<field name="description">Articulado</field>
+		</record>
+		<record id="f" model="df.hr.classifier.driving.license.type">
+			<field name="name">F</field>
+			<field name="description">Agroindustrial y de la construcción</field>
+		</record>
+
+		<!-- ================== Academic Category ================== -->
+		<record id="paa" model="df.hr.classifier.academic.category">
+			<field name="name">Profesor asistente</field>
+		</record>
+		<record id="pia" model="df.hr.classifier.academic.category">
+			<field name="name">Profesor instructor</field>
+		</record>
+		<record id="pta" model="df.hr.classifier.academic.category">
+			<field name="name">Profesor titular</field>
+		</record>
+		<record id="pxa" model="df.hr.classifier.academic.category">
+			<field name="name">Profesor auxiliar</field>
+		</record>
+
+		<!-- ================== Military Location ================== -->
+		<record id="mtt" model="df.hr.classifier.military.location">
+			<field name="name">MTT</field>
+		</record>
+		<record id="bpd" model="df.hr.classifier.military.location">
+			<field name="name">BPD</field>
+		</record>
+		<record id="bc" model="df.hr.classifier.military.location">
+			<field name="name">BPD(CT)</field>
+		</record>
+		<record id="imp" model="df.hr.classifier.military.location">
+			<field name="name">IMP</field>
+		</record>
+		<record id="ni" model="df.hr.classifier.military.location">
+			<field name="name">NI</field>
+		</record>
+		<record id="um" model="df.hr.classifier.military.location">
+			<field name="name">Unidad militar</field>
+		</record>
+		<record id="ur" model="df.hr.classifier.military.location">
+			<field name="name">Unidades regulares</field>
+		</record>
+		
+		<!-- ================== Resoluteness and articles ================== -->
+		<record id="a5" model="df.hr.classifier.article">
+			<field name="name">Artículo 5</field>			
+		</record>
+		
+		<record id="r7_08" model="df.hr.classifier.article">
+			<field name="name">Resolución 7/2008</field>			
+		</record>
+		
+		<record id="r28_06" model="df.hr.classifier.article">
+			<field name="name">Resolución 28/2006</field>			
+		</record>
+		
+		<!-- ================== Free Days Type================== -->
+		<record id="feriado" model="df.hr.classifier.day.off.type">
+			<field name="name">Feriado</field>			
+		</record>
+		
+		<record id="festivo" model="df.hr.classifier.day.off.type">
+			<field name="name">Festivo</field>			
+		</record>
+		
+		<record id="no_lab" model="df.hr.classifier.day.off.type">
+			<field name="name">No laborable</field>			
+		</record>
+		
+		<!-- ================== Free Days ================== -->
+		<record id="1ro_enero" model="df.hr.classifier.day.off">			 
+			<field name="name" eval="time.strftime('%Y-01-01')"/>
+			<field name="type" ref="feriado"/>	
+			<field name="description">Aniversario de la Revolución</field>		
+		</record>
+		
+		<record id="2_enero" model="df.hr.classifier.day.off">			 
+			<field name="name" eval="time.strftime('%Y-01-02')"/>
+			<field name="type" ref="feriado"/>	
+			<field name="description">Día festivo</field>		
+		</record>
+		
+		<record id="1ro_mayo" model="df.hr.classifier.day.off">			 
+			<field name="name" eval="time.strftime('%Y-05-01')"/>
+			<field name="type" ref="feriado"/>	
+			<field name="description">Día Internacional de los Trabajadores</field>		
+		</record>
+		
+		<record id="25_julio" model="df.hr.classifier.day.off">			 
+			<field name="name" eval="time.strftime('%Y-07-25')"/>
+			<field name="type" ref="festivo"/>	
+			<field name="description">Día de la Rebeldía Nacional</field>		
+		</record>
+		
+		<record id="26_julio" model="df.hr.classifier.day.off">			 
+			<field name="name" eval="time.strftime('%Y-07-26')"/>
+			<field name="type" ref="feriado"/>	
+			<field name="description">Día de la Rebeldía Nacional</field>		
+		</record>
+		
+		<record id="27_julio" model="df.hr.classifier.day.off">			 
+			<field name="name" eval="time.strftime('%Y-07-27')"/>
+			<field name="type" ref="festivo"/>	
+			<field name="description">Día de la Rebeldía Nacional</field>		
+		</record>
+		
+		<record id="10_octubre" model="df.hr.classifier.day.off">			 
+			<field name="name" eval="time.strftime('%Y-10-10')"/>
+			<field name="type" ref="feriado"/>	
+			<field name="description">Inicio de las Guerras de Independecia</field>		
+		</record>
+		
+		<record id="25_dic" model="df.hr.classifier.day.off">			 
+			<field name="name" eval="time.strftime('%Y-12-25')"/>
+			<field name="type" ref="feriado"/>	
+			<field name="description">Navidad</field>		
+		</record>
+		
+		<record id="31_dic" model="df.hr.classifier.day.off">			 
+			<field name="name" eval="time.strftime('%Y-12-31')"/>
+			<field name="type" ref="feriado"/>	
+			<field name="description">Fin de año</field>		
+		</record>
+		
+		<!-- Calendario Laboral de la Compañía-->	    
+	    <record id="base.main_company" model="res.company">
+			<field name="public_holiday_day_ids" eval="[(6, 0, [ref('1ro_enero'), ref('2_enero'), ref('1ro_mayo'), ref('25_julio'), ref('26_julio'), ref('27_julio'), ref('10_octubre'),ref('25_dic'),ref('31_dic')])]" />
+		</record>
+		
+		
+	</data>
+</openerp>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+
+		<!-- add confirm_password field in user form -->
+		<record id="df_document_users_form_view" model="ir.ui.view">
+			<field name="name">df.document.users.form.view</field>
+			<field name="model">res.users</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="base.view_users_form" />
+			<field name="arch" type="xml">
+				<field name="active" position="before">
+					<field name="confirm_password" password="True"
+						attrs="{'required': [('new_password','!=',False)]}" />
+				</field>
+				<field name="menu_tips" position="after">
+					<field name="address" />
+					<field name="phone_home" />
+					<field name="phone_job" />
+					<field name="credential" options='{"regex": "^[A-Za-z0-9_]+$"}'/>
+					<field name="locator" />
+				</field>
+
+			</field>
+		</record>
+
+		
+		<!-- Action -->
+		<record model="ir.actions.act_window" id="action_document_management_users">
+			<field name="name">Users</field>
+			<field name="res_model">res.users</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+		</record>
+
+
+
+	</data>
+</openerp>
+

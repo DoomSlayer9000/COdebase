@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+		<!-- Form view -->
+		<record id="df_bank_account_form_view" model="ir.ui.view">
+			<field name="name">df_finance_bank_account_form_view</field>
+			<field name="model">res.partner.bank</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="base.view_partner_bank_form" />
+			<field name="priority">17</field>
+			<field name="arch" type="xml">
+				<form string="Bank account" position="replace">
+					<form string="Bank account" >
+						<field name="company_list" invisible="1" />
+						<field name="descendants" invisible="1"/>
+						<group colspan="2" col="2">
+							<field name="holder" required="1" options='{"regex": "^[a-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\-_\\ \\.,()\\d]+$"}'
+								attrs="{'readonly':['|',('child_ids','!=',False),('blockaded_statement','!=',False)]}"/>
+							<field name="denomination" required="1" options='{"regex": "^[a-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\-_\\ \\.\\d]+$"}'
+								attrs="{'readonly':['|',('child_ids','!=',False),('blockaded_statement','!=',False)]}"/>
+							<field name="state" required="context.get('companies',False)" string="Bank account category" invisible="not context.get('companies',False)"
+								attrs="{'readonly':['|','|',('parent_id','!=',False),('child_ids','!=',False),('blockaded_statement','!=',False)]}"/>
+							<field name="parent_id" select="1"
+								invisible="not context.get('companies',False)"
+								options='{"nocreate": true}'
+								context="{'companies':True}"
+				      			on_change="onchange_parent_assigning_data(parent_id,context)" 
+				      			domain="[('id','!=',id),('id','not in',descendants),('company_id','!=',False)]" 
+				      			attrs="{'readonly':['|',('child_ids','!=',False),('blockaded_statement','!=',False)]}"/>
+							<field name="active" select="1" 
+								attrs="{'readonly':['|',('child_ids','!=',False),('blockaded_statement','!=',False)]}"/>
+							<field name="default_for_currency" attrs="{'readonly':[('active','=',False)]}"/>
+						</group>
+						<group colspan="2" col="2">
+							<field name="currency" required="1" 
+								attrs="{'readonly':['|','|',('parent_id','!=',False),('child_ids','!=',False),('blockaded_statement','!=',False)]}"/>
+							<field name="bank_bic" string="IBAN Code" 
+							attrs="{'readonly':['|',('child_ids','!=',False),('blockaded_statement','!=',False)]}"/>
+								<!-- options='{"regex": "^(\\d+[\\-|\\ |\\.]{0,1})+\\d+$"}' -->
+								
+							<field name="acc_number" string="Account Code" required="1"
+								options='{"regex": "^([\\d]){1,40}$"}' 
+								attrs="{'readonly':['|',('child_ids','!=',False),('blockaded_statement','!=',False)]}"/>
+							<field name="balance_bank_available" required="1" invisible="not context.get('companies',False)"/>
+							<field name="blockaded_statement" required="0" readonly="1" invisible="not context.get('companies',False)"/> 
+						</group>
+						
+						<notebook  colspan="8">
+							<page string="Information about the bank agency">
+								<group name="bank">
+									<group colspan="2" col="2">                        	
+				                        <field name="bank"  
+			                        		attrs="{'readonly':['|','|',('parent_id','!=',False),('child_ids','!=',False),('blockaded_statement','!=',False)]}" 
+			                        		on_change="onchange_open_date(bank,context)" />		                
+				                        <field name="partner_id" 
+				                        	domain = "[('id', 'in', eval(company_list))]"
+			                        		on_change="onchange_partner_id(partner_id,context)" 
+			                        		attrs="{'readonly':['|','|',('parent_id','!=',False),('child_ids','!=',False),('blockaded_statement','!=',False)]}"
+			                        		options='{"nocreate": true}'/>
+				                        <field name="company_id" readonly="0" invisible="1" />
+										<field name="open_date" required="1"
+											attrs="{'readonly':['|',('child_ids','!=',False),('blockaded_statement','!=',False)]}"/>
+									</group>	
+									<group colspan="2" col="2">  								
+										<field name="close_account" invisible="not context.get('companies',False)"
+											attrs="{'readonly':['|',('child_ids','!=',False),('blockaded_statement','!=',False)]}" 
+											on_change="onchange_close_account(due_date,cause_closure,context)" />
+										<field name="due_date" 
+											attrs="{'invisible':[('close_account','=',False)],'required':[('close_account','=',True)],'readonly':['|',('child_ids','!=',False),('blockaded_statement','!=',False)]}"  />
+										<field name="cause_closure" 
+											attrs="{'invisible':[('close_account','=',False)],'required':[('close_account','=',True)],'readonly':['|',('child_ids','!=',False),('blockaded_statement','!=',False)]}"/>
+		                    	    </group>	
+								</group>				
+							 		
+							</page>			
+							<page string="Balance information" invisible="not context.get('companies',False)">
+							     <group name="owner" >			              
+				             		<field name="open_balance_bank" required="1" />
+									<field name="current_balance_bank" />
+									<field name="open_balance_book" readonly="1" /> <!-- attrs="{'readonly':[('first_state_account_date','!=',False)]}" -->
+									<field name="finish_balance_book" readonly="1" />
+									<field name="first_state_account_date" readonly="1" />
+									<field name="last_state_account_date" readonly="1" />
+				            	 </group>						
+							</page>
+							<page string="Subject">
+								<field name="subject" colspan="4" size="10" nolabel="1"
+									attrs="{'readonly':['|',('child_ids','!=',False),('blockaded_statement','!=',False)]}"/>
+							</page>	
+						</notebook>
+						<field name="child_ids" colspan="4" nolabel="1" invisible="not context.get('companies',False)" >
+							<tree string="Subaccounts" options='{"deletable": false, "addable": null}'>
+								<field name="acc_number"/>
+								<field name="holder" />
+								<field name="denomination"/>
+								<field name="currency" />
+								<field name="active"/>
+								<field name="current_balance_bank" />
+								<field name="balance_bank_available" />
+							</tree>
+						</field>
+					</form>
+				</form>
+			</field>
+		 </record>
+		 
+		 	<!--  Tree view -->
+		 <record id="df_bank_account_tree_view" model="ir.ui.view">
+        	<field name="name">df_finance_bank_account_tree_view</field>
+       		<field name="model">res.partner.bank</field>
+        	<field name="type">tree</field>
+        	<field name="inherit_id" ref="base.view_partner_bank_tree" />
+        	<field name="arch" type="xml">        
+        	      <tree string="Bank Accounts" position="attributes">
+        	      	<attribute name="domain">"[('company_id','!=',False)]"</attribute> 
+        	      </tree> 
+        	      <field name="bank_name" position="replace"/>  
+        	      <field name="partner_id" position="replace"/>     
+                  <field name="acc_number" position="after">
+                  	<field name="partner_id" />
+                  	<field name="holder" />
+					<field name="denomination" />
+					<field name="parent_id" />
+					<field name="bank" />
+					<field name="active" select="1"/>
+					<field name="currency" />
+					<field name="current_balance_bank" />
+					<field name="balance_bank_available" />
+			      </field>
+                  
+        	</field>
+        </record>
+		
+		<!--  Search view  -->
+		<record id="df_bank_account_search_view" model="ir.ui.view">
+				<field name="name">df_finance_bank_account_search_view</field>
+				<field name="model">res.partner.bank</field>
+				<field name="type">search</field>
+				<field name="inherit_id" ref="base.view_partner_bank_search" />
+				<field name="arch" type="xml">
+					<search string="Bank Accounts" position="replace">
+						<search string="Bank accounts">
+							<group>
+								<filter icon="terp-check" string="Actived" 
+										domain="[('active', '=', True)]"/>
+		                    	<filter icon="terp-dialog-close" string="Not Actived" 
+		                    			domain="[('active', '=', False)]"/>
+								<separator orientation="vertical"/>
+								<filter icon="terp-check" string="Blocked" 
+										domain="[('blockaded_statement', '=', True)]"/>
+		                    	<filter icon="terp-dialog-close" string="Not Blocked" 
+		                    			domain="[('blockaded_statement', '=', False)]"/>
+								<separator orientation="vertical"/>
+								<filter icon="terp-check" string="Not Closed" 
+										domain="[('close_account', '=', False)]"/>
+		                    	<filter icon="terp-dialog-close" string="Closed" 
+		                    			domain="[('close_account', '=', True)]"/>
+								<separator orientation="vertical"/>
+							</group>
+							<newline/>
+							<field name="denomination"/>					    
+							<field name="acc_number"/>
+							<field name="currency" widget='selection' />						
+							<field name="parent_id" widget='selection'/>					    
+							<field name="bank"/> 	
+							<field name="state" widget='selection'/>			
+						</search>
+					</search>
+				</field>
+		</record>
+		
+		<!-- Bank account action -->
+		<record id="df_action_bank_account_form" model="ir.actions.act_window">
+			<field name="name">Bank Account</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">res.partner.bank</field>
+			<field name="context">{'companies':True}</field>
+			<field name="domain">[('company_id','!=',False)]</field>
+			<field name="view_type">form</field>
+		</record>
+	</data>
+</openerp>

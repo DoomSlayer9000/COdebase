@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<openerp>
+    <data>
+
+        <record id="df_crm_make_sale" model="ir.ui.view">
+            <field name="name">df.crm.make.sale</field>
+            <field name="model">crm.make.sale</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="sale_crm.view_crm_make_sale"/>
+            <field name="arch" type="xml">
+                <field name="partner_id" position="attributes">
+                    <attribute name="colspan">2</attribute>
+                    <attribute name="domain">[('customer','=','True')]</attribute>
+                </field>
+                <field name="partner_id" position="after" >
+                    <group colspan="2" >
+                        <field name="product_ref" invisible="1" />
+                        <field name="product_category" attrs="{'invisible':[('product_ref','=', True)]}" />
+                    </group>
+                </field>
+<!--         		<field name="close" position="after"> -->
+<!--         			<field name="product_ref" invisible="1" /> -->
+<!--         			<field name="product_category" attrs="{'invisible':[('product_ref','=', True)]}" /> -->
+<!--         		</field> -->
+        		<field name="close" position="replace" />
+        		<field name="shop_id" position="replace">
+<!--         			<attribute name="required">0</attribute> -->
+        		</field>
+            </field>
+        </record>
+        
+	</data>
+</openerp>

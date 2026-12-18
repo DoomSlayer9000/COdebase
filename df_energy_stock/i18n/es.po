@@ -1,0 +1,293 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* desoft_erp
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1dev\n"
+"Report-Msgid-Bugs-To: support@openerp.com\n"
+"POT-Creation-Date: 2012-02-08 00:35+0000\n"
+"PO-Revision-Date: 2012-06-06 08:54-0600\n"
+"Last-Translator: Yoanny Domínguez Carrero <yoanny.dominguez@vcl.desoft.cu>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Launchpad-Export-Date: 2012-02-18 06:08+0000\n"
+"X-Generator: Launchpad (build 14814)\n"
+
+#. module: df_energy_stock
+#: sql_constraint:df.energy.stock.receive:0
+#: sql_constraint:df.energy.stock.consume:0
+msgid "Number and energy source must be unique!"
+msgstr "Número y portador deben ser únicos!"
+
+#. module: df_energy_stock
+#: sql_constraint:df.energy.stock.receive:0
+#: sql_constraint:df.energy.stock.consume:0
+msgid "Number and date must be unique!"
+msgstr "Número y fecha deben ser únicos!"
+
+#. module: df_energy_stock
+#: code:addons/desoft_erp/desoft_erp_energy/df_energy_stock.py:72
+#, python-format
+msgid "Warning !"
+msgstr "¡Atención!"
+
+#. module: df_energy_stock
+#: field:df.energy.stock.receive,stock_move_id:0
+#: field:df.energy.stock.consume,stock_move_id:0
+msgid "Stock Move Reference"
+msgstr "Referencia Mov. Inventario"
+
+#. module: df_energy_stock
+#: field:df.energy.stock.receive,product_name:0
+#: field:df.energy.stock.consume,product_name:0
+msgid "Product name"
+msgstr "Producto"
+
+#. module: df_energy_stock
+#: field:df.energy.stock.receive,number:0
+#: field:df.energy.stock.consume,number:0
+msgid "Number"
+msgstr "Número"
+
+#. module: df_energy_stock
+#: field:df.energy.stock.receive,date:0
+#: field:df.energy.stock.consume,date:0
+msgid "Date"
+msgstr "Fecha"
+
+#. module: df_energy_stock
+#: field:df.energy.stock.receive,energy_source_id:0
+#: field:df.energy.stock.consume,energy_source_id:0
+msgid "Energy Source"
+msgstr "Portador energético"
+
+#. module: df_energy_stock
+#: field:df.energy.stock.receive,amount:0
+#: field:df.energy.stock.consume.lines,amount:0
+msgid "Amount"
+msgstr "Cantidad"
+
+#. module: df_energy_stock
+#: field:df.energy.stock.receive,purchase_form:0
+msgid "Form of purchase"
+msgstr "Forma de compra"
+
+#. module: df_energy_stock
+#: selection:df.energy.stock.receive,purchase_form:0
+msgid "Cupet Purchase"
+msgstr "Compras a Cupet"
+
+#. module: df_energy_stock
+#: selection:df.energy.stock.receive,purchase_form:0
+msgid "Other entries"
+msgstr "Otras entradas"
+
+#. module: df_energy_stock
+#: field:df.energy.stock.consume,consume_type:0
+msgid "Consume type"
+msgstr "Tipo de consumo"
+
+#. module: df_energy_stock
+#: selection:df.energy.stock.consume,consume_type:0
+msgid "Direct"
+msgstr "Directo"
+
+#. module: df_energy_stock
+#: selection:df.energy.stock.consume,consume_type:0
+msgid "Indirect"
+msgstr "Indirecto"
+
+#. module: df_energy_stock
+#: selection:df.energy.stock.consume,consume_type:0
+msgid "Other outputs"
+msgstr "Otras salidas"
+
+#. module: df_energy_stock
+#: view:df.energy.stock.consume.lines:0
+msgid "Consume details"
+msgstr "Detalles del consumo"
+
+#. module: df_energy_stock
+#: field:df.energy.stock.consume.lines,activity_id:0
+msgid "Activity"
+msgstr "Actividad"
+
+#. module: df_energy_stock
+#: field:df.energy.stock.consume.lines,ccost_id:0
+msgid "Cost Center"
+msgstr "Centro de costo"
+
+#. module: df_energy_stock
+#: model:ir.ui.menu,name:df_energy_stock.menu_left_desoft_energy_stock
+#: model:ir.ui.menu,name:df_energy_stock.menu_left_report_stock_energy
+msgid "Stored energy sources"
+msgstr "Portadores almacenados"
+
+#. module: df_energy_stock
+#: model:ir.ui.menu,name:df_energy_stock.menu_stock_energy_receive
+#: view:df.energy.stock.receive:0
+msgid "Receive energy sources"
+msgstr "Entradas de portadores"
+
+#. module: df_energy_stock
+#: view:df.energy.stock.receive:0
+msgid "Receive energy source"
+msgstr "Entrada de portador"
+
+#. module: df_energy_stock
+#: model:ir.ui.menu,name:df_energy_stock.menu_stock_energy_consume
+#: view:df.energy.stock.consume:0
+msgid "Consume energy sources"
+msgstr "Consumos de portadores"
+
+#. module: df_energy_stock
+#: view:df.energy.stock.consume:0
+msgid "Consume energy source"
+msgstr "Consumo de portador"
+
+#. module: df_energy_stock
+#: constraint:df.energy.stock.consume.lines:0
+#: constraint:df.energy.stock.receive:0
+msgid "Error! Amount should be bigger than zero."
+msgstr "Error! La cantidad debe ser mayor que cero."
+
+#. module: df_energy_stock
+#: view:df.energy.stock.report.consumption:0
+#: view:df.energy.stock.report.reception:0
+msgid "Select"
+msgstr "Seleccione"
+
+#. module: df_energy_stock
+#: view:df.energy.stock.report.consumption:0
+#: view:df.energy.stock.report.reception:0
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: df_energy_stock
+#: view:df.energy.stock.report.consumption:0
+#: view:df.energy.stock.report.reception:0
+msgid "Print Report"
+msgstr "Imprimir"
+
+#. module: df_energy_stock
+#: field:df.energy.stock.report.consumption,date_start:0
+#: field:df.energy.stock.report.reception,date_start:0
+msgid "Cost Center"
+msgstr "Centro de costo"
+
+#. module: df_energy_stock
+#: field:df.energy.stock.report.consumption,date_start:0
+#: field:df.energy.stock.report.reception,date_start:0
+msgid "Date start"
+msgstr "Fecha Inicio"
+
+#. module: df_energy_stock
+#: field:df.energy.stock.report.consumption,date_end:0
+#: field:df.energy.stock.report.reception,date_end:0
+msgid "Date end"
+msgstr "Fecha Fin"
+
+#. module: df_energy_stock
+#: field:df.energy.stock.report.consumption,date_end:0
+#: field:df.energy.stock.report.reception,date_end:0
+msgid "Date end"
+msgstr "Fecha Fin"
+
+#. module: df_energy_stock
+#: field:df.energy.stock.report.consumption,group:0
+msgid "Group by"
+msgstr "Agrupar por"
+
+#. module: df_energy_stock
+#: selection:df.energy.stock.report.consumption,group:0
+msgid "Energy Source"
+msgstr "Portador"
+
+#. module: df_energy_stock
+#: selection:df.energy.stock.report.consumption,group:0
+msgid "Cost Center"
+msgstr "Centro de costo"
+
+#. module: df_energy_stock
+#: selection:df.energy.stock.report.consumption,group:0
+msgid "Activity"
+msgstr "Actividad"
+
+#. module: df_energy_stock
+#: model:ir.ui.menu,name:df_energy_stock.menu_left_report_reception
+msgid "Receptions"
+msgstr "Recepción"
+
+#. module: df_energy_stock
+#: model:ir.actions.act_window,name:df_energy_stock.df_action_energy_stock_report_reception_form
+msgid "Energy Sources Reception"
+msgstr "Recepción de portadores almacenados"
+
+#. module: df_energy_stock
+#: model:ir.ui.menu,name:df_energy_stock.menu_left_report_consumption
+msgid "Consumptions"
+msgstr "Consumos"
+
+#. module: df_energy_stock
+#: model:ir.actions.act_window,name:df_energy_stock.df_action_energy_stock_report_consumption_form
+msgid "Energy Sources consumption"
+msgstr "Consumos de portadores almacenados"
+
+#. module: df_energy_stock
+#: code:df_suite/df_energy_stock/df_energy_stock.py:0
+msgid "Warning !"
+msgstr "¡Atención!"
+
+#. module: df_energy_stock
+#: code:df_suite/df_energy_stock/report/df_energy_stock_consumption_activity.py:0
+msgid "No data to display."
+msgstr "No hay datos que mostrar."
+
+#. module: df_energy_stock
+#: code:df_suite/df_energy_stock/report/df_energy_stock_consumption_ccost.py:0
+msgid "No data to display."
+msgstr "No hay datos que mostrar."
+
+#. module: df_energy_stock
+#: code:df_suite/df_energy_stock/report/df_energy_stock_consumption.py:0
+msgid "No data to display."
+msgstr "No hay datos que mostrar."
+
+#. module: df_energy_stock
+#: code:df_suite/df_energy_stock/report/df_energy_stock_reception.py:0
+msgid "No data to display."
+msgstr "No hay datos que mostrar."
+
+#. module: df_energy_stock
+#: view:df.energy.stock.receive:0
+#: view:df.energy.stock.consume:0
+msgid "Group By..."
+msgstr "Agrupar por..."
+
+#. module: df_energy_stock
+#: view:df.energy.stock.receive:0
+#: view:df.energy.stock.consume:0
+msgid "Energy"
+msgstr "Portador"
+
+#. module: df_energy_stock
+#: view:df.energy.stock.receive:0
+#: view:df.energy.stock.consume:0
+msgid "Energy source"
+msgstr "Portador"
+
+#. module: df_energy_stock
+#: selection:df.energy.stock.receive,state:0
+#: selection:df.energy.stock.consume,state:0
+msgid "Draft"
+msgstr "Nuevo"
+
+#. module: df_energy_stock
+#: selection:df.energy.stock.receive,state:0
+#: selection:df.energy.stock.consume,state:0
+msgid "Done"
+msgstr "Cerrado"
+

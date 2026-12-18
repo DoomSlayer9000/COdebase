@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+    <record id="df_internal_control_model_prevention_plan_tree_view" model="ir.ui.view">
+        <field name="name">df.internal.control.model.prevention.plan.tree</field>
+        <field name="model">df.internal.control.model.prevention.plan</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Model of Risks Prevention Plan" 
+                  options='{"deletable": false, "addable": false, "selectable": true, "editable": false, "isClarkGable": false}'>
+                 <field name="order_number"/>
+                 <field name="company_id" invisible="1"/>
+                 <field name="organ_unit_id" invisible="1"/>
+                 <field name="subprocess_id"/>
+                 <field name="risk_id"/>
+                 <field name="posible_manifestation_text"/>
+                 <field name="prevention_measure_id"/>
+                 <field name="employeeexec_id"/>
+                 <field name="employeeresp_id"/> 
+                 <field name="case"/>                
+             </tree>
+        </field>
+    </record>
+       
+
+	<record id="df_internal_control_model_prevention_plan_search_view" model="ir.ui.view">
+        <field name="name">df.internal.control.model.prevention.plan.search</field>
+        <field name="model">df.internal.control.model.prevention.plan</field>
+        <field name="type">search</field>
+        <field name="arch" type="xml">
+            <search string="Model of Risks Prevention Plan">
+              <group>                   
+                   <field name="company_id" widget="selection"/>
+                   <separator orientation="vertical"/>
+                   <field name="organ_unit_id" widget="selection" />
+                   <separator orientation="vertical"/>
+                   <field name="subprocess_id" />
+                   <separator orientation="vertical"/>
+                   <field name="risk_id"/>
+                   <separator orientation="vertical"/>
+                   <field name="prevention_measure_id"/>
+                   <separator orientation="vertical"/>
+                   <field name="employeeexec_id" widget="selection"/>
+                   <separator orientation="vertical"/>
+                   <field name="employeeresp_id" widget="selection"/>
+                   <separator orientation="vertical"/>
+                                                         
+              </group>
+              <newline/>
+                <group expand="1" string="Group by...">
+                    <filter string="Company" icon="STOCK_HOME" context="{'group_by':'company_id'}" help="Group by company"/>
+                    <separator orientation="vertical"/>
+                    <filter string="Organizational Unit" icon="terp-personal" 
+                            domain="[]" context="{'group_by':'organ_unit_id'}" help="Group by organizational unit"/>
+                    <separator orientation="vertical"/>
+                    <filter string="Activity or Area" icon="STOCK_EXECUTE" 
+                        context="{'group_by':'subprocess_id'}" help="Group by activity or area" domain="[]"/>
+                    <separator orientation="vertical"/>
+                    <filter string="Risk" icon="STOCK_DIALOG_WARNING" domain="[]" context="{'group_by':'risk_id'}" help="Group by risk"/>
+	                <separator orientation="vertical"/>
+	                <filter string="Executor" icon="terp-personal" domain="[]" context="{'group_by':'employeeexec_id'}" help="Group by executor"/>
+                    <separator orientation="vertical"/>
+                    <filter string="Responsible" icon="terp-personal" domain="[]" context="{'group_by':'employeeresp_id'}" help="Group by responsible"/>
+                    <separator orientation="vertical"/>	                                                                              
+                </group>                               
+            </search>
+        </field>
+    </record>
+    
+    <record id="df_action_internal_control_model_prevention_plan_tree" model="ir.actions.act_window">
+        <field name="res_model">df.internal.control.model.prevention.plan</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree</field>       
+        <field name="search_view_id" ref="df_internal_control_model_prevention_plan_search_view"/>
+        <field name="limit">20</field>
+     </record>
+
+    <menuitem id="df_internal_control_model_prevention_plan_item_menu" name="Model of Risk Prevention Plan" 
+              parent="df_internal_control_base.df_internal_control_analysis_group_menu" 
+              action="df_action_internal_control_model_prevention_plan_tree"
+              sequence="9"/>
+
+</data>
+</openerp>

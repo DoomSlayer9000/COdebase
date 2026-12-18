@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    
+    <!-- Finance document inherit-->
+    	<!-- Form -->
+    	<record id="df_finance_document_line_form_view_inherit" model="ir.ui.view">
+            <field name="name">finance.document.line.inherit.form</field>
+            <field name="model">df.finance.document.line</field>
+            <field name="inherit_id" ref="df_finance.df_finance_doc_line_form_view"/>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+	            <xpath expr="/form/group/field[@name='amount']" position="before">
+                    <field name="fund_id" colspan="2"/>
+                </xpath>
+            </field>
+        </record>
+    	<!-- End Form -->
+    	
+    	<!-- Tree -->
+        <record id="df_finance_document_line_tree_view_inherit" model="ir.ui.view">
+            <field name="name">finance.document.line.inherit.tree</field>
+            <field name="model">df.finance.document.line</field>
+            <field name="inherit_id" ref="df_finance.df_finance_doc_line_tree_view"/>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+	            <xpath expr="/tree/field[@name='note']" position="before">
+                    <field name="state" invisible="1"/>
+                    <field name="fund_id" invisible="1" options='{"nocreate": 1}'/><!-- invisible="context.get('not_fund',False)" -->
+                </xpath>
+            </field>
+        </record>
+        <!-- End Tree -->
+        
+    </data>
+</openerp>

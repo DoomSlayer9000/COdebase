@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<openerp>
+	<data>
+		<record id="df_asset_general_reports" model="ir.ui.view">
+			<field name="name">Close Asset Period</field>
+			<field name="model">df_asset.close.period</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Close">
+					<field name="type" />
+                    <field name="period_month" attrs="{'invisible': [('type','in', (False,'year'))],'required': [('type','in', ('month'))]}" widget='selection'/>
+                    <field name="period_year" attrs="{'invisible': [('type','in', (False,'month'))],'required': [('type','in', ('year'))]}" widget='selection'/>
+					<separator colspan="4" />
+					<group col="4" colspan="4">
+						<button icon="gtk-cancel" special="cancel" string="Cancel"
+							colspan="2" />
+						<button icon="terp-locked" name="acetp_close" string="Close"
+							type="object" colspan="2" default_focus="1" />
+					</group>
+				</form>
+			</field>
+		</record>
+		<record id="action_df_asset_general_reports_act" model="ir.actions.act_window">
+			<field name="name">Close Asset Period</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df_asset.close.period</field>
+			<field name="view_type">form</field>
+			<field name="view_id" ref="df_asset_general_reports" />
+			<field name="target">new</field>
+		</record>
+
+
+	</data>
+</openerp>

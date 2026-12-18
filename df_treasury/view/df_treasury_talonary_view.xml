@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<!-- Treasury Talonary Action -->
+		<record id="df_action_treasury_talonary_tree" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.finance.talonary</field>
+			<field name="context">{'module': 'treasury', 'treasury': True}</field>
+			<field name="domain">[('account_id','!=',False), ('document_type_id','in',['check','transfer','change_letter','be_payment','onat_model','liquidity_letter'])]</field>
+		</record>
+        <record model="ir.actions.act_window.view" id="df_action_treasury_seq_tree">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_finance.df_talonary_tree_view"/>
+            <field name="act_window_id" ref="df_action_treasury_talonary_tree"/>
+        </record>
+        <record model="ir.actions.act_window.view" id="df_action_treasury_seq_form">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="df_finance.df_talonary_form_view"/>
+            <field name="act_window_id" ref="df_action_treasury_talonary_tree"/>
+        </record>
+		<!-- End Treasury Talonary Action -->
+
+		<!-- Treasury Talonary Menu -->
+		<menuitem id="df_treasury_talonary_item_menu" name="Treasury checkbooks"
+		          parent="df_finance.df_sequence_group_menu" action="df_action_treasury_talonary_tree"
+		          sequence="4"
+		          groups="df_group_treasury_user"/>
+		<!-- End Treasury Talonary Menu -->
+	</data>
+</openerp>

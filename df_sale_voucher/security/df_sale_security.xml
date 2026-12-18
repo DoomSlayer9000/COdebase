@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data noupdate="0">
+
+	<record id="df_sale_order_personal_rule" model="ir.rule">
+        <field name="name">Personal Account Advances</field>
+        <field name="model_id" ref="df_voucher.model_account_advance" />
+        <field name="domain_force">['|',('user_id','=',user.id),('user_id','=',False)]</field>
+        <field name="groups" eval="[(4, ref('base.group_sale_salesman'))]"/>
+    </record>
+    
+    <record id="df_sale_order_see_all" model="ir.rule">
+        <field name="name">All Account Advances</field>
+        <field name="model_id" ref="df_voucher.model_account_advance" />
+        <field name="domain_force">[(1,'=',1)]</field>
+        <field name="groups" eval="[(4, ref('base.group_sale_salesman_all_leads'))]"/>
+    </record>
+
+</data>
+</openerp>

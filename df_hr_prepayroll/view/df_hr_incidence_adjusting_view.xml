@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    	<record id="df_hr_prepayroll_incidence_adjusting_view_tree" model="ir.ui.view">
+            <field name="name">df.hr.prepayroll.incidence.adjusting.tree</field>
+            <field name="model">df.hr.prepayroll.incidence.adjusting</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Adjust Values">
+                    <field name="employee_id"/>
+                    <field name="pay_period_id"/>
+                    <field name="reason_id"/> 
+                    <field name="reason_code" invisible="1"/> 
+                    <field name="value_hours"/>                     	
+                </tree>
+            </field>
+     	</record> 
+     	
+     	<record id="df_hr_prepayroll_incidence_adjusting_view_form" model="ir.ui.view">
+            <field name="name">df.hr.prepayroll.incidence.adjusting.form</field>
+            <field name="model">df.hr.prepayroll.incidence.adjusting</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Adjust Values">
+                    <field name="employee_id" colspan="2" options='{"nocreate":true}'/>
+                    <field name="pay_period_id" colspan="2"/>                   
+                    <field name="reason_id" colspan="2" on_change="on_change_reason_code(reason_id)" options='{"nocreate":true}'/> 
+                    <field name="reason_code" colspan="2" invisible="1"/> 
+                    <field name="value_hours" colspan="2"/>
+                    <newline/>
+                    <group colspan="4" attrs="{'invisible':[('reason_code','!=','CM')]}">
+                    <separator string="Breakdown" colspan="4"/>
+	                    <field name="cm_common_hospital" colspan="2" attrs="{'required':[('reason_code','=','CM')]}"/>
+	                    <field name="cm_common_house" colspan="2" attrs="{'required':[('reason_code','=','CM')]}"/>
+	                    <field name="cm_prof_hospital" colspan="2" attrs="{'required':[('reason_code','=','CM')]}"/>
+	                    <field name="cm_prof_house" colspan="2" attrs="{'required':[('reason_code','=','CM')]}"/>
+                	</group>
+                </form>
+            </field>
+     	</record> 
+     	
+     	<record id="df_hr_prepayroll_incidence_adjusting_view_search" model="ir.ui.view">
+            <field name="name">df.hr.prepayroll.incidence.adjusting.search</field>
+            <field name="model">df.hr.prepayroll.incidence.adjusting</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Adjust Values">                    
+                   	<field name="employee_id"/>
+                  	<field name="pay_period_id"/>
+                   	<field name="reason_id"/>                    	                     	
+                    <newline/>
+                    <group expand="1" string="Group by...">
+	                    <filter string="Employee" icon="terp-personal" domain="[]" context="{'group_by':'employee_id'}" help='Groups the fields in the list view for each employee.'/>
+                        <filter string="Reason" icon="STOCK_INDEX" domain="[]" context="{'group_by':'reason_id'}" help='Groups the fields in the list view for reasons.'/>	                    
+	                </group> 
+               </search>
+            </field>
+        </record>         
+      
+     	<!--  Call for Adjust Values Action 
+	       	===============================-->
+     	<record id="df_hr_prepayroll_incidence_adjusting_action" model="ir.actions.act_window">
+            <field name="name">Adjust Values</field>            
+            <field name="res_model">df.hr.prepayroll.incidence.adjusting</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('employee_id.active','=',True)]</field>
+            <field name="view_id" ref="df_hr_prepayroll_incidence_adjusting_view_tree"/>           
+     	</record> 
+       
+    </data>
+</openerp>

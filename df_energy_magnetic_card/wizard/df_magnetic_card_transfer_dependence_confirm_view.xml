@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+
+<!-- confirmar cargas  -->
+
+  		<record id="df_magnetic_card_load_transfer_dependence_form_view" model="ir.ui.view">
+            <field name="name">df.magnetic.card.transfer.dependence.confirm.form</field>
+            <field name="model">df.magnetic.card.transfer.dependence.confirm</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Confirm">  
+                    <group colspan="4" col="6">
+                    	<button  icon="gtk-cancel" special="cancel" string="Cancel"/>
+                    	<button  icon="gtk-ok" name="confirm" string="Confirm" type="object"/>
+                   </group>
+               </form>
+            </field>
+  		</record>
+
+        <record id="df_action_magnetic_card_transfer_dependence_confirm_form" model="ir.actions.act_window">
+            <field name="name">Confirm</field>
+            <field name="res_model">df.magnetic.card.transfer.dependence.confirm</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+           <field name="view_id" ref="df_magnetic_card_load_transfer_dependence_form_view"/>
+           <field name="target">new</field>
+        </record>
+
+        <act_window id="df_action_magnetic_card_transfer_dependence_confirm_values"
+    		key2="client_action_multi" name="Confirm"
+    		res_model="df.magnetic.card.transfer.dependence.confirm" src_model="df.magnetic.card.transfer.dependence"
+    		view_mode="form" target="new" view_type="form"/>
+
+    </data>
+</openerp>

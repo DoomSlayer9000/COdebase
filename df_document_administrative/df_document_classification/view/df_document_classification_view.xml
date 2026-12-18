@@ -1,0 +1,333 @@
+<openerp>
+	<data>
+		
+		<!-- Search View -->
+		<record model="ir.ui.view" id="df_document_classification_search_view">
+			<field name="name">df.document.classification</field>
+			<field name="model">df.document.classification</field>			
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Documentary Fund">
+					<group colspan="4" col="10">
+						<field name="name" string="Name"/>
+						<field name="parent_id" string="Parent Element"/>
+
+					</group>
+					<newline/>
+					<group expand="0" string="Group By...">
+						<filter string="Parent Element" icon="STOCK_DIRECTORY" domain="[('parent_id','!=', False)]" context="{'group_by':'parent_id'}"
+							help="Group by Parent Element" />
+					</group>
+				</search>
+			</field>
+		</record>
+
+
+		<!--Vista formulario del cuadro de clasificacion -->
+		<record model="ir.ui.view" id="df_document_classification_form_view1">
+			<field name="name">df.document.classification.form.view</field>
+			<field name="model">df.document.classification</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Classification Box Element">
+					<field name="name" string="Name" />		
+					<notebook colspan="4">
+						<page string="General Information">	
+							<group col="2" colspan="2">
+								<field name="code" string="Code" invisible="context.get('is_my_fund', False)" />
+								<field name="parent_id" string="Parent Element"
+								       on_change="on_change_parent(parent_id,context)"
+								       options='{"nocreate": "this.view.dataset.context.is_my_fund"}'
+
+								       domain="[('classification_type','in',('1','2','3','4','5','6'))]"
+								       attrs="{'required':[('classification_type','!=', 1),('parent_id','=', False)],'invisible':[('classification_type','=', 1),('parent_id','=', False)]}"
+									/>
+							</group>
+							<group col="2" colspan="2">
+		
+								<field name="volu_support" string="Volume Support" invisible="context.get('is_my_fund', False)"/>
+<field name="classification_type" 
+								    string="Description level" invisible="context.get('is_my_fund', False)" 
+								    attrs="{'readonly':['|',('classification_type','=', 1),('parent_id','=', False)],'invisible':[('classification_type','=', 1),('classification_type','=', 0)]}" 
+								    options='{"modifiers": {"1": [["parent_classification_type", "in", ["0","1","2","3","4","5","6"]]], "2": [["parent_classification_type", "in", ["0","2","3","4","5","6"]]], "3": [["parent_classification_type", "in", ["0","3","4","5","6"]]], "4": [["parent_classification_type", "in", ["0","1","2","4","5","6"]]], "5": [["parent_classification_type", "in", ["0","2","5","6"]]], "6": [["parent_classification_type", "in", ["0","1","2","3","4"]]], "0": [["parent_classification_type", "in", ["0","1","2","3","4","5","6"]]]}}'/>
+<field name="parent_classification_type" invisible="1"/>
+
+							</group>
+						</page>
+						<page string="Share with ...">
+							<field nolabel="1" name="document_users_access_ids"
+								on_change="onchange_users_ids(document_users_access_ids,context)" string="Users" colspan="4">
+								<form string="Users Access" col="4">
+									<field name="create_rule_id" string="Create" select="1" colspan="2" on_change="onchecked_create(create_rule_id,context)" />
+									<field name="write_rule_id" string="Write" select="1" colspan="2" on_change="onchecked_write(write_rule_id,context)"/>
+									<field name="unlink_rule_id" string="Unlink" select="1" colspan="2" on_change="onchecked_unlink(unlink_rule_id,context)"/>
+									<field name="read_rule_id" string="Read" select="1" colspan="2" on_change="onchecked_read(read_rule_id,context)"/>
+									<field name="res_users_id" string="Users" select="1" colspan="2"
+										domain="[('id','not in', eval(str(parent.user_ids)))]" />
+								</form>	
+								
+							</field>
+							<field name="user_ids" invisible="1"/>	
+							<!--<field nolabel="1" name="group_ids" string="Users Groups" colspan="4"/>-->							
+						</page>	
+						<page string="Relations">
+							<label string="Assosiate Model or Models at the Classification Box Element." colspan="4"/>
+							<field nolabel="1" name="ir_model_ids" string="Models" colspan="4"/>
+						</page>		
+					</notebook>							
+				</form>
+			</field>
+		</record>
+		
+		<record model="ir.ui.view" id="df_document_classification_tree_view1">
+			<field name="name">df.document.classification.tree.view</field>
+			<field name="model">df.document.classification</field>
+			<field name="type">tree</field>
+			<field name="field_parent">child_ids</field>
+			<field name="arch" type="xml">
+				<tree string="Clasification Box Elements" >
+					<field name="name" string="Name"/>					
+					<field name="parent_id" string="Parent Element"/>
+				</tree>
+			</field>
+		</record>
+		
+		<record model="ir.actions.act_window" id="df_action_document_classification_tree">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.document.classification</field>
+			<field name="view_type">tree</field>
+			<field name="view_id" ref="df_document_classification_tree_view1" />
+			<field name="search_view_id" ref="df_document_classification_search_view"/>
+			<field name="domain">[('parent_id','=', False),'|',('classification_type', '!=', '0'),('classification_type', '=', False)]</field>
+			<field name="context">{"is_my_fund": False}</field>
+		</record>
+					
+		<record model="ir.actions.act_window" id="df_action_document_classification_list">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.document.classification</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="search_view_id" ref="df_document_classification_search_view"/>
+			<field name="view_id" ref="df_document_classification_form_view1" />
+			<field name="domain">[('id','!=',0),'|',('classification_type', '!=', '0'),('classification_type', '=', False)]</field>
+			<field name="context">{"is_my_fund": False}</field>			
+		</record>
+		
+		<record id="df_action_document_classification_tree2_view1" model="ir.actions.act_window.view">
+            <field eval="1" name="sequence"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_document_classification_tree_view1"/>
+            <field name="act_window_id" ref="df_action_document_classification_list"/>
+        </record>
+        
+        <record id="df_action_document_classification_tree2_view2" model="ir.actions.act_window.view">
+            <field eval="2" name="sequence"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="df_document_classification_form_view1"/>
+            <field name="act_window_id" ref="df_action_document_classification_list"/>
+        </record>
+		
+		
+		
+		<record model="ir.ui.view" id="df_document_dossier_form_view2">
+			<field name="name">df.document.classification.form.view</field>
+			<field name="model">df.document.classification</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Administrative Dossier" options='{"editable":false}'>
+					<field name="name" string="Name" />		
+					<notebook colspan="4">
+						<page string="General Information">	
+							<group col="2" colspan="2">
+								<field name="code" string="Code" invisible="context.get('is_my_fund', False)" />
+								<field name="parent_id" string="Parent Element" 
+									options='{"nocreate": "this.view.dataset.context.is_my_fund"}'
+									domain="[('classification_type','in',('0','5','6'))]"
+									required="1"
+									/>
+							</group>
+							<group col="2" colspan="2">
+		
+								<field name="volu_support" string="Volume Support" invisible="context.get('is_my_fund', False)"/>
+								<field name="classification_type"
+								        string="Description level"  invisible="context.get('is_my_fund', False)"
+									attrs="{'readonly':['|',('classification_type','=', 1),('parent_id','=', False)],'invisible':[('classification_type','=', 1),('classification_type','=', 0)]}"/>
+								
+							</group>
+						</page>
+						<page string="Share with ..." invisible="context.get('is_my_fund', False)">
+							<field nolabel="1" name="document_users_access_ids"
+								on_change="onchange_users_ids(document_users_access_ids,context)" string="Users" colspan="4">
+								<form string="Users Access" col="4">
+									<field name="create_rule_id" string="Create" select="1" colspan="2" on_change="onchecked_create(create_rule_id,context)" />
+									<field name="write_rule_id" string="Write" select="1" colspan="2" on_change="onchecked_write(write_rule_id,context)"/>
+									<field name="unlink_rule_id" string="Unlink" select="1" colspan="2" on_change="onchecked_unlink(unlink_rule_id,context)"/>
+									<field name="read_rule_id" string="Read" select="1" colspan="2" on_change="onchecked_read(read_rule_id,context)"/>
+									<field name="res_users_id" string="Users" select="1" colspan="2"
+										domain="[('id','not in', eval(str(parent.user_ids)))]" />
+								</form>	
+								
+							</field>
+							<field name="user_ids" invisible="1"/>	
+							<!--<field nolabel="1" name="group_ids" string="Users Groups" colspan="4"/>-->							
+						</page>	
+						<page string="Relations" invisible="1">
+							<label string="Assosiate Model or Models at the Classification Box Element." colspan="4"/>
+							<field nolabel="1" name="ir_model_ids" string="Models" options='{"nocreate": true}' colspan="4"/>
+						</page>		
+					</notebook>							
+				</form>
+			</field>
+		</record>
+
+		<!-- Vista Arbol del cuadro de clasificacion-->
+
+		<!--
+		<record model="ir.ui.view" id="df_document_classification_tree_view3">
+			<field name="name">df.document.classification.tree.view</field>
+			<field name="model">df.document.classification</field>
+			<field name="type">tree</field>
+			<field name="field_parent">child_ids</field>
+			<field name="arch" type="xml">
+				<tree string="Administratives Dossiers" options='{"modifiers": { "isClarkGable": [["classification_type","in",["0","2","3","4","5","6"]]], "deletable": [["classification_type","in",["0","2","3","4","5","6"]]]}}'>
+					<field name="name" string="Name"/>
+					<field name="parent_id" string="Parent Element" />
+					<field name="classification_type" string="Description level"/>
+				</tree>
+			</field>
+		</record>
+		-->
+		<record model="ir.ui.view" id="df_document_classification_tree_view3">
+			<field name="name">df.document.classification.tree.view</field>
+			<field name="model">df.document.classification</field>
+			<field name="type">tree</field>
+			<field name="field_parent">child_ids</field>
+			<field name="arch" type="xml">
+				<tree string="Administratives Dossiers" options='{"modifiers": { "selectable": [["classification_type","in",["0","2","3","4","5","6"]]], "isClarkGable": [["classification_type","in",["0","2","3","4","5","6"]]], "deletable": [["classification_type","in",["0","2","3","4","5","6"]]]}}'>
+					<field name="name" string="Name"/>
+					<field name="parent_id" string="Parent Element" />
+					<field name="classification_type" string="Description level"/>
+				</tree>
+			</field>
+		</record>		
+		
+
+		<record model="ir.actions.act_window" id="df_action_document_classification_tree1">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.document.classification</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_document_classification_tree_view3" />			
+			<field name="search_view_id" ref="df_document_classification_search_view"/>
+			<field name="context">{"is_my_fund": True}</field>			
+		</record>
+		
+		<record id="df_action_document_classification_tree1_view1" model="ir.actions.act_window.view">
+            <field eval="1" name="sequence"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_document_classification_tree_view3"/>
+            <field name="act_window_id" ref="df_action_document_classification_tree1"/>
+        </record>
+        
+        <record id="df_action_document_classification_tree1_view2" model="ir.actions.act_window.view">
+            <field eval="2" name="sequence"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="df_document_dossier_form_view2"/>
+            <field name="act_window_id" ref="df_action_document_classification_tree1"/>
+        </record>
+		
+		<!--
+			Action para el cuadro de clasificacion que es llamada desde el menu
+			Configuracion/Cuadro de Clasificacion
+			-->
+		
+		
+		<!-- value del arbol de cuadro de clasificacion para llamar a la action 
+			del document directory cuando se da click en un elemento del arbol 
+			del cuadro de clasificacion -->
+		<record model="ir.values" id="df_action_document_classification_form_values">
+			<field name="key2" eval="'tree_but_open'" />
+			<field name="model" eval="'df.document.classification'" />
+			<field name="name">Browse Files</field>
+		</record>	
+				
+		<!--Vista formulario de la tabla de retencion documental -->
+		<record model="ir.ui.view" id="df_document_retention_form_view">
+			<field name="name">df.document.retention.form.view</field>
+			<field name="model">df.document.retention</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="">
+					<group col="4" colspan="4">
+						<field name="time_cf" colspan="4" required="True" string="Time Central File" />
+						<newline/>											
+						<field name="time_gf" colspan="2" required="True" string="Time Gestion File"/>
+						<field name="value" colspan="2" string="Value" required="True"/>
+					</group>
+					<group col="4" colspan="4">
+						<separator string="Observation" />
+						<field nolabel="1" name="observation" colspan="4"/>		
+					</group>			
+				</form>
+			</field>
+		</record>
+
+		<!-- Vista Arbol de retencion documental-->
+		<record model="ir.ui.view" id="df_document_retention_tree_view">
+			<field name="name">df.document.retention.tree.view</field>
+			<field name="model">df.document.retention</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Document Retention Table" options='{"deletable": false, "addable": null}'>
+					<field name="classification_name" />
+					<field name="value" />
+					<field name="time_gf" />
+					<field name="time_cf" />
+					<field name="observation" />
+				</tree>
+			</field>
+		</record>
+		<!--
+			Action que llama a la vista de lista de la tabla de retencion
+			-->
+		<record model="ir.actions.act_window" id="df_action_document_retention_form">
+			<field name="name">TRD</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.document.retention</field>
+			<field name="view_type">form</field>
+			<field name="view_id" ref="df_document_retention_tree_view" />
+			<field name="view_mode">tree,form</field>
+			<field name="domain">['|',('classification_type','=',
+				'5'),('classification_type','=', '6')]</field>
+		</record>
+		<!-- Form View -->
+		<record model="ir.ui.view" id="df_document_backup_form_view">
+			<field name="name">df.document.backup.form.view</field>
+			<field name="model">df.document.backup</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Backup Document">
+					<separator string="Output Folder" colspan="4" />
+					<field name="filename" colspan="4" width="250" />
+					<separator colspan="4" />
+					<group col="4" colspan="4">
+						<label string="" colspan="2" />
+						<button string="Cancel" special="cancel" icon="gtk-cancel" />
+						<button string="Backup" name="onbackup" type="object" icon="gtk-ok" />
+					</group>
+				</form>
+			</field>
+		</record>
+
+		<!-- Action -->
+		<record model="ir.actions.act_window" id="df_action_document_backup_form">
+			<field name="name">Backup Documents</field>
+			<field name="res_model">df.document.backup</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="target">new</field>
+		</record>
+		
+	</data>
+</openerp>
+

@@ -1,0 +1,2227 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_payroll_config
+#	* df_payroll_account
+#	* hr_payroll
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2013-05-07 18:08+0000\n"
+"PO-Revision-Date: 2013-05-27 14:46-0500\n"
+"Last-Translator: Bedael Fernández Martínez <bfernandez@grm.desoft.cu>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+
+#. module: df_payroll_config
+#: code:addons/df_payroll_config/df_payroll_report_config.py:198
+#: constraint:hr.payroll.report.config:0
+#, python-format
+msgid "The top margin must be greater than 0 or equal (ex. 0,1,2,3,4...)."
+msgstr "El margen superior debe ser mayor o igual que cero (ej. 0,1,2,3,4...)."
+
+#. module: hr_payroll
+#: selection:hr.contract,schedule_pay:0
+msgid "Monthly"
+msgstr "Monthly"
+
+#. modules: df_payroll_config, hr_payroll
+#: code:addons/df_payroll_config/df_payroll_config.py:52
+#: code:addons/df_payroll_config/df_payroll_config.py:222
+#: code:addons/df_payroll_config/df_payroll_holidays.py:61
+#: code:addons/df_payroll_config/df_payroll_report_config.py:186
+#: code:addons/df_payroll_config/df_payroll_subtotal.py:85
+#: constraint:hr.payroll:0
+#: constraint:hr.payroll.holidays.compute:0
+#: constraint:hr.payroll.report.config:0
+#: constraint:hr.payroll.structure:0
+#: constraint:hr.payroll.subtotal.type:0
+#, python-format
+msgid "The reference must be unique."
+msgstr "La referencia debe ser única."
+
+#. module: hr_payroll
+#: field:hr.payroll.structure,parent_id:0
+#: field:hr.salary.rule.category,parent_id:0
+msgid "Parent"
+msgstr "Padre"
+
+#. module: df_payroll_config
+#: help:hr.salary.rule,appears_on_history:0
+msgid "Used for save the rule on history."
+msgstr "Campo usado para guardar la regla salarial en el historial."
+
+#. modules: df_payroll_account, hr_payroll
+#: model:ir.model,name:df_payroll_account.model_hr_payslip_run
+#: field:hr.payslip,payslip_run_id:0
+#: model:ir.model,name:hr_payroll.model_hr_payslip_run
+msgid "Payslip Batches"
+msgstr "Ciclos de pago"
+
+#. module: df_payroll_account
+#: field:hr.contract,journal_id:0
+msgid "Salary Journal"
+msgstr "Diario de Salario"
+
+#. module: df_payroll_config
+#: view:hr.payroll.holidays.compute:0
+msgid "Holidays upgrade compute definition"
+msgstr "Definición del cálculo para actualizar vacaciones"
+
+#. module: df_payroll_config
+#: model:ir.model,name:df_payroll_config.model_hr_payroll_subtotal_data
+msgid "Subtotal data"
+msgstr "Datos del subtotal"
+
+#. module: df_payroll_config
+#: field:hr.salary.rule,appears_on_history:0
+msgid "Appears on History"
+msgstr "Aparece en el histórico"
+
+#. module: hr_payroll
+#: constraint:hr.payslip:0
+msgid "Payslip 'Date From' must be before 'Date To'."
+msgstr "Fecha de inicio del slip de pago debe ser anterior a la de fin."
+
+#. module: df_payroll_config
+#: field:hr.payroll.subtotal.data,subtotal_value:0
+msgid "Subtotal value"
+msgstr "Valor del subtotal"
+
+#. module: hr_payroll
+#: report:contribution.register.lines:0
+#: field:hr.payslip.input,amount:0
+#: field:hr.payslip.line,amount:0
+#: report:paylip.details:0
+#: report:payslip:0
+msgid "Amount"
+msgstr "Importe"
+
+#. module: df_payroll_config
+#: help:hr.payroll.subtotal.type,rule_id:0
+msgid "Rule to compute."
+msgstr "Regla a calcular."
+
+#. module: df_payroll_config
+#: field:hr.payroll.validation,rule_two:0
+#: field:hr.payroll.report.filter,rule_two:0
+msgid "Second rule"
+msgstr "Segunda regla"
+
+#. modules: df_payroll_config, hr_payroll
+#: field:hr.payroll,code:0
+#: field:hr.payroll.holidays.compute,code:0
+#: field:hr.payroll.report.config,service_name:0
+#: field:hr.payroll.subtotal.type,code:0
+#: field:hr.payroll.structure,code:0
+#: field:hr.payslip,number:0
+#: field:hr.payslip.worked_days,code:0
+#: report:paylip.details:0
+#: report:payslip:0
+msgid "Reference"
+msgstr "Referencia"
+
+#. module: hr_payroll
+#: view:hr.payslip:0
+#: view:hr.payslip.line:0
+#: view:hr.salary.rule:0
+msgid "Group By..."
+msgstr "Agrupar por..."
+
+#. module: hr_payroll
+#: constraint:hr.employee:0
+msgid "Select one profession as base"
+msgstr "Seleccione una profesión como base"
+
+#. module: df_payroll_account
+#: field:hr.contract,analytic_account_id:0
+msgid "Analytic Account"
+msgstr "Cuenta Analítica"
+
+#. modules: df_payroll_config, df_payroll_account, hr_payroll
+#: constraint:hr.salary.rule:0
+#: code:addons/df_payroll_config/df_payroll_config.py:139
+#, python-format
+msgid "The Salary Rules code just admit letter, number and underscore."
+msgstr "El código de la regla salarial solo admite letras, números y guión bajo."
+
+#. module: df_payroll_config
+#: help:hr.payroll.report.config,service_name:0
+#: code:addons/df_payroll_config/df_payroll_config.py:224
+#: code:addons/df_payroll_config/df_payroll_holidays.py:63
+#: code:addons/df_payroll_config/df_payroll_report_config.py:188
+#: code:addons/df_payroll_config/df_payroll_subtotal.py:87
+#: constraint:hr.payroll:0
+#: constraint:hr.payroll.holidays.compute:0
+#: constraint:hr.payroll.report.config:0
+#: constraint:hr.payroll.subtotal.type:0
+#, python-format
+msgid "The reference just admit letters, numbers and underscore."
+msgstr "La referencia solo admite letras, números y guión bajo."
+
+#. module: hr_payroll
+#: view:hr.salary.rule:0
+msgid "Search Salary Rule"
+msgstr "Buscar Regla salarial"
+
+#. module: hr_payroll
+#: selection:hr.payslip,state:0
+msgid "Rejected"
+msgstr "Rechazado"
+
+#. module: hr_payroll
+#: view:hr.payslip:0
+msgid "Other Information"
+msgstr "Otra información"
+
+#. module: hr_payroll
+#: help:hr.payslip.line,active:0
+#: help:hr.salary.rule,active:0
+msgid "If the active field is set to false, it will allow you to hide the salary rule without removing it."
+msgstr "Si el campo Activo no está marcado, se permite ocultar la regla salarial sin eliminarla."
+
+#. module: hr_payroll
+#: constraint:hr.employee:0
+msgid "The employee's code and otherid must equals"
+msgstr "El código del empleado y su solapín deben ser iguales!"
+
+#. module: df_payroll_config
+#: model:ir.ui.menu,name:df_payroll_config.menu_df_payroll_payroll_view
+msgid "Payrolls definitions"
+msgstr "Definiciones de nóminas"
+
+#. module: hr_payroll
+#: field:hr.payslip.line,condition_range_min:0
+#: field:hr.salary.rule,condition_range_min:0
+msgid "Minimum Range"
+msgstr "Rango mínimo"
+
+#. module: hr_payroll
+#: field:hr.payslip.line,child_ids:0
+#: field:hr.salary.rule,child_ids:0
+msgid "Child Salary Rule"
+msgstr "Regla salarial hija"
+
+#. module: df_payroll_config
+#: field:hr.payroll.validation,rule_one:0
+#: field:hr.payroll.report.filter,rule_one:0
+msgid "First rule"
+msgstr "Primera regla"
+
+#. module: hr_payroll
+#: model:ir.actions.act_window,name:hr_payroll.act_payslip_lines
+msgid "Payslip Computation Details"
+msgstr "Detalles del cálculo del slip de pago"
+
+#. module: df_payroll_config
+#: field:hr.payroll.report.config,rml_header1:0
+msgid "Report Header"
+msgstr "Encabezado del reporte"
+
+#. module: df_payroll_config
+#: code:addons/df_payroll_config/df_payroll_report_config.py:200
+#: constraint:hr.payroll.report.config:0
+#, python-format
+msgid "The bottom margin must be greater than 0 or equal (ex. 0,1,2,3,4...)."
+msgstr "El margen inferior debe ser mayor o igual que cero (ej. 0,1,2,3,4...)."
+
+#. module: df_payroll_config
+#: help:hr.payroll.holidays.compute,is_for_days:0
+msgid "If true, the rule affects days else amount."
+msgstr "Si es verdadero, la regla afecta los días, si no, afecta el monto."
+
+#. module: hr_payroll
+#: view:hr.payslip.line:0
+#: field:hr.payslip.line,amount_select:0
+#: field:hr.salary.rule,amount_select:0
+msgid "Amount Type"
+msgstr "Tipo de importe"
+
+#. module: hr_payroll
+#: field:hr.payslip.line,category_id:0
+#: view:hr.salary.rule:0
+#: field:hr.salary.rule,category_id:0
+msgid "Category"
+msgstr "Categoría"
+
+#. module: hr_payroll
+#: view:hr.payslip:0
+msgid "Done Slip"
+msgstr "Slip creado"
+
+#. module: df_payroll_account
+#: constraint:account.move:0
+msgid "You can not create more than one move per period on centralized journal"
+msgstr "No se puede crear más de un movimiento por período en un diario centralizado."
+
+#. module: df_payroll_config
+#: field:hr.payroll.report.config,top_margin:0
+msgid "Top"
+msgstr "Arriba"
+
+#. module: df_payroll_config
+#: view:hr.payroll.report.config:0
+msgid "RML Header/Footer"
+msgstr "Encabezado/Pie RML"
+
+#. module: hr_payroll
+#: report:contribution.register.lines:0
+#: field:hr.payslip,date_from:0
+#: field:hr.payslip.run,date_start:0
+#: report:paylip.details:0
+#: report:payslip:0
+#: field:payslip.lines.contribution.register,date_from:0
+msgid "Date From"
+msgstr "Desde"
+
+#. module: hr_payroll
+#: report:paylip.details:0
+msgid "Payslip Lines by Contribution Register:"
+msgstr "Líneas de nómina por registro de contribución:"
+
+#. module: hr_payroll
+#: view:hr.salary.rule:0
+msgid "Conditions"
+msgstr "Condiciones"
+
+#. module: hr_payroll
+#: field:hr.payslip.line,amount_percentage:0
+#: selection:hr.payslip.line,amount_select:0
+#: field:hr.salary.rule,amount_percentage:0
+#: selection:hr.salary.rule,amount_select:0
+msgid "Percentage (%)"
+msgstr "Porcentaje (%)"
+
+#. module: hr_payroll
+#: view:hr.payslip:0
+msgid "Worked Day"
+msgstr "Días trabajados"
+
+#. module: hr_payroll
+#: view:hr.payroll.structure:0
+msgid "Employee Function"
+msgstr "Función del empleado"
+
+#. module: df_payroll_config
+#: view:hr.payroll.report.config:0
+msgid "Paper format"
+msgstr "Formato de la hoja"
+
+#. module: hr_payroll
+#: constraint:hr.payslip.input:0
+msgid "The start date of the period must be less than the end date or end date of the period must be less than today."
+msgstr "La fecha de inicio del período debe ser menor que la fecha de fin o la fecha de fin del período debe ser menor que la fecha actual."
+
+#. module: hr_payroll
+#: sql_constraint:hr.employee:0
+msgid "The Id number must be unique!"
+msgstr "El número de identificación debe ser único!"
+
+#. module: hr_payroll
+#: model:ir.actions.report.xml,name:hr_payroll.payslip_details_report
+msgid "PaySlip Details"
+msgstr "Detalles de los slips de pago"
+
+#. module: hr_payroll
+#: constraint:hr.employee:0
+msgid "Error ! You cannot create recursive Hierarchy of Employees."
+msgstr "¡Error! No se puede crear una jerarquía recursiva de empleados."
+
+#. module: df_payroll_config
+#: view:hr.payroll.report.config:0
+msgid "Corporate Header/Footer"
+msgstr "Encabezado/Pie corporativo"
+
+#. module: hr_payroll
+#: view:hr.payslip:0
+#: selection:hr.payslip,state:0
+#: view:hr.payslip.run:0
+msgid "Done"
+msgstr "Hecho"
+
+#. module: hr_payroll
+#: code:addons/hr_payroll/wizard/hr_payroll_payslips_by_employees.py:52
+#, python-format
+msgid "You must select employee(s) to generate payslip(s)"
+msgstr "Se deben seleccionar los empleados para generar los slips de pago."
+
+#. module: hr_payroll
+#: code:addons/hr_payroll/hr_payroll.py:861
+#, python-format
+msgid "Wrong quantity defined for salary rule %s (%s)"
+msgstr "Error en cantidad definida para la regla salarial %s (%s)."
+
+#. module: hr_payroll
+#: report:paylip.details:0
+#: report:payslip:0
+msgid "Authorized Signature"
+msgstr "Firma autorizada"
+
+#. module: hr_payroll
+#: field:hr.payslip.line,salary_rule_id:0
+msgid "Rule"
+msgstr "Regla"
+
+#. module: df_payroll_account
+#: field:hr.salary.rule,account_debit:0
+msgid "Debit Account"
+msgstr "Débito a cuenta"
+
+#. module: df_payroll_config
+#: field:hr.payroll.subtotal.type,payment_count:0
+msgid "Last payment count"
+msgstr "Cantidad de últimos pagos"
+
+#. module: hr_payroll
+#: field:hr.rule.input,input_id:0
+#: model:ir.model,name:hr_payroll.model_hr_rule_input
+msgid "Salary Rule Input"
+msgstr "Entrada de la regla salarial"
+
+#. module: df_payroll_config
+#: view:hr.payroll.report.config:0
+msgid "Header/Footer"
+msgstr "Encabezado/Pie"
+
+#. module: hr_payroll
+#: field:hr.payslip.line,quantity:0
+#: field:hr.salary.rule,quantity:0
+msgid "Quantity"
+msgstr "Cantidad"
+
+#. module: df_payroll_config
+#: field:hr.payroll.subtotal.data,descriptor_id:0
+msgid "Descriptor code"
+msgstr "Código descriptor"
+
+#. module: df_payroll_config
+#: field:hr.payroll.report.config,height:0
+msgid "Height"
+msgstr "Altura"
+
+#. module: hr_payroll
+#: help:hr.payslip,struct_id:0
+msgid "Defines the rules that have to be applied to this payslip, accordingly to the contract chosen. If you let empty the field contract, this field isn't mandatory anymore and thus the rules applied will be all the rules set on the structure of all contracts of the employee valid for the chosen period"
+msgstr "Define las reglas que serán aplicadas a este slip de pago, de acuerdo al contrato seleccionado."
+
+#. module: hr_payroll
+#: field:hr.payroll.structure,children_ids:0
+#: field:hr.salary.rule.category,children_ids:0
+msgid "Children"
+msgstr "Children"
+
+#. module: hr_payroll
+#: help:hr.payslip,credit_note:0
+msgid "Indicates this payslip has a refund of another"
+msgstr "Indica que este slip de pago tiene un reembolso de otro."
+
+#. module: hr_payroll
+#: constraint:hr.employee:0
+msgid "The employee's birthday must be less than today"
+msgstr "La fecha de nacimiento del empleado debe ser menor a la del día de hoy"
+
+#. module: hr_payroll
+#: sql_constraint:hr.employee:0
+msgid "The otherid must be unique!"
+msgstr "El número de solapín debe ser único!"
+
+#. module: df_payroll_config
+#: code:addons/df_payroll_config/df_payroll_report_config.py:192
+#: constraint:hr.payroll.report.config:0
+#, python-format
+msgid "The height must be greater than 0 (ex. 1,2,3,4...)."
+msgstr "La altura debe ser mayor que cero (ej. 1,2,3,4...)."
+
+#. modules: df_payroll_config, hr_payroll
+#: model:ir.actions.act_window,help:df_payroll_config.action_contribution_register_form_inherit_ebb
+#: model:ir.actions.act_window,help:hr_payroll.action_contribution_register_form
+msgid "A contribution register is a third party involved in the salary payment of the employees. It can be the social security, the estate or anyone that collect or inject money on payslips."
+msgstr "Esto se refiere a un tercero que está involucrado en el pago del salario del empleado."
+
+#. module: df_payroll_account
+#: field:hr.payslip.run,journal_id:0
+msgid "Expense Journal"
+msgstr "Diario"
+
+#. module: df_payroll_config
+#: field:hr.payroll.report.config,page_format:0
+msgid "Format"
+msgstr "Formato"
+
+#. modules: df_payroll_config, hr_payroll
+#: model:ir.ui.menu,name:df_payroll_config.menu_action_hr_contribution_register_form_df
+#: view:hr.contribution.register:0
+#: model:ir.actions.act_window,name:hr_payroll.action_contribution_register_form
+msgid "Contribution Registers"
+msgstr "Registros de contribución"
+
+#. modules: df_payroll_config, df_payroll_account, hr_payroll
+#: constraint:hr.salary.rule:0
+#: code:addons/df_payroll_config/df_payroll_config.py:143
+#, python-format
+msgid "The fixed amount must be greater than 0 (Ex. 0,1,2...)."
+msgstr "El valor fijo deber ser mayor que cero (Ej. 0,1,2...)."
+
+#. module: df_payroll_config
+#: view:hr.payroll.validation:0
+msgid "Compute validation"
+msgstr "Validación de cálculo"
+
+#. module: df_payroll_config
+#: view:hr.salary.rule.category:0
+msgid "Salary Category"
+msgstr "Categoría salarial"
+
+#. module: hr_payroll
+#: field:hr.payslip.line,amount_fix:0
+#: selection:hr.payslip.line,amount_select:0
+#: field:hr.salary.rule,amount_fix:0
+#: selection:hr.salary.rule,amount_select:0
+msgid "Fixed Amount"
+msgstr "Importe fijo"
+
+#. module: hr_payroll
+#: help:hr.payslip.line,sequence:0
+#: help:hr.salary.rule,sequence:0
+msgid "Use to arrange calculation sequence"
+msgstr "Se utiliza para organizar la secuencia de cálculo."
+
+#. module: df_payroll_config
+#: view:hr.payroll.deduction.type:0
+#: model:ir.ui.menu,name:df_payroll_config.menu_df_payroll_deduction_type_view
+msgid "Deduction types"
+msgstr "Tipos de retención"
+
+#. module: hr_payroll
+#: model:ir.actions.act_window,name:hr_payroll.action_hr_salary_rule_category_tree_view
+msgid "Salary Rule Categories Hierarchy"
+msgstr "Salary Rule Categories Hierarchy"
+
+#. module: hr_payroll
+#: help:hr.payslip.line,appears_on_payslip:0
+#: help:hr.salary.rule,appears_on_payslip:0
+msgid "Used for the display of rule on payslip"
+msgstr "Usado para mostrar la regla en el slip de pago."
+
+#. module: hr_payroll
+#: view:hr.payslip.line:0
+msgid "Search Payslip Lines"
+msgstr "Buscar líneas del slip de pago"
+
+#. module: df_payroll_config
+#: model:ir.ui.menu,name:df_payroll_config.menu_df_payroll_holidays_view
+msgid "Holidays upgrade"
+msgstr "Actualización de vacaciones"
+
+#. module: hr_payroll
+#: view:hr.payslip.employees:0
+msgid "This wizard will generate payslips for all selected employee(s) based on the dates and credit note specified on Payslips Run."
+msgstr "Este asistente generará los slips de pago para todos los empleados seleccionados."
+
+#. module: hr_payroll
+#: report:paylip.details:0
+#: report:payslip:0
+msgid ")"
+msgstr ")"
+
+#. module: hr_payroll
+#: selection:hr.payslip.line,condition_select:0
+#: selection:hr.salary.rule,condition_select:0
+msgid "Always True"
+msgstr "Siempre verdadero"
+
+#. module: df_payroll_config
+#: selection:hr.payroll.validation,operator:0
+msgid "<"
+msgstr "<"
+
+#. module: df_payroll_config
+#: field:hr.payroll.report.config,bottom_margin:0
+msgid "Bottom"
+msgstr "Inferior"
+
+#. module: df_payroll_config
+#: help:hr.payroll.subtotal.type,field_name:0
+msgid "Descriptor for subtotal's grouping method."
+msgstr "Descriptor a utilizar para el agrupamiento."
+
+#. modules: df_payroll_config, df_payroll_account, hr_payroll
+#: constraint:hr.salary.rule:0
+#: code:addons/df_payroll_config/df_payroll_config.py:141
+#, python-format
+msgid "The Salary Rules code must be unique."
+msgstr "El código de la regla salarial debe ser único."
+
+#. module: hr_payroll
+#: field:hr.payslip.line,input_ids:0
+#: view:hr.salary.rule:0
+#: field:hr.salary.rule,input_ids:0
+msgid "Inputs"
+msgstr "Inputs"
+
+#. module: df_payroll_config
+#: field:hr.payroll.subtotal.type,payroll_source_id:0
+msgid "Payroll source"
+msgstr "Nómina fuente"
+
+#. module: hr_payroll
+#: report:paylip.details:0
+#: report:payslip:0
+msgid ","
+msgstr ","
+
+#. module: hr_payroll
+#: field:hr.payslip.input,payslip_id:0
+#: field:hr.payslip.line,slip_id:0
+#: field:hr.payslip.worked_days,payslip_id:0
+#: model:ir.model,name:hr_payroll.model_hr_payslip
+#: report:payslip:0
+msgid "Pay Slip"
+msgstr "Nómina"
+
+#. modules: df_payroll_account, hr_payroll
+#: constraint:hr.contract:0
+msgid "The contract has not a salary group set"
+msgstr "El contrato no tiene un grupo salarial asignado, chequee el puesto de Trabajo!"
+
+#. module: hr_payroll
+#: constraint:hr.employee:0
+msgid "The employee's age is incorrect"
+msgstr "La edad del empleado está incorrecta"
+
+#. module: hr_payroll
+#: view:hr.payslip:0
+#: view:hr.salary.rule:0
+msgid "Input Data"
+msgstr "Datos de entrada"
+
+#. module: hr_payroll
+#: help:hr.payslip.line,amount_select:0
+#: help:hr.salary.rule,amount_select:0
+msgid "The computation method for the rule amount."
+msgstr "Método de cálculo para el monto de la regla."
+
+#. module: hr_payroll
+#: report:paylip.details:0
+msgid "Details by Salary Rule Category:"
+msgstr "Detalles por categoría de regla salarial:"
+
+#. module: df_payroll_config
+#: constraint:hr.payroll.deductions:0
+msgid "'Available Amount' must be greater or equal than 0 (Example: 0,1.5,2,5,etc.)"
+msgstr "'Saldo pendiente' tiene que ser un número positivo (Ejemplo: 0,1.5,2,5,etc.)."
+
+#. module: hr_payroll
+#: help:hr.employee,total_wage:0
+msgid "Sum of all current contract's wage of employee."
+msgstr "Suma de todos los salarios del empleado."
+
+#. module: hr_payroll
+#: view:hr.payslip:0
+msgid "Total Working Days"
+msgstr "Total de días trabajados"
+
+#. module: hr_payroll
+#: selection:hr.contract,schedule_pay:0
+msgid "Weekly"
+msgstr "Semanal"
+
+#. modules: df_payroll_config, hr_payroll
+#: code:addons/df_payroll_config/df_payroll_config.py:48
+#: constraint:hr.payroll.structure:0
+#, python-format
+msgid "The name just admit letters, parenthesis and blanks."
+msgstr "El nombre solo admite letras, paréntesis y espacios en blanco."
+
+#. module: hr_payroll
+#: view:payslip.lines.contribution.register:0
+msgid "Print"
+msgstr "Imprimir"
+
+#. module: hr_payroll
+#: selection:hr.contract,schedule_pay:0
+msgid "Semi-annually"
+msgstr "Semi-annually"
+
+#. module: df_payroll_config
+#: model:ir.model,name:df_payroll_config.model_hr_payroll_deduction_type
+msgid "Deductions Type"
+msgstr "Tipos de retenciones"
+
+#. module: hr_payroll
+#: field:hr.payslip.line,rate:0
+msgid "Rate (%)"
+msgstr "Tasa (%)"
+
+#. module: hr_payroll
+#: field:hr.payslip.worked_days,number_of_days:0
+msgid "Number of Days"
+msgstr "Número de días"
+
+#. module: df_payroll_config
+#: model:ir.ui.menu,name:df_payroll_config.desoft_payroll_vouchers
+msgid "Payroll Vouchers"
+msgstr "Comprobantes de nóminas"
+
+#. module: hr_payroll
+#: model:ir.model,name:hr_payroll.model_payslip_lines_contribution_register
+msgid "PaySlip Lines by Contribution Registers"
+msgstr "Líneas de slips de pago por Registro de contribución"
+
+#. module: df_payroll_config
+#: model:ir.model,name:df_payroll_config.model_hr_payroll_validation
+msgid "Calc Validation Definition"
+msgstr "Definición de validación de cálculo"
+
+#. module: hr_payroll
+#: help:hr.payslip.line,condition_range_max:0
+#: help:hr.salary.rule,condition_range_max:0
+msgid "The maximum amount, applied for this rule."
+msgstr "El monto máximo, aplicado a esta regla."
+
+#. module: df_payroll_config
+#: field:hr.payroll.report.config,rml_header:0
+msgid "RML Header"
+msgstr "Encabezado RML"
+
+#. module: df_payroll_config
+#: field:hr.payroll.report.config,rule_payroll_ids_char:0
+msgid "Filtered rules"
+msgstr "Reglas filtradas"
+
+#. module: hr_payroll
+#: view:hr.payslip:0
+msgid "PaySlip Batch"
+msgstr "Slip de pago"
+
+#. module: df_payroll_config
+#: view:hr.payroll:0
+#: view:hr.payroll.holidays.compute:0
+#: view:hr.payroll.structure:0
+#: field:hr.payroll.structure,rule_ids_names:0
+#: field:hr.payroll.holidays.compute,rule_ids_names:0
+msgid "Salary rules"
+msgstr "Reglas salariales"
+
+#. modules: df_payroll_config, hr_payroll
+#: model:ir.ui.menu,name:df_payroll_config.menu_hr_salary_rule_category_df
+#: view:hr.salary.rule.category:0
+#: model:ir.actions.act_window,name:hr_payroll.action_hr_salary_rule_category
+msgid "Salary Rule Categories"
+msgstr "Categorías de reglas salariales"
+
+#. modules: df_payroll_config, hr_payroll
+#: code:addons/df_payroll_config/df_payroll_config.py:54
+#: constraint:hr.payroll.structure:0
+#, python-format
+msgid "The reference just admit letters and underscore."
+msgstr "La referencia solo admite letras y guión bajo."
+
+#. modules: df_payroll_account, hr_payroll
+#: constraint:hr.contract:0
+msgid "The job is incorrect"
+msgstr "El puesto de Trabajo está incorrecto"
+
+#. module: df_payroll_config
+#: field:hr.payroll,currency_id:0
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: hr_payroll
+#: help:hr.payslip.worked_days,contract_id:0
+msgid "The contract for which applied this input"
+msgstr "El contrato para el cual se aplica esta entrada."
+
+#. module: hr_payroll
+#: view:hr.salary.rule:0
+msgid "Computation"
+msgstr "Cálculo"
+
+#. module: df_payroll_config
+#: view:hr.payroll:0
+msgid "Payroll definition"
+msgstr "Definición de nómina"
+
+#. module: df_payroll_config
+#: view:hr.payroll.report.config:0
+msgid "Page Styles"
+msgstr "Estilo de página"
+
+#. module: df_payroll_config
+#: field:hr.payroll.deduction.type,rule_id:0
+#: field:hr.payroll.report.config.salary.rule,rule_id:0
+#: field:hr.payroll.subtotal.data,rule_id:0
+#: field:hr.payroll.subtotal.type,rule_id:0
+#: view:hr.salary.rule:0
+msgid "Salary Rule"
+msgstr "Regla salarial"
+
+#. module: df_payroll_config
+#: selection:hr.payroll.report.config,orientation:0
+msgid "Landscape"
+msgstr "Horizontal"
+
+#. module: df_payroll_config
+#: selection:hr.payroll.validation,operator:0
+msgid ">="
+msgstr ">="
+
+#. module: df_payroll_config
+#: model:ir.model,name:df_payroll_config.model_hr_payroll_report_config
+msgid "Reports Definitions"
+msgstr "Definiciones de reportes"
+
+#. module: hr_payroll
+#: selection:hr.contract,schedule_pay:0
+msgid "Quarterly"
+msgstr "Quarterly"
+
+#. module: df_payroll_config
+#: code:addons/df_payroll_config/df_payroll_report_config.py:194
+#: constraint:hr.payroll.report.config:0
+#, python-format
+msgid "The left margin must be greater than 0 or equal (ex. 0,1,2,3,4...)."
+msgstr "El margen izquierdo debe ser mayor o igual que cero (ej. 0,1,2,3,4...)."
+
+#. module: hr_payroll
+#: view:hr.payslip:0
+msgid "Compute Sheet"
+msgstr "Calcular hoja"
+
+#. module: hr_payroll
+#: constraint:hr.employee:0
+msgid "The employee can't be his own director or tutor"
+msgstr "El empleado no puede ser su propio jefe o tutor"
+
+#. module: hr_payroll
+#: report:paylip.details:0
+#: report:payslip:0
+msgid "Designation"
+msgstr "Designación"
+
+#. module: hr_payroll
+#: view:hr.payslip:0
+msgid "Companies"
+msgstr "Compañías"
+
+#. modules: df_payroll_account, hr_payroll
+#: constraint:hr.contract:0
+msgid "Value incorrect for one of the following fields"
+msgstr "Valor incorrecto para uno de los siguientes campos"
+
+#. module: hr_payroll
+#: code:addons/hr_payroll/hr_payroll.py:895
+#, python-format
+msgid "Wrong python condition defined for salary rule %s (%s)"
+msgstr "Error en condición python definida para la regla salarial %s (%s)."
+
+#. module: df_payroll_config
+#: help:hr.payroll.subtotal.data,subtotal_value:0
+msgid "Subtotal value, applied for this rule."
+msgstr "Valor del subtotal, aplicado para esta regla."
+
+#. module: hr_payroll
+#: field:hr.payslip.line,condition_python:0
+#: field:hr.salary.rule,condition_python:0
+msgid "Python Condition"
+msgstr "Condición python"
+
+#. module: hr_payroll
+#: code:addons/hr_payroll/hr_payroll.py:347
+#, python-format
+msgid "Refund Payslip"
+msgstr "Reembolsar slip de pago"
+
+#. modules: df_payroll_config, hr_payroll
+#: field:hr.payroll.deduction.type,code:0
+#: field:hr.payroll.validation,code:0
+#: report:contribution.register.lines:0
+#: field:hr.payslip.input,code:0
+#: field:hr.payslip.line,code:0
+#: field:hr.rule.input,code:0
+#: field:hr.salary.rule,code:0
+#: field:hr.salary.rule.category,code:0
+#: report:paylip.details:0
+#: report:payslip:0
+msgid "Code"
+msgstr "Código"
+
+#. module: df_payroll_config
+#: field:hr.payroll.report.config,orientation:0
+msgid "Orientation"
+msgstr "Orientación"
+
+#. module: hr_payroll
+#: field:hr.payslip.line,amount_python_compute:0
+#: selection:hr.payslip.line,amount_select:0
+#: field:hr.salary.rule,amount_python_compute:0
+#: selection:hr.salary.rule,amount_select:0
+msgid "Python Code"
+msgstr "Código python"
+
+#. module: hr_payroll
+#: field:hr.payslip,state:0
+#: field:hr.payslip.run,state:0
+msgid "State"
+msgstr "Estado"
+
+#. module: df_payroll_account
+#: field:hr.salary.rule,account_credit:0
+msgid "Credit Account"
+msgstr "Crédito a cuenta"
+
+#. module: hr_payroll
+#: view:hr.payslip:0
+msgid "Details By Salary Rule Category"
+msgstr "Detalles por categoría de regla salarial"
+
+#. module: hr_payroll
+#: code:addons/hr_payroll/hr_payroll.py:866
+#, python-format
+msgid "Wrong percentage base or quantity defined for salary rule %s (%s)"
+msgstr "Error en porcentaje base o cantidad definida para la regla salarial %s (%s)."
+
+#. modules: df_payroll_config, hr_payroll
+#: view:hr.payroll.structure:0
+#: model:ir.model,name:df_payroll_config.model_hr_payroll_structure
+#: field:hr.contract,struct_id:0
+#: view:hr.payslip:0
+#: view:hr.payslip.line:0
+#: model:ir.model,name:hr_payroll.model_hr_payroll_structure
+msgid "Salary Structure"
+msgstr "Estructura salarial"
+
+#. modules: df_payroll_config, hr_payroll
+#: view:df.payroll.config:0
+#: view:hr.payslip:0
+#: view:hr.payslip.employees:0
+#: view:payslip.lines.contribution.register:0
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: df_payroll_config
+#: field:hr.payroll.subtotal.type,is_last_payment:0
+msgid "Is last payment"
+msgstr "¿Es de últimos pagos?"
+
+#. module: df_payroll_config
+#: view:hr.payroll.validation:0
+#: view:hr.payroll.report.filter:0
+msgid "Information"
+msgstr "Información"
+
+#. module: hr_payroll
+#: report:paylip.details:0
+msgid "Pay Slip Details"
+msgstr "Detalles del slip de pago"
+
+#. module: hr_payroll
+#: model:ir.actions.act_window,name:hr_payroll.action_view_hr_payslip_form
+msgid "Employee Payslips"
+msgstr "Slips de pago del empleado"
+
+#. modules: df_payroll_account, hr_payroll
+#: constraint:hr.payslip.run:0
+msgid "Payslip 'Date Start' must be before 'Date End'."
+msgstr "Fecha de inicio del slip de pago debe ser anterior a la de fin"
+
+#. module: hr_payroll
+#: code:addons/hr_payroll/hr_payroll.py:889
+#, python-format
+msgid "Wrong range condition defined for salary rule %s (%s)"
+msgstr "Error en condición de rango definida para la regla salarial %s (%s)."
+
+#. module: df_payroll_config
+#: model:ir.ui.menu,name:df_payroll_config.desoft_payroll_report
+msgid "Payroll Reporting"
+msgstr "Reporte de nómina"
+
+#. module: hr_payroll
+#: selection:hr.contract,schedule_pay:0
+msgid "Bi-weekly"
+msgstr "Quincenal"
+
+#. module: df_payroll_config
+#: view:hr.payroll.deduction.type:0
+msgid "Deduction type"
+msgstr "Tipo de retención"
+
+#. module: hr_payroll
+#: selection:hr.payslip,state:0
+msgid "Waiting"
+msgstr "En espera"
+
+#. module: df_payroll_config
+#: selection:hr.payroll.validation,operator:0
+msgid "="
+msgstr "="
+
+#. module: hr_payroll
+#: field:hr.payslip,worked_days_line_ids:0
+#: model:ir.model,name:hr_payroll.model_hr_payslip_worked_days
+msgid "Payslip Worked Days"
+msgstr "Días trabajados en el slip de pago"
+
+#. modules: df_payroll_config, hr_payroll
+#: field:hr.payroll,name:0
+#: field:hr.payroll.deduction.type,name:0
+#: field:hr.payroll.holidays.compute,name:0
+#: field:hr.payroll.report.config,name:0
+#: field:hr.payroll.report.filter,name:0
+#: field:hr.payroll.subtotal.type,name:0
+#: field:hr.payroll.validation,name:0
+#: report:contribution.register.lines:0
+#: field:hr.contribution.register,name:0
+#: field:hr.payroll.structure,name:0
+#: field:hr.payslip.line,name:0
+#: field:hr.payslip.run,name:0
+#: field:hr.salary.rule,name:0
+#: field:hr.salary.rule.category,name:0
+#: report:paylip.details:0
+#: report:payslip:0
+msgid "Name"
+msgstr "Nombre"
+
+#. module: hr_payroll
+#: help:hr.payslip.line,condition_range:0
+#: help:hr.salary.rule,condition_range:0
+msgid "This will be used to compute the % fields values; in general it is on basic, but you can also use categories code fields in lowercase as a variable names (hra, ma, lta, etc.) and the variable basic."
+msgstr "Esto será utilizado para calcular los valores de los campos de %."
+
+#. module: hr_payroll
+#: view:hr.salary.rule.category:0
+msgid "Salary Categories"
+msgstr "Categorías salariales"
+
+#. module: hr_payroll
+#: constraint:hr.employee:0
+msgid "The employee's code length is incorrect"
+msgstr "La longitud del código del empleado está incorrecta"
+
+#. module: hr_payroll
+#: help:hr.rule.input,code:0
+msgid "The code that can be used in the salary rules"
+msgstr "El código que puede ser usado en las reglas salariales."
+
+#. module: hr_payroll
+#: report:contribution.register.lines:0
+msgid "PaySlip Name"
+msgstr "Nombre del slip de pago"
+
+#. module: df_payroll_account
+#: view:hr.salary.rule:0
+msgid "Accounting"
+msgstr "Contabilidad"
+
+#. module: hr_payroll
+#: help:hr.payslip,state:0
+msgid ""
+"* When the payslip is created the state is 'Draft'.            \n"
+"* If the payslip is under verification, the state is 'Waiting'.             \n"
+"* If the payslip is confirmed then state is set to 'Done'.            \n"
+"* When user cancel payslip the state is 'Rejected'."
+msgstr ""
+"* Cuando se crea el slip de pago, es estado es 'Borrador'.            \n"
+"* Si el slip de pago está bajo verificación, el estado es 'En espera'.             \n"
+"* Si se confirma el slip de pago, el estado es 'Hecho'.            \n"
+"* Cuando se cancela un slip de pago, el estado es 'Rechazado'."
+
+#. module: df_payroll_config
+#: field:hr.payroll.report.config,width:0
+msgid "Width"
+msgstr "Ancho"
+
+#. module: df_payroll_config
+#: constraint:hr.payroll.deductions:0
+msgid "'Amount Cash' must be greater or equal than 0 (Example: 0,1.5,2,5,etc.)"
+msgstr "'Cantidad en efectivo' tiene que ser un número positivo (Ejemplo: 0,1.5,2,5,etc.)."
+
+#. module: df_payroll_config
+#: selection:hr.payroll.subtotal.type,field_name:0
+msgid "Departament"
+msgstr "Departamento"
+
+#. module: hr_payroll
+#: report:paylip.details:0
+#: report:payslip:0
+msgid "("
+msgstr "("
+
+#. module: hr_payroll
+#: constraint:hr.employee:0
+msgid "Url incorrect"
+msgstr "Valor incorrecto del campo Sitio Web: Url incorrecta"
+
+#. module: hr_payroll
+#: view:hr.payslip:0
+#: view:hr.payslip.run:0
+msgid "Set to Draft"
+msgstr "Cambiar a borrador"
+
+#. module: df_payroll_config
+#: view:hr.payroll.report.config:0
+msgid "Report Columns"
+msgstr "Columnas del reporte"
+
+#. module: hr_payroll
+#: view:hr.payslip.employees:0
+msgid "Generate"
+msgstr "Generar"
+
+#. module: hr_payroll
+#: view:hr.payslip.line:0
+#: model:ir.model,name:hr_payroll.model_hr_salary_rule_category
+#: report:paylip.details:0
+msgid "Salary Rule Category"
+msgstr "Categoría de regla salarial"
+
+#. module: hr_payroll
+#: view:hr.payslip:0
+#: view:hr.salary.rule.category:0
+msgid "Notes"
+msgstr "Notas"
+
+#. module: hr_payroll
+#: view:hr.payslip:0
+msgid "Salary Computation"
+msgstr "Cálculo de la nómina"
+
+#. module: hr_payroll
+#: view:payslip.lines.contribution.register:0
+msgid "Contribution Register's Payslip Lines"
+msgstr "Líneas del slip de pago del Registro de contribución"
+
+#. module: df_payroll_config
+#: model:ir.model,name:df_payroll_config.model_hr_payroll_deductions
+msgid "Deductions Update"
+msgstr "Actualización de retenciones"
+
+#. module: df_payroll_config
+#: field:hr.payroll.report.config,right_margin:0
+msgid "Right"
+msgstr "Derecha"
+
+#. modules: df_payroll_account, hr_payroll
+#: constraint:hr.contract:0
+msgid "Rank of dates incorrect. The start date must be lower than the end date."
+msgstr "¡El rango de fechas está incorrecto. La fecha de comienzo debe ser menor que la fecha de finalización!"
+
+#. module: hr_payroll
+#: code:addons/hr_payroll/hr_payroll.py:422
+#, python-format
+msgid "Normal Working Days paid at 100%"
+msgstr "Días de Trabajo normal pagado al 100%"
+
+#. module: hr_payroll
+#: field:hr.payslip.line,condition_range_max:0
+#: field:hr.salary.rule,condition_range_max:0
+msgid "Maximum Range"
+msgstr "Rango máximo"
+
+#. module: df_payroll_config
+#: field:hr.payroll.report.config,rml_footer1:0
+msgid "General Information Footer"
+msgstr "Información general al pie"
+
+#. modules: df_payroll_config, df_payroll_account, hr_payroll
+#: constraint:hr.salary.rule:0
+#: code:addons/df_payroll_config/df_payroll_config.py:147
+#, python-format
+msgid "The sequence must be a positive integer number (Ex. 1,2,...)."
+msgstr "La secuencia debe ser un número entero positivo (Ej. 1,2,...)."
+
+#. module: hr_payroll
+#: code:addons/hr_payroll/wizard/hr_payroll_payslips_by_employees.py:52
+#, python-format
+msgid "Warning !"
+msgstr "¡ Aviso !"
+
+#. module: df_payroll_config
+#: view:df.payroll.config:0
+#: model:ir.actions.act_window,name:df_payroll_config.action_view_payroll_compile
+#: model:ir.ui.menu,name:df_payroll_config.menu_df_payroll_compile
+msgid "Compile payroll configuration"
+msgstr "Procesar la configuración"
+
+#. module: df_payroll_config
+#: model:ir.model,name:df_payroll_config.model_hr_payroll
+msgid "Payroll Definition"
+msgstr "Definición de nómina"
+
+#. module: hr_payroll
+#: view:hr.salary.rule:0
+msgid "Children definition"
+msgstr "Children definition"
+
+#. module: hr_payroll
+#: view:hr.payslip.run:0
+msgid "Search Payslip Batches"
+msgstr "Buscar ciclos de pago"
+
+#. module: hr_payroll
+#: field:hr.payslip.line,amount_percentage_base:0
+#: field:hr.salary.rule,amount_percentage_base:0
+msgid "Percentage based on"
+msgstr "Porcentaje basado en"
+
+#. module: df_payroll_config
+#: code:addons/df_payroll_config/df_payroll_config.py:332
+#: constraint:hr.payroll.validation:0
+#, python-format
+msgid "The first rule and second rule must be distinct."
+msgstr "La primera y la segunda reglas deben ser distintas."
+
+#. module: hr_payroll
+#: report:contribution.register.lines:0
+msgid "PaySlip Lines by Contribution Register"
+msgstr "PaySlip Lines by Contribution Register"
+
+#. module: hr_payroll
+#: view:hr.payslip:0
+#: field:hr.payslip,line_ids:0
+#: model:ir.actions.act_window,name:hr_payroll.act_contribution_reg_payslip_lines
+msgid "Payslip Lines"
+msgstr "Líneas del slip de pago"
+
+#. modules: df_payroll_config, hr_payroll
+#: field:hr.payroll,rule_ids:0
+#: view:hr.payroll.holidays.compute:0
+#: field:hr.payroll.holidays.compute,rule_ids:0
+#: view:hr.payroll.report.config:0
+#: field:hr.payroll.report.config,rule_ids:0
+#: model:ir.ui.menu,name:df_payroll_config.menu_action_hr_salary_rule_form_df
+#: view:hr.payroll.structure:0
+#: field:hr.payroll.structure,rule_ids:0
+#: view:hr.salary.rule:0
+#: model:ir.actions.act_window,name:hr_payroll.action_salary_rule_form
+msgid "Salary Rules"
+msgstr "Reglas salariales"
+
+#. module: hr_payroll
+#: code:addons/hr_payroll/hr_payroll.py:337
+#, python-format
+msgid "Refund: "
+msgstr "Reembolso: "
+
+#. module: hr_payroll
+#: field:hr.payslip.line,appears_on_payslip:0
+#: field:hr.salary.rule,appears_on_payslip:0
+msgid "Appears on Payslip"
+msgstr "Aparece en el slip de pago"
+
+#. module: df_payroll_config
+#: report:hr.payroll.report.preview:0
+msgid "Empleado"
+msgstr "Empleado"
+
+#. module: hr_payroll
+#: field:hr.payslip,details_by_salary_rule_category:0
+msgid "Details by Salary Rule Category"
+msgstr "Details by Salary Rule Category"
+
+#. module: df_payroll_config
+#: view:hr.payroll.subtotal.type:0
+msgid "Subtotal definition"
+msgstr "Definición de subtotal"
+
+#. module: hr_payroll
+#: model:ir.actions.act_window,name:hr_payroll.action_payslip_lines_contribution_register
+msgid "PaySlip Lines"
+msgstr "Líneas del slip de pago"
+
+#. module: hr_payroll
+#: model:ir.actions.act_window,name:hr_payroll.action_view_hr_payroll_structure_tree
+msgid "Salary Structures Hierarchy"
+msgstr "Salary Structures Hierarchy"
+
+#. module: hr_payroll
+#: field:hr.payslip,credit_note:0
+#: field:hr.payslip.run,credit_note:0
+msgid "Credit Note"
+msgstr "Credit Note"
+
+#. module: df_payroll_config
+#: field:hr.payroll.report.config,title:0
+msgid "Report Title"
+msgstr "Título del reporte"
+
+#. module: hr_payroll
+#: selection:hr.payslip.run,state:0
+msgid "Computed"
+msgstr "Calculado"
+
+#. module: hr_payroll
+#: model:ir.model,name:hr_payroll.model_hr_payslip_input
+msgid "Payslip Input"
+msgstr "Entrada del slip de pago"
+
+#. modules: df_payroll_config, df_payroll_account, hr_payroll
+#: constraint:hr.salary.rule:0
+#: code:addons/df_payroll_config/df_payroll_config.py:50
+#: code:addons/df_payroll_config/df_payroll_config.py:137
+#: code:addons/df_payroll_config/df_payroll_config.py:220
+#: code:addons/df_payroll_config/df_payroll_config.py:326
+#: code:addons/df_payroll_config/df_payroll_deductions.py:59
+#: code:addons/df_payroll_config/df_payroll_holidays.py:59
+#: code:addons/df_payroll_config/df_payroll_report_config.py:184
+#: code:addons/df_payroll_config/df_payroll_subtotal.py:83
+#: constraint:hr.payroll:0
+#: constraint:hr.payroll.deduction.type:0
+#: constraint:hr.payroll.holidays.compute:0
+#: constraint:hr.payroll.report.config:0
+#: constraint:hr.payroll.structure:0
+#: constraint:hr.payroll.subtotal.type:0
+#: constraint:hr.payroll.validation:0
+#, python-format
+msgid "The name must have at least one letter."
+msgstr "El nombre debe tener al menos una letra."
+
+#. module: df_payroll_config
+#: view:df.payroll.config:0
+msgid "Yes"
+msgstr "Sí"
+
+#. module: hr_payroll
+#: help:hr.payslip.run,credit_note:0
+msgid "If its checked, indicates that all payslips generated from here are refund payslips."
+msgstr "Si está marcado, indica que todos los slips de pago generados desde aquí serán reembolsados."
+
+#. module: df_payroll_config
+#: field:hr.payroll.report.config.salary.rule,leaded:0
+msgid "Leaded"
+msgstr "Encabezado"
+
+#. modules: df_payroll_config, hr_payroll
+#: view:hr.payroll.structure:0
+#: model:ir.ui.menu,name:df_payroll_config.menu_hr_payroll_structure_view_df
+#: model:ir.actions.act_window,name:hr_payroll.action_view_hr_payroll_structure_list_form
+msgid "Salary Structures"
+msgstr "Estructuras salariales"
+
+#. module: hr_payroll
+#: report:paylip.details:0
+#: report:payslip:0
+msgid "Note"
+msgstr "Nota"
+
+#. module: hr_payroll
+#: selection:hr.payslip.run,state:0
+msgid "Closed"
+msgstr "Cerrado"
+
+#. module: hr_payroll
+#: selection:hr.payslip.run,state:0
+msgid "Paid"
+msgstr "Pagado"
+
+#. modules: df_payroll_account, hr_payroll
+#: constraint:hr.contract:0
+msgid "Error! contract start-date must be lower then contract end-date."
+msgstr "¡Error! La fecha de inicio de contrato debe ser anterior a la fecha de finalización."
+
+#. modules: df_payroll_config, df_payroll_account, hr_payroll
+#: constraint:hr.salary.rule:0
+#: code:addons/df_payroll_config/df_payroll_config.py:145
+#, python-format
+msgid "The quantity must be a positive float number (Ex. 1.0,2.0,...)."
+msgstr "La cantidad debe ser un número real positivo (Ej. 1.0,2.0,...)."
+
+#. modules: df_payroll_config, hr_payroll
+#: field:hr.payroll.report.config,active_change:0
+#: field:hr.payroll.report.config,corporate_header_footer:0
+#: view:hr.salary.rule:0
+#: field:hr.payslip.line,active:0
+#: field:hr.salary.rule,active:0
+msgid "Active"
+msgstr "Activo"
+
+#. module: hr_payroll
+#: view:hr.salary.rule:0
+msgid "Child Rules"
+msgstr "Reglas hijas"
+
+#. module: df_payroll_config
+#: selection:hr.payroll.validation,operator:0
+msgid ">"
+msgstr ">"
+
+#. module: df_payroll_config
+#: view:hr.payroll.validation:0
+msgid "Definition"
+msgstr "Definición"
+
+#. module: hr_payroll
+#: report:contribution.register.lines:0
+msgid "Total:"
+msgstr "Total:"
+
+#. module: hr_payroll
+#: report:paylip.details:0
+#: report:payslip:0
+msgid "Credit"
+msgstr "Crédito"
+
+#. modules: df_payroll_account, hr_payroll
+#: constraint:hr.contract:0
+msgid "The contract type is incorrect"
+msgstr "El tipo de contrato es incorrecto"
+
+#. module: hr_payroll
+#: report:contribution.register.lines:0
+#: report:paylip.details:0
+#: report:payslip:0
+msgid "Quantity/Rate"
+msgstr "Cantidad/Tasa"
+
+#. module: df_payroll_config
+#: field:hr.payroll.holidays.compute,is_for_days:0
+msgid "Is for days"
+msgstr "Es para los días"
+
+#. module: hr_payroll
+#: view:hr.salary.rule:0
+msgid "Company contribution"
+msgstr "Contribución compañía"
+
+#. module: df_payroll_config
+#: model:ir.model,name:df_payroll_config.model_hr_payroll_report_config_salary_rule
+msgid "hr.payroll.report.config.salary.rule"
+msgstr "hr.payroll.report.config.salary.rule"
+
+#. module: hr_payroll
+#: report:contribution.register.lines:0
+#: report:paylip.details:0
+msgid "Register Name"
+msgstr "Nombre de registro"
+
+#. module: hr_payroll
+#: view:hr.salary.rule:0
+msgid "General"
+msgstr "General"
+
+#. module: hr_payroll
+#: model:ir.model,name:hr_payroll.model_hr_payslip_employees
+msgid "Generate payslips for all selected employees"
+msgstr "Generar los slips de pago para todos los empleados seleccionados"
+
+#. module: hr_payroll
+#: field:hr.contribution.register,register_line_ids:0
+msgid "Register Line"
+msgstr "Línea registro"
+
+#. module: df_payroll_config
+#: view:hr.payroll.report.config:0
+msgid "Margins"
+msgstr "Márgenes"
+
+#. module: hr_payroll
+#: selection:hr.payslip.run,state:0
+msgid "Validated"
+msgstr "Validado"
+
+#. module: hr_payroll
+#: selection:hr.contract,schedule_pay:0
+msgid "Bi-monthly"
+msgstr "Bi-monthly"
+
+#. module: df_payroll_config
+#: selection:hr.payroll.validation,operator:0
+msgid "<>"
+msgstr "<>"
+
+#. module: df_payroll_config
+#: view:hr.salary.rule:0
+msgid "Active's Salary Rules"
+msgstr "Reglas salariales activas"
+
+#. module: df_payroll_config
+#: selection:hr.payroll.validation,operator:0
+msgid "<="
+msgstr "<="
+
+#. module: df_payroll_config
+#: view:hr.payroll.validation:0
+#: model:ir.ui.menu,name:df_payroll_config.menu_df_payroll_validation_view
+msgid "Compute validations"
+msgstr "Validaciones de cálculo"
+
+#. module: df_payroll_config
+#: field:hr.payroll.subtotal.type,payroll_compute_id:0
+msgid "Compute in Payroll"
+msgstr "Calcular nómina"
+
+#. module: df_payroll_config
+#: code:addons/df_payroll_config/df_payroll_report_config.py:190
+#: constraint:hr.payroll.report.config:0
+#, python-format
+msgid "The width must be greater than 0 (ex. 1,2,3,4...)."
+msgstr "El ancho debe ser mayor que cero (ej. 1,2,3,4...)."
+
+#. module: hr_payroll
+#: view:hr.payslip.line:0
+msgid "Calculations"
+msgstr "Cálculos"
+
+#. module: hr_payroll
+#: field:hr.employee,total_wage:0
+msgid "Total Basic Salary"
+msgstr "Salario básico"
+
+#. module: hr_payroll
+#: constraint:hr.payslip.input:0
+msgid "The employee is not hired in the selected date."
+msgstr "El empleado no está contratado en esta fecha."
+
+#. module: df_payroll_config
+#: field:hr.payroll.report.config,logo:0
+msgid "Report Logo"
+msgstr "Logo del reporte"
+
+#. module: hr_payroll
+#: model:ir.actions.report.xml,name:hr_payroll.contribution_register
+msgid "PaySlip Lines By Conribution Register"
+msgstr "PaySlip Lines By Conribution Register"
+
+#. module: hr_payroll
+#: report:paylip.details:0
+#: report:payslip:0
+msgid "Address"
+msgstr "Dirección"
+
+#. module: hr_payroll
+#: view:hr.payroll.structure:0
+msgid "Payroll Structures"
+msgstr "Estructuras salariales"
+
+#. module: df_payroll_config
+#: field:hr.payroll.report.config.salary.rule,order:0
+msgid "Order"
+msgstr "Orden"
+
+#. modules: df_payroll_config, hr_payroll
+#: field:hr.payroll,note:0
+#: view:hr.contribution.register:0
+#: field:hr.contribution.register,note:0
+#: field:hr.payroll.structure,note:0
+#: field:hr.payslip,name:0
+#: field:hr.payslip,note:0
+#: field:hr.payslip.input,name:0
+#: view:hr.payslip.line:0
+#: field:hr.payslip.line,note:0
+#: field:hr.payslip.worked_days,name:0
+#: field:hr.rule.input,name:0
+#: view:hr.salary.rule:0
+#: field:hr.salary.rule,note:0
+#: field:hr.salary.rule.category,note:0
+msgid "Description"
+msgstr "Descripción"
+
+#. module: hr_payroll
+#: code:addons/hr_payroll/hr_payroll.py:664
+#, python-format
+msgid "Salary Slip of %s for %s"
+msgstr "Slip de salario de %s para %s"
+
+#. module: hr_payroll
+#: view:hr.payslip.run:0
+#: model:ir.actions.act_window,name:hr_payroll.action_hr_payslip_by_employees
+msgid "Generate Payslips"
+msgstr "Generar los slips de pago"
+
+#. module: hr_payroll
+#: view:hr.payslip:0
+msgid "States"
+msgstr "Estados"
+
+#. module: df_payroll_config
+#: view:hr.payroll.report.config:0
+#: model:ir.ui.menu,name:df_payroll_config.menu_hr_payroll_report_config_view
+msgid "Reports definitions"
+msgstr "Definiciones de reportes"
+
+#. module: df_payroll_config
+#: field:hr.payroll.subtotal.type,field_name:0
+msgid "Subtotal for"
+msgstr "Subtotal para"
+
+#. modules: df_payroll_config, df_payroll_account, hr_payroll
+#: help:hr.payroll.report.config,name:0
+#: constraint:hr.salary.rule:0
+#: code:addons/df_payroll_config/df_payroll_config.py:135
+#: code:addons/df_payroll_config/df_payroll_config.py:218
+#: code:addons/df_payroll_config/df_payroll_config.py:324
+#: code:addons/df_payroll_config/df_payroll_deductions.py:57
+#: code:addons/df_payroll_config/df_payroll_holidays.py:57
+#: code:addons/df_payroll_config/df_payroll_report_config.py:182
+#: code:addons/df_payroll_config/df_payroll_subtotal.py:81
+#: constraint:hr.payroll:0
+#: constraint:hr.payroll.deduction.type:0
+#: constraint:hr.payroll.holidays.compute:0
+#: constraint:hr.payroll.report.config:0
+#: constraint:hr.payroll.subtotal.type:0
+#: constraint:hr.payroll.validation:0
+#, python-format
+msgid "The name just admit letters and blanks."
+msgstr "El nombre solo admite letras y espacios en blanco."
+
+#. module: hr_payroll
+#: report:contribution.register.lines:0
+#: field:hr.payslip.line,total:0
+#: report:paylip.details:0
+#: report:payslip:0
+msgid "Total"
+msgstr "Total"
+
+#. module: hr_payroll
+#: field:hr.payslip.line,condition_select:0
+#: field:hr.salary.rule,condition_select:0
+msgid "Condition Based on"
+msgstr "Condición basada en"
+
+#. modules: df_payroll_config, df_payroll_account, hr_payroll
+#: constraint:hr.salary.rule:0
+#: code:addons/df_payroll_config/df_payroll_config.py:149
+#, python-format
+msgid "The \"Maximum Range\" must be greater than \"Minimum Range\"."
+msgstr "El \"Rango máximo\" debe ser mayor que \"Rango mínimo\"."
+
+#. module: hr_payroll
+#: help:hr.salary.rule.category,parent_id:0
+msgid "Linking a salary category to its parent is used only for the reporting purpose."
+msgstr "El enlace de una categoría salarial con su padre es solamente para usarlo en reportes."
+
+#. module: df_payroll_config
+#: view:hr.payroll.report.config:0
+msgid "Report definition"
+msgstr "Definición de reporte"
+
+#. module: hr_payroll
+#: field:hr.payslip.line,parent_rule_id:0
+#: field:hr.salary.rule,parent_rule_id:0
+msgid "Parent Salary Rule"
+msgstr "Regla salarial padre"
+
+#. module: hr_payroll
+#: field:hr.employee,slip_ids:0
+#: view:hr.payslip:0
+#: view:hr.payslip.run:0
+#: field:hr.payslip.run,slip_ids:0
+#: model:ir.actions.act_window,name:hr_payroll.act_hr_employee_payslip_list
+msgid "Payslips"
+msgstr "Nóminas"
+
+#. modules: df_payroll_config, hr_payroll
+#: field:hr.payroll,company_id:0
+#: selection:hr.payroll.subtotal.type,field_name:0
+#: field:hr.contribution.register,company_id:0
+#: field:hr.payroll.structure,company_id:0
+#: field:hr.payslip,company_id:0
+#: field:hr.payslip.line,company_id:0
+#: field:hr.salary.rule,company_id:0
+#: field:hr.salary.rule.category,company_id:0
+msgid "Company"
+msgstr "Compañía"
+
+#. module: df_payroll_config
+#: view:hr.payroll.report.config:0
+msgid "Header/Footer of Reports"
+msgstr "Encabezado/Pie del reporte"
+
+#. modules: df_payroll_config, df_payroll_account, hr_payroll
+#: model:ir.model,name:df_payroll_account.model_hr_salary_rule
+#: model:ir.model,name:df_payroll_config.model_hr_salary_rule
+#: model:ir.model,name:hr_payroll.model_hr_salary_rule
+msgid "hr.salary.rule"
+msgstr "hr.salary.rule"
+
+#. module: hr_payroll
+#: constraint:hr.employee:0
+msgid "The employee's otherid length is incorrect"
+msgstr "La cantidad de dígitos del solapín del empleado está incorrecta!"
+
+#. module: df_payroll_account
+#: field:hr.salary.rule,financial_id:0
+msgid "Financial Indicator"
+msgstr "Indicador financiero"
+
+#. module: hr_payroll
+#: selection:hr.payslip.run,state:0
+msgid "Approved"
+msgstr "Aprobado"
+
+#. module: hr_payroll
+#: model:ir.actions.act_window,name:hr_payroll.act_children_salary_rules
+msgid "All Children Rules"
+msgstr "Todas las reglas hijas"
+
+#. module: df_payroll_config
+#: field:hr.payroll.deductions,deduction_type_id:0
+msgid "Deduction Type"
+msgstr "Tipo de retención"
+
+#. module: df_payroll_config
+#: code:addons/df_payroll_config/df_payroll_config.py:330
+#: code:addons/df_payroll_config/df_payroll_deductions.py:63
+#: constraint:hr.payroll.deduction.type:0
+#: constraint:hr.payroll.validation:0
+#, python-format
+msgid "The code just admit letters, numbers and underscore."
+msgstr "El código solo admite letras, números y guión bajo."
+
+#. module: hr_payroll
+#: view:hr.payslip:0
+msgid "Draft Slip"
+msgstr "Slip borrador"
+
+#. module: df_payroll_config
+#: code:addons/df_payroll_config/df_payroll_deductions.py:89
+#: constraint:hr.payroll.deductions:0
+#, python-format
+msgid "The employee must have only one deduction for each deduction type."
+msgstr "El empleado solo puede tener una deducción por cada tipo."
+
+#. module: hr_payroll
+#: report:paylip.details:0
+#: report:payslip:0
+msgid "Identification No"
+msgstr "Nº identificación"
+
+#. module: df_payroll_config
+#: field:hr.payroll.validation,operator:0
+#: field:hr.payroll.report.filter,operator:0
+msgid "Operator"
+msgstr "Operador"
+
+#. module: df_payroll_config
+#: model:ir.actions.report.xml,name:df_payroll_config.df_payroll_report_preview
+msgid "Payroll Report Preview"
+msgstr "Vista previa del reporte de nómina"
+
+#. module: hr_payroll
+#: view:hr.payslip:0
+msgid "Confirm"
+msgstr "Confirmar"
+
+#. module: hr_payroll
+#: model:ir.actions.report.xml,name:hr_payroll.payslip_report
+msgid "Employee PaySlip"
+msgstr "Nómina del empleado"
+
+#. module: hr_payroll
+#: help:hr.payslip.line,condition_python:0
+#: help:hr.salary.rule,condition_python:0
+msgid "Applied this rule for calculation if condition is true. You can specify condition like basic > 1000."
+msgstr "Se aplica esta regla en el cálculo si la condición es verdadera. por ejemplo: basic > 1000."
+
+#. module: hr_payroll
+#: view:hr.payslip.employees:0
+msgid "Payslips by Employees"
+msgstr "Slips de pago por empleados"
+
+#. module: hr_payroll
+#: help:hr.salary.rule,quantity:0
+msgid "It is used in computation for percentage and fixed amount.For e.g. A rule for Meal Voucher having fixed amount of 1€ per worked day can have its quantity defined in expression like worked_days.WORK100.number_of_days."
+msgstr "Se usa en el cálculo de porcentajes y valores fijos."
+
+#. modules: df_payroll_config, hr_payroll
+#: field:hr.payroll.deductions,employee_id:0
+#: selection:hr.payroll.subtotal.type,field_name:0
+#: field:hr.payslip,employee_id:0
+#: field:hr.payslip.line,employee_id:0
+#: model:ir.model,name:hr_payroll.model_hr_employee
+msgid "Employee"
+msgstr "Empleado"
+
+#. module: hr_payroll
+#: report:paylip.details:0
+#: report:payslip:0
+msgid "Email"
+msgstr "Correo electrónico"
+
+#. module: df_payroll_config
+#: sql_constraint:hr.payroll:0
+msgid "The code must be unique!"
+msgstr "El código debe ser único."
+
+#. module: df_payroll_config
+#: view:hr.payroll.report.config:0
+msgid "Default Values"
+msgstr "Valores por defecto"
+
+#. module: hr_payroll
+#: field:hr.payslip,paid:0
+msgid "Made Payment Order ? "
+msgstr "¿Crear orden de pago? "
+
+#. module: df_payroll_config
+#: view:hr.payroll.subtotal.type:0
+#: model:ir.ui.menu,name:df_payroll_config.menu_df_payroll_subtotal_view
+msgid "Subtotals definitions"
+msgstr "Definiciones de subtotales"
+
+#. modules: df_payroll_config, df_payroll_account, hr_payroll
+#: sql_constraint:hr.salary.rule:0
+#: code:addons/df_payroll_config/df_payroll_config.py:154
+#: code:addons/df_payroll_config/df_payroll_config.py:328
+#: code:addons/df_payroll_config/df_payroll_deductions.py:61
+#: constraint:hr.payroll.deduction.type:0
+#: constraint:hr.payroll.validation:0
+#, python-format
+#: constraint:hr.salary.rule.category:0
+msgid "The code must be unique."
+msgstr "El código debe ser único."
+
+#. module: df_payroll_config
+#: sql_constraint:hr.payroll.report.config:0
+msgid "The name must be unique !"
+msgstr "El nombre debe ser único."
+
+#. module: hr_payroll
+#: view:hr.payslip:0
+#: view:hr.payslip.employees:0
+#: field:hr.payslip.employees,employee_ids:0
+#: view:hr.payslip.line:0
+msgid "Employees"
+msgstr "Empleados"
+
+#. module: df_payroll_config
+#: model:ir.model,name:df_payroll_config.model_df_payroll_config
+msgid "Payroll Configuring"
+msgstr "Configuración de nómina"
+
+#. module: df_payroll_config
+#: model:ir.model,name:df_payroll_config.model_hr_payroll_holidays_compute
+msgid "Holidays Compute Rules"
+msgstr "Reglas de cálculo de vacaciones"
+
+#. module: hr_payroll
+#: help:hr.payslip.line,register_id:0
+#: help:hr.salary.rule,register_id:0
+msgid "Eventual third party involved in the salary payment of the employees."
+msgstr "Se refiere a si existe otras partes involucradas en el pago del salario de los empleados."
+
+#. module: hr_payroll
+#: field:hr.payslip.worked_days,number_of_hours:0
+msgid "Number of Hours"
+msgstr "Número de horas"
+
+#. module: hr_payroll
+#: view:hr.payslip:0
+msgid "Payslip"
+msgstr "Nómina"
+
+#. module: hr_payroll
+#: report:contribution.register.lines:0
+#: field:hr.payslip,date_to:0
+#: field:hr.payslip.run,date_end:0
+#: report:paylip.details:0
+#: report:payslip:0
+#: field:payslip.lines.contribution.register,date_to:0
+msgid "Date To"
+msgstr "Hasta"
+
+#. module: hr_payroll
+#: selection:hr.payslip.line,condition_select:0
+msgid "Range"
+msgstr "Rango"
+
+#. module: hr_payroll
+#: code:addons/hr_payroll/hr_payroll.py:872
+#, python-format
+msgid "Wrong python code defined for salary rule %s (%s) "
+msgstr "Error en código python definido para la regla salarial %s (%s)."
+
+#. module: df_payroll_config
+#: view:df.payroll.config:0
+msgid "Do you really want to compile payroll's configuration?"
+msgstr "¿Realmente desea procesar la configuración?"
+
+#. module: df_payroll_config
+#: selection:hr.payroll.report.config,orientation:0
+msgid "Portrait"
+msgstr "Vertical"
+
+#. module: df_payroll_config
+#: help:hr.payroll.subtotal.type,is_last_payment:0
+msgid "Used for last payments."
+msgstr "Campo usado para últimos pagos."
+
+#. module: df_payroll_config
+#: code:addons/df_payroll_config/df_payroll_subtotal.py:89
+#: constraint:hr.payroll.subtotal.type:0
+#, python-format
+msgid "The count must be greater than 0 (Ex. 0,1,2...)."
+msgstr "La cantidad debe ser mayor o igual a cero (Ej. 0,1,2...)."
+
+#. module: hr_payroll
+#: constraint:hr.employee:0
+msgid "The expedite date of license type must be less than the expire date of the license"
+msgstr "La fecha en que se expide el tipo de licencia debe ser menor que la fecha en que expira la licencia"
+
+#. module: hr_payroll
+#: view:hr.payslip:0
+#: selection:hr.payslip,state:0
+#: view:hr.payslip.run:0
+#: selection:hr.payslip.run,state:0
+msgid "Draft"
+msgstr "Borrador"
+
+#. modules: df_payroll_account, hr_payroll
+#: constraint:hr.contract:0
+msgid "The employee already has this type of contract created"
+msgstr "El empleado ya tiene este tipo de contrato creado"
+
+#. module: df_payroll_config
+#: field:hr.payroll.subtotal.data,subtotal_type_id:0
+#: model:ir.model,name:df_payroll_config.model_hr_payroll_subtotal_type
+msgid "Subtotal Type"
+msgstr "Tipo de subtotal"
+
+#. module: df_payroll_config
+#: field:hr.payroll.report.config.salary.rule,report_id:0
+msgid "No Report"
+msgstr "Sin reporte"
+
+#. module: df_payroll_account
+#: field:hr.payslip.run,move_id:0
+msgid "Accounting Entry"
+msgstr "Entrada contable"
+
+#. module: df_payroll_config
+#: selection:hr.payroll.report.config,page_format:0
+msgid "User"
+msgstr "Usuario"
+
+#. module: df_payroll_config
+#: selection:hr.payroll.report.config,page_format:0
+msgid "Letter"
+msgstr "Carta"
+
+#. module: hr_payroll
+#: help:hr.payslip.line,condition_range_min:0
+#: help:hr.salary.rule,condition_range_min:0
+msgid "The minimum amount, applied for this rule."
+msgstr "El monto mínimo, aplicado para esta regla."
+
+#. module: hr_payroll
+#: selection:hr.payslip.line,condition_select:0
+#: selection:hr.salary.rule,condition_select:0
+msgid "Python Expression"
+msgstr "Expresión python"
+
+#. modules: df_payroll_account, hr_payroll
+#: model:ir.model,name:df_payroll_account.model_hr_contract
+#: field:hr.payslip,contract_id:0
+#: field:hr.payslip.input,contract_id:0
+#: field:hr.payslip.line,contract_id:0
+#: field:hr.payslip.worked_days,contract_id:0
+#: model:ir.model,name:hr_payroll.model_hr_contract
+msgid "Contract"
+msgstr "Contrato"
+
+#. module: df_payroll_config
+#: field:hr.payroll.deductions,available_amount:0
+msgid "Available Amount"
+msgstr "Saldo pendiente"
+
+#. module: hr_payroll
+#: code:addons/hr_payroll/hr_payroll.py:861
+#: code:addons/hr_payroll/hr_payroll.py:866
+#: code:addons/hr_payroll/hr_payroll.py:872
+#: code:addons/hr_payroll/hr_payroll.py:889
+#: code:addons/hr_payroll/hr_payroll.py:895
+#, python-format
+msgid "Error"
+msgstr "Error"
+
+#. module: hr_payroll
+#: view:hr.contribution.register:0
+msgid "Contribution"
+msgstr "Registro de contribución"
+
+#. module: df_payroll_config
+#: view:hr.payroll:0
+msgid "Payroll definitions"
+msgstr "Definiciones de nóminas"
+
+#. module: df_payroll_config
+#: field:hr.payroll.report.config,left_margin:0
+msgid "Left"
+msgstr "Izquierda"
+
+#. module: hr_payroll
+#: view:hr.payslip:0
+msgid "Refund"
+msgstr "Reembolso"
+
+#. module: hr_payroll
+#: help:hr.payslip.line,code:0
+#: help:hr.salary.rule,code:0
+msgid "The code of salary rules can be used as reference in computation of other rules. In that case, it is case sensitive."
+msgstr "El código de las reglas salariales puede ser usado en el cálculo de otras reglas. En dicho caso, se distinguen mayúsculas y minúsculas."
+
+#. modules: df_payroll_account, hr_payroll
+#: constraint:hr.contract:0
+msgid "The working schedule is incorrect"
+msgstr "El horario está incorrecto"
+
+#. module: df_payroll_config
+#: view:hr.payroll.report.config:0
+msgid "General Information"
+msgstr "Información general"
+
+#. module: hr_payroll
+#: view:hr.payslip:0
+msgid "Worked Days & Inputs"
+msgstr "Días trabajados y entradas"
+
+#. module: hr_payroll
+#: view:hr.payslip.run:0
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: df_payroll_config
+#: field:hr.payroll.deductions,amount_cash:0
+msgid "Amount Cash"
+msgstr "Cantidad en efectivo"
+
+#. module: hr_payroll
+#: sql_constraint:hr.employee:0
+msgid "The Code must be unique!"
+msgstr "El código debe ser único!"
+
+#. module: hr_payroll
+#: view:hr.payslip.line:0
+#: field:hr.payslip.line,register_id:0
+#: field:hr.salary.rule,register_id:0
+#: model:ir.model,name:hr_payroll.model_hr_contribution_register
+msgid "Contribution Register"
+msgstr "Registro de contribución"
+
+#. module: hr_payroll
+#: view:hr.payslip:0
+msgid "Worked Days"
+msgstr "Días trabajados"
+
+#. module: hr_payroll
+#: view:hr.payslip.run:0
+#: model:ir.actions.act_window,name:hr_payroll.action_hr_payslip_run_tree
+msgid "Payslips Batches"
+msgstr "Ciclos de pago"
+
+#. module: df_payroll_config
+#: view:hr.payroll.holidays.compute:0
+msgid "Holidays upgrade compute definitions"
+msgstr "Definiciones del cálculo de actualización de vacaciones"
+
+#. modules: df_payroll_config, hr_payroll
+#: field:hr.payroll.report.config,payroll_id:0
+#: field:hr.payroll.validation,payroll_id:0
+#: model:ir.ui.menu,name:hr_payroll.menu_hr_payroll_reporting
+#: model:ir.ui.menu,name:hr_payroll.menu_hr_root_payroll
+#: model:ir.ui.menu,name:hr_payroll.payroll_configure
+#: field:hr.payroll.report.filter,payroll_id:0
+msgid "Payroll"
+msgstr "Nómina"
+
+#. module: hr_payroll
+#: constraint:hr.employee:0
+msgid "The employee's height is incorrect"
+msgstr "La altura del empleado está incorrecta"
+
+#. module: df_payroll_config
+#: field:hr.payroll.subtotal.data,field_name:0
+msgid "Field name"
+msgstr "Nombre de campo"
+
+#. module: df_payroll_config
+#: selection:hr.payroll.report.config,page_format:0
+msgid "A4"
+msgstr "A4"
+
+#. module: hr_payroll
+#: field:hr.payslip,struct_id:0
+msgid "Structure"
+msgstr "Estructura"
+
+#. module: df_payroll_account
+#: code:addons/df_payroll_account/df_payroll_account.py:185
+#, python-format
+msgid "Payslip Batches of %s - %s"
+msgstr "Ciclos de pago de %s - %s."
+
+#. module: hr_payroll
+#: help:hr.payslip.line,amount_percentage:0
+#: help:hr.salary.rule,amount_percentage:0
+msgid "For example, enter 50.0 to apply a percentage of 50%"
+msgstr "Por ejemplo, si se introduce 50.0 se aplica un porcentaje de 50%."
+
+#. module: hr_payroll
+#: view:hr.payslip:0
+#: view:hr.payslip.line:0
+#: model:ir.model,name:hr_payroll.model_hr_payslip_line
+msgid "Payslip Line"
+msgstr "Línea de nómina"
+
+#. module: hr_payroll
+#: report:paylip.details:0
+#: report:payslip:0
+msgid "Bank Account"
+msgstr "Cuenta bancaria"
+
+#. module: hr_payroll
+#: selection:hr.contract,schedule_pay:0
+msgid "Annually"
+msgstr "Annually"
+
+#. module: hr_payroll
+#: field:hr.payslip,input_line_ids:0
+msgid "Payslip Inputs"
+msgstr "Entradas del slip de pago"
+
+#. module: df_payroll_config
+#: code:addons/df_payroll_config/df_payroll_report_config.py:196
+#: constraint:hr.payroll.report.config:0
+#, python-format
+msgid "The right margin must be greater than 0 or equal (ex. 0,1,2,3,4...)."
+msgstr "El margen derecho debe ser mayor o igual que cero (ej. 0,1,2,3,4...)."
+
+#. module: hr_payroll
+#: help:hr.payslip.line,amount_percentage_base:0
+#: help:hr.salary.rule,amount_percentage_base:0
+msgid "result will be affected to a variable"
+msgstr "El resultado afectará a una variable"
+
+#. module: df_payroll_account
+#: model:ir.model,name:df_payroll_account.model_account_move
+msgid "Account Entry"
+msgstr "Asiento contable"
+
+#. module: hr_payroll
+#: field:hr.payslip.input,sequence:0
+#: field:hr.payslip.line,sequence:0
+#: field:hr.payslip.worked_days,sequence:0
+#: field:hr.salary.rule,sequence:0
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: hr_payroll
+#: view:hr.payslip:0
+msgid "Search Payslips"
+msgstr "Buscar nóminas"
+
+#. module: hr_payroll
+#: constraint:hr.payslip.input:0
+msgid "The date must be less than today."
+msgstr "La fecha debe ser menor a la fecha actual."
+
+#. module: df_payroll_config
+#: help:hr.payroll.subtotal.type,payroll_source_id:0
+msgid "Payroll contain rule to compute."
+msgstr "Nómina que contiene la regla por calcular."
+
+#. module: hr_payroll
+#: field:hr.payslip.line,condition_range:0
+#: field:hr.salary.rule,condition_range:0
+msgid "Range Based on"
+msgstr "Rango basado en"
+
+#. modules: df_payroll_config, df_payroll_account, hr_payroll
+#: constraint:hr.contribution.register:0
+msgid "The name must be unique."
+msgstr "El nombre debe ser único."
+
+#. modules: df_payroll_config, hr_payroll
+#: view:hr.salary.rule:0
+msgid "Not active"
+msgstr "Inactiva"
+
+#. module: df_payroll_config
+#: view:hr.payroll.report.config:0
+msgid "Filtered departments"
+msgstr "Departamentos filtrados"
+
+#. module: df_payroll_config
+#: model:ir.model,name:df_payroll_config.model_hr_payroll_report_filter
+msgid "Report filters"
+msgstr "Filtros del reporte"
+
+#. module: df_payroll_config
+#: view:hr.payroll.report.config:0
+msgid "Rules validations"
+msgstr "Validaciones de reglas"
+
+#. module: df_payroll_config
+#: view:hr.payroll.report.config:0
+#: field:hr.payroll.report.config,filter_ids:0
+msgid "Filters"
+msgstr "Filtros"
+
+#. module: df_payroll_config
+#: view:hr.salary.rule:0
+msgid "Salary Rules not active"
+msgstr "Reglas salariales inactivas"
+
+#. module: df_payroll_config
+#: field:hr.payroll.report.filter,report_id:0
+msgid "Report config"
+msgstr "Reporte"
+
+#. module: df_payroll_config
+#: field:hr.payroll.report.config,action_id:0
+msgid "Action id asociated."
+msgstr "Id de acción asociada."
+
+#. module: df_payroll_config
+#: field:hr.payroll.report.config,payroll_id_copy:0
+msgid "Payroll id copy"
+msgstr "Copia de la nómina"
+
+#. module: df_payroll_config
+#: field:hr.payroll.report.config,departments_ids:0
+msgid "Filtered departments."
+msgstr "Departamentos filtrados."
+
+#. module: df_payroll_config
+#: view:hr.payroll.report.config:0
+msgid "Filter"
+msgstr "Filtro"
+
+#. module: df_payroll_config
+#: code:addons/df_payroll_config/df_payroll_report_config.py:343
+#: constraint:hr.payroll.report.config:0
+#, python-format
+msgid "The report must has at least one column."
+msgstr "El reporte debe tener al menos una columna."
+
+#. module: df_payroll_config
+#: code:addons/df_payroll_config/df_payroll_report_config.py:184
+#, python-format
+msgid "'%s' salary rule must be present in a columns list, because you are defining a payroll's report."
+msgstr "Como se está definiendo un reporte de nómina, la regla salarial \"%s\" debe estar presente en la lista de columnas."
+
+#. module: df_payroll_config
+#: field:hr.payroll.report.config,payroll_report:0
+#: view:hr.payroll.report.config:0
+msgid "It is a payroll's report."
+msgstr "Es un reporte de nómina."
+
+#. module: df_payroll_config
+#: help:hr.payroll.report.config,payroll_report:0
+msgid "If checked, amount to pay rule is fixed."
+msgstr "Si está marcado, la columna del monto a pagar será obligatoria."
+
+#. module: df_payroll_config
+#: field:hr.payroll.deduction.type,update_submayor:0
+#: model:ir.model.fields,field_description:df_payroll_config.field_hr_payroll_deduction_type_update_submayor
+msgid "Update submayor"
+msgstr "Actualiza submayor"
+
+#. module: df_payroll_config
+#: help:hr.payroll.deduction.type,update_submayor:0
+msgid "Sometimes a deduction is used only for deduct without a ledger control. In this case the field is unchecked."
+msgstr "Algunas veces se usa una retención solo para realizar descuentos sin llevar un submayor. En este caso el campo estará desmarcado."

@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+
+		<!-- Deleting dashboards -->
+		<delete model="ir.ui.view" search="[('name','=','board.hr.expense.form')]" />
+ 		<delete model="ir.ui.menu" search="[('name','=','HR Manager Dashboard'),('parent_id','=','Dashboard')]"/>
+        <delete model="ir.values" search="[('name','=','Subordonate Hierarchy')]"/>
+
+		<!-- ========== Employee ========== -->
+		<record id="view_employee_form_inherit" model="ir.ui.view">
+			<field name="name">Employee</field>
+			<field name="model">hr.employee</field>
+			<field name="type">form</field>
+			<field name="priority">20</field>
+			<field name="inherit_id" ref="hr.view_employee_form" />
+			<field name="arch" type="xml">
+				<data>
+				<!-- Deleting for re-organization -->
+					<field name="department_id" position="replace"/>
+                    <field name="parent_id" position="replace"/>
+                    <field name="user_id" position="replace"/>
+                    <field name="company_id" position="replace"/>
+                    <field name="active" position="replace"/>
+                    <field name="ssnid" position="replace"/>
+                    <field name="sinid" position="replace"/>
+                    <field name="identification_id" position="replace"/>
+                    <field name="passport_id" position="replace"/>
+                    <field name="otherid" position="replace"/>
+                    <field name="work_phone" position="replace"/>
+                    <field name="mobile_phone" position="replace"/>
+                    <field name="work_email" position="replace"/>
+                    <field name="address_home_id" position="replace"/>
+                    <field name="address_id" position="replace"/>
+                    <field name="work_location" position="replace"/>
+                    <field name="gender" position="replace"/>
+                    <field name="marital" position="replace"/>
+                    <field name="country_id" position="replace"/>
+                    <field name="birthday" position="replace"/>
+                    <separator string="Job Information" position="replace"/>
+                    <field name="job_id" position="replace"/>
+                    <field name="coach_id" position="replace"/>
+                    <page string="Categories" position="replace"/>
+
+					<field name="name" position="replace">
+					    <field name="name" on_change="onchange_name(name)" options='{"regex":"^[a-zA-Zá-úüÁ-ÚÜ][a-zA-Zá-úüÁ-ÚÜ\\-_\\ \\.]*$", "invalidMsg": "It should not contain special characters"}'/>
+						<field name="last_name1" on_change="onchange_last_name1(last_name1)" required="1" options='{"regex":"^[a-zA-Zá-úüÁ-ÚÜ][a-zA-Zá-úüÁ-ÚÜ\\-_\\ \\.]*$", "invalidMsg": "It should not contain special characters"}'/>
+						<field name="last_name2" on_change="onchange_last_name2(last_name2)" required="1" options='{"regex":"^[a-zA-Zá-úüÁ-ÚÜ][a-zA-Zá-úüÁ-ÚÜ\\-_\\ \\.]*$", "invalidMsg": "It should not contain special characters"}'/>
+
+						<field name="code_length" invisible="1" />
+						<field name="code_equal_id_card" invisible="1" />
+						<field name="code_from_id_number" invisible="1" />
+						<field name="use_id_card" invisible="1" />
+						<field name="id_card_length" invisible="1" />
+
+						<field name="identification_id" required="1" on_change="onchange_identification_id(identification_id,code,otherid,code_length,code_equal_id_card,code_from_id_number,context)"
+								options='{"mask":"00000000000","regex":"(^[0-9]{2}(0[1-9]|1[012])(0[1-9]|[12][0-9]|3[01])[0-9]{5}$)","invalidMsg":"Invalid value. Only accept number of 11 digits."}'/>
+						<field name="code" required = "1" on_change="onchange_code(code,otherid,code_length,code_equal_id_card)"
+								options='{"rosend":"1","mask":"0009999999","regex":"^[0-9]+$"}'
+								attrs="{'readonly':[('code_from_id_number','=',True)]}"
+								string="Code"/>
+						<field name="otherid" on_change="onchange_other_id(code,otherid,code_equal_id_card,id_card_length)"
+								attrs="{'required':[('use_id_card','=',True)],'invisible':[('use_id_card','=',False)]}"
+								options='{"rosend":"1","mask":"0009999999","regex":"^[0-9]+$"}'/>
+						<field name="birthday" on_change="onchange_birthday(birthday)" options='{"lessThan": "0"}'/>
+
+						<field name="age" required="1"/>
+						<field name="gender" required="1"/>
+						<field name="user_id" on_change="onchange_user(user_id)" context="{'form_view_ref': 'base.view_users_form', 'default_name': (name or '')+ ' ' + (last_name1 or '') + ' ' + (last_name2 or ''), 'default_login': (name.lower() if name else ''), 'default_context_lang': context.get('lang','en_US')}"
+								groups="base.group_hr_manager,base.group_hr_user"/>
+						<field name="company_id" on_change="onchange_company(company_id,identification_id,code,otherid)" widget="selection" groups="base.group_multi_company,base.group_extended"/>
+
+					</field>
+
+                    <!-- INSIDE PERSONAL INFORMATION PAGE -->
+                    <separator colspan="2" string="Social IDs" position="replace">
+                     	<separator colspan="2" string="Home Address"/>
+                     	<group colspan="2" col="4">
+                     		<field name="street"  />
+							<field name="street2"  />
+							<field name="street3" />
+							<field name="number"  options='{"regex":"^[0-9a-zA-Z]*$"}' />
+							<field name="zip"  options='{"regex": "^([1-9]{2}|[0-9][1-9]|[1-9][0-9])[0-9]{3}$"}'/>
+							<field name="city" />
+							<field name="country_id" completion="1"
+									on_change="on_change_country(country_id,state_id,municipality_id)" />
+							<field name="state_id"
+										   attrs="{'readonly':[('country_id','=', False)]}"
+										   on_change="on_change_state(country_id,state_id,municipality_id)"
+										   domain="[('country_id','=',country_id)]" />
+							<field name="municipality_id"
+										   attrs="{'readonly':['|',('country_id','=', False),('state_id','=', False)]}"
+										   on_change="on_change_municipality(country_id,state_id,municipality_id)"
+										   domain="[('state_id','=',state_id)]" />
+						</group>
+                    </separator>
+                    <separator string="Status" colspan="2" position="replace">
+                    		<separator string="Contact" colspan="2"/>
+                			<field name="work_phone" options='{"regex":"^[\\+]?[\\d\\ ]+$"}'/>
+                            <field name="mobile_phone" options='{"regex":"^[\\+]?[\\d\\ ]+$"}'/>
+                            <field name="work_email" widget="email" />
+                            <field name="fax" options='{"regex":"^[\\+]?[\\d\\ ]+$"}'/>
+                    </separator>
+                    <separator string="Contact Information" colspan="2" position="replace"/>
+
+                    <page string="Personal Information" position="inside">
+                    	<separator string="Other Information" colspan="4" />
+                    	<group name="other_info" colspan="4" col="8">
+                    	 	<field name="marital"/>
+                    	 	<field name="eyes_color"/>
+							<field name="skin_color"/>
+							<field name="height"/>
+						</group>
+					</page>
+
+                    <page string="Personal Information" position="after">
+	                   <page name="job_info" string="Job Information">
+							<group col="6" colspan="4">
+							    <field name="job_id" string="Job" colspan="6" on_change="onchange_job(job_id)" domain="[('state','=', 'vacancy')]" required="1"/>
+							    <newline/>
+								<field name="occupational_cat_id" />
+								<field name="scholarly_level_id" />
+								<newline/>
+								<field name="salarial_group_id" />
+								<field name="scale_salary"/>
+							</group>
+							<newline />
+							<group col="4" colspan="4" name="group_emp_manager_tutor">
+								<group colspan="2" >
+	                                <separator string="Manager" colspan="4" />
+	                                <field name="parent_id" nolabel="1" colspan="4" domain="[('id','!=',id)]"/>
+                                </group>
+                               	<group colspan="2" name="coach">
+									<separator string="Coach" colspan="4" />
+									<field name="coach_id" string="Tutor" nolabel="1" colspan="4" domain="[('id','!=',id)]"/>
+								</group>
+							</group>
+						</page>
+					</page>
+				</data>
+			</field>
+		</record>
+
+		<record id="view_employee_tree_inherit" model="ir.ui.view">
+			<field name="name">Employees</field>
+			<field name="model">hr.employee</field>
+			<field name="type">tree</field>
+			<field name="priority">20</field>
+			<field name="inherit_id" ref="hr.view_employee_tree" />
+			<field name="arch" type="xml">
+				<xpath expr='//field[@name="name"]' position="replace">
+					<field name="code" />
+					<field name="full_name" />
+					<field name="position_id"/>
+					<field name="skin_color" invisible="1" />
+					<field name="identification_id" invisible="1" />
+					<field name="age" invisible="1"/>
+					<field name="eyes_color" invisible="1" />
+					<field name="gender" invisible="1" />
+					<field name="occupational_cat_id" invisible="1"/>
+					<field name="scholarly_level_id" invisible="1"/>
+					<field name="salarial_group_id" invisible="1"/>
+				</xpath>
+			    <xpath expr='//field[@name="department_id"]' position="replace"/>
+			    <xpath expr='//field[@name="company_id"]' position="replace">
+					<field name="company_id" groups="base.group_multi_company,base.group_extended"/>
+				</xpath>
+				<xpath expr='//field[@name="company_id"]' position="before">
+					<field name="department_id"/>
+				</xpath>
+				<xpath expr='//field[@name="parent_id"]' position="replace">
+					<field name="parent_id" invisible="1" />
+				</xpath>
+				<xpath expr='//field[@name="coach_id"]' position="replace">
+					<field name="coach_id" invisible="1" />
+				</xpath>
+				<xpath expr='//field[@name="job_id"]' position="replace">
+					<field name="job_id" invisible="1"/>
+				</xpath>
+				<xpath expr='//field[@name="work_phone"]' position="replace"/>
+				<xpath expr='//field[@name="work_email"]' position="replace"/>
+
+			</field>
+		</record>
+
+
+		<record id="view_employee_filter_inherit" model="ir.ui.view">
+			<field name="name">Employees</field>
+			<field name="model">hr.employee</field>
+			<field name="type">search</field>
+			<field name="priority">20</field>
+			<field name="inherit_id" ref="hr.view_employee_filter" />
+			<field name="arch" type="xml">
+		    	<search string="Employees" position="replace">
+					<search string="Employees">
+					    <field name="name" />
+						<field name="last_name1" />
+						<field name="last_name2" />
+						<field name="identification_id" />
+						<field name="code" />
+					    <field name="otherid" invisible="not context.get('use_id_card',True)"/>
+						<newline/>
+						<field name="position_id"/>
+						<field name="department_id"/>
+						<field name="occupational_cat_id"/>
+						<field name="scholarly_level_id"/>
+						<field name="salarial_group_id"/>
+						<newline />
+						<group expand="1" string="Group By...">
+							<filter string="Gender" icon="terp-personal" context="{'group_by':'gender'}" help="Group by Human Gender(Female|Male)" />
+							<filter string="Skin Color" icon="terp-personal-" help="Group by Skin color(White|Black|Mixed)"
+								context="{'group_by':'skin_color'}" />
+							<separator orientation="vertical" />
+							<filter string="Position" icon="terp-partner" context="{'group_by':'position_id'}" help="Group by Positions"/>
+							<filter string="Department" icon="terp-personal+" context="{'group_by':'department_id'}" help="Group by Departments"/>
+							<filter string="Company" icon="terp-go-home" context="{'group_by':'company_id'}" help="Group by Companies"
+								groups="base.group_multi_company,base.group_extended,base.group_hr_manager,base.group_hr_user" />
+						</group>
+					</search>
+				</search>
+
+			</field>
+		</record>
+
+		<record model="ir.ui.view" id="df_hr_base_kanban_view_employees_kanban">
+            <field name="name">Employees</field>
+            <field name="model">hr.employee</field>
+            <field name="priority">20</field>
+            <field name="inherit_id" ref="hr.hr_kanban_view_employees"/>
+            <field name="arch" type="xml">
+                 <xpath expr="//templates" position="replace">
+                      <templates>
+                            <t t-name="kanban-box">
+                                <div class="oe_employee_vignette">
+		                            <div class="oe_employee_image">
+		                                <a type="edit">
+		                                <img t-att-src="kanban_image('hr.employee', 'photo', record.id.value)" class="oe_employee_picture"/>
+		                                </a>
+		                            </div>
+		                            <div class="oe_employee_details">
+		                                <h4>
+		                                 <a type="edit">
+		                                 <field name="full_name"/>
+		                                 </a>
+		                                </h4>
+		                                <ul>
+		                                    <li t-if="record.position_id.raw_value">
+		                                    	<span t-if="record.lang_install.raw_value == 'es'">Cargo:<field t-if="record.lang_install.raw_value == 'en'" name="lang_install"/></span>
+                                            	<span t-if="record.lang_install.raw_value == 'en'">Position:<field t-if="record.lang_install.raw_value == 'es'" name="lang_install"/></span>
+		                                        <field name="position_id"/>
+		                                    </li>
+		                                    <li t-if="record.department_id.raw_value">
+		                                   	 	<span t-if="record.lang_install.raw_value == 'es'">Dpto:<field t-if="record.lang_install.raw_value == 'en'" name="lang_install"/></span>
+                                            	<span t-if="record.lang_install.raw_value == 'en'">Depart:<field t-if="record.lang_install.raw_value == 'es'" name="lang_install"/></span>
+		                                    	<field name="department_id"/>
+		                                    </li>
+		                                    <li t-if="record.mobile_phone.raw_value">
+		                                        <span t-if="record.lang_install.raw_value == 'es'">Móvil:<field t-if="record.lang_install.raw_value == 'en'" name="lang_install"/></span>
+                                            	<span t-if="record.lang_install.raw_value == 'en'">Mobile<field t-if="record.lang_install.raw_value == 'es'" name="lang_install"/></span>
+		                                        <field name="mobile_phone"/></li>
+		                                    <li t-if="record.work_email.raw_value"><a t-attf-href="mailto:#{record.work_email.value}"><field name="work_email"/></a></li>
+		                                </ul>
+		                            </div>
+		                        </div>
+		                        <script>
+		                            $('.oe_employee_picture').load(function() { if($(this).width() > $(this).height()) { $(this).addClass('oe_employee_picture_wide') } });
+		                        </script>
+		                    </t>
+		              </templates>
+		        </xpath>
+		    </field>
+        </record>
+
+		<record id="df_hr_base_employee_action" model="ir.actions.act_window">
+		    <field name="res_model">hr.employee</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">kanban,tree,form</field>
+			<field name="limit">15</field>
+			<field name="context">{'all':True}</field>
+			<field name="domain">[('active','=',True)]</field>
+			<field name="view_id" eval="view_employee_tree_inherit" />
+			<field name="search_view_id" ref="view_employee_filter_inherit" />
+		</record>
+
+		<record id="df_hr_employee_view_kanban_action" model="ir.actions.act_window.view">
+		    <field name="sequence" eval="0" />
+			<field name="view_mode">kanban</field>
+			<field name="view_id" ref="df_hr_base_kanban_view_employees_kanban" />
+			<field name="act_window_id" ref="df_hr_base_employee_action" />
+		</record>
+
+		<record id="df_hr_employee_view_tree_action" model="ir.actions.act_window.view">
+			<field name="sequence" eval="1" />
+			<field name="view_mode">tree</field>
+			<field name="view_id" ref="view_employee_tree_inherit" />
+			<field name="act_window_id" ref="df_hr_base_employee_action" />
+		</record>
+
+		<record id="df_hr_employee_view_form_action" model="ir.actions.act_window.view">
+			<field name="sequence" eval="2" />
+			<field name="view_mode">form</field>
+			<field name="view_id" ref="view_employee_form_inherit" />
+			<field name="act_window_id" ref="df_hr_base_employee_action"/>
+		</record>
+
+	</data>
+</openerp>

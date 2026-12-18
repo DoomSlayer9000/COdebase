@@ -1,0 +1,759 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_payment_order_treasury
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2014-07-23 19:00+0000\n"
+"PO-Revision-Date: 2014-07-23 19:00+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: df_payment_order_treasury
+#: model:ir.model,name:df_payment_order_treasury.model_df_change_state_step
+msgid "df.change.state.step"
+msgstr "Cambiar estado del documento"
+
+#. module: df_payment_order_treasury
+#: code:addons\df_payment_order_treasury\wizard\df_payment_order_treasury_reconciled_order_line.py:152
+#, python-format
+msgid "Please, you must define a journal in the company bank account of the financial document."
+msgstr "Por favor, debe definir un diario para la cuenta bancaria de la compañía seleccionada en el documento financiero"
+
+#. module: df_payment_order_treasury
+#: code:addons\df_payment_order_treasury\wizard\df_payment_order_treasury_reconciled_order_line.py:164
+#: code:addons\df_payment_order_treasury\wizard\df_payment_order_treasury_reconciled_order_line.py:167
+#, python-format
+msgid "There are not a period defined."
+msgstr "No hay un periodo definido."
+
+#. module: df_payment_order_treasury
+#: view:df.treasury.credit.letter:0
+msgid "Supplier"
+msgstr "Proveedor"
+
+#. module: df_payment_order_treasury
+#: view:df.finance.document:0
+#: view:df.payment.order.line:0
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.effect:0
+msgid "Partner Bank Account"
+msgstr "Cuenta bancaria cliente/proveedor"
+
+#. module: df_payment_order_treasury
+#: field:df.finance.document,is_correct_document:0
+msgid "Is_correct_document"
+msgstr "Es el documento correcto"
+
+#. module: df_payment_order_treasury
+#: field:df.payment.order.line,payment_order_reception_date:0
+msgid "Reception date"
+msgstr "Fecha de recepción"
+
+#. module: df_payment_order_treasury
+#: constraint:df.finance.document:0
+#: constraint:df.treasury.credit.letter:0
+#: constraint:df.treasury.effect:0
+msgid "Error! The code must be unique."
+msgstr "Error: El código debe ser único."
+
+#. module: df_payment_order_treasury
+#: view:df.payment.order.treasury.reconciled.order.line:0
+msgid "Reconciled"
+msgstr "Conciliado"
+
+#. module: df_payment_order_treasury
+#: constraint:df.finance.document:0
+msgid "Error: All payment order´s suppliers                     must be equals than financial document´s partner."
+msgstr "Error: Los proveedores de las órdenes y de los documentos financieros deben coincidir."
+
+#. module: df_payment_order_treasury
+#: constraint:df.treasury.effect:0
+msgid "Error: Have to exist at least one valid                     payment order detail line in the effect document."
+msgstr "Error: Debe existir al menos una línea de detalle de orden válida en el efecto."
+
+#. module: df_payment_order_treasury
+#: constraint:df.finance.document:0
+msgid "Error: Have to exist at least one valid                     payment order detail line in the document."
+msgstr "Error: Debe existir al menos una línea de detalle de orden válida en el documento financiero."
+
+#. module: df_payment_order_treasury
+#: constraint:df.treasury.effect:0
+msgid "Error: All payment order´s suppliers                     must be equals than effect document´s partner."
+msgstr "Error: El proveedor de la orden y de los efectos deben coincidir."
+
+#. module: df_payment_order_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The bank accounts of the document and the cross_references have to be of different currencies."
+msgstr "¡Error! La cuenta bancaria de la compañía del documento y las de los documentos de referencias cruzadas deben tener diferentes monedas."
+
+#. module: df_payment_order_treasury
+#: constraint:df.treasury.effect:0
+msgid "Error! Liquidity dates of terms can not be equal."
+msgstr "¡Error! Las fechas de liquidez de los plazos no pueden ser iguales."
+
+#. module: df_payment_order_treasury
+#: view:df.change.state.step:0
+#: view:df.treasury.statement:0
+msgid "Approved"
+msgstr "Aprobada"
+
+#. module: df_payment_order_treasury
+#: constraint:df.payment.order.line:0
+msgid "The indicator must be unique by order, analytic account and reference!"
+msgstr "El indicador debe ser único por orden, cuenta analítica y referencia."
+
+#. module: df_payment_order_treasury
+#: view:df.treasury.credit.letter:0
+msgid "Credit letters"
+msgstr "Cartas de crédito"
+
+#. module: df_payment_order_treasury
+#: code:addons\df_payment_order_treasury\df_payment_order_treasury.py:2673
+#: view:df.payment.order:0
+#, python-format
+msgid "Recovery Details"
+msgstr "Detalles de cobros"
+
+#. module: df_payment_order_treasury
+#: code:addons\df_payment_order_treasury\wizard\df_finance_document_line_update.py:83
+#, python-format
+msgid "df.finance.document"
+msgstr "Documento financiero"
+
+#. module: df_payment_order_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The cross-reference document must have the same partner that the base document"
+msgstr "¡Error! El cliente/proveedor del documento referenciado debe ser el mismo que el del documento que lo referencia."
+
+#. module: df_payment_order_treasury
+#: view:df.change.state.step:0
+#: view:df.treasury.statement:0
+msgid "Discarded"
+msgstr "Descartada"
+
+#. module: df_payment_order_treasury
+#: field:df.payment.order.line,receible_amount:0
+#: field:df.payment.order.treasury.reconciled.order.line,amount:0
+msgid "Amount"
+msgstr "Importe"
+
+#. module: df_payment_order_treasury
+#: code:addons\df_payment_order_treasury\df_payment_order_treasury.py:2533
+#, python-format
+msgid "Recovery order"
+msgstr "Orden de cobro"
+
+#. module: df_payment_order_treasury
+#: code:addons\df_payment_order_treasury\df_payment_order_treasury.py:795
+#, python-format
+msgid "Amount receiable"
+msgstr "Importe a cobrar"
+
+#. module: df_payment_order_treasury
+#: code:addons\df_payment_order_treasury\df_payment_order_treasury.py:798
+#: code:addons\df_payment_order_treasury\df_payment_order_treasury.py:2530
+#, python-format
+msgid "Amount receivable"
+msgstr "Importe a cobrar"
+
+#. module: df_payment_order_treasury
+#: field:df.payment.order.line,payment_order_is_debit:0
+msgid "Is Debit"
+msgstr "Es débito"
+
+#. module: df_payment_order_treasury
+#: field:df.finance.document.line,pay_ord_line_id:0
+msgid "Payment Order Line"
+msgstr "Línea de detalle"
+
+#. module: df_payment_order_treasury
+#: code:addons\df_payment_order_treasury\wizard\df_payment_order_treasury_reconciled_order_line.py:169
+#, python-format
+msgid "with nature "
+msgstr "con naturaleza "
+
+#. module: df_payment_order_treasury
+#: code:addons\df_payment_order_treasury\wizard\df_payment_order_treasury_reconciled_order_line.py:171
+#, python-format
+msgid "and date "
+msgstr "y fecha "
+
+#. module: df_payment_order_treasury
+#: code:addons\df_payment_order_treasury\df_payment_order_treasury.py:2528
+#, python-format
+msgid "Recovery order line"
+msgstr "Línea de detalle"
+
+#. module: df_payment_order_treasury
+#: field:df.payment.order.line,payment_order_bank_account:0
+msgid "Company bank account"
+msgstr "Cuenta de la compañía"
+
+#. module: df_payment_order_treasury
+#: field:df.payment.order.treasury.reconciled.order.line,move_line1_account_id:0
+msgid "Account 1"
+msgstr "Cuenta de activo circulante"
+
+#. module: df_payment_order_treasury
+#: field:df.payment.order.treasury.reconciled.order.line,company_account_id:0
+msgid "Account 2"
+msgstr "Cuenta de ganancia/pérdida no realizada"
+
+#. module: df_payment_order_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The receipt date cannot be before the emission date and delivery date and after due date."
+msgstr "¡Error! La fecha de recepción no debe ser menor que la fecha de emisión y la fecha de entrega, ni mayor que la fecha de vencimiento."
+
+#. module: df_payment_order_treasury
+#: constraint:df.treasury.credit.letter:0
+#: constraint:df.treasury.effect:0
+msgid "Error! A  payment order detail line only must belong to a term."
+msgstr "Error: Una línea de detalle de una orden solamente puede estar asociada a un plazo."
+
+#. module: df_payment_order_treasury
+#: view:df.finance.document:0
+#: view:df.payment.order.line:0
+#: field:df.payment.order.line,payment_order_partner:0
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.effect:0
+msgid "Partner"
+msgstr "Cliente/proveedor"
+
+#. module: df_payment_order_treasury
+#: view:df.change.state.step:0
+#: view:df.treasury.statement:0
+msgid "You can decide the actions to be carried out with the detail lines of the orders associated with this document. The following describes the possible variants:"
+msgstr "Usted puede decidir que acción llevar a cabo con las líneas de detalle de las órdenes asociadas al documento. A continuación se describen las posibles variantes:"
+
+#. module: df_payment_order_treasury
+#: field:df.finance.document,is_debit:0
+msgid "Is debit"
+msgstr "Es débito"
+
+#. module: df_payment_order_treasury
+#: code:addons\df_payment_order_treasury\wizard\df_finance_document_line_update.py:56
+#, python-format
+msgid "Update Financial Document Line"
+msgstr "Actualizar Línea de Documento Financiero"
+
+#. module: df_payment_order_treasury
+#: constraint:df.payment.order:0
+msgid "Error: Have to exist at least one valid detail line in the payment order."
+msgstr "Error: Tiene que existir al menos una lí­nea de detalle válida en la orden."
+
+#. module: df_payment_order_treasury
+#: model:ir.model,name:df_payment_order_treasury.model_df_payment_order
+msgid "df.payment.order"
+msgstr "Orden de Pago"
+
+#. module: df_payment_order_treasury
+#: code:addons\df_payment_order_treasury\wizard\df_payment_order_treasury_reconciled_order_line.py:168
+#, python-format
+msgid "Finance document type"
+msgstr "Tipo de documento financiero"
+
+#. module: df_payment_order_treasury
+#: constraint:df.payment.order.line:0
+#: constraint:df.payment.request.line:0
+msgid "Error: The detail line amount has to be bigger than cero and less than solicited amount."
+msgstr "Error: El importe de la línea de detalle tiene que ser mayor que cero y menor que el importe solicitado."
+
+#. module: df_payment_order_treasury
+#: view:df.treasury.credit.letter:0
+msgid "Interest"
+msgstr "Interés"
+
+#. module: df_payment_order_treasury
+#: code:addons\df_payment_order_treasury\df_payment_order_treasury.py:1015
+#, python-format
+msgid "This period is close"
+msgstr "Este período está cerrado."
+
+#. module: df_payment_order_treasury
+#: view:df.finance.document:0
+msgid "Solicitude Lines"
+msgstr "Líneas de Detalle"
+
+#. module: df_payment_order_treasury
+#: constraint:df.treasury.effect:0
+msgid "Error! The liquidity date can not be before the emission date."
+msgstr "¡Error! La fecha de liquidez no puede ser anterior a la fecha de emisión."
+
+#. module: df_payment_order_treasury
+#: model:ir.model,name:df_payment_order_treasury.model_df_treasury_credit_letter
+msgid "Credit letter"
+msgstr "Carta de crédito"
+
+#. module: df_payment_order_treasury
+#: constraint:df.payment.order:0
+msgid "Error: The reception date can't less than the emission date."
+msgstr "Error: La fecha de recepción no puede ser anterior a la fecha de emisión."
+
+#. module: df_payment_order_treasury
+#: view:df.treasury.statement:0
+msgid "Payment order detail lines decision"
+msgstr "Decisión asociada a las líneas de detalle de órdenes."
+
+#. module: df_payment_order_treasury
+#: constraint:df.treasury.effect:0
+msgid "Error: All payment order´s company bank accounts                     must be equals than effect document´s company bank                          account."
+msgstr "Error: Las cuentas bancarias de la compañía de las órdenes y las cuentas bancarias de la compañía de los efectos deben coincidir."
+
+#. module: df_payment_order_treasury
+#: code:addons\df_payment_order_treasury\df_payment_order_treasury.py:2668
+#: view:df.payment.order:0
+#, python-format
+msgid "Payments Details"
+msgstr "Detalles de pagos"
+
+#. module: df_payment_order_treasury
+#: constraint:df.finance.document:0
+#: constraint:df.treasury.credit.letter:0
+msgid "Error! Must be at least one detail line item in the financial document."
+msgstr "¡Error! Debe haber al menos una línea de detalle en el documento financiero."
+
+#. module: df_payment_order_treasury
+#: model:ir.model,name:df_payment_order_treasury.model_df_treasury_statement
+msgid "df.treasury.statement"
+msgstr "df.treasury.statement"
+
+#. module: df_payment_order_treasury
+#: constraint:df.treasury.effect:0
+msgid "Error: All payment order´s supplier bank accounts                     must be equals than effect document´s partner bank                         accounts."
+msgstr "Error: Las cuentas bancarias del proveedor de las órdenes y las cuentas bancarias del proveedor de los efectos deben coincidir."
+
+#. module: df_payment_order_treasury
+#: help:df.payment.order.line,receible_amount:0
+msgid "Total amount to receive."
+msgstr "Importe total a cobrar."
+
+#. module: df_payment_order_treasury
+#: field:df.payment.order.line,dummy:0
+msgid "Dummy"
+msgstr "Ficticio"
+
+#. module: df_payment_order_treasury
+#: field:df.payment.order,finance_doc_ids:0
+msgid "Payment details"
+msgstr "Detalles de pagos"
+
+#. module: df_payment_order_treasury
+#: field:df.finance.document,data_complete:0
+msgid "Data complete"
+msgstr "Datos completos"
+
+#. module: df_payment_order_treasury
+#: view:df.change.state.step:0
+#: view:df.treasury.statement:0
+msgid "- Discarded: The amount of detail lines will not be taken into account in future orders."
+msgstr "- Descartada: El importe de las líneas de detalle no se tendrá en cuenta en futuras órdenes."
+
+#. module: df_payment_order_treasury
+#: field:df.change.state.step,signature:0
+#: field:df.treasury.statement,signature:0
+msgid "Row security signature"
+msgstr "Columna de seguridad"
+
+#. module: df_payment_order_treasury
+#: code:addons\df_payment_order_treasury\df_payment_order_treasury.py:793
+#: code:addons\df_payment_order_treasury\df_payment_order_treasury.py:1598
+#, python-format
+msgid "Recovery order lines"
+msgstr "Líneas de orden de cobro"
+
+#. module: df_payment_order_treasury
+#: view:df.change.state.step:0
+msgid "Orders detail lines decision"
+msgstr "¿Qué desea hacer con las líneas de detalle de las órdenes?"
+
+#. module: df_payment_order_treasury
+#: code:addons\df_payment_order_treasury\df_payment_order_treasury.py:787
+#: code:addons\df_payment_order_treasury\df_payment_order_treasury.py:790
+#: code:addons\df_payment_order_treasury\df_payment_order_treasury.py:2523
+#, python-format
+msgid "Amount payable"
+msgstr "Importe a pagar"
+
+#. module: df_payment_order_treasury
+#: view:df.change.state.step:0
+#: view:df.treasury.statement:0
+msgid "- Approved: No need to create a new order to go through the whole process, but may be included in new financial documents."
+msgstr "- Aprobada: No necesita crear una nueva orden que transite por todo el proceso, podrá ser incluida en un nuevo documento financiero."
+
+#. module: df_payment_order_treasury
+#: constraint:df.treasury.credit.letter:0
+msgid "Error: All payment order´s partners                     must be equals than credit letter document´s partner."
+msgstr "Error: Todos los clientes/proveedores de las órdenes deben ser igual al cliente/proveedor de la carta de crédito."
+
+#. module: df_payment_order_treasury
+#: constraint:df.payment.order:0
+msgid "Error: The partner bank account selected don´t below to the partner selected."
+msgstr "Error: La cuenta bancaria del cliente/proveedor seleccionada no está dentro de las cuentas bancarias del cliente/proveedor seleccionado."
+
+#. module: df_payment_order_treasury
+#: constraint:df.payment.request.line:0
+msgid "The indicator must be unique by request, analytic account and reference!"
+msgstr "El indicador debe ser único por solicitud, cuenta analítica y referencia"
+
+#. module: df_payment_order_treasury
+#: model:ir.model,name:df_payment_order_treasury.model_df_finance_document
+msgid "Base Document"
+msgstr "Documento base"
+
+#. module: df_payment_order_treasury
+#: constraint:df.payment.order:0
+msgid "Error: -The company bank account has to be in the currency below to the payment order type. \n"
+"-The company bank account cant be closed."
+msgstr "Error: -La cuenta bancaria de la compañía tiene que estar en la moneda del tipo de orden de pago. \n"
+"-La cuenta bancaria no puede estar cerrada."
+
+#. module: df_payment_order_treasury
+#: view:df.change.state.step:0
+#: view:df.treasury.statement:0
+msgid "Canceled"
+msgstr "Cancelada"
+
+#. module: df_payment_order_treasury
+#: constraint:df.finance.document:0
+msgid "Error: All payment order´s supplier bank accounts                     must be equals than financial document´s partner                          bank accounts."
+msgstr "Error: Todas las cuentas bancarias de proveedores de las órdenes deben ser iguales a las cuentas bancarias asociadas de documentos financieros."
+
+#. module: df_payment_order_treasury
+#: model:ir.model,name:df_payment_order_treasury.model_df_finance_document_line
+msgid "Document line"
+msgstr "Línea del documento"
+
+#. module: df_payment_order_treasury
+#: view:df.treasury.credit.letter:0
+msgid "Due"
+msgstr "Vencimiento"
+
+#. module: df_payment_order_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The sum of the amount of detail lines can not be greater than the amount of the financial document."
+msgstr "¡Error! La suma del importe de las líneas de detalle no debe ser mayor al importe del documento financiero."
+
+#. module: df_payment_order_treasury
+#: field:df.payment.order.line,payment_order_partner_bank_account:0
+msgid "Partner bank account"
+msgstr "Cuenta bancaria cliente/proveedor"
+
+#. module: df_payment_order_treasury
+#: help:df.payment.order.treasury.reconciled.order.line,amount:0
+msgid "Total amount to be reconciled."
+msgstr "Importe total a ser reconciliado.."
+
+#. module: df_payment_order_treasury
+#: view:df.payment.order.treasury.reconciled.order.line:0
+msgid "Reconciled order line"
+msgstr "Reconciliar línea de la orden"
+
+#. module: df_payment_order_treasury
+#: constraint:df.finance.document.line:0
+msgid "The amount of detail lines must be greater than zero."
+msgstr "El importe de las líneas de detalle debe ser mayor que cero."
+
+#. module: df_payment_order_treasury
+#: constraint:df.treasury.effect:0
+msgid "Error: All reception date´s payment order´s lines                     must be bigger than emmission date´s effect document."
+msgstr "Error: Las fechas de recepción de las órdenes deben ser anteriores a las fechas de emisión de los efectos."
+
+#. module: df_payment_order_treasury
+#: constraint:df.treasury.credit.letter:0
+msgid "Error! The principal can not be less than or equal to zero."
+msgstr "¡Error! El principal no puede ser menor o igual a 0."
+
+#. module: df_payment_order_treasury
+#: field:df.change.state.step,read_time_stamp:0
+#: field:df.finance.document,change_imp_states:0
+#: field:df.finance.document.line,is_correct_document:0
+#: field:df.finance.document.line,is_debit:0
+#: field:df.payment.order.line,blocked:0
+#: field:df.treasury.statement,read_time_stamp:0
+msgid "unknown"
+msgstr "Desconocido"
+
+#. module: df_payment_order_treasury
+#: model:ir.model,name:df_payment_order_treasury.model_df_treasury_effect
+msgid "Effect"
+msgstr "Efecto"
+
+#. module: df_payment_order_treasury
+#: model:ir.model,name:df_payment_order_treasury.model_df_payment_order_treasury_reconciled_order_line
+msgid "df.payment.order.treasury.reconciled.order.line"
+msgstr "df.payment.order.treasury.reconciled.order.line"
+
+#. module: df_payment_order_treasury
+#: view:df.payment.order.line:0
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.effect:0
+msgid "Payment Order Lines"
+msgstr "Líneas de detalle"
+
+#. module: df_payment_order_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The due date cannot be before the emission date."
+msgstr "¡Error! La fecha de vencimiento no debe ser anterior a la fecha de emisión."
+
+#. module: df_payment_order_treasury
+#: constraint:df.finance.document:0
+msgid "Error: All reception date´s payment order´s lines                     must be bigger than emmission date´s financial document."
+msgstr "Error: Las fechas de recepción de las órdenes deben ser anteriores a las fechas de emisión del documento financiero."
+
+#. module: df_payment_order_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The emission date cannot be after today and before the open date of company bank account."
+msgstr "¡Error! La fecha de emisión no debe ser posterior a la fecha actual, ni anterior a la fecha de apertura de la cuenta bancaria de su compañía."
+
+#. module: df_payment_order_treasury
+#: constraint:df.treasury.credit.letter:0
+msgid "Error: All reception date´s payment order´s lines                     must be bigger than emmission date´s credit letter                      document."
+msgstr "Error: La fecha de recepción de las líneas de detalle de las órdenes deben ser posteriores a las fechas de emisión de las cartas de crédito."
+
+#. module: df_payment_order_treasury
+#: constraint:df.treasury.credit.letter:0
+msgid "Error: All payment order´s company bank accounts                     must be equals than credit letter document´s company bank                      account."
+msgstr "Error: Las cuentas bancarias de la compañía de la orden y las cuantas bancaria de la compañía de la carta de crédito deben coincidir."
+
+#. module: df_payment_order_treasury
+#: view:df.treasury.credit.letter:0
+msgid "Processed"
+msgstr "Tramitado"
+
+#. module: df_payment_order_treasury
+#: code:addons\df_payment_order_treasury\df_payment_order_treasury.py:1015
+#: code:addons\df_payment_order_treasury\df_payment_order_treasury.py:2430
+#, python-format
+msgid "Error"
+msgstr "Error"
+
+#. module: df_payment_order_treasury
+#: code:addons\df_payment_order_treasury\wizard\df_payment_order_treasury_reconciled_order_line.py:172
+#, python-format
+msgid "finance_document"
+msgstr "finance_document"
+
+#. module: df_payment_order_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The bank accounts of the document and their children have to be in the same currency."
+msgstr "¡Error! Las cuentas bancarias de un documento y las subcuentas de estas deben tener la misma moneda."
+
+#. module: df_payment_order_treasury
+#: view:df.finance.document:0
+#: view:df.payment.order.line:0
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.effect:0
+msgid "Code"
+msgstr "Código"
+
+#. module: df_payment_order_treasury
+#: constraint:df.payment.order:0
+msgid "Error: The provider is not correct. Verify that the selected vendor is provider type if the selected provenance is Purchase, otherwise the provider must be of type employee."
+msgstr "Error: El proveedor seleccionado no es correcto. Verifique dependiendo de la naturaleza de la orden si debe seleccionar un cliente, un proveedor o un empleado."
+
+#. module: df_payment_order_treasury
+#: code:addons\df_payment_order_treasury\df_payment_order_treasury.py:2521
+#, python-format
+msgid "Payment order line"
+msgstr "Línea de detalle"
+
+#. module: df_payment_order_treasury
+#: view:df.change.state.step:0
+#: view:df.treasury.statement:0
+msgid "This action will change the orders details line status to state discarded. Do you want to proceed?"
+msgstr "Esta acción cambiará el estado de las líneas de detalle de las órdenes a estado descartada. ¿Desea continuar?"
+
+#. module: df_payment_order_treasury
+#: code:addons\df_payment_order_treasury\df_payment_order_treasury.py:785
+#: code:addons\df_payment_order_treasury\df_payment_order_treasury.py:1595
+#: view:df.finance.document:0
+#: field:df.finance.document,pay_ord_line_ids:0
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.effect:0
+#, python-format
+msgid "Payment order lines"
+msgstr "Líneas de orden de pago"
+
+#. module: df_payment_order_treasury
+#: constraint:df.finance.document:0
+msgid "Error: All payment order´s company bank accounts                     must be equals than financial document´s company                          bank account."
+msgstr "Error: Las cuentas bancarias de la compañía y las cuentas bancarias de los documentos financieros deben coincidir."
+
+#. module: df_payment_order_treasury
+#: code:addons\df_payment_order_treasury\df_payment_order_treasury.py:2526
+#: field:df.payment.order.line,payment_order_code:0
+#, python-format
+msgid "Payment order"
+msgstr "Orden de pago"
+
+#. module: df_payment_order_treasury
+#: view:df.payment.order.treasury.reconciled.order.line:0
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: df_payment_order_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The cross-reference document exists"
+msgstr "¡Error! La referencia cruzada del documento ya ha sido asignada."
+
+#. module: df_payment_order_treasury
+#: view:df.change.state.step:0
+#: view:df.treasury.statement:0
+msgid "This action will change the orders details line status to state approved. Do you want to proceed?"
+msgstr "Esta acción cambiará el estado de las líneas de detalle de las órdenes a estado aprobada. ¿Desea continuar?"
+
+#. module: df_payment_order_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The delevery date cannot be before the emission date and after due date."
+msgstr "¡Error! La fecha de entrega no debe ser anterior a la fecha de emisión, ni posterior a la fecha de vencimiento."
+
+#. module: df_payment_order_treasury
+#: view:df.payment.order.treasury.reconciled.order.line:0
+msgid "General information"
+msgstr "Información general"
+
+#. module: df_payment_order_treasury
+#: code:addons\df_payment_order_treasury\wizard\df_payment_order_treasury_reconciled_order_line.py:67
+#, python-format
+msgid "Reconciled detail line"
+msgstr "Reconciliar línea de detalle"
+
+#. module: df_payment_order_treasury
+#: view:df.change.state.step:0
+#: view:df.treasury.statement:0
+msgid "- Canceled: The amount of detail line should be taken into account in a future order will happen again throughout the process."
+msgstr "- Cancelada: El importe de las líneas de detalle será tomado en cuenta en futuras órdenes que deberán pasar nuevamente por todo el proceso."
+
+#. module: df_payment_order_treasury
+#: field:df.change.state.step,hide_btn:0
+#: field:df.treasury.statement,hide_btn:0
+msgid "hide_btn"
+msgstr "hide_btn"
+
+#. module: df_payment_order_treasury
+#: constraint:df.payment.order:0
+msgid "Error: The reference payment order has to be in different currency that the current payment order"
+msgstr "Error: La orden de referencia tiene que estar en una moneda distinta a la de la orden."
+
+#. module: df_payment_order_treasury
+#: view:df.treasury.credit.letter:0
+msgid "Returned"
+msgstr "Devuelto"
+
+#. module: df_payment_order_treasury
+#: constraint:df.treasury.effect:0
+msgid "Error! A document cannot be referenced to the same or a document with terms"
+msgstr "¡Error! Un documento no puede referenciar un documento con plazos, ni a sí mismo."
+
+#. module: df_payment_order_treasury
+#: constraint:df.treasury.credit.letter:0
+msgid "Error: All payment order´s partner bank accounts                     must be equals than credit letter document´s partner bank                      accounts."
+msgstr "Error: Todas la cuentas bancarias del cliente/proveedor deben ser iguales a la definida en la carta de crédito."
+
+#. module: df_payment_order_treasury
+#: code:addons\df_payment_order_treasury\wizard\df_payment_order_treasury_reconciled_order_line.py:170
+#, python-format
+msgid "in the state "
+msgstr "en el estado "
+
+#. module: df_payment_order_treasury
+#: view:df.finance.document:0
+#: view:df.payment.order.line:0
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.effect:0
+msgid "Reception Date"
+msgstr "Fecha recepción"
+
+#. module: df_payment_order_treasury
+#: model:ir.model,name:df_payment_order_treasury.model_df_payment_order_line
+msgid "df.payment.order.line"
+msgstr "Línea de detalle de la orden"
+
+#. module: df_payment_order_treasury
+#: view:df.finance.document.line:0
+msgid "Edit"
+msgstr "Editar"
+
+#. module: df_payment_order_treasury
+#: view:df.treasury.credit.letter:0
+msgid "Total amount"
+msgstr "Importe total"
+
+#. module: df_payment_order_treasury
+#: view:df.finance.document:0
+#: view:df.payment.order.line:0
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.effect:0
+msgid "Bank Account"
+msgstr "Cuenta bancaria compañía"
+
+#. module: df_payment_order_treasury
+#: model:ir.model,name:df_payment_order_treasury.model_df_payment_request_line
+msgid "df.payment.request.line"
+msgstr "df.payment.request.line"
+
+#. module: df_payment_order_treasury
+#: code:addons\df_payment_order_treasury\wizard\df_payment_order_treasury_reconciled_order_line.py:151
+#: code:addons\df_payment_order_treasury\wizard\df_payment_order_treasury_reconciled_order_line.py:163
+#: code:addons\df_payment_order_treasury\wizard\df_payment_order_treasury_reconciled_order_line.py:166
+#, python-format
+msgid "Error !"
+msgstr "¡Error!"
+
+#. module: df_payment_order_treasury
+#: field:df.payment.order.line,finc_doc_ids:0
+#: field:df.payment.order.line,finc_doc_line_ids:0
+msgid "Finance documents"
+msgstr "Documentos financieros"
+
+#. module: df_payment_order_treasury
+#: code:addons\df_payment_order_treasury\df_payment_order_treasury.py:2431
+#, python-format
+msgid "You can not cancel a detail line related with a live finance document."
+msgstr "No puede cancelar una línea de detalle que está relacionada con un documento financiero vivo."
+
+#. module: df_payment_order_treasury
+#: view:df.change.state.step:0
+#: view:df.treasury.statement:0
+msgid "This action will change the orders details line status to state canceled. Do you want to proceed?"
+msgstr "Esta acción cambiará el estado de las líneas de detalle de las órdenes a estado cancelada. ¿Desea continuar?"
+
+#. module: df_payment_order_treasury
+#: constraint:df.treasury.credit.letter:0
+msgid "Error! The interest percent can not be less than or equal to zero."
+msgstr "¡Error! El porciento de interés no puede ser menor o igual a 0."
+
+#. module: df_payment_order_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The person who receives the document must be different from the person who deliver."
+msgstr "¡Error! La persona que recibe el documento tiene que ser diferente a la persona que lo entrega."
+
+#. module: df_payment_order_treasury
+#: constraint:df.finance.document:0
+msgid "Error! A document cannot be referenced to the same"
+msgstr "¡Error! Un documento no se debe referenciar a sí mismo."
+
+#. module: df_payment_order_treasury
+#: field:df.treasury.effect,have_term:0
+msgid "Have term"
+msgstr "Tiene plazo"
+
+#. module: df_payment_order_treasury
+#: code:addons\df_payment_order_treasury\wizard\df_payment_order_treasury_reconciled_order_line.py:128
+#: code:addons\df_payment_order_treasury\wizard\df_payment_order_treasury_reconciled_order_line.py:139
+#, python-format
+msgid "Finance reconciled account move line "
+msgstr "Reconciliar línea de asiento contable"
+
+#. module: df_payment_order_treasury
+#: view:df.treasury.credit.letter:0
+msgid "Principal"
+msgstr "Principal"
+

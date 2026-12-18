@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<openerp>
+	<data>
+		<record id="df_hr_subsidy_maternity_license" model="ir.rule">
+			<field name="name">Maternity license rule</field>
+			<field model="ir.model" name="model_id"
+				ref="model_df_hr_subsidy_maternity_license" />
+			<field eval="True" name="global" />
+			<field name="domain_force">['|',('employee_id.company_id','=',False),('employee_id.company_id','child_of',[user.company_id.id])]
+			</field>
+		</record>
+		<record id="df_hr_subsidy_maternity_license_my_employee" model="ir.rule">
+			<field name="name">My employee maternity license rule</field>
+			<field model="ir.model" name="model_id"
+				ref="model_df_hr_subsidy_maternity_license" />
+			<field eval="True" name="global" />
+			<field name="domain_force">[('employee_id.user_id','=',user.id)]</field>
+			<field name="groups" eval="[(4,ref('df_hr_base.group_hr_my_user'))]" />
+		</record>
+		<record id="df_hr_subsidy_medical_certificate" model="ir.rule">
+			<field name="name">Medical certificate rule</field>
+			<field model="ir.model" name="model_id"
+				ref="model_df_hr_subsidy_medical_certificate" />
+			<field eval="True" name="global" />
+			<field name="domain_force">['|',('employee_id.company_id','=',False),('employee_id.company_id','child_of',[user.company_id.id])]
+			</field>
+		</record>
+		<record id="df_hr_subsidy_medical_certificate_my_employee"
+			model="ir.rule">
+			<field name="name">My employee medical certificate rule</field>
+			<field model="ir.model" name="model_id"
+				ref="model_df_hr_subsidy_medical_certificate" />
+			<field eval="True" name="global" />
+			<field name="domain_force">[('employee_id.user_id','=',user.id)]</field>
+			<field name="groups" eval="[(4,ref('df_hr_base.group_hr_my_user'))]" />
+		</record>
+	</data>
+</openerp>

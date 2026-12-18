@@ -1,0 +1,1486 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_treasury
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2014-06-24 20:21+0000\n"
+"PO-Revision-Date: 2014-06-24 20:21+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: df_treasury
+#: help:res.partner,property_account_various_payable:0
+msgid "This account will be used instead of the default one as the various payable account for the current partner."
+msgstr "Esta cuenta será usada en lugar de la cuenta por pagar diversa predeterminada para el cliente/proveedor actual."
+
+#. module: df_treasury
+#: view:df.treasury.effect:0
+msgid "Devuelto"
+msgstr "Devuelto"
+
+#. module: df_treasury
+#: field:df.treasury.credit.letter,payed_amount:0
+msgid "Payed amount"
+msgstr "Pagado"
+
+#. module: df_treasury
+#: field:df.treasury.term,number_days:0
+msgid "Number of days"
+msgstr "Cantidad de días"
+
+#. module: df_treasury
+#: code:addons\df_treasury\wizard\df_treasury_re_schedule.py:73
+#, python-format
+msgid "The date selected can not be earlier than or equal the emission date of the credit letter."
+msgstr "La fecha seleccionada no puede ser menor o igual que la fecha de emisión de la carta de crédito."
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:1204
+#, python-format
+msgid "You must define the receivable account."
+msgstr "Debe definir la cuenta por cobrar."
+
+#. module: df_treasury
+#: view:df.treasury.schedule.step1:0
+msgid "Define terms parameters"
+msgstr "Definir parámetros del plazo"
+
+#. module: df_treasury
+#: field:df.treasury.schedule.term,df_treasury_schedule_step2_id:0
+msgid "Step2"
+msgstr "Paso 2"
+
+#. module: df_treasury
+#: view:df.treasury.shipment:0
+#: field:df.treasury.term,shipment_id:0
+#: model:ir.model,name:df_treasury.model_df_treasury_shipment
+msgid "Shipment"
+msgstr "Embarque"
+
+#. module: df_treasury
+#: model:ir.model,name:df_treasury.model_df_treasury_schedule_step2
+msgid "Step2."
+msgstr "Paso 2."
+
+#. module: df_treasury
+#: constraint:res.partner.bank:0
+msgid "The code can only be formed by numbers."
+msgstr "El código solo puede estar formado por números."
+
+#. module: df_treasury
+#: code:addons\df_treasury\wizard\df_treasury_statement.py:177
+#, python-format
+msgid "Aborting a document"
+msgstr "Anulando el documento"
+
+#. module: df_treasury
+#: constraint:df.finance.document:0
+#: constraint:df.treasury.credit.letter:0
+#: constraint:df.treasury.effect:0
+msgid "Error! The code must be unique."
+msgstr "¡Error! El código debe ser único."
+
+#. module: df_treasury
+#: field:df.treasury.effect,hidden_btn_expired:0
+msgid "Hidden button expired"
+msgstr "Hidden button expired"
+
+#. module: df_treasury
+#: field:df.treasury.shipment,amount:0
+msgid "Principal amount"
+msgstr "Principal"
+
+#. module: df_treasury
+#: model:ir.actions.act_window,name:df_treasury.df_action_finance_document_suppliers
+#: model:ir.ui.menu,name:df_treasury.df_doc_suppliers_item_menu
+msgid "Outcome list"
+msgstr "Listado de egresos"
+
+#. module: df_treasury
+#: constraint:df.treasury.credit.letter:0
+msgid "Error! The principal can not be less than or equal to zero."
+msgstr "¡Error! El principal no puede ser menor o igual a 0."
+
+#. module: df_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The bank accounts of the document and the cross_references have to be of different currencies."
+msgstr "¡Error! La cuenta bancaria de la compañía del documento y las de los documentos de referencias cruzadas deben tener diferentes monedas."
+
+#. module: df_treasury
+#: view:df.treasury.effect:0
+#: model:ir.ui.menu,name:df_treasury.df_customers_effects_group_menu
+#: model:ir.ui.menu,name:df_treasury.df_suppliers_effects_group_menu
+msgid "Effects"
+msgstr "Efectos"
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.effect:0
+msgid "Others"
+msgstr "Otros"
+
+#. module: df_treasury
+#: constraint:df.treasury.effect:0
+msgid "Error! Liquidity dates of terms can not be equal."
+msgstr "¡Error! Las fechas de liquidez de los plazos no pueden ser iguales."
+
+#. module: df_treasury
+#: field:df.treasury.schedule.step1,terms_duration:0
+msgid "Terms's duration (days)"
+msgstr "Duración de plazos (días)"
+
+#. module: df_treasury
+#: field:df.treasury.term,debt:0
+msgid "Debt"
+msgstr "Débito"
+
+#. module: df_treasury
+#: help:df.treasury.credit.letter,distributing:0
+msgid "Sum of the amounts of detail lines that have already been assigned."
+msgstr "Suma de los importes de las líneas de detalles que ya han sido distribuidas."
+
+#. module: df_treasury
+#: constraint:res.partner.bank:0
+msgid "Error! You have not set an opening date."
+msgstr "¡Error! Usted no ha definido una fecha de apertura."
+
+#. module: df_treasury
+#: field:df.treasury.credit.letter,show_delete_schedule:0
+msgid "Delete Schedule"
+msgstr "Eliminar calendario"
+
+#. module: df_treasury
+#: help:df.treasury.effect,financing:0
+msgid "Defines whether the change letter is financing or not."
+msgstr "Indica si la letra de cambio es financiada o no."
+
+#. module: df_treasury
+#: sql_constraint:res.partner:0
+msgid "The short description must be unique!."
+msgstr "La denominación debe ser única."
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+msgid "Credit letters"
+msgstr "Cartas de crédito"
+
+#. module: df_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The cross-reference document must have the same partner that the base document"
+msgstr "¡Error! El cliente/proveedor del documento referenciado debe ser el mismo que el del documento que lo referencia."
+
+#. module: df_treasury
+#: field:df.treasury.effect,payment_term:0
+msgid "Payment term"
+msgstr "Con plazos"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:335
+#, python-format
+msgid "Must be at least one detail line item in the effect."
+msgstr "Debe haber al menos una línea de detalle en el efecto."
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_credit_letter.py:447
+#: code:addons\df_treasury\df_treasury_credit_letter.py:455
+#: code:addons\df_treasury\df_treasury_credit_letter.py:1352
+#: code:addons\df_treasury\df_treasury_credit_letter.py:1462
+#: code:addons\df_treasury\df_treasury_credit_letter.py:1491
+#: code:addons\df_treasury\df_treasury_credit_letter.py:2499
+#: code:addons\df_treasury\df_treasury_credit_letter.py:2522
+#: code:addons\df_treasury\df_treasury_credit_letter.py:2532
+#: code:addons\df_treasury\df_treasury_effect.py:334
+#: code:addons\df_treasury\df_treasury_effect.py:358
+#: code:addons\df_treasury\df_treasury_effect.py:371
+#: code:addons\df_treasury\df_treasury_effect.py:393
+#: code:addons\df_treasury\df_treasury_effect.py:436
+#: code:addons\df_treasury\df_treasury_effect.py:442
+#: code:addons\df_treasury\df_treasury_effect.py:483
+#: code:addons\df_treasury\df_treasury_effect.py:1114
+#: code:addons\df_treasury\df_treasury_effect.py:1130
+#: code:addons\df_treasury\df_treasury_effect.py:1173
+#: code:addons\df_treasury\df_treasury_effect.py:1185
+#: code:addons\df_treasury\df_treasury_effect.py:1204
+#: code:addons\df_treasury\df_treasury_effect.py:1214
+#: code:addons\df_treasury\df_treasury_effect.py:1245
+#: code:addons\df_treasury\df_treasury_effect.py:1257
+#: code:addons\df_treasury\df_treasury_effect.py:1282
+#: code:addons\df_treasury\df_treasury_effect.py:1292
+#: code:addons\df_treasury\df_treasury_effect.py:1312
+#: code:addons\df_treasury\df_treasury_effect.py:1322
+#: code:addons\df_treasury\df_treasury_effect.py:1358
+#: code:addons\df_treasury\df_treasury_effect.py:1368
+#: code:addons\df_treasury\df_treasury_effect.py:2232
+#: code:addons\df_treasury\df_treasury_effect.py:2935
+#: code:addons\df_treasury\df_treasury_effect.py:3061
+#: code:addons\df_treasury\wizard\df_treasury_payment_schedule.py:87
+#: code:addons\df_treasury\wizard\df_treasury_payment_schedule.py:267
+#: code:addons\df_treasury\wizard\df_treasury_payment_schedule.py:274
+#: code:addons\df_treasury\wizard\df_treasury_re_schedule.py:73
+#, python-format
+msgid "Error!"
+msgstr "¡Error!"
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+#: field:df.treasury.credit.letter,amount_without_interest:0
+#: view:df.treasury.effect:0
+msgid "Amount"
+msgstr "Importe"
+
+#. module: df_treasury
+#: field:df.treasury.effect,hidden_btn_confirmed:0
+msgid "Hidden button confirmed"
+msgstr "Hidden button confirmed"
+
+#. module: df_treasury
+#: model:res.groups,name:df_treasury.df_group_treasury_user
+msgid "Treasurer specialist"
+msgstr "Especialista de tesorería"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_credit_letter.py:187
+#: code:addons\df_treasury\df_treasury_effect.py:111
+#: code:addons\df_treasury\df_treasury_liquidity_letter.py:45
+#: code:addons\df_treasury\df_treasury_onat_model.py:39
+#: code:addons\df_treasury\df_treasury_transfer.py:46
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.effect:0
+#, python-format
+msgid "Pending of Signature"
+msgstr "Pendiente de firma"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:108
+#: code:addons\df_treasury\df_treasury_effect.py:114
+#: code:addons\df_treasury\df_treasury_liquidity_letter.py:42
+#: code:addons\df_treasury\df_treasury_liquidity_letter.py:48
+#: code:addons\df_treasury\df_treasury_onat_model.py:42
+#: code:addons\df_treasury\df_treasury_transfer.py:43
+#: code:addons\df_treasury\df_treasury_transfer.py:49
+#: view:df.treasury.effect:0
+#, python-format
+msgid "Cancelled"
+msgstr "Cancelado"
+
+#. module: df_treasury
+#: view:df.treasury.effect:0
+msgid "This action will cancel the effect. Do you want to proceed?"
+msgstr "Esta acción cancelará el efecto. ¿Desea continuar?"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_credit_letter.py:1354
+#, python-format
+msgid " is "
+msgstr " es "
+
+#. module: df_treasury
+#: view:df.treasury.effect:0
+msgid "Liquidez"
+msgstr "Liquidez"
+
+#. module: df_treasury
+#: constraint:res.partner.bank:0
+msgid "Error."
+msgstr "Error."
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_credit_letter.py:1491
+#, python-format
+msgid "The emission date can not be after the actual day."
+msgstr "La fecha de emisión no puede ser posterior a la fecha actual."
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+msgid "Search: Credit letters "
+msgstr "Buscar: Cartas de crédito "
+
+#. module: df_treasury
+#: model:ir.ui.menu,name:df_treasury.df_liquidity_supplier_item_menu
+msgid "Liquidity letter"
+msgstr "Carta de liquidez"
+
+#. module: df_treasury
+#: constraint:res.partner.bank:0
+#: sql_constraint:res.partner.bank:0
+msgid "The IBAN code must be unique!."
+msgstr "El código IBAN debe ser único."
+
+#. module: df_treasury
+#: constraint:res.partner.bank:0
+msgid "Error! Unable to save the cause of closure because you have not set a due date."
+msgstr "¡Error! Imposible salvar la causa del cierre porque no se ha seleccionado fecha de cierre."
+
+#. module: df_treasury
+#: field:res.partner,property_account_various_receivable:0
+msgid "Account Receivable Various"
+msgstr "Cuenta por cobrar diversa"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:3562
+#, python-format
+msgid "You can not delete a bank account that is associated to "
+msgstr "No puede eliminar una cuenta bancaria que está asociada con un(a)"
+
+#. module: df_treasury
+#: field:df.treasury.credit.letter,interest_percent:0
+msgid "Interest percent"
+msgstr "% de interés"
+
+#. module: df_treasury
+#: constraint:res.partner:0
+msgid "There is already a record with the same name."
+msgstr "Ya existe un registro con el mismo nombre."
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+msgid "Company bank account"
+msgstr "Cuenta bancaria"
+
+#. module: df_treasury
+#: help:df.treasury.effect,endorsed:0
+msgid "Defines whether the effect is endorsed or not."
+msgstr "Indica si el efecto es avalado o no."
+
+#. module: df_treasury
+#: field:df.treasury.credit.letter,hidden_btn_processed:0
+#: field:df.treasury.effect,hidden_btn_processed:0
+msgid "Hidden button processed"
+msgstr "Hidden button processed"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:1214
+#, python-format
+msgid "You must define the long term receivable account."
+msgstr "Debe definir la cuenta por cobrar a largo plazo."
+
+#. module: df_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The receipt date cannot be before the emission date and delivery date and after due date."
+msgstr "¡Error! La fecha de recepción no debe ser menor que la fecha de emisión y la fecha de entrega, ni mayor que la fecha de vencimiento."
+
+#. module: df_treasury
+#: field:df.treasury.statement,partner_id:0
+#: model:ir.model,name:df_treasury.model_res_partner
+msgid "Partner"
+msgstr "Partner"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_credit_letter.py:2522
+#: code:addons\df_treasury\df_treasury_effect.py:1282
+#, python-format
+msgid "You must define the payable account."
+msgstr "Debe definir la cuenta por pagar."
+
+#. module: df_treasury
+#: model:ir.ui.menu,name:df_treasury.df_check_customer_item_menu
+#: model:ir.ui.menu,name:df_treasury.df_check_supplier_item_menu
+msgid "Check"
+msgstr "Cheque"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:107
+#: code:addons\df_treasury\df_treasury_liquidity_letter.py:41
+#: code:addons\df_treasury\df_treasury_transfer.py:41
+#: view:df.treasury.effect:0
+#, python-format
+msgid "Confirmed"
+msgstr "Confirmada"
+
+#. module: df_treasury
+#: model:ir.model,name:df_treasury.model_df_treasury_reschedule_step0
+msgid "Re-Schedule."
+msgstr "Recalcular."
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_credit_letter.py:1558
+#: code:addons\df_treasury\df_treasury_effect.py:2595
+#, python-format
+msgid "Term - "
+msgstr "Plazo - "
+
+#. module: df_treasury
+#: view:df.treasury.schedule.step1:0
+msgid "Define schedule parameters"
+msgstr "Definir parámetros del calendario"
+
+#. module: df_treasury
+#: code:addons\df_treasury\wizard\df_treasury_payment_schedule.py:267
+#, python-format
+msgid "The percent values must be greater than zero."
+msgstr "El valor del porciento debe ser mayor que cero."
+
+#. module: df_treasury
+#: view:df.treasury.schedule.step2:0
+msgid "Percent"
+msgstr "%"
+
+#. module: df_treasury
+#: code:addons\df_treasury\wizard\df_treasury_payment_schedule.py:178
+#: view:df.treasury.term:0
+#: model:ir.model,name:df_treasury.model_df_treasury_term
+#, python-format
+msgid "Term"
+msgstr "Plazo"
+
+#. module: df_treasury
+#: field:df.treasury.credit.letter,distributing:0
+msgid "Distributing"
+msgstr "Distribuido"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:2427
+#: code:addons\df_treasury\wizard\df_treasury_statement.py:152
+#: view:df.treasury.credit.letter:0
+#, python-format
+msgid "Supplier"
+msgstr "Proveedor"
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.effect:0
+msgid "State"
+msgstr "Estado"
+
+#. module: df_treasury
+#: view:df.treasury.effect:0
+msgid "Partner information"
+msgstr "Partner information"
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.term:0
+msgid "Interest"
+msgstr "Interés"
+
+#. module: df_treasury
+#: field:df.treasury.effect,endorsement_id:0
+msgid "Endorsement"
+msgstr "Aval"
+
+#. module: df_treasury
+#: view:df.treasury.statement:0
+msgid "Save"
+msgstr "Guardar"
+
+#. module: df_treasury
+#: model:ir.ui.menu,name:df_treasury.df_treasury_talonary_item_menu
+msgid "Treasury checkbooks"
+msgstr "Talonarios de tesorería"
+
+#. module: df_treasury
+#: constraint:df.treasury.effect:0
+msgid "Error! The liquidity date can not be before the emission date."
+msgstr "¡Error! La fecha de liquidez no puede ser anterior a la fecha de emisión."
+
+#. module: df_treasury
+#: view:df.treasury.reschedule.step0:0
+msgid "Re-schedule"
+msgstr "Recalcular"
+
+#. module: df_treasury
+#: field:df.treasury.schedule.step1,terms_quantity:0
+msgid "Terms's quantity"
+msgstr "Cantidad de plazos"
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+#: model:ir.model,name:df_treasury.model_df_treasury_credit_letter
+#: model:ir.ui.menu,name:df_treasury.df_treasury_credit_letter_item_menu
+msgid "Credit letter"
+msgstr "Carta de crédito"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:2449
+#: model:ir.ui.menu,name:df_treasury.df_change_letter_customer_item_menu
+#: model:ir.ui.menu,name:df_treasury.df_change_letter_supplier_item_menu
+#, python-format
+msgid "Change letter"
+msgstr "Letra de cambio"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_credit_letter.py:2532
+#: code:addons\df_treasury\df_treasury_effect.py:1292
+#, python-format
+msgid "You must define the long term payable account."
+msgstr "Debe definir la cuenta por pagar a largo plazo."
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.effect:0
+#: field:df.treasury.statement,emission_date:0
+msgid "Emission"
+msgstr "Emisión"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_credit_letter.py:2499
+#: code:addons\df_treasury\df_treasury_effect.py:1130
+#, python-format
+msgid "You must define the default credit account of the journal."
+msgstr "Debe definir la cuenta de crédito por defecto del diario."
+
+#. module: df_treasury
+#: code:addons\df_treasury\wizard\df_treasury_payment_schedule.py:284
+#, python-format
+msgid "bl"
+msgstr "bl"
+
+#. module: df_treasury
+#: help:df.treasury.effect,endorsement_id:0
+msgid "Refers to the partner which is the endorsement of the effect."
+msgstr "Hace referencia al cliente o proveedor que avala el efecto."
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.effect:0
+msgid "Detail Lines"
+msgstr "Líneas de detalle"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:3527
+#: code:addons\df_treasury\df_treasury_effect.py:3562
+#, python-format
+msgid "Invalid action !"
+msgstr "¡Acción no válida!"
+
+#. module: df_treasury
+#: field:df.finance.document,internal_transfer:0
+msgid "Internal Transfer"
+msgstr "Transferencia interna"
+
+#. module: df_treasury
+#: constraint:df.finance.document:0
+msgid "Error! Must be at least one detail line item in the financial document."
+msgstr "¡Error! Debe haber al menos una línea de detalle en el documento financiero."
+
+#. module: df_treasury
+#: model:ir.model,name:df_treasury.model_df_treasury_statement
+msgid "df.treasury.statement"
+msgstr "df.treasury.statement"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:2452
+#: model:ir.ui.menu,name:df_treasury.df_be_payment_customer_item_menu
+#: model:ir.ui.menu,name:df_treasury.df_be_payment_supplier_item_menu
+#, python-format
+msgid "Be payment"
+msgstr "Pagaré"
+
+#. module: df_treasury
+#: view:df.treasury.reschedule.step0:0
+#: model:ir.actions.act_window,name:df_treasury.df_action_re_schedule
+msgid "Select shipment date"
+msgstr "Seleccionar fecha de embarque"
+
+#. module: df_treasury
+#: code:addons\df_treasury\wizard\df_treasury_payment_schedule.py:274
+#, python-format
+msgid "The sum of all percent values must be 100%."
+msgstr "La suma de todos los valores de los porcientos debe ser 100%."
+
+#. module: df_treasury
+#: view:df.treasury.statement:0
+msgid "Change Document State"
+msgstr "Cambiar estado del documento"
+
+#. module: df_treasury
+#: field:df.treasury.credit.letter,signature:0
+#: field:df.treasury.effect,signature:0
+#: field:df.treasury.shipment,signature:0
+#: field:df.treasury.term,signature:0
+msgid "Row security signature"
+msgstr "Columna de seguridad"
+
+#. module: df_treasury
+#: code:addons\df_treasury\wizard\df_treasury_statement.py:179
+#, python-format
+msgid "Processing a document"
+msgstr "Tramitando el documento"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:2233
+#, python-format
+msgid "The liquidity date of new term must be greater than the liquidity date of the last term."
+msgstr "La fecha de liquidez del nuevo plazo debe ser mayor que la fecha de liquidez del último plazo."
+
+#. module: df_treasury
+#: view:df.treasury.effect:0
+msgid "Reference documents"
+msgstr "Documentos de referencia"
+
+#. module: df_treasury
+#: code:addons\df_treasury\wizard\df_treasury_statement.py:173
+#, python-format
+msgid "Change state document"
+msgstr "Cambiar estado del documento"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:2419
+#: view:df.treasury.credit.letter:0
+#, python-format
+msgid "Supplier information"
+msgstr "Información del proveedor"
+
+#. module: df_treasury
+#: field:df.treasury.effect,hidden_btn_annulled:0
+msgid "Hidden button annulled"
+msgstr "Hidden button annulled"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_credit_letter.py:1462
+#, python-format
+msgid "The due date can not be before the emission date."
+msgstr "La fecha de vencimiento no puede ser anterior a la fecha de emisión."
+
+#. module: df_treasury
+#: field:df.treasury.shipment,bl_date:0
+msgid "Bill of lading date"
+msgstr "Fecha embarque"
+
+#. module: df_treasury
+#: model:ir.ui.menu,name:df_treasury.df_suppliers_payments_group_menu
+msgid "Suppliers payments"
+msgstr "Pagos"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:2669
+#: field:df.treasury.effect,prognostic_payment_method_id:0
+#, python-format
+msgid "Prognostic payment method"
+msgstr "Forma de pago pronóstico"
+
+#. module: df_treasury
+#: model:ir.model,name:df_treasury.model_df_finance_document
+msgid "Base Document"
+msgstr "Documento base"
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.effect:0
+msgid "States history"
+msgstr "Histórico de estados"
+
+#. module: df_treasury
+#: field:df.treasury.credit.letter,interest_amount:0
+#: field:df.treasury.credit.letter,total_interest_amount:0
+#: field:df.treasury.shipment,interest_amount:0
+#: field:df.treasury.term,interest_amount:0
+msgid "Interest amount"
+msgstr "Interés"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_liquidity_letter.py:46
+#: code:addons\df_treasury\df_treasury_onat_model.py:40
+#: code:addons\df_treasury\df_treasury_transfer.py:47
+#, python-format
+msgid "Transit"
+msgstr "Tránsito"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:394
+#, python-format
+msgid "Must be at least two term items in the effect."
+msgstr "Debe haber al menos dos plazos en el efecto."
+
+#. module: df_treasury
+#: sql_constraint:res.partner.bank:0
+msgid "The account number must be unique!."
+msgstr "El número de cuenta debe ser único."
+
+#. module: df_treasury
+#: help:df.treasury.credit.letter,amount_without_interest:0
+msgid "Actual amount of credit letter that does not include the amount calculated from the interest percent."
+msgstr "Importe real de la carta de crédito que no incluye el importe calculado a partir del % de interés."
+
+#. module: df_treasury
+#: model:ir.actions.act_window,name:df_treasury.df_action_credit_letter
+msgid "Define shipment's and term's parameters."
+msgstr "Definir los parámetros del embarque y sus plazos."
+
+#. module: df_treasury
+#: field:df.treasury.schedule.step1,first_shipment_date:0
+msgid "Shipment date"
+msgstr "Fecha del embarque"
+
+#. module: df_treasury
+#: field:df.treasury.credit.letter,hidden_btn_pending:0
+#: field:df.treasury.effect,hidden_btn_pending:0
+msgid "Hidden button pending"
+msgstr "Hidden button pending"
+
+#. module: df_treasury
+#: field:df.treasury.credit.letter,hidden_btn_pend_signature:0
+#: field:df.treasury.effect,hidden_btn_pend_signature:0
+msgid "Hidden button pend_signature"
+msgstr "Hidden button pend_signature"
+
+#. module: df_treasury
+#: field:df.treasury.schedule.term,percent:0
+msgid "Term Percent"
+msgstr "% del plazo"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_credit_letter.py:1353
+#, python-format
+msgid "The sum of the amounts of detail lines in the term "
+msgstr "La suma de los importes de las líneas de detalle en el plazo "
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+msgid "Category"
+msgstr "Categoría"
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+msgid "This action will delete the shipments and terms asociates to this credit letter. Do you want to proceed?"
+msgstr "Esta acción eliminará el embarque y los plazos asociados a esta carta de crédito. ¿Desea continuar?"
+
+#. module: df_treasury
+#: help:df.treasury.credit.letter,payed_amount:0
+msgid "Sum of the amounts of all detail lines of terms that have already been processed by the bank."
+msgstr "Suma de los importes de todas las líneas de detalle de los plazos que ya fueron tramitados por el banco."
+
+#. module: df_treasury
+#: help:df.treasury.schedule.step1,terms_duration:0
+msgid "Number of days between terms."
+msgstr "Cantidad de días entre plazos."
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:429
+#, python-format
+msgid "The emission date cannot be after the actual day."
+msgstr "La fecha de emisión no debe ser posterior a la fecha actual."
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:1322
+#: code:addons\df_treasury\df_treasury_effect.py:1368
+#, python-format
+msgid "You must define the long term payable effect account."
+msgstr "Debe definir la cuenta de efectos por pagar a largo plazo."
+
+#. module: df_treasury
+#: sql_constraint:res.partner.bank:0
+msgid "The denomination must be unique!."
+msgstr "La denominación debe ser única."
+
+#. module: df_treasury
+#: view:df.treasury.effect:0
+msgid "This action will void the effect. Do you want to proceed?"
+msgstr "Esta acción anulará el efecto. ¿Desea continuar?"
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.effect:0
+msgid "Due"
+msgstr "Vencimiento"
+
+#. module: df_treasury
+#: field:df.treasury.term,payment_percent:0
+msgid "Percent to pay"
+msgstr "% a pagar"
+
+#. module: df_treasury
+#: help:df.treasury.effect,prognostic_payment_method_id:0
+msgid "Indicates the type of financial document that will be used for the collection or payment if this does not take place through the effect in question."
+msgstr "Indica el tipo de documento financiero que será usado para el cobro o pago si este no se efectúa a través del efecto en cuestión."
+
+#. module: df_treasury
+#: code:addons\df_treasury\wizard\df_treasury_statement.py:176
+#, python-format
+msgid "Overcoming a document"
+msgstr "Venciendo el documento"
+
+#. module: df_treasury
+#: help:res.partner,property_account_various_receivable:0
+msgid "This account will be used instead of the default one as the various receivable account for the current partner."
+msgstr "Esta cuenta será usada en lugar de la cuenta por cobrar diversa predeterminada para el cliente/proveedor actual."
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_credit_letter.py:186
+#: code:addons\df_treasury\df_treasury_effect.py:96
+#, python-format
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: df_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The sum of the amount of detail lines can not be greater than the amount of the financial document."
+msgstr "¡Error! La suma del importe de las líneas de detalle no debe ser mayor al importe del documento financiero."
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:1173
+#: code:addons\df_treasury\df_treasury_effect.py:1245
+#, python-format
+msgid "You must define the receivable effect account."
+msgstr "Debe definir la cuenta de efectos por cobrar."
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_credit_letter.py:188
+#: code:addons\df_treasury\df_treasury_effect.py:112
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.effect:0
+#, python-format
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+msgid "Execution schedule"
+msgstr "Ejecución del calendario"
+
+#. module: df_treasury
+#: model:ir.model,name:df_treasury.model_df_treasury_schedule_step1
+msgid "Define shipment's and term's parameters"
+msgstr "Definir los parámetros del embarque y sus plazos."
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_credit_letter.py:448
+#: code:addons\df_treasury\df_treasury_credit_letter.py:456
+#, python-format
+msgid "The amount of detail lines must be greater than zero."
+msgstr "El importe de las líneas de detalle debe ser mayor que cero."
+
+#. module: df_treasury
+#: constraint:res.partner.bank:0
+msgid "Error! The open date can not be later than due date."
+msgstr "¡Error! La fecha de cierre debe ser mayor o igual que la fecha de apertura de la cuenta bancaria."
+
+#. module: df_treasury
+#: model:ir.ui.menu,name:df_treasury.df_customers_payments_group_menu
+msgid "Customers payments"
+msgstr "Cobros"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:2460
+#, python-format
+msgid "Be payments"
+msgstr "Pagarés"
+
+#. module: df_treasury
+#: field:df.treasury.credit.letter,document_id:0
+#: field:df.treasury.credit.letter,read_time_stamp:0
+#: field:df.treasury.effect,document_id:0
+#: field:df.treasury.effect,read_time_stamp:0
+#: field:df.treasury.shipment,read_time_stamp:0
+#: field:df.treasury.term,read_time_stamp:0
+msgid "unknown"
+msgstr "desconocido"
+
+#. module: df_treasury
+#: model:ir.model,name:df_treasury.model_df_treasury_effect
+msgid "Effect"
+msgstr "Efecto"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:113
+#: code:addons\df_treasury\df_treasury_liquidity_letter.py:47
+#: code:addons\df_treasury\df_treasury_onat_model.py:41
+#: code:addons\df_treasury\df_treasury_transfer.py:48
+#: view:df.treasury.effect:0
+#, python-format
+msgid "Annulled"
+msgstr "Anulado"
+
+#. module: df_treasury
+#: field:df.treasury.term,term_date:0
+msgid "Term date"
+msgstr "Fecha del plazo"
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.effect:0
+msgid "User"
+msgstr "Usuario"
+
+#. module: df_treasury
+#: view:df.treasury.schedule.step1:0
+msgid "Define shipments parameters"
+msgstr "Definir parámetros del embarque"
+
+#. module: df_treasury
+#: help:df.treasury.schedule.step1,first_shipment_date:0
+msgid "The date must be greater than the emission date of credit letter."
+msgstr "La fecha debe ser mayor que la fecha de emisión de la carta de crédito."
+
+#. module: df_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The due date cannot be before the emission date."
+msgstr "¡Error! La fecha de vencimiento no debe ser anterior a la fecha de emisión."
+
+#. module: df_treasury
+#: field:df.treasury.effect,financing:0
+msgid "Financing"
+msgstr "Financiada"
+
+#. module: df_treasury
+#: help:df.treasury.credit.letter,not_payed_amount:0
+msgid "Sum of the amounts of all detail lines of terms that have not yet been processed by the bank."
+msgstr "Suma de los importes de todas las líneas de detalles de los plazos que aún no han sido tramitados por el banco."
+
+#. module: df_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The emission date cannot be after today and before the open date of company bank account."
+msgstr "¡Error! La fecha de emisión no debe ser posterior a la fecha actual, ni anterior a la fecha de apertura de la cuenta bancaria de su compañía."
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:2665
+#, python-format
+msgid "Prognostic collection method"
+msgstr "Método de cobro pronóstico"
+
+#. module: df_treasury
+#: constraint:df.treasury.schedule.step1:0
+msgid "All numeric fields must be greater than zero."
+msgstr "Todos los campos numéricos deben ser mayores que cero."
+
+#. module: df_treasury
+#: view:df.treasury.effect:0
+msgid "Cross-reference"
+msgstr "Referencias cruzadas"
+
+#. module: df_treasury
+#: help:df.treasury.effect,payment_term:0
+msgid "If you select this option the collection or payment of the effect will be made by terms."
+msgstr "Si selecciona esta opción el cobro o pago del efecto se realizará mediante plazos."
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+msgid "Re schedule"
+msgstr "Recalcular"
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.effect:0
+msgid "State date"
+msgstr "Fecha del estado"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:483
+#, python-format
+msgid "The liquidity date can not be before the emission date."
+msgstr "La fecha de liquidez no puede ser anterior a la fecha de emisión."
+
+#. module: df_treasury
+#: field:df.treasury.credit.letter,hidden_btn_returned:0
+#: field:df.treasury.effect,hidden_btn_returned:0
+msgid "Hidden button returned"
+msgstr "Hidden button returned"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_credit_letter.py:189
+#: code:addons\df_treasury\df_treasury_effect.py:96
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.effect:0
+#, python-format
+msgid "Processed"
+msgstr "Tramitado"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_credit_letter.py:1999
+#: code:addons\df_treasury\df_treasury_credit_letter.py:2041
+#: code:addons\df_treasury\df_treasury_credit_letter.py:2070
+#: code:addons\df_treasury\df_treasury_credit_letter.py:2100
+#: code:addons\df_treasury\df_treasury_effect.py:2990
+#: code:addons\df_treasury\df_treasury_effect.py:3155
+#: code:addons\df_treasury\df_treasury_effect.py:3195
+#: code:addons\df_treasury\df_treasury_effect.py:3224
+#: code:addons\df_treasury\df_treasury_effect.py:3253
+#: code:addons\df_treasury\df_treasury_effect.py:3294
+#: code:addons\df_treasury\df_treasury_effect.py:3335
+#: code:addons\df_treasury\wizard\df_treasury_statement.py:270
+#: code:addons\df_treasury\wizard\df_treasury_statement.py:288
+#, python-format
+msgid "Error"
+msgstr "Error"
+
+#. module: df_treasury
+#: help:df.treasury.credit.letter,total_show_amount:0
+msgid "Sum of the amounts of all detail lines of all terms of credit letter."
+msgstr "Suma de los importes de todas las líneas de detalles de los plazos de la carta de crédito."
+
+#. module: df_treasury
+#: field:df.treasury.credit.letter,validate:0
+msgid "Validate"
+msgstr "Validar"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_credit_letter.py:1356
+#, python-format
+msgid ") of the term."
+msgstr ") del plazo."
+
+#. module: df_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The bank accounts of the document and their children have to be in the same currency."
+msgstr "¡Error! Las cuentas bancarias de un documento y las subcuentas de estas deben tener la misma moneda."
+
+#. module: df_treasury
+#: field:df.treasury.statement,code:0
+msgid "Code"
+msgstr "Código"
+
+#. module: df_treasury
+#: field:df.treasury.schedule.step1,first_term_days:0
+msgid "First term days"
+msgstr "Días del primer plazo"
+
+#. module: df_treasury
+#: field:df.treasury.shipment,bl:0
+msgid "Bill of lading"
+msgstr "Conocimiento de embarque"
+
+#. module: df_treasury
+#: model:ir.model,name:df_treasury.model_res_partner_bank
+msgid "Bank Accounts"
+msgstr "Cuentas bancarias"
+
+#. module: df_treasury
+#: help:df.treasury.schedule.step1,terms_quantity:0
+msgid "Terms's quantity to be used for payment of credit letter."
+msgstr "Cantidad de plazos que se van a emplear en el pago de la carta de crédito."
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.effect:0
+msgid "Notes"
+msgstr "Notas"
+
+#. module: df_treasury
+#: field:df.treasury.statement,state_date:0
+msgid "State Date"
+msgstr "Fecha del estado"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:2422
+#, python-format
+msgid "Customer information"
+msgstr "Información del cliente"
+
+#. module: df_treasury
+#: model:ir.ui.menu,name:df_treasury.df_onat_model_supplier_item_menu
+msgid "ONAT model"
+msgstr "Modelo ONAT"
+
+#. module: df_treasury
+#: view:df.treasury.reschedule.step0:0
+#: view:df.treasury.statement:0
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: df_treasury
+#: view:df.treasury.schedule.step1:0
+#: view:df.treasury.schedule.step2:0
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: df_treasury
+#: constraint:res.partner.bank:0
+msgid "Error! The open date can not be before than the bank agency active date."
+msgstr "¡Error! La fecha de apertura no puede ser anterior a la fecha de apertura de la agencia bancaria."
+
+#. module: df_treasury
+#: constraint:res.partner:0
+msgid "Error ! The credit limit is invalid. The top is 1000000000."
+msgstr "¡Error! El límite para el crédito es inválido. El tope es de 1000000000."
+
+#. module: df_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The cross-reference document exists"
+msgstr "¡Error! La referencia cruzada del documento ya ha sido asignada."
+
+#. module: df_treasury
+#: code:addons\df_treasury\wizard\df_treasury_statement.py:175
+#, python-format
+msgid "Canceling a document"
+msgstr "Cancelando el documento"
+
+#. module: df_treasury
+#: field:df.treasury.credit.letter,show_payment_schedule:0
+msgid "Payment Schedule"
+msgstr "Calendario de pago"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:2457
+#, python-format
+msgid "Change letters"
+msgstr "Letras de cambio"
+
+#. module: df_treasury
+#: field:res.partner,property_account_various_payable:0
+msgid "Account Payable Various"
+msgstr "Cuenta por pagar diversa"
+
+#. module: df_treasury
+#: model:ir.ui.menu,name:df_treasury.df_transfer_customer_item_menu
+#: model:ir.ui.menu,name:df_treasury.df_transfer_supplier_item_menu
+msgid "Transfer"
+msgstr "Transferencia"
+
+#. module: df_treasury
+#: model:ir.ui.menu,name:df_treasury.df_liquidity_letter_customer_item_menu
+msgid "Liquidity credit"
+msgstr "Crédito de liquidez"
+
+#. module: df_treasury
+#: view:df.treasury.effect:0
+msgid "This action will expire the effect. Do you want to proceed?"
+msgstr "Esta acción vencerá el efecto. ¿Desea continuar?"
+
+#. module: df_treasury
+#: field:df.treasury.credit.letter,not_payed_amount:0
+msgid "Not payed amount"
+msgstr "Deuda"
+
+#. module: df_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The delevery date cannot be before the emission date and after due date."
+msgstr "¡Error! La fecha de entrega no debe ser anterior a la fecha de emisión, ni posterior a la fecha de vencimiento."
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_credit_letter.py:1999
+#: code:addons\df_treasury\df_treasury_credit_letter.py:2041
+#: code:addons\df_treasury\df_treasury_credit_letter.py:2070
+#: code:addons\df_treasury\df_treasury_credit_letter.py:2100
+#: code:addons\df_treasury\df_treasury_effect.py:2990
+#: code:addons\df_treasury\df_treasury_effect.py:3155
+#: code:addons\df_treasury\df_treasury_effect.py:3195
+#: code:addons\df_treasury\df_treasury_effect.py:3224
+#: code:addons\df_treasury\df_treasury_effect.py:3253
+#: code:addons\df_treasury\df_treasury_effect.py:3294
+#: code:addons\df_treasury\df_treasury_effect.py:3335
+#: code:addons\df_treasury\wizard\df_treasury_statement.py:288
+#, python-format
+msgid "This period is close"
+msgstr "Este período está cerrado."
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.effect:0
+msgid "General information"
+msgstr "Información general"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_credit_letter.py:199
+#: code:addons\df_treasury\df_treasury_effect.py:104
+#, python-format
+msgid "From Bank"
+msgstr "En banco"
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.effect:0
+#: field:df.treasury.statement,observations:0
+msgid "Observations"
+msgstr "Observaciones"
+
+#. module: df_treasury
+#: code:addons\df_treasury\wizard\df_treasury_payment_schedule.py:87
+#, python-format
+msgid "The shipment date can not be earlier than or equal the emission date of the credit letter."
+msgstr "La fecha del embarque no puede ser menor o igual a la fecha de emisión de la carta de crédito."
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:1114
+#, python-format
+msgid "You must define the default debit account of the journal."
+msgstr "Debe definir la cuenta de débito por defecto del diario."
+
+#. module: df_treasury
+#: field:df.treasury.effect,nature_effect:0
+msgid "Nature effect"
+msgstr "Naturaleza del efecto"
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+#: field:df.treasury.credit.letter,shipments_ids:0
+#: field:df.treasury.reschedule.step0,df_treasury_shipment_id:0
+#: view:df.treasury.shipment:0
+msgid "Shipments"
+msgstr "Embarque"
+
+#. module: df_treasury
+#: help:df.treasury.schedule.step1,first_term_days:0
+msgid "Number of days in the first term from the date of shipment."
+msgstr "Cantidad de días del primer plazo a partir de la fecha del embarque."
+
+#. module: df_treasury
+#: code:addons\df_treasury\wizard\df_treasury_payment_schedule.py:91
+#: view:df.treasury.credit.letter:0
+#: field:df.treasury.credit.letter,credit_letter_ids:0
+#: view:df.treasury.effect:0
+#: field:df.treasury.effect,term_ids:0
+#: view:df.treasury.schedule.step2:0
+#: field:df.treasury.schedule.step2,df_treasury_schedule_term_ids:0
+#: field:df.treasury.shipment,terms_ids:0
+#: view:df.treasury.term:0
+#: model:ir.model,name:df_treasury.model_df_treasury_schedule_term
+#, python-format
+msgid "Terms"
+msgstr "Plazos"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_credit_letter.py:190
+#: code:addons\df_treasury\df_treasury_effect.py:116
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.effect:0
+#, python-format
+msgid "Returned"
+msgstr "Devuelto"
+
+#. module: df_treasury
+#: constraint:df.treasury.effect:0
+msgid "Error! A document cannot be referenced to the same or a document with terms"
+msgstr "¡Error! Un documento no puede referenciar un documento con plazos, ni a sí mismo."
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:1312
+#: code:addons\df_treasury\df_treasury_effect.py:1358
+#, python-format
+msgid "You must define the payable effect account."
+msgstr "Debe definir la cuenta de efectos por pagar."
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.effect:0
+msgid "Bank account"
+msgstr "Cuenta bancaria"
+
+#. module: df_treasury
+#: model:ir.ui.menu,name:df_treasury.df_treasury_configuration_group_menu
+#: model:ir.ui.menu,name:df_treasury.df_treasury_group_menu
+msgid "Treasury"
+msgstr "Tesorería"
+
+#. module: df_treasury
+#: field:df.treasury.credit.letter,parent_credit_letter_id:0
+msgid "Parent Credit Letter"
+msgstr "Carta de crédito padre"
+
+#. module: df_treasury
+#: field:df.treasury.reschedule.step0,shipment_date:0
+msgid "Date to Re-schedule"
+msgstr "Fecha para recalcular"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:2935
+#: code:addons\df_treasury\df_treasury_effect.py:3062
+#, python-format
+msgid "The effect can not pass the Expired state because has not reached its liquidity date."
+msgstr "El efecto no puede pasar al estado Vencido porque no ha llegado su fecha de liquidez."
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:1185
+#: code:addons\df_treasury\df_treasury_effect.py:1257
+#, python-format
+msgid "You must define the long term receivable effect account."
+msgstr "Debe definir la cuenta de efectos por cobrar a largo plazo."
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:115
+#: code:addons\df_treasury\df_treasury_liquidity_letter.py:49
+#: code:addons\df_treasury\df_treasury_onat_model.py:43
+#: code:addons\df_treasury\df_treasury_transfer.py:50
+#: view:df.treasury.effect:0
+#, python-format
+msgid "Expired"
+msgstr "Vencido"
+
+#. module: df_treasury
+#: view:df.treasury.schedule.step2:0
+msgid "Do schedule"
+msgstr "Generar calendario"
+
+#. module: df_treasury
+#: help:df.treasury.credit.letter,interest_amount:0
+msgid "Amount calculated from the interest percent on the principal amount of credit letter."
+msgstr "Importe calculado a partir del % de interés sobre el importe principal de la carta de crédito."
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:2430
+#: code:addons\df_treasury\wizard\df_treasury_statement.py:155
+#, python-format
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.effect:0
+msgid "States History"
+msgstr "Histórico de estados"
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.effect:0
+#: view:df.treasury.schedule.step2:0
+#: field:df.treasury.schedule.term,name:0
+msgid "Name"
+msgstr "Nombre"
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.effect:0
+msgid "Country"
+msgstr "País"
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+#: field:df.treasury.credit.letter,total_show_amount:0
+#: field:df.treasury.shipment,total_amount:0
+#: field:df.treasury.term,total_amount:0
+msgid "Total amount"
+msgstr "Importe total"
+
+#. module: df_treasury
+#: field:df.treasury.effect,currency_endorsement:0
+msgid "Currency endorsement"
+msgstr "Currency endorsement"
+
+#. module: df_treasury
+#: field:df.treasury.effect,hidden_btn_cancelled:0
+msgid "Hidden button cancelled"
+msgstr "Hidden button cancelled"
+
+#. module: df_treasury
+#: view:df.treasury.schedule.step1:0
+msgid "Continue"
+msgstr "Continuar"
+
+#. module: df_treasury
+#: code:addons\df_treasury\wizard\df_treasury_statement.py:270
+#, python-format
+msgid "The state date must be greater than or equal than the last state date."
+msgstr "La fecha del estado debe ser mayor o igual a la fecha del último estado."
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:359
+#, python-format
+msgid "You can not delete the term in this state."
+msgstr "No se puede eliminar el efecto en este estado."
+
+#. module: df_treasury
+#: field:df.treasury.effect,endorsement_bank_account_id:0
+#: help:df.treasury.effect,endorsement_bank_account_id:0
+msgid "Endorsement bank account"
+msgstr "Cuenta bancaria aval"
+
+#. module: df_treasury
+#: field:df.treasury.effect,endorsed:0
+msgid "Endorsed"
+msgstr "Avalado"
+
+#. module: df_treasury
+#: view:df.treasury.effect:0
+msgid "Liquidity"
+msgstr "Liquidez"
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+msgid "Delete schedule"
+msgstr "Eliminar calendario"
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:3527
+#, python-format
+msgid "You can not delete a partner that is associated to "
+msgstr "No puede eliminar un cliente/proveedor que está asociado con un(a) "
+
+#. module: df_treasury
+#: constraint:df.treasury.credit.letter:0
+msgid "Error! The interest percent can not be less than or equal to zero."
+msgstr "¡Error! El porciento de interés no puede ser menor o igual a 0."
+
+#. module: df_treasury
+#: code:addons\df_treasury\wizard\df_treasury_statement.py:178
+#, python-format
+msgid "Returning a document"
+msgstr "Devolviendo el documento"
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.effect:0
+msgid "Account Entry"
+msgstr "Asientos contables"
+
+#. module: df_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The person who receives the document must be different from the person who deliver."
+msgstr "¡Error! La persona que recibe el documento tiene que ser diferente a la persona que lo entrega."
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_effect.py:371
+#, python-format
+msgid "You can not create terms for the effect in this state."
+msgstr "No se pueden crear plazos para el efecto en este estado."
+
+#. module: df_treasury
+#: code:addons\df_treasury\df_treasury_credit_letter.py:1355
+#, python-format
+msgid " and has to be equal than the total amount ("
+msgstr " y tiene que ser igual al importe total ("
+
+#. module: df_treasury
+#: model:ir.actions.act_window,name:df_treasury.df_action_finance_document_customers
+#: model:ir.ui.menu,name:df_treasury.df_doc_customers_item_menu
+msgid "Income list"
+msgstr "Listado de ingresos"
+
+#. module: df_treasury
+#: field:df.treasury.shipment,credit_letter_id:0
+#: field:df.treasury.term,credit_letter_id:0
+msgid "Letter of credit"
+msgstr "Carta de crédito"
+
+#. module: df_treasury
+#: constraint:df.finance.document:0
+msgid "Error! A document cannot be referenced to the same"
+msgstr "¡Error! Un documento no se debe referenciar a sí mismo."
+
+#. module: df_treasury
+#: constraint:res.partner:0
+msgid "Error ! You cannot create recursive partner."
+msgstr "¡Error! No puede crear un elemento que tenga como padre al propio elemento."
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+msgid "Payment schedule"
+msgstr "Calendario de pago"
+
+#. module: df_treasury
+#: help:df.treasury.credit.letter,total_interest_amount:0
+msgid "Sum of the interest amounts of all terms of credit letter."
+msgstr "Suma de los importes de interés de todos los plazos de la carta de crédito."
+
+#. module: df_treasury
+#: view:res.partner:0
+msgid "Accounting"
+msgstr "Contabilidad"
+
+#. module: df_treasury
+#: help:df.treasury.credit.letter,interest_percent:0
+msgid "Percent of interest applied by the bank to perform operations on credit letter."
+msgstr "Porciento de interés aplicado por el banco para efectuar operaciones sobre la carta de crédito."
+
+#. module: df_treasury
+#: view:df.treasury.term:0
+msgid "Total"
+msgstr "Total"
+
+#. module: df_treasury
+#: field:df.treasury.effect,parent_effect_id:0
+msgid "Parent effect"
+msgstr "Efecto padre"
+
+#. module: df_treasury
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.term:0
+#: field:df.treasury.term,amount:0
+msgid "Principal"
+msgstr "Principal"
+

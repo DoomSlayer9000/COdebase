@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<!-- Audit wizard step 1 form view -->
+		<record id="df_audittrail_wizard_step1_form_view" model="ir.ui.view">
+			<field name="name">df.audittrail.wizard.step1.form</field>
+			<field name="model">df.audittrail.wizard.step1</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Define parameters of rule">
+					<group colspan="4" col="6">
+						<group colspan="1">
+							<label colspan="4" width="220"
+								string="This wizard lets you define a rule and associate it to many objects at the same time. A rule will be created for each object."/>
+						</group>
+						<separator orientation="vertical" colspan="1"/>	
+						<group colspan="4">
+							<field name="name"/>
+	                    	<field name="subscribe"/>
+	                    	<field name="log_read"/>
+	                    	<field name="log_write"/>
+	                    	<field name="log_unlink"/>
+	                    	<field name="log_create"/>
+	                    	<field name="log_action"/>
+	                    	<field name="log_workflow"/>
+						</group>
+					</group>
+					<separator colspan="4"/>
+                   	<button string="Cancel" special="cancel" icon="gtk-cancel"/>
+                    <button string="Next" name="go_next" icon="gtk-go-forward" type="object"/>
+                </form>
+			</field>
+		</record>
+
+		<!--  Audit wizard step 1 form view -->
+		<record id="df_audittrail_wizard_step2_form_view" model="ir.ui.view">
+			<field name="name">df.audittrail.wizard.step2.form</field>
+			<field name="model">df.audittrail.wizard.step2</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Select users and objects of rule">
+					<group colspan="4" col="2">
+						<separator string="Users (if User is not added then it will applicable for all users)"/>
+                  		<separator string="Objects (if Object is not added then it will applicable for all objects)"/>
+						<field name="user_ids" nolabel="1"/>
+						<field name="object_ids" nolabel="1" mode="tree" >
+							<tree string="Objects">
+								<field name="model"/>
+								<field name="name"/>
+							</tree>
+						</field>
+					</group>
+					<separator colspan="4"/>
+                  	<button string="Cancel" special="cancel" icon="gtk-cancel"/>
+                   	<button string="Create rule" name="create_rules" icon="gtk-go-forward" type="object"/>
+				</form>
+			</field>
+		</record>
+
+		<!-- Audit wizard step 1 action -->
+		<record id="df_action_audittrail_wizard_step1" model="ir.actions.act_window">
+			<field name="name">Define rule's parameters.</field>
+			<field name="res_model">df.audittrail.wizard.step1</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="target">new</field>
+		</record>
+
+		<menuitem name="Rule wizard" parent="base.menu_audit"
+		id="df_audittrail_rule_wizard_menu" sequence="1" action="df_action_audittrail_wizard_step1"/>
+
+	</data>
+</openerp>

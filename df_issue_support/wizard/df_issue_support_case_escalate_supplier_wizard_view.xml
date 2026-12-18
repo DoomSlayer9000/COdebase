@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+       <record id="df_issue_support_case_escalate_supplier_wizard" model="ir.ui.view">
+            <field name="name">Case Escalate Wizard</field>
+            <field name="model">df.issue.support.case.escalate.supplier.wizard</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Escalate"  >
+                    <group col="2" colspan="2">
+                    	<field name="supplier_id"  /> 
+                       	<separator string="" colspan="2"/>
+                        <group colspan="2" col="2">
+                            <button icon='gtk-cancel' special="cancel" string="Cancel" />
+                            <button name="do_escalate" string="Escalate to Supplier" colspan="1" type="object" icon="gtk-go-up" context="{'selected_supplier': supplier_id}" />
+                        </group>
+                     </group>
+                </form>
+            </field>
+        </record>
+        
+        <record id="df_action_issue_support_case_escalate_supplier_wizard" model="ir.actions.act_window">
+            <field name="name">Escalate Support Issue</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.issue.support.case.escalate.supplier.wizard</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="view_id" ref="df_issue_support_case_escalate_supplier_wizard"/>
+        </record>
+	</data>
+</openerp>

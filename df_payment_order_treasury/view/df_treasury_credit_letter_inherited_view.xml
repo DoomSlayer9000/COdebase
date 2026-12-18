@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<openerp>
+	<data>
+		<record model="ir.ui.view" id="df_credit_letter_inherit_form_view">
+			<field name="name">df.treasury.credit_letter.form</field>
+			<field name="model">df.treasury.credit.letter</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="df_treasury.df_credit_letter_form_view" />
+			<field name="arch" type="xml" >
+				<xpath expr="//field[@name='partner_bank_account_id']" position="after">
+					<field name="parent_credit_letter_id" invisible="True"/>
+					<field name="is_debit" invisible="True"/>
+				</xpath>
+				<xpath expr="//field[@name='line_ids']" position="replace" >
+					<field name="line_ids" widget="one2many" attrs="{'readonly':True}" mode="tree,form" nolabel="1" colspan="4" 
+					context="{'type_id':context.get('type',' '), 'nature':context.get('nature',' '), 'cat_doc_id':type_id, 'ta_cl':total_show_amount, 'not_adv': True}" on_change="onchange_line_ids(line_ids,total_show_amount,context)" options='{"nocreate":true,"deletable":true,"form_view_options":{"readonly":true}}' />
+				</xpath>
+				<xpath expr="//field[@name='credit_letter_ids']" position="replace" >
+					<field name="credit_letter_ids" nolabel="1" colspan="4" mode="tree" on_change="onchange_terms(credit_letter_ids)"
+						context="{'emis_dt':emission_date,'cb_comp':company_bank_account_id,'pr':partner_id,'cb_pr':partner_bank_account_id,'type':context.get('type',' '),'nature':context.get('nature',' '),'payment':True}" >
+						<tree string="Credit letters" options='{"addable":null, "deletable":null, "selectable":null}'>
+							<field name="hidden_btn_processed" invisible="True" />
+							<field name="hidden_btn_returned" invisible="True" />
+							<field name="hidden_btn_pending" invisible="True" />
+							<field name="line_ids" invisible="True"/>
+							<field name="parent_id" invisible="True" />
+							<field name="code" />
+							<field name="partner_id" string="Supplier" />
+							<field name="due_date" string="Due"/>
+							<field name="amount_without_interest" string="Principal" />
+							<field name="interest_percent" />
+							<field name="interest_amount" string="Interest" />
+							<field name="total_show_amount" string="Total amount" />
+							<field name="distributing" />
+							<field name="state"/>
+							<!-- <button name="credit_letter_pending" string="Pending" attrs="{'invisible':[('hidden_btn_pending', '=', True)]}" type="object" icon="gtk-find-and-replace"/> -->
+							<button name="credit_letter_processed" string="Processed" attrs="{'invisible':[('hidden_btn_processed', '=', True)]}" type="object" icon="gtk-redo" />
+							<button name="credit_letter_returned" string="Returned" attrs="{'invisible':[('hidden_btn_returned', '=', True)]}" type="object" icon="gtk-undo" />
+						</tree>
+					</field>
+				</xpath>
+				<xpath expr="//page[@string='Notes']" position="after">
+					<page string="Payment order lines" >
+					<!-- Va en el domin ('type_doc','=',type), -->
+						<field name="pay_ord_line_ids" widget="many2many" nolabel="1" attrs="{'readonly': ['|','|',('state','not in',['draft','pend_signature']),('parent_credit_letter_id','=',False)]}" options='{"nocreate":true,"deletable":true,"form_view_options":{"readonly":true},"list_view_options":{"view_id":"df_payment_order_treasury.df_payment_order_line_tree_override_view"}}' on_change="onchange_payment_ord_lines(pay_ord_line_ids)" 
+						domain="[('state','=','approved'),('blocked','=',False),('payment_order_reception_date','&lt;=',emission_date),('payment_order_partner','=',partner_id),('payment_order_bank_account','=',company_bank_account_id),('payment_order_is_debit','=',is_debit),'|',('payment_order_partner_bank_account','=',partner_bank_account_id),('payment_order_partner_bank_account','=',False)]">
+							<tree string="Payment Order Lines">
+								<field name="payment_order_code" string="Code" />
+								<field name='reference' />
+								<field name='financial_id' />
+								<field name='account_analytic_id' groups="analytic.group_analytic_accounting"/>
+								<field name="payment_order_reception_date" string="Reception Date" />
+								<field name="payment_order_partner" string="Partner" />
+								<field name="payment_order_bank_account" string="Bank Account" />
+								<field name="payment_order_partner_bank_account" string="Partner Bank Account" />
+								<field name="receible_amount" />
+								<field name='amount' invisible="1"/>
+								<field name='state' />
+							</tree>
+						</field>
+					</page>
+				</xpath>
+			</field>
+		</record>
+	</data>
+</openerp>

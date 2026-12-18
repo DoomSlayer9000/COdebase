@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+
+    <!--   Product Moves -->
+
+		<record id="view_product_moves" model="ir.ui.view">
+		      <field name="name">Stock Moves</field>
+		      <field name="model">df_stock_product_moves</field>
+		      <field name="type">form</field>
+		      <field name="arch" type="xml">
+				<form string="Stock Moves">
+                    <separator colspan="4" string="Select range of dates"/>
+				    <field name="initial_date" />
+				    <field name="final_date" />
+					<separator colspan="4"/>
+                    <group col="2" colspan="4">
+                         <button icon="gtk-cancel" special="cancel" string="Close"/>
+                         <button name="print_report" string="Print"  type="object"  icon="gtk-print"/>
+                    </group>
+				</form>
+		      </field>
+    	</record>
+
+        <act_window id="action_product_moves"
+    		key2="client_print_multi"
+            name="Stock Moves"
+    		res_model="df_stock_product_moves"
+            src_model="product.product"
+    		view_mode="form" target="new" view_type="form" />
+
+</data>
+</openerp>

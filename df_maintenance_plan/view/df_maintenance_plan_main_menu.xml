@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<openerp>
+    <data>
+
+        <menuitem icon="terp-hr" id="df_maintenance_configuration_plan_group_menu" name="Planning" sequence="3"
+            parent="df_maintenance.df_maintenance_configuration_group_menu"/> 
+            
+        <menuitem id="df_maintenance_plan_types_item_menu" name="Maintenance Plan Types" sequence="1"
+		 action="df_action_maintenance_plan_type_tree" parent="df_maintenance_configuration_plan_group_menu"/> 
+            
+        <menuitem id="df_maintenance_plan_group_menu" name="Planning"
+            parent="df_maintenance.df_maintenance_group_menu" groups="df_maintenance.group_maintenance_planner"/>
+            
+        <menuitem icon="terp-hr" id="df_maintenance_plan_item_menu" name="Maintenance Plans" sequence="3"
+            parent="df_maintenance_plan_group_menu" action="df_action_maintenance_plan_tree"/>
+       		
+    </data>
+</openerp>

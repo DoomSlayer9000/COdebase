@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+	
+		<!-- Payroll configuring's rules -->
+		<record model="audittrail.rule" id="salary_structure_crud_trail_rule">
+			<field name="name">Salary Structure CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','hr.payroll.structure')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="salary_rule_crud_trail_rule">
+			<field name="name">Salary Rule CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','hr.salary.rule')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="payroll_type_crud_trail_rule">
+			<field name="name">Payroll types CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','hr.payroll')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<!-- Payroll's rules -->
+		
+		<record model="audittrail.rule" id="hr_payslip_run_crud_trail_rule">
+			<field name="name">Payslip run CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','hr.payslip.run')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="hr_payslip_crud_trail_rule">
+			<field name="name">Payslip CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','hr.payslip')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="hr_payslip_line_crud_trail_rule">
+			<field name="name">Payslip line CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','hr.payslip.line')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="hr_payroll_deductions_crud_trail_rule">
+			<field name="name">Payroll dedutions CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','hr.payroll.deductions')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+	</data>
+</openerp>

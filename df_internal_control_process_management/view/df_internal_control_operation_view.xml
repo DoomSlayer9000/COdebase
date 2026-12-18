@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<record model="ir.ui.view" id="df_internal_control_operation_tree_view">
+			<field name="name">df.internal.control.operation.tree</field>
+			<field name="model">df.internal.control.operation</field>
+            <field name="priority">16</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Operations">					
+					<field name="name"/>
+					<field name="activity_id"/>
+				</tree>
+			</field>
+		</record>
+		
+		<record model="ir.ui.view" id="df_internal_control_operation_form_view">
+			<field name="name">df.internal.control.operation.form</field>
+			<field name="model">df.internal.control.operation</field>
+			<field name="type">form</field>
+            <field name="priority">16</field>
+			<field name="arch" type="xml">
+				<form string="Operation" options='{"duplicate": false}'>
+			        <group colspan="4" col="6">
+                        <field name="name" colspan="4"/>
+                        <field name="activity_id" colspan="4"/>
+                    </group>                    
+                    <separator string="Description" colspan="4"/>
+					<field name="description" widget="text_wiki" 
+                            nolabel="1" colspan="4"/>
+				</form>
+			</field>
+		</record>
+
+        <record model="ir.ui.view" id="df_internal_control_operation_search_view">
+            <field name="name">df.internal.control.operation.search</field>
+            <field name="model">df.internal.control.operation</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <separator orientation="vertical"/>
+                    <field name="activity_id"/>
+                    <newline/>
+                    <group string="Group by ...">
+                        <filter string="Activity" icon="gtk-dnd" 
+                                domain="[]"
+                                context="{'group_by':'activity_id'}" 
+                                help="Group to the operation according the activity"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+		<record model="ir.actions.act_window" id="df_action_internal_control_operation_form">
+			<field name="res_model">df.internal.control.operation</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+            <field name="view_id" ref="df_internal_control_operation_tree_view"/>
+			<field name="search_view_id" ref="df_internal_control_operation_search_view"/>
+		</record>
+
+		<menuitem id="df_operation_item_menu"
+			name="Operation"
+			parent="df_internal_control_base.df_internal_control_process_management_top_menu"
+			action="df_action_internal_control_operation_form" sequence="5"/>
+	</data>
+</openerp>

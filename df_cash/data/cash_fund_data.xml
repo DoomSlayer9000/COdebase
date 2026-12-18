@@ -1,0 +1,118 @@
+<openerp>
+	<data noupdate="1">
+		
+		<record id="fund1" model="df.cash.fund">
+            <field name="description">Fondo para pagos menores</field>
+            <field name="fund_type">reimbursement</field>
+            <field name="currency_id" ref="df_base.res_currency_CUP"/>
+            <field name="fund_state">draft</field>
+             <field name="comments">Se utiliza para ponches, parqueo, reparaciones menores de 100.00 pesos, tarjetas vía azul para dietas, etc.</field>
+        </record>
+
+		<record id="fund2" model="df.cash.fund">
+            <field name="description">Fondo para pagos menores</field>
+            <field name="fund_type">reimbursement</field>
+            <field name="currency_id" ref="df_base.res_currency_CUC"/>
+            <field name="fund_state">draft</field>
+             <field name="comments">Ponches, parqueo, reparaciones menores de 100.00 pesos, tarjetas vía azul para dietas</field>
+        </record>
+
+		<record id="fund3" model="df.cash.fund">
+            <field name="description">Fondo para cambio</field>
+            <field name="fund_type">deposit</field>
+            <field name="currency_id" ref="df_base.res_currency_CUP"/>
+            <field name="fund_state">draft</field>
+             <field name="comments">Se utiliza cuando hay comedor y cafetería.</field>
+        </record>
+        
+        <record id="fund4" model="df.cash.fund">
+            <field name="description">Extraído para nóminas</field>
+            <field name="fund_type">payroll</field>
+            <field name="currency_id" ref="df_base.res_currency_CUP"/>
+            <field name="fund_state">draft</field>
+             <field name="comments">Dinero de salario.</field>
+        </record>
+        
+        <record id="fund5" model="df.cash.fund">
+            <field name="description">Extraído para nóminas</field>
+            <field name="fund_type">payroll</field>
+            <field name="currency_id" ref="df_base.res_currency_CUC"/>
+            <field name="fund_state">draft</field>
+             <field name="comments">Pago de estimulación en divisa.</field>
+        </record>
+        
+        <record id="fund6" model="df.cash.fund">
+            <field name="description">Efectivo por depositar en banco</field>
+            <field name="fund_type">deposit</field>
+            <field name="currency_id" ref="df_base.res_currency_CUP"/>
+            <field name="fund_state">draft</field>
+             <field name="comments">Dinero en efectivo, contravalor.</field>
+        </record>
+        
+        <record id="fund7" model="df.cash.fund">
+            <field name="description">Cheques por depositar en banco</field>
+            <field name="fund_type">deposit</field>
+            <field name="type_">check</field>
+            <field name="currency_id" ref="df_base.res_currency_CUP"/>
+            <field name="fund_state">draft</field>
+             <field name="comments">Cheques de ventas a clientes.</field>
+        </record>
+        
+        <record id="fund8" model="df.cash.fund">
+            <field name="description">Cheques por depositar en banco</field>
+            <field name="fund_type">deposit</field>
+            <field name="type_">check</field>
+            <field name="currency_id" ref="df_base.res_currency_CUC"/>
+            <field name="fund_state">draft</field>
+             <field name="comments">Cheques de ventas a clientes.</field>
+        </record>
+        
+        <record id="fund9" model="df.cash.fund">
+            <field name="description">Efectivo en fondo para viajes del exterior</field>
+            <field name="fund_type">reimbursement</field>
+            <field name="currency_id" ref="df_base.res_currency_CUC"/>
+            <field name="fund_state">draft</field>
+             <field name="comments">Dinero de dieta para el exterior.</field>
+        </record>
+        
+        <record id="fund10" model="df.cash.fund">
+            <field name="description">Sellos de timbre</field>
+            <field name="fund_type">reimbursement</field>
+            <field name="currency_id" ref="df_base.res_currency_CUP"/>
+            <field name="fund_state">draft</field>
+             <field name="comments">Sellos.</field>
+        </record>
+        
+        <record id="fund11" model="df.cash.fund">
+            <field name="description">Sellos de timbre</field>
+            <field name="fund_type">reimbursement</field>
+            <field name="currency_id" ref="df_base.res_currency_CUC"/>
+            <field name="fund_state">draft</field>
+             <field name="comments">Sellos.</field>
+        </record>
+        
+        <record id="fund12" model="df.cash.fund">
+            <field name="description">Tarjetas magnéticas</field>
+            <field name="fund_type">reimbursement</field>
+            <field name="currency_id" ref="df_base.res_currency_CUC"/>
+            <field name="fund_state">draft</field>
+             <field name="comments">Combustible.</field>
+        </record>
+        
+        <record id="fund13" model="df.cash.fund">
+            <field name="description">Otros fondos operacionales</field>
+            <field name="fund_type">mixed</field>
+            <field name="currency_id" ref="df_base.res_currency_CUP"/>
+            <field name="fund_state">draft</field>
+             <field name="comments">Otros fondos.</field>
+        </record>
+        
+        <record id="fund14" model="df.cash.fund">
+            <field name="description">Otros fondos operacionales</field>
+            <field name="fund_type">mixed</field>
+            <field name="currency_id" ref="df_base.res_currency_CUC"/>
+            <field name="fund_state">draft</field>
+             <field name="comments">Otros fondos.</field>
+        </record>        
+	</data>
+</openerp>

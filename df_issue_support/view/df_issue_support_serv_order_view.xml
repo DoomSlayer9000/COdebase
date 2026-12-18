@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+		<record id="df_issue_support_service_order_form_view" model="ir.ui.view">
+            <field name="name">df.issue.support.service.order.form</field>
+            <field name="model">df.issue.support.service.order</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Service Order" options='{"action_buttons":true}'>                    
+                    <notebook colspan="4">
+                        <page string="General">							
+                    		<group col="4" colspan="4">						
+                    			<field name="name" />
+                    		</group>	
+                    		<separator colspan="4" />
+							<group col="2" colspan="2">
+							    <field name="work_order_id" invisible="1" required="0"/>
+								<field name="order_no" />
+								<field name="issue_support_id" select="1" attrs="{'readonly':[('state','in',('closed', 'cancelled','done'))]}"
+									 on_change="issue_on_change(issue_support_id)" options='{"nocreate": true}' domain="[('state', '!=', 'done'),('level','>',1)]"/>
+								<field name="date"  />
+								<!-- required="1" readonly="False" attrs="{'readonly':[('state','in',('closed', 'cancelled','done'))]}" -->
+								<field name="responsible_employee_id" attrs="{'readonly':[('state','in',('closed', 'cancelled','done'))]}"/>
+								
+							</group>	
+							<group col="2" colspan="2">
+							    <field name="contact_date" string="Contact Date" attrs="{'readonly':[('state','in',('closed', 'cancelled','done'))]}"/>
+								<field name="date_end" string="Closed Date" attrs="{'readonly':[('state','in',('closed', 'cancelled','done'))]}"/>
+<!-- 								<field name="state" select="1" attrs="{'readonly':[('state','in',('closed', 'cancelled'))]}"/>	 -->
+								<field name="so_result" select="1" attrs="{'readonly':[('state','in',('closed', 'cancelled','done'))]}"/>		
+							</group>						
+							<separator colspan="4" string="Actual Situation Found"/>
+                    		<field name="comments" colspan="4" nolabel="1"/>
+                    		<separator colspan="4"/>
+                    		<group col="8" colspan="4">
+                                <field name="state" select="1" widget="statusbar" statusbar_visible="open,done" statusbar_colors='{"closed":"blue", "cancelled":"red"}'/>
+                                <button name="case_cancel" attrs="{'readonly': [('state','in',['done'])]}"
+                                    states="open,done" string="Cancel"
+                                    type="object" icon="gtk-cancel" 
+                                    help="This action will cancel service orders" />                                
+                                <button name="case_close" attrs="{'readonly': [('state','in',['done'])]}"
+                                    states="open,done" string="Close"
+                                    type="object" icon="gtk-jump-to" 
+                                    help="This action will close service orders without solution" />
+                                <button name="case_open"                                    
+                                    states="cancelled" string="Reset to Open" type="object"
+                                    icon="gtk-convert"
+                                    help="This action will reset to open service order" />
+                            </group>
+						</page>
+                        <page string="Activities">
+							<field name="issue_activity_ids" attrs="{'readonly':[('state','in',('closed', 'cancelled','done'))]}" nolabel="1" >
+							<tree string="Activities" >
+								<field name="date" />
+								<field name="solved" />
+								<field name="comments" string="Description of work"/>
+								<button name="" string="Become Article" type="object"
+                                    icon="gtk-convert" attrs="{'invisible': [('solved','=',0)]}"
+                                    help="Become the Activity into Article of the KB" />				
+							</tree>
+							<form string="Activity">
+							<group col="2" colspan="2">
+								<field name="date" select="1"/>
+								<field name="name" select="1" />
+								<field name="time_in_hours" select="1" />						
+							</group>
+							<group colspan="2" col="2">
+								<field name="channel_response_id" select="1" />					
+								<field name="solved" select="1" />	
+								<field name="done" select="1" />
+							</group>
+							<separator colspan="4" string="Description of work"/>
+                    		<field name="comments" colspan="4" nolabel="1"/>
+							</form>
+							</field>
+						</page>
+                        <page string="Employees">
+							<field name="employee_ids" colspan="4" nolabel="1"
+							       attrs="{'readonly': [('state', 'in', ('closed', 'cancelled','done'))]}"
+							       on_change="onchange_employees_ids(employee_ids, product_amount)">
+								<tree string="Employees" editable="bottom">
+									<field name="employee_id" on_change="onchange_employee_id(employee_id)"/>
+									<field name="job_id"/>
+									<field name="time" widget="float_time"/>
+									<field name="amount"/>
+								</tree>
+							</field>
+                        </page>
+                        <page string="Products">
+ 							<field name="product_ids" colspan="4" nolabel="1"
+ 							       attrs="{'readonly': [('state', 'in', ('closed', 'cancelled','done'))]}"
+ 							       on_change="onchange_product_ids(product_ids, labor_amount)">
+								<tree string="Products">
+									<field name="product_id" on_change="onchange_product_id(product_id)"/>
+									<field name="product_qty"/>
+									<field name="product_uom"/>
+									<field name="price_unit"/>
+									<field name="amount"/>
+								</tree>
+								<form string="Product">
+									<label colspan="4" string=""/>
+									<label colspan="4" string=""/>
+									<newline/>
+									<group colspan="4" col="6" name="product">	
+										<field name="product_id" colspan="4" on_change="onchange_product_id(product_id)"/>
+										<field name="product_uom" options='{"rosend": "1"}'/>
+									</group>																		
+									<group colspan="2" col="4" name="quantity" >													
+									<!-- <field name="product_req" options='{"regex": "^(\\d+[\\-|\\ |\\.]{0,1})+\\d+$"}' />
+										<field name="product_qty" options='{"regex": "^(\\d+[\\-|\\ |\\.]{0,1})+\\d+$"}' /> -->	
+										<field name="product_req" />
+										<field name="product_qty" />
+		                            </group>
+		                            <group colspan="2" col="4">										
+										<field name="price_unit" options='{"rosend": "1"}'/>
+										<!-- <field name="amount" options='{"regex": "^(\\d+[\\-|\\ |\\.]{0,1})+\\d+$"}'/> -->
+										<field name="amount" />
+		                            </group>
+									<newline/>
+									<label colspan="4" string=""/>
+									<label colspan="4" string=""/>
+								</form>
+							</field>
+                        </page>                        
+                    </notebook>                        
+                </form>
+            </field>
+        </record>        
+       
+       	<record id="df_issue_support_service_order_tree_view" model="ir.ui.view">
+            <field name="name">df.issue.support.service.order.list</field>
+            <field name="model">df.issue.support.service.order</field>
+            <field name="type">tree</field>           
+            <field name="arch" type="xml">
+                <tree string="Service Orders" colors="gray:state in ('cancelled','closed')">
+					<field name="order_no" />
+					<field name="name" />
+					<field name="issue_support_id" />					
+					<field name="date" />
+					<field name="contact_date" string="Contact Date"/>
+					<field name="date_end" string="Closed Date"/>
+					<field name="responsible_employee_id" />
+					<!-- <field name="comments" /> -->	
+					<field name="state" />
+					<field name="so_result" />
+					<button name="service_order_print_blank"
+                                    states="draft,open,pending" string="Print Blank"
+                                    type="object" icon="STOCK_PRINT"
+                                    help="This action will print empty model for a service order" />
+<!-- 					<button name="service_order_print" -->
+<!--                                     states="draft,open,pending" string="Print Filled" -->
+<!--                                     type="object" icon="STOCK_PRINT" -->
+<!--                                     help="This action will print a service order" /> -->
+					
+				</tree>
+            </field>
+        </record>
+
+        <record id="df_issue_support_service_order_search_view" model="ir.ui.view">
+            <field name="name">df.issue.support.service.order.view.search</field>
+            <field name="model">df.issue.support.service.order</field>
+            <field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Service Orders Search ">
+					<field name="name" />
+					<field name="issue_support_id" select="1" widget="selection" />
+					<field name="responsible_employee_id" widget="selection" />
+					<field name="state" />
+					<field name="so_result" />
+					<newline/>                         
+                    <group expand="0" string="Group By...">
+                        <filter string="Solution" icon="terp-check"
+                            domain="[]" help="Group by Solution"
+                            context="{'group_by':'so_result'}" />
+                        <filter string="Responsible" icon="terp-personal"
+                            domain="[]" help="Group by Responsible"
+                            context="{'group_by':'responsible_employee_id'}" />
+                    </group>
+				</search>
+			</field>
+        </record>			
+			
+		<!-- Model Class -->
+		<record model="ir.actions.act_window" id="df_action_issue_support_service_order">
+			<field name="res_model">df.issue.support.service.order</field>
+			<field name="ref">issue_support_service_order_tree</field>
+			<field name="domain">[]</field>
+		</record>
+
+		<!-- Service Order Menu Item -->
+		<menuitem name="Service Order" id="df_issue_support_serv_order_item_menu"
+			parent="df_issue_support_group_menu" action="df_action_issue_support_service_order"
+			sequence="3"/>
+
+	</data>
+</openerp>

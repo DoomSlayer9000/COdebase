@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+		<record model="audittrail.rule" id="base_trail_rule">
+			<field name="name">Base Partner Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','res.partner')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="base_partner_address_trail_rule">
+			<field name="name">Base Partner Address Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','res.partner.address')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="base_country_trail_rule">
+			<field name="name">Base Country Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','res.country')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="base_state_trail_rule">
+			<field name="name">Base State Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','res.country.state')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="base_municipality_trail_rule">
+			<field name="name">Base Municipality Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.municipality')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="base_company_trail_rule">
+			<field name="name">Base Company Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','res.company')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="base_company_category_trail_rule">
+			<field name="name">Base Company Category Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.company.category')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="base_local_trail_rule">
+			<field name="name">Base Local Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.local')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="base_resource_trail_rule">
+			<field name="name">Base Resource Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.resource')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="base_resource_category_trail_rule">
+			<field name="name">Base Resource Category Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.resource.category')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="base_product_trail_rule">
+			<field name="name">Base Product Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','product.product')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="base_users_trail_rule">
+			<field name="name">Base Users Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','res.users')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+	</data>
+</openerp>

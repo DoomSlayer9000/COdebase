@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<record id="df_budget_plan_real_area_wizard_form_view" model="ir.ui.view">
+			<field name="name">df.budget.plan.real.area.wizard.form.view</field>
+			<field name="model">df.budget.plan.real.area.wizard</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Execution of budget">
+				 	 <group col="1" colspan="6">
+						<separator string="Enter the data required to filter the information" colspan="6"/>
+					 </group>
+					 <group col="2" colspan="2">
+					    <field name="plan_id" invisible="1"/>
+					 	<field name="area" />
+						<field name="year" invisible="True if context.get('active_id',False) else False"/>
+						<field name="currency" invisible="True if context.get('active_id',False) else False"/>
+						<field name="period"/>
+						<field name="month" attrs="{'invisible': [('period','!=','a_month')], 'required': [('period','=','a_month')]}"/>
+						<field name="quarter" attrs="{'invisible': [('period','!=','a_quarter')], 'required': [('period','=','a_quarter')]}"/>
+					</group>
+					<group col="2" colspan="2">
+					</group>
+					<group col="6" colspan="6">
+					 	<separator colspan="6"/>
+						<button special="cancel" string="Close" icon="gtk-cancel" colspan="1"/>
+						<button type="object" name="print_report_real_area" string="Print" icon="gtk-print" colspan="1"/>
+						<group colspan="4"/>
+					</group>
+				</form>
+			</field>
+		</record>
+		
+		<record id="df_action_plan_real_area_wizard_form" model="ir.actions.act_window">
+			<field name="name">Execution of budget</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.budget.plan.real.area.wizard</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="target">new</field>
+		</record>
+		
+		<record id="df_action_plan_real_area_wizard_form_01" model="ir.actions.act_window">
+			<field name="name">Execution of budget</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.budget.plan.real.area.wizard</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="target">new</field>
+		</record>
+		
+		<record model="ir.values" id="df_value_action_plan_real_area_wizard_form">
+			<field name="name">Action Execution Reports</field>
+			<field name="key2">client_action_multi</field>
+			<field name="value"
+				eval="'ir.actions.act_window,' + str(ref('df_action_plan_real_area_wizard_form_01'))" />
+			<field name="model">df.budget.plan</field>
+		</record>
+	</data>
+</openerp>

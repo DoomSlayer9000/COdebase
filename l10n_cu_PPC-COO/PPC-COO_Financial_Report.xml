@@ -1,0 +1,3599 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+		<!--Plantilla de los Reportes Financieros en el Plan Contable PCU para Cooperativas 2013-->
+		<!--Reporte Financiero: Estado de Inversiones-->
+		<record id="PPC-COO_Financial_Report_0" model="account.financial.report">
+			<field name="name">Estado de Inversiones</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_1" model="account.financial.report">
+			<field name="name">SECCIÓN I:INVERSIONES</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="2" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_0"/>
+			<field eval="1" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_2" model="account.financial.report">
+			<field name="name">Reparaciones Generales en Proceso</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_1"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_248')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_3" model="account.financial.report">
+			<field name="name">Inversiones en Proceso</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_1"/>
+			<field eval="2" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_4" model="account.financial.report">
+			<field name="name">Construcción y Montaje</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_3"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_390'), ref('PPC-COO_405'), ref('PPC-COO_420'), ref('PPC-COO_435'), ref('PPC-COO_450'), ref('PPC-COO_465'), ref('PPC-COO_480'), ref('PPC-COO_495'), ref('PPC-COO_510'), ref('PPC-COO_525'), ref('PPC-COO_540'), ref('PPC-COO_555'), ref('PPC-COO_570'), ref('PPC-COO_585'), ref('PPC-COO_600')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_5" model="account.financial.report">
+			<field name="name">Equipos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_3"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_526'), ref('PPC-COO_571'), ref('PPC-COO_391'), ref('PPC-COO_406'), ref('PPC-COO_421'), ref('PPC-COO_436'), ref('PPC-COO_451'), ref('PPC-COO_466'), ref('PPC-COO_481'), ref('PPC-COO_496'), ref('PPC-COO_511'), ref('PPC-COO_541'), ref('PPC-COO_556'), ref('PPC-COO_586'), ref('PPC-COO_601')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_6" model="account.financial.report">
+			<field name="name">Otros Gastos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_3"/>
+			<field eval="3" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_392'), ref('PPC-COO_407'), ref('PPC-COO_422'), ref('PPC-COO_437'), ref('PPC-COO_452'), ref('PPC-COO_467'), ref('PPC-COO_482'), ref('PPC-COO_497'), ref('PPC-COO_512'), ref('PPC-COO_527'), ref('PPC-COO_542'), ref('PPC-COO_557'), ref('PPC-COO_572'), ref('PPC-COO_587'), ref('PPC-COO_602')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_7" model="account.financial.report">
+			<field name="name">Plan de Preparación de Inversiones</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_3"/>
+			<field eval="4" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_393'), ref('PPC-COO_408'), ref('PPC-COO_423'), ref('PPC-COO_438'), ref('PPC-COO_453'), ref('PPC-COO_468'), ref('PPC-COO_483'), ref('PPC-COO_498'), ref('PPC-COO_513'), ref('PPC-COO_528'), ref('PPC-COO_543'), ref('PPC-COO_558'), ref('PPC-COO_573'), ref('PPC-COO_588'), ref('PPC-COO_603')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_8" model="account.financial.report">
+			<field name="name">Fomentos Agrícolas</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_3"/>
+			<field eval="5" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_394'), ref('PPC-COO_409'), ref('PPC-COO_424'), ref('PPC-COO_439'), ref('PPC-COO_454'), ref('PPC-COO_469'), ref('PPC-COO_484'), ref('PPC-COO_499'), ref('PPC-COO_514'), ref('PPC-COO_529'), ref('PPC-COO_544'), ref('PPC-COO_559'), ref('PPC-COO_574'), ref('PPC-COO_589'), ref('PPC-COO_604')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_9" model="account.financial.report">
+			<field name="name">Fomentos y Desarrollo Mineros</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_3"/>
+			<field eval="6" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_455'), ref('PPC-COO_395'), ref('PPC-COO_500'), ref('PPC-COO_410'), ref('PPC-COO_425'), ref('PPC-COO_440'), ref('PPC-COO_470'), ref('PPC-COO_485'), ref('PPC-COO_515'), ref('PPC-COO_530'), ref('PPC-COO_545'), ref('PPC-COO_560'), ref('PPC-COO_575'), ref('PPC-COO_590'), ref('PPC-COO_605')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_10" model="account.financial.report">
+			<field name="name">Fomentos y Desarrollo Forestales</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_3"/>
+			<field eval="7" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_411'), ref('PPC-COO_456'), ref('PPC-COO_396'), ref('PPC-COO_501'), ref('PPC-COO_546'), ref('PPC-COO_426'), ref('PPC-COO_441'), ref('PPC-COO_471'), ref('PPC-COO_486'), ref('PPC-COO_516'), ref('PPC-COO_531'), ref('PPC-COO_561'), ref('PPC-COO_576'), ref('PPC-COO_591'), ref('PPC-COO_606')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_11" model="account.financial.report">
+			<field name="name">Fondo para el Medio Ambiente</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_3"/>
+			<field eval="8" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_412'), ref('PPC-COO_457'), ref('PPC-COO_397'), ref('PPC-COO_502'), ref('PPC-COO_547'), ref('PPC-COO_427'), ref('PPC-COO_442'), ref('PPC-COO_472'), ref('PPC-COO_487'), ref('PPC-COO_517'), ref('PPC-COO_532'), ref('PPC-COO_562'), ref('PPC-COO_577'), ref('PPC-COO_592'), ref('PPC-COO_607')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_12" model="account.financial.report">
+			<field name="name">Fondo Nacional de Ciencia e Innovación Tecnológica</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_3"/>
+			<field eval="9" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_413'), ref('PPC-COO_458'), ref('PPC-COO_398'), ref('PPC-COO_503'), ref('PPC-COO_548'), ref('PPC-COO_428'), ref('PPC-COO_443'), ref('PPC-COO_473'), ref('PPC-COO_488'), ref('PPC-COO_518'), ref('PPC-COO_533'), ref('PPC-COO_563'), ref('PPC-COO_578'), ref('PPC-COO_593'), ref('PPC-COO_608')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_13" model="account.financial.report">
+			<field name="name">Otros no Especificados</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_3"/>
+			<field eval="10" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_414'), ref('PPC-COO_459'), ref('PPC-COO_399'), ref('PPC-COO_504'), ref('PPC-COO_549'), ref('PPC-COO_429'), ref('PPC-COO_444'), ref('PPC-COO_474'), ref('PPC-COO_489'), ref('PPC-COO_519'), ref('PPC-COO_534'), ref('PPC-COO_564'), ref('PPC-COO_579'), ref('PPC-COO_594'), ref('PPC-COO_609')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_14" model="account.financial.report">
+			<field name="name">Fondo de Fomento Desarrollo Ganadero</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_3"/>
+			<field eval="11" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_415'), ref('PPC-COO_460'), ref('PPC-COO_505'), ref('PPC-COO_550'), ref('PPC-COO_400'), ref('PPC-COO_430'), ref('PPC-COO_445'), ref('PPC-COO_475'), ref('PPC-COO_490'), ref('PPC-COO_520'), ref('PPC-COO_535'), ref('PPC-COO_565'), ref('PPC-COO_580'), ref('PPC-COO_595'), ref('PPC-COO_610')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_15" model="account.financial.report">
+			<field name="name">Compra de Activos Fijos Tangibles</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_1"/>
+			<field eval="3" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_623')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_16" model="account.financial.report">
+			<field name="name">Compra de Activos Fijos Intangibles</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_1"/>
+			<field eval="4" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_627')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_17" model="account.financial.report">
+			<field name="name">SECCIÓN II:INVERSIONES FINANCIERAS</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="1" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_0"/>
+			<field eval="2" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_18" model="account.financial.report">
+			<field name="name">Inversiones a Largo Plazo o Permanentes</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_17"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_351'), ref('PPC-COO_352'), ref('PPC-COO_353'), ref('PPC-COO_354'), ref('PPC-COO_355'), ref('PPC-COO_356'), ref('PPC-COO_357'), ref('PPC-COO_358'), ref('PPC-COO_359'), ref('PPC-COO_360')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<!--Reporte Financiero: Estado de Rendimiento Financiero-->
+		<record id="PPC-COO_Financial_Report_19" model="account.financial.report">
+			<field name="name">Estado de Rendimiento Financiero</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_20" model="account.financial.report">
+			<field name="name">Ventas de Producción y Servicios</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1739'), ref('PPC-COO_1738'), ref('PPC-COO_1734'), ref('PPC-COO_1735'), ref('PPC-COO_1736'), ref('PPC-COO_1737')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_21" model="account.financial.report">
+			<field name="name">Ventas en el Mercado Agropecuario</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1740'), ref('PPC-COO_1741')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_22" model="account.financial.report">
+			<field name="name">Ventas de Mercancías</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="3" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1742'), ref('PPC-COO_1743'), ref('PPC-COO_1744'), ref('PPC-COO_1745'), ref('PPC-COO_1746'), ref('PPC-COO_1747')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_23" model="account.financial.report">
+			<field name="name">Ingresos por Exportación de Bienes</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="4" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1748')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_24" model="account.financial.report">
+			<field name="name">Ingresos por Exportación de Servicios</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="5" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1749')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_25" model="account.financial.report">
+			<field name="name">Subsidios a Productos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="6" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1750')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_26" model="account.financial.report">
+			<field name="name">Subsidios Diferenciado de Precios</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="7" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1751')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_27" model="account.financial.report">
+			<field name="name">Compensación precios estabilizados</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="8" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1752')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_28" model="account.financial.report">
+			<field name="name">Otras subvenviones</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="9" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1753')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_29" model="account.financial.report">
+			<field name="name">Devoluciones y Rebajas en Ventas</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="10" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1668'), ref('PPC-COO_1669'), ref('PPC-COO_1665'), ref('PPC-COO_1666'), ref('PPC-COO_1667')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_30" model="account.financial.report">
+			<field name="name">Impuestos por las Ventas</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="11" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1670')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_31" model="account.financial.report">
+			<field name="name">Impuestos Mercado Agropecuario</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="12" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1671')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_32" model="account.financial.report">
+			<field name="name">Otros Impuestos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="13" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1672'), ref('PPC-COO_1673'), ref('PPC-COO_1674')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_33" model="account.financial.report">
+			<field name="name">Ventas Netas</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="14" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_34" model="account.financial.report">
+			<field name="name">Ventas de Producción y Servicios</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_33"/>
+			<field eval="1" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_20"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_35" model="account.financial.report">
+			<field name="name">Ventas en el Mercado Agropecuario</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_33"/>
+			<field eval="2" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_21"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_36" model="account.financial.report">
+			<field name="name">Ventas de Mercancías</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_33"/>
+			<field eval="3" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_22"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_37" model="account.financial.report">
+			<field name="name">Ingresos por Exportación de Bienes</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_33"/>
+			<field eval="4" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_23"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_38" model="account.financial.report">
+			<field name="name">Ingresos por Exportación de Servicios</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_33"/>
+			<field eval="5" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_24"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_39" model="account.financial.report">
+			<field name="name">Subsidios a Productos</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_33"/>
+			<field eval="6" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_25"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_40" model="account.financial.report">
+			<field name="name">Subsidios Diferenciado de Precios</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_33"/>
+			<field eval="7" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_26"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_41" model="account.financial.report">
+			<field name="name">Compensación precios estabilizados</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_33"/>
+			<field eval="8" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_27"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_42" model="account.financial.report">
+			<field name="name">Otras subvenviones</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_33"/>
+			<field eval="9" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_28"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_43" model="account.financial.report">
+			<field name="name">Devoluciones y Rebajas en Ventas</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_33"/>
+			<field eval="10" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_29"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_44" model="account.financial.report">
+			<field name="name">Impuestos por las Ventas</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_33"/>
+			<field eval="11" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_30"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_45" model="account.financial.report">
+			<field name="name">Impuestos Mercado Agropecuario</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_33"/>
+			<field eval="12" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_31"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_46" model="account.financial.report">
+			<field name="name">Otros Impuestos</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_33"/>
+			<field eval="13" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_32"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_47" model="account.financial.report">
+			<field name="name">Costo de Ventas de Procucciones y Servicios</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="15" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1675'), ref('PPC-COO_1676'), ref('PPC-COO_1677'), ref('PPC-COO_1678')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_48" model="account.financial.report">
+			<field name="name">Costo de Ventas Mercado Agropecuario</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="16" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1679'), ref('PPC-COO_1680')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_49" model="account.financial.report">
+			<field name="name">Costo de Ventas de Mercancías</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="17" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1681'), ref('PPC-COO_1682')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_50" model="account.financial.report">
+			<field name="name">Costo por Exportación de Servicios</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="18" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1683')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_51" model="account.financial.report">
+			<field name="name">Utilidad o Pérdida Bruta en Ventas</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="19" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_52" model="account.financial.report">
+			<field name="name">Ventas</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_51"/>
+			<field eval="1" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_33"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_53" model="account.financial.report">
+			<field name="name">Costo de Ventas de Procucciones y Servicios</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_51"/>
+			<field eval="2" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_47"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_54" model="account.financial.report">
+			<field name="name">Costo de Ventas Mercado Agropecuario</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_51"/>
+			<field eval="3" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_48"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_55" model="account.financial.report">
+			<field name="name">Costo de Ventas de Mercancías</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_51"/>
+			<field eval="4" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_49"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_56" model="account.financial.report">
+			<field name="name">Costo por Exportación de Servicios</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_51"/>
+			<field eval="5" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_50"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_57" model="account.financial.report">
+			<field name="name">Gastos de Distribución y Ventas</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="20" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1684'), ref('PPC-COO_1685'), ref('PPC-COO_1686')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_58" model="account.financial.report">
+			<field name="name">Utilidad o Pérdida Neta en Ventas</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="21" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_59" model="account.financial.report">
+			<field name="name">Utilidad o Pérdida Bruta en Ventas</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_58"/>
+			<field eval="1" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_51"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_60" model="account.financial.report">
+			<field name="name">Gastos de Distribución y Ventas</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_58"/>
+			<field eval="2" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_57"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_61" model="account.financial.report">
+			<field name="name">Gastos Generales y de Administración</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="22" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1687'), ref('PPC-COO_1688'), ref('PPC-COO_1689')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_62" model="account.financial.report">
+			<field name="name">Utilidad o Pérdida en Operaciones</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="23" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_63" model="account.financial.report">
+			<field name="name">Utilidad o Pérdida Neta en Ventas</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_62"/>
+			<field eval="1" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_58"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_64" model="account.financial.report">
+			<field name="name">Gastos Generales y de Administración</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_62"/>
+			<field eval="2" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_61"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_65" model="account.financial.report">
+			<field name="name">Gastos de Proyectos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="24" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1690')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_66" model="account.financial.report">
+			<field name="name">Gastos de Operación</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="25" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1693'), ref('PPC-COO_1697'), ref('PPC-COO_1691'), ref('PPC-COO_1692'), ref('PPC-COO_1694'), ref('PPC-COO_1695'), ref('PPC-COO_1696'), ref('PPC-COO_1698')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_67" model="account.financial.report">
+			<field name="name">Gastos de Administración de la OSD</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="26" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1699')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_68" model="account.financial.report">
+			<field name="name">Gastos por Servicios e Intereses</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="27" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1700')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_69" model="account.financial.report">
+			<field name="name">Gastos Financieros - Otros</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="28" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1701')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_70" model="account.financial.report">
+			<field name="name">Gastos de Multas Sanciones e Indemnizaciones y Recargos por Moras</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="29" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1703')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_71" model="account.financial.report">
+			<field name="name">Financiamiento Entregado a la OSD</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="30" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1705')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_72" model="account.financial.report">
+			<field name="name">Gastos por Estadía - Importadores</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="31" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1706'), ref('PPC-COO_1707')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_73" model="account.financial.report">
+			<field name="name">Gastos por Estadía - Otras Entidades</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="32" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1708'), ref('PPC-COO_1709')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_74" model="account.financial.report">
+			<field name="name">Gastos por Pérdidas - Muertes de Animales en Desarrollo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="33" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1710')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_75" model="account.financial.report">
+			<field name="name">Gastos por Pérdidas - Sobrevaloración de la Masa Ganadera</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="34" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1711')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_76" model="account.financial.report">
+			<field name="name">Gastos por Pérdidas - Faltantes de Animales</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="35" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1712')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_77" model="account.financial.report">
+			<field name="name">Gastos por Pérdidas - Otros</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="36" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1713')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_78" model="account.financial.report">
+			<field name="name">Gastos por Pérdidas - Desastres</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="37" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1714')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_79" model="account.financial.report">
+			<field name="name">Gastos por Faltante de Bienes - Animales</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="38" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1715')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_80" model="account.financial.report">
+			<field name="name">Gastos por Faltante de Bienes - Otros</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="39" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1716'), ref('PPC-COO_1717'), ref('PPC-COO_1718'), ref('PPC-COO_1719')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_81" model="account.financial.report">
+			<field name="name">Otros Impuestos, Tasas y Contribuciones</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="40" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1727'), ref('PPC-COO_1720'), ref('PPC-COO_1721'), ref('PPC-COO_1722'), ref('PPC-COO_1723'), ref('PPC-COO_1724'), ref('PPC-COO_1725'), ref('PPC-COO_1726'), ref('PPC-COO_1728'), ref('PPC-COO_1729')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_82" model="account.financial.report">
+			<field name="name">Otros Gastos - Comedores y Cafeterías</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="41" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1730')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_83" model="account.financial.report">
+			<field name="name">Otros Gastos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="42" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1731')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_84" model="account.financial.report">
+			<field name="name">Gastos de Eventos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="43" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1732')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_85" model="account.financial.report">
+			<field name="name">Gastos de Recuperación de Desastres</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="44" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1733')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_86" model="account.financial.report">
+			<field name="name">Ingresos Financieros</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="45" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1754'), ref('PPC-COO_1755'), ref('PPC-COO_1756'), ref('PPC-COO_1757'), ref('PPC-COO_1758'), ref('PPC-COO_1759')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_87" model="account.financial.report">
+			<field name="name">Ingresos por Estadía (Navieras y Operadores)</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="46" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1760'), ref('PPC-COO_1761')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_88" model="account.financial.report">
+			<field name="name">Ingresos por Recobro de Estadía (Importadores y Otras Entidades)</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="47" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1762'), ref('PPC-COO_1763')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_89" model="account.financial.report">
+			<field name="name">Ingresos por Sobrantes de Bienes</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="48" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1764'), ref('PPC-COO_1765'), ref('PPC-COO_1766'), ref('PPC-COO_1767'), ref('PPC-COO_1768'), ref('PPC-COO_1769'), ref('PPC-COO_1770'), ref('PPC-COO_1771'), ref('PPC-COO_1772'), ref('PPC-COO_1773')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_90" model="account.financial.report">
+			<field name="name">Otros Ingresos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="49" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1774'), ref('PPC-COO_1775'), ref('PPC-COO_1776')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_91" model="account.financial.report">
+			<field name="name">Ingresos por Donaciones Recibidas</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="50" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1777')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_92" model="account.financial.report">
+			<field name="name">Utilidad o Pérdida antes del Impuesto</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="51" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_93" model="account.financial.report">
+			<field name="name">Utilidad o Pérdida en Operaciones</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_92"/>
+			<field eval="1" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_62"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_94" model="account.financial.report">
+			<field name="name">Gastos de Proyectos</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_92"/>
+			<field eval="2" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_65"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_95" model="account.financial.report">
+			<field name="name">Gastos de Operación</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_92"/>
+			<field eval="3" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_66"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_96" model="account.financial.report">
+			<field name="name">Gastos de Administración de la OSD</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_92"/>
+			<field eval="4" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_67"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_97" model="account.financial.report">
+			<field name="name">Gastos por Servicios e Intereses</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_92"/>
+			<field eval="5" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_68"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_98" model="account.financial.report">
+			<field name="name">Gastos Financieros - Otros</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_92"/>
+			<field eval="6" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_69"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_99" model="account.financial.report">
+			<field name="name">Gastos de Multas Sanciones e Indemnizaciones y Recargos por Moras</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_92"/>
+			<field eval="7" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_70"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_100" model="account.financial.report">
+			<field name="name">Financiamiento Entregado a la OSD</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_92"/>
+			<field eval="8" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_71"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_101" model="account.financial.report">
+			<field name="name">Gastos por Estadía - Importadores</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_92"/>
+			<field eval="9" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_72"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_102" model="account.financial.report">
+			<field name="name">Gastos por Estadía - Otras Entidades</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_92"/>
+			<field eval="10" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_73"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_103" model="account.financial.report">
+			<field name="name">Gastos por Pérdidas - Muertes de Animales en Desarrollo</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_92"/>
+			<field eval="11" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_74"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_104" model="account.financial.report">
+			<field name="name">Gastos por Pérdidas - Sobrevaloración de la Masa Ganadera</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_92"/>
+			<field eval="12" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_75"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_105" model="account.financial.report">
+			<field name="name">Gastos por Pérdidas - Faltantes de Animales</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_92"/>
+			<field eval="13" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_76"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_106" model="account.financial.report">
+			<field name="name">Gastos por Pérdidas - Otros</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_92"/>
+			<field eval="14" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_77"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_107" model="account.financial.report">
+			<field name="name">Gastos por Pérdidas - Desastres</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_92"/>
+			<field eval="15" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_78"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_108" model="account.financial.report">
+			<field name="name">Gastos por Faltante de Bienes - Animales</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_92"/>
+			<field eval="16" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_79"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_109" model="account.financial.report">
+			<field name="name">Gastos por Faltante de Bienes - Otros</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_92"/>
+			<field eval="17" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_80"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_110" model="account.financial.report">
+			<field name="name">Otros Impuestos, Tasas y Contribuciones</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_92"/>
+			<field eval="18" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_81"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_111" model="account.financial.report">
+			<field name="name">Otros Gastos - Comedores y Cafeterías</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_92"/>
+			<field eval="19" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_82"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_112" model="account.financial.report">
+			<field name="name">Otros Gastos</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_92"/>
+			<field eval="20" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_83"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_113" model="account.financial.report">
+			<field name="name">Gastos de Eventos</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_92"/>
+			<field eval="21" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_84"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_114" model="account.financial.report">
+			<field name="name">Gastos de Recuperación de Desastres</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_92"/>
+			<field eval="22" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_85"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_115" model="account.financial.report">
+			<field name="name">Ingresos Financieros</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_92"/>
+			<field eval="23" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_86"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_116" model="account.financial.report">
+			<field name="name">Ingresos por Estadía (Navieras y Operadores)</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_92"/>
+			<field eval="24" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_87"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_117" model="account.financial.report">
+			<field name="name">Ingresos por Recobro de Estadía (Importadores y Otras Entidades)</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_92"/>
+			<field eval="25" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_88"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_118" model="account.financial.report">
+			<field name="name">Ingresos por Sobrantes de Bienes</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_92"/>
+			<field eval="26" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_89"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_119" model="account.financial.report">
+			<field name="name">Otros Ingresos</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_92"/>
+			<field eval="27" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_90"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_120" model="account.financial.report">
+			<field name="name">Ingresos por Donaciones Recibidas</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_92"/>
+			<field eval="28" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_91"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_121" model="account.financial.report">
+			<field name="name">Impuestos sobre Utilidades</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="52" name="sequence"/>
+			<field eval="" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_122" model="account.financial.report">
+			<field name="name">Utilidad después del Impuesto</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_19"/>
+			<field eval="53" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_123" model="account.financial.report">
+			<field name="name">Utilidad o Pérdida antes del Impuesto</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_122"/>
+			<field eval="1" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_92"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_124" model="account.financial.report">
+			<field name="name">Impuestos sobre Utilidades</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_122"/>
+			<field eval="2" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_121"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<!--Reporte Financiero: Estado Situación-->
+		<record id="PPC-COO_Financial_Report_125" model="account.financial.report">
+			<field name="name">Estado Situación</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_126" model="account.financial.report">
+			<field name="name">ACTIVO</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="1" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_125"/>
+			<field eval="1" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_127" model="account.financial.report">
+			<field name="name">Activos Circulantes</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="2" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_126"/>
+			<field eval="1" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_128" model="account.financial.report">
+			<field name="name">Efectivo en Caja</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_127"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1'), ref('PPC-COO_2'), ref('PPC-COO_3'), ref('PPC-COO_4'), ref('PPC-COO_5'), ref('PPC-COO_6'), ref('PPC-COO_7'), ref('PPC-COO_8')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_129" model="account.financial.report">
+			<field name="name">Efectivo en Banco y Otras Instituciones</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_127"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_10'), ref('PPC-COO_9'), ref('PPC-COO_11'), ref('PPC-COO_12'), ref('PPC-COO_13'), ref('PPC-COO_14'), ref('PPC-COO_15'), ref('PPC-COO_16'), ref('PPC-COO_17'), ref('PPC-COO_18'), ref('PPC-COO_19')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_130" model="account.financial.report">
+			<field name="name">Inversiones a Corto Plazo o Temporales</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_127"/>
+			<field eval="3" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_20'), ref('PPC-COO_21'), ref('PPC-COO_22'), ref('PPC-COO_23'), ref('PPC-COO_24'), ref('PPC-COO_25'), ref('PPC-COO_26'), ref('PPC-COO_27'), ref('PPC-COO_28'), ref('PPC-COO_29')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_131" model="account.financial.report">
+			<field name="name">Efectos por Cobrar a Corto Plazo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_127"/>
+			<field eval="4" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_30'), ref('PPC-COO_38'), ref('PPC-COO_46'), ref('PPC-COO_54')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_132" model="account.financial.report">
+			<field name="name">Efectos por Cobrar Descontados</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_127"/>
+			<field eval="5" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_829'), ref('PPC-COO_830'), ref('PPC-COO_831'), ref('PPC-COO_832')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_133" model="account.financial.report">
+			<field name="name">Cuenta en Participación</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_127"/>
+			<field eval="6" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_62')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_134" model="account.financial.report">
+			<field name="name">Cuenta por Cobrar Corto Plazo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_127"/>
+			<field eval="7" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_63'), ref('PPC-COO_71'), ref('PPC-COO_79'), ref('PPC-COO_87'), ref('PPC-COO_95')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_135" model="account.financial.report">
+			<field name="name">Provisión para Cuentas Incobrables</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_127"/>
+			<field eval="8" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_833')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_136" model="account.financial.report">
+			<field name="name">Pagos por Cuentas de Terceros</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_127"/>
+			<field eval="9" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_103')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_137" model="account.financial.report">
+			<field name="name">Participación de Reaseguradores por Siniestros Pendientes</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_127"/>
+			<field eval="10" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_104')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_138" model="account.financial.report">
+			<field name="name">Préstamos y Otras Operaciones Crediticias a Cobrar a Corto Plazo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_127"/>
+			<field eval="11" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_105')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_139" model="account.financial.report">
+			<field name="name">Suscriptores de Bonos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_127"/>
+			<field eval="12" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_106')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_140" model="account.financial.report">
+			<field name="name">Pagos Anticipados a Suministradores</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_127"/>
+			<field eval="13" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_108'), ref('PPC-COO_116'), ref('PPC-COO_124'), ref('PPC-COO_132')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_141" model="account.financial.report">
+			<field name="name">Pagos Anticipados del Proceso Inversionista</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_127"/>
+			<field eval="14" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_140'), ref('PPC-COO_148'), ref('PPC-COO_156'), ref('PPC-COO_164')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_142" model="account.financial.report">
+			<field name="name">Inmuebles para Comercializar</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_127"/>
+			<field eval="15" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_172')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_143" model="account.financial.report">
+			<field name="name">Derecho de Superficie para Comercializar</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_127"/>
+			<field eval="16" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_173')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_144" model="account.financial.report">
+			<field name="name">Terrenos Para Comercializar</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_127"/>
+			<field eval="17" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_174')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_145" model="account.financial.report">
+			<field name="name">Anticipos a Justificar</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_127"/>
+			<field eval="18" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_175'), ref('PPC-COO_176'), ref('PPC-COO_177')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_146" model="account.financial.report">
+			<field name="name">Adeudos del Presupuesto del Estado</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_127"/>
+			<field eval="19" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_178'), ref('PPC-COO_200'), ref('PPC-COO_222')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_147" model="account.financial.report">
+			<field name="name">Adeudos del Órgano y Organismo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_127"/>
+			<field eval="20" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_244'), ref('PPC-COO_245'), ref('PPC-COO_246'), ref('PPC-COO_247')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_148" model="account.financial.report">
+			<field name="name">Adeudos con el Fondo Presupuestario</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_127"/>
+			<field eval="21" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_248')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_149" model="account.financial.report">
+			<field name="name">Reparaciones Generales en Proceso</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_127"/>
+			<field eval="22" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_248')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_150" model="account.financial.report">
+			<field name="name">Ingresos Acumulados por Cobrar</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_127"/>
+			<field eval="23" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_251'), ref('PPC-COO_249'), ref('PPC-COO_250'), ref('PPC-COO_252'), ref('PPC-COO_253'), ref('PPC-COO_254'), ref('PPC-COO_255'), ref('PPC-COO_256')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_151" model="account.financial.report">
+			<field name="name">Dividendos y Participaciones por Cobrar</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_127"/>
+			<field eval="24" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_257')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_152" model="account.financial.report">
+			<field name="name">Ingresos Acumulados por Cobrar – Reaseguros Aceptados</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_127"/>
+			<field eval="25" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_258')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_153" model="account.financial.report">
+			<field name="name">Total de Inventarios</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="2" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_126"/>
+			<field eval="2" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_154" model="account.financial.report">
+			<field name="name">Materias Primas y Materiales</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_153"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_259')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_155" model="account.financial.report">
+			<field name="name">Combustibles y Lubricantes</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_153"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_260')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_156" model="account.financial.report">
+			<field name="name">Partes y Piezas de Repuesto</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_153"/>
+			<field eval="3" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_261')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_157" model="account.financial.report">
+			<field name="name">Envases y Embalajes</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_153"/>
+			<field eval="4" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_262')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_158" model="account.financial.report">
+			<field name="name">Útiles, Herramientas y Otros</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_153"/>
+			<field eval="5" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_263')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_159" model="account.financial.report">
+			<field name="name">Desgaste de Útiles y Herramientas</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_153"/>
+			<field eval="6" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_837')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_160" model="account.financial.report">
+			<field name="name">Producción Terminada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_153"/>
+			<field eval="7" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_264')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_161" model="account.financial.report">
+			<field name="name">Mercancías para la Venta</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_153"/>
+			<field eval="8" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_265')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_162" model="account.financial.report">
+			<field name="name">Descuento Comercial e Impuesto</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_153"/>
+			<field eval="9" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_834'), ref('PPC-COO_835'), ref('PPC-COO_836')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_163" model="account.financial.report">
+			<field name="name">Medicamentos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_153"/>
+			<field eval="10" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_266')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_164" model="account.financial.report">
+			<field name="name">Base Material de Estudio</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_153"/>
+			<field eval="11" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_267')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_165" model="account.financial.report">
+			<field name="name">Vestuario y Lencería</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_153"/>
+			<field eval="12" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_268')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_166" model="account.financial.report">
+			<field name="name">Alimentos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_153"/>
+			<field eval="13" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_269')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_167" model="account.financial.report">
+			<field name="name">Inventarios de Mercancías de Importación</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_153"/>
+			<field eval="14" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_270')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_168" model="account.financial.report">
+			<field name="name">Inventarios de Mercancías de Exportación</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_153"/>
+			<field eval="15" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_271')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_169" model="account.financial.report">
+			<field name="name">Producción Auxiliar Terminada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_153"/>
+			<field eval="16" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_272')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_170" model="account.financial.report">
+			<field name="name">Otros Inventarios</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_153"/>
+			<field eval="17" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_273'), ref('PPC-COO_274'), ref('PPC-COO_275')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_171" model="account.financial.report">
+			<field name="name">Inventarios Ociosos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_153"/>
+			<field eval="18" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_276')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_172" model="account.financial.report">
+			<field name="name">Inventarios de Lento Movimiento</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_153"/>
+			<field eval="19" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_277')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_173" model="account.financial.report">
+			<field name="name">Producción en Proceso</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_153"/>
+			<field eval="20" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1625'), ref('PPC-COO_1626'), ref('PPC-COO_1627'), ref('PPC-COO_1628'), ref('PPC-COO_1629'), ref('PPC-COO_1630'), ref('PPC-COO_1631'), ref('PPC-COO_1632'), ref('PPC-COO_1633'), ref('PPC-COO_1634'), ref('PPC-COO_1635'), ref('PPC-COO_1636'), ref('PPC-COO_1637'), ref('PPC-COO_1638'), ref('PPC-COO_1639'), ref('PPC-COO_1640'), ref('PPC-COO_1641'), ref('PPC-COO_1642'), ref('PPC-COO_1643'), ref('PPC-COO_1644'), ref('PPC-COO_1645'), ref('PPC-COO_1646'), ref('PPC-COO_1647'), ref('PPC-COO_1648'), ref('PPC-COO_1649'), ref('PPC-COO_1650'), ref('PPC-COO_1651'), ref('PPC-COO_1652'), ref('PPC-COO_1653'), ref('PPC-COO_1654'), ref('PPC-COO_1655')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_174" model="account.financial.report">
+			<field name="name">Créditos Documentarios</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_153"/>
+			<field eval="21" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_278')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_175" model="account.financial.report">
+			<field name="name">Activos a Largo Plazo</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="2" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_126"/>
+			<field eval="3" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_176" model="account.financial.report">
+			<field name="name">Efectos por Cobrar a Largo Plazo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_175"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_279'), ref('PPC-COO_287'), ref('PPC-COO_295')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_177" model="account.financial.report">
+			<field name="name">Cuentas por Cobrar a Largo Plazo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_175"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_303'), ref('PPC-COO_311'), ref('PPC-COO_319')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_178" model="account.financial.report">
+			<field name="name">Préstamos Concedidos a Cobrar a Largo Plazo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_175"/>
+			<field eval="3" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_327'), ref('PPC-COO_333'), ref('PPC-COO_339'), ref('PPC-COO_345')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_179" model="account.financial.report">
+			<field name="name">Inversiones a Largo Plazo o Permanentes</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_175"/>
+			<field eval="4" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_351'), ref('PPC-COO_352'), ref('PPC-COO_353'), ref('PPC-COO_354'), ref('PPC-COO_355'), ref('PPC-COO_356'), ref('PPC-COO_357'), ref('PPC-COO_358'), ref('PPC-COO_359'), ref('PPC-COO_360')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_180" model="account.financial.report">
+			<field name="name">Inmuebles para Comercializar a Largo Plazo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_175"/>
+			<field eval="5" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_361')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_181" model="account.financial.report">
+			<field name="name">Derecho de Superficie para Comercializar a Largo Plazo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_175"/>
+			<field eval="6" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_362')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_182" model="account.financial.report">
+			<field name="name">Terrenos para Comercializar a Largo Plazo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_175"/>
+			<field eval="7" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_363')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_183" model="account.financial.report">
+			<field name="name">Activos Fijos</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="2" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_126"/>
+			<field eval="4" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_184" model="account.financial.report">
+			<field name="name">Activos Fijos Tangibles</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_183"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_364'), ref('PPC-COO_365'), ref('PPC-COO_366'), ref('PPC-COO_367'), ref('PPC-COO_368'), ref('PPC-COO_369'), ref('PPC-COO_370'), ref('PPC-COO_371'), ref('PPC-COO_372'), ref('PPC-COO_373'), ref('PPC-COO_374'), ref('PPC-COO_375')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_185" model="account.financial.report">
+			<field name="name">Depreciación de Activos Fijos Tangibles</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_183"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_839'), ref('PPC-COO_840'), ref('PPC-COO_841'), ref('PPC-COO_842'), ref('PPC-COO_843'), ref('PPC-COO_844'), ref('PPC-COO_845'), ref('PPC-COO_846'), ref('PPC-COO_847'), ref('PPC-COO_848'), ref('PPC-COO_849'), ref('PPC-COO_850'), ref('PPC-COO_851'), ref('PPC-COO_852'), ref('PPC-COO_853')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_186" model="account.financial.report">
+			<field name="name">Fondos Bibliotecarios</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_183"/>
+			<field eval="3" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_376')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_187" model="account.financial.report">
+			<field name="name">Monumentos y Obras de Arte</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_183"/>
+			<field eval="4" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_377')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_188" model="account.financial.report">
+			<field name="name">Activos Fijos Intangibles</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_183"/>
+			<field eval="5" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_382'), ref('PPC-COO_383'), ref('PPC-COO_378'), ref('PPC-COO_379'), ref('PPC-COO_380'), ref('PPC-COO_381'), ref('PPC-COO_384'), ref('PPC-COO_385'), ref('PPC-COO_386'), ref('PPC-COO_387')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_189" model="account.financial.report">
+			<field name="name">Amortización de Activos Fijos Intangibles</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_183"/>
+			<field eval="6" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_860'), ref('PPC-COO_861'), ref('PPC-COO_854'), ref('PPC-COO_855'), ref('PPC-COO_856'), ref('PPC-COO_857'), ref('PPC-COO_858'), ref('PPC-COO_859'), ref('PPC-COO_862'), ref('PPC-COO_863')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_190" model="account.financial.report">
+			<field name="name">Inversiones en Proceso</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_183"/>
+			<field eval="7" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_388'), ref('PPC-COO_403'), ref('PPC-COO_418'), ref('PPC-COO_433'), ref('PPC-COO_448'), ref('PPC-COO_463'), ref('PPC-COO_478'), ref('PPC-COO_493'), ref('PPC-COO_508'), ref('PPC-COO_523'), ref('PPC-COO_538'), ref('PPC-COO_553'), ref('PPC-COO_568'), ref('PPC-COO_583'), ref('PPC-COO_598')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_191" model="account.financial.report">
+			<field name="name">Equipos por Instalar y Materiales para el Proceso Inversionista</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_183"/>
+			<field eval="8" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_613'), ref('PPC-COO_614'), ref('PPC-COO_615'), ref('PPC-COO_616'), ref('PPC-COO_617'), ref('PPC-COO_618'), ref('PPC-COO_619'), ref('PPC-COO_620'), ref('PPC-COO_621'), ref('PPC-COO_622')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_192" model="account.financial.report">
+			<field name="name">Activos Diferidos</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="2" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_126"/>
+			<field eval="5" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_193" model="account.financial.report">
+			<field name="name">Gastos Diferidos a Corto Plazo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_192"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_631'), ref('PPC-COO_632'), ref('PPC-COO_633'), ref('PPC-COO_634'), ref('PPC-COO_635'), ref('PPC-COO_636'), ref('PPC-COO_637'), ref('PPC-COO_638'), ref('PPC-COO_639'), ref('PPC-COO_640')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_194" model="account.financial.report">
+			<field name="name">Gastos Diferidos a Largo Plazo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_192"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_641'), ref('PPC-COO_642'), ref('PPC-COO_643'), ref('PPC-COO_644'), ref('PPC-COO_645'), ref('PPC-COO_646'), ref('PPC-COO_647'), ref('PPC-COO_648'), ref('PPC-COO_649'), ref('PPC-COO_650')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_195" model="account.financial.report">
+			<field name="name">Otros Activos</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="2" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_126"/>
+			<field eval="6" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_196" model="account.financial.report">
+			<field name="name">Perdidas en Investigación</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_195"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_651'), ref('PPC-COO_658')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_197" model="account.financial.report">
+			<field name="name">Faltantes de Bienes en Investigación</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_195"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_665'), ref('PPC-COO_672')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_198" model="account.financial.report">
+			<field name="name">Cuentas por Cobrar Diversas - Operaciones Corrientes</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_195"/>
+			<field eval="3" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_679'), ref('PPC-COO_688'), ref('PPC-COO_697'), ref('PPC-COO_706'), ref('PPC-COO_715'), ref('PPC-COO_724'), ref('PPC-COO_733'), ref('PPC-COO_742'), ref('PPC-COO_751')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_199" model="account.financial.report">
+			<field name="name">Cuentas por Cobrar Diversas del Proceso Inversionista</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_195"/>
+			<field eval="4" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_760'), ref('PPC-COO_768'), ref('PPC-COO_776')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_200" model="account.financial.report">
+			<field name="name">Efectos por Cobrar en Litigio</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_195"/>
+			<field eval="5" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_784')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_201" model="account.financial.report">
+			<field name="name">Cuentas por Cobrar en Litigio</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_195"/>
+			<field eval="6" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_792')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_202" model="account.financial.report">
+			<field name="name">Efectos por Cobrar Protestados</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_195"/>
+			<field eval="7" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_800')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_203" model="account.financial.report">
+			<field name="name">Cuentas por Cobrar en Proceso Judicial</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_195"/>
+			<field eval="8" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_808')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_204" model="account.financial.report">
+			<field name="name">Depósitos y Fianzas</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_195"/>
+			<field eval="9" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_820'), ref('PPC-COO_821')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_205" model="account.financial.report">
+			<field name="name">Fondo de Amortización de Bonos – Efectivo y Valores</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_195"/>
+			<field eval="10" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_828')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_206" model="account.financial.report">
+			<field name="name">Otras Provisiones Reguladoras de Activos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_195"/>
+			<field eval="11" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_838')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_207" model="account.financial.report">
+			<field name="name">TOTAL DEL ACTIVO</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="1" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_125"/>
+			<field eval="2" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_126"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_208" model="account.financial.report">
+			<field name="name">PASIVO</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="1" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_125"/>
+			<field eval="3" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_209" model="account.financial.report">
+			<field name="name">Pasivos Circulantes</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="2" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_208"/>
+			<field eval="1" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_210" model="account.financial.report">
+			<field name="name">Sobregiro Bancario</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_209"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_864')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_211" model="account.financial.report">
+			<field name="name">Efectos por Pagar a Corto Plazo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_209"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_865'), ref('PPC-COO_873'), ref('PPC-COO_881'), ref('PPC-COO_889')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_212" model="account.financial.report">
+			<field name="name">Cuentas por Pagar a Corto Plazo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_209"/>
+			<field eval="3" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_897'), ref('PPC-COO_905'), ref('PPC-COO_913'), ref('PPC-COO_921'), ref('PPC-COO_929'), ref('PPC-COO_937'), ref('PPC-COO_945'), ref('PPC-COO_953'), ref('PPC-COO_961'), ref('PPC-COO_969'), ref('PPC-COO_977')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_213" model="account.financial.report">
+			<field name="name">Cobros por Cuenta de Terceros</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_209"/>
+			<field eval="4" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_985')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_214" model="account.financial.report">
+			<field name="name">Dividendos y Participaciones por Pagar</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_209"/>
+			<field eval="5" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_986')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_215" model="account.financial.report">
+			<field name="name">Cuentas en Participación</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_209"/>
+			<field eval="6" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_987'), ref('PPC-COO_988'), ref('PPC-COO_989')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_216" model="account.financial.report">
+			<field name="name">Cuentas por Pagar - Activos Fijos Tangibles</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_209"/>
+			<field eval="7" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1006'), ref('PPC-COO_990'), ref('PPC-COO_998'), ref('PPC-COO_1014')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_217" model="account.financial.report">
+			<field name="name">Cuentas por Pagar del Proceso Inversionista</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_209"/>
+			<field eval="8" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1022'), ref('PPC-COO_1030'), ref('PPC-COO_1038'), ref('PPC-COO_1046'), ref('PPC-COO_1054')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_218" model="account.financial.report">
+			<field name="name">Cobros Anticipados</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_209"/>
+			<field eval="9" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1062'), ref('PPC-COO_1063'), ref('PPC-COO_1064'), ref('PPC-COO_1065'), ref('PPC-COO_1066')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_219" model="account.financial.report">
+			<field name="name">Depósitos Recibidos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_209"/>
+			<field eval="10" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1067'), ref('PPC-COO_1068'), ref('PPC-COO_1069'), ref('PPC-COO_1070'), ref('PPC-COO_1071')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_220" model="account.financial.report">
+			<field name="name">Obligaciones con el Presupuesto del Estado</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_209"/>
+			<field eval="11" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1072'), ref('PPC-COO_1090'), ref('PPC-COO_1108'), ref('PPC-COO_1126'), ref('PPC-COO_1144'), ref('PPC-COO_1162'), ref('PPC-COO_1180'), ref('PPC-COO_1198'), ref('PPC-COO_1216'), ref('PPC-COO_1234')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_221" model="account.financial.report">
+			<field name="name">Obligaciones con el Órgano u Organismo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_209"/>
+			<field eval="12" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1252'), ref('PPC-COO_1253'), ref('PPC-COO_1254'), ref('PPC-COO_1255')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_222" model="account.financial.report">
+			<field name="name">Obligaciones con el Fondo Presupuestario</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_209"/>
+			<field eval="13" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1256')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_223" model="account.financial.report">
+			<field name="name">Nóminas por Pagar</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_209"/>
+			<field eval="14" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1256'), ref('PPC-COO_1257'), ref('PPC-COO_1258'), ref('PPC-COO_1259'), ref('PPC-COO_1260')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_224" model="account.financial.report">
+			<field name="name">Retenciones por Pagar</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_209"/>
+			<field eval="15" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1261'), ref('PPC-COO_1262'), ref('PPC-COO_1263'), ref('PPC-COO_1264'), ref('PPC-COO_1265'), ref('PPC-COO_1266'), ref('PPC-COO_1267'), ref('PPC-COO_1268'), ref('PPC-COO_1269'), ref('PPC-COO_1270')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_225" model="account.financial.report">
+			<field name="name">Préstamos Recibidos y Otras Operaciones Crediticias por Pagar</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_209"/>
+			<field eval="16" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1271'), ref('PPC-COO_1272'), ref('PPC-COO_1273'), ref('PPC-COO_1274'), ref('PPC-COO_1275'), ref('PPC-COO_1276'), ref('PPC-COO_1277'), ref('PPC-COO_1278'), ref('PPC-COO_1279'), ref('PPC-COO_1280')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_226" model="account.financial.report">
+			<field name="name">Gastos Acumulados por Pagar</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_209"/>
+			<field eval="17" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1281'), ref('PPC-COO_1282'), ref('PPC-COO_1283'), ref('PPC-COO_1284'), ref('PPC-COO_1285'), ref('PPC-COO_1286'), ref('PPC-COO_1287'), ref('PPC-COO_1288'), ref('PPC-COO_1289'), ref('PPC-COO_1290')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_227" model="account.financial.report">
+			<field name="name">Provisión para Reparaciones Generales</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_209"/>
+			<field eval="18" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1291')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_228" model="account.financial.report">
+			<field name="name">Provisión para Vacaciones</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_209"/>
+			<field eval="19" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1292')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_229" model="account.financial.report">
+			<field name="name">Provisión para Inversiones</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_209"/>
+			<field eval="20" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1293')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_230" model="account.financial.report">
+			<field name="name">Otras Provisiones Operacionales</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_209"/>
+			<field eval="21" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1294'), ref('PPC-COO_1295'), ref('PPC-COO_1296'), ref('PPC-COO_1297'), ref('PPC-COO_1298'), ref('PPC-COO_1299')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_231" model="account.financial.report">
+			<field name="name">Provisión para Pagos de los Subsidios de Seguridad Social a Corto Plazo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_209"/>
+			<field eval="22" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1300')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_232" model="account.financial.report">
+			<field name="name">Fondo de Compensación para Desbalances Financieros</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_209"/>
+			<field eval="23" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1301')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_233" model="account.financial.report">
+			<field name="name">Pasivos a Largo Plazo</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="2" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_208"/>
+			<field eval="2" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_234" model="account.financial.report">
+			<field name="name">Efectos por Pagar a Largo Plazo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_233"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1302'), ref('PPC-COO_1310'), ref('PPC-COO_1318'), ref('PPC-COO_1326'), ref('PPC-COO_1334')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_235" model="account.financial.report">
+			<field name="name">Cuentas por Pagar a Largo Plazo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_233"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1342'), ref('PPC-COO_1350'), ref('PPC-COO_1358'), ref('PPC-COO_1368'), ref('PPC-COO_1374')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_236" model="account.financial.report">
+			<field name="name">Préstamos Recibidos por Pagar a Largo Plazo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_233"/>
+			<field eval="3" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1382'), ref('PPC-COO_1390'), ref('PPC-COO_1398'), ref('PPC-COO_1406'), ref('PPC-COO_1414')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_237" model="account.financial.report">
+			<field name="name">Obligaciones a Largo Plazo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_233"/>
+			<field eval="4" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1398'), ref('PPC-COO_1422'), ref('PPC-COO_1430'), ref('PPC-COO_1438'), ref('PPC-COO_1446'), ref('PPC-COO_1454'), ref('PPC-COO_1462'), ref('PPC-COO_1470'), ref('PPC-COO_1478')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_238" model="account.financial.report">
+			<field name="name">Otras Provisiones a Largo Plazo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_233"/>
+			<field eval="5" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1486'), ref('PPC-COO_1487'), ref('PPC-COO_1488'), ref('PPC-COO_1489'), ref('PPC-COO_1490'), ref('PPC-COO_1491'), ref('PPC-COO_1492')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_239" model="account.financial.report">
+			<field name="name">Bonos por Pagar</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_233"/>
+			<field eval="6" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_240" model="account.financial.report">
+			<field name="name">Bonos por Pagar</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_239"/>
+			<field eval="1" name="sequence"/>
+			<field eval="" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_241" model="account.financial.report">
+			<field name="name">Bonos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_239"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_107'), ref('PPC-COO_827')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_242" model="account.financial.report">
+			<field name="name">Bonos Suscritos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_233"/>
+			<field eval="7" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1494')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_243" model="account.financial.report">
+			<field name="name">Pasivos Diferidos</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="2" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_208"/>
+			<field eval="3" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_244" model="account.financial.report">
+			<field name="name">Ingresos Diferidos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_243"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1495'), ref('PPC-COO_1496'), ref('PPC-COO_1497'), ref('PPC-COO_1498')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_245" model="account.financial.report">
+			<field name="name">Ingresos Diferidos por Donaciones Recibidas</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_243"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1499')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_246" model="account.financial.report">
+			<field name="name">Otros Pasivos</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="2" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_208"/>
+			<field eval="4" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_247" model="account.financial.report">
+			<field name="name">Sobrantes en Investigación</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_246"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1502'), ref('PPC-COO_1500'), ref('PPC-COO_1501'), ref('PPC-COO_1503'), ref('PPC-COO_1504'), ref('PPC-COO_1505'), ref('PPC-COO_1506'), ref('PPC-COO_1507'), ref('PPC-COO_1508'), ref('PPC-COO_1509')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_248" model="account.financial.report">
+			<field name="name">Cuentas por Pagar Diversas</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_246"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1510'), ref('PPC-COO_1518'), ref('PPC-COO_1526'), ref('PPC-COO_1534'), ref('PPC-COO_1542')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_249" model="account.financial.report">
+			<field name="name">Ingresos de Períodos Futuros</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_246"/>
+			<field eval="3" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1550'), ref('PPC-COO_1551'), ref('PPC-COO_1552'), ref('PPC-COO_1553'), ref('PPC-COO_1554')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_250" model="account.financial.report">
+			<field name="name">TOTAL DEL PASIVO</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="1" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_125"/>
+			<field eval="4" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_208"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_251" model="account.financial.report">
+			<field name="name">CAPITAL CONTABLE</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="1" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_125"/>
+			<field eval="5" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_252" model="account.financial.report">
+			<field name="name">Patrimonio</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_251"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1571')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_253" model="account.financial.report">
+			<field name="name">Capital Social Suscrito y Pagado</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_251"/>
+			<field eval="2" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_254" model="account.financial.report">
+			<field name="name">Capital Social Autorizado</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_253"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1572'), ref('PPC-COO_1573'), ref('PPC-COO_1574')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_255" model="account.financial.report">
+			<field name="name">Acciones Suscritas</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_253"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1578'), ref('PPC-COO_1579'), ref('PPC-COO_1580')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_256" model="account.financial.report">
+			<field name="name">Acciones por Emitir</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_253"/>
+			<field eval="3" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1575'), ref('PPC-COO_1576'), ref('PPC-COO_1577')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_257" model="account.financial.report">
+			<field name="name">Subscriptores de Acciones</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_253"/>
+			<field eval="4" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1581')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_258" model="account.financial.report">
+			<field name="name">Acciones en Tesoreria</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_253"/>
+			<field eval="5" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1582'), ref('PPC-COO_1583')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_259" model="account.financial.report">
+			<field name="name">Donaciones Recibidas-Nacionales</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_251"/>
+			<field eval="3" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1591')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_260" model="account.financial.report">
+			<field name="name">Donaciones Recibidas-Exterior</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_251"/>
+			<field eval="4" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1592')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_261" model="account.financial.report">
+			<field name="name">Utilidades Retenidas</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_251"/>
+			<field eval="5" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1595'), ref('PPC-COO_1596'), ref('PPC-COO_1597'), ref('PPC-COO_1598'), ref('PPC-COO_1599')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_262" model="account.financial.report">
+			<field name="name">Subvención por Pérdida</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_251"/>
+			<field eval="6" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1600'), ref('PPC-COO_1601'), ref('PPC-COO_1602'), ref('PPC-COO_1603'), ref('PPC-COO_1604')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_263" model="account.financial.report">
+			<field name="name">Reservas para Contingencias</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_251"/>
+			<field eval="7" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1610')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_264" model="account.financial.report">
+			<field name="name">Otras Reservas Patrimoniales</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_251"/>
+			<field eval="8" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1614'), ref('PPC-COO_1611'), ref('PPC-COO_1612'), ref('PPC-COO_1613'), ref('PPC-COO_1615'), ref('PPC-COO_1616'), ref('PPC-COO_1617'), ref('PPC-COO_1618'), ref('PPC-COO_1619')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_265" model="account.financial.report">
+			<field name="name">Donaciones Entregadas-Nacionales</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_251"/>
+			<field eval="9" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1593')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_266" model="account.financial.report">
+			<field name="name">Donaciones Entregadas-Exterior</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_251"/>
+			<field eval="10" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1594')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_267" model="account.financial.report">
+			<field name="name">Pago a Cuenta de las Utilidades</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_251"/>
+			<field eval="11" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1620')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_268" model="account.financial.report">
+			<field name="name">Pago a Cuenta de los Dividendos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_251"/>
+			<field eval="12" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1621')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_269" model="account.financial.report">
+			<field name="name">Pérdida</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_251"/>
+			<field eval="13" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1605'), ref('PPC-COO_1606'), ref('PPC-COO_1607'), ref('PPC-COO_1608'), ref('PPC-COO_1609')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_270" model="account.financial.report">
+			<field name="name">Revalorización de Activos Fijos Tangibles</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_251"/>
+			<field eval="14" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1584'), ref('PPC-COO_1585'), ref('PPC-COO_1586')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_271" model="account.financial.report">
+			<field name="name">Otras Operaciones de Capital</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_251"/>
+			<field eval="15" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1588'), ref('PPC-COO_1589'), ref('PPC-COO_1590'), ref('PPC-COO_1587')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_272" model="account.financial.report">
+			<field name="name">Revaluación de Inventarios</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_251"/>
+			<field eval="16" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1622')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_273" model="account.financial.report">
+			<field name="name">Ganancia o Pérdida no Realizada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_251"/>
+			<field eval="17" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-COO_1623')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_274" model="account.financial.report">
+			<field name="name">Resultado del Período</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_251"/>
+			<field eval="18" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_122"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_275" model="account.financial.report">
+			<field name="name">TOTAL CAPITAL CONTABLE</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="1" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_125"/>
+			<field eval="6" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_251"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_276" model="account.financial.report">
+			<field name="name">TOTAL DEL PASIVO Y CAPITAL CONTABLE</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="1" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_125"/>
+			<field eval="7" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_277" model="account.financial.report">
+			<field name="name">TOTAL PASIVO</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="2" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_276"/>
+			<field eval="1" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_208"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-COO_Financial_Report_278" model="account.financial.report">
+			<field name="name">TOTAL CAPITAL CONTABLE</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="2" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-COO_Financial_Report_276"/>
+			<field eval="2" name="sequence"/>
+			<field name="account_report_id" ref="PPC-COO_Financial_Report_251"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+	</data>
+</openerp>

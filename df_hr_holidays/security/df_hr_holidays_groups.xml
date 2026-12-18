@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+   <data noupdate="1">
+	
+    <record id="group_df_hr_approve_vacation" model="res.groups">
+        <field name="name">HR Approve vacation</field> 
+        <field name="category_id" ref="base.module_category_human_resources"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>                    
+    </record>
+   </data>
+</openerp>

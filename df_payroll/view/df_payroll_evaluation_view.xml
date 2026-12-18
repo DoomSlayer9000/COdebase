@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <!-- Gobal Data  start-->
+		<record id="view_df_payroll_globaldata_list_view" model="ir.ui.view">
+            <field name="name">hr.payroll.globaldata.tree</field>
+            <field name="model">hr.payroll.globaldata</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Global Evaluation Data Update">
+				    <field name="date_from"/>
+				    <field name="date_to"/>                    
+                    <field name="global_amount"/>
+                    <field name="ips_amount"/>                    
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_df_payroll_globaldata_filter" model="ir.ui.view">
+            <field name="name">hr.payroll.globaldata.select</field>
+            <field name="model">hr.payroll.globaldata</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Global Evaluation Data Update">
+                    <group col="4" colspan="4">
+				    	<field name="date_from" />
+				    	<field name="date_to" />                    
+                    </group>
+                    <newline/>
+                </search>
+            </field>
+        </record>
+
+        <record id="view_df_employee_globaldata_form" model="ir.ui.view">
+            <field name="name">hr.payroll.globaldata.form</field>
+            <field name="model">hr.payroll.globaldata</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Global Evaluation Data Update">
+				    	<field name="date_from"/>
+				    	<field name="date_to"/>                    
+                    	<field name="global_amount"/>
+                    	<field name="ips_amount"/>                    
+                </form>
+            </field>
+        </record>
+
+        <record id="action_view_df_payroll_globaldata_list_form" model="ir.actions.act_window">
+            <field name="name">Global Evaluation Data Update</field>
+            <field name="res_model">hr.payroll.globaldata</field>
+            <field name="view_type">form</field>
+            <field name="view_id" ref="view_df_payroll_globaldata_list_view"/>
+        </record>
+        <menuitem
+            id="menu_df_payroll_globaldata_view"
+            action="action_view_df_payroll_globaldata_list_form"
+            parent="hr_payroll.menu_hr_root_payroll" 
+            sequence="6"
+            name="Global Evaluation Data Update"
+        />        
+        <!-- Gobal Data end -->
+        
+    </data>
+</openerp>

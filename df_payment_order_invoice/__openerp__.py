@@ -1,0 +1,21 @@
+{
+    "name" : "Payment Order - Invoice",
+    "version" : "1.0",
+    "author" : "Desoft",
+    "category": 'DesoftERP - Payment Order Invoice',
+    'complexity': "easy",
+    "description": """Payment Order Invoice Module""",
+    'website': 'http://www.desoft.cu',
+    'images' : [],
+    'init_xml': ['security/df_security.xml'],
+    "depends" : ['df_payment_order_document_base'],
+    'update_xml': [
+                   'view/df_payment_order_invoice_view.xml',
+                   'view/main_menu.xml',
+                   'security/ir.model.access.csv',
+                   ],
+    'demo_xml': [],
+    'test': [],
+    'installable': True,
+    'auto_install': True,
+}

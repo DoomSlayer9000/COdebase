@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<record id="board_invoice_sale_form" model="ir.ui.view">
+			<field name="name">board.invoice.sale.form</field>
+			<field name="model">board.board</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Invoice Board">
+					<board style="1">
+						<column>
+							<action name="%(account.action_invoice_tree1)d" creatable="true"
+								string="My Customer Invoices"
+								domain="[('state','in',('draft','proforma2')), ('type','=','out_invoice')]" />
+						</column>
+					</board>
+				</form>
+			</field>
+		</record>
+		
+		<record id="open_board_sale_invoice" model="ir.actions.act_window">
+            <field name="name">Invoicing Dashboard</field>
+            <field name="res_model">board.board</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="usage">menu</field>
+            <field name="view_id" ref="board_invoice_sale_form"/>
+        </record>
+        
+        <menuitem name="Sales"
+            id="base.menu_base_partner" action="open_board_sale_invoice"/>
+	</data>
+</openerp>

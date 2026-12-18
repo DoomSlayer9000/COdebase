@@ -1,0 +1,481 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Created on 02/10/2012
+
+@author: fidel@hlg.desoft.cu
+ -->
+<openerp>
+<data>
+	#------------------------------------------------------
+    # Documents to delivery
+    # ------------------------------------------------------
+	<!-- TREE View -->
+	<record model="ir.ui.view" id="df_hr_recruitment_doc_tree_view">
+        	<field name="name">df.hr.recruitment.doc.tree</field>
+        	<field name="model">df.hr.recruitment.doc</field>
+        	<field name="type">tree</field>
+        	<field name="arch" type="xml">
+            	<tree string="Documents">
+                	<field name="name"/>
+            	</tree>
+        	</field>
+    	</record>
+    	<!-- Form View -->
+    	<record model="ir.ui.view" id="df_hr_recruitment_doc_form_view">
+        	<field name="name">df.hr.recruitment.doc.form</field>
+        	<field name="model">df.hr.recruitment.doc</field>
+        	<field name="type">form</field>
+        	<field name="arch" type="xml">
+        		<form string="Document">
+            		<field name="name"/>
+        		</form>
+        	</field>
+       	</record>
+	<!--  Action -->
+    	<record model="ir.actions.act_window" id="df_action_hr_recruitment_doc_tree" >
+        	<field name="res_model">df.hr.recruitment.doc</field>
+        	<field name="view_type">form</field>
+        	<field name="view_id" ref="df_hr_recruitment_doc_tree_view"/>
+        	<field name="help">List of Documents to Delivery.</field>
+    	</record>
+	#------------------------------------------------------
+    # Recruitment source
+    # ------------------------------------------------------
+	<!-- Recruitment source Tree View -->
+    	<record model="ir.ui.view" id="df_hr_recruitment_source_tree_view">
+        	<field name="name">df.hr.recruitment.source.tree</field>
+        	<field name="model">df.hr.recruitment.source</field>
+        	<field name="type">tree</field>
+        	<field name="arch" type="xml">
+            	<tree string="Recruitment sources">
+                	<field name="name" string="Source"/>
+			        <field name="email" widget="email"/>
+			        <field name="type" />
+            	</tree>
+        	</field>
+    	</record>
+    	<!-- Recruitment source search View -->
+      	  <record model="ir.ui.view" id="df_hr_recruitment_source_search_view">
+        	<field name="name">df.hr.recruitment.source.search</field>
+        	<field name="model">df.hr.recruitment.source</field>
+        	<field name="type">search</field>
+        	<field name="arch" type="xml">
+        		<search string="Recruitment sources">
+        			<field name="name" string="Source"/>
+        			<field name="type"/>
+        		</search>
+        	</field>
+    	</record>
+    <!-- Recruitment source Form View -->
+    	<record model="ir.ui.view" id="df_hr_recruitment_source_form_view">
+        	<field name="name">df.hr.recruitment.source.form</field>
+        	<field name="model">df.hr.recruitment.source</field>
+        	<field name="type">form</field>
+        	<field name="arch" type="xml">
+        		<form string="Recruitment source">
+            		<field name="name" string="Source"/>
+			        <field name="email" widget="email" />
+			        <field name="type" />
+        		</form>
+        	</field>
+       	</record>
+
+       	<record model="ir.ui.view" id="df_hr_recruitment_source_search_view">
+        	<field name="name">df.hr.recruitment.source.search</field>
+        	<field name="model">df.hr.recruitment.source</field>
+        	<field name="type">search</field>
+        	<field name="arch" type="xml">
+            	<search string="Recruitment sources">
+
+               	<field name="name"/>
+            	<field name="type"/>
+            	<newline/>
+            		<group expand="0" string="Group By...">
+            		<filter string="type" icon="terp-stock_symbol-selection" domain="[]"
+            		context="{'group_by':'type'}" help="Group By type."/>
+                    </group>
+            	</search>
+        	</field>
+	    	</record>
+    <!-- Recruitment source Action <field name="name">Recruitment sources</field> -->
+    	<record id="df_action_hr_recruitment_source_tree" model="ir.actions.act_window">
+        	<field name="res_model">df.hr.recruitment.source</field>
+        	<field name="view_type">form</field>
+        	<field name="view_id" ref="df_hr_recruitment_source_tree_view"/>
+        	<field name="help">Recruitment source.</field>
+    	</record>
+ 	# ------------------------------------------------------
+    # Call for candidates
+    # ------------------------------------------------------
+    <!-- Call for candidates Tree View -->
+    	<record model="ir.ui.view" id="df_hr_recruitment_call_tree_view">
+        	<field name="name">df.hr.recruitment.call.tree</field>
+        	<field name="model">df.hr.recruitment.call</field>
+        	<field name="type">tree</field>
+        	<field name="arch" type="xml">
+            	<tree string="Calls for candidates" colors="blue:state =='draft';green:state =='open';red:state=='done'">
+                	<field name="name"/>
+			        <field name="job_id"  />
+			        <field name="number" />
+			        <field name="start_date"/>
+			        <field name="end_date"/>
+			        <field name="state"/>
+			        <button name="case_cancel" string="Cancel" states="draft" type="object" icon="gtk-cancel"/>
+                   	<button name="case_in_progress" string="In Progress" states="draft" type="object" icon="gtk-go-forward"/>
+                    <button name="case_closed" string="Close" states="open" type="object" icon="terp-dialog-close"/>
+
+            	</tree>
+        	</field>
+	    	</record>
+	    <!-- Call for candidates Search View -->
+    	<record model="ir.ui.view" id="df_hr_recruitment_call_search_view">
+        	<field name="name">df.hr.recruitment.call.search</field>
+        	<field name="model">df.hr.recruitment.call</field>
+        	<field name="type">search</field>
+        	<field name="arch" type="xml">
+            	<search string="Calls for candidates">
+            	<filter icon="terp-document-new" string="New" name="filter_new"
+                   domain="[('state','=','draft')]"
+                   help="All Initial calls."/>
+               <filter icon="gtk-go-forward" string="In Progress" name="filter_inprogress"
+                   domain="[('state','=','open')]"
+                   help="Calls in progress."  />
+              <filter icon="gtk-cancel" string="Canceled" name="filter_closed"
+                   domain="[('state','=','cancel')]"
+                   help="Cancel calls." />
+               <filter icon="terp-dialog-close" string="Closed" name="filter_closed"
+                   domain="[('state','=','done')]"
+                   help="Closed calls." />
+
+               	<separator orientation="vertical"/>
+               	<field name="name"/>
+            	<field name="number"/>
+            	<newline/>
+            		<group expand="0" string="Group By...">
+            		<filter string="Job offered" icon="terp-gtk-select-all" domain="[]"
+            		context="{'group_by':'job_id'}" help="Group By Offered Job."/>
+ 					<filter string="State" icon="terp-stock_effects-object-colorize" domain="[]"
+ 					context="{'group_by':'state'}" help="Group By Calls's States."/>
+                    </group>
+            	</search>
+        	</field>
+	    	</record>
+	<!-- Call for candidates Form View -->
+    	<record model="ir.ui.view" id="df_hr_selection_call_form_view">
+        	<field name="name">df.hr.recruitment.call.form</field>
+        	<field name="model">df.hr.recruitment.call</field>
+        	<field name="type">form</field>
+        	<field name="arch" type="xml">
+        		<form string="Call for candidates" >
+
+            		<field name="name" attrs="{'readonly':['|',('state','=','done'),('state','=','cancel')]}"/>
+            		<field name="job_id" on_change="onchange_job(job_id, context)" domain="[('state','=','vacancy'),('position_id.is_training','=',False)]" attrs="{'readonly':['|',('state','=','done'),('state','=','cancel')]}" />
+			        <field name="start_date" attrs="{'readonly':['|',('state','=','done'),('state','=','cancel')]}" />
+			        <field name="end_date" attrs="{'readonly':['|',('state','=','done'),('state','=','cancel')]}" />
+					<field name="number" attrs="{'readonly':['|',('state','=','done'),('state','=','cancel')]}" />
+			        <newline/>
+
+                    <notebook colspan='4'>
+                    <page string="Description" name="job_description">
+                    	<field name="position_id" readonly="True"/>
+                    	<field name="department_id" readonly="True"/>
+                    	<field name="salarial_group_id" invisible="1" readonly="True"/>
+                    	<field name="occupational_cat_id" readonly="True"/>
+                    	<field name="salary" />
+               			<separator colspan="4" string="Job Description"/>
+                       	<field name="job_description" colspan="4" nolabel="1" readonly="True"/>
+	               	</page>
+                    <page string="Profile" name="profile">
+	                    <field name="profile_id" readonly="True"/>
+	                    <newline/>
+	                    <separator colspan="4" string="General Functions" />
+		                <field name="general_job_function_ids" colspan="4" nolabel="1" readonly="True"/>
+
+	               		<separator colspan="4" string="Specific Functions"/>
+	               		<field name="specific_job_function_ids" colspan="4" nolabel="1" readonly="True"/>
+
+					</page>
+                   	<page string="Requirements" name="job_requirements">
+	                	<separator colspan="4" string="Knowledge" />
+	                	<field name="knowledge_ids" nolabel="1" readonly="True" colspan="4" />
+               			<separator colspan="4" string="Physical requirement" />
+	                	<field name="physical_requirement_ids" nolabel="1" readonly="True" colspan="4" />
+               		</page>
+                    <page string="Documents" name="job_docs" >
+                      	<separator colspan="4" string="Documents" />
+               			<field name="doc_ids" nolabel="1" colspan="4" attrs="{'readonly':['|',('state','=','done'),('state','=','cancel')]}" />
+					</page>
+
+                    </notebook>
+                    <separator colspan="4" string="State"/>
+                    <group col="8" colspan="4">
+					<field name="state" widget="statusbar" statusbar_visible="draft,open,done" statusbar_colors='{"draft":"blue","open":"green","done":"red"}' colspan="2"/>
+					<button string="Make it public by Email" name="%(mail.action_email_compose_message_wizard)d" states="draft,open" icon="terp-mail-message-new" type="action" colspan="1" />
+					<button name="case_cancel" string="Cancel" states="draft" type="object" icon="gtk-cancel"/>
+                   	<button name="case_in_progress" string="In Progress" states="draft" type="object" icon="gtk-go-forward"/>
+                    <button name="case_closed" string="Close" states="open" type="object" icon="terp-dialog-close"/>
+        			</group>
+
+        		</form>
+        	</field>
+    	</record>
+	<!-- Call for candidates Action <field name="name">Call for candidates</field>-->
+		<record id="df_action_hr_recruitment_call_tree" model="ir.actions.act_window">
+       	 	<field name="res_model">df.hr.recruitment.call</field>
+        	<field name="view_type">form</field>
+        	<field name="view_id" ref="df_hr_recruitment_call_tree_view"/>
+        	<field name="help">Make public your job offer.</field>
+    	</record>
+
+  <!-- MODIFICACION DE LA VISTA SEARCH DE HR.APPLICANT -->
+    	<record model="ir.ui.view" id="df_hr_recruitment_applicant_search_view">
+		    <field name="name">hr.applicant.search.inherit</field>
+		    <field name="model">hr.applicant</field>
+		    <field name="type">search</field>
+		    <field name="inherit_id" ref="hr_recruitment.view_crm_case_jobs_filter"/>
+		    <field name="arch" type="xml">
+		    <data>
+		   		<filter icon="terp-document-new" string="New" name="filter_new"	domain="[('state','=','draft')]" help="All Initial Jobs" position="replace">
+						<filter icon="terp-document-new" string="New" name="filter_new"
+                   				domain="[('state','=','draft')]" help="All Initial Applicants." />
+				</filter>
+               	<filter icon="terp-camera_test" string="In Progress" name="filter_inprogress" domain="[('state','=','open')]"   help="Open Jobs" position="replace">
+                   <filter icon="gtk-go-forward" string="In Progress"
+                   		name="filter_inprogress"
+                   		domain="[('state','=','open')]"
+                   		help="In Progress Applicants." />
+                   	<filter string="Hired" icon="terp-camera_test"  domain="[('state','=','done')]" help = "Hired employees."/>
+              	</filter>
+              	<filter icon="terp-gtk-media-pause" string="Pending" domain="[('state','=','pending')]" help="Pending Jobs" position="replace">
+              	<filter icon="terp-gtk-media-pause" string="Pending"
+                   domain="[('state','=','pending')]" help="Pending Applicants."/>
+
+              	</filter>
+
+               	<filter icon="terp-gtk-media-pause" string="Pending" domain="[('state','=','pending')]" help="Pending Applicants." position="after">
+
+                 	<filter icon="gtk-cancel" string="Refused"  domain="[('state','=','cancel')]" help="Cancel Applicants."/>
+               	</filter>
+           		<filter icon="terp-gtk-jump-to-ltr" string="Next Actions"
+                    context="{'invisible_next_action':False, 'invisible_next_date':False}"
+                    domain="[('date_action','&lt;&gt;',False)]"
+                    help="Filter and view on next actions and date" position="replace"/>
+		    <field name="partner_name" filter_domain="['|','|',('name','ilike',self),('partner_name','ilike',self),('email_from','ilike',self)]" string="Subject / Applicant" position="replace">
+		    <field name="partner_name" filter_domain="['|','|',('name','ilike',self),('partner_name','ilike',self),('email_from','ilike',self)]" string="Subject or Applicant"/>
+		    </field>
+
+		     <field name="user_id" position="replace"/>
+		     <filter string="Responsible" icon="terp-personal" domain="[]"  context="{'group_by':'user_id'}" position="replace" />
+
+			    <filter string="Degree" icon="terp-gtk-select-all" domain="[]" context="{'group_by':'type_id'}" position="replace">
+			    	<filter string="Title" icon="terp-gtk-select-all" domain="[]" context="{'group_by':'title_id'}"
+			    	help="Group By Title."/>
+			    </filter>
+		    	<filter string="Source" icon="terp-face-plain" domain="[]" context="{'group_by':'source_id'}" position="replace">
+		    		<filter string="by Source" icon="terp-face-plain" domain="[]" context="{'group_by':'recl_source_id'}"
+		    		help="Group By Recruitment Source." />
+		    	</filter>
+		    	<filter string="Stage" icon="terp-stage" domain="[]" context="{'group_by':'stage_id'}" position="replace"/>
+		    </data>
+		    </field>
+    	</record>
+
+ <!-- MODIFICACION DE LA VISTA FORM DE HR.APPLICANT -->
+    	<record model="ir.ui.view" id="df_hr_recruitment_applicant_form_view">
+		    <field name="name">hr.applicant.form.inherit</field>
+		    <field name="model">hr.applicant</field>
+		    <field name="inherit_id" ref="hr_recruitment.crm_case_form_view_job"/>
+		    <field name="arch" type="xml">
+		    <data>
+				<group colspan="4" col="8" position="replace">
+					<group colspan="4" col="6" >
+						<field name="name" string="Subject" colspan="6" />
+						<field name="call_id" domain="[('state','=','open')]" on_change="onchange_call(call_id)"/>
+						<field name="job_id" on_change="onchange_job(job_id)" attrs="{'readonly':[('call_id','!=',False)]}"
+								options='{"rosend":"1"}' required="True" domain="[('state','=','vacancy'),('position_id.is_training','=',False)]"/>
+						<field name="department_id" readonly="1" invisible="1"/>
+
+						<separator colspan="6" string="Personal Information" />
+	                	<field name="id_number" digits="(11,0)"  options='{"regex":"^[0-9]{2}(0[1-9]|1[012])(0[1-9]|[12][0-9]|3[01])[0-9]{5}$"}'
+	                				on_change="onchange_id_number(id_number)" required="1"/>
+	                	<field name="partner_name" required="1"/>
+	                	<field name="last_name" required="1"/>
+	                	<field name="last_name2" required="1"/>
+                		<field name="age"/>
+	                	<field name="sex" required="1"/>
+	                	<newline/>
+	                	<separator colspan="6" string="Address" />
+	                	 <field name="applicant_address_id" context="{'form_view_ref' : 'df_hr_recruitment.recruitment_view_partner_form_inherit'}"
+	                	 									colspan="6" nolabel="1"/>
+	                	<!-- la modificacion del context es para modificar la vista form solo para este campo one2many -->
+	                </group>
+				</group>
+
+			    <field name="partner_id" position="replace">
+			    	<field name="partner_id" string="Current job"/>
+			    </field>
+			    <button string="Create Partner" position="replace"/>
+			    <field name="partner_address_id" position="replace">
+			    	<field name="partner_address_id" string="Current job address"/>
+			    </field>
+			     <field name="email_from" colspan="3" position="replace">
+			     	 <field name="email_from" colspan="3" widget="email"/>
+			     </field>
+			     <field name="partner_phone" colspan="3" position="replace">
+			     	<field name="partner_phone" colspan="3" options='{"regex":"^[0-9]{6,12}$"}'/>
+			     </field>
+                 <field name="partner_mobile" colspan="3" position="replace">
+                 	<field name="partner_mobile" colspan="3" options='{"regex":"^[0-9]{6,12}$"}'/>
+                 </field>
+
+			    <field name="priority" colspan="3" position="before">
+			    	<field name="work_experience" />
+			    </field>
+			    <field name="source_id" position="replace">
+			    	<field name="recl_source_id"/>
+			    </field>
+			    <field name="type_id" position="replace">
+			    	<field name="title_id"/>
+			    </field>
+			    <field name="reference" position="replace">
+			    	<field name="reference"  string="Reference"/>
+			    </field>
+			    <field colspan="4" name="email_cc" string="Global CC" widget="char" position="replace">
+			    	<field colspan="4" name="email_cc" string="Global CC" widget="email"/>
+			    </field>
+
+			    <button name="case_cancel" string="Refuse" states="draft,open,pending" type="object" icon="gtk-cancel" position="replace">
+			    	<button name="case_cancel" string="Refuse" states="draft" type="object" icon="gtk-cancel" help="Cancel this candidate"/>
+			    </button>
+			    <button name="case_pending" position="attributes">
+					<attribute name="help">Delay hiring candidate</attribute>
+				</button>
+			    <button name="case_reset" position="attributes">
+					<attribute name="help">Back to the new state</attribute>
+				</button>
+				<button name="case_open" position="attributes">
+					<attribute name="help">Available for a selection process</attribute>
+				</button>
+			    <button name="%(hr_recruitment.action_hr_recruitment_hired_employee)d" string="Hire" states="open,pending" type="action" icon="terp-partner" position="replace">
+			    	<button string="Hire Candidate"  states="open,pending"
+              				name="hire_candidate" confirm="Do you want to hire this candidate?"
+              				icon="terp-personal+" type="object"
+              				help="Hire this candidate."
+              				groups="base.group_hr_manager"/>
+			    </button>
+
+			 	<page string="Notes" position="before">
+                   <page string="Delivery Documents">
+                     <field name="doc_ids" nolabel="1" colspan="4" >
+                     	<tree editable="bottom">
+                     		<field name="name"/>
+                     		<field name="verified"/>
+                     	</tree>
+                     	<form>
+                     		<field name="name"/>
+                     		<field name="verified"/>
+                     	</form>
+                     </field>
+                 	</page>
+                 </page>
+			</data>
+		    </field>
+		</record>
+		<!-- MODIFICACION DE LA VISTA RES.PARTNER.ADDRESS -->
+		<record id="recruitment_view_partner_form_inherit" model="ir.ui.view">
+			<field name="name">res.partner.address</field>
+			<field name="model">res.partner.address</field>
+			<field name="inherit_id" ref="df_base.view_partner_address_form1_inherit" />
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<data>
+				<field name="first_name" position ="replace"/>
+				<field name="last_name"  position="replace"/>
+				<field name="title" position ="replace"/>
+				<field name="function"  position ="replace"/>
+				<field name="type" position ="replace" />
+
+				<field name="active" position ="replace" />
+				<field name="partner_id" position ="replace"/>
+				<field name="company_id"   position ="replace"/>
+				</data>
+			</field>
+			</record>
+
+	<!-- MODIFICACION DE LA VISTA TREE DE HR.APPLICANT-->
+		<record model="ir.ui.view" id="df_hr_recruitment_applicant_tree_view">
+        <field name="name">Applicants</field>
+        <field name="model">hr.applicant</field>
+        <field name="type">tree</field>
+        <field name="inherit_id" ref="hr_recruitment.crm_case_tree_view_job"/>
+        <field name="arch" type="xml">
+
+        <tree string="Applicants" colors="grey:state in ('cancel','done');blue:state=='pending'" position="replace">
+        <tree string="Applicants" colors="grey:state in ('cancel','done');blue:state=='pending'">
+
+                <field name="name" string="Subject"/>
+                <field name="job_id"/>
+                <field name="partner_name"/>
+                <field name="last_name"/>
+                <field name="email_from"/>
+                <field name="partner_phone"/>
+               	<field name="recl_source_id" invisible="1"/>
+               	<field name="title_id" invisible="1"/>
+               	<field name="availability" invisible="1"/>
+                <field name="work_experience"/>
+                <field name="priority"/>
+                <field name="create_date"/>
+                <field name="department_id" invisible="context.get('invisible_department', True)"/>
+                <field name="state"/>
+                <button name="case_open" string="In Progress" states="draft,pending" type="object" icon="gtk-go-forward"/>
+				<button name="case_cancel" string="Refuse" states="draft" type="object" icon="gtk-cancel"/>
+                <button name="case_pending" string="Pending" states="open" type="object" icon="gtk-media-pause"/>
+                <button string="Hire Candidate"  states="open,pending"
+              				name="hire_candidate" confirm="Do you want to hire this candidate?"
+              				icon="terp-personal+" type="object"
+              				help="Hire this candidate."	/>
+            </tree>
+            </tree>
+        </field>
+        </record>
+
+    <!-- Modificacion del icono de Cancelar del correo -->
+        <record model="ir.ui.view" id="email_compose_message_wizard_form">
+            <field name="name">mail.compose.message.form</field>
+            <field name="model">mail.compose.message</field>
+		    <field name="inherit_id" ref="mail.email_compose_message_wizard_form"/>
+            <field name="arch" type="xml">
+                <data>
+					<button string="Cancel" position="attributes">
+						<attribute name="icon">gtk-cancel</attribute>
+					</button>
+				</data>
+            </field>
+        </record>
+
+   	<!-- HERENCIA DEL ACTION HR APPLICANT-->
+   	   	<!-- APPLICANT Action <field name="name">Applicant</field>-->
+		<record id="df_action_hr_recruitment_applicant1_tree" model="ir.actions.act_window">
+       	 	<field name="res_model">hr.applicant</field>
+        	<field name="view_type">form</field>
+        	<field name="view_mode">tree,form,graph</field>
+        	<field name="help">Make public your job offer.</field>
+    	</record>
+
+
+        <record id="df_hr_contract_view_form_inherit_contract" model="ir.ui.view">
+			<field name="name">df.hr.contract.view.form.inherit</field>
+			<field name="model">hr.contract</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="df_hr.df_hr_contract_view_form" />
+			<field name="arch" type="xml">
+				 <xpath expr='//field[@name="employee_full_name"]' position="after">
+				 	<field name="use_id_card" invisible="1"/>
+				 	<field name="employee_code" attrs="{'invisible':[('show_name_wzd','=',False)],'required':[('show_name_wzd','=',True)]}" />
+					<field name="employee_otherid" attrs="{'invisible':['|',('show_name_wzd','=',False),('use_id_card','=',False)],'required':[('show_name_wzd','=',True),('use_id_card','=',True)]}"/>
+				 </xpath>
+			</field>
+		</record>
+
+</data>
+</openerp>

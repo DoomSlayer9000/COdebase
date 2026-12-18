@@ -1,0 +1,11 @@
+import df_project_import_tasks
+import df_project
+import df_project_nomenclators
+import df_project_actions
+import df_project_risk
+import df_project_role
+import df_project_change_request
+import df_project_nonconformity
+import df_project_requisite
+import df_project_time_schedule
+import project_issue

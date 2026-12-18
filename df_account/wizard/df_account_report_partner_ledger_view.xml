@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+     <data>
+
+         <record id="df_account_partner_ledger_view" model="ir.ui.view">
+            <field name="name">Partner Ledger</field>
+            <field name="model">account.partner.ledger</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="account.account_partner_ledger_view" />
+            <field name="arch" type="xml">
+            <data>
+            
+            <xpath expr="//notebook/page[@string='Journals']" position="after">
+                <field name="partner_ids"/>
+	                <page string="Partners" name="partner_ids" >
+	                    <field name="partner_ids" colspan="4" nolabel="1"/>                                
+	                </page>
+                <newline/>
+            </xpath>
+            
+            </data>
+            </field>
+        </record>
+
+         <record id="df_account_action_account_partner_ledger" model="ir.actions.act_window">
+             <field name="name">Select Period</field>
+             <field name="res_model">account.partner.ledger</field>
+             <field name="type">ir.actions.act_window</field>
+             <field name="view_type">form</field>
+             <field name="view_mode">tree,form</field>
+             <field name="view_id" ref="df_account_partner_ledger_view"/>
+             <field name="context">{}</field>
+             <field name="target">new</field>
+       </record>
+            
+        <menuitem icon="STOCK_PRINT"
+            name="Partner Ledger"
+            action="df_account_action_account_partner_ledger"
+            groups="account.group_account_manager,account.group_account_user"
+            id="account.menu_account_partner_ledger"
+            parent="account.next_id_22"/>
+
+     </data>
+ </openerp>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>  
+        
+        <!-- Parent menu on a subsidy 
+	      =============================== -->
+        <menuitem id="df_hr_subsidy_top_menu" parent="hr.menu_hr_root" name="Subsidies" sequence="50" groups="base.group_user,df_hr_base.group_hr_my_user,base.group_hr_user"/>
+        
+        <!-- Menu of the sight of medical certificate
+	      =========================================== -->
+        <menuitem id="df_hr_medical_certificate_item_menu" parent="df_hr_subsidy_top_menu" name="Medical certificate" action="df_hr_subsidy_medical_certificate_action" sequence="1" groups="base.group_user,df_hr_base.group_hr_my_user,base.group_hr_user"/>
+        
+        <!-- Menu of the sight of maternity license
+	      =========================================== -->
+        <menuitem id="df_hr_maternity_license_item_menu" parent="df_hr_subsidy_top_menu" name="Maternity license" action="df_hr_subsidy_maternity_license_action" sequence="2" groups="base.group_user,df_hr_base.group_hr_my_user,base.group_hr_user"/>
+        
+        
+        <!-- Parent menu of the classifiers of the module of subsidies
+	      ============================================================ -->
+	    <menuitem name="Subsidy" id="df_hr_classifier_subsidy_group_menu" parent="df_hr_base.df_hr_classifier_top_menu" sequence="4" groups="base.group_user,df_hr_base.group_hr_my_user,base.group_hr_user"/>
+        
+        <!-- The classifier menu types of license
+	         ===================================== -->        
+        <menuitem name="Types of license" id="df_hr_classifier_subsidy_type_license_item_menu" parent="df_hr_classifier_subsidy_group_menu" action="df_action_hr_classifier_subsidy_type_license" sequence="1" groups="base.group_user,df_hr_base.group_hr_my_user,base.group_hr_user"/>
+   </data>
+</openerp>

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+  <data>
+    <!-- Model Class -->
+    <record model="ir.actions.act_window" id="df_action_issue_change_version_tree">
+      <field name="res_model">df.issue.change.version</field>
+      <field name="domain">[]</field>
+    </record>
+  
+    <!-- Issue Change Version Form -->
+    <record id="df_issue_change_version_form_view" model="ir.ui.view">
+      <field name="name">Change Version</field>
+      <field name="model">df.issue.change.version</field>
+      <field name="type">form</field>
+      <field name="arch" type="xml">
+        <form string="Change Version">
+          <group col="8">
+            <notebook colspan="8">
+              <page string="General">
+                <separator colspan="8" string="Description" />
+                <field name="name" colspan="8" nolabel="1" attrs="{'readonly':[('state','in',['closed'])]}" />
+                <field name="classification" colspan="2" attrs="{'readonly':[('state','in',['closed'])]}" />
+                
+                <separator colspan="8" string="Dates" />
+                <field name="start_date" colspan="2" attrs="{'readonly':[('state','in',['closed'])]}" />
+                <field name="end_date" colspan="2" attrs="{'readonly':[('state','in',['closed'])]}"/>
+                
+                <separator colspan="8" string="" />
+                <field name="state" widget="statusbar" statusbar_visible="registered,validated,reverted,closed" 
+                       statusbar_colors='{"active":"blue"}' />
+                <button name="case_validate" string="Validate" states="registered" type="object" icon="gtk-apply" colspan="2" />
+              </page>
+              <page string="Requirements">
+                <separator colspan="8" string="Development Requirements"/>
+                <field name="development_requirements" colspan="8" nolabel="1" attrs="{'readonly':[('state','in',['closed'])]}"/>
+                
+                <separator colspan="8" string="Deployment Requirements"/>
+                <field name="deployment_requirements" colspan="8" nolabel="1" 
+                		attrs="{'readonly':[('state','in',['closed'])]}"  />
+              </page>
+              
+              <!-- Los tabs de Planes y Despliegues solo se muestran cuando se edita, NO cuando se CREA -->
+              <page string="Plans">
+                <field name="change_plan_id" attrs="{'readonly':[('state','in',['closed'])]}" />
+                <field name="implementation_plan_id" attrs="{'readonly':[('state','in',['closed'])]}"/>
+                <field name="restoration_plan_id"
+                	   context="{'form_view_ref': 'df_issue_change_restoration_plan_form_view', 'tree_view_ref': 'df_issue_change_restoration_plan_tree_view'}"
+                       attrs="{'readonly':[('state','in',['closed'])]}"/>
+                      <!-- context="{'form_view_ref': 'df_issue_change_restoration_plan_special_form_view', 'tree_view_ref': 'df_issue_change_restoration_plan_tree_view'}" --> 
+                       
+              </page>
+              <page string="Deployments">
+              <field name="deployment_ids" colspan="8" nolabel="1" 
+                	attrs="{'readonly':[('state','in',['closed'])]}" options='{"nocreate": true}' >   
+                <form string="Change Version">	
+                   <group col="2" colspan="2">
+            			<field name="start_date" />     	
+            	   </group>
+            	   <group col="2" colspan="2">
+            			<field name="end_date" />            	
+            	   </group>
+            	   <group colspan="4" col="1">
+            		  <separator colspan="4" string="Description" />
+            		  <field name="description"  nolabel="1" />
+            	   </group> 
+                </form>
+               </field> 	
+              </page>
+            </notebook>
+          </group>  
+        </form>
+      </field>
+    </record>
+    
+    <!-- Issue Change Version Tree -->
+    <record id="df_issue_change_version_tree_view" model="ir.ui.view">
+      <field name="name">Change Versions</field>
+      <field name="model">df.issue.change.version</field>
+      <field name="type">tree</field>
+      <field name="arch" type="xml">
+        <tree string="Change Versions">
+          <field name="name" />
+          <field name="start_date" />
+          <field name="end_date" />
+          <field name="classification" />
+          <field name="state" />
+        </tree>
+      </field>
+    </record>
+    
+    <!-- Issue Change Version Search -->
+    <record id="df_issue_change_version_search_view" model="ir.ui.view">
+      <field name="name">Change Versions</field>
+      <field name="model">df.issue.change.version</field>
+      <field name="type">search</field>
+      <field name="arch" type="xml">
+        <search string="Change Versions">
+          <filter icon="terp-check" string="Registered"
+                  domain="[('state','=','registered')]"
+                  help="All Registered Versions" />
+          <filter icon="gtk-spell-check" string="Validated"
+                  domain="[('state','=','validated')]"
+                  help="All Validated Versions" />
+          <filter icon="gtk-revert-to-saved" string="Reverted"
+                  domain="[('state','=','reverted')]"
+                  help="All Reverted Versions" />
+          <filter icon="gtk-cancel" string="Closed"
+                  domain="[('state','=','closed')]"
+                  help="All Closed Versions" />
+                   
+          <separator orientation="vertical"/>
+                   
+          <filter icon="terp-go-today" string="Today"
+                  domain="[('start_date','&gt;=',current_date), ('start_date','&lt;=',current_date)]"
+                  help="Todays's Changes" />
+          <filter icon="terp-go-week" string="7 Days" 
+                  domain="[('start_date','&lt;',current_date), ('start_date','&gt;=',(datetime.date.today()-datetime.timedelta(days=7)).strftime('%%Y-%%m-%%d'))]" 
+                  help="Helpdesk requests during last 7 days" />
+
+          <newline />
+        
+          
+          <field name="start_date" />
+          <field name="end_date" />
+          <field name="classification" />
+          <field name="state" />
+                   
+          <newline />
+          
+          <group expand="0" string="Group By...">
+            <filter string="State" icon="terp-stock_effects-object-colorize" domain="[]" help="Group By State"
+                    context="{'group_by':'state'}" />
+            <filter string="Classification" icon="gtk-edit" domain="[]" help="Group By Classification"
+                    context="{'group_by':'classification'}" />
+                    
+            <separator orientation="vertical" />
+            
+            <filter string="Date" icon="terp-go-month"
+                    domain="[]" help="Group By Start Date"
+                    context="{'group_by':'start_date'}" />
+          </group>          
+        </search>
+      </field>
+    </record>
+    
+    <menuitem name="Version" id="df_version_item_menu"
+             parent="df_management_issue_change_item_menu" sequence="1" />   
+    
+   <menuitem name="Issue Change Version" id="df_issue_change_version_item_menu"
+             parent="df_version_item_menu" action="df_action_issue_change_version_tree" sequence="0" />
+  </data>
+</openerp>

@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+    <data>
+        <record id="estado_inversiones" model="account.financial.report">
+            <field name="name">Estado de Inversiones</field>
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="inversiones_ei" model="account.financial.report">
+            <field name="name">SECCIÓN I:INVERSIONES</field>
+            <field name="parent_id" ref="estado_inversiones"/>
+            <field name="type">sum</field>
+            <field name="sequence" eval="1" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="2" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+       
+        <record id="reparaciones_generales_proceso_ei" model="account.financial.report">
+            <field name="name">Reparaciones Generales en Proceso</field>
+            <field name="parent_id" ref="inversiones_ei"/>
+            <field name="sequence" eval="1" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_248')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="inversiones_proceso_ei" model="account.financial.report">
+            <field name="name">Inversiones en Proceso</field>
+            <field name="parent_id" ref="inversiones_ei"/>
+            <field name="sequence" eval="2" />
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="contruccion_montaje_ei" model="account.financial.report">
+            <field name="name">Construcción y Montaje</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="1" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_390'),ref('PPC-UPTE_405'),ref('PPC-UPTE_420'),ref('PPC-UPTE_435'),ref('PPC-UPTE_450'),ref('PPC-UPTE_465'),ref('PPC-UPTE_480'),ref('PPC-UPTE_495'),ref('PPC-UPTE_510'),ref('PPC-UPTE_525'),ref('PPC-UPTE_540'),ref('PPC-UPTE_555'),ref('PPC-UPTE_570'),ref('PPC-UPTE_585'),ref('PPC-UPTE_600')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="equipos_ei" model="account.financial.report">
+            <field name="name">Equipos</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="2" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_391'),ref('PPC-UPTE_406'),ref('PPC-UPTE_421'),ref('PPC-UPTE_436'),ref('PPC-UPTE_451'),ref('PPC-UPTE_466'),ref('PPC-UPTE_481'),ref('PPC-UPTE_496'),ref('PPC-UPTE_511'),ref('PPC-UPTE_526'),ref('PPC-UPTE_541'),ref('PPC-UPTE_556'),ref('PPC-UPTE_571'),ref('PPC-UPTE_586'),ref('PPC-UPTE_601')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="otros_gastos_ei" model="account.financial.report">
+            <field name="name">Otros Gastos</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="3" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_392'),ref('PPC-UPTE_407'),ref('PPC-UPTE_422'),ref('PPC-UPTE_437'),ref('PPC-UPTE_452'),ref('PPC-UPTE_467'),ref('PPC-UPTE_482'),ref('PPC-UPTE_497'),ref('PPC-UPTE_512'),ref('PPC-UPTE_527'),ref('PPC-UPTE_542'),ref('PPC-UPTE_557'),ref('PPC-UPTE_572'),ref('PPC-UPTE_587'),ref('PPC-UPTE_602')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="plan_preparacion_nversiones_ei" model="account.financial.report">
+            <field name="name">Plan de Preparación de Inversiones</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="4" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_393'),ref('PPC-UPTE_408'),ref('PPC-UPTE_423'),ref('PPC-UPTE_438'),ref('PPC-UPTE_453'),ref('PPC-UPTE_468'),ref('PPC-UPTE_483'),ref('PPC-UPTE_498'),ref('PPC-UPTE_513'),ref('PPC-UPTE_528'),ref('PPC-UPTE_543'),ref('PPC-UPTE_558'),ref('PPC-UPTE_573'),ref('PPC-UPTE_588'),ref('PPC-UPTE_603')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="fomento_agricola_ei" model="account.financial.report">
+            <field name="name">Fomentos Agrícolas</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="5" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_394'),ref('PPC-UPTE_409'),ref('PPC-UPTE_424'),ref('PPC-UPTE_439'),ref('PPC-UPTE_454'),ref('PPC-UPTE_469'),ref('PPC-UPTE_484'),ref('PPC-UPTE_499'),ref('PPC-UPTE_514'),ref('PPC-UPTE_529'),ref('PPC-UPTE_544'),ref('PPC-UPTE_559'),ref('PPC-UPTE_574'),ref('PPC-UPTE_589'),ref('PPC-UPTE_604')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="fomento_desarrollo_minero_ei" model="account.financial.report">
+            <field name="name">Fomentos y Desarrollo Mineros</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="6" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_395'),ref('PPC-UPTE_410'),ref('PPC-UPTE_425'),ref('PPC-UPTE_440'),ref('PPC-UPTE_455'),ref('PPC-UPTE_470'),ref('PPC-UPTE_485'),ref('PPC-UPTE_500'),ref('PPC-UPTE_515'),ref('PPC-UPTE_530'),ref('PPC-UPTE_545'),ref('PPC-UPTE_560'),ref('PPC-UPTE_575'),ref('PPC-UPTE_590'),ref('PPC-UPTE_605')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="fomento_desarrollo_forestal_ei" model="account.financial.report">
+            <field name="name">Fomentos y Desarrollo Forestales</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="7" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_396'),ref('PPC-UPTE_411'),ref('PPC-UPTE_426'),ref('PPC-UPTE_441'),ref('PPC-UPTE_456'),ref('PPC-UPTE_471'),ref('PPC-UPTE_486'),ref('PPC-UPTE_501'),ref('PPC-UPTE_516'),ref('PPC-UPTE_531'),ref('PPC-UPTE_546'),ref('PPC-UPTE_561'),ref('PPC-UPTE_576'),ref('PPC-UPTE_591'),ref('PPC-UPTE_606')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="fondo_medio_ambiente_ei" model="account.financial.report">
+            <field name="name">Fondo para el Medio Ambiente</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="8" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_397'),ref('PPC-UPTE_412'),ref('PPC-UPTE_427'),ref('PPC-UPTE_442'),ref('PPC-UPTE_457'),ref('PPC-UPTE_472'),ref('PPC-UPTE_487'),ref('PPC-UPTE_502'),ref('PPC-UPTE_517'),ref('PPC-UPTE_532'),ref('PPC-UPTE_547'),ref('PPC-UPTE_562'),ref('PPC-UPTE_577'),ref('PPC-UPTE_592'),ref('PPC-UPTE_607')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="fondo_nacional_ciencia_innovacion_tecnologica_ei" model="account.financial.report">
+            <field name="name">Fondo Nacional de Ciencia e Innovación Tecnológica</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="9" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_398'),ref('PPC-UPTE_413'),ref('PPC-UPTE_428'),ref('PPC-UPTE_443'),ref('PPC-UPTE_458'),ref('PPC-UPTE_473'),ref('PPC-UPTE_488'),ref('PPC-UPTE_503'),ref('PPC-UPTE_518'),ref('PPC-UPTE_533'),ref('PPC-UPTE_548'),ref('PPC-UPTE_563'),ref('PPC-UPTE_578'),ref('PPC-UPTE_593'),ref('PPC-UPTE_608')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="otros_no_especificados_ei" model="account.financial.report">
+            <field name="name">Otros no Especificados</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="10" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_399'),ref('PPC-UPTE_414'),ref('PPC-UPTE_429'),ref('PPC-UPTE_444'),ref('PPC-UPTE_459'),ref('PPC-UPTE_474'),ref('PPC-UPTE_489'),ref('PPC-UPTE_504'),ref('PPC-UPTE_519'),ref('PPC-UPTE_534'),ref('PPC-UPTE_549'),ref('PPC-UPTE_564'),ref('PPC-UPTE_579'),ref('PPC-UPTE_594'),ref('PPC-UPTE_609')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="dondo_fomento_desarrollo_ganadero_ei" model="account.financial.report">
+            <field name="name">Fondo de Fomento Desarrollo Ganadero</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="11" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+           <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_400'),ref('PPC-UPTE_415'),ref('PPC-UPTE_430'),ref('PPC-UPTE_445'),ref('PPC-UPTE_460'),ref('PPC-UPTE_475'),ref('PPC-UPTE_490'),ref('PPC-UPTE_505'),ref('PPC-UPTE_520'),ref('PPC-UPTE_535'),ref('PPC-UPTE_550'),ref('PPC-UPTE_565'),ref('PPC-UPTE_580'),ref('PPC-UPTE_595'),ref('PPC-UPTE_610')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="compra_activos_fijos_tangibles_ei" model="account.financial.report">
+            <field name="name">Compra de Activos Fijos Tangibles</field>
+            <field name="parent_id" ref="inversiones_ei"/>
+            <field name="sequence" eval="3" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_623')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="compra_activos_fijos_intangibles_ei" model="account.financial.report">
+            <field name="name">Compra de Activos Fijos Intangibles</field>
+            <field name="parent_id" ref="inversiones_ei"/>
+            <field name="sequence" eval="4" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_627')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="inversiones_financieras_ei" model="account.financial.report">
+            <field name="name">SECCIÓN II:INVERSIONES FINANCIERAS</field>
+            <field name="parent_id" ref="estado_inversiones"/>
+            <field name="type">sum</field>
+            <field name="sequence" eval="2" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="1" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="inversiones_largo_plazo_permanentes_ei" model="account.financial.report">
+            <field name="name">Inversiones a Largo Plazo o Permanentes</field>
+            <field name="parent_id" ref="inversiones_financieras_ei"/>
+            <field name="sequence" eval="1" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_351'),ref('PPC-UPTE_352'),ref('PPC-UPTE_353'),ref('PPC-UPTE_354'),ref('PPC-UPTE_355'),ref('PPC-UPTE_356'),ref('PPC-UPTE_357'),ref('PPC-UPTE_358'),ref('PPC-UPTE_359'),ref('PPC-UPTE_360')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+    </data>
+</openerp>

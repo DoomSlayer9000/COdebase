@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    
+    <record id="mrp.prod_act_picking" model="workflow.activity">
+        <field name="wkf_id" ref="mrp.wkf_prod"/>
+        <field name="name">picking</field>
+        <field name="kind">function</field>
+        <field name="action">action_confirm()</field>
+    </record>
+    
+    <record id="mrp.prod_trans_picking_ready" model="workflow.transition">
+        <field name="act_from" ref="mrp.prod_act_picking"/>
+        <field name="act_to" ref="mrp.prod_act_ready"/>
+        <field name="signal">picking_done</field>
+        <field name="condition">check_picking_state()</field>
+    </record>
+    
+    <!-- Picking -->
+        
+	<record id="df_stock.df_stock_picking_act_done" model="workflow.activity">
+		<field name="wkf_id" ref="stock.wkf_picking"/>
+		<field name="kind">function</field>
+		<field name="action">picking_done(),action_picking_signal()</field>
+		<field name="flow_stop">True</field>
+		<field name="name">done</field>
+	</record>
+    
+    </data>
+</openerp>

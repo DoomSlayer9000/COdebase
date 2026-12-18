@@ -1,0 +1,115 @@
+from osv import fields,osv
+import tools
+
+class df_working_time_report(osv.osv):
+    _name = "df.working.time.report"
+    _description = "Maintenance Expenses"
+    _auto = False
+    _columns = {
+        'object_id': fields.many2one('df.maintenance.object', 
+                                     'Maintenance Object', readonly=True, 
+                                     select=True), 
+        'object_category_id': fields.many2one('df.resource.category', 'Object category',
+                            readonly=True, select=True),
+        'responsible_employee_id':fields.many2one('hr.employee',
+                                               'Assigned Employee'),
+        'employee_id':fields.many2one('hr.employee',
+                                               'Employee'),
+        'job_id':fields.many2one('hr.job','Job', required=True), 
+        'company_id': fields.many2one('res.company', 'Company', readonly=True),
+        'work_type': fields.selection([('preventive','Preventive'), 
+                                       ('corrective','Corrective'), 
+                                       ('support','Support'), 
+                                       ('upgrade','Upgrade')],
+                                      'Work type', readonly=True), 
+        'order_id':fields.many2one('df.work.order', 'Work Order', readonly=True),
+        'worked_time': fields.float('Worked Time', digits=(16, 2)),
+        'amount':fields.float('Amount',digits=(10,2),required=True),
+        'start_date': fields.date('Order Start Date', readonly=True),
+        'end_date': fields.date('Order Termination Date', readonly=True),
+        'name': fields.char('Year',size=64,readonly=True),
+        'day': fields.char('Day', size=128, readonly=True),
+        'month':fields.selection([('01','January'), ('02','February'), ('03','March'), ('04','April'), ('05','May'), ('06','June'),
+                          ('07','July'), ('08','August'), ('09','September'), ('10','October'), ('11','November'), ('12','December')],'Month',readonly=True)
+    }
+    _order = 'worked_time'
+    def init(self, cr):
+        tools.sql.drop_view_if_exists(cr, 'df_working_time_report')
+        cr.execute("""
+            create or replace view df_working_time_report as (
+                select
+                    min(ote.id) as id,
+                    ote.order_id,
+                    ott.object_id,
+                    ot.responsible_employee_id,
+                    ot.company_id,
+                    ote.employee_id,
+                    ott.work_type,
+                    r.category_tool_id as object_category_id,
+                    ote.job_id,
+                    sum(ote.time) as worked_time,
+                    sum(ote.amount) as amount,
+                    ot.date_end as end_date,
+                    ot.date_start as start_date,
+                    to_char(ot.date_end, 'YYYY') as name,
+                    to_char(ot.date_end, 'MM') as month,
+                    to_char(ot.date_end, 'YYYY-MM-DD') as day
+                from  df_work_order ot inner join df_maintenance_work_order ott on (ot.id=ott.work_order_id) 
+                      inner join df_maintenance_object o on (ott.object_id=o.id) inner join df_resource r on (o.resource2_id=r.id) inner join df_work_order_employee ote on (ot.id=ote.order_id)
+                where ott.state = 'closed'
+                group by
+                    ote.order_id,
+                    ott.object_id,
+                    ot.responsible_employee_id,
+                    ot.company_id,
+                    ott.work_type,
+                    r.category_tool_id,
+                    ote.employee_id,
+                    ote.job_id,
+                    ot.date_end,
+                    ot.date_start,
+                    to_char(ot.date_end, 'YYYY'),
+                    to_char(ot.date_end, 'MM'),
+                    to_char(ot.date_end, 'YYYY-MM-DD')
+            )
+        """)
+        
+    def _get_filters_only(self, cr, uid, domain, fields, groupby, context=None):
+        filters_domain = domain[:]
+        for item in context['groups_on']:
+          if item not in groupby:
+              filter_to_delete = []
+              for filter in filters_domain:
+                  if filter[0]== item:
+                    filter_to_delete = filter
+                    break
+              filters_domain.remove(filter_to_delete)
+        return filters_domain
+        
+    """def read_group(self, cr, uid, domain, fields, groupby, offset=0, limit=None, context=None, orderby=False):
+        if len(groupby)<1:
+            return super(df_working_time_report, self).read_group(cr, uid, domain, fields, groupby, offset, limit, context, orderby)
+        total_domain = self._get_filters_only(cr, uid, domain, fields, groupby, context);
+        if 'user_domain' in context:
+            total_domain.extend(context['user_domain'])
+            domain.extend(context['user_domain'])
+        query = self._where_calc(cr, uid, total_domain, context=context)
+        from_clause, where_clause, where_clause_params = query.get_sql()
+        where_clause = where_clause and ' WHERE ' + where_clause
+        cr.execute('SELECT sum(total_amount), count(*) FROM %s %s' % (from_clause, where_clause), where_clause_params)
+        expenses,quantity=cr.fetchone()
+        orderby = orderby or ('total_amount DESC' if ('perc_expenses' in fields) else 'quantity DESC')  
+        res = super(df_working_time_report, self).read_group(cr, uid, domain, fields, groupby, offset, limit, context, orderby)
+        for d in res:
+            if 'total_amount' in d.keys() :
+                if expenses != 0:
+                    d['perc_expenses']= d['total_amount']*100/expenses
+                else:
+                    d['perc_expenses']= 0
+            if 'quantity' in d.keys() :    
+                if quantity != 0 and 'quantity' in d.keys() :
+                    d['perc_quantity']= d['quantity']*100/quantity
+                else:
+                    d['perc_quantity']= 0
+        return res"""
+df_working_time_report()

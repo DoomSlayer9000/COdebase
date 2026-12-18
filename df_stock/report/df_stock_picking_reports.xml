@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    	<report
+			auto="False"
+    		id="stock.report_picking_list"
+    		model="stock.picking"
+    		name="df.stock.picking"
+    		rml="df_stock/report/df_stock_picking.rml"
+    		string="Stock Moves"
+    		header="False"
+    	/>
+		<report
+			auto="False"
+			id="df_stock_blind_list"
+			model="stock.picking"
+			name="df.stock.blind.list"
+			rml="df_stock/report/df_stock_blind_list.rml"
+			string="Blind Lists"
+			header="False"
+			multi="False"
+		/>
+    </data>
+</openerp>

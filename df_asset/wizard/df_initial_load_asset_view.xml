@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="view_df_initial_load_asset" model="ir.ui.view">
+            <field name="name">df.initial.load.asset.form</field>
+            <field name="model">df.initial.load.asset</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Assets Initial Loading">
+                    <field name="company_id" colspan="4"
+                    	on_change="onchange_company_id(company_id)"
+                    	groups="base.group_multi_company"
+                    	widget="selection"/>
+                    <field name="asset_opening_done" invisible="1"/>
+                    <group colspan="4" attrs="{'invisible': [('asset_opening_done','=', False)]}">
+                        <label string="The initial loading of assets is complete, you can not perform this operation."
+                           colspan="4"/>
+                    </group>
+                    <group colspan="4" attrs="{'invisible': [('asset_opening_done','=', True)]}">
+                        <label string="The initial loading of assets must be the first operation in the module. This is intended to record the assets in use in the areas of responsibility. You must specify the amount depreciation of each asset to the current month because it will begin to depreciate from the next month."
+                               colspan="4" />
+                        <newline/>
+                        <separator string="Assets " colspan="4"/>
+                    </group>
+                    <field name="account_asset_asset_ids" nolabel="1" colspan="4"
+                           context="{'initial_load': True}" attrs="{'invisible': [('asset_opening_done','=', True)]}"
+                            on_change="onchange_account_asset_asset_ids(account_asset_asset_ids, context)">
+                        <tree string="Asset" colors="red:(purchase_value &lt;= '0.00')">
+                            <field name="inventory_number"/>
+                            <field name="name"/>
+                            <field name="category_id"/>
+                            <field name="purchase_value"/>
+                            <field name="value_amount_depreciation"/>
+                        </tree>
+                        <form string="Asset">
+                            <group colspan="4" name="asset_info">
+                                <separator string="Asset information" colspan="4"/>
+                                <field name="name" string="Name"/>
+                                <field name="parent_id" groups="base.group_extended" invisible="1"/>
+                                <field name="code" required="True" string="Code" attrs="{'readonly':[('asset_module_id','!=',False)]}"
+                                       on_change="onchange_code(category_id,code,asset_module_id,context)" options='{"rosend": "1"}'/>
+                                <field name="category_id" required="True" on_change="onchange_category_id(category_id,code,asset_module_id,context)"/>
+                                <field name="asset_module_id" attrs="{'readonly':[('is_module','=',False)]}"
+                                       domain="[('state','=','draft')]"  on_change="onchange_asset_module_id(asset_module_id,area,inventory_number,context)"
+                                    context="{'module':'True','initial_load':'True', 'area':area, 'receiver_name':receiver_name, 'category_id':category_id}"/>
+                                <field name="is_module" invisible="1"/>
+                                <field name="asset_category_code" invisible="1"/>
+                                <field name="inventory_number" options='{"rosend": "1"}'/>
+                                <field name="purchase_value" attrs="{'required':[('name','!=',False)]}" on_change="onchange_method_end(depreciation_date,depreciation_tax,purchase_value,value_amount_depreciation,context)"/>
+                                <field name="value_amount_depreciation" on_change="onchange_method_end(depreciation_date,depreciation_tax,purchase_value,value_amount_depreciation,context)"/>
+                                <field name="company_id" widget="selection" groups="base.group_multi_company" on_change="onchange_company_id(company_id,context)" attrs="{'invisible':[('area','=',False)],'readonly':[('state','in',('open','close','idler'))]}"/>
+                            </group>
+                            <notebook colspan="4">
+                                <page string="General">
+                                    <group colspan="2" col="2">
+                                        <separator string="Depreciation dates" colspan="2"/>
+                                        <field name="method_time" select="1" readonly="1" options='{"rosend": "1"}'/>
+                                        <field name="method_number" invisible="1"/>
+                                        <field name="method_period"/>
+                                        <field name="depreciation_date" required="True" string="Depreciation date" attrs="{'readonly':[('state','in',('open','close','idler'))]}" on_change="onchange_method_end(depreciation_date,depreciation_tax,purchase_value,value_amount_depreciation,context)"/>
+                                        <field name="method_end" options='{"rosend": "1"}'/><!--attrs="{'required':[('method_period','!=', False)]}"-->
+                                    </group>
+                                    <group colspan="2" col="2">
+                                        <separator string="Depreciation method" colspan="2"/>
+                                        <field name="method" readonly="1" select="1" options='{"rosend": "1"}'/>
+                                        <field name="method_progress_factor" attrs="{'invisible':[('method','=','linear')], 'required':[('method','=','degressive')]}"/>
+                                        <field name="prorata" attrs="{'invisible': [('method_time','=','end')]}"/>
+                                        <field name="depreciation_tax" required="True" attrs="{'readonly':[('state','in',('open','close','idler'))]}" on_change="onchange_method_end(depreciation_date,depreciation_tax,purchase_value,value_amount_depreciation,context)"/>
+                                        <!--<field name="reparation_tax"/>-->
+                                    </group>
+                                    <newline/>
+                                    <separator string="" colspan="4"/>
+                                </page>
+                                <page string="Additional Information">
+                                    <field name="area" required="True" on_change="onchange_area(area)"
+                                           attrs="{'readonly':[('asset_module_id','!=',False)]}" options='{"rosend": "1"}' />
+                                    <field name="receiver_name" required="True" options='{"nocreate": true,"rosend": "1"}'
+                                           attrs="{'readonly':['|','|',('area','=',False),('asset_module_id','!=',False),('receiver_name','!=',False)]}" />
+                                    <field name="tec_state" required="True"/>
+                                </page>
+                            </notebook>
+                            <field name="state" readonly="1" colspan="2" widget="statusbar" statusbar_visible="draft,open,close,idler"
+                                statusbar_colors='{"close":"gray",
+								"draft":"blue",
+								"open":"green",
+								"idler":"red"}'/>
+                        </form>
+                    </field>
+                    <!--<field name="asset_module_ids" nolabel="1" colspan="4">-->
+                        <!--<tree string="Asset module" colors="red:(purchase_value &lt;= '0.00')">-->
+                            <!--<field name="inventory_number"/>-->
+                            <!--<field name="code"/>-->
+                            <!--<field name="name"/>-->
+                            <!--<field name="purchase_value"/>-->
+                            <!--<field name="value_residual"/>-->
+                        <!--</tree>-->
+                        <!--<form string="Asset module">-->
+                            <!--<group colspan="4" name="asset_info">-->
+                                <!--<separator string="Asset information" colspan="4"/>-->
+                                <!--<field name="name" string="Name"/>-->
+                                <!--&lt;!&ndash;<field name="parent_id" groups="base.group_extended" invisible="1" />&ndash;&gt;-->
+                                <!--<field name="code" string="Code"-->
+                                       <!--on_change="onchange_code(category_id, code, context)"/>-->
+                                <!--<field name="purchase_value" readonly="1"/>-->
+                                <!--<field name="value_residual"/>-->
+                                <!--<field name="inventory_number" options='{"rosend": "1"}' />-->
+                                <!--<field name="category_id" readonly="1" options='{"rosend": "1"}'/>-->
+                                <!--<field name="area" readonly="1"/>-->
+                                <!--<field name="receiver_name" readonly="1"/>-->
+                                <!--<field name="bigger_permanence_asset" invisible="1"/>-->
+                                <!--<field name="value_amount_depreciation" readonly="1"/>-->
+                                <!--&lt;!&ndash;<field name="initial_load_id" invisible="1" />&ndash;&gt;-->
+                            <!--</group>-->
+                            <!--<notebook colspan="4">-->
+                                <!--<page string="General" invisible="context.get('module',False)">-->
+                                    <!--<group colspan="2" col="2">-->
+                                        <!--<separator string="Depreciation dates" colspan="2"/>-->
+                                        <!--<field name="method_time" select="1" readonly="1" options='{"rosend": "1"}'/>-->
+                                        <!--<field name="method_number" invisible="1"/>-->
+                                        <!--<field name="method_period"/>-->
+                                        <!--<field name="depreciation_date" required="not context.get('module',False)" string="Depreciation date" attrs="{'readonly':[('state','in',('open','close','idler'))]}" on_change="onchange_method_end(depreciation_date,depreciation_tax,purchase_value,value_amount_depreciation,context)"/>-->
+                                        <!--<field name="method_end"  options='{"rosend": "1"}'/>-->
+                                        <!--<newline/>-->
+                                    <!--</group>-->
+                                    <!--<group colspan="2" col="2">-->
+                                        <!--<separator string="Depreciation method" colspan="2"/>-->
+                                        <!--<field name="method" readonly="1" select="1" options='{"rosend": "1"}'/>-->
+                                        <!--<field name="method_progress_factor"-->
+                                               <!--attrs="{'invisible':[('method','=','linear')], 'required':[('method','=','degressive')]}"/>-->
+                                        <!--<field name="prorata" attrs="{'invisible': [('method_time','=','end')]}"/>-->
+                                        <!--<field name="depreciation_tax" required="True" attrs="{'readonly':[('state','in',('open','close','idler'))]}" on_change="onchange_method_end(depreciation_date,depreciation_tax,purchase_value,context)"/>-->
+                                        <!--&lt;!&ndash;<field name="reparation_tax"/>&ndash;&gt;-->
+                                    <!--</group>-->
+                                    <!--<newline/>-->
+                                    <!--<separator string="" colspan="4"/>-->
+                                <!--</page>-->
+                                <!--<page string="Assets">-->
+                                    <!--<field name="account_asset_asset_ids" colspan="4" nolabel="1" on_change="onchange_account_asset_asset_ids(account_asset_asset_ids, bigger_permanence_asset, code, context)">-->
+                                        <!--<tree string="Asset">-->
+                                            <!--&lt;!&ndash;<field name="bigger_permanence"/>&ndash;&gt;-->
+                                            <!--&lt;!&ndash;<field name="inventory_number" readonly="1"/>&ndash;&gt;-->
+                                            <!--<field name="name" readonly="1"/>-->
+                                            <!--<field name="category_id" readonly="1"/>-->
+                                            <!--<field name="purchase_value" readonly="1"/>-->
+                                            <!--<field name="value_residual" readonly="1"/>-->
+                                            <!--<field name="depreciation_tax" readonly="1"/>-->
+                                            <!--<field name="state" invisible="1"/>-->
+                                        <!--</tree>-->
+                                        <!--<form string="Asset">-->
+                                            <!--<group colspan="4" name="asset_info">-->
+                                                <!--<separator string="Asset information" colspan="4"/>-->
+                                                <!--<field name="name" string="Name"/>-->
+                                                <!--<field name="parent_id" groups="base.group_extended" invisible="1"/>-->
+                                                <!--<field name="code" invisible="1" string="Code" on_change="onchange_code(category_id,code,context)"/>-->
+                                                <!--<field name="category_id" required="True" on_change="onchange_category_id(category_id,code,context)"/>-->
+                                                <!--<field name="asset_category_code" invisible="1"/>-->
+                                                <!--<field name="inventory_number" invisible="1" options='{"rosend": "1"}'/>-->
+                                                <!--<field name="purchase_value" attrs="{'required':[('name','!=',False)]}" on_change="onchange_method_end(depreciation_date,depreciation_tax,purchase_value,value_amount_depreciation,context)"/>-->
+                                                <!--<field name="value_amount_depreciation" on_change="onchange_method_end(depreciation_date,depreciation_tax,purchase_value,value_amount_depreciation,context)"/>-->
+                                                <!--<field name="company_id" widget="selection" groups="base.group_multi_company" on_change="onchange_company_id(company_id,context)" attrs="{'invisible':[('area','=',False)],'readonly':[('state','in',('open','close','idler'))]}"/>-->
+                                                <!--<field name="bigger_permanence"/>-->
+                                            <!--</group>-->
+                                            <!--<notebook colspan="4">-->
+                                                <!--<page string="General">-->
+                                                    <!--<group colspan="2" col="2">-->
+                                                        <!--<separator string="Depreciation dates" colspan="2"/>-->
+                                                        <!--<field name="method_time" select="1" readonly="1" options='{"rosend": "1"}'/>-->
+                                                        <!--<field name="method_number" invisible="1"/>-->
+                                                        <!--<field name="method_period"/>-->
+                                                        <!--<field name="depreciation_date" required="True" string="Depreciation date" attrs="{'readonly':[('state','in',('open','close','idler'))]}" on_change="onchange_method_end(depreciation_date,depreciation_tax,purchase_value,value_amount_depreciation,context)"/>-->
+                                                        <!--<field name="method_end" options='{"rosend": "1"}'/>&lt;!&ndash;attrs="{'required':[('method_period','!=', False)]}"&ndash;&gt;-->
+                                                    <!--</group>-->
+                                                    <!--<group colspan="2" col="2">-->
+                                                        <!--<separator string="Depreciation method" colspan="2"/>-->
+                                                        <!--<field name="method" readonly="1" select="1" options='{"rosend": "1"}'/>-->
+                                                        <!--<field name="method_progress_factor" attrs="{'invisible':[('method','=','linear')], 'required':[('method','=','degressive')]}"/>-->
+                                                        <!--<field name="prorata" attrs="{'invisible': [('method_time','=','end')]}"/>-->
+                                                        <!--<field name="depreciation_tax" required="True" attrs="{'readonly':[('state','in',('open','close','idler'))]}" on_change="onchange_method_end(depreciation_date,depreciation_tax,purchase_value,value_amount_depreciation,context)"/>-->
+                                                        <!--&lt;!&ndash;<field name="reparation_tax"/>&ndash;&gt;-->
+                                                    <!--</group>-->
+                                                    <!--<newline/>-->
+                                                    <!--<separator string="" colspan="4"/>-->
+                                                <!--</page>-->
+                                                <!--<page string="Additional Information">-->
+                                                    <!--<field name="area" required="True" on_change="onchange_area(area)"/>-->
+                                                    <!--<field name="receiver_name" required="True" attrs="{'readonly':[('area','=',False)]}" options='{"nocreate": true}'/>-->
+                                                    <!--<field name="tec_state" required="True"/>-->
+                                                <!--</page>-->
+                                            <!--</notebook>-->
+                                            <!--<field name="state" readonly="1" colspan="2" widget="statusbar" statusbar_visible="draft,open,close,idler"-->
+                                                <!--statusbar_colors='{"close":"gray",-->
+                                                <!--"draft":"blue",-->
+                                                <!--"open":"green",-->
+                                                <!--"idler":"red"}'/>-->
+                                        <!--</form>-->
+                                    <!--</field>-->
+                                <!--</page>-->
+
+                                <!--<page string="Notes">-->
+                                    <!--<field name="note" nolabel="1" attrs="{'readonly':[('state','=','open')]}"/>-->
+                                <!--</page>-->
+                            <!--</notebook>-->
+                            <!--<field name="state" readonly="1" colspan="2" widget="statusbar" statusbar_visible="draft,open,close,idler"-->
+                                   <!--statusbar_colors='{"close":"gray",-->
+                                        <!--"open":"green",-->
+                                        <!--"idler":"gray"}'/>-->
+                        <!--</form>-->
+                    <!--</field>-->
+                    <separator string="" colspan="4"/>
+                    <group colspan="4" col="6">
+                        <button icon="gtk-cancel" special="cancel" string="Cancel"/>
+                        <button icon="terp-gtk-go-back-rtl" string="Accept" name="create_account_asset_asset"
+                                attrs="{'invisible': [('asset_opening_done','=', True)]}" type="object"/>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_view_df_initial_load_asset" model="ir.actions.act_window">
+            <field name="name">Assets Initial Loading</field>
+            <field name="res_model">df.initial.load.asset</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_df_initial_load_asset"/>
+            <field name="target">new</field>
+            <field name="help"></field>
+        </record>
+    </data>
+</openerp>

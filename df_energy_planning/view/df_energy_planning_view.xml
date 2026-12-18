@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>      
+    
+    <!-- Objeto de plan mensual -->
+	<record model="ir.ui.view" id="df_energy_planning_monthly_plan_form_view">
+    <field name="name">df.energy.planning.monthly.plan.form</field>
+    <field name="model">df.energy.planning.monthly.plan</field>
+    <field name="type">form</field>
+    <field name="arch" type="xml">
+        <form string="Monthly plan">
+            <field name="year" on_change="onchange_year(year,context)"/> 
+            <field name="month" /> 
+            <field name="type_id" /> 
+            <field name="activity_id" /> 
+            <field name="activity_plan" />   
+            <field name="consume_plan"/>   
+            <field name="state" invisible="1"/>               
+        </form>
+    </field>
+    </record>
+    
+    <record model="ir.ui.view" id="df_energy_planning_monthly_plan_tree_view">
+        <field name="name">df.energy.planning.monthly.plan.tree</field>
+        <field name="model">df.energy.planning.monthly.plan</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Monthly plans">
+                <field name="year"/>
+                <field name="month" />
+                <field name="type_id" /> 
+           		<field name="activity_id" /> 
+                <field name="activity_plan" />   
+           		<field name="consume_plan" />                                                                               
+            </tree>
+        </field>
+    </record>
+    
+     <record id="df_energy_planning_monthly_plan_search_view" model="ir.ui.view">
+            <field name="name">df.energy.planning.monthly.plan.search</field>
+            <field name="model">df.energy.planning.monthly.plan</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Search ">
+                    <separator orientation="vertical"/>
+                    <field name="year"/>
+                	<field name="month" />
+                	<field name="type_id" />
+                	<field name="activity_id" /> 
+                   
+                    <newline/>                         
+                    <group expand="0" string="Group By...">
+                        
+                       <filter string="Energy type" icon="terp-personal"
+                            domain="[]" help="Energy source type"
+                            context="{'group_by':'type_id'}" />
+                     </group>
+                </search>
+            </field>
+    </record>
+    
+    <record model="ir.actions.act_window" id="df_action_energy_planning_monthly_plan_form">
+          <field name="res_model">df.energy.planning.monthly.plan</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!-- Fin objeto de plan mensual -->
+    
+    <!-- Objeto de real nivel actividad mensual -->
+	<record model="ir.ui.view" id="df_energy_planning_monthly_real_form_view">
+    <field name="name">df.energy.planning.monthly.real.form</field>
+    <field name="model">df.energy.planning.monthly.real</field>
+    <field name="type">form</field>
+    <field name="arch" type="xml">
+        <form string="Real activity level">
+            <field name="year" on_change="onchange_key(year,month,type_id,activity_id,context )"/> 
+            <field name="month"  on_change="onchange_key(year,month,type_id,activity_id,context )"/> 
+            <field name="type_id" on_change="onchange_key(year,month,type_id,activity_id,context )"/> 
+            <field name="activity_id" on_change="onchange_key(year,month,type_id,activity_id,context )" /> 
+            <field name="activity_real" />  
+            <field name="state" invisible="1"/>    
+         </form>
+    </field>
+    </record>
+    
+    <record model="ir.ui.view" id="df_energy_planning_monthly_real_tree_view">
+        <field name="name">df.energy.planning.monthly.real.tree</field>
+        <field name="model">df.energy.planning.monthly.real</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Real activity levels">
+                <field name="year"/>
+                <field name="month" />
+                <field name="type_id" /> 
+           		<field name="activity_id" /> 
+                <field name="activity_real" />   
+           	</tree>
+        </field>
+    </record>
+    
+     <record id="df_energy_planning_monthly_real_search_view" model="ir.ui.view">
+            <field name="name">df.energy.planning.monthly.real.search</field>
+            <field name="model">df.energy.planning.monthly.real</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Search ">
+                    <separator orientation="vertical"/>
+                    <field name="year"/>
+                	<field name="month" />
+                	<field name="type_id" />
+                	<field name="activity_id" />  
+                   
+                    <newline/>                         
+                    <group expand="0" string="Group By...">
+                        
+                       <filter string="Energy type" icon="terp-personal"
+                            domain="[]" help="Energy source type"
+                            context="{'group_by':'type_id'}" />
+                     </group>
+                </search>
+            </field>
+    </record>
+    
+    <record model="ir.actions.act_window" id="df_action_energy_planning_monthly_real_form">
+        <field name="res_model">df.energy.planning.monthly.real</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!-- Fin objeto de real nivel actividad -->
+  
+  </data>
+</openerp> 

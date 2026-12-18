@@ -1,0 +1,27 @@
+<openerp>
+    <data>
+	<!--
+    =========================
+    Account inherit
+    =========================
+    -->
+		<!--  Form     -->
+		<record id="df_view_account_installer_form_inherit" model="ir.ui.view">
+		    <field name="name">df.account.installer.form.inherit</field>
+			<field name="model">account.installer</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="account.view_account_configuration_installer" />
+			<field name="arch" type="xml">
+				 <data>
+		            <xpath expr="//button[@string='Configure']" position="attributes">
+                        <attribute name="context">{'localization': charts}</attribute>
+                    </xpath>
+
+                     <xpath expr="//button[@string='Cancel']" position="attributes">
+                        <attribute name="icon">gtk-cancel</attribute>
+                    </xpath>
+                </data>
+            </field>
+        </record>
+  	</data>
+</openerp>

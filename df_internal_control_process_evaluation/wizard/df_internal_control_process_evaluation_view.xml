@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+    <data>
+        <record model="ir.ui.view" id="df_internal_control_process_evaluation_evaluation_wizard">
+            <field name="name">df.internal.control.process.evaluation.wizard</field>
+            <field name="model">df.internal.control.process.evaluation</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Evaluations">  
+                    <separator string="Choose Structure" colspan="4"/>
+                    <field name="state" nolabel="1" colspan="4"/>                    
+                    <group colspan="4" attrs="{'invisible':[('state', '=', '')]}">
+                        <separator string="Type Evaluation Period" colspan="4"/>
+                        <field name="periodicity" nolabel="1" colspan="4" widget="selection"/>
+                        <group colspan="4" attrs="{'invisible':[('periodicity', '=', False)]}">
+                            <field name="start_date" colspan="2"/>
+                            <field name="end_date" colspan="2"/>
+                        </group>
+                    </group>
+                    <group colspan="4" col="6">
+                        <button icon="gtk-cancel" special="cancel" string="Cancel"/>
+                        <button name="execute" icon="gtk-ok"  string="Ok" type="object"/>
+                    </group>
+               </form>
+            </field>
+        </record>    		
+        
+        <record id="action_df_internal_control_process_evaluation_evaluation" model="ir.actions.act_window">
+	        <field name="name">Evaluations</field>
+	        <field name="res_model">df.internal.control.process.evaluation</field>
+	        <field name="view_id" ref="df_internal_control_process_evaluation_evaluation_wizard"/>
+	        <field name="view_type">form</field>
+	        <field name="view_mode">form</field>
+	        <field name="target">new</field>
+	    </record>
+            
+        <menuitem id="df_internal_control_process_evaluation_evaluation_item_menu" 
+                  name="Evaluation" 
+                  parent="df_internal_control_base.df_internal_control_analysis_group_menu" 
+                  action="action_df_internal_control_process_evaluation_evaluation"
+                  sequence="19"/>
+    </data>
+</openerp>

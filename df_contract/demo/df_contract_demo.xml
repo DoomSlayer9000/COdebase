@@ -1,0 +1,215 @@
+<openerp>
+    <data noupdate="1">
+
+        <!-- frame contract -->
+        <record id="fcontract_1" model="df.contract">
+            <field name="name">sales of computer devices</field>
+            <field name="number">CT201300001</field>
+            <field name="state">draft</field>
+            <field name="type">fcontract</field>
+            <field name="sales">True</field>
+            <field name="partner_id" ref="base.res_partner_seagate"/>
+            <field name="pricelist_id" ref="product.list0" />
+            <field name="filing_date" eval="time.strftime('%Y-%m-%d')" />
+            <field name="validity_date" eval="time.strftime('%Y-%m-%d')" />
+            <field name="partner_address_id" ref="base.res_partner_address_seagate" />
+        </record>
+        
+        <!-- frame contract detail line -->
+        <record id="fcontract_detail_line_1" model="df.contract.detail_line">
+            <field name="line_product" ref="product.product_product_rearpanelarm0" />
+            <field name="description">Rear Panel SHE100</field>
+            <field name="quantity">3</field>
+            <field name="price">10.0</field>
+            <field name="currency_id" ref="df_base.res_currency_CUP" />
+            <field name="line_id" ref="fcontract_1" />
+        </record>
+        
+        
+        <!--contract -->
+        <record id="contract_1" model="df.contract">
+            <field name="name">Sale the Basic PC</field>
+            <field name="number">CT201300002</field>
+            <field name="state">draft</field>
+            <field name="type">contract</field>
+            <field name="sales">True</field>
+            <field name="partner_id" ref="base.res_partner_maxtor"/>
+            <field name="partner_address_id" ref="base.res_partner_address_wong" />
+            <field name="pricelist_id" ref="product.list0" />
+            <field name="filing_date" eval="time.strftime('%Y-%m-%d')" />
+            <field name="validity_date" eval="time.strftime('%Y-%m-%d')" />
+            
+        </record>
+        
+        <!-- contract detail line -->
+        <record id="contract_detail_line_1" model="df.contract.detail_line">
+            <field name="line_product" ref="product.product_product_pc1" />
+            <field name="description">Basic PC</field>
+            <field name="quantity">20</field>
+            <field name="price">300.0</field>
+            <field name="currency_id" ref="df_base.res_currency_CUC" />
+            <field name="line_id" ref="contract_1" />
+        </record>
+        
+        <!--contract 2-->
+        <record id="contract_2" model="df.contract">
+            <field name="name">Sale Basic PC (assembly on order)</field>
+            <field name="number">CT201300003</field>
+            <field name="state">active</field>
+            <field name="type">contract</field>
+            <field name="sales">True</field>
+            <field name="partner_id" ref="base.res_partner_15"/>
+            <field name="partner_address_id" ref="base.res_partner_address_14" />
+            <field name="pricelist_id" ref="product.list0" />
+            <field name="filing_date" eval="time.strftime('%Y-%m-%d')" />
+            <field name="validity_date" eval="time.strftime('%Y-%m-%d')" />
+            
+        </record>
+        
+        <!-- contract detail line -->
+        <record id="contract_detail_line_2" model="df.contract.detail_line">
+            <field name="line_product" ref="product.product_product_pc2" />
+            <field name="description">Basic+ PC (assembly on order)</field>
+            <field name="quantity">20</field>
+            <field name="price">500.0</field>
+            <field name="currency_id" ref="df_base.res_currency_CUC" />
+            <field name="line_id" ref="contract_2" />
+        </record>
+        
+        <!--supplement-->
+        <record id="supplement_1" model="df.contract">
+        
+            <field name="parent_id" ref="contract_2"/>
+            <field name="name">Supplement Sale Basic PC (assembly on order)</field>
+            <field name="number">CT201300004</field>
+            <field name="serie">1</field>
+            <field name="state">draft</field>
+            <field name="type">supplement</field>
+            <field name="sales">True</field>
+            <field name="partner_id" ref="base.res_partner_15"/>
+            <field name="partner_address_id" ref="base.res_partner_address_14" />
+            <field name="pricelist_id" ref="product.list0" />
+            <field name="filing_date" eval="time.strftime('%Y-%m-%d')" />
+            <field name="validity_date" eval="time.strftime('%Y-%m-%d')" />
+            
+        </record>
+        
+        <!-- supplement detail line -->
+        <record id="supplement_detail_line_1" model="df.contract.detail_line">
+            <field name="line_product" ref="product.product_product_pc2" />
+            <field name="description">Basic+ PC (assembly on order)</field>
+            <field name="quantity">10</field>
+            <field name="price">500.0</field>
+            <field name="currency_id" ref="df_base.res_currency_CUC" />
+            <field name="line_id" ref="supplement_1" />
+        </record>
+        
+        
+        
+        
+        <!-- frame contract_purchase -->
+        <record id="fcontract_purchase_1" model="df.contract">
+            <field name="name">purchase of computer devices</field>
+            <field name="number">CT201300006</field>
+            <field name="state">draft</field>
+            <field name="type">fcontract</field>
+            <field name="purchases">True</field>
+            <field name="partner_id" ref="base.res_partner_asus"/>
+            <field name="pricelist_id" ref="df_base.list0" />
+            <field name="filing_date" eval="time.strftime('%Y-%m-%d')" />
+            <field name="validity_date" eval="time.strftime('%Y-%m-%d')" />
+            <field name="partner_address_id" ref="base.res_partner_address_tang" />
+        </record>
+        
+        <!-- frame contract detail line -->
+        <record id="fcontract_detail_line_purchase_1" model="df.contract.detail_line">
+            <field name="line_product" ref="product.product_product_rearpanelarm0" />
+            <field name="description">Rear Panel SHE100</field>
+            <field name="quantity">4</field>
+            <field name="price">10.0</field>
+            <field name="currency_id" ref="df_base.res_currency_CUC" />
+            <field name="line_id" ref="fcontract_purchase_1" />
+        </record>
+        
+        
+        <!--contract -->
+        <record id="contract_purchase_1" model="df.contract">
+            <field name="name">Purchase the Basic PC</field>
+            <field name="number">CT201300007</field>
+            <field name="state">draft</field>
+            <field name="type">contract</field>
+            <field name="purchases">True</field>
+            <field name="partner_id" ref="base.res_partner_maxtor"/>
+            <field name="partner_address_id" ref="base.res_partner_address_wong" />
+            <field name="pricelist_id" ref="df_base.list0" />
+            <field name="filing_date" eval="time.strftime('%Y-%m-%d')" />
+            <field name="validity_date" eval="time.strftime('%Y-%m-%d')" />
+            
+        </record>
+        
+        <!-- contract detail line -->
+        <record id="contract_detail_line_purchase_1" model="df.contract.detail_line">
+            <field name="line_product" ref="product.product_product_pc1" />
+            <field name="description">Basic PC</field>
+            <field name="quantity">10</field>
+            <field name="price">300.0</field>
+            <field name="currency_id" ref="df_base.res_currency_CUC" />
+            <field name="line_id" ref="contract_purchase_1" />
+        </record>
+        
+        <!--contract 2-->
+        <record id="contract_purchase_2" model="df.contract">
+            <field name="name">Purchase Basic PC (assembly on order)</field>
+            <field name="number">CT201300008</field>
+            <field name="state">active</field>
+            <field name="type">contract</field>
+            <field name="purchases">True</field>
+            <field name="partner_id" ref="base.res_partner_15"/>
+            <field name="partner_address_id" ref="base.res_partner_address_14" />
+            <field name="pricelist_id" ref="df_base.list0" />
+            <field name="filing_date" eval="time.strftime('%Y-%m-%d')" />
+            <field name="validity_date" eval="time.strftime('%Y-%m-%d')" />
+            
+        </record>
+        
+        <!-- contract detail line -->
+        <record id="contract_detail_line_purchase_2" model="df.contract.detail_line">
+            <field name="line_product" ref="product.product_product_pc2" />
+            <field name="description">Basic+ PC (assembly on order)</field>
+            <field name="quantity">20</field>
+            <field name="price">500.0</field>
+            <field name="currency_id" ref="df_base.res_currency_CUC" />
+            <field name="line_id" ref="contract_purchase_2" />
+        </record>
+        
+        <!--supplement-->
+        <record id="supplement_purchase_1" model="df.contract">
+        
+            <field name="parent_id" ref="contract_purchase_2"/>
+            <field name="name">Supplement Sale Basic PC (assembly on order)</field>
+            <field name="number">CT201300009</field>
+            <field name="serie">1</field>
+            <field name="state">draft</field>
+            <field name="type">supplement</field>
+            <field name="purchases">True</field>
+            <field name="partner_id" ref="base.res_partner_15"/>
+            <field name="partner_address_id" ref="base.res_partner_address_14" />
+            <field name="pricelist_id" ref="df_base.list0" />
+            <field name="filing_date" eval="time.strftime('%Y-%m-%d')" />
+            <field name="validity_date" eval="time.strftime('%Y-%m-%d')" />
+            
+        </record>
+        
+        <!-- supplement detail line -->
+        <record id="supplement_detail_line_purchase_1" model="df.contract.detail_line">
+            <field name="line_product" ref="product.product_product_pc2" />
+            <field name="description">Basic+ PC (assembly on order)</field>
+            <field name="quantity">10</field>
+            <field name="price">500.0</field>
+            <field name="currency_id" ref="df_base.res_currency_CUC" />
+            <field name="line_id" ref="supplement_purchase_1" />
+        </record>
+    
+    </data>
+</openerp>
+        

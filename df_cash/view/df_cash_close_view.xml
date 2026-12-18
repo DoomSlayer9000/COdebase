@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+        <data>
+                <!--Cash Close Search-->
+                <record id="df_cash_close_search_view" model="ir.ui.view">
+                        <field name="name">df.cash.close.search</field>
+                        <field name="model">df.cash.close</field>
+                        <field name="type">search</field>
+                        <field name="arch" type="xml">
+                                <search string="Search: Cash closes">
+                                        <group col='6' colspan='4' string="Filter by">
+                                                <field name="period_id" string="Period" />
+                                        </group>
+                                </search>
+                        </field>
+                </record>
+                <!--End Cash Close Search-->
+
+                 <!-- Cash Close Form -->
+                <record id="df_cash_close_form_view" model="ir.ui.view">
+                        <field name="name">df.cash.close.form</field>
+                        <field name="model">df.cash.close</field>
+                        <field name="type">form</field>
+                        <field name="arch" type="xml">
+                            <form string="Cash close">
+                                    <field name="period_id" options='{"rosend": true}' string="Period"/>
+                                    <notebook colspan="4" >
+                                        <page string="Funds" >
+                                              <field name="cash_close_detail_ids" colspan="4" nolabel="1" mode="tree">
+                                                       <tree string="Fund" editable="bottom" options='{"isClarkGable": false, "deletable": false, "addable": null, "nocreate": true}'>
+                                                              <field name="cash_fund_id"/>
+                                                              <field name="state"/>
+                                                              <field name="cash_count_id"/>
+                                                              <field name="current_balance"/> 
+                                                      </tree>
+                                              </field>
+                                        </page>
+	                                    <page string="Comments">
+	                                        <field name="comments" string="Comments"/>
+	                                    </page>
+                                    </notebook>
+                                    <group col="6" colspan="4">  
+					                    <field name="state" widget="statusbar"/>
+					                    <button string="Confirm" name="change_to_confirm" states="valid" type="object" icon="gtk-apply"/>
+					               </group>
+                            </form>
+                        </field>
+                </record>
+                <!-- End Cash Close Form -->
+
+                 <!-- Cash Close Ditail Form -->
+                <record id="df_cash_close_detail_form_view" model="ir.ui.view">
+                        <field name="name">df.cash.close.detail.form</field>
+                        <field name="model">df.cash.close.detail</field>
+                        <field name="type">form</field>
+                        <field name="arch" type="xml">
+                            <form string="Fund">
+                                    <field name="cash_fund_id"/>
+                             <group string="" colspan="2">
+                                    <field name="current_balance"/>
+                                    <field name="state"/>
+                             </group>
+                            </form>
+                        </field>
+                </record>
+                <!-- End Cash Close Detail Form -->
+
+                <!-- Cash Close Tree -->
+                <record id="df_cash_close_tree_view" model="ir.ui.view">
+                        <field name="name">df.cash.close.tree</field>
+                        <field name="model">df.cash.close</field>
+                        <field name="type">tree</field>
+                        <field name="arch" type="xml">
+                               <tree string="Cash closes" colors="green:state == 'valid';blue:state == 'confirmed';red:'draft'">
+                                       <field name="period_id"/>
+                                       <field name="state"/>
+                                       <button name="change_to_confirm" type="object" string="Confirm" attrs="{'invisible': [('state','!=','valid')]}" icon="gtk-apply"/>
+                                       
+                               </tree>
+                        </field>
+                </record>
+                <!-- End Cash Close Tree -->
+
+                <!-- Cash Close Action -->
+                <record model="ir.actions.act_window" id="df_action_cash_close">
+                        <field name="type">ir.actions.act_window</field>
+                        <field name="res_model">df.cash.close</field>
+                        <field name="view_type">form</field>
+                        <field name="view_id" ref="df_cash_close_tree_view"/>
+                        <field name="view_mode">tree,form</field>
+                </record>
+                <!-- End Cash Close Action-->
+
+                <!-- Cash Close Main Menu-->
+                <menuitem id="df_cash_count_menu" 
+		            name="Cash close"
+		            parent="df_cash_group_menu" 
+		            action="df_action_cash_close" 
+		            sequence="10" />
+                <!-- End Cash Close Main Menu -->
+        </data>
+</openerp>

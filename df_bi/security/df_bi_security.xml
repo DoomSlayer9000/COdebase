@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    <!--Category-->
+    
+    <record model="ir.module.category" id="module_category_bi">
+        <field name="name">Business Intelligence</field>
+        <field name="description">It helps you to select the role you want to Business Intelligence users and you can have the privileges associated with each.</field>
+        <field name="sequence">10</field>
+    </record>
+   
+    	
+    <!-- Groups -->
+    
+    <record model="res.groups" id="group_bi_consultant">
+        <field name="name">Consultant</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/> 
+        <field name="category_id" ref="module_category_bi"/>
+    </record>
+
+    <record model="res.groups" id="group_bi_manager">
+        <field name="name">Manager</field>
+        <field name="implied_ids" eval="[(4, ref('group_bi_consultant'))]"/> 
+        <field name="category_id" ref="module_category_bi"/>
+    </record>
+    
+    <!-- Rules -->
+    
+    <record model="ir.rule" id="base.ir_values_default_rule">
+        <field name="model_id" ref="base.model_ir_values"/>
+         <field name="groups" model="res.groups" search="[('name','=', 'Employee')]"/>    
+    </record>
+    
+    <record model="ir.rule" id="ir_values_default_rule_any">
+        <field name="name">Defaults and actions: alter any values</field>
+        <field name="model_id" ref="base.model_ir_values"/>
+        <field name="domain_force">[(1,'=',1)]</field>
+        <field name="groups" model="res.groups" search="[('name','=', 'Manager'),('category_id.name','=','Business Intelligence')]"/>    
+        <field name="perm_read" eval="False"/>
+    </record>
+    
+    
+    
+        
+    </data>
+</openerp>

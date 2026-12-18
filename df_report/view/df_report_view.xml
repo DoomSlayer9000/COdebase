@@ -1,0 +1,246 @@
+<?xml version="1.0"?>
+<openerp>
+	<data>
+	
+		<record model="ir.ui.view" id="base.view_model_fields_tree">
+	        <field name="name">ir.model.fields.tree</field>
+	        <field name="model">ir.model.fields</field>
+	        <field name="type">tree</field>
+	        	        
+	        <field name="arch" type="xml">
+	            <tree string="Fields">
+	                <field name="model_id"/>
+	                <field name="name"/>
+	                <field name="field_description"/>
+	            </tree>
+	        </field>
+	    </record>
+	    
+		<!--  FORM for df.report                            -->
+		<!--                                                -->
+		<!--                                                -->
+	
+	    <record id="df_report_form" model="ir.ui.view">
+	        <field name="name">df.report.form</field>
+	        <field name="model">df.report</field>
+	        <field name="type">form</field>
+	        	        
+	        <field name="arch" type="xml">
+	        	<form string="Report" options='{"duplicate": true}'>
+	                <group col="10" colspan="10">
+	               	    <field name="name" select="1" colspan="8"/>                 
+	                    <field name="is_active" colspan="1"/>
+                    </group>	              
+	                <notebook colspan="4">                    
+	                    <page string="Configuration">
+	                        <group colspan="2" col="2">
+	                        	<separator colspan="2" string="Identification"/>                                                       
+	                            <field name="report_title"/>
+	                            <field name="action_label"/>
+	                        </group>                            
+	                      	<group colspan="2" col="2">
+	                         	<separator string="Classification" colspan="2"/>
+	                         	<field name="type"/> 
+	                         	<field name="output_format"/>                         	                                                          
+	                      	</group>
+	                      	<group colspan="2" col="2">
+	                         	<separator string="Paper settings" colspan="2"/>
+	                         	<field name="paper_format" string="Format"/> 
+	                         	<field name="paper_orientation" string="Orientation"/>                         	                                                          
+	                      	</group>
+	                      	
+	                      	<group colspan="2" col="2">
+                      		 	<separator string="Report Style" colspan="2"/>
+   	                        	<field name="report_style_id" nolabel="1" colspan="2"/>
+	                      	</group>
+	                      	
+	                      	<group colspan="2" col="2">
+	                         	<separator string="Margin Settings (cms)" colspan="2"/>
+	                         	<field name="top_margin" string="Top"/> 
+	                         	<field name="left_margin" string="Left"/>
+                                <field name="right_margin" string="Right"/>
+                                <field name="bottom_margin" string="Bottom"/>
+	                      	</group>
+	                      		                      	
+	                      	<group colspan="2" col="2">
+	                         	<separator string="Others" colspan="2"/>
+	                         	<field name="include_header"/>	
+	                         	<field name="repeat_header"/>
+	                         	<field name="include_border_frame" string="Include border frame"/>
+	                      	</group>
+	                      	                                           	                 	
+	                    </page>
+	                    
+	                    <page string="Model Selection">
+	                           
+	                        <field name="model_ids" colspan="4" 	                                
+	                               nolabel="1"
+	                               options='{"nocreate": true}'
+	                               context="{'model_ids':model_ids,'field_ids':field_ids,'main_model_id':main_model_id}" 
+	                        	   on_change="on_change_models(model_ids,field_ids,main_model_id)"/>
+	                        
+	                        <group colspan="4" col="2">
+	                            
+	                            <field name="main_model_id" 
+	                                   string="Main model"
+	                           
+	                                   options='{"nocreate": true}'
+	                                   attrs="{'readonly': [('main_model_id','=',False)] }"
+	                                   domain="[('id','in',model_ids[0][2])]"
+	                                    />
+	                                    
+	                                      
+                            </group>	               
+                                     	                       	
+	                    </page>
+	                    
+	                    <!-- Esta pagina se mostrara solamnete si hay modelo seleccionado  -->
+	                                         
+	                    <page string="Fields to Display" 
+	                          attrs="{'invisible': [('main_model_id','=',False)]}" >
+
+	                    <!--           	                    
+                        <field name="mode_list" colspan="2" on_change="on_change_mode_list(mode_list)"/>
+ 	                      -->
+    
+  	                        <field name="mode_list" colspan="2" />
+
+	                        
+	                        
+	                        <field name="break_nivel" colspan="2" />
+	                         	                        	                        
+	                        <field name="field_ids" 
+	                               nolabel="1" 
+	                               colspan="4" >
+	                               
+	                            
+	                            <tree
+	                                 editable="bottom" 
+	                                 string="Fields to Display"
+	                                  >
+	                                  
+	                                  
+	                                <field name="model_name" string="Modelo" attrs="{'readonly': True }"/>     
+	                                <field 
+	                                    name="field_id" 
+	                                    options='{"nocreate": true}'
+	                                    required="True"	      
+	                                    domain="parent.model_ids and [('model_id','in',parent.model_ids[0][2]),('ttype','&lt;&gt;','many2many'),('ttype','&lt;&gt;','one2many'),('ttype','&lt;&gt;','many2one')] or []"                                 
+                                        />
+                                   <!--                                            
+	                                <field name="group_method" 
+	                                invisible="context.get('primary_data',False)"
+	                                />
+	                                 -->
+	                                
+	                                <field name="group_method" />
+	                                
+	                                <field name="column_header"/>
+	                                <field name="summary_method"/>
+	                                 
+	                                <button name="on_interchange_up"   string="exchange with the previous row" type="object" icon="gtk-go-up" />  
+	                                <button name="on_interchange_down" string="exchange with the next row" type="object" icon="gtk-go-down" />
+	                                
+	                            </tree>
+	                            	                           
+	                        </field>
+	                        
+	                        <field name="columns_width_mode"/>
+	                        <field name="columns_width_str" attrs="{'invisible': [('columns_width_mode','!=','2')]}"/>
+	                        
+	                                       
+	                    </page>
+	                    
+	                            
+	                    
+	                    
+	                                      
+	                </notebook>
+	                
+	            </form>
+	            
+	        </field>
+	    </record>
+	    
+	    <!-- Desoft Report Builder Report Tree -->
+		
+	    <record id="df_report_tree" model="ir.ui.view">
+	        <field name="name">df.report.tree</field>
+	        <field name="model">df.report</field>
+	        <field name="type">tree</field>
+	        <field name="arch" type="xml">
+	            <tree string="Reports">
+	                <field name="main_model_id" string="Modelo Principal"/>
+	                <field name="name" string="Name"/>
+                    <field name="is_active" />
+                    <field name="output_format"/> 
+	                <field name="mode_list"/>
+	                 
+	            </tree>
+	        </field>
+	    </record>
+	    
+	    <!-- Desoft Report Builder Report Filter -->
+		
+	    <record id="view_report_filter" model="ir.ui.view">
+	        
+	        <field name="name">Report Name</field>
+	        <field name="model">df.report</field>
+	        <field name="type">search</field>
+	        <field name="arch" type="xml">
+	        <search string="Report">
+
+	            <filter icon="gtk-yes" string="Active" domain="[('is_active','=','TRUE')]" 
+						help="This button allow to users show only the active reports."/>
+	            <filter icon="gtk-no" string="Inactive" domain="[('is_active','!=','TRUE')]" 
+						help="This button allow to users show only the not active reports."/>
+				<field name="main_model_id" string="Modelo principal"/>		
+	            <field name="name" string="Name"/>
+	            <field name="mode_list"/>
+	            	            
+	            <!--      
+	            <field name="action_label"/>        
+	            <field name="type"/> 
+	            -->
+	        
+	        <newline/>
+				<group expand="0" string="Group by" colspan="4">
+
+					<filter icon="STOCK_ZOOM_100" string="Main model" 
+							domain="[]" context="{'group_by':'main_model_id'}" help="This button allow, group by main model print records the reports." 
+							/>
+							
+                    <filter string="Mode List" 
+					        icon="STOCK_JUSTIFY_FILL" 
+							domain="[]" context="{'group_by':'mode_list'}" help="This button allow, group by mode print records the reports." />
+						
+				</group>
+	        </search>
+	        
+	        </field>
+	    </record>
+	
+	 	<!-- Action for Desoft Report Builder Form -->
+	
+	    <record id="df_report_form_action" model="ir.actions.act_window">
+	        <field name="res_model">df.report</field>
+	        <field name="view_type">form</field>
+	        <field name="view_mode">tree,form</field>
+	        <field name="search_view_id" ref="view_report_filter"/>
+	    </record>
+	    
+	    <!-- Desoft Report Builder menu entries 
+	
+	    <menuitem id="manage_reports_menu" name="Manage Reports" parent="df_report_main_menu"/>	    	
+	    <menuitem id="reports_menu" name="Reports" parent="manage_reports_menu" action="df_report_form_action"/>
+	    -->
+	    
+	    <!-- Action -->
+		<record model="ir.actions.act_window" id="report_action">		
+			<field name="res_model">df.report</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+		</record>
+  
+    </data>
+</openerp>

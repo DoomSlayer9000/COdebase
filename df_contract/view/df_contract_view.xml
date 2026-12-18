@@ -1,0 +1,666 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<record id="view_contract_line_form" model="ir.ui.view">
+            <field name="name">df.contract.detail_line.form</field>
+            <field name="model">df.contract.detail_line</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml" >
+                <form string="Detail Line">
+                    <field name="line_product" on_change="onchange_product_units(parent.pricelist_id,line_product,price,quantity,parent.partner_id,parent.filing_date,description,currency_id)" attrs="{'required':[('type_contract','in',['supplement','contract'])]}" context="{'type_contract_filter': type_contract,'type_contract_suplement': parent.supplement_amount ,'contract_parent_id': parent.parent_id}"/>
+                    <field name="description" required="1"/>
+                    <field name="quantity" on_change="onchange_quantity(quantity,price,line_product)" />
+                    <group colspan="2" col="3">
+                         <field name="price" on_change="onchange_quantity(quantity,price,line_product)"/>
+                         <field name="currency_id" nolabel="1" on_change="onchange_rate(currency_id,quantity,parent.pricelist_id,price,line_product,parent.partner_id,parent.filing_date)" />
+                    </group>
+                    <field name="start_date" on_change="onchange_start_date(parent.current_date,start_date,parent.validity_date,parent.emission_date,parent.filing_date)"/>
+                    <field name="account_analytic_id" groups="analytic.group_analytic_accounting" string="Analytic Account"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="type_contract" invisible="1" />
+                    <separator string="Notes" colspan="4"/>
+                    <field colspan="4" name="note" nolabel="1"/>
+                </form>
+            </field>
+        </record>
+
+		<record model="ir.ui.view" id="view_contract_proform_form">
+			<field name="name">df.contract.form</field>
+			<field name="model">df.contract</field>
+			<field name="type">form</field>
+			<field name="priority" eval="4"/>
+			<field name="arch" type="xml">
+				<form string="Parent Contract" options='{"modifiers": {"deletable": [["state", "not in", ["proform","active","done","cancel"]]]}}'>
+					<group colspan="4" col="10">
+						<group colspan="8" col="10">
+							<field name="purchases" invisible="1"></field>
+							<field name="sales" invisible="1"></field>
+							<field name="id" invisible="1"/>
+							<field name="type" invisible="1"/>
+							<field name="state" invisible="1"/>
+							<field name="parent_id" 
+								attrs="{'invisible':[('type','=','fcontract')], 'required':[('type','=','supplement')]}"
+								domain="[('type','in',context.get('parent_types',[])),('sales','=',context.get('csales',False)),
+								('purchases','=',context.get('cpurchases',False)),('state','in',['active'])]"
+								on_change="onchange_parent_id(parent_id,filing_date, type, context)"
+								context="{'cpurchases':context.get('cpurchases',False),'csales':context.get('csales',False)}"
+								colspan="2">
+							</field>
+							<field name="name" required="1" string="Subject" colspan="4" />
+							<field name="number" colspan="2" 
+                                attrs="{'readonly':['|','&amp;',('parent_id','!=',''),('type','=','supplement'),('state','in',['draft','proform','pending','active','done','cancel'])], 'required':[('state','in',['approval','active','done'])]}"/>
+							<field name="serie" attrs="{'invisible':[('type','!=','supplement')],'readonly':['|',('type','!=','supplement'),('state','in',['draft','proform','active','done','cancel'])]}"></field>
+						<newline />
+							<field name="partner_id" colspan="3" required="1" attrs="{'readonly':['|',('parent_id','!=',''),('state','in',['active','approval','done','proform','cancel'])]}"
+                                    on_change="onchange_partner_id(partner_id,bank_ids,context)"
+                                    domain="['!','&amp;',('customer','=',False),('supplier','=',False),'|','|','&amp;',('customer','=',True),('supplier','=',True),'&amp;',('customer','=',context.get('csales',False)),('supplier','=',False),'&amp;',('supplier','=',context.get('cpurchases',False)),('customer','=',False)]"/>
+                            <field name="partner_address_id"  required="1" string="Contact" colspan="3" 
+                                    context="{'partner_id':partner_id}" />
+                            <field name="client_ref"  attrs="{'readonly':[('state','in',['active','done','cancel'])]}"/>
+                        <newline />
+							<field name="pricelist_id" colspan="3" required="1" groups="base.group_extended" on_change="onchange_price_list(pricelist_id,lines_ids,partner_id,filing_date)" context="{'search_default_type':'sale' if context.get('csales',False) else 'purchase','default_type':'sale' if context.get('csales',False) else 'purchase','cpurchases':context.get('cpurchases',False),'csales':context.get('csales',False)}"/>
+							<field name="currency_related" invisible="1"/>
+							<field name="emission_date" attrs="{'readonly':[('state','in',['active','done','cancel'])]}" on_change="onchange_emission_date(emission_date,state)"/>
+							<field name="validity_date" attrs="{'readonly':['|','&amp;','&amp;',('type','=','supplement'),('supplement_validity','=',False),('parent_id','!=',False),('state','in',['active','done','cancel'])]}"
+		        					on_change="onchange_validity_date(supplement_validity,supplement_amount,validity_date,parent_id)"/>
+		        			<field name="filing_date" on_change="onchange_contract_type_id(contract_type_id,filing_date,parent_id)"
+        							attrs="{'readonly':[('state','in',['active','done','cancel'])],'invisible':[('state','in',['draft','proform','pending'])], 'required':[('state','in','approval')]}" options='{"lessThan": "validity_date", "le": "1", "greaterThan": "emission_date", "ge": "1","ui_settings":{"changeYear":"false"}}'/>		
+						<newline />
+							<field name="supplement_amount" colspan="2" attrs="{'invisible':[('type','in',['contract','fcontract'])]}" on_change="onchange_supplement_amount(supplement_amount)"></field>
+							<field name="contract_type_id"  colspan="2" on_change="onchange_contract_type_id(contract_type_id,filing_date,parent_id)"
+                                attrs="{'readonly':[('state','in',['active','approval','done','proform','cancel'])]}"/>
+                            <field name="import_amount" readonly="1"/>
+							<field name="current_date" readonly="1"/>
+						<newline/>
+                            <field name="supplement_validity" attrs="{'invisible':['|',('type','in',['contract','fcontract']),('supplement_amount','in',['execution',''])]}" 
+                            on_change="onchange_validity_date(supplement_validity,supplement_amount,validity_date,parent_id)"/>						
+						</group>
+					</group>
+
+					<notebook colspan="4">
+						<page string="Detail lines">
+							<field colspan="4" name="lines_ids" nolabel="1" context="{'company_id':company_id, 'start_date':filing_date, 'pricelist_id':pricelist_id, 'purchases':context.get('cpurchases',False), 'type': type}" attrs="{'readonly':['|',('state','in',['active','approval','done','proform','cancel']),'|',('partner_id','=',False),('pricelist_id','=',False)]}" >
+								<tree string="Detail lines">
+								    <field name="account_analytic_id" groups="analytic.group_analytic_accounting"/>
+									<field name="line_product" />
+									<field name="description" />
+									<field name="start_date"/>
+									<field name="currency_id" />
+									<field name="quantity" />
+									<field name="price" />
+									<field name="amount" />
+								</tree>
+							</field>
+							<separator string="" colspan="4"/>
+                            <newline/>
+                            <group colspan="3" />
+                            <button name="button_dummy" states="draft,pending" string="Compute" type="object" icon="gtk-execute"/>
+                            <newline/>
+						</page>
+						<page string="Payment methods" >
+							<separator string="Bank account" colspan="4" col="4" />
+							<field name="bank_ids" nolabel="1" domain="[('currency','=',currency_related),('partner_id','=',partner_id)]" context="{'partner_id':partner_id}" attrs="{'readonly':['|',('state','in',['active','approval','done','proform','cancel']),'|',('partner_id','=',False)]}" >
+								<tree string="Pay to" >
+									<field name="sequence" invisible="1" />
+									<field name="acc_number" />
+									<field name="holder" />
+									<field name="denomination"/>
+									<field name="bank" />
+									<field name="currency" />
+								</tree>
+						</field>
+						</page>
+						<page  string="Information">
+                            <group colspan="2" col="4">
+                                <separator string="Document Contract" colspan="4" col="4" />
+                                <field name="user_id" on_change="onchange_user_id(user_id)" attrs="{'readonly': True}"/>
+                                <field name="employee_id" on_change="onchange_employee_id(employee_id)" />
+                                <field name="section_id" invisible ="context.get('cpurchases',False)" />
+                                <field name="categ_id" invisible ="context.get('cpurchases',False)" attrs="{'readonly':[('state','in',['active','approval','done','proform','cancel'])]}"
+                                       domain="[('object_id.model','=','df.contract')]" widget="selection"/>
+                               <field name="priority" colspan="2"/>
+                               <field name="commercial_ref" attrs="{'readonly':['|',('parent_id','!=',''),('state','in',['active','approval','done','proform','cancel'])]}"/>
+                               <field name="payment_instrument" required="1"
+			                    	context="{'purchases':context.get('purchases',False),'sales':context.get('sales',False), 'type':context.get('type',' '), 'nature':context.get('nature',' '), 'action_invisible':True}"
+			                    	attrs="{'readonly':[('state','in',['active','approval','done','proform','cancel'])]}"
+			                     />
+                               <field name="origin" colspan="2"/>
+                               <field name="send_date" options='{"lessThan": "validity_date", "le": "1", "greaterThan": "emission_date", "ge": "1","ui_settings":{"changeYear":"false"}}'/>	
+                               <field name="company_id" groups="base.group_multi_company"/>
+                            </group>
+                            <group colspan="4" col="1">
+                                <separator string="Notes" colspan="4"/>
+                                <field name="description" nolabel="1" colspan="4" attrs="{'readonly': False}"/>
+                                <separator string="History" colspan="4"/>
+                                <field name="message_ids" colspan="4" nolabel="1" mode="tree" attrs="{'readonly': True}">
+								    <tree string="Communication history">
+								<field name="display_text" string="History Information" />
+								</tree>
+							</field>
+                            </group>
+                        </page>
+						<page string="Contracts" attrs="{'invisible': ['|',('type','in',['contract','supplement']),('state','not in',['active','done'])]}">
+							<field name="contract_ids" nolabel="1" colspan="4" context="{'form_view_ref' : 'view_contract_proform_form', 'type':'contract'}" domain="[('type','=','contract')]">
+	                            <tree editable="bottom" string="Contracts">
+	                                <field name="name" string="Subject" />
+	                                <field name="number" />
+	                                <field name="state" invisible="1"/>
+	                                <field name="filing_date" />
+	                                <field name="validity_date" />
+	                                <field name="import_amount" />
+	                                <field name="state" />
+	                            </tree>
+	                        </field>
+	                   	</page>
+                    	<page string="Supplements" attrs="{'invisible': ['|',('type','=','supplement'),('state','not in',['active','done'])]}">
+	                        <field name="supplement_ids" nolabel="1" colspan="4" context="{'form_view_ref' : 'view_contract_proform_form', 'type':'supplement'}" domain="[('type','=','supplement')]" >
+	                            <tree editable="bottom" string="Supplements">
+	                                <field name="name" string="Subject" />
+	                                <field name="number" />
+	                                <field name="state" invisible="1"/>
+	                                <field name="filing_date" />
+	                                <field name="validity_date" />
+	                                <field name="import_amount" />
+	                                <field name="state" />
+								</tree>
+							</field>
+						</page>
+						<!--<page string="History" groups="base.group_extended">
+							<field name="message_ids" colspan="4" nolabel="1" mode="tree"
+								attrs="{'readonly': True}">
+								<tree string="Communication history">
+									<field name="display_text" string="History Information" />
+								</tree>
+							</field>
+						</page>-->
+					</notebook>
+					<separator colspan="4" />
+					<group col="8" colspan="4" name="buttons">
+						<field name="state" widget="statusbar" statusbar_visible="draft,proform,active,done"
+							statusbar_colors='{"pending":"red","active":"green"}' />
+
+						<button name="case_cancel" string="Cancel" states="approval,pending,active"
+							type="object" icon="gtk-cancel" groups="df_contract.contract_sales_manager,df_contract.contract_purchase_manager"/>
+
+						<button name="case_open" string="Open" states="draft,pending"
+							type="object" icon="gtk-index" groups="df_contract.contract_sales_specialist,df_contract.contract_purchase_specialist"/>
+
+						<button name="case_active" string="Activer" states="approval"
+							type="object" icon="terp-camera_test" groups="df_contract.contract_sales_specialist,df_contract.contract_purchase_specialist"/>
+
+						<button name="case_close" string="Close" states="active"
+							type="object" icon="gtk-close" groups="df_contract.contract_sales_specialist,df_contract.contract_purchase_specialist"/>
+
+						<button name="case_pending" string="Pending" states="proform"
+							type="object" icon="gtk-media-pause" groups="df_contract.contract_sales_manager,df_contract.contract_purchase_manager"/>
+						<button name="case_approval" string="Approve" states="proform"
+                            type="object" icon="terp-camera_test" groups="df_contract.contract_sales_manager,df_contract.contract_purchase_manager"/>
+
+						<button name="case_save" string="Save" states="draft" invisible="not 'from' in context"
+							type="object" icon="terp-camera_test" groups="df_contract.contract_sales_specialist,df_contract.contract_purchase_specialist"/>
+					</group>
+				</form>
+			</field>
+		</record>
+
+		<record model="ir.ui.view" id="view_contract_proform_supplement_contract_tree">
+			<field name="name">df.contract.tree</field>
+			<field name="model">df.contract</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree
+				    options='{"modifiers": { "isClarkGable": [["state", "in", ["draft", "pending", "approval"] ]] }}'
+					colors="red:state=='pending';grey:state in ('cancel', 'done', 'proform');blue:one_month_after_date">
+					<field name="filing_date" />
+                    <field name="current_date" />
+					<field name="number" string="Number" />
+					<field name="name" string="Subject" />
+					<field name="partner_id" />
+					<field name="company_id" groups="base.group_multi_company"/>
+					<field name="parent_id"/>
+					<field name="type" invisible="1"/>
+					<field name="supplement_amount" attrs="{'invisible':[('type','in',['contract','fcontract'])]}"/>		
+
+
+					<field name="validity_date_progress" widget="progressbar" />
+					<field name="import_amount" />					
+					<field name="state" />
+					<button name="case_cancel" string="Cancel" states="approval,pending,active"
+                            type="object" icon="gtk-cancel" groups="df_contract.contract_sales_manager,df_contract.contract_purchase_manager"/>
+					<button name="case_open" string="Open" states="draft,pending"
+                            type="object" icon="gtk-index" groups="df_contract.contract_sales_specialist,df_contract.contract_purchase_specialist"/>
+                    <button name="case_pending" string="Pending" states="proform"
+                            type="object" icon="gtk-media-pause" groups="df_contract.contract_sales_manager,df_contract.contract_purchase_manager"/>
+                    <button name="case_approval" string="Approve" states="proform"
+                            type="object" icon="terp-camera_test" groups="df_contract.contract_sales_manager,df_contract.contract_purchase_manager"/>
+                    <button name="case_active" string="Activer" states="approval"
+                            type="object" icon="terp-camera_test" groups="df_contract.contract_sales_specialist,df_contract.contract_purchase_specialist"/>
+
+                    <button name="case_close" string="Close" states="active"
+                            type="object" icon="gtk-close" groups="df_contract.contract_sales_specialist,df_contract.contract_purchase_specialist"/>
+
+					<field name="one_month_after_date"  invisible="1"/>
+
+				</tree>
+			</field>
+		</record>
+
+		<record model="ir.ui.view" id="view_contract_proform_fcontract_tree">
+			<field name="name">df.contract.tree</field>
+			<field name="model">df.contract</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree
+				    options='{"modifiers": { "isClarkGable": [["state", "in", ["draft", "pending", "approval"] ]] } }'
+					colors="red:state=='pending';grey:state in ('cancel', 'done', 'proform');blue:one_month_after_date">
+					<field name="filing_date" />
+                    <field name="current_date" />
+					<field name="number" string="Number" />
+					<field name="name" string="Subject" />
+					<field name="partner_id" />
+					<field name="company_id" groups="base.group_multi_company"/>
+					<field name="type" invisible="1"/>
+
+					<field name="validity_date_progress" widget="progressbar" />
+					<field name="import_amount" />
+
+					<field name="state" />
+					<button name="case_cancel" string="Cancel" states="approval,pending,active"
+                            type="object" icon="gtk-cancel" groups="df_contract.contract_sales_manager,df_contract.contract_purchase_manager"/>
+					<button name="case_open" string="Open" states="draft,pending"
+                            type="object" icon="gtk-index" groups="df_contract.contract_sales_specialist,df_contract.contract_purchase_specialist"/>
+                    <button name="case_pending" string="Pending" states="proform"
+                            type="object" icon="gtk-media-pause" groups="df_contract.contract_sales_manager,df_contract.contract_purchase_manager"/>
+                    <button name="case_approval" string="Approve" states="proform"
+                            type="object" icon="terp-camera_test" groups="df_contract.contract_sales_manager,df_contract.contract_purchase_manager"/>
+                    <button name="case_active" string="Activer" states="approval"
+                            type="object" icon="terp-camera_test" groups="df_contract.contract_sales_specialist,df_contract.contract_purchase_specialist"/>
+
+					<button name="case_close" string="Close" states="active"
+                            type="object" icon="gtk-close" groups="df_contract.contract_sales_specialist,df_contract.contract_purchase_specialist"/>
+					<field name="one_month_after_date"  invisible="1"/>
+
+				</tree>
+			</field>
+		</record>
+
+		<!-- Contract Search View -->
+
+		<record id="view_contract_proform_sales_fcontract_search" model="ir.ui.view">
+			<field name="name">Ctto - Contract Search</field>
+			<field name="model">df.contract</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Search Contracts">
+					<filter icon="terp-check" string="Draft" name="draft"
+						help="Frame Contracts in state Draft" domain="[('state','=','draft')]" />
+					<filter icon="gtk-index" string="Proform" name="proform"
+						help="Frame Contracts in state Proform" domain="[('state','=','proform')]" />
+					<filter icon="terp-camera_test" string="Approved" name="approval"
+						help="Frame Contracts in state Approved" domain="[('state','=','approval')]" />
+					<filter icon="terp-camera_test" string="Actived" name="active"
+						help="Frame Contracts in state Active" domain="[('state','=','active')]" />	
+					<filter icon="terp-gtk-media-pause" string="Pending" name="pending"
+						help="Frame Contracts in state Pending" domain="[('state','=','pending')]" />
+					<filter icon="gtk-close" string="Closed" name="close"
+						help="Frame Contracts in state Closed" domain="[('state','=','done')]" />
+					<filter icon="terp-gtk-stop" string="Cancelled" name="cancel"
+						help="Frame Contracts in state Cancelled" domain="[('state','=','cancel')]" />
+					<separator orientation="vertical" />
+					<field name="filing_date" />
+                    <field name="current_date" />
+					
+					<field name="number"/>
+					<field name="partner_id" />
+					
+					<!--<field name="commercial_ref" />-->
+					<newline/>
+					<group expand="1" string="Group By...">
+					
+                    <filter string="Customer" help="Customer" icon="terp-personal" domain="[]" context="{'group_by':'partner_id'}"/>
+                    <filter string="Creation" help="Initial Date" icon="terp-go-month" domain="[]" context="{'group_by':'filing_date'}" />
+                    <filter string="State" help="State" icon="terp-stock_effects-object-colorize" domain="[]" context="{'group_by':'state'}"/>
+                    
+                    <separator orientation="vertical"/>
+                    
+                </group>
+				</search>
+			</field>
+		</record>
+
+		<record id="view_contract_proform_sales_contract_search" model="ir.ui.view">
+			<field name="name">Ctto - Contract Search</field>
+			<field name="model">df.contract</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Search Contracts">
+					<filter icon="terp-check" string="Draft" name="draft"
+                        help="Contracts in state Draft" domain="[('state','=','draft')]" />
+                    <filter icon="gtk-index" string="Proform" name="proform"
+                        help="Contracts in state Proform" domain="[('state','=','proform')]" />
+                    <filter icon="terp-camera_test" string="Approved" name="approval"
+                        help="Contracts in state Approved" domain="[('state','=','approval')]" />
+                    <filter icon="terp-camera_test" string="Actived" name="active"
+                        help="Contracts in state Active" domain="[('state','=','active')]" /> 
+                    <filter icon="terp-gtk-media-pause" string="Pending" name="pending"
+                        help="Contracts in state Pending" domain="[('state','=','pending')]" />
+                    <filter icon="gtk-close" string="Closed" name="close"
+                        help="Contracts in state Closed" domain="[('state','=','done')]" />
+                    <filter icon="terp-gtk-stop" string="Cancelled" name="cancel"
+                        help="Contracts in state Cancelled" domain="[('state','=','cancel')]" />
+					<separator orientation="vertical" />
+					<field name="filing_date" />
+                    <field name="current_date" />
+					<field name="number"/>
+					<field name="partner_id" />
+					<field name="parent_id" widget="selection"/>
+					
+					
+					
+					<newline/>
+                    <group expand="1" string="Group By...">
+                    
+                    <filter string="Customer" help="Customer" icon="terp-personal" domain="[]" context="{'group_by':'partner_id'}"/>
+                    <filter string="Creation" help="Initial Date" icon="terp-go-month" domain="[]" context="{'group_by':'filing_date'}" />
+                    <filter string="State" help="State" icon="terp-stock_effects-object-colorize" domain="[]" context="{'group_by':'state'}"/>
+                    <filter string="Parent Contract" help="Parent Contract" icon="gtk-go-up" domain="[]" context="{'group_by':'parent_id'}"/>
+                    <separator orientation="vertical"/>
+                    </group>
+				</search>
+			</field>
+		</record>
+
+		<record id="view_contract_proform_sales_supplement_search" model="ir.ui.view">
+			<field name="name">Ctto - Contract Search</field>
+			<field name="model">df.contract</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Search Contracts">
+					<filter icon="terp-check" string="Draft" name="draft"
+                        help="Supplements in state Draft" domain="[('state','=','draft')]" />
+                    <filter icon="gtk-index" string="Proform" name="proform"
+                        help="Supplements in state Proform" domain="[('state','=','proform')]" />
+                    <filter icon="terp-camera_test" string="Approved" name="approval"
+                        help="Supplements in state Approved" domain="[('state','=','approval')]" />
+                    <filter icon="terp-camera_test" string="Actived" name="active"
+                        help="Supplements in state Active" domain="[('state','=','active')]" /> 
+                    <filter icon="terp-gtk-media-pause" string="Pending" name="pending"
+                        help="Supplements in state Pending" domain="[('state','=','pending')]" />
+                    <filter icon="gtk-close" string="Closed" name="close"
+                        help="Supplements in state Closed" domain="[('state','=','done')]" />
+                    <filter icon="terp-gtk-stop" string="Cancelled" name="cancel"
+                        help="Supplements in state Cancelled" domain="[('state','=','cancel')]" />
+					<separator orientation="vertical" />
+					<field name="filing_date" />
+                    <field name="current_date" />
+					<field name="number"/>
+					<field name="partner_id" />
+					
+					<field name="parent_id" widget="selection"/>
+					<field name="supplement_amount" />
+					<newline/>
+                    <group expand="1" string="Group By...">
+                    
+                    <filter string="Customer" help="Customer" icon="terp-personal" domain="[]" context="{'group_by':'partner_id'}"/>
+                    <filter string="Creation" help="Initial Date" icon="terp-go-month" domain="[]" context="{'group_by':'filing_date'}" />
+                    <filter string="State" help="State" icon="terp-stock_effects-object-colorize" domain="[]" context="{'group_by':'state'}"/>
+                    <filter string="Parent Contract" help="Parent Contract" icon="gtk-go-up" domain="[]" context="{'group_by':'parent_id'}"/>
+                    <separator orientation="vertical"/>
+                    </group>
+				</search>
+			</field>
+		</record>
+
+		<record id="view_contract_proform_purchases_fcontract_search" model="ir.ui.view">
+			<field name="name">Ctto - Contract Search</field>
+			<field name="model">df.contract</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Search Contracts">
+					<filter icon="terp-check" string="Draft" name="draft"
+                        help="Frame Contracts in state Draft" domain="[('state','=','draft')]" />
+                    <filter icon="gtk-index" string="Proform" name="proform"
+                        help="Frame Contracts in state Proform" domain="[('state','=','proform')]" />
+                    <filter icon="terp-camera_test" string="Approved" name="approval"
+                        help="Frame Contracts in state Approved" domain="[('state','=','approval')]" />
+                    <filter icon="terp-camera_test" string="Actived" name="active"
+                        help="Frame Contracts in state Active" domain="[('state','=','active')]" /> 
+                    <filter icon="terp-gtk-media-pause" string="Pending" name="pending"
+                        help="Frame Contracts in state Pending" domain="[('state','=','pending')]" />
+                    <filter icon="gtk-close" string="Closed" name="close"
+                        help="Frame Contracts in state Closed" domain="[('state','=','done')]" />
+                    <filter icon="terp-gtk-stop" string="Cancelled" name="cancel"
+                        help="Frame Contracts in state Cancelled" domain="[('state','=','cancel')]" />
+					<separator orientation="vertical" />
+					<field name="filing_date" />
+					<field name="current_date" />
+					<field name="number"/>
+					<field name="partner_id" />
+					<field name="commercial_ref" />
+					
+                    <newline/>
+                    <group expand="1" string="Group By...">
+                    
+                    <filter string="Supplier" icon="terp-personal" domain="[]" context="{'group_by':'partner_id'}"/>
+                    <filter string="Creation" help="Initial Date" icon="terp-go-month" domain="[]" context="{'group_by':'filing_date'}" />
+                    <filter string="State" icon="terp-stock_effects-object-colorize" domain="[]" context="{'group_by':'state'}"/>
+                    <separator orientation="vertical"/>
+                    </group>
+				</search>
+			</field>
+		</record>
+
+		<record id="view_contract_proform_purchases_contract_search" model="ir.ui.view">
+			<field name="name">Ctto - Contract Search</field>
+			<field name="model">df.contract</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Search Contracts">
+					<filter icon="terp-check" string="Draft" name="draft"
+                        help="Contracts in state Draft" domain="[('state','=','draft')]" />
+                    <filter icon="gtk-index" string="Proform" name="proform"
+                        help="Contracts in state Proform" domain="[('state','=','proform')]" />
+                    <filter icon="terp-camera_test" string="Approved" name="approval"
+                        help="Contracts in state Approved" domain="[('state','=','approval')]" />
+                    <filter icon="terp-camera_test" string="Actived" name="active"
+                        help="Contracts in state Active" domain="[('state','=','active')]" /> 
+                    <filter icon="terp-gtk-media-pause" string="Pending" name="pending"
+                        help="Contracts in state Pending" domain="[('state','=','pending')]" />
+                    <filter icon="gtk-close" string="Closed" name="close"
+                        help="Contracts in state Closed" domain="[('state','=','done')]" />
+                    <filter icon="terp-gtk-stop" string="Cancelled" name="cancel"
+                        help="Contracts in state Cancelled" domain="[('state','=','cancel')]" />
+					<separator orientation="vertical" />
+					<field name="filing_date" />
+					<field name="current_date" />
+					<field name="number"/>
+					<field name="partner_id" />
+					<field name="commercial_ref" />
+					<field name="parent_id" />
+                    <newline/>
+                    <group expand="1" string="Group By...">
+                    
+                    <filter string="Supplier" icon="terp-personal" domain="[]" context="{'group_by':'partner_id'}"/>
+                    <filter string="Creation" help="Initial Date" icon="terp-go-month" domain="[]" context="{'group_by':'filing_date'}" />
+                    <filter string="State" icon="terp-stock_effects-object-colorize" domain="[]" context="{'group_by':'state'}"/>
+                    <filter string="Parent Contract" icon="gtk-go-up" domain="[]" context="{'group_by':'parent_id'}"/>
+                    <separator orientation="vertical"/>
+                    </group>
+				</search>
+			</field>
+		</record>
+
+		<record id="view_contract_proform_purchases_supplement_search" model="ir.ui.view">
+			<field name="name">Ctto - Contract Search</field>
+			<field name="model">df.contract</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Search Contracts">
+					<filter icon="terp-check" string="Draft" name="draft"
+                        help="Supplements in state Draft" domain="[('state','=','draft')]" />
+                    <filter icon="gtk-index" string="Proform" name="proform"
+                        help="Supplemets in state Proform" domain="[('state','=','proform')]" />
+                    <filter icon="terp-camera_test" string="Approved" name="approval"
+                        help="Supplements in state Approved" domain="[('state','=','approval')]" />
+                    <filter icon="terp-camera_test" string="Actived" name="active"
+                        help="Supplements in state Active" domain="[('state','=','active')]" /> 
+                    <filter icon="terp-gtk-media-pause" string="Pending" name="pending"
+                        help="Supplements in state Pending" domain="[('state','=','pending')]" />
+                    <filter icon="gtk-close" string="Closed" name="close"
+                        help="Supplements in state Closed" domain="[('state','=','done')]" />
+                    <filter icon="terp-gtk-stop" string="Cancelled" name="cancel"
+                        help="Supplements in state Cancelled" domain="[('state','=','cancel')]" />
+					<separator orientation="vertical" />
+					<field name="filing_date" />
+					<field name="current_date" />
+					<field name="number"/>
+					<field name="partner_id" />
+					<field name="commercial_ref" />
+					<field name="parent_id" />
+                    <newline/>
+                    <group expand="1" string="Group By...">
+                    
+                    <filter string="Supplier" icon="terp-personal" domain="[]" context="{'group_by':'partner_id'}"/>
+                    <filter string="Creation" help="Initial Date" icon="terp-go-month" domain="[]" context="{'group_by':'filing_date'}" />
+                    <filter string="State" icon="terp-stock_effects-object-colorize" domain="[]" context="{'group_by':'state'}"/>
+                    <filter string="Parent Contract" icon="gtk-go-up" domain="[]" context="{'group_by':'parent_id'}"/>
+                    <separator orientation="vertical"/>
+                    </group>
+				</search>
+			</field>
+		</record>
+
+		<!-- Action - Proform -->
+		
+		<record model="ir.actions.act_window" id="action_contract_custom">
+			<field name="name">Contract</field>
+			<field name="res_model">df.contract</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="view_contract_proform_form" />
+			<field name="target">new</field>
+			<field name="context">{'from':'dialog','type':'contract'}</field>
+		</record>
+		
+		<record model="ir.actions.act_window" id="action_supplement_custom">
+			<field name="name">Supplement</field>
+			<field name="res_model">df.contract</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="view_contract_proform_form" />
+			<field name="target">new</field>
+			<field name="context">{'from':'dialog','type':'supplement'}</field>
+		</record>
+		
+		<record model="ir.ui.view" id="view_contract_proform_form_child">
+                <field name="name">df.contract.form</field>
+                <field name="model">df.contract</field>
+                <field name="type">form</field>
+                <field name="inherit_id" ref="view_contract_proform_form"/>
+                <field name="arch" type="xml">
+                    <xpath expr="//field[@name='contract_ids']" position="after">
+                    <button name="%(action_contract_custom)d"  string="Create Contract" states="active" context="{'parent_id': id,'type':'contract','parent_types':['fcontract']}"
+							type="action" />
+                    </xpath>
+                    <xpath expr="//field[@name='supplement_ids']" position="after">
+                    <button name="%(action_supplement_custom)d"  string="Create Supplement" states="active" context="{'parent_id': id,'type':'supplement','parent_types':['fcontract','contract']}"
+							type="action" />
+                    </xpath>
+                </field>
+        </record>
+		
+		<record model="ir.actions.act_window" id="action_contract_sales_contract">
+			<field name="name">Contracts</field>
+			<field name="res_model">df.contract</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="view_contract_proform_supplement_contract_tree" />
+			<field name="search_view_id" ref="view_contract_proform_sales_contract_search" />
+			<field name="context">{'type':'contract','csales': True,'parent_types': ['fcontract'],'search_default_draft':1}</field>
+			<field name="domain">[('type','=','contract'),('sales','=',True)]</field>
+		</record>
+
+		<record model="ir.actions.act_window" id="action_contract_purchase_contract">
+			<field name="name">Contracts</field>
+			<field name="res_model">df.contract</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="view_contract_proform_supplement_contract_tree" />
+			<field name="context">{'type':'contract','cpurchases':True,'parent_types': ['fcontract'],'search_default_draft':1}</field>
+			<field name="search_view_id" ref="view_contract_proform_purchases_contract_search" />
+			<field name="domain">[('type','=','contract'),('purchases','=',True)]</field>
+		</record>
+		<record model="ir.actions.act_window" id="action_contract_frame_sales_contract">
+			<field name="name">Frame Contracts</field>
+			<field name="res_model">df.contract</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="view_contract_proform_fcontract_tree" />
+			<field name="search_view_id" ref="view_contract_proform_sales_fcontract_search" />
+			<field name="context">{'type':'fcontract','csales':True,'search_default_draft':1}</field>
+			<field name="domain">[('type','=','fcontract'),('sales','=',True)]</field>
+		</record>
+
+		<record model="ir.actions.act_window" id="action_contract_frame_purchase_contract">
+			<field name="name">Frame Contracts</field>
+			<field name="res_model">df.contract</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="view_contract_proform_fcontract_tree" />
+			<field name="search_view_id" ref="view_contract_proform_purchases_fcontract_search" />
+			<field name="context">{'type':'fcontract','cpurchases':True,'search_default_draft':1}</field>
+			<field name="domain">[('type','=','fcontract'),('purchases','=',True)]</field>
+		</record>
+
+		<record model="ir.actions.act_window" id="action_contract_supplement_sales_contract">
+			<field name="name">Supplements</field>
+			<field name="res_model">df.contract</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="view_contract_proform_supplement_contract_tree" />
+			<field name="search_view_id" ref="view_contract_proform_sales_supplement_search" />
+			<field name="context">{'type':'supplement','csales':True, 'parent_types': ['contract','fcontract'],'search_default_draft':1}</field>
+			<field name="domain">[('type','=','supplement'),('sales','=',True)]</field>
+		</record>
+
+		<record model="ir.actions.act_window" id="action_contract_supplement_purchase_contract">
+			<field name="name">Supplements</field>
+			<field name="res_model">df.contract</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="view_contract_proform_supplement_contract_tree" />
+			<field name="search_view_id" ref="view_contract_proform_purchases_supplement_search" />
+			<field name="context">{'type':'supplement','cpurchases':True, 'parent_types': ['contract','fcontract'],'search_default_draft':1}</field>
+			<field name="domain">[('type','=','supplement'),('purchases','=',True)]</field>
+		</record>
+
+       <menuitem icon="terp-purchase" id="base.menu_purchase_root" name="Purchases" sequence="3"
+           web_icon="images/purchases.png"
+           web_icon_hover="images/purchases-hover.png"/>    
+<!--            groups="group_purchase_manager,group_purchase_user" -->
+
+
+		<menuitem id="df_contract_sales_item_menu" sequence="10"
+			name="Procurement" parent="base.menu_base_partner" />
+		<menuitem id="df_contract_purchase_item_menu" sequence="10"
+			name="Procurement" parent="base.menu_purchase_root" />
+
+		<menuitem id="menu_contract_frame_sales_contract" action="action_contract_frame_sales_contract"
+			parent="df_contract_sales_item_menu" sequence="1" name="Frame Contracts" />
+		<menuitem id="menu_contract_sales_contract" action="action_contract_sales_contract"
+			parent="df_contract_sales_item_menu" sequence="2" name="Contracts" />
+		<menuitem id="menu_contract_supplement_sales_contract"
+			action="action_contract_supplement_sales_contract" parent="df_contract_sales_item_menu"
+			sequence="3" name="Supplements" />
+
+		<menuitem id="menu_contract_frame_purchase_contract" action="action_contract_frame_purchase_contract"
+			parent="df_contract_purchase_item_menu" sequence="1" name="Frame Contracts" />
+		<menuitem id="menu_contract_purchase_contract" action="action_contract_purchase_contract"
+			parent="df_contract_purchase_item_menu" sequence="2" name="Contracts" />
+		<menuitem id="menu_contract_supplement_purchase_contract"
+			action="action_contract_supplement_purchase_contract" parent="df_contract_purchase_item_menu"
+			sequence="3" name="Supplements" />
+
+
+	</data>
+</openerp>

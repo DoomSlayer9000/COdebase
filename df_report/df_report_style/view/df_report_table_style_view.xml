@@ -1,0 +1,103 @@
+<?xml version="1.0"?>
+<openerp>
+    <data>
+	 
+	    <!-- Desoft Report Table Style Search View -->
+	    
+	    <record model="ir.ui.view" id="df_table_style_search_view">
+	        <field name="name">df.report.table.style.search</field>
+	        <field name="model">df.report.table.style</field>
+	        <field name="type">search</field>
+	        <field name="arch" type="xml">       
+	            <search string="Styles for tables">
+	                <group>
+	                    <field name="name"/>                                                                             
+						<field name="borders_style"/>
+	                </group>
+        
+	                <newline/>
+				    <group expand="0" string="Group by" colspan="4">
+							
+					<filter string="Borders Style" 
+					        icon="STOCK_PREFERENCES" 
+							domain="[]" context="{'group_by':'borders_style'}" help="This button allow you to group by the borders style for table." />
+						
+				    </group>
+	        
+	                                
+	            </search>
+	        </field>
+	    </record>
+	    
+	    <!-- Desoft Report Table Style Form View -->
+	    
+		<record model="ir.ui.view" id="df_table_style_form_view">
+	    	<field name="name">df.report.table.style.form</field>
+	        <field name="model">df.report.table.style</field>        		            
+	        <field name="type">form</field>
+	        <field name="arch" type="xml">
+	            <form string="Style for tables">
+	                <group col="10" colspan="10" >				     			 					  
+				        <field name="name" select="1" colspan="8"/>
+				        
+				        <!--    
+				        <button colspan="1" name="automatic_title" string="Suggest title"
+				        	help="Automatic title by combination the table style configuration - text style" 
+				        	type="object" icon="gtk-go-back"/>
+				        --> 	
+				         	
+			        	
+	 	            </group>
+	                <notebook colspan="9">                                                                        
+	                    <page string="Table Style Configuration">												
+		                    <group col="9" colspan="9" >                                							   
+		                       <separator string="Borders Style" colspan="9"/>                                                              
+		                          <field name="borders_style" select="1" colspan="3"/>
+		                          <field name="borders_width" select="1" colspan="3"/>           
+		                          <field name="borders_color" select="1" colspan="3"/>
+		                       <separator string="Text Style" colspan="9"/>
+		                          <field name="text_font_name" select="1" colspan="3"/>                                                             
+		                          <field name="text_font_size" select="1" colspan="3"/>
+		                          <field name="text_color" select="1" colspan="3"/>
+		                     </group>
+	                    </page>                                                                              
+	                </notebook>                                                                            
+	            </form>                				
+	        </field>                       
+	    </record>   
+	    
+	    <!-- Desoft Report Table Style Tree View -->
+	         
+	    <record model="ir.ui.view" id="df_table_style_tree_view">
+	        <field name="name">df.report.table.style.tree</field>
+	        <field name="model">df.report.table.style</field>      		            
+	        <field name="type">tree</field>            
+	        <field name="arch" type="xml">
+	            <tree string="Styles for tables">
+	                <field name="name"/>                   
+	                <field name="borders_style"/>
+					<field name="borders_width"/>  
+					<field name="borders_color"/>
+					<field name="text_font_name"/>
+	    			<field name="text_font_size"/>
+	    			<field name="text_color"/>                    
+	            </tree>
+	        </field>
+	    </record>
+	    
+	    <!-- Action for Desoft Report Table Style Form -->
+	    
+	    <record model="ir.actions.act_window" id="df_action_table_style_form">
+	        <field name="res_model">df.report.table.style</field>
+	        <field name="view_type">form</field>
+	        <field name="view_mode">tree,form</field>
+	        <field name="search_view_id" ref="df_table_style_search_view"/>
+	    </record>
+	    
+	    <!-- Menu Item for Desoft Report Table Style -->
+	    
+	    <menuitem id="df_table_style_menu" name="For Tables" parent="df_report_style_main_menu" 
+	    	sequence="10" action="df_action_table_style_form"/>
+		
+    </data>
+</openerp>

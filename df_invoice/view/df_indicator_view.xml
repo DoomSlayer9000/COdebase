@@ -1,0 +1,58 @@
+<openerp>
+    <data>
+	
+    ============================
+    Account Tax Redefitinition
+    ============================
+
+		<record id="df_account_invoice_tax_tree_view_inherit" model="ir.ui.view">
+	        <field name="name">df.account.tax.form.inherit</field>
+	        <field name="model">account.invoice</field>
+	        <field name="type">form</field>
+	        <field name="inherit_id" ref="account.invoice_form"/>
+	        <field name="arch" type="xml">
+	        	<xpath expr="/form/notebook/page[@string='Invoice']/group/field[@name='tax_line']/tree/field[@name='account_id']" position="after">
+	            	<field name="indicator_id" />
+	            </xpath>	            
+	        </field>
+	    </record>
+	    
+	    <record id="df_account_invoice_tax_tree_view_inherit2" model="ir.ui.view">
+			<field name="name">df.account.tax.form.inherit2</field>
+			<field name="inherit_id" ref="account.invoice_supplier_form" />
+			<field name="model">account.invoice</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<xpath expr="/form/notebook/page[@string='Invoice']/group/field[@name='tax_line']/tree/field[@name='account_id']" position="after">
+	            	<field name="indicator_id" domain="[('outcome', '=', True)]" />
+	            </xpath>
+				
+			</field>
+		</record>
+	    
+		<record id="df_view_invoice_indicator_tax_tree" model="ir.ui.view">
+            <field name="name">account.invoice.tax.tree</field>
+            <field name="model">account.invoice.tax</field>
+            <field name="type">tree</field>
+            <field name="inherit_id" ref="account.view_invoice_tax_tree"/>
+            <field name="arch" type="xml">
+            	<field name="account_id" position="after">
+            		<field name="indicator_id" />
+            	</field>                   
+            </field>
+        </record>
+        
+        <record id="df_view_invoice_indicator_tax_form" model="ir.ui.view">
+            <field name="name">account.invoice.tax.form</field>
+            <field name="model">account.invoice.tax</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="account.view_invoice_tax_form"/>            
+            <field name="arch" type="xml">
+            	<field name="account_id" position="after">
+            		<field name="indicator_id" />
+            	</field>
+            </field>
+        </record>
+        
+  	</data>
+</openerp>

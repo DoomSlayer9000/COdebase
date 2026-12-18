@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+		<record model="audittrail.rule" id="stock_picking_trail_rule">
+			<field name="name">Stock Picking CRUD Rule</field>
+			<field name="log_read">False</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','stock.picking')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		<record model="audittrail.rule" id="stock_move_trail_rule">
+			<field name="name">Stock Move CRUD Rule</field>
+			<field name="log_read">False</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','stock.move')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+<!-- 		<record model="audittrail.rule" id="product_trail_rule"> -->
+<!--  			<field name="name">Product CRUD Rule</field> -->
+<!--  			<field name="log_read">False</field> -->
+<!--  			<field name="log_unlink">True</field> -->
+<!--  			<field name="log_write">True</field> -->
+<!--  			<field name="log_create">True</field> -->
+<!--  			<field name="object_id" search="[('model','=','product.product')]"/> -->
+<!--  			<field name="user_id" search="[]"/> -->
+<!--  		</record> -->
+		<record model="audittrail.rule" id="stock_location_trail_rule">
+			<field name="name">Stock Location CRUD Rule</field>
+			<field name="log_read">False</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="object_id" search="[('model','=','stock.location')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		<record model="audittrail.rule" id="product_category_trail_rule">
+			<field name="name">Product Category CRUD Rule</field>
+			<field name="log_read">False</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="object_id" search="[('model','=','product.category')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		<record model="audittrail.rule" id="stock_move_type_trail_rule">
+			<field name="name">Stock Move Type CRUD Rule</field>
+			<field name="log_read">False</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="object_id" search="[('model','=','df.stock.move.type')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+        <record model="audittrail.rule" id="stock_inventory_trail_rule">
+			<field name="name">Stock Inventory CRUD Rule</field>
+			<field name="log_read">False</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="object_id" search="[('model','=','stock.inventory')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+        <record model="audittrail.rule" id="stock_inventory_line_trail_rule">
+			<field name="name">Stock Inventory Line CRUD Rule</field>
+			<field name="log_read">False</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="object_id" search="[('model','=','stock.inventory.line')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+	</data>
+</openerp>

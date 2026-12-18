@@ -1,0 +1,528 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        
+	<!-- Magnetic card -->
+	<record model="ir.ui.view" id="df_magnetic_card_form_view">
+        <field name="name">df.magnetic.card.form</field>
+        <field name="model">df.magnetic.card</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Magnetic Card">
+                <field name="name" />
+                <field name="supplier_id" />
+                <field name="worker_id" />
+                <field name="current_balance"/>
+                <field name="dates_expiration" />
+                <field name="type" />
+                <field name="card_reservation" />
+                <field name="active" />
+            </form>
+        </field>
+    </record>
+    
+    <record model="ir.ui.view" id="df_magnetic_card_tree_view">
+        <field name="name">df.magnetic.card.tree</field>
+        <field name="model">df.magnetic.card</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Magnetic Cards">
+                <field name="name"/>
+                <field name="worker_id" />
+                <field name="current_balance"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </tree>
+        </field>
+    </record>
+    
+    <record model="ir.actions.act_window" id="df_action_magnetic_card_form">
+        <field name="res_model">df.magnetic.card</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>   
+    <!-- Magnetic card end -->
+    
+    
+    <!-- Magnetic card load -->
+	<record model="ir.ui.view" id="df_magnetic_card_load_form_view">
+    <field name="name">df.magnetic.card.load.form</field>
+    <field name="model">df.magnetic.card.load</field>
+    <field name="type">form</field>
+    <field name="arch" type="xml">
+        <form string="Card Load">
+            <field name="number" />  
+            <field name="date" />
+            <field name="magnetic_card_id"  on_change="onchange_magnetic_card(magnetic_card_id, amount)" domain="[('state','=','assigned'), ('type','=','energy_source')]"/>
+            <field name="current_balance_card" attrs="{'invisible':[('visibility','=',False)]}"/>
+            <field name="amount" on_change="onchange_amount(magnetic_card_id, amount)"/>
+            <field name="updated_balance_card" attrs="{'invisible':[('visibility','=',False)]}"/>  
+            <field name="visibility"  invisible="1" nolabel="1"/>            
+        </form>
+    </field>
+    </record>
+    
+    <record model="ir.ui.view" id="df_magnetic_card_load_tree_view">
+        <field name="name">df.magnetic.card.load.tree</field>
+        <field name="model">df.magnetic.card.load</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Cards Loads">
+                <field name="number"/> 
+                <field name="date"/>
+                <field name="magnetic_card_id"/>
+          		<field name="amount"/>
+          		<field name="state" />
+          		<field name="company_id" widget="selection" groups="base.group_multi_company"/>                
+            </tree>
+        </field>
+    </record>
+    
+    <record id="df_magnetic_card_load_search_view" model="ir.ui.view">
+        <field name="name">df.magnetic.card.load.search</field>
+        <field name="model">df.magnetic.card.load</field>
+        <field name="type">search</field>
+        <field name="arch" type="xml">
+            <search string="Search Magnetic Cards Loads">
+                <separator orientation="vertical"/>
+                <field name="number" />
+                <field name="date" />
+                <field name="magnetic_card_id" />
+                <field name="state" />
+                               
+                <newline/>                         
+                <group expand="0" string="Group By...">
+                    
+                   <filter string="Magnetic Card" icon="terp-tools"
+                        domain="[]" help="Magnetic Card"
+                        context="{'group_by':'magnetic_card_id'}" />
+                   
+                   <separator orientation="vertical"/>
+                   
+                   <filter string="State" icon="terp-tools"
+                        domain="[]" help="State"
+                        context="{'group_by':'state'}" />
+               	   	
+               </group>
+            </search>
+        </field>
+    </record>
+    
+    <record model="ir.actions.act_window" id="df_action_magnetic_card_load_form">
+        <field name="res_model">df.magnetic.card.load</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('state','!=','done')]</field>
+    </record>
+    <!-- Magnetic card load end-->
+
+   
+	<!-- Magnetic card consume -->
+		<record model="ir.ui.view" id="df_magnetic_card_consume_form_view">
+			<field name="name">df.magnetic.card.consume.form</field>
+			<field name="model">df.magnetic.card.consume</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Card Consume">
+					<field name="number" />
+					<field name="date" />
+					<field name="magnetic_card_id"  select="1" domain="[('state','=','assigned'), ('type','=','energy_source')]"/>
+					<field name="observations"/>
+					<newline/>
+					<field colspan="4" name="consume_line_id" nolabel="1" widget="one2many_list" context="{'consume_id':active_id, 'magnetic_card_id':magnetic_card_id}">
+					</field>
+				</form>
+			</field>
+		</record>
+
+		<record model="ir.ui.view" id="df_magnetic_card_consume_tree_view">
+			<field name="name">df.magnetic.card.consume.tree</field>
+			<field name="model">df.magnetic.card.consume</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Cards Consumes">
+					<field name="number"/>
+					<field name="date"/>
+					<field name="magnetic_card_id"/>
+					<field name="observations"/>
+					<field name="company_id" widget="selection" groups="base.group_multi_company"/>					
+				</tree>
+			</field>
+		</record>
+		
+		<record id="df_magnetic_card_consume_search_view" model="ir.ui.view">
+        <field name="name">df.magnetic.card.consume.search</field>
+        <field name="model">df.magnetic.card.consume</field>
+        <field name="type">search</field>
+        <field name="arch" type="xml">
+            <search string="Search Magnetic Cards Consumes">
+                <separator orientation="vertical"/>
+                <field name="number" />
+                <field name="date" />
+                <field name="magnetic_card_id" />
+                <field name="state" />
+                               
+                <newline/>                         
+                <group expand="0" string="Group By...">
+                    
+                   <filter string="Magnetic Card" icon="terp-tools"
+                        domain="[]" help="Magnetic Card"
+                        context="{'group_by':'magnetic_card_id'}" />
+                   
+                   <separator orientation="vertical"/>
+                   
+                   <filter string="State" icon="terp-tools"
+                        domain="[]" help="State"
+                        context="{'group_by':'state'}" />
+               	   	
+               </group>
+            </search>
+        </field>
+    </record>
+
+		<record model="ir.actions.act_window" id="df_action_magnetic_card_consume_form">
+			<field name="res_model">df.magnetic.card.consume</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="domain">[('state','!=','done')]</field>
+		</record>
+
+
+		<record model="ir.ui.view" id="df_magnetic_card_consume_line_tree_view">
+			<field name="name">df.magnetic.card.consume.line.tree</field>
+			<field name="model">df.magnetic.card.consume.line</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Ticket Details">
+					<field name="amount"/>
+				</tree>
+			</field>
+		</record>
+
+		<record model="ir.ui.view" id="df_magnetic_card_consume_line_form_view">
+			<field name="name">df.magnetic.card.consume.line.form</field>
+			<field name="model">df.magnetic.card.consume.line</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Ticket Details">
+					<group colspan="2" col="4" >
+						<field name="current_balance"/>
+						<field name="amount" on_change="onchange_amount(current_balance, amount)"/>
+						<field name="updated_balance_card" attrs="{'invisible':[('visibility','=',False)]}"/>
+						<field name="visibility"  invisible="1" nolabel="1"/>
+					</group>
+				</form>
+			</field>
+		</record>
+    <!-- Magnetic card consume end -->
+    
+   <!-- Magnetic card transfer amount -->
+	<record model="ir.ui.view" id="df_magnetic_card_transfer_amount_form_view">
+    <field name="name">df.magnetic.card.transfer.amount.form</field>
+    <field name="model">df.magnetic.card.transfer.amount</field>
+    <field name="type">form</field>
+    <field name="arch" type="xml">
+        <form string="Cards Transfer Amount">            
+           <group colspan="6" col="6">
+           		<field name="number" colspan="3"/>  
+            	<field name="date"   colspan="3" />
+            	<field name="visibility"   invisible="1" nolabel="1"/>	
+           		<field name="origin_magnetic_card_id"  colspan="2"  select="1" on_change="onchange_magnetic_card_origin(origin_magnetic_card_id)" domain="[('state','=','assigned'), ('type','=','energy_source')]"/>
+      	 	 	<field name="current_balance_card_origin" attrs="{'invisible':[('visibility','=',False)]}"/>
+	      		<field name="updated_balance_card_origin" attrs="{'invisible':[('visibility','=',False)]}"/>
+	       		<field name="destiny_magnetic_card_id"  select="1" on_change="onchange_magnetic_card_destiny(destiny_magnetic_card_id)" domain="[('state','=','assigned'), ('type','=','energy_source'), ('id','!=',origin_magnetic_card_id)]"/>
+	       		<field name="current_balance_card_destiny" attrs="{'invisible':[('visibility','=',False)]}" />
+	           	<field name="updated_balance_card_destiny" attrs="{'invisible':[('visibility','=',False)]}"/>
+             	<field name="amount" select="1" attrs="{'readonly':['|',('origin_magnetic_card_id','&lt;', 1), ('destiny_magnetic_card_id','&lt;', 1)]}" on_change="onchange_amount(origin_magnetic_card_id, destiny_magnetic_card_id, amount)"/>
+             	<group col="12" colspan="9">
+					<field name="state" widget="statusbar"
+						statusbar_visible="draft,done"
+						statusbar_colors='{"draft":"darkred"}' />
+             	</group>             	                                                  
+        	</group>
+        </form>
+    </field>
+    </record>
+    
+    <record model="ir.ui.view" id="df_magnetic_card_transfer_amount_tree_view">
+        <field name="name">df.magnetic.card.transfer.amount.tree</field>
+        <field name="model">df.magnetic.card.transfer.amount</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Cards Transfers Amount">
+                <field name="number"/> 
+                <field name="date"/>
+                <field name="origin_magnetic_card_id"/>
+                <field name="destiny_magnetic_card_id"/>
+                <field name="amount"/>  
+                <field name="company_id" widget="selection" groups="base.group_multi_company"/>                                                    
+            </tree>
+        </field>
+    </record>
+    
+    <record id="df_magnetic_card_transfer_search_view" model="ir.ui.view">
+        <field name="name">df.magnetic.card.transfer.amount.search</field>
+        <field name="model">df.magnetic.card.transfer.amount</field>
+        <field name="type">search</field>
+        <field name="arch" type="xml">
+            <search string="Search Magnetic Cards Transfers Amount">
+                <separator orientation="vertical"/>
+                <field name="number" />
+                <field name="date" />
+                <field name="origin_magnetic_card_id" />
+                <field name="destiny_magnetic_card_id"/>
+                               
+                <newline/>                         
+                <group expand="0" string="Group By...">
+                    
+                   <filter string="Magnetic Card Origin" icon="terp-tools"
+                        domain="[]" help="Magnetic Card Origin"
+                        context="{'group_by':'origin_magnetic_card_id'}" />
+                   
+                   <separator orientation="vertical"/>
+                   
+                   <filter string="Magnetic Card Destiny" icon="terp-tools"
+                        domain="[]" help="Magnetic Card Destiny"
+                        context="{'group_by':'destiny_magnetic_card_id'}" />
+               	   	
+               </group>
+            </search>
+        </field>
+    </record>
+    
+    <record model="ir.actions.act_window" id="df_action_magnetic_card_transfer_amount_form">
+        <field name="res_model">df.magnetic.card.transfer.amount</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>        
+    </record>
+    <!-- Magnetic card transfer amount end -->
+    
+    <!-- Magnetic card transfer dependence -->
+	<record model="ir.ui.view" id="df_magnetic_card_transfer_dependence_form_view">
+    <field name="name">df.magnetic.card.transfer.dependence.form</field>
+    <field name="model">df.magnetic.card.transfer.dependence</field>
+    <field name="type">form</field>
+    <field name="arch" type="xml">
+        <form string="Transfer Cards between dependence">            
+            <field name="number"  select="1"/>  
+            <field name="date"  select="1"/>
+           	<field name="magnetic_card_id"  select="1"  on_change="onchange_magnetic_card(magnetic_card_id)" domain="[('state','=','assigned'), ('type','=','energy_source')]"/>
+           	<field name="current_balance_card" />
+           	<field name="amount_sent" on_change="onchange_amount(magnetic_card_id, amount_sent, amount_received)" attrs="{'readonly':['|',('amount_received','>', 0)]}"/>
+           	<field name="amount_received" on_change="onchange_amount(magnetic_card_id, amount_sent, amount_received)" attrs="{'readonly':['|',('amount_sent','>', 0)]}"/>
+           	<field name="updated_balance_card" attrs="{'invisible':[('visibility','=',False)]}" />
+            <field name="dependence_id" domain="[('id','!=',company_id)]"/>  
+            <field name="visibility"  invisible="1" nolabel="1"/> 
+            <field name="company_id" widget="selection" groups="base.group_multi_company"/>                                                   
+        </form>
+    </field>
+    </record>
+    
+    <record model="ir.ui.view" id="df_magnetic_card_transfer_dependence_tree_view">
+        <field name="name">df.magnetic.card.transfer.dependence.tree</field>
+        <field name="model">df.magnetic.card.transfer.dependence</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Transfers Cards between dependence">
+                <field name="number"/> 
+                <field name="date"/>
+          		<field name="magnetic_card_id"/> 
+          		<field name="amount_sent"/> 
+          		<field name="amount_received"/>
+          		<field name="dependence_id" /> 
+          		<field name="company_id" widget="selection" groups="base.group_multi_company"/>         		                                               
+            </tree>
+        </field>
+    </record>
+    
+    <record id="df_magnetic_card_transfer_dependence_search_view" model="ir.ui.view">
+        <field name="name">df.magnetic.card.transfer.dependence.search</field>
+        <field name="model">df.magnetic.card.transfer.dependence</field>
+        <field name="type">search</field>
+        <field name="arch" type="xml">
+            <search string="Search Magnetic Cards Transfers">
+                <separator orientation="vertical"/>
+                <field name="number" />
+                <field name="date" />
+                <field name="magnetic_card_id" />
+                <field name="dependence_id"/>
+                <field name="state"/>
+                               
+                <newline/>                         
+                <group expand="0" string="Group By...">
+                    
+                   <filter string="Magnetic Card" icon="terp-tools"
+                        domain="[]" help="Magnetic Card"
+                        context="{'group_by':'magnetic_card_id'}" />
+                   
+                   <separator orientation="vertical"/>
+                   
+                   <filter string="Dependence" icon="terp-tools"
+                        domain="[]" help="Dependence"
+                        context="{'group_by':'dependence_id'}" />
+                   
+                   <separator orientation="vertical"/>
+                   
+                   <filter string="State" icon="terp-tools"
+                        domain="[]" help="State"
+                        context="{'group_by':'state'}" />
+               	   	
+               </group>
+            </search>
+        </field>
+    </record>
+    
+    <record model="ir.actions.act_window" id="df_action_magnetic_card_transfer_dependence_form">
+        <field name="res_model">df.magnetic.card.transfer.dependence</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('state','!=','done')]</field>
+    </record>
+    <!-- Magnetic card transfer dependence end -->
+    
+    
+    <!-- Magnetic card adjustment amount -->
+	<record model="ir.ui.view" id="df_magnetic_card_adjustment_amount_form_view">
+    <field name="name">df.magnetic.card.adjustment.amount.form</field>
+    <field name="model">df.magnetic.card.adjustment.amount</field>
+    <field name="type">form</field>
+    <field name="arch" type="xml">
+        <form string="Adjust Amount Card">            
+            <field name="number" />  
+            <field name="date" />
+            <field name="visibility"  invisible="1" nolabel="1"/>  
+            <field name="magnetic_card_id" select="1" on_change="onchange_magnetic_card(magnetic_card_id)" domain="[('state','=','assigned'), ('type','=','energy_source')]"/>
+	        <field name="current_balance" attrs="{'invisible':[('visibility','=',False)]}"/>
+	        <field name="increasing_amount" on_change="onchange_increasing_amount(magnetic_card_id, increasing_amount)" attrs="{'readonly':['|',('lower_amount','>', 0)]}"/>
+            <field name="lower_amount" on_change="onchange_lower_amount(magnetic_card_id, lower_amount)" attrs="{'readonly':['|',('increasing_amount','>', 0)]}"/> 
+            <field name="updated_balance" attrs="{'invisible':[('visibility','=',False)]}"/>
+            <field name="observations" />     
+            <field name="expense" /> 
+            <field name="ccost_id" attrs="{'invisible':[('expense','=', False)]}"/> 
+        </form>
+    </field>
+    </record>
+    
+    <record model="ir.ui.view" id="df_magnetic_card_adjustment_amount_tree_view">
+        <field name="name">df.magnetic.card.adjustment.amount.tree</field>
+        <field name="model">df.magnetic.card.adjustment.amount</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Adjusts Amount Card">
+                <field name="number" />  
+	            <field name="date" />
+	           	<field name="magnetic_card_id" />           	
+	            <field name="increasing_amount" />
+	            <field name="lower_amount" />   
+	            <field name="company_id" widget="selection" groups="base.group_multi_company"/>                                            
+            </tree>
+        </field>
+    </record>
+    
+    <record id="df_magnetic_card_adjustment_amount_search_view" model="ir.ui.view">
+        <field name="name">df.magnetic.card.adjustment.amount.search</field>
+        <field name="model">df.magnetic.card.adjustment.amount</field>
+        <field name="type">search</field>
+        <field name="arch" type="xml">
+            <search string="Search Magnetic Cards Adjusts">
+                <separator orientation="vertical"/>
+                <field name="number" />
+                <field name="date" />
+                <field name="magnetic_card_id" />
+                <field name="state" />
+                               
+                <newline/>                         
+                <group expand="0" string="Group By...">
+                    
+                   <filter string="Magnetic Card" icon="terp-tools"
+                        domain="[]" help="Magnetic Card"
+                        context="{'group_by':'magnetic_card_id'}" />
+                    
+                    <separator orientation="vertical"/>
+                    
+                    <filter string="State" icon="terp-tools"
+                        domain="[]" help="State"
+                        context="{'group_by':'state'}" />
+                   	
+               </group>
+            </search>
+        </field>
+    </record>
+    
+    <record model="ir.actions.act_window" id="df_action_magnetic_card_adjustment_amount_form">
+        <field name="res_model">df.magnetic.card.adjustment.amount</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('state','!=','done')]</field>
+    </record>
+    <!-- Magnetic card adjustment amount end -->    
+    
+    <!-- Magnetic card deliver and give back -->
+	<record model="ir.ui.view" id="df_magnetic_card_deliver_give_back_form_view">
+    <field name="name">df.magnetic.card.deliver.form</field>
+    <field name="model">df.magnetic.card.deliver</field>
+    <field name="type">form</field>
+    <field name="arch" type="xml">
+        <form string="Delivery and return the card">
+        	<field name="number" />  
+        	<field name="magnetic_card_id"  on_change="onchange_magnetic_card(magnetic_card_id)" domain="[('state','=','assigned'), ('type','=','energy_source')]"/>
+            <field name="deliver_date" />
+            <field name="deliver_balance" />
+            <field name="giveback_date" on_change="onchange_giveback_date(magnetic_card_id)"/>
+			<field name="giveback_balance" />
+            <field name="visibility"  invisible="1"/>                             
+        </form>
+    </field>
+    </record>
+    
+    <record model="ir.ui.view" id="df_magnetic_card_deliver_give_back_tree_view">
+        <field name="name">df.magnetic.card.deliver.tree</field>
+        <field name="model">df.magnetic.card.deliver</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Deliveries and returns cards">
+            	<field name="number"/>  
+        		<field name="magnetic_card_id" />
+            	<field name="deliver_date" />
+            	<field name="deliver_balance" />
+            	<field name="giveback_date" />
+				<field name="giveback_balance" />
+				<field name="company_id" widget="selection" groups="base.group_multi_company"/>
+            </tree>
+        </field>
+    </record>
+    
+    <record id="df_magnetic_card_deliver_give_back_search_view" model="ir.ui.view">
+        <field name="name">df.magnetic.card.deliver.search</field>
+        <field name="model">df.magnetic.card.deliver</field>
+        <field name="type">search</field>
+        <field name="arch" type="xml">
+            <search string="">
+                <separator orientation="vertical"/>
+                <field name="number" />
+                <field name="magnetic_card_id" />
+                <field name="deliver_date" />
+                <field name="giveback_date" />
+                               
+                <newline/>                         
+                <group expand="0" string="Group By...">
+                    
+                   <filter string="Magnetic Card" icon="terp-tools"
+                        domain="[]" help="Magnetic Card"
+                        context="{'group_by':'magnetic_card_id'}" />
+                   	
+               </group>
+            </search>
+        </field>
+    </record>
+    
+    <record model="ir.actions.act_window" id="df_action_magnetic_card_deliver_give_back_form">
+        <field name="res_model">df.magnetic.card.deliver</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!-- Magnetic card delivery end -->
+    
+    
+    
+  </data>
+</openerp> 

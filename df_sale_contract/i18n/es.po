@@ -1,0 +1,669 @@
+﻿# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_sale_contract
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-20120815-233509\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2013-01-10 20:28+0000\n"
+"PO-Revision-Date: 2013-01-10 20:28+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"<yaimara.espineira@hab.desoft.cu>\n"
+"<rolando.bermudez@hab.desoft.cu>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: df_sale_contract
+#: sql_constraint:sale.order:0
+msgid "Order Reference must be unique per Company!"
+msgstr "¡La referencia del pedido debe ser única por compañía!"
+
+#. module: df_sale_contract
+#: field:sale.order,contract_lines:0
+msgid "Contract lines"
+msgstr "Líneas de Contrato"
+
+#. module: df_sale_contract
+#: field:sale.order,date_order:0
+msgid "Date"
+msgstr "Fecha de emisión"
+
+#. module: df_sale_contract
+#: field:sale.order,contract_type:0
+#: field:df.sale.make.contract,contract_type:0
+msgid "Contract Type"
+msgstr "Tipo de Contrato"
+
+#. module: df_sale_contract
+#: model:ir.actions.act_window,name:df_sale_contract.action_report_plansale_all
+#: model:ir.model,name:df_sale_contract.model_report_plansale
+#: model:ir.ui.menu,name:df_sale_contract.menu_report_plansale_all
+#: view:report.plan.sale.voucher:0
+msgid "Operational Plan Sales - Contract"
+msgstr "Plan Operativo Ventas - Contratación"
+
+#. module: df_sale_contract
+#: selection:sale.order,contract_type:0
+msgid "Frame Contract"
+msgstr "Contrato Marco"
+
+#. module: df_sale_contract
+#: selection:sale.order,contract_type:0
+msgid "Supplement"
+msgstr "Suplemento"
+
+#. module: df_sale_contract
+#: selection:sale.order,contract_type:0
+msgid "Contract"
+msgstr "Contrato"
+
+#. module: df_sale_contract
+#: help:sale.order,contract_type:0
+msgid "To filter the type of contract to associate."
+msgstr "Permite filtrar el tipo de contrato a asociar."
+
+#. module: df_sale_contract
+#: help:sale.order,contract_id:0
+msgid "Number of contract to associate."
+msgstr "Número del contrato asociado."
+
+#. module: df_sale_contract
+#: help:df.sale.make.contract.relation.line,lines_ids:0
+msgid "Update the selected quantity of the detail lines that you will include in the offer and delete the other ones."
+msgstr "Actualizar la cantidad seleccionada de las líneas de detalle que se incluyen en la oferta y eliminar los demás."
+
+#. module: df_sale_contract
+#: view:df.sale.make.contract:0
+msgid "Create Contract Document"
+msgstr "Crear documento de contratación"
+
+#. module: df_sale_contract
+#: code:addons/df_sale_contract/wizard/df_sale_make_contract.py:79
+#, python-format
+msgid "This offer was converted in proform."
+msgstr "Esta oferta ya fue convertida a proforma."
+
+#. module: df_sale_contract
+#: field:df.sale.make.contract.relation.line,contract_line_quantity:0
+msgid "Quantity Available"
+msgstr "Cantidad Disponible"
+
+#. module: df_sale_contract
+#: field:report.plansale,contracted:0
+msgid "contracted"
+msgstr "Contratado"
+
+#. module: df_sale_contract
+#: model:ir.model,name:df_sale_contract.model_df_sale_make_contract_relation_line
+msgid "Detail lines of the sale offer and contract"
+msgstr "Líneas de detalle de la Oferta y del Contrato"
+
+#. module: df_sale_contract
+#: field:df.sale.make.contract,contract_parent_id:0
+msgid "Parent Contract"
+msgstr "Contrato Padre"
+
+#. module: df_sale_contract
+#: field:df.sale.make.contract,supplement_validity:0
+msgid "Update Parent Validity Date"
+msgstr "Actualizar Fecha Validación Padre"
+
+#. module: df_sale_contract
+#: field:df.sale.make.contract.relation.line.order,sale_line_quantity:0
+msgid "Quantity Selected"
+msgstr "Cantidad Seleccionada"
+
+#. module: df_sale_contract
+#: field:df.sale.make.contract.relation.line.order,line_quantity:0
+msgid "Quantity"
+msgstr "Cantidad"
+
+#. module: df_sale_contract
+#: field:df.sale.make.contract.relation.line.order,alert_message:0
+msgid "Alert Message"
+msgstr "Mensaje Alerta"
+
+#. module: df_sale_contract
+#: field:df.contract.sale.detail.line.memory,price:0
+#: field:df.sale.make.contract.relation.line,product_price:0
+#: field:df.sale.make.contract.relation.line.order,product_price:0
+msgid "Price"
+msgstr "Precio"
+
+#. module: df_sale_contract
+#: field:df.contract.sale.detail.line.memory,amount_selected:0
+msgid "Amount Selected"
+msgstr "Importe Seleccionado"
+
+#. module: df_sale_contract
+#: field:df.contract.detail_line,sale_order_lines_ids:0
+msgid "Offer Detail Lines"
+msgstr "Líneas de Detalle de la Oferta"
+
+#. module: df_sale_contract
+#: field:sale.order,contract_id:0
+msgid "Contract Reference"
+msgstr "Referencia Contrato"
+
+#. module: df_sale_contract
+#: model:ir.model,name:df_sale_contract.model_df_contract_advance_payment_inv
+msgid "Sales Advance Payment Invoice"
+msgstr "Ventas. Anticipo pago factura"
+
+#. module: df_sale_contract
+#: field:df.sale.make.contract,validity_date:0
+msgid "Initial End Date"
+msgstr "Fecha Fin Inicial"
+
+#. module: df_sale_contract
+#: sql_constraint:sale.order:0
+msgid "The start date must be before the due date!"
+msgstr "La Fecha de Creación debe ser menor a la Fecha de Vencimiento!"
+
+#. module: df_sale_contract
+#: selection:df.sale.make.contract,contract_type:0
+#: selection:sale.order,contract_type:0
+msgid "Frame Contract"
+msgstr "Contrato Marco"
+
+#. module: df_sale_contract
+#: field:df.sale.make.contract,supplement_amount:0
+msgid "Supplement Contract Type"
+msgstr "Tipo de Suplemento de Contrato"
+
+#. module: df_sale_contract
+#: field:df.contract.sale.detail.line.memory,line_product:0
+#: field:df.sale.make.contract.relation.line,product_id:0
+#: field:df.sale.make.contract.relation.line.order,product_id:0
+#: field:df.sale.make.contract.relation.line,product_name:0
+msgid "Product"
+msgstr "Producto"
+
+#. module: df_sale_contract
+#: model:ir.model,name:df_sale_contract.model_sale_order
+msgid "Sales Order"
+msgstr "Pedido de venta"
+
+#. module: df_sale_contract
+#: model:ir.model,name:df_sale_contract.model_df_sale_make_contract_relation
+msgid "Details of the sale offer and contract"
+msgstr "Detalles de la Oferta y del Contrato"
+
+#. module: df_sale_contract
+#: code:addons/df_sale_contract/wizard/df_contract_make_sale.py:260
+#, python-format
+msgid "There is not available detail lines with products for create an offer or you already created offers with all the products of the contract detail lines"
+msgstr "No existen líneas de detalle con productos disponibles o usted ya creó pedidos con todos los productos de las líneas de detalle del contrato."
+
+#. module: df_sale_contract
+#: model:ir.model,name:df_sale_contract.model_df_contract_sale_contract_memory
+msgid "df.contract.sale.contract.memory"
+msgstr "df.contract.sale.contract.memory"
+
+#. module: df_sale_contract
+#: field:df.contract.sale.detail.line.memory,amount:0
+msgid "Current Amount"
+msgstr "Importe actual"
+
+#. module: df_sale_contract
+#: model:ir.model,name:df_sale_contract.model_df_contract_detail_line
+#: model:ir.model,name:df_sale_contract.model_df_contract_sale_detail_line_memory
+msgid "Detail lines of the proform and contract"
+msgstr "Líneas de detalle de la proforma y del contrato"
+
+#. module: df_sale_contract
+#: selection:df.sale.make.contract,contract_type:0
+#: selection:sale.order,contract_type:0
+msgid "Supplement"
+msgstr "Suplemento"
+
+#. module: df_sale_contract
+#: help:df.sale.make.contract,contract_type:0
+#: help:sale.order,contract_parent_types:0
+#: help:sale.order,contract_type:0
+msgid "Type is used to separate diferent types of contract"
+msgstr "Tipo es usado para separar diferentes tipos de contrato"
+
+#. module: df_sale_contract
+#: constraint:sale.order:0
+msgid "."
+msgstr "."
+
+#. module: df_sale_contract
+#: view:sale.order:0
+msgid "Create Proform"
+msgstr "Crear Proforma"
+
+#. module: df_sale_contract
+#: field:df.sale.make.contract.relation.line.order,sale_line_amount:0
+msgid "Amount Selected"
+msgstr "Importe Seleccionado"
+
+#. module: df_sale_contract
+#: model:ir.model,name:df_sale_contract.model_df_sale_contract
+msgid "df.sale.contract"
+msgstr "df.sale.contract"
+
+#. module: df_sale_contract
+#: field:df.contract.sale.detail.line.memory,quantity:0
+msgid "Quantity Available"
+msgstr "Cantidad Disponible"
+
+#. module: df_sale_contract
+#: field:sale.order.line,contract_line_id:0
+msgid "Contract Detail Line"
+msgstr "Línea de Detalle del Contrato"
+
+#. module: df_sale_contract
+#: field:df.contract.sale.contract.memory,pricelist_id:0
+msgid "Pricelist"
+msgstr "Lista de precio"
+
+#. module: df_sale_contract
+#: code:addons/df_sale_contract/wizard/df_sale_make_contract.py:406
+#: code:addons/df_sale_contract/wizard/df_sale_make_contract.py:596
+#, python-format
+msgid "Accepted"
+msgstr "Aceptado"
+
+#. module: df_sale_contract
+#: help:df.contract.sale.contract.memory,pricelist_id:0
+msgid "Pricelist for current sales offer."
+msgstr "Lista de precio de la Oferta de Venta actual."
+
+#. module: df_sale_contract
+#: model:ir.model,name:df_sale_contract.model_df_sale_make_contract
+msgid "Make contract form sale"
+msgstr "Crear Contrato desde venta"
+
+#. module: df_sale_contract
+#: constraint:df.contract:0
+msgid "The contract number or the combination of number and serie must be unique!"
+msgstr "El número del contrato o la combinación del número y la serie tienen que ser únicos!"
+
+#. module: df_sale_contract
+#: code:addons/df_sale_contract/wizard/df_contract_make_sale.py:190
+#, python-format
+msgid "You hasn't yet select."
+msgstr "Usted no ha seleccionado nada aún."
+
+#. module: df_sale_contract
+#: field:df.contract.sale.detail.line.memory,contract_line_id:0
+#: field:df.sale.make.contract.relation.line,contract_line_id:0
+msgid "Contract Line Id"
+msgstr "Id de la Línea de Contrato"
+
+#. module: df_sale_contract
+#: field:df.contract.sale.detail.line.memory,name:0
+msgid "Name"
+msgstr "Nombre"
+
+#. module: df_sale_contract
+#: selection:df.sale.make.contract,supplement_amount:0
+msgid "Extension"
+msgstr "Extención"
+
+#. module: df_sale_contract
+#: view:df.contract.sale.contract.memory:0
+msgid "Reset Detail Lines"
+msgstr "Reiniciar Líneas de Detalle"
+
+#. module: df_sale_contract
+#: field:df.contract.sale.detail.line.memory,quantity_selected:0
+msgid "Quantity Selected"
+msgstr "Cantidad seleccionada"
+
+#. module: df_sale_contract
+#: selection:df.sale.make.contract,contract_type:0
+#: model:ir.model,name:df_sale_contract.model_df_contract
+#: selection:sale.order,contract_type:0
+msgid "Contract"
+msgstr "Contrato"
+
+#. module: df_sale_contract
+#: field:df.sale.make.contract,contract_type:0
+#: field:sale.order,contract_type:0
+msgid "Contract Type"
+msgstr "Tipo de Contrato"
+
+#. module: df_sale_contract
+#: view:df.contract:0
+#: view:df.contract.sale.contract.memory:0
+msgid "Create Offer"
+msgstr "Crear Oferta"
+
+#. module: df_sale_contract
+#: field:df.sale.make.contract.relation.line,dif_line_amount:0
+msgid "Diference Amount"
+msgstr "Diferencia de importes"
+
+#. module: df_sale_contract
+#: field:df.sale.make.contract.relation.line,amount_total:0
+msgid "Total Amount Selected"
+msgstr "Importe Total Seleccionado"
+
+#. module: df_sale_contract
+#: field:df.contract.sale.contract.memory,lines_ids:0
+#: field:df.sale.make.contract.relation,lines_ids:0
+msgid "Detail lines"
+msgstr "Líneas de Detalle"
+
+#. module: df_sale_contract
+#: code:addons/df_sale_contract/wizard/df_contract_make_sale.py:141
+#: code:addons/df_sale_contract/wizard/df_contract_make_sale.py:206
+#, python-format
+msgid "Error"
+msgstr "Error"
+
+#. module: df_sale_contract
+#: help:df.contract.sale.contract.memory,lines_ids:0
+#: help:df.sale.make.contract.relation,lines_ids:0
+msgid "Update the selected quantity of the detail lines that you will include in the offer and delete the other ones"
+msgstr "Actualice la cantidad seleccionada de la línea de detalle que incluirá en la oferta y elimine las que no incluirá"
+
+#. module: df_sale_contract
+#: code:addons/df_sale_contract/wizard/df_contract_make_sale.py:265
+#: view:df.contract.sale.contract.memory:0
+#, python-format
+msgid "Create Offer from Contract"
+msgstr "Crear una oferta desde el contrato"
+
+#. module: df_sale_contract
+#: constraint:df.contract.detail_line:0
+msgid "The description of detail lines in Frame Contracts must be unique!"
+msgstr "La descripción en las líneas de detalle en un contrato marco tiene que ser unica!"
+
+#. module: df_sale_contract
+#: field:df.contract.sale.contract.memory,shop_id:0
+msgid "Shop"
+msgstr "Tienda"
+
+#. module: df_sale_contract
+#: field:df.sale.make.contract.relation.line,sale_line_id:0
+msgid "Sale Line Id"
+msgstr "Id Línea de Venta"
+
+#. module: df_sale_contract
+#: sql_constraint:account.invoice:0
+msgid "Invoice Number must be unique per Company!"
+msgstr "¡El número de factura debe ser único por compañía!"
+
+#. module: df_sale_contract
+#: selection:df.sale.make.contract,supplement_amount:0
+msgid "Execution"
+msgstr "Ejecución"
+
+#. module: df_sale_contract
+#: code:addons/df_sale_contract/wizard/df_contract_make_sale.py:159
+#, python-format
+msgid "Created offer '%s' from contract '%s', go to the sales offer menu to manage it."
+msgstr "Creada la oferta '%s' desde el contrato '%s', navegue por el menú de ofertas de venta para modificarla."
+
+#. module: df_sale_contract
+#: view:df.sale.make.contract.relation:0
+msgid "Create Contract Proform from Offer"
+msgstr "Crear Proforma de Contrato desde una Oferta"
+
+#. module: df_sale_contract
+#: code:addons/df_sale_contract/wizard/df_sale_make_contract.py:84
+#, python-format
+msgid "Frame Contract"
+msgstr "Contrato Marco"
+
+#. module: df_sale_contract
+#: code:addons/df_sale_contract/wizard/df_sale_make_contract.py:86
+#, python-format
+msgid "Contract"
+msgstr "Contrato"
+
+#. module: df_sale_contract
+#: code:addons/df_sale_contract/wizard/df_sale_make_contract.py:88
+#, python-format
+msgid "Supplement"
+msgstr "Suplemento"
+
+#. module: df_sale_contract
+#: code:addons/df_sale_contract/wizard/df_sale_make_contract.py:90
+#, python-format
+msgid "Created %s from Offer %s, go to the Procurement menu to manage it."
+msgstr "Creado el %s desde la oferta %s, navegue por el menú de Contratación de ventas para modificarla."
+
+#. module: df_sale_contract
+#: field:df.contract.sale.detail.line.memory,amount:0
+msgid "Current Amount"
+msgstr "Monto actual"
+
+#. module: df_sale_contract
+#: selection:df.sale.make.contract,supplement_amount:0
+msgid "Reduction"
+msgstr "Reducción"
+
+#. module: df_sale_contract
+#: field:df.contract.sale.detail.line.memory,line_id:0
+msgid "contract"
+msgstr "contrato"
+
+#. module: df_sale_contract
+#: code:addons/df_sale_contract/wizard/df_sale_make_contract.py:431
+#: code:addons/df_sale_contract/wizard/df_sale_make_contract.py:475
+#, python-format
+msgid "Adjust your product quantities, the total amount could not be more than %s"
+msgstr "Ajuste la cantidad de su producto, el importe total no puede ser mayor que %s"
+
+#. module: df_sale_contract
+#: field:df.contract.sale.detail.line.memory,currency_id:0
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: df_sale_contract
+#: field:df.contract.sale.contract.memory,contract_id:0
+#: field:df.sale.make.contract.relation,contract_id:0
+msgid "Contract Id"
+msgstr "Id del Contrato"
+
+#. module: df_sale_contract
+#: field:df.contract,offers_ids:0
+msgid "Offers"
+msgstr "Ofertas"
+
+#. module: df_sale_contract
+#: field:sale.order,contract_parent_types:0
+msgid "Contract Parent Types"
+msgstr "Contract Parent Types"
+
+#. module: df_sale_contract
+#: model:ir.model,name:df_sale_contract.model_account_invoice
+msgid "Invoice"
+msgstr "Factura"
+
+#. module: df_sale_contract
+#: field:df.sale.make.contract.relation.line,status_message:0
+msgid "Status Message"
+msgstr "Mensaje estado"
+
+#. module: df_sale_contract
+#: view:df.sale.make.contract:0
+#: view:df.sale.make.contract.relation:0
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: df_sale_contract
+#: view:df.sale.make.contract:0
+#: view:df.sale.make.contract.relation:0
+msgid "Apply"
+msgstr "Aplicar"
+
+#. module: df_sale_contract
+#: field:df.sale.make.contract,filing_date:0
+msgid "Start Date"
+msgstr "Fecha Inicio"
+
+#. module: df_sale_contract
+#: view:sale.order:0
+msgid "Create new Contract group by different customers of lines."
+msgstr "Crear un nuevo Contrato por los diferentes clientes de la líneas."
+
+#. module: df_sale_contract
+#: field:df.sale.make.contract.relation.line,contract_line_amount:0
+#: field:df.sale.make.contract.relation.line.order,line_amount:0
+msgid "Amount"
+msgstr "Importe"
+
+#. module: df_sale_contract
+#: field:df.sale.make.contract.relation,offer_id:0
+msgid "Offer Id"
+msgstr "ID Oferta"
+
+#. module: df_sale_contract
+#: model:ir.model,name:df_sale_contract.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Línea Pedido de venta"
+
+#. module: df_sale
+#: code:addons/df_sale_contract/df_sale_contract.py:14
+#, python-format
+msgid "You cannot process a sale offer without detail line."
+msgstr "No puede procesar una oferta de venta sin línea de detalle."
+
+#. module: df_sale_contract
+#: code:addons/df_sale_contract/wizard/df_sale_make_contract.py:195
+#, python-format
+msgid "You cannot create a proform with a contract related. First you must delete a contract reference."
+msgstr "No puede crear la proforma si la oferta tiene un contrato relaciondo. Primero debe eliminar la referencia de contrato."
+
+#. module: df_sale_contract
+#: code:addons/df_sale_contract/df_sale_contract.py:84
+#: code:addons/df_sale_contract/df_sale_contract.py:171
+#, python-format
+msgid "You cannot process a sale offer without contract reference."
+msgstr "No puede procesar una oferta de venta sin una referencia de contrato."
+
+#. module: df_sale
+#: code:addons/df_sale_contract/wizard/df_sale_make_contract.py:201
+#, python-format
+msgid "You must save the sale offer before creating a proform."
+msgstr "Debe guardar la oferta de venta antes de crear una proforma."
+
+#. module: df_sale_contract
+#: field:sale.order,contract_parent_types:0
+msgid "Contract Parent Types"
+msgstr "Tipos de Contrato Padre"
+
+#. module: df_sale_contract
+#: code:addons/df_sale_contract/df_sale_contract.py:26
+#, python-format
+msgid "Make Contract Document"
+msgstr "Realizar Documento de Contratación"
+
+#. module: df_sale_contract
+#: code:addons/df_sale_contract/df_sale_contract.py:131
+#, python-format
+msgid "You cannot create a sale order without detail lines."
+msgstr "No puede crear un pedido de venta sin líneas de detalle."
+
+#. module: df_sale_contract
+#: code:addons/df_sale_contract/df_sale_contract.py:17
+#, python-format
+msgid "You cannot create a proform if the offer has a contract document related. First you must delete this reference."
+msgstr "No  puede crear una proforma si la oferta tiene un documento de contratación asociado. Primero debe eliminar dicha asociación."
+
+#. module: df_sale_contract
+#: code:addons/df_sale_contract/wizard/df_sale_make_contract.py:388
+#: code:addons/df_sale_contract/wizard/df_sale_make_contract.py:588
+#, python-format
+msgid "Adjust your product quantities line. Your product quantities line could not be smaller than 0."
+msgstr "Ajuste las cantidades del producto de la línea. La cantidad del producto de la línea no puede ser menor que 0."
+
+#. module: df_sale_contract
+#: code:addons/df_sale_contract/wizard/df_sale_make_contract.py:391
+#: code:addons/df_sale_contract/wizard/df_sale_make_contract.py:591
+#, python-format
+msgid "Adjust your product quantities line or delete this line. Your product quantities line could not be 0."
+msgstr "Ajuste las cantidades del producto de la línea o elimine la línea. La cantidad del producto de la línea no puede ser 0."
+
+#. module: df_sale_contract
+#: code:addons/df_sale_contract/wizard/df_sale_make_contract.py:412
+#: code:addons/df_sale_contract/wizard/df_sale_make_contract.py:602
+#, python-format
+msgid "Adjust your product quantities, the total amount could not be more than %s."
+msgstr "Ajuste las cantidades del producto, el importe total no puede ser mayor que %s."
+
+#. module: df_sale_contract
+#: code:addons/df_sale_contract/wizard/df_sale_make_contract.py:415
+#: code:addons/df_sale_contract/wizard/df_sale_make_contract.py:605
+#, python-format
+msgid "Adjust your product quantities, it could not be smaller than 0 in any of the product lines."
+msgstr "Ajuste las cantidades del producto, estas no pueden ser menor que 0 en ninguna de las líneas del producto."
+
+#. module: df_sale_contract
+#: code:addons/df_sale_contract/wizard/df_sale_make_contract.py:418
+#: code:addons/df_sale_contract/wizard/df_sale_make_contract.py:608
+#, python-format
+msgid "Adjust your product quantities, it could not be 0 in any of the product lines."
+msgstr "Ajuste las cantidades del producto, estas no pueden ser 0 en ninguna de las líneas del producto."
+
+#. module: df_sale_contract
+#: code:addons/df_sale_contract/wizard/df_sale_make_contract.py:615
+#, python-format
+msgid "Must delete this product into the offer lines, it does not exist in contract lines."
+msgstr "Debe eliminar el producto de las líneas de la oferta, el producto no existe en las líneas del contrato."
+
+#. module: df_sale_contract
+#: code:addons/df_sale_contract/df_sale_contract.py:144
+#, python-format
+msgid "Validate detail lines"
+msgstr "Validar líneas de detalle"
+
+#. module: df_sale_contract
+#: view:df.sale.make.contract.relation:0
+msgid "Contract Detail lines"
+msgstr "Líneas de Contrato"
+
+#. module: df_sale_contract
+#: view:df.sale.make.contract.relation:0
+msgid "Offer Detail lines"
+msgstr "Líneas de Oferta"
+
+#. module: df_sale_contract
+#: view:df.sale.make.contract.relation:0
+msgid "Compute"
+msgstr "Calcular"
+
+#. module: df_contract
+#: view:sale.order:0
+#: field:df.contract,categ_id:0
+msgid "Category"
+msgstr "Categoría"
+
+#. module: df_sale_contract
+#: view:sale.order:0
+#: field:df.contract,categ_id:0
+msgid "Category"
+msgstr "Categoría"
+
+#. module: df_sale_contract
+#: help:df.sale.make.contract.relation,order_lines_ids:0
+msgid "Update the selected quantity of the offer detail lines that you will include in the order and delete the other ones."
+msgstr "Actualice la catidad seleccionada de las líneas de detalle de la oferta que serán incluidas en el pedido y elimine las restantes."
+
+#. module: df_sale_contract
+#: code:addons/df_sale_contract/wizard/df_sale_make_contract.py:53
+#, python-format
+msgid "Warning !"
+msgstr "Alerta !"
+
+#. module: df_sale_contract
+#: code:addons/df_sale_contract/wizard/df_sale_make_contract.py:54
+#, python-format
+msgid "You must specicate a contract type."
+msgstr "Debe especificar el tipo de contrato."
+
+#. module: df_sale_contract
+#: code:addons/df_sale_contract/df_sale_contract.py:88
+#, python-format
+msgid "You cannot process a sale offer if the contract reference is not in state 'active'."
+msgstr "No puede procesar una oferta de venta si el contrato asociado no se encuentra en estado 'activo'."

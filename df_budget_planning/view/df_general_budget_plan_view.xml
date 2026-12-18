@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+
+		<!-- Genral Budget Plan List -->
+		<record model="ir.ui.view" id="df_general_budget_plan_tree_view">
+			<field name="model">df.budget.plan</field>
+			<field name="name">df.general.budget.plan.tree.view</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="General Budget Plans" options='{"show_actions": true, "custom_actions": [{"model": "df.budget.plan", "method": "launch_action_import_plan", "args": [], "label": "Import plan"}]}' 
+					colors="grey:state in ('model','draft');blue:state == 'displayed'; green:state == 'approved';red:state == 'rejected'">
+					<field name="code" />
+					<field name="entity" />
+					<field name="year" />
+					<field name="currency" />
+					<field name="measuring_unit"/>
+					<field name="period"/>				
+					<field name="state" nolabel="1" />
+
+					<button name="budget_plan_model" string="Model" states="rejected"
+						icon="gtk-indent" colspan="1" groups="df_budget_planning.df_group_budget_planning_manager"/>
+
+					<button name="budget_plan_draft" string="Draft" states="model"
+						icon="STOCK_JUSTIFY_FILL" colspan="1" groups="df_budget_planning.df_group_budget_planning_manager"/>
+
+					<button name="budget_plan_displayed" string="Display"
+						states="draft" icon="gtk-yes" colspan="1" groups="df_budget_planning.df_group_budget_planning_manager"/>
+
+					<button name="budget_plan_approved" string="Approve" states="displayed"
+						icon="gtk-apply" colspan="1" groups="df_budget_planning.df_group_budget_planning_supervisor"/>
+
+					<button name="budget_plan_rejected" string="Reject" states="displayed"
+						icon="gtk-dialog-error" colspan="1" groups="df_budget_planning.df_group_budget_planning_supervisor"/>
+
+					<button type="object" name="budget_plan_readjust" string="Readjust"
+						states="approved" icon="gtk-properties" colspan="1" groups="df_budget_planning.df_group_budget_planning_manager"/>
+				</tree>
+			</field>
+		</record>
+
+		<!-- Form General Budget Plan -->
+		<record model="ir.ui.view" id="df_general_budget_plan_form_view">
+			<field name="model">df.budget.plan</field>
+			<field name="name">df.general.budget.plan.form.view</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="General Budget Plan">
+					<notebook colspan="6">
+						<page string="General Data">
+							<group colspan="6">
+								<field name="code" attrs="{'readonly':[('state','!=','model')]}" />
+								<field name="year" on_change="onchange_year_valid(year,context)"
+									attrs="{'readonly':[('state','!=','model')]}" />
+								<field name="state" invisible="1" />
+								<field name="domain_plans" invisible="1" />
+								<field name="currency" attrs="{'readonly':[('state','!=','model')]}"/>
+								<field name="measuring_unit" attrs="{'readonly':[('state','!=','model')]}"/>
+								<field name="period" attrs="{'readonly':[('state','!=','model')]}" />
+								<separator string="Concept" colspan="6" />
+								<field name="company_id" />								
+							</group>
+						</page>
+						<page string="Child Plans">
+							<field name="child_ids" widget="many2many" 
+								attrs="{'readonly':[('state','!=','draft')]}" context="{'form': 'plan'}"
+								colspan="6" nolabel="1" domain="[('id','in',eval(domain_plans))]" options='{"nocreate": true}'>
+								<tree string="Child Plans" colors="grey:state in ('model','draft');blue:state == 'displayed'; green:state == 'approved';red:state == 'rejected'">
+									<field name="code" />
+									<field name="entity" />
+									<field name="year" />
+									<field name="currency" />
+									<field name="measuring_unit"/>
+									<field name="period" />
+									<field name="tight" />
+									<field name="state" nolabel="1" />
+									<button name="budget_plan_model" string="Model" states="rejected"
+										icon="gtk-indent" colspan="1" groups="df_budget_planning.df_group_budget_planning_manager"/>
+									<button name="budget_plan_draft" string="Draft" states="model"
+										icon="STOCK_JUSTIFY_FILL" colspan="1" groups="df_budget_planning.df_group_budget_planning_manager"/>
+									<button name="budget_plan_displayed" string="Display"
+										states="draft" icon="gtk-yes" colspan="1" groups="df_budget_planning.df_group_budget_planning_manager"/>
+									<button name="budget_plan_approved" string="Approve" states="displayed"
+										icon="gtk-apply" colspan="1" groups="df_budget_planning.df_group_budget_planning_supervisor"/>
+									<button name="budget_plan_rejected" string="Reject" states="displayed"
+										icon="gtk-dialog-error" colspan="1" groups="df_budget_planning.df_group_budget_planning_supervisor"/>
+									<button type="object" name="budget_plan_readjust" string="Readjust"
+										states="approved" icon="gtk-properties" colspan="1" groups="df_budget_planning.df_group_budget_planning_manager"/>
+								</tree>
+							</field>
+							<group col="6" colspan="6">
+								<button type="object" name="general_bunched"
+									attrs="{'readonly':['|',('child_ids','=',None),('state','!=','draft')]}"
+									string="Bunch" icon="gtk-indent" groups="df_budget_planning.df_group_budget_planning_manager"/>
+								<group colspan="4"/>
+							</group>
+						</page>
+						<page string="Base Currency">
+							<field name="plan_indicator_ids" colspan="4" nolabel="1"
+								readonly="1">
+								<tree string="Indicators" editable="top" options='{"deletable": false, "addable": false}'
+									colors="blue:type == 'view';">
+									<field name="type" invisible="1" />
+									<field name="indicator_id" readonly="1" />
+									<field name="january" />
+									<field name="february" />
+									<field name="march" />
+									<field name="april" />
+									<field name="may" />
+									<field name="june" />
+									<field name="july" />
+									<field name="august" />
+									<field name="september" />
+									<field name="october" />
+									<field name="november" />
+									<field name="december" />
+									<field name="total_annual" />
+								</tree>
+								<form string="Indicator">
+									<field name="indicator_id" readonly="1" />
+									<field name="total_annual" />
+									<field name="january" />
+									<field name="february" />
+									<field name="march" />
+									<field name="april" />
+									<field name="may" />
+									<field name="june" />
+									<field name="july" />
+									<field name="august" />
+									<field name="september" />
+									<field name="october" />
+									<field name="november" />
+									<field name="december" />
+								</form>									
+							</field>
+						</page>
+						<page string="Historics">
+								<field name="historic_plan_ids" readonly="1" nolabel="1">
+									<tree string="Rejecteds">
+										<field name="datetime" />
+										<field name="user_id" />
+										<button type="action" name="%(df_budget_plan_restore_historic_rejected_wizard)d" 
+											string="Restore" icon="gtk-properties" colspan="1" groups="df_budget_planning.df_group_budget_planning_manager"/>
+									</tree>
+								</field>
+								<field name="historic_change_state_ids" readonly="1" nolabel="1">
+									<tree string="Changes of state">
+										<field name="state" />
+										<field name="datetime" />
+										<field name="user_id" />
+									</tree>
+								</field>
+						</page>
+						<page string="Notes">
+							<field name="description" nolabel="1" />
+						</page>
+					</notebook>
+
+					<!-- workflow plan -->
+					<newline />
+					<group colspan="8" col="8">
+						<field name="state" widget="statusbar" colspan="1" />
+						<button name="budget_plan_model" string="Model" states="rejected"
+							icon="gtk-indent" colspan="1" help="State: Model" groups="df_budget_planning.df_group_budget_planning_manager"/>
+						<button name="budget_plan_draft" string="Draft" states="model"
+							icon="STOCK_JUSTIFY_FILL" colspan="1" help="State: Draft" groups="df_budget_planning.df_group_budget_planning_manager"/>
+						<button name="budget_plan_displayed" string="Display"
+							states="draft" icon="gtk-yes" colspan="1" help="State: Displayed" groups="df_budget_planning.df_group_budget_planning_manager"/>
+						<button name="budget_plan_approved" string="Approve"
+							states="displayed" icon="gtk-apply" colspan="1" help="State: Approved" groups="df_budget_planning.df_group_budget_planning_supervisor"/>
+						<button name="budget_plan_rejected" string="Reject" states="displayed"
+							icon="gtk-dialog-error" colspan="1" help="State: Rejected" groups="df_budget_planning.df_group_budget_planning_supervisor"/>
+						<button type="object" name="budget_plan_readjust" string="Readjust"
+							states="approved" icon="gtk-properties" colspan="1" help="State: Model" groups="df_budget_planning.df_group_budget_planning_manager"/>
+					</group>
+				</form>
+			</field>
+		</record>
+
+		<record model="ir.ui.view" id="df_general_budget_plan_search_view">
+			<field name="model">df.budget.plan</field>
+			<field name="name">df.general.budget.plan.search.view</field>
+			<field name="type">search</field>
+			<field name="auto_refresh">1</field>
+			<field name="arch" type="xml">
+				<search string="General Budget Plans">
+					<group col="6" colspan="6">
+						<filter name="state_model" string="Model" domain="[('state','=','model')]"
+							help="Budget Plans in state: Model" icon="gtk-indent" />
+						<filter name="state_draft" string="Draft" domain="[('state','=','draft')]"
+							help="Budget Plans in state: Draft" icon="STOCK_JUSTIFY_FILL" />
+						<filter name="state_displayed" string="Displayed"
+							domain="[('state','=','displayed')]" help="Budget Plans in state: Displayed" icon="gtk-yes" />
+						<filter name="state_approved" string="Approved"
+							domain="[('state','=','approved')]" help="Budget Plans in state: Approved" icon="gtk-apply" />
+						<filter name="state_rejected" string="Rejected"
+							domain="[('state','=','rejected')]" help="Budget Plans in state: Rejected" icon="gtk-dialog-error" />
+						<separator orientation="vertical" />
+						<filter name="period_annual" string="Annual"
+							domain="[('period','=','annual')]" help="Budget Plans with period: Annual" icon="terp-go-year" />
+						<filter name="period_monthly" string="Monthly"
+							domain="[('period','=','monthly')]" help="Budget Plans with period: Monthly" icon="terp-go-month" />
+						<newline />
+						<field name="code" />
+						<field name="entity" />
+						<field name="year" />
+						<field name="currency" />
+						<field name="measuring_unit" />
+					</group>				
+					<newline />
+					<group expand="0" string="Group By...">
+						<filter string="State" name="state"
+							icon="terp-stock_effects-object-colorize" domain="[]"
+							context="{'group_by':'state'}" help="States of budget plan." />
+						<filter string="Year" name="year" icon="terp-go-year"
+							domain="[]" context="{'group_by':'year'}" help="Year of budget plan." />
+						<filter string="Concept" name="entity" icon="STOCK_DND"
+							domain="[]" context="{'group_by':'entity'}" help="Budget concept: Company, cost center or client / supplier that owns the budget." />
+						<filter string="Currency" name="currency" icon="terp-dolar"
+							domain="[]" context="{'group_by':'currency'}" help="Currency of budget plan." />
+					</group>
+				</search>
+			</field>
+		</record>
+
+		<record model="ir.actions.act_window" id="df_action_general_budget_plan_form">
+			<field name="res_model">df.budget.plan</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="context">{'form': 'general'}</field>
+			<field name="domain">[('level','=','general_budget_plan')]</field>
+			<field name="view_id" ref="df_general_budget_plan_tree_view" />
+			<field name="search_view_id" ref="df_general_budget_plan_search_view" />
+		</record>
+
+	</data>
+</openerp>

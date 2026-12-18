@@ -1,0 +1,47 @@
+<openerp>
+    <data>
+	<!--
+    =========================
+    Account inherit
+    =========================
+    -->
+		<!--  Form     -->
+		<record id="df_view_account_wizard_multi_chart_form_inherit" model="ir.ui.view">
+		    <field name="name">df.account.wizard.multi.chart.form.inherit</field>
+			<field name="model">wizard.multi.charts.accounts</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="account.view_wizard_multi_chart" />
+			<field name="arch" type="xml">
+				 <data>
+		            <xpath expr="//field[@name='bank_accounts_id']" position="replace">
+    		           <notebook colspan="4">
+                           <page string="Chart Account Description">
+                               <field colspan="4" name="note" nolabel="1"/>
+                           </page>
+                       </notebook>
+                    </xpath>
+                    <xpath expr="//field[@name='code_digits']" position="replace"/>
+                    <xpath expr="//field[@name='seq_journal']" position="replace"/>
+		            <xpath expr="//field[@name='chart_template_id']" position="after">
+                        <field name="dual_currency" attrs="{'invisible': True}"/>
+                    </xpath>
+                    <xpath expr="//field[@name='chart_template_id']" position="replace">
+                        <field name="chart_template_id" on_change="onchange_chart_template_id(chart_template_id,context)" widget="selection"/>
+		            </xpath>
+                    <xpath expr="//field[@name='chart_template_id']" position="before">
+                        <field name ="seq_journal"/>
+		            </xpath>
+		            <xpath expr="//field[@name='chart_template_id']" position="after">
+                        <field name ="has_account_move_all_control"/>
+                    </xpath>
+		            <xpath expr="//button[@string='Apply']" position="attributes">
+                        <attribute name="context">{'dual_currency': dual_currency}</attribute>
+                    </xpath>
+                    <xpath expr="//button[@string='Cancel']" position="attributes">
+                        <attribute name="icon">gtk-cancel</attribute>
+                    </xpath>
+	            </data>
+            </field>
+        </record>
+  	</data>
+</openerp>

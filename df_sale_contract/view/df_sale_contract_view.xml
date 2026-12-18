@@ -1,0 +1,102 @@
+<?xml version="1.0"?>
+<openerp>
+    <data>
+    
+    <record id="view_df_sale_create_order_form_inherit" model="ir.ui.view">
+			<field name="name">Sale Order</field>
+			<field name="model">sale.order</field>
+			<field name="inherit_id" ref="df_sale.view_df_sale_order_form_inherit"/>
+			<field name="arch" type="xml">
+				<field name="client_order_ref" position="before">
+					<field name="contract_type" on_change="onchange_contract_type(contract_type, partner_id, pricelist_id)" domain="[('supplement_amount','!=','reduction')]"  attrs="{'readonly': ['|','|',('state','!=','draft'),('pricelist_id','==',False),('partner_id','==',False)]}" />
+				</field>
+				<field name="client_order_ref" position="after">
+            		<field name="id" invisible="1" />
+            		<field name="contract_state" invisible="1"/>
+            		<field name="contract_id" on_change="onchange_contract_id(contract_id, contract_type, partner_id, pricelist_id)" domain="[('state','=','active'),('sales','=',True),('partner_id','=',partner_id),('pricelist_id','=',pricelist_id),('supplement_amount','!=','reduction')]" attrs="{'readonly': ['|','|',('state','!=','draft'),('pricelist_id','==',False),('partner_id','==',False)]}"  context="{'csales': True, 'type': contract_type }" options='{"nocreate":true}'/>
+            	</field>
+            	
+            	<button name="order_done" position="attributes">
+					<attribute name="attrs">{'invisible': [('state','!=','draft')],'readonly': ['|',('contract_id','=',False),('contract_id','!=',False),('contract_state','!=','active')]}</attribute>
+					<attribute name="states">replace</attribute>
+					<attribute name="type">object</attribute>
+				</button>
+            	
+         		<button name="cancel" position="before" >						
+					<button name="action_make_contract" type="object" context="{'order_id': id, 'pricelist_id': pricelist_id }" attrs="{'invisible': ['|','|',('contract_converted', '!=', False),('contract_id','!=',False),('state','!=','draft')]}" string="Create Proform" icon="gtk-convert" help="Create new Contract group by different customers of lines."/>
+					<field name="contract_converted" invisible="True"/>
+				</button>
+				
+	         </field>
+		</record>
+    
+		<record id="df_sale_contract_invoice_form" model="ir.ui.view">
+			<field name="name">df.sale.invoice.form</field>
+			<field name="inherit_id" ref="df_invoice_contract.df_invoice_contract_form" />
+			<field name="model">account.invoice</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<field name="contract_id" position="attributes" >
+				 	<attribute name="attrs">{'readonly':['|','|',('state','!=','draft'),('sale_order_id','!=',''),('partner_id','==',False)]}</attribute>
+				</field>
+			</field>
+		</record>
+		
+		<record id="view_df_sale_offer_tree_inherit" model="ir.ui.view">
+            <field name="name">df.sale.contract.tree</field>
+            <field name="model">sale.order</field>
+            <field name="type">tree</field>
+            <field name="priority">1</field>
+            <field name="inherit_id" ref="df_sale.view_df_sale_offer_tree"/>
+            <field name="arch" type="xml">
+            	<button name="cancel" position="after">
+            		<field name="contract_id" invisible="1"/>
+            		<field name="contract_state" invisible="1"/>
+            		<field name="pricelist_id" invisible="1"/>
+            		<field name="contract_converted" invisible="1"/>
+            		<button name="action_make_contract" type="object" context="{'order_id': id, 'pricelist_id': pricelist_id }" attrs="{'invisible': ['|','|',('state','!=','draft'),('contract_id','!=',False),('contract_converted', '!=', False)]}" string="Create Proform" icon="gtk-convert"/>
+            	
+            	</button>
+            	<button name="order_done" position="attributes">
+					<attribute name="attrs">{'invisible': ['|','|',('state','!=','draft'),('contract_id','=',False),'&amp;',('contract_id','!=',False),('contract_state','!=','active')]}</attribute>
+					<attribute name="states">replace</attribute>
+					<attribute name="type">object</attribute>
+				</button>
+    		</field>
+		</record>
+		
+		<record id="df_sale_contract_form" model="ir.ui.view">
+            <field name="name">df_contract_sale_form12</field>
+            <field name="model">df.contract</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="df_contract.view_contract_proform_form" />
+            <field name="arch" type="xml">
+				<page string="Information" position="after">
+                    <page string="Sales" attrs="{'invisible':['|',('purchases','=',True),('state','not in',['active','done'])]}">
+                        <field colspan="4" name="sale_ids" nolabel="1" readonly="1">
+                        	<tree string="Sales Orders" colors="grey:state=='cancel';blue:state in ('waiting_date','manual');red:state in ('invoice_except','shipping_except')">
+			                    <field name="name" string="Reference"/>
+			                    <field name="date_order"/>
+			                    <field name="partner_id"/>
+			                    <field name="company_id" groups="base.group_multi_company" widget="selection"/>
+			                    <field name="origin"/>
+			                    <field name="picked_rate" widget="progressbar"/>
+			                    <field name="invoiced_rate" widget="progressbar"/>
+			                    <field name="amount_untaxed" sum="Total Tax Excluded"/>
+			                    <field name="amount_total" sum="Total Tax Included"/>
+			                    <field name="state" string="State"/>
+                			</tree>
+						</field>
+                    </page>
+            	</page>
+            </field>
+    	</record>
+	<!--<act_window 
+	         
+	        id="act_df_sale_contract_opened" 
+	        name="Sales" 
+	        res_model="sale.order" 
+	        src_model="df.contract"/>-->
+	        	
+	</data>
+</openerp>

@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+           
+		<!-- Cash Tree -->
+        <record id="df_cash_tree_view" model="ir.ui.view">
+            <field name="name">cash.tree</field>
+            <field name="model">res.currency</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+		        <tree string="Cash details">
+                    <field name="name" />
+                    <field name="company_id" 
+                    	groups="base.group_multi_company" />
+                    <field name="active" />
+                </tree>
+            </field>
+        </record>
+        <!-- End Cash Tree -->
+        
+        <!-- Cash Form -->
+        <record id="df_cash_form_view" model="ir.ui.view">
+            <field name="name">cash.form</field>
+            <field name="model">res.currency</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Cash detail" >
+                    <group colspan="4" col="6">
+                        <field name="name" />
+                        <field name="company_id" 
+                        	groups="base.group_multi_company" readonly="1"/>
+                        <field name="active" />
+                    </group>
+                    <separator string="Bills's Denominations" colspan="2" />
+                    <separator string="Coins's Denominations" colspan="2" />
+                    <field name="currency_bills_dtls_ids" nolabel="1" 
+                    	colspan="2">
+                        <tree editable="bottom">
+                            <field name="cash_type" invisible="1"/>
+                            <field name="denomination" nolabel="1"/>
+                        </tree>
+                    </field>
+                    <field name="currency_coins_dtls_ids" nolabel="1" 
+                    	colspan="2">
+                        <tree editable="bottom">
+                            <field name="cash_type" invisible="1"/>
+                            <field name="denomination" nolabel="1"/>
+                        </tree>
+                    </field>
+               </form>
+            </field>
+        </record>
+		<!-- End Cash Form -->
+		<!--Cash Search -->
+		<record id="df_cash_search_view" model="ir.ui.view">
+            <field name="name">cash.form.search</field>
+            <field name="model">res.currency</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Search: Currencys">
+                    <group>                        
+                        <filter string="Active"  domain="[('active','=',True)]" icon="terp-dolar"/>
+                        <filter string="Inactive"  domain="[('active','=',False)]" icon="terp-dolar"/>
+                        <separator orientation="vertical"/>
+                        <field name="name"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        <!-- End Cash Search -->
+		<!-- Cash Actions -->
+		<record id="df_action_cash" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">res.currency</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+		</record>
+
+        <record id="df_action_cash_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_cash_tree_view"/>
+            <field name="act_window_id" ref="df_action_cash"/>
+        </record>
+        <record id="df_action_cash_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="df_cash_form_view"/>
+            <field name="act_window_id" ref="df_action_cash"/>
+        </record>
+        <!-- End Cash Actions -->
+		
+		<!-- Cash Menu -->
+		<menuitem id="df_cash_item_menu" 
+			name="Cash details"
+			parent="df_cash_configuration_group_menu" 
+			action="df_action_cash" 
+			sequence="1" />
+		<!-- End Cash Menu -->
+		
+		<!-- Diet Concepts Tree -->
+		<!-- <record id="df_concept_tree_view" model="ir.ui.view">
+			<field name="name">concept.tree</field>
+			<field name="model">df.concept</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Concepts" editable="bottom">
+					<field name="company_id" 
+						groups="base.group_multi_company" />
+					<field name="indicator_id" on_change="onchange_desc(indicator_id)"/>	
+					<field name="description" />
+				</tree>
+			</field>
+		</record> -->
+		<!-- End Diet Concepts Tree -->
+
+		<!-- Diet Concepts Form -->
+		<!-- <record id="df_concept_form_view" model="ir.ui.view">
+			<field name="name">concept.form</field>
+			<field name="model">df.concept</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Concept">
+					<field name="company_id" 
+						groups="base.group_multi_company" />
+					<field name="indicator_id" />
+					<field name="description" />
+				</form>
+			</field>
+		</record> -->
+		<!-- End Diet Concepts Form -->
+		<!--Diet Concepts Search -->
+        <!-- <record id="df_concept_search_view" model="ir.ui.view">
+            <field name="name">concept.search</field>
+            <field name="model">df.concept</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Search: Concepts">
+                    <field name="description"/>
+                </search>
+            </field>
+        </record> -->
+        <!-- End Diet Concepts Search -->
+
+		<!-- Diet Concepts Action -->
+		<!-- <record id="df_action_concept_tree" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.concept</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree</field>
+		</record> -->
+		<!-- End Diet Concepts Action -->
+
+		<!-- Diet Concepts Menu -->
+		<!-- <menuitem id="df_concept_item_menu" name="Concepts"
+			parent="df_cash_configuration_group_menu" 
+			action="df_action_concept_tree"
+			sequence="2" /> -->
+		<!-- End Diet Concepts Menu -->
+		
+		
+	</data>
+</openerp>

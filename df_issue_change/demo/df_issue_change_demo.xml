@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<openerp>
+    <data noupdate="1">
+    
+        <record id="change_1" model="df.issue.change.change">
+            <field name="name">Cambio</field>
+            <field name="type">improvement</field>
+            <field name="clasification">standard</field>
+            <field name="causes">Necesita un nuevo reporte</field>
+            <field name="state">acepted</field>
+            <field name="estimated_time">10</field>
+            <field name="issue_change_id" ref="issue_change_1"/>
+            <field name="creation_date" eval="time.strftime('%Y-%m-09 09:07:06')"/>
+        </record>
+    
+       <record id="issue_change_1" model="df.issue.change">
+            <field name="name">Solicitud de Cambio</field>
+            <field name="description">Cambio en producto Versat</field>
+            <field name="creation_date" eval="time.strftime('%Y-%m-09 09:05:06')"/>
+            <field name="partner_id" ref="df_issue.support_partner"/>
+            <field name="state">registered</field>
+       </record>
+        
+       <record id="change_1" model="df.issue.evaluate.change">
+            <field name="name">Clasificación de incidente de cambio</field>
+            <field name="issue_change_id" ref="issue_change_1"/>
+        </record>
+        
+       </data>
+</openerp>

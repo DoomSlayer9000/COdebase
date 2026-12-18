@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="df_view_account_period_close" model="ir.ui.view">
+            <field name="name">df.account.period.close.form</field>
+            <field name="model">account.period.close</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="account.view_account_period_close" />
+            <field name="arch" type="xml">
+                <xpath expr="//group[1]" position="attributes">
+                    <attribute name="col">2</attribute>
+                </xpath>
+                <xpath expr="//field[@name='sure']" position="attributes">
+                    <attribute name="attrs">{'invisible': ['|',('view_moves','=',True),('subsys_flag','=',True)]}</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='sure']" position="after">
+                    <field name="sure2" attrs="{'invisible': [('view_moves','=',False)]}"/>
+                    <field name="sure3" attrs="{'invisible': [('subsys_flag','=',False)]}"/>
+
+                     <field name="view_moves" attrs="{'invisible': True}"/>
+                    <separator string="Moves to user approve" colspan="2" attrs="{'invisible': [('view_moves','=',False)]}"/>
+                    <field name="account_moves" colspan="4" nolabel="1" readonly="1" attrs="{'invisible': [('view_moves','=',False)]}">
+                        <tree string="Moves to user approve">
+                            <field name="name"/>
+                            <field name="ref"/>
+                            <field name="date"/>
+                            <field name="partner_id"/>
+                            <field name="company_id"/>
+                            <field name="balance"/>
+                        </tree>
+                    </field>
+                    <field name="subsys_flag" attrs="{'invisible': True}"/>
+                    <separator string="List of Subsystem State" colspan="2" attrs="{'invisible': [('subsys_flag','=',False)]}"/>
+                    <field name="subsystems" colspan="4" nolabel="1" readonly="1" attrs="{'invisible': [('subsys_flag','=',False)]}">
+                        <tree string="Subsystems List">
+                            <field name="name"/>
+                            <field name="period"/>
+                            <field name="state1"/>
+                            <field name="problems_message"/>
+                        </tree>
+                    </field>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="df_view_subsystem" model="ir.ui.view">
+            <field name="name">df.subsystem.form</field>
+            <field name="model">df.subsystem</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <group col="4" colspan="2">
+                    <field name="name"/>
+                    <field name="period"/>
+
+                    <field name="state1"/>
+                    <field name="problems_message"/>
+                </group>
+            </field>
+        </record>
+
+    </data>
+</openerp>

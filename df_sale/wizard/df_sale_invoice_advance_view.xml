@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<record id="view_sale_advance_payment_inv" model="ir.ui.view">
+			<field name="name">Advance Invoice</field>
+			<field name="model">df.sale.advance.payment.inv</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Advance Invoice">
+					<field name="order_lines" nolabel="1" colspan="4">
+						<tree string="Order lines" editable="top" options='{"addable": null, "sidebar": false}'>
+							<field name="product_id" string="Product" />
+							<field name="product_uom_qty" string="Qty(UoM)" />
+							<field name="product_uom" string="UM" />
+							<field groups="product.group_uos" name="product_uos_qty" string="Qty(UoS)" invisible="1"/>
+							<field groups="product.group_uos" name="product_uos" string="UoS" invisible="1"/>
+							<field name="price_unit" />
+							<field name="discount" />
+							<field name="price_subtotal" />
+						</tree>
+					</field>
+					<newline />
+					<label string="" colspan="3" />
+					<button name="compute_advance_lines" string="Compute" type="object"
+						icon="gtk-execute" />
+					<separator string="" colspan="4" />
+					<label string="" colspan="2" />
+					<button special="cancel" string="Cancel" icon="gtk-cancel" />
+					<button name="create_invoices" string="Create Invoice" type="object"
+						icon="gtk-go-forward" />
+				</form>
+			</field>
+		</record>
+
+		<record id="action_view_sale_advance_payment_inv" model="ir.actions.act_window">
+			<field name="name">Advance Invoice</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.sale.advance.payment.inv</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="target">new</field>
+		</record>
+
+
+	</data>
+</openerp>

@@ -1,0 +1,512 @@
+﻿# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_contract_purchases
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-20120815-233509\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2013-01-10 21:15+0000\n"
+"PO-Revision-Date: 2013-01-10 21:15+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: df_contract_purchases
+#: view:df.contract.purchases.order2proform:0
+#: view:purchase.order:0
+msgid "Create Proform"
+msgstr "Crear Proforma"
+
+#. module: df_contract_purchases
+#: sql_constraint:purchase.order:0
+msgid "Order Reference must be unique per Company!"
+msgstr "¡La referencia de la compra debe ser única por compañía!"
+
+#. module: df_contract_purchases
+#: model:ir.model,name:df_contract_purchases.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr "Línea pedido de compra"
+
+#. module: df_contract_purchases
+#: model:ir.model,name:df_contract_purchases.model_df_contract_purchases_order2proform
+msgid "Make contract from purchase order"
+msgstr "Crear contrato desde la orden de compra."
+
+#. module: df_contract_purchases
+#: selection:df.contract.purchases.order2proform,type:0
+msgid "Frame Contract"
+msgstr "Contrato Marco"
+
+#. module: df_contract_purchases
+#: field:df.contract.purchases.order2proform,parent_id:0
+msgid "Parent Contract"
+msgstr "Contrato Padre"
+
+#. module: df_contract_purchases
+#: field:df.contract.purchase.contract.memory,location_id:0
+msgid "Destination"
+msgstr "Destino"
+
+#. module: df_contract_purchases
+#: field:df.contract.purchases.order2proform,supplement_validity:0
+msgid "Update Parent Validity Date"
+msgstr "Actualizar la fecha de validez del padre"
+
+#. module: df_contract_purchases
+#: help:df.contract.purchase.contract.memory,lines_ids:0
+msgid "Update the selected quantity of the detail lines that you will include in the offer and delete the other ones"
+msgstr "Actualice la cantidad seleccionada de las líneas de detalle que incluirá en la oferta y elimine las que no incluirá."
+
+#. module: df_contract_purchases
+#: field:df.contract.purchase.detail.line.memory,amount_selected:0
+msgid "Amount Selected"
+msgstr "Importe seleccionado"
+
+#. module: df_contract_purchases
+#: selection:df.contract.purchases.order2proform,supplement_amount:0
+msgid "Reduction"
+msgstr "Reducción"
+
+#. module: df_contract_purchases
+#: field:purchase.order,contract_id:0
+msgid "Contract Reference"
+msgstr "Referencia del Contrato"
+
+#. module: df_contract_purchases
+#: field:df.contract.detail_line,purchase_order_lines_ids:0
+msgid "Purchase Offer Detail Lines"
+msgstr "Líneas de detalle de oferta de compra."
+
+#. module: df_contract_purchases
+#: code:addons/df_contract_purchases/wizard/df_contract_make_purchase_offer.py:152
+#, python-format
+msgid "Created offer from contract '%s', go to the purchase offer menu to manage it"
+msgstr "Oferta creada desde el contrato '%s', navegue por el menú de ofertas de compras para modificarla."
+
+#. module: df_contract_purchases
+#: field:df.contract.purchases.order2proform,validity_date:0
+msgid "Initial End Date"
+msgstr "Fecha Termino"
+
+#. module: df_contract_purchases
+#: field:df.contract.purchases.order2proform,supplement_amount:0
+msgid "Supplement Contract Amount"
+msgstr "Tipo de Suplemento"
+
+#. module: df_contract_purchases
+#: field:df.contract.purchase.detail.line.memory,line_product:0
+msgid "Product"
+msgstr "Producto"
+
+#. module: df_contract_purchases
+#: code:addons/df_contract_purchases/df_contract_purchases.py:19
+#: code:addons/df_contract_purchases/df_contract_purchases.py:21
+#, python-format
+msgid "Error !"
+msgstr "Error !"
+
+#. module: df_contract_purchases
+#: code:addons/df_contract_purchases/df_contract_purchases.py:21
+#, python-format
+msgid "You cannot confirm a purchase order without Contract Reference."
+msgstr "No puede confirmar la orden de compra sin una referencia del contrato."
+
+#. module: df_contract_purchases
+#: field:df.contract.purchase.detail.line.memory,amount:0
+msgid "Current Amount"
+msgstr "Importe actual"
+
+#. module: df_contract_purchases
+#: model:ir.model,name:df_contract_purchases.model_df_contract_detail_line
+#: model:ir.model,name:df_contract_purchases.model_df_contract_purchase_detail_line_memory
+msgid "Detail lines of the proform and contract"
+msgstr "Líneas de detalle de la proforma y del contrato"
+
+#. module: df_contract_purchases
+#: constraint:df.contract.detail_line:0
+msgid "The description of detail lines in Frame Contracts must be unique!"
+msgstr "La descripción en las líneas de detalle en un contrato marco tiene que ser unica!"
+
+#. module: df_contract_purchases
+#: selection:df.contract.purchases.order2proform,type:0
+msgid "Supplement"
+msgstr "Suplemento"
+
+#. module: df_contract_purchases
+#: field:df.contract.purchase.detail.line.memory,quantity:0
+msgid "Quantity Available"
+msgstr "Cantidad disponible"
+
+#. module: df_contract_purchases
+#: field:purchase.order.line,contract_line_id:0
+msgid "Contract Detail Line"
+msgstr "Línea de detalle del contrato"
+
+#. module: df_contract_purchases
+#: code:addons/df_contract_purchases/wizard/df_contract_purchases_order_to_proform.py:200
+#, python-format
+msgid "Created Proform of Contract from Offer %s, go to the Procurement menu to manage it"
+msgstr "Creada la Proforma del contrato desde la oferta %s, navegue al menú Contratación para modificarla."
+
+#. module: df_contract_purchases
+#: selection:df.contract.purchases.order2proform,supplement_amount:0
+msgid "Execution"
+msgstr "Ejecución"
+
+#. module: df_contract_purchases
+#: field:df.contract,purchase_offers_ids:0
+msgid "Purchase Offers"
+msgstr "Ofertas de compra"
+
+#. module: df_contract_purchases
+#: field:purchase.order,convert:0
+msgid "Convert"
+msgstr "Convertir"
+
+#. module: df_contract_purchases
+#: field:df.contract.purchase.detail.line.memory,contract_line_id:0
+msgid "Contract Line Id"
+msgstr "Id de línea del contrato"
+
+#. module: df_contract_purchases
+#: field:df.contract.purchase.detail.line.memory,name:0
+msgid "Name"
+msgstr "Nombre"
+
+#. module: df_contract_purchases
+#: selection:df.contract.purchases.order2proform,supplement_amount:0
+msgid "Extension"
+msgstr "Extensión"
+
+#. module: df_contract_purchases
+#: view:df.contract.purchase.contract.memory:0
+msgid "Reset Detail Lines"
+msgstr "Recargar líneas de detalle"
+
+#. module: df_contract_purchases
+#: code:addons/df_contract_purchases/wizard/df_contract_make_purchase_offer.py:142
+#, python-format
+msgid "You hasn't yet select offer lines"
+msgstr "Usted no ha seleccionado líneas de oferta aún."
+
+#. module: df_contract_purchases
+#: view:df.contract.purchases.order2proform:0
+#: model:ir.actions.act_window,name:df_contract_purchases.action_df_contract_purchases_order2proform
+msgid "Create a Proform"
+msgstr "Crear documento de Contratación"
+
+#. module: df_contract_purchases
+#: help:df.contract.purchases.order2proform,type:0
+msgid "Type is used to separate diferent types of contract"
+msgstr "El tipo es usado para diferenciar diferentes tipos de contrato."
+
+#. module: df_contract_purchases
+#: selection:df.contract.purchases.order2proform,type:0
+#: model:ir.model,name:df_contract_purchases.model_df_contract
+msgid "Contract"
+msgstr "Contrato"
+
+#. module: df_contract_purchases
+#: code:addons/df_contract_purchases/wizard/df_purchase_make_contract.py:284
+#: code:addons/df_contract_purchases/wizard/df_purchase_make_contract.py:507
+#, python-format
+msgid "Adjust your product quantities, the total amount could not be more than %s."
+msgstr "Ajuste las cantidades del producto, el importe total no puede ser mayor que %s."
+
+#. module: df_contract_purchases
+#: field:df.contract.purchases.order2proform,type:0
+msgid "Contract Type"
+msgstr "Tipo de Contrato"
+
+#. module: df_contract_purchases
+#: view:df.contract:0
+#: view:df.contract.purchase.contract.memory:0
+msgid "Create Offer"
+msgstr "Crear Oferta"
+
+#. module: df_contract_purchases
+#: field:df.contract.purchase.contract.memory,lines_ids:0
+msgid "Detail lines"
+msgstr "Líneas de detalle"
+
+#. module: df_contract_purchases
+#: code:addons/df_contract_purchases/wizard/df_contract_make_purchase_offer.py:142
+#: code:addons/df_contract_purchases/wizard/df_contract_make_purchase_offer.py:199
+#, python-format
+msgid "Error"
+msgstr "Error"
+
+#. module: df_contract_purchases
+#: model:ir.model,name:df_contract_purchases.model_purchase_order
+msgid "Purchase Order"
+msgstr "Pedido de compra"
+
+#. module: df_contract_purchases
+#: code:addons/df_contract_purchases/wizard/df_contract_make_purchase_offer.py:204
+#: view:df.contract.purchase.contract.memory:0
+#, python-format
+msgid "Create Offer from Contract"
+msgstr "Crear una oferta desde el contrato"
+
+#. module: df_contract_purchases
+#: field:df.contract,current_currency_amount_EUR:0
+#: field:df.contract,initial_currency_amount_EUR:0
+#: field:df.contract,pending_currency_amount_EUR:0
+msgid "EUR"
+msgstr "EURO"
+
+#. module: df_contract_purchases
+#: constraint:df.contract:0
+msgid "The contract number or the combination of number and serie must be unique!"
+msgstr "El número del contrato o la combinación del número y la serie tienen que ser únicos!"
+
+#. module: df_contract_purchases
+#: view:df.contract.purchases.order2proform:0
+#: view:purchase.order:0
+msgid "Create Proform"
+msgstr "Crear Proforma"
+
+#. module: df_contract_purchases
+#: code:addons/df_contract_purchases/df_contract_purchases.py:26
+#, python-format
+msgid "Purchase order '%s' is confirmed."
+msgstr "Orden de compra '%s' está confirmada."
+
+#. module: df_contract_purchases
+#: model:ir.model,name:df_contract_purchases.model_df_contract_purchase_contract_memory
+msgid "df.contract.purchase.contract.memory"
+msgstr "df.contract.purchase.contract.memory"
+
+#. module: df_contract_purchases
+#: field:df.contract.purchase.detail.line.memory,line_id:0
+msgid "contract"
+msgstr "contrato"
+
+#. module: df_contract_purchases
+#: code:addons/df_contract_purchases/wizard/df_contract_make_purchase_offer.py:199
+#, python-format
+msgid "There is not available detail lines with products for create an offer or you already created offers with all the products of the contract detail lines"
+msgstr "No existen lineas de detalle con productos disponibles o usted ya creo ofertas con todos los productos de las líneas de detalle del contrato."
+
+#. module: df_contract_purchases
+#: field:df.contract.purchase.detail.line.memory,currency_id:0
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: df_contract_purchases
+#: field:df.contract.purchase.contract.memory,contract_id:0
+msgid "Contract Id"
+msgstr "Id del contrato"
+
+#. module: df_contract_purchases
+#: view:df.contract.purchase.contract.memory:0
+msgid "Envio - Entrega"
+msgstr "Envío - Entrega"
+
+#. module: df_contract_purchases
+#: view:df.contract.purchases.order2proform:0
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: df_contract_purchases
+#: code:addons/df_contract_purchases/df_contract_purchases.py:19
+#, python-format
+msgid "You cannot confirm a purchase order without any lines."
+msgstr "Usted no puede confirmar la order de compra sin líneas de detalle."
+
+#. module: df_contract_purchases
+#: field:df.contract.purchases.order2proform,filing_date:0
+msgid "Start Date"
+msgstr "Fecha Inicio"
+
+#. module: df_contract_purchases
+#: field:df.contract.purchase.detail.line.memory,quantity_selected:0
+msgid "Quantity Selected"
+msgstr "Cantidad seleccionada"
+
+#. module: df_contract_purchases
+#: field:df.contract.purchase.detail.line.memory,price:0
+msgid "Price"
+msgstr "Precio"
+
+#. module: df_contract_purchases
+#: field:df.contract.purchase.detail.line.memory,line_product:0
+#: field:df.purchase.make.contract.relation.line,product_id:0
+#: field:df.purchase.make.contract.relation.line,product_name:0
+#: field:df.purchase.make.contract.relation.line.order,product_id:0
+#: field:df.purchase.make.contract.relation.line.order,product_name:0
+msgid "Product"
+msgstr "Producto"
+
+#. module: df_contract_purchases
+#: field:df.contract.purchase.detail.line.memory,price:0
+#: field:df.purchase.make.contract.relation.line,product_price:0
+#: field:df.purchase.make.contract.relation.line.order,product_price:0
+msgid "Price"
+msgstr "Precio"
+
+#. module: df_contract_purchases
+#: field:df.contract.purchase.detail.line.memory,quantity:0
+#: field:df.purchase.make.contract.relation.line,contract_line_quantity:0
+msgid "Quantity Available"
+msgstr "Cantidad Disponible"
+
+#. module: df_contract_purchases
+#: field:df.purchase.make.contract.relation.line,contract_line_amount:0
+#: field:df.purchase.make.contract.relation.line.order,line_amount:0
+msgid "Amount"
+msgstr "Monto"
+
+#. module: df_contract_purchases
+#: field:df.purchase.make.contract.relation.line,amount_total:0
+msgid "Total Amount Selected"
+msgstr "Monto Total Seleccionado"
+
+#. module: df_contract_purchases
+#: field:df.purchase.make.contract.relation.line,dif_line_amount:0
+msgid "Diference Amount"
+msgstr "Monto de diferencia"
+
+#. module: df_contract_purchases
+#: field:df.purchase.make.contract.relation.line,status_message:0
+msgid "Status Message"
+msgstr "Mensaje"
+
+#. module: df_contract_purchases
+#: field:df.purchase.make.contract.relation.line.order,alert_message:0
+msgid "Alert Message"
+msgstr "Mensaje de Alerta"
+
+#. module: df_contract_purchases
+#: field:df.contract.purchase.detail.line.memory,quantity_selected:0
+#: field:df.purchase.make.contract.relation.line.order,purchase_line_quantity:0
+msgid "Quantity Selected"
+msgstr "Cantidad Seleccionada"
+
+#. module: df_contract_purchases
+#: field:df.purchase.make.contract.relation.line.order,line_quantity:0
+msgid "Quantity"
+msgstr "Cantidad"
+
+#. module: df_contract_purchases
+#: field:df.contract.purchase.detail.line.memory,amount_selected:0
+#: field:df.purchase.make.contract.relation.line.order,purchase_line_amount:0
+msgid "Amount Selected"
+msgstr "Monto seleccionado"
+
+#. module: df_contract_purchases
+#: view:df.purchase.make.contract.relation:0
+msgid "Contract Detail lines"
+msgstr "Líneas de detalle del Contrato"
+
+#. module: df_contract_purchases
+#: view:df.purchase.make.contract.relation:0
+msgid "Purchase Detail lines"
+msgstr "Líneas de detalle de la Oferta"
+
+#. module: df_contract_purchases
+#: code:addons/df_contract_purchases/wizard/df_purchase_make_contract.py:97
+#, python-format
+msgid "Validate detail lines"
+msgstr "Validar líneas de detalle"
+
+#. module: df_contract_purchases
+#: code:addons/df_contract_purchases/wizard/df_purchase_make_contract.py:257
+#: code:addons/df_contract_purchases/wizard/df_purchase_make_contract.py:473
+#, python-format
+msgid "Adjust your product quantities line. Your product quantities line could not be smaller than 0."
+msgstr "Ajuste las cantidades del producto de la línea. La cantidad del producto de la línea no puede ser menor que 0."
+
+
+#. module: df_contract_purchases
+#: code:addons/df_contract_purchases/wizard/df_purchase_make_contract:260
+#: code:addons/df_contract_purchases/wizard/df_purchase_make_contract:476
+#, python-format
+msgid "Adjust your product quantities line or delete this line. Your product quantities line could not be 0."
+msgstr "Ajuste las cantidades del producto de la línea o elimine la línea. La cantidad del producto de la línea no puede ser 0."
+
+
+#. module: df_contract_purchases
+#: code:addons/df_contract_purchases/wizard/df_purchase_make_contract.py:283
+#: code:addons/df_contract_purchases/wizard/df_purchase_make_contract.py:489
+#, python-format
+msgid "Adjust your product quantities, it could not be smaller than 0 in any of the product lines."
+msgstr "Ajuste las cantidades del producto, estas no pueden ser menor que 0 en ninguna de las líneas del producto."
+
+#. module: df_contract_purchases
+#: code:addons/df_contract_purchases/wizard/df_purchase_make_contract.py:284
+#: code:addons/df_contract_purchases/wizard/df_purchase_make_contract.py:507
+#, python-format
+msgid "Adjust your product quantities, the total amount could not be more than %s."
+msgstr "Ajuste las cantidades del producto, el importe total no puede ser mayor que %s."
+
+#. module: df_contract_purchases
+#: code:addons/df_contract_purchases/wizard/df_purchase_make_contract.py:286
+#: code:addons/df_contract_purchases/wizard/df_purchase_make_contract.py:492
+#, python-format
+msgid "Adjust your product quantities, it could not be 0 in any of the product lines."
+msgstr "Ajuste las cantidades del producto, estas no pueden ser 0 en ninguna de las líneas del producto."
+
+#. module: df_contract_purchases
+#: code:addons/df_contract_purchases/wizard/df_purchase_make_contract.py:293
+#, python-format
+msgid "Must delete this product into the offer lines, it does not exist in contract lines."
+msgstr "Debe eliminar el producto de las líneas de la oferta, el producto no existe en las líneas del contrato."
+
+#. module: df_contract_purchases
+#: code:addons/df_contract_purchases/wizard/df_purchase_make_contract.py:181
+#: code:addons/df_contract_purchases/wizard/df_purchase_make_contract.py:275
+#, python-format
+msgid "Accepted"
+msgstr "Aceptado"
+
+#. module: df_contract_purchases
+#: view:df.purchase.make.contract:0
+#: view:df.purchase.make.contract.relation:0
+msgid "Apply"
+msgstr "Aplicar"
+
+#. module: df_contract_purchases
+#: view:df.purchase.make.contract.relation:0
+msgid "Compute"
+msgstr "Calcular"
+
+#. module: df_contract_purchases
+#: view:df.purchase.make.contract:0
+#: view:df.purchase.make.contract.relation:0
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: df_contract_purchases
+#: code:addons/df_contract_purchases/df_contract_purchase.py:50
+#, python-format
+msgid "You cannot process a Purchase Order without contract reference."
+msgstr "No puede convertir a Pedido de Compra sin la Referencia del Contrato asociada."
+
+#. module: account
+#: code:addons\account\account_invoice.py:364
+#, python-format
+msgid "Invoice '%s' is waiting for validation."
+msgstr "La factura '%s' está esperando para validación."
+
+#. module: df_contract_purchases
+#: field:df.contract.purchase.detail.line.memory,contract_line_id:0
+#: field:df.purchase.make.contract.relation.line,contract_line_id:0
+msgid "Contract Line Id"
+msgstr "Id de línea del contrato"
+
+
+#. module: df_contract_purchases
+#: field:df.purchase.make.contract.relation,contract_lines_ids:0
+msgid "Contract_Detail lines"
+msgstr "Líne de Detalle del Contrato"
+
+#. module: df_contract_purchases
+#: code:addons/df_contract_purchases/df_contract_purchase.py:77
+#, python-format
+msgid "You cannot process a Purchase Order if the contract reference is not in state 'active'."
+msgstr "No puede procesar un Pedido de Compra si el Contrato de Referencia no está en estado 'activo'."

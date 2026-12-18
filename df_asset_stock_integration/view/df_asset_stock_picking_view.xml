@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+        <!--
+            Asset Category
+        -->
+        <record model="ir.ui.view" id="view_asset_stock_category_form">
+            <field name="name">df.asset.stock.category.form</field>
+            <field name="model">account.asset.category</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="df_asset.view_account_asset_category_form" />
+<!--             <field name="priority">2</field> -->
+            <field name="arch" type="xml">
+                <data>
+                    <!--<field name="internal_type" position="after">-->
+                        <!--<field name="stockable"/>-->
+                    <!--</field>-->
+                    <page string="Depreciation" position="after"> <!--attrs="{'invisible':[('internal_type','in',(False,'view'))]}"-->
+                        <page string="Products board">  <!--attrs="{'invisible':[('internal_type','in',(False,'view'))]}"-->
+                            <field name="product_ids" nolabel="1">
+                                <tree>
+                                    <field name="store_warehouse_id"/>
+                                    <field name="default_code"/>
+                                    <field name="name"/>
+                                    <field name="uom_id" string="UoM"/>
+                                    <field name="type"/>
+                                    <field name="categ_id"/>
+                                    <field name="qty_available"/>
+                                    <field name="lst_price"/>
+                                    <field name="standard_price"/>
+                                    <field name="state"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </page>
+                </data>
+            </field>
+        </record>
+
+	</data>
+</openerp>

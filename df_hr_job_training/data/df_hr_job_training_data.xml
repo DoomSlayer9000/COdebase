@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data noupdate="1">  
+	    
+	    <!--  
+        =================================
+        Job training groups
+        =================================
+        -->
+	    <record id="group_training_tutor" model="res.groups">
+        	<field name="name">HR Trainer</field>
+        	<field name="category_id" ref="base.module_category_human_resources"/>
+    	</record>
+    	
+    	<!--  
+        =================================
+        Job training initial configurations
+        =================================
+        -->
+	    <function model="df.hr.job.training.installer" name="_update_configuration_menu" />
+	    <function model="df.hr.job.training.installer" name="_update_access_rights" />
+     	
+        <!--  
+        =================================
+        Training stage
+        =================================
+        -->
+        <record id="Presentation_initial" model="df.hr.classifier.training.stage">
+            <field name="code">1</field>
+            <field name="is_domain">True</field>
+            <field name="name">Presentación y orientación inicial</field>
+        </record>
+        
+        <record id="General_preparation" model="df.hr.classifier.training.stage">
+            <field name="code">2</field>
+            <field name="is_domain">True</field>
+            <field name="name">Preparación general</field>
+        </record>
+
+        <record id="Specific_preparation" model="df.hr.classifier.training.stage">
+            <field name="code">3</field>
+            <field name="is_domain">True</field>
+            <field name="name">Preparación específica</field>
+        </record>
+        
+        <record id="Final_evaluation" model="df.hr.classifier.training.stage">
+            <field name="code">4</field>
+            <field name="is_domain">True</field>
+            <field name="name">Evaluación final</field>
+        </record> 
+    </data>
+</openerp>

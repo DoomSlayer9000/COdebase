@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    
+        <!-- Cash Document Search -->
+        <record id="df_cash_document_filter" model="ir.ui.view">
+            <field name="name">cash.document.search</field>
+            <field name="model">df.cash.document</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Cash Document Search">
+                    <group>
+                    <!--<field name="company_bank_account_id" />-->
+                        <field name="code" />
+                        <field name="type_id" widget="selection"/>
+                    <!--<field name="lot" />-->
+                        <field name="emission_date" />
+                        <field name="state" />
+                        <field name="fund_type_id" widget="selection"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        <!-- End Cash Document Search -->
+    
+       <!-- Cash Document Tree General-->
+        <record id="df_cash_document_general_tree_view" model="ir.ui.view">
+            <field name="name">cash.document.general.tree</field>
+            <field name="model">df.cash.document</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Cash Document">
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="code" />
+                    <field name="type_id" />
+                    <!--<field name="period_id"/>-->
+                    <field name="emission_date" />
+                    <field name="fund_type_id" />
+                    <field name="amount" />
+                    <field name="currency" />
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+        <!-- End Cash Document Tree General-->
+       
+        <!-- Cash Document Tree -->
+        <record id="df_cash_document_tree_view" model="ir.ui.view">
+            <field name="name">cash.document.tree</field>
+            <field name="model">df.cash.document</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Cash Document">
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="code" />
+                    <field name="type_id" />
+                    <field name="parent_cash_id" invisible="context.get('pi',False)"/>
+                    <!--<field name="period_id"/>-->
+                    <field name="emission_date" />
+                    <field name="fund_type_id" />
+                    <field name="amount" sum="Total"/>
+                    <field name="currency" />
+                    <field name="state"/>
+                    <button name="doc_pend_reimbursement" string="Pending to Reimbursement" type="object" states="draft" icon="gtk-media-pause"/>
+                    <button name="doc_pend_deposit" string="Pending to Deposit" type="object" states="draft" icon="gtk-media-pause"/>
+                    <button name="doc_pend_confirm" string="Pending to Confirm" type="object" states="draft" icon="gtk-media-pause"/>
+                    <button name="doc_pend_liquidate" string="Pending to Liquidate" type="object" states="draft" icon="gtk-media-pause"/>
+                    <button name="doc_reimbursement" string="Reimbursement" type="object" states="pend_reimbursement,pend_confirm" icon="terp-camera_test"/>
+                    <button name="doc_deposit" string="Deposited" type="object" states="pend_deposit" icon="terp-camera_test"/>
+                    <button name="doc_return" string="Returned" type="object" states="pend_liquidate" icon="gtk-undo"/>
+                    <button name="doc_liquidate" string="Liquidated" type="object" states="pend_liquidate" icon="terp-camera_test"/>
+                    <button name="doc_cancel" string="Cancelled" type="object" states="draft,pend_confirm,pend_deposit" icon="gtk-cancel"/>
+                </tree>
+            </field>
+        </record>
+        <!-- End Cash Document Tree -->
+               
+        <!-- Cash document Form -->
+        <record id="df_cash_document_form_view" model="ir.ui.view">
+            <field name="name">cash.document.form</field>
+            <field name="model">df.cash.document</field>
+            <field name="type">form</field>
+            <field eval="1" name="priority"/>
+            <field name="arch" type="xml">
+                <form string="Cash Document">
+                     <group col="6" colspan="4">
+                     <separator orientation="horizontal" string="General information" colspan="6" />
+                       <field name="company_id" attrs="{'readonly': [('state', 'not in', ['draft'])]}" groups="base.group_multi_company" colspan="1" on_change="onchange_company_data(company_id,company_bank_account_id,context)"/>
+                       <!-- field name="company_country_id" /-->
+                       <field name="company_bank_account_id" required="context.get('cbaid_r',False)" 
+                            options='{"nocreate": true}'
+                            invisible="context.get('company_bank_account_invisible',True)"
+                            attrs="{'readonly':[('state','not in',['draft'])]}"
+                            on_change="onchange_company_data(company_id,company_bank_account_id,context)"/>
+                       <field name="type_id" colspan="4"
+                       		domain="[('type','=',context.get('type','')),('nature','=',context.get('nature',''))]" 
+                       		context="{'type':context.get('type',' '),'nature':context.get('nature',' '),'action_invisible':True}"
+                       		attrs="{'readonly':[('state','not in',['draft'])]}"/>
+                       <field name="code" colspan="1" readonly="True" attrs="{'invisible':[('state','in',['draft'])]}"/>
+                       <!-- field name="lote"/-->
+                       <!--<field name="period_id" colspan="1" attrs="{'readonly':[('state','not in',['draft'])]}"/>-->
+                       <field name="emission_date" attrs="{'readonly':[('state','not in',['draft'])]}" on_change="onchange_due_date(emission_date,fund_type_id,context,cash_income_receipt_ids.options,child_ids.options)"/>
+                       <field name="due_date" invisible="context.get('ddi',True)" required="context.get('ddr',False)" on_change="onchange_test_due_date(emission_date,due_date,context)" attrs="{'readonly':[('state','not in',['draft'])]}"/>
+                       <!-- <field name="partner_id" invisible="context.get('partner_invisible',True)"/> -->
+                       <!-- field name="partner_country_id" /-->                       
+                       <!-- <field name="partner_bank_account_id" invisible="context.get('partner_bank_account_invisible',True)"/> -->
+                       <field name="parent_id" invisible="1" />
+					   <!-- field name="reconcile" /-->
+                       <field name="fund_type_id"
+                       on_change="onchange_fundtype(fund_type_id, emission_date, context, cash_income_receipt_ids.options, child_ids.options)" 
+                              attrs="{'readonly':[('state','not in',['draft'])]}"
+                       />
+                              
+                       <field name="issued_for" invisible="context.get('ifi',True)" required="not context.get('ifi',True)" attrs="{'readonly':[('state','not in',['draft'])]}"/>
+					   <field name="authorized_by" invisible="context.get('ab_i',False)" required="not context.get('ab_i',False)" attrs="{'readonly':[('state','not in',['draft'])]}"/>
+                       <field name="authorization_date" invisible="context.get('ad_i',False)" required="not context.get('ad_i',False)" attrs="{'readonly':[('state','not in',['draft'])]}"/>
+                       <field name="estimated_date_departure" invisible="context.get('edd',True)" required="not context.get('edd',True)" attrs="{'readonly':[('state','not in',['draft'])]}" on_change="days_calculator(estimated_date_departure, estimated_date_return, 'estimated_days',context)"/>
+                       <field name="estimated_date_return" invisible="context.get('edr',True)" required="not context.get('edr',True)" attrs="{'readonly':[('state','not in',['draft'])]}"  on_change="days_calculator(estimated_date_departure, estimated_date_return, 'estimated_days',context)"/>
+                       <field name="estimated_days" invisible="context.get('ed',True)" readonly = "True"/>
+                       <field name="departure_date" invisible="context.get('dd',True)" on_change="days_calculator(departure_date, return_date,'real_days',context)" attrs="{'readonly':[('state','not in',['pend_liquidate'])]}"/>
+                       <field name="return_date" invisible="context.get('rd',True)" on_change="days_calculator(departure_date, return_date,'real_days',context)" attrs="{'readonly':[('state','not in',['pend_liquidate'])]}"/>
+                       <field name="real_days" readonly="True" invisible="context.get('acd',True)"/>
+                       <field name="lodging_days" invisible="context.get('lod',True)" attrs="{'readonly':[('state','not in',['pend_liquidate'])]}"/>
+                       <field name="liquidated_by" invisible="context.get('lqb',True)" attrs="{'readonly':[('state','not in',['pend_liquidate'])]}"/>
+                       <field name="settlement_date" invisible="context.get('stmd',True)" attrs="{'readonly':[('state','not in',['pend_liquidate'])]}"/>
+					   <field name="guarded_by" invisible="context.get('grd',True)" readonly="context.get('grd',True)" required="not context.get('grd',True)" attrs="{'readonly':[('state','not in',['draft'])]}"/>
+					   <field name="in_the_neighborhood" invisible="context.get('lcl',True)" required="not context.get('lcl',True)" attrs="{'readonly':[('state','not in',['draft'])]}"/>
+					   <field name="deposit_date" invisible="context.get('dda_i',True)" readonly="context.get('dd_r',True)" attrs="{'required':[('state','in',['pend_deposit']),('type_ref','in',['cash_deposit','check_deposit'])],'readonly':[('state','not in',['pend_deposit'])]}"/>
+                       <field name="bank_slip" invisible="context.get('bank_s_i',True)" required="context.get('bank_s_i',False)" attrs="{'required':[('state','in',['pend_deposit']),('type_ref','in',['cash_deposit','check_deposit'])],'readonly':[('state','not in',['pend_deposit'])]}"/>
+                       <field name="liquidation" invisible="context.get('li_i',True)" attrs="{'readonly':[('state','not in',['draft'])]}"/>
+                       <field name="type_ref" invisible="True"/>
+                     </group>
+					 <group col="6" colspan="4">
+					 <separator orientation="horizontal" string="Amount" colspan="6" />
+					   <field name="amount_copy"/>
+                       <newline/>
+					   <field name="amount" colspan="2"/>
+					   <field name="letter_amount" widget="char" colspan="6"/>
+					 </group>
+                      
+                       <notebook colspan="4">
+                                <page string="Detail Lines">
+                                            <field name="line_ids" nolabel="1" colspan="4" context="{'type_id':context.get('type',' '),'nature':context.get('nature',' '),'cat_doc_id':type_id}" readonly="context.get('dl_r',False)" attrs="{'readonly':['|',('state','not in',['draft']),('liquidation','!=',False)]}" on_change="onchange_test_amount(line_ids,context)">
+				                                <tree string="Cash Document Line">
+				                                    <field name="concept_id"/>
+				                                    <field name="indicator_id"/>
+				                                    <field name="analytic_id" />
+				                                    <field name="amount"/>
+				                                    <field name="amount_used" invisible="context.get('aui',True)"/>
+				                                    <field name="property_account_id" invisible="context.get('pai',True)"/>
+				                                    <button name="show_update_detail_line_wizard" attrs="{'invisible':['|',('state','!=','pend_liquidate'),('type','not in',['advanced_traveler_payment','advanced_petty_payment'])]}" string="Edit" icon="gtk-edit" type="object" />
+				                                    <field name="state" invisible="1"/>
+                                                    <field name="type" invisible="1"/>
+				                                </tree>
+				                                <form string="Cash Document Line">
+				                                	<field name="indicator_id" on_change="onchange_indicator_concept(indicator_id,concept_id)" attrs="{'readonly':[('state','not in',['draft'])]}"
+										 			domain="[('type','=','normal'),('cash', '=', True),('outcome', '=', outcome),('income', '=', income)]"/>
+										 			<!-- Version 2.0 Indicadores				                                	
+													domain="[('type','=','normal'),('cash', '=', True),('nature', '=', indicator_nature)]"/> -->
+								                	<field name="amount" attrs="{'readonly':[('state','not in',['draft'])]}"/>
+								                	<field name="concept_id" on_change="onchange_indicator_concept(indicator_id,concept_id)" attrs="{'readonly':[('state','not in',['draft'])],'required':[('type','in',['advanced_petty_payment','advanced_traveler_payment','cash_income_receipt','petty_payment_voucher'])]}" context="{'type_id':context.get('type_id',' '),'nature':context.get('nature',' '),'indicator_id':indicator_id}"/>
+								                	<field name="amount_used" attrs="{'readonly':[('state','not in',['pend_liquidate']),('type','!=','petty_payment_voucher')],'invisible':[('type','not in', ['petty_payment_voucher','advanced_petty_payment','advanced_traveler_payment'])]}"/>
+								                	<field name="analytic_id" attrs="{'readonly':[('state','not in',['draft'])]}"/>
+								                	<field name="property_account_id" attrs="{'readonly':[('state','not in',['pend_liquidate']),('type','!=','petty_payment_voucher')], 'invisible':[('type','not in', ['petty_payment_voucher','advanced_petty_payment','advanced_traveler_payment'])]}"/>
+								                	<field name="note" colspan="4" attrs="{'readonly':[('state','not in',['draft'])]}"/>
+								                	<field name="state"/>
+								                	<field name="type" />
+										 			<!-- Version 2.0 Indicadores 
+								                	<field name="indicator_nature" />-->
+													<field name="outcome" />
+								                	<field name="income" />
+				                                </form>
+				                            </field>
+                                </page>
+                                <page string="Account Entry" attrs="{'invisible':[('type_ref','not in',['cash_income_receipt','cash_deposit'])]}">
+		                            <field name="move_ids" widget="one2many" mode="tree,form" nolabel="1" colspan="4" readonly="True"/>
+		                        </page>
+		                        <page string="Account Entry" attrs="{'invisible':[('type_ref','not in',['advanced_petty_payment','advanced_traveler_payment'])]}">
+                                    <field name="moves_ids" widget="one2many" mode="tree,form" nolabel="1" colspan="4" readonly="True"/>
+                                </page>
+                                <page string="Petty Payment Voucher and Advanced Traveler Payment" invisible="context.get('ppvi',True)">
+                                            <field name="payment_vouchers_ids" 
+                                            		readonly="context.get('ppvi',True)"
+                                            		widget="many2many"
+                                            		options='{"nocreate":true,"list_view_options":{"view_id":"df_cash.df_cash_document_general_tree_view"}}'
+                                            		nolabel="1" 
+                                            		colspan="4"
+                                            		context="{'advance_petty_payment_invisible':False,'ifi':False,'fund_type':['reimbursement'],'fund_state':'constituted','type':'petty_payment_voucher','nature':'debit','dl_r':0}"
+                                            		attrs="{'readonly':['|',('fund_type_id','=',False),('state','not in',['draft'])]}">
+                                            		<tree string="Cash Document">
+									                    <field name="company_id" groups="base.group_multi_company"/>
+									                    <field name="code" />
+									                    <field name="type_id" />
+									                    <!--<field name="period_id"/>-->
+									                    <field name="emission_date" />
+									                    <field name="fund_type_id" />
+									                    <field name="amount" />
+									                    <field name="currency" />
+									                    <field name="state"/>
+									                </tree>
+									        </field>
+                                </page>
+<!--                                
+                                <page string="Advanced Traveler Payment" invisible="context.get('advanced_traveler_payment_invisible',True)">
+                                            <field name="advanced_traveler_payment_ids" 
+                                            		readonly="context.get('advanced_traveler_payment_invisible',True)"
+                                            		widget="many2many" 
+                                            		nolabel="1" 
+                                            		colspan="4"                                            		 
+                                            		context="{'nature':'debit','fund_type':['reimbursement'],'fund_state':'constituted','type':'advanced_traveler_payment','ifi':0,'due_date_invisible':0,'lcl':0,'edd':0,'dd':0,'edr':0,'rd':0,'ed':0,'acd':0,'lod':0,'lqb':0,'stmd':0,'grd':0}"
+                                            		attrs="{'readonly':['|',('fund_type_id','=',False),('state','not in',['draft'])]}"/>
+                                </page>
+!-->                                
+                                <page string="Advanced Petty Payment" invisible="context.get('advance_petty_payment_invisible',True)">
+                                            <field name="advanced_petty_payment_ids" 
+                                                    readonly="context.get('advance_petty_payment_invisible',True)"
+                                                    widget="many2many"
+                                                    options='{"nocreate":true,"list_view_options":{"view_id":"df_cash.df_cash_document_general_tree_view"}}' 
+                                                    nolabel="1" 
+                                                    colspan="4"
+                                                    context="{'nature':'debit','fund_type':['reimbursement'],'fund_state':'constituted','type':'advanced_petty_payment','ifi':0,'due_date_invisible':0,'lcl_i':0,'lqb_i':0,'stmd_i':0,'grd_i':0}"
+                                                    attrs="{'readonly':['|','|',('liquidation','=',False),('fund_type_id','=',False),('state','not in',['draft'])]}"
+                                                    >
+                                                    <tree string="Cash Document">
+                                                        <field name="company_id" groups="base.group_multi_company"/>
+                                                        <field name="code" />
+                                                        <field name="type_id" />
+                                                        <!--<field name="period_id"/>-->
+                                                        <field name="emission_date" />
+                                                        <field name="fund_type_id" />
+                                                        <field name="amount" />
+                                                        <field name="currency" />
+                                                        <field name="state"/>
+                                                    </tree>
+                                           </field>
+                                </page>
+                                <page string="Check" invisible="context.get('check_invisible',True)">
+                                            <field name="child_ids" 
+                                            		readonly="context.get('check_invisible',True)"
+                                            		widget="many2many"
+                                            		options='{"nocreate":true,"list_view_options":{"view_id":"df_finance.df_finance_document_general_tree_view"}}'
+                                            		nolabel="1" 
+                                            		colspan="4"
+                                            		context="{'type':'check','nature':'credit','cash':True}"
+                                            		attrs="{'readonly':['|',('fund_type_id','=',False),('state','not in',['draft'])]}">
+                                            		<tree string="Finance documents">
+									                    <field name="company_bank_account_id" />
+									                    <field name="acronym" />
+									                    <field name="code" />
+									                    <field name="lot" />
+									                    <field name="partner_id" />
+									                    <field name="emission_date" />
+									                    <field name="due_date" />
+									                    <field name="amount" />
+									                    <field name="equivalent_amount" />
+									                    <field name="state" />
+									                </tree>
+									        </field>
+                                </page>
+                                <page string="Cash Income Receipt" invisible="context.get('cash_income_receipt_invisible',True)">
+                                            <field name="cash_income_receipt_ids" 
+                                            		readonly="context.get('cash_income_receipt_invisible',True)"
+                                            		widget="many2many"
+                                            		options='{"nocreate":true,"list_view_options":{"view_id":"df_cash.df_cash_document_general_tree_view"}}'
+                                            		nolabel="1" 
+                                            		colspan="4"
+                                            		context="{'ab_i':True,'ad_i':True,'fund_type':['deposit'],'fund_state':'constituted','nature':'credit','type':'cash_income_receipt','dda_i':0,'dl_r':0}"
+                                            		attrs="{'readonly':['|',('fund_type_id','=',False),('state','not in',['draft'])]}">
+                                            		<tree string="Cash Document">
+                                                        <field name="company_id" groups="base.group_multi_company"/>
+                                                        <field name="code" />
+                                                        <field name="type_id" />
+                                                        <!--<field name="period_id"/>-->
+                                                        <field name="emission_date" />
+                                                        <field name="fund_type_id" />
+                                                        <field name="amount" />
+                                                        <field name="currency" />
+                                                        <field name="state"/>
+                                                    </tree>
+                                            </field>
+                                </page>
+                                <page string="Check Income Receipt" invisible="context.get('chiri',True)">
+                                            <field name="check_income_receipt_ids" 
+                                            		readonly="context.get('chiri',True)"
+                                            		widget="many2many"
+                                            		options='{"nocreate":true,"list_view_options":{"view_id":"df_cash.df_cash_document_general_tree_view"}}'
+                                            		nolabel="1" 
+                                            		colspan="4"
+                                            		context="{'ab_i':True,'ad_i':True,'check_invisible':False,'fund_type':['deposit'],'fund_state':'constituted','nature':'credit','type':'check_income_receipt','dda_i':False}"
+                                            		attrs="{'readonly':['|',('fund_type_id','=',False),('state','not in',['draft'])]}">
+                                            		<tree string="Cash Document">
+                                                        <field name="company_id" groups="base.group_multi_company"/>
+                                                        <field name="code" />
+                                                        <field name="type_id" />
+                                                        <!--<field name="period_id"/>-->
+                                                        <field name="emission_date" />
+                                                        <field name="fund_type_id" />
+                                                        <field name="amount" />
+                                                        <field name="currency" />
+                                                        <field name="state"/>
+                                                    </tree>
+                                            </field>
+                                </page>
+                                <page string="States History" groups="base.group_extended">
+									<field name="state_historic_ids" colspan="4" nolabel="1" mode="tree" attrs="{'readonly': True}">
+										<tree string="States history">
+											<field name="state" string="State" />
+											<field name="state_date" string="State date" />
+											<field name="user_name" string="User" />
+											<field name="observations" string="Observations" />
+										</tree>
+									</field>
+								</page>
+                                <page string="Notes">
+                                            <field name="description" nolabel="1" colspan="4" attrs="{'readonly':[('state','not in',['draft'])]}"/>
+                                </page>                         
+                      </notebook>
+                      <field name="delivered_by" required="True" attrs="{'readonly':[('state','not in',['draft'])]}"/>
+                      <field name="delivery_date" invisible="context.get('delivered_by_invisible',False)" attrs="{'readonly':[('state','not in',['draft'])]}"/>
+                      <field name="received_by" invisible="context.get('received_by_invisible',False)" required="not context.get('received_by_invisible',False)" attrs="{'readonly':[('state','not in',['draft'])]}"/>
+                      <field name="date_of_receipt" attrs="{'readonly':[('state','not in',['draft'])]}"/>
+                      <separator colspan="4" />
+                      <group col="8" colspan="4">
+						<field name="state" invisible="1" />
+						<field name="status_bar" widget="statusbar" />
+						<button name="doc_pend_reimbursement" string="Pending to Reimbursement" type="object" states="draft" icon="gtk-media-pause"/>
+						<button name="doc_pend_deposit" string="Pending to Deposit" type="object" states="draft" icon="gtk-media-pause"/>
+						<button name="doc_pend_confirm" string="Pending to Confirm" type="object" states="draft" icon="gtk-media-pause"/>
+						<button name="doc_pend_liquidate" string="Pending to Liquidate" type="object" states="draft" icon="gtk-media-pause"/>
+						<button name="doc_reimbursement" string="Reimbursement" type="object" states="pend_reimbursement,pend_confirm" icon="terp-camera_test"/>
+						<button name="doc_deposit" string="Deposited" type="object" states="pend_deposit" icon="terp-camera_test"/>
+						<button name="doc_return" string="Returned" type="object" states="pend_liquidate" icon="gtk-undo"/>
+						<button name="doc_liquidate" string="Liquidated" type="object" states="pend_liquidate" icon="terp-camera_test"/>
+						<button name="doc_cancel" string="Cancelled" type="object" states="draft,pend_confirm,pend_deposit" icon="gtk-cancel"/>
+					</group>
+                </form>
+            </field>
+        </record>
+        <!-- End Cash Document Form -->
+        
+       <!-- Cash Document Action -->
+        <record id="df_action_cash_document_form" model="ir.actions.act_window">
+            <field name="name">Cash Document</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.cash.document</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <!-- End Cash Document Action -->      
+        
+        <!-- Cash Document Menu
+        <menuitem id="df_cash_document_item_menu" 
+            name="Cash Document"
+            parent="df_cash_group_menu" 
+            action="df_action_cash_document_form" 
+            sequence="1" />
+         End Cash Document Menu -->                
+        
+    </data>
+</openerp>

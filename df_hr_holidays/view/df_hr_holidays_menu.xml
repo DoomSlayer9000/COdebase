@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+       <data>
+	        <!-- Menus borrados del modulo hr_holidays-->
+	       	<delete model="ir.ui.menu" search="[('name','=','Leave Requests'),('parent_id','=','Leaves')]" />
+			<delete model="ir.ui.menu" search="[('name','=','Leave Requests to Approve'),('parent_id','=','Leaves')]" />
+			<delete model="ir.ui.menu" search="[('name','=','Allocation Requests'),('parent_id','=','Leaves')]" />
+			<delete model="ir.ui.menu" search="[('name','=','Leaves Summary'),('parent_id','=','Leaves')]" />
+			<delete model="ir.ui.menu" search="[('name','=','Leave Type'),('parent_id','=','Leaves')]" />
+			<delete model="ir.ui.menu" search="[('name','=','Leaves'),('parent_id','=','Configuration')]"/>
+	        <delete model="ir.ui.menu" search="[('name','=','Leaves by Department'),('parent_id','=','Leaves')]"/>
+	        <delete model="ir.ui.menu" search="[('name','=','Leaves Analysis'),('parent_id','=','Leaves')]"/>
+	        <delete model="ir.ui.menu" search="[('name','=','Leaves'),('parent_id','=','Reporting')]"/>
+	        
+	        <delete model="ir.ui.view_sc" search="[('name','=','Meetings'),('resource','=','ir.ui.menu')]"/>
+	        
+	        <delete model="ir.ui.view" search="[('name','=','hr.employee.leave.form.inherit')]" />
+ 		    <delete model="ir.ui.view" search="[('name','=','HR - Employees Kanban with leave status')]" />
+ 		    <delete model="ir.ui.view" search="[('name','=','board.hr.holidays.leave.month.form')]" />
+ 		    <delete model="ir.ui.view" search="[('name','=','board.hr.holidays.manager.form')]" />
+ 		    <delete model="ir.ui.view" search="[('name','=','hr.employee.leave.tree')]" />
+ 		    
+ 		    <delete model="ir.actions.todo" search="[('action_id','=',ref('hr_holidays.hr_holidays_leaves_assign_legal'))]" /> 		    
+ 		    <delete model="ir.actions.act_window" search="[('name','=','Employee\'s Holidays'),('res_model','=','hr.holidays.summary.employee')]"/>
+ 		    <delete model="ir.actions.act_window" search="[('name','=','Leaves'),('res_model','=','hr.holidays')]"/>
+ 		    
+ 		    
+ 		    
+	       	<!-- Parent menu on a vacation 
+	       	=============================== -->
+	       	<menuitem id="df_hr_holiday_top_menu" parent="hr.menu_hr_root" name="Holidays" sequence="40" groups="base.group_user,base.group_hr_user,df_hr_base.group_hr_my_user"/> 
+ 		   
+ 		    <!-- Menu of the initial load of the Holiday Subsidiary Leyer
+	       	============================================================== -->
+ 		    <menuitem name="Subsidiary Leyer Initial Charge" id="df_hr_holiday_initial_charge_item_menu" parent="df_hr_holiday_top_menu" sequence="0" action="df_hr_holidays_subsidiary_ledger_show_initial_charge_action" groups="base.group_hr_user"/>  
+ 		    
+ 		    <!-- The sub-bigger menu of the sight of consultations on a vacation
+	       	==================================================================== -->
+ 		    <menuitem name="Subsidiary Ledger" id="df_hr_holiday_sl_consultation_item_menu" parent="df_hr_holiday_top_menu"  action="df_hr_holidays_subsidiary_ledger_employee_action" sequence="1" groups="base.group_hr_manager,base.group_hr_user"/>	      
+            
+            <!-- Menu of the sight of Vacation Planning
+	       	=========================================== -->
+            <menuitem name="Vacation Planning"  id="df_hr_holiday_vacation_planning_item_menu" parent="df_hr_holiday_top_menu" action="df_hr_holidays_vacation_planning_action" sequence="2" groups="base.group_user,base.group_hr_user,df_hr_base.group_hr_my_user"/>
+	        	        
+	        <!-- Menu of the sight of Vacation Requests
+	       	=========================================== -->
+	        <menuitem name="Vacation Requests"  id="df_hr_holiday_vacation_request_item_menu" parent="df_hr_holiday_top_menu" action="df_hr_holidays_vacation_request_action" sequence="3" groups="base.group_user,base.group_hr_user,df_hr_base.group_hr_my_user"/>
+	        
+	        <!-- MENU HIDER 
+	        ===============-->
+        	<record id="menu_holiday_configuration_hide" model="ir.ui.menu.hider"/>
+            
+            <!-- Once show that updates the menus taking into account the closedown of the initial load was called
+	       	====================================================================================================== -->
+			<function model="df.hr.init.config" name="_update_holidays_menus" />
+				       
+       </data>
+</openerp> 

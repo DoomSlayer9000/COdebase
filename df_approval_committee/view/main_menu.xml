@@ -1,0 +1,32 @@
+<openerp>
+	<data>
+
+		<!-- Approval Committe Main Menu -->
+		<menuitem name="Approval Committee" id="menu_approval_committee"
+			parent="df_base.menu_extra_global"
+			sequence="30" />
+
+		<!-- Pendant Lateral Menu -->
+		<menuitem name="Approval Pendant" id="pendant_lateral_menu"
+			parent="menu_approval_committee" sequence="20" />
+		<!-- Pendant Lateral Submenu Aggrements to Approve -->
+		<menuitem name="Agreements to Approve" id="configuration_lateral_menu_aggr_apprv"
+			parent="pendant_lateral_menu" sequence="21"
+			action="act_agreement_to_approve_action" />
+		<!-- Pendant Lateral Submenu Acts to Approve -->
+		<menuitem name="Acts to Approve" id="pendant_lateral_menu_acts_apprv"
+			parent="pendant_lateral_menu" sequence="22" action="act_to_approve_action" />
+
+		<!-- Acts lateral menu -->
+		<menuitem name="Approval Committee" id="menu_approval_committee_acts_act"
+			parent="menu_approval_committee" sequence="30" />
+		<!-- Actas lateral submenu -->
+		<menuitem name="Acts" id="menu_approval_committee_acts"
+			parent="menu_approval_committee_acts_act" sequence="31"
+			action="action_approval_committee_act" />
+
+		<menuitem name="Approval Committee" id="configuration_lateral_menu"
+			parent="df_base.menu_left_df_configuration_extras" sequence="30" />
+
+	</data>
+</openerp>

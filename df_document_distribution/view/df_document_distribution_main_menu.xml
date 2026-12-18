@@ -1,0 +1,23 @@
+<openerp>
+	<data>
+
+		<!--Menu's -->
+		
+		<menuitem id="df_document_distribution_config_group_menu" name="Document Distribution"
+			parent="df_base.menu_left_df_configuration_tools" sequence="3" groups="base.group_system"/>
+
+		<menuitem id="df_document_distribution_incoming_mail_server"
+			action="action_email_server_tree_distribution" parent="df_document_distribution_config_group_menu"
+			sequence="4" name="Incoming Email Server" groups="base.group_system" />
+		<menuitem id="df_document_distribution_outgoing_mail_server"
+			action="df_document_distribution_outgoing_server" parent="df_document_distribution_config_group_menu"
+			sequence="4" name="Outgoing Email Server" groups="base.group_system" />
+
+		<menuitem id="df_document_distribution_group_menu" name="Documents Distribution"
+			parent="knowledge.menu_document" sequence="3" />
+		<menuitem id="df_document_distribution_inbox_mail" action="action_view_mail_message_distribution"
+			parent="df_document_distribution_group_menu" sequence="4" name="Inbox Email" />
+
+	</data>
+</openerp>
+

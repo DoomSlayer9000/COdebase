@@ -1,0 +1,119 @@
+<?xml version="1.0"?>
+<document filename="test.pdf">
+  <template pageSize="(792.0,612.0)" title="Test" author="Martin Simon" allowSplitting="20">
+    <pageTemplate id="first">
+		<pageGraphics>
+			<!--
+					Corporate header
+			-->
+			<setFont name="Helvetica-Bold" size="15"/> 
+			<drawString x="2cm" y="20.5cm">Issue Register</drawString> 
+			<image x="25cm" y="19.5cm" height="40.0" width="40.0">[[ company.logo or removeParentNode('image') ]]</image> 					
+			<setFont name="Helvetica-Bold" size="12"/>	
+			<drawString x="2cm" y="20cm">From: [[ formatLang(data['form']['initial_date'],date=True) ]]      To: [[ formatLang(data['form']['end_date'],date=True) ]]</drawString> 
+			<drawString x="2cm" y="19.5cm">Printed: [[ formatLang(time.strftime('%Y-%m-%d'),date=True) ]]</drawString> 			
+			<drawString x="2cm" y="19cm">[[get_company_data(data['form'])]]        [[get_section_data(data['form'])]]</drawString> 	
+<!--
+			Table header
+-->
+			<drawString x="2.4cm" y="18cm">Issue Ref</drawString> 
+			<drawString x="5.1cm" y="18cm">Client</drawString> 
+			<drawString x="9.2cm" y="18cm">Product</drawString> 
+			<drawString x="12cm" y="18cm">Date</drawString> 
+			<drawString x="14.2cm" y="18cm">Order Id</drawString> 
+			<drawString x="17cm" y="18cm">Responsible</drawString>
+			<drawString x="19cm" y="18cm">TR</drawString>
+			<drawString x="20.6cm" y="18cm">TS</drawString>	
+			<drawString x="22cm" y="18cm">Solution</drawString>		
+	  </pageGraphics>
+      <frame id="first" x1="57.0" y1="57.0" width="678" height="460"/>
+    </pageTemplate>
+
+  </template>
+  <stylesheet>
+    <blockTableStyle id="Standard_Outline">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="Tabla1">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="Tabla2">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <initialize>
+      <paraStyle name="all" alignment="justify"/>
+    </initialize>
+    <paraStyle name="P1" fontName="Helvetica" fontSize="10.0" leading="13"/>
+    <paraStyle name="Standard" fontName="Helvetica"/>
+    <paraStyle name="Header" fontName="Helvetica" fontSize="14.0" leading="17" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="Text body" fontName="Helvetica" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="List" fontName="Helvetica" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="Caption" fontName="Helvetica" fontSize="12.0" leading="15" spaceBefore="6.0" spaceAfter="6.0"/>
+    <paraStyle name="Index" fontName="Helvetica"/>
+    <paraStyle name="Table Contents" fontName="Helvetica"/>
+    <paraStyle name="terp_header" fontName="Helvetica-Bold" fontSize="15.0" leading="19" alignment="LEFT" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="terp_default_8" fontName="Helvetica" fontSize="8.0" leading="10" alignment="LEFT" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="terp_default_Centre_8" fontName="Helvetica" fontSize="8.0" leading="10" alignment="CENTER" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="Table Heading" fontName="Helvetica" alignment="CENTER"/>
+    <paraStyle name="Heading" fontName="Helvetica" fontSize="14.0" leading="17" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="Heading 1" fontName="Helvetica-Bold" fontSize="115%" leading="NaN" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="Heading 2" fontName="Helvetica-BoldOblique" fontSize="14.0" leading="17" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="Heading 3" fontName="Helvetica-Bold" fontSize="14.0" leading="17" spaceBefore="12.0" spaceAfter="6.0"/>
+    <images/>
+  </stylesheet>
+  <story>
+    <blockTable colWidths="679.0" style="Tabla1">
+      <tr>
+        <td>
+          <para style="Standard">[[repeatIn(issue_data(data['form']), 'support') ]]</para>
+          <blockTable colWidths="74.0,127.0,64.0,77.0,64.0,61.0,45.0,45.0,116.0" style="Tabla2">
+            <tr>
+              <td>
+                <para style="P1">[[ support.ref ]] [[inccount()]]</para>
+              </td>
+              <td>
+                <para style="P1">[[ support.partner_support_id.name]]</para>
+              </td>
+              <td>
+                <para style="P1">[[ support.product_id.name]]</para>
+              </td>
+              <td>
+                <para style="Standard">
+                  <font face="Helvetica" size="10.0">[[ formatLang(support.date,date_time=True)]]</font>
+                </para>
+              </td>
+              <td>
+                <para style="P1">[[ support.support_serv_order_ids[0].work_order_id.order_no ]]</para>
+              </td>
+              <td>
+                <para style="P1">[[ support.support_serv_order_ids[0].responsible_employee_id.name ]]</para>
+              </td>
+              <td>
+                <para style="P1">[[ '%.2f'%support.response_time ]]</para>
+              </td>
+              <td>
+                <para style="P1">[[ '%.2f'%support.solution_time ]]</para>
+              </td>
+              <td>
+                <para style="P1">[[ get_result(support.support_serv_order_ids[0].so_result)]]</para>
+              </td>
+            </tr>
+          </blockTable>
+          <para style="Standard">
+            <font color="white"> </font>
+          </para>
+        </td>
+      </tr>
+    </blockTable>
+    <para style="Standard">
+      <font color="white"> </font>
+    </para>
+    <para style="Table Contents">
+      <font face="Helvetica-Bold">Total </font>
+      <font face="Helvetica-Bold">[[getcount()]]</font>
+    </para>
+  </story>
+</document>

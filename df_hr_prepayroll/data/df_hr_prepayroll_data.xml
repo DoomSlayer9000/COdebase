@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data noupdate="1">
+    
+    	<!-- Deleting Salary Rules previously created in hr_payroll -->
+        <delete model="hr.salary.rule" search="[('name','=','Basic')]"/>
+        <delete model="hr.salary.rule" search="[('name','=','Gross')]"/>
+        <delete model="hr.salary.rule" search="[('name','=','Net')]"/>
+        
+        <!-- Deleting Salary Structures previously created in hr_payroll -->
+        <delete model="hr.payroll.structure" search="[('name','=','Base for new structures')]"/>
+        
+        <!--  
+        =================================
+        Attendance Cause 
+        =================================
+        -->
+        <record id="nc" model="hr.action.reason">
+            <field name="name">No contratado</field>
+            <field name="code">NC</field>
+            <field name="type">deduct</field>
+            <field name="is_domain">True</field>
+            <field name="to_be_pay" eval="False"/>
+        </record>
+ 	
+        <!-- Salary Structure -->
+        <record id="structure_base_sueldista" model="hr.payroll.structure">
+            <field name="code">sueldista</field>
+            <field name="name">Sueldista</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="payment_method">salaried</field>
+        </record>
+        
+        <record id="structure_base_tarifa" model="hr.payroll.structure">
+            <field name="code">tarifa_horaria</field>
+            <field name="name">Tarifa horaria</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="payment_method">hours_tax</field>
+        </record>
+        
+        <record id="structure_base_adiestrados" model="hr.payroll.structure">
+            <field name="code">adiestrados</field>
+            <field name="name">Adiestrado</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="payment_method">salaried</field> 
+        </record>
+        
+        <record id="structure_base_chofer" model="hr.payroll.structure">
+            <field name="code">chofer</field>
+            <field name="name">Chofer</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="payment_method">hours_tax</field>
+        </record> 
+        
+       	<function model="df.hr.init.config" name="_update_contracts" />
+       	<function model="df.hr.prepayroll.installer" name="_create_functions_for_prepayroll"/>
+       	<function model="df.hr.prepayroll.installer" name="_create_procedure_calculate_prepayroll"/>	    
+        
+    </data>
+</openerp>

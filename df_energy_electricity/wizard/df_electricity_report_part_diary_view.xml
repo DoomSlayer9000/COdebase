@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <!--   -->
+
+		<record id="df_electricity_report_part_diary_form_view" model="ir.ui.view">
+            <field name="name">Electricity part diary</field>
+            <field name="model">df.electricity.report.part.diary</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Report">
+                    <group col="4" colspan="4">
+                        <separator string="Select" colspan="4"/>
+                        <group colspan="2" col="2">
+                        	<field name="date_start" />
+                        	<field name="year" invisible="1" nolabel="1" options='{"regex": "^(\\d){0,10}$"}'/>
+                        	<field name="month" invisible="1" nolabel="1"/>
+                        	<field name="day" invisible="1" nolabel="1"/>
+                       	
+                        </group>                        
+                        <separator string="" colspan="4"/>
+                        <label string="" colspan="2"/>
+                        <group colspan="2" col="2">
+                            <button icon='gtk-cancel' special="cancel"
+                                    string="Cancel" />
+                            <button name="print_report" string="Print Report"
+                                    colspan="1" type="object" icon="gtk-print" />
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="df_electricity_report_part_diary_form" model="ir.actions.act_window">
+            <field name="name">Electricity part diary</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.electricity.report.part.diary</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+
+	</data>
+</openerp>

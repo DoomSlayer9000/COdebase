@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<openerp>
+	<data>
+		<record model="workflow" id="df_wkf_document_administrative">
+			<field name="name">df.wkf.document.administrative</field>
+			<field name="osv">df.document.administrative</field>
+			<field name="on_create">True</field>
+		</record>
+		
+		<!--Activities-->		
+		<record model="workflow.activity" id="act_created_administrative">
+			<field name="wkf_id" ref="df_wkf_document_administrative" />
+			<field name="name">created</field>
+			<field name="flow_start">True</field>
+			<field name="action">write({'state': 'created'})</field>
+		</record>
+		
+		<record model="workflow.activity" id="act_in_process_administrative">
+			<field name="wkf_id" ref="df_wkf_document_administrative" />
+			<field name="name">in_process</field>
+			<field name="kind">function</field>
+			<field name="action">action_process(action="inprocess")</field>
+		</record>
+
+		<record model="workflow.activity" id="act_processed_administrative">
+			<field name="wkf_id" ref="df_wkf_document_administrative" />
+			<field name="name">processed</field>
+			<field name="kind">function</field>
+			<field name="action">action_process(action="processed")</field>   
+		</record>
+		
+		<record model="workflow.activity" id="act_revised_administrative">
+			<field name="wkf_id" ref="df_wkf_document_administrative" />
+			<field name="name">supervised</field>
+			<field name="flow_stop">True</field>
+			<field name="kind">function</field>
+			<field name="action">write({'state': 'supervised'})</field>
+		</record>
+		
+		<!--Transitions-->
+		
+		<record model="workflow.transition" id="df_wkf_document_administrative_tx_created_2_in_process">
+			<field name="act_from" ref="act_created_administrative" />
+			<field name="act_to" ref="act_in_process_administrative" />
+			<field name="signal">to_in_process</field>
+		</record>
+		
+		<record model="workflow.transition" id="df_wkf_document_administrative_tx_in_process_2_processed">
+			<field name="act_from" ref="act_in_process_administrative" />
+			<field name="act_to" ref="act_processed_administrative" />
+			<field name="signal">to_processed</field>
+		</record>
+		
+		<record model="workflow.transition" id="df_wkf_document_administrative_tx_processed_2_in_process">
+			<field name="act_from" ref="act_processed_administrative" />
+			<field name="act_to" ref="act_in_process_administrative" />
+			<field name="signal">to_refuse</field>
+		</record>
+		
+		<record model="workflow.transition" id="df_wkf_document_administrative_tx_processed_2_revised">
+			<field name="act_from" ref="act_processed_administrative" />
+			<field name="act_to" ref="act_revised_administrative" />
+			<field name="signal">to_revised</field>
+		</record>
+		
+	</data>
+</openerp>

@@ -1,0 +1,30 @@
+<?xml version="1.0" ?>
+<openerp>
+    <data>
+    
+        <record id='product.product_normal_action' model='ir.actions.act_window'>
+            <field name='context'>{'product_definition': 1}</field>
+        </record>
+<!--        
+        <record id='df_stock.product_normal_action' model='ir.actions.act_window'>
+            <field name='context'>{'product_definition': 1}</field>
+        </record>
+        
+        <record id='product.product_normal_action_sell' model='ir.actions.act_window'>
+            <field name='context'>{"search_default_filter_to_sell":1, 'product_definition': 1}</field>
+        </record>
+-->        
+        <record id='df_base.df_product_normal_action_sell' model='ir.actions.act_window'>
+            <field name='context'>{"search_default_filter_to_sell":1, 'product_definition': 1}</field>
+        </record>
+<!--        
+        <record id='product.product_normal_action_puchased' model='ir.actions.act_window'>
+            <field name='context'>{"search_default_filter_to_purchase":1, 'product_definition': 1}</field>
+        </record>
+        
+        <record id='product.product_normal_action_tree' model='ir.actions.act_window'>
+            <field name='context'>{'categ_id':active_id, 'search_default_categ_id':active_id, 'product_definition': 1}</field>
+        </record>
+-->
+    </data>
+</openerp>

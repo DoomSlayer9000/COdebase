@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="df_versat_import_indicator_element_form_view" model="ir.ui.view">
+			<field name="name">df.versat.import.indicator.element.form</field>
+			<field name="model">df.versat.import.indicator.element</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="File name">
+					<group col="2" >
+						<group col="2" colspan="2">
+						    <separator string="Select a element file to import." colspan="2"/>
+							<field name="element_file" />
+							<field name="company_id" groups="base.group_multi_company"/>
+						</group>
+						<group col="6" colspan="6">
+						    <separator colspan="6"/>
+						    <button special="cancel" string="Cancel" icon="gtk-cancel" />
+							<button name="check_import" string="Process" type="object"
+								icon="gtk-apply" />
+							<group colspan="4"/>
+						</group>
+					</group>
+				</form>
+			</field>
+		</record>
+
+        <record id="df_action_versat_import_indicator_element" model="ir.actions.act_window">
+            <field name="name">VERSAT Import Element</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.versat.import.indicator.element</field>
+            <field name="view_id" ref="df_versat_import_indicator_element_form_view"/>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <record id="df_versat_import_indicator_element_todo" model="ir.actions.todo">
+            <field name="action_id" ref="df_action_versat_import_indicator_element"/>
+            <field name="category_id" ref="category_versat_configuration"/>
+            <field name="sequence">102</field>
+            <field name="type">manual</field>
+        </record>
+    </data>
+</openerp>

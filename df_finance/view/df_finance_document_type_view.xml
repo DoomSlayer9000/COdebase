@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<openerp>
+    <data>
+    	<!-- Finance Document Type Form View-->
+        <record model="ir.ui.view" id="df_finance_document_type_form_view">
+            <field name="name">df.finance.document.type.form</field>
+            <field name="model">df.finance.document.type</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Financial document type" options='{"deletable": false, "addable": null, "nocreate": true}'>
+                    <field name="type"/>
+					<field name="life" options='{"regex": "^[\\d]+$"}'/>
+                </form>
+            </field>
+        </record>
+
+        <!-- Finance Document Type Tree View -->
+        <record model="ir.ui.view" id="df_finance_document_type_tree_view">
+            <field name="name">df.finance.document.type.tree</field>
+            <field name="model">df.finance.document.type</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Financial document types" options='{"deletable": false, "addable": null, "nocreate": true}'>
+                    <field name="type"/>
+                    <field name="life" />
+                </tree>
+            </field>
+        </record>
+
+        <!-- Finance Document Type Action -->
+	    <record model="ir.actions.act_window" id="df_action_finance_document_type_tree">
+			<field name="type">ir.actions.act_window</field>
+        	<field name="res_model">df.finance.document.type</field>
+	        <field name="view_type">form</field>
+			<field name="view_id" ref="df_finance_document_type_tree_view"/>
+    	    <field name="view_mode">tree,form</field>
+	    </record>
+
+	    <menuitem name="Financial document types" 
+	    			parent="df_general_configuration_group_menu" 
+	    			id="df_finance_document_type_item_menu" 
+	    			action="df_action_finance_document_type_tree" 
+	    			sequence="0"/>
+    </data>
+</openerp>

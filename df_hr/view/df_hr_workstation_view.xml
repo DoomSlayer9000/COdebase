@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	    
+	    <!-- ===================== df_hr_workstation Views ===================== -->
+		
+		<record id="df_hr_workstation_view_tree" model="ir.ui.view">
+			<field name="name">df.hr.workstation.tree</field>
+			<field name="model">df.hr.workstation</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Workstations">
+					<field name="name" />
+					<field name="description"/>
+					<field name="local_id"/>
+				</tree>
+			</field>
+		</record>
+		
+		<record id="df_hr_workstation_view_form" model="ir.ui.view">
+			<field name="name">df.hr.workstation.form</field>
+			<field name="model">df.hr.workstation</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+			     <form string="Workstation" >
+					<field name="name" />
+					<field name="local_id" />
+					<newline/>
+					<field name="description" colspan="4"/>
+				</form>
+			</field>
+		</record>
+		
+		<record id="df_hr_workstation_view_search" model="ir.ui.view">
+			<field name="name">df.hr.workstation.search</field>
+			<field name="model">df.hr.workstation</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Workstations">
+					<field name="name" />
+					<field name="local_id" />
+					<newline />
+					<group string="Group By" expand="1">
+						<filter string="Local" icon="terp-camera_test" domain="[]"
+							context="{'group_by':'local_id'}" />
+					</group>
+				</search>
+			</field>
+		</record>
+		
+		<record id="df_hr_workstation_action" model="ir.actions.act_window">
+			<field name="res_model">df.hr.workstation</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_hr_workstation_view_tree" />
+			<field name="search_view_id" ref="df_hr_workstation_view_search" />
+		</record>
+	</data>
+</openerp>

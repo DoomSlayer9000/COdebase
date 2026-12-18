@@ -1,0 +1,555 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<!-- Invoices -->
+		<record id="df_invoice_form" model="ir.ui.view">
+			<field name="name">df.account.invoice.form</field>
+			<field name="inherit_id" ref="account.invoice_form" />
+			<field name="model">account.invoice</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<xpath expr="//form[@string='Invoice']" position="attributes">
+					<attribute name="string"></attribute>
+				</xpath>
+
+				<field name="currency_id" position="replace" />
+				<field name="journal_id" position="after">
+					<field name="currency_id" />
+				</field>
+
+				<field name="currency_id" position="attributes">
+					<attribute name="string">Currency</attribute>
+				</field>
+
+				<field name="address_invoice_id" position="attributes">
+					<attribute name="colspan">4</attribute>
+				</field>
+
+				<field name="date_invoice" position="replace" />
+				<field name="period_id" position="replace" />
+				<field name="address_invoice_id" position="after">
+					<newline />
+					<field name="emission_date_invoice" attrs="{'required': [('period_id','!=',False)]}" />
+					<field name="date_invoice" string="Receive date"
+						attrs="{'required': [('period_id','!=',False)]}" />
+					<field name="period_id" domain="[('state', '=', 'draft')]"
+						groups="account.group_account_user" widget="selection" />
+				</field>
+
+				<field name="partner_bank_id" position="replace" />
+				<field name="company_id" position="before">
+					<field domain="[('partner_id.ref_companies', 'in', [company_id])]"
+						name="partner_bank_id" groups="base.group_extended" />
+				</field>
+
+				<field name="payment_term" position="replace" />
+				<field name="date_due" position="before">
+					<field name="payment_term" widget="selection" />
+					<field name="projection_date" />
+				</field>
+
+				<field name="date_due" position="after">
+					<field name="payment_instrument" />
+				</field>
+
+				<field name="name" position="replace" />
+				<field name="payment_instrument" position="after">
+					<field name="name" />
+				</field>
+
+				<field name="address_contact_id" position="attributes">
+					<attribute name="colspan">1</attribute>
+				</field>
+				<field name="user_id" position="replace" />
+				<field name="address_contact_id" position="after">
+					<field name="user_id" />
+				</field>
+				<field name="fiscal_position" position="replace" />
+				<field name="user_id" position="after">
+					<field name="fiscal_position" groups="base.group_extended"
+						widget="selection" />
+				</field>
+
+				<field name="partner_id" position="before">
+					<field name="reference_number" />
+					<newline />
+				</field>
+				<field name="number" position="replace" />
+				<field name="reference_number" position="before">
+					<field name="number" />
+				</field>
+				<field name="partner_id" position="attributes">
+					<attribute name="domain">[('customer', '=',
+						True),('company_id','=',company_id)]</attribute>
+				</field>
+
+				<button name="invoice_cancel" position="attributes">
+					<attribute name="groups"></attribute>
+				</button>
+
+                <button name="invoice_cancel" position="after">
+					<button name="action_proform2_draft" states="proforma2" string="Draft" type="object" icon="terp-stock_effects-object-colorize"/>
+				</button>
+
+				<button name="action_cancel_draft" position="attributes">
+					<attribute name="invisible">True</attribute>
+				</button>
+
+				<xpath expr="//page[@string='Payments']" position="after">
+					<page string="Journal Items"
+						groups="account.group_account_user,account.group_account_manager">
+						<field name="all_move_lines" colspan="4" nolabel="1"
+							readonly="1">
+							<tree string="Journal Items">
+								<field name="move_id" />
+								<field name="ref" />
+								<field name="date" />
+								<field name="statement_id" />
+								<field name="partner_id" />
+								<field name="account_id" />
+								<field name="name" />
+								<field name="debit" />
+								<field name="credit" />
+								<field name="state" />
+								<field name="reconcile_id" />
+								<field name="amount_currency" />
+								<field name="currency_id" />
+							</tree>
+						</field>
+					</page>
+				</xpath>
+                <xpath expr="//page[@string='Journal Items']" position="after">
+					<page string="Payment Terms Dates">
+						<group colspan="4" col="4">
+							<field name="payment_term_dates" nolabel="1"/>
+						</group>
+					</page>
+				</xpath>
+				<xpath expr="//page[@string='Other Info']/field [@name='move_id']"
+					position="replace">
+					<field name="move_id" invisible="1" />
+				</xpath>
+
+			</field>
+		</record>
+		<!-- Supplier -->
+		<record id="df_invoice_supplier_form" model="ir.ui.view">
+			<field name="name">df.account.invoice.supplier.form</field>
+			<field name="inherit_id" ref="account.invoice_supplier_form" />
+			<field name="model">account.invoice</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<xpath expr="//form[@string='Supplier Invoice']" position="attributes">
+					<attribute name="string"></attribute>
+				</xpath>
+
+				<field name="date_invoice" position="replace" />
+				<field name="period_id" position="replace" />
+				<!---->
+				<xpath expr="//page[@string='Invoice']/field [@name='account_id']"
+					position="replace">
+				</xpath>
+				<!---->
+				<field name="address_invoice_id" position="after">
+					<newline />
+					<field name="emission_date_invoice" attrs="{'required': [('period_id','!=',False)]}" />
+					<field name="date_invoice" string="Receive date"
+						attrs="{'required': [('period_id','!=',False)]}" />
+					<field name="period_id" domain="[('state', '=', 'draft')]"
+						groups="account.group_account_user" widget="selection" />
+					<!---->
+					<newline />
+					<field
+						domain="[('company_id', '=', company_id), ('type', '=', 'payable')]"
+						name="account_id" groups="account.group_account_user" />
+					<!---->
+				</field>
+
+				<label string="(keep empty to use the current period)"
+					position="replace" />
+
+				<field name="currency_id" position="replace" />
+				<field name="journal_id" position="after">
+					<field name="currency_id" />
+				</field>
+
+				<field name="currency_id" position="attributes">
+					<attribute name="string">Currency</attribute>
+				</field>
+
+				<field name="address_invoice_id" position="attributes">
+					<attribute name="colspan">4</attribute>
+				</field>
+				<field name="partner_id" position="attributes">
+					<attribute name="domain">[('supplier', '=',
+						True),('company_id','=',company_id)]</attribute>
+				</field>
+
+				<field name="date_due" position="replace" />
+				<field name="payment_term" position="after">
+					<field name="date_due" />
+					<field name="projection_date" />
+				</field>
+				<field name="date_due" position="after">
+					<field name="payment_instrument" />
+				</field>
+				<field name="fiscal_position" position="replace" />
+				<field name="user_id" position="after">
+					<field name="fiscal_position" groups="base.group_extended"
+						widget="selection" />
+				</field>
+				<field name="reference_type" position="replace" />
+				<field name="fiscal_position" position="after">
+					<field name="reference_type" nolabel="0" size="0" />
+				</field>
+
+				<field name="reference" position="replace" />
+				<field name="reference_type" position="after">
+					<field name="reference" size="0"
+						attrs="{'readonly':[('state','!=','draft')]}" />
+				</field>
+				<field name="partner_id" position="before">
+					<field name="reference_number" />
+					<newline />
+				</field>
+				<field name="number" position="replace" />
+				<field name="reference_number" position="before">
+					<field name="number" />
+				</field>
+
+				<button name="invoice_cancel" position="replace" />
+
+				<xpath expr="//page[@string='Payments']" position="after">
+					<page string="Journal Items"
+						groups="account.group_account_user,account.group_account_manager">
+						<field name="all_move_lines" colspan="4" nolabel="1"
+							readonly="1">
+							<tree string="Journal Items">
+								<field name="move_id" />
+								<field name="ref" />
+								<field name="date" />
+								<field name="statement_id" />
+								<field name="partner_id" />
+								<field name="account_id" />
+								<field name="name" />
+								<field name="debit" />
+								<field name="credit" />
+								<field name="state" />
+								<field name="reconcile_id" />
+								<field name="amount_currency" />
+								<field name="currency_id" />
+							</tree>
+						</field>
+					</page>
+				</xpath>
+                <xpath expr="//page[@string='Journal Items']" position="after">
+					<page string="Payment Terms Dates">
+						<group colspan="4" col="4">
+							<field name="payment_term_dates" nolabel="1"/>
+						</group>
+					</page>
+				</xpath>
+				<xpath expr="//page[@string='Other Info']/field [@name='move_id']"
+					position="replace">
+					<field name="move_id" invisible="1" />
+				</xpath>
+
+				<xpath
+					expr="//page[@string='Invoice']/field[@name='invoice_line']/tree/field[@name='invoice_line_tax_id']"
+					position="attributes">
+					<attribute name="invisible">1</attribute>
+				</xpath>
+
+			</field>
+		</record>
+		<record id="df_invoice_refund_wizard" model="ir.ui.view">
+			<field name="name">df.account.invoice.refund.wizard</field>
+			<field name="inherit_id" ref="account.view_account_invoice_refund" />
+			<field name="model">account.invoice.refund</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<xpath expr="/form[@string='Refund Invoice']/group[last()-1]"
+					position="replace">
+					<label align="0.0" width="300"
+						string="Refund Invoice: Creates the refund invoice, ready for editing." />
+					<label align="0.0" width="500" colspan="4"
+						string="Cancel Invoice: Creates the refund invoice, validate and reconcile it to cancel the current invoice." />
+					<label align="0.0" width="550" colspan="4"
+						string="Modify Invoice: Cancels the current invoice and creates a new copy of it ready for editing." />
+				</xpath>
+			</field>
+		</record>
+
+		<record id="df_view_invoice_line_form" model="ir.ui.view">
+			<field name="name">df.account.invoice.line.form</field>
+			<field name="model">account.invoice.line</field>
+			<field name="inherit_id" ref="account.view_invoice_line_form" />
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+
+				<field name="price_unit" position="before">
+					<newline />
+				</field>
+
+				<field name="price_unit" position="replace" />
+				<field name="account_id" position="replace" />
+				<field name="discount" position="replace" />
+
+				<xpath expr="//newline[1]" position="after">
+					<field name="price_unit" colspan="2" />
+					<!--<label string="" colspan="2" name="label_1"/> -->
+					<field
+						domain="[('company_id', '=', parent.company_id), ('journal_id', '=', parent.journal_id), ('type', 'in', ('other','income','expense'))]"
+						name="account_id"
+						on_change="onchange_account_id(product_id, parent.partner_id, parent.type, parent.fiscal_position,account_id)"
+						colspan="2" />
+					<!--<label string="" colspan="2" name="label_2"/> -->
+					<field name="discount" colspan="2" />
+				</xpath>
+
+				<!--<field name="account_analytic_id" position="attributes"> -->
+				<!--<attribute name="domain">[('company_id', '=', parent.company_id), 
+					('parent_id', '!=', False)]</attribute> -->
+				<!--</field> -->
+
+				<separator string="Notes" position="replace" />
+				<field name="note" position="replace" />
+				<field name="invoice_line_tax_id" position="after">
+					<separator string="Notes" colspan="4" />
+					<field colspan="4" name="note" nolabel="1" />
+				</field>
+
+				<field name="product_id" position="attributes">
+					<attribute name="required">1</attribute>
+				</field>
+
+			</field>
+		</record>
+
+		<!-- -->
+
+		<record id="df_view_account_invoice_filter" model="ir.ui.view">
+			<field name="name">account.invoice.select</field>
+			<field name="model">account.invoice</field>
+			<field name="inherit_id" ref="account.view_account_invoice_filter" />
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+
+				<xpath expr="//group/field[@name='journal_id']" position="replace" />
+				<xpath expr="//group/field[@name='period_id']" position="replace" />
+
+				<field name="user_id" position="after">
+					<field name="journal_id" widget="selection" />
+					<field name="period_id" string="Period" />
+				</field>
+
+				<field name="number" position="attributes">
+					<attribute name="help">Invoice's Number or Origin</attribute>
+				</field>
+
+				<xpath expr="//group[@string='Group By...']/filter[@string='Partner']"
+					position="attributes">
+					<attribute name="help">Group by partner</attribute>
+				</xpath>
+
+				<xpath
+					expr="//group[@string='Group By...']/filter[@string='Responsible']"
+					position="attributes">
+					<attribute name="help">Group by responsible</attribute>
+				</xpath>
+
+				<xpath expr="//group[@string='Group By...']/filter[@string='Journal']"
+					position="attributes">
+					<attribute name="help">Group by journal</attribute>
+				</xpath>
+
+				<xpath expr="//group[@string='Group By...']/filter[@string='State']"
+					position="attributes">
+					<attribute name="help">Group by state</attribute>
+				</xpath>
+
+				<xpath expr="//group[@string='Group By...']/filter[@string='Period']"
+					position="attributes">
+					<attribute name="help">Group by period</attribute>
+				</xpath>
+
+				<xpath
+					expr="//group[@string='Group By...']/filter[@string='Invoice Date']"
+					position="attributes">
+					<attribute name="help">Group by Invoice Date</attribute>
+				</xpath>
+
+				<xpath expr="//group[@string='Group By...']/filter[@string='Due Date']"
+					position="attributes">
+					<attribute name="help">Group by Due Date</attribute>
+				</xpath>
+				<xpath
+					expr="//group[@string='Group By...']/filter[@string='Due Date']" position="after">
+					<filter string="Projection Date" icon="terp-go-month" domain="[]"  context="{'group_by':'projection_date'}" help="Group by Projection Date"/>
+				</xpath>
+				
+            </field>
+         </record>
+        
+         <record id="df_view_invoice_tree" model="ir.ui.view">
+            <field name="name">df.account.invoice.tree</field>
+            <field name="model">account.invoice</field>
+            <field name="inherit_id" ref="account.invoice_tree" />
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+            	<xpath expr="//tree[@string='Invoice']" position="attributes">
+					<attribute name="string">Invoices</attribute>
+				</xpath>
+
+				<field name="currency_id" position="attributes">
+					<attribute name="string">Open</attribute>
+				</field>
+
+				<button name="invoice_open" position="attributes">
+					<attribute name="states">pending</attribute>
+				</button>
+
+			</field>
+		</record>
+
+		<delete model="ir.actions.act_window"
+			search="[('name','=','Confirm Draft Invoices'),('res_model','=','account.invoice.confirm'),('src_model','=','account.invoice')]" />
+
+		<record id="df_action_invoice" model="ir.actions.act_window">
+			<field name="res_model">account.invoice</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form,calendar,graph</field>
+			<field eval="False" name="view_id" />
+			<field name="domain">[('type','=','out_invoice')]</field>
+			<field name="context">{'default_type':'out_invoice',
+				'type':'out_invoice', 'journal_type': 'sale'}</field>
+			<field name="search_view_id" ref="df_view_account_invoice_filter" />
+			<field name="help">With Customer Invoices you can create and manage
+				sales invoices issued to your customers. OpenERP can also generate
+				draft invoices automatically from sales orders or deliveries. You
+				should only confirm them before sending them to your customers.
+			</field>
+		</record>
+
+
+		<record id="df_action_invoice_tree_view" model="ir.actions.act_window.view">
+			<field eval="1" name="sequence" />
+			<field name="view_id" ref="df_view_invoice_tree" />
+			<field name="view_mode">tree</field>
+			<field name="act_window_id" ref="df_action_invoice" />
+		</record>
+
+		<record id="df_action_invoice_form_view" model="ir.actions.act_window.view">
+			<field eval="2" name="sequence" />
+			<field name="view_id" ref="df_invoice_form" />
+			<field name="view_mode">form</field>
+			<field name="act_window_id" ref="df_action_invoice" />
+		</record>
+		<!-- <menuitem action="df_action_invoice" name="Customer Invoices" id="menu_action_invoice_customer" 
+			parent="account.menu_finance_receivables"/> -->
+		<record id="df_action_invoice_supplier" model="ir.actions.act_window">
+			<field name="res_model">account.invoice</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form,calendar,graph</field>
+			<field eval="False" name="view_id" />
+			<field name="domain">[('type','=','in_invoice')]</field>
+			<field name="context">{'default_type': 'in_invoice', 'type':
+				'in_invoice', 'journal_type': 'purchase'}</field>
+			<field name="search_view_id" ref="df_view_account_invoice_filter" />
+			<field name="help">With Supplier Invoices you can enter and manage
+				invoices issued by your suppliers. OpenERP can also generate draft
+				invoices automatically from purchase orders or receipts. This way,
+				you can control the invoice from your supplier according to what you
+				purchased or received.</field>
+		</record>
+
+		<record id="df_action_invoice_supplier_form_view" model="ir.actions.act_window.view">
+			<field eval="1" name="sequence" />
+			<field name="view_id" ref="df_invoice_supplier_form" />
+			<field name="view_mode">form</field>
+			<field name="act_window_id" ref="df_action_invoice_supplier" />
+		</record>
+
+		<record id="df_action_invoice_supplier_tree_view" model="ir.actions.act_window.view">
+			<field eval="0" name="sequence" />
+			<field name="view_mode">tree</field>
+			<field name="act_window_id" ref="df_action_invoice_supplier" />
+		</record>
+
+		<record id="df_action_invoice_supplier_calendar_view" model="ir.actions.act_window.view">
+			<field eval="2" name="sequence" />
+			<field name="view_mode">calendar</field>
+			<field name="act_window_id" ref="df_action_invoice_supplier" />
+		</record>
+
+		<record id="df_action_invoice_supplier_graph_view" model="ir.actions.act_window.view">
+			<field eval="3" name="sequence" />
+			<field name="view_mode">graph</field>
+			<field name="act_window_id" ref="df_action_invoice_supplier" />
+		</record>
+		<!-- <menuitem action="df_action_invoice_supplier" id="menu_action_invoice_supplier" 
+			name="Supplier Invoices" parent="account.menu_finance_payables"/> -->
+
+		<record id="df_action_invoice_refund" model="ir.actions.act_window">
+			<field name="res_model">account.invoice</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form,calendar,graph</field>
+			<field eval="False" name="view_id" />
+			<field name="domain">[('type','=','out_refund')]</field>
+			<field name="context">{'default_type':'out_refund', 'type':'out_refund',
+				'journal_type': 'sale_refund'}</field>
+			<field name="search_view_id" ref="df_view_account_invoice_filter" />
+			<field name="help">With Customer Refunds you can manage the credit
+				notes for your customers. A refund is a document that credits an
+				invoice completely or partially. You can easily generate refunds and
+				reconcile them directly from the invoice form.</field>
+		</record>
+
+		<record id="df_action_invoice_refund_tree_view" model="ir.actions.act_window.view">
+			<field eval="1" name="sequence" />
+			<field name="view_id" ref="df_view_invoice_tree" />
+			<field name="view_mode">tree</field>
+			<field name="act_window_id" ref="df_action_invoice_refund" />
+		</record>
+
+		<record id="df_action_invoice_refund_form_view" model="ir.actions.act_window.view">
+			<field eval="2" name="sequence" />
+			<field name="view_mode">form</field>
+			<field name="view_id" ref="df_invoice_form" />
+			<field name="act_window_id" ref="df_action_invoice_refund" />
+		</record>
+		<!-- <menuitem action="df_action_invoice_refund" name="Customer Refunds" 
+			id="menu_action_invoice_refund" parent="account.menu_finance_receivables"/> -->
+		<record id="df_action_invoice_supplier_refund" model="ir.actions.act_window">
+			<field name="res_model">account.invoice</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form,calendar,graph</field>
+			<field eval="False" name="view_id" />
+			<field name="domain">[('type','=','in_refund')]</field>
+			<field name="context">{'default_type': 'in_refund', 'type': 'in_refund',
+				'journal_type': 'purchase_refund'}</field>
+			<field name="search_view_id" ref="df_view_account_invoice_filter" />
+			<field name="help">With Supplier Refunds you can manage the credit
+				notes you receive from your suppliers. A refund is a document that
+				credits an invoice completely or partially. You can easily generate
+				refunds and reconcile them directly from the invoice form.</field>
+		</record>
+
+		<record id="df_action_invoice_supplier_refund_tree_view" model="ir.actions.act_window.view">
+			<field eval="1" name="sequence" />
+			<field name="view_mode">tree</field>
+			<field name="act_window_id" ref="df_action_invoice_supplier_refund" />
+		</record>
+
+		<record id="df_action_invoice_supplier_refund_form_view" model="ir.actions.act_window.view">
+			<field eval="2" name="sequence" />
+			<field name="view_id" ref="df_invoice_supplier_form" />
+			<field name="view_mode">form</field>
+			<field name="act_window_id" ref="df_action_invoice_supplier_refund" />
+		</record>
+
+		<!-- <menuitem action="df_action_invoice_supplier_refund" name="Supplier 
+			Refunds" id="menu_action_invoice_supplier_refund" parent="account.menu_finance_payables"/> -->
+
+	</data>
+</openerp>

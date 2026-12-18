@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    	<record id="view_asset_invoice_category_form" model="ir.ui.view">
+            <field name="name">df.asset.invoice.category.form</field>
+            <field name="model">account.asset.category</field>
+            <field name="type">form</field>
+<!--             <field name="priority">4</field> -->
+            <field name="inherit_id" ref="df_asset.view_account_asset_category_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='account_donationen_id']" position="after">
+                	<field name="account_income_sale_id"/>
+                    <field name="account_expense_sale_id"/>
+                    <field name="account_provisions_id"/>
+                </xpath>
+                <xpath expr="//field[@name='indicator_id']" position="after">
+                    <group colspan="4">
+                        <separator  colspan="2" string="Income indicator for sale asset"/>
+                        <separator  colspan="2" string="Outcome indicator for sale asset"/>
+                    </group>
+                	<field name="income_indicator_id"/>
+                    <field name="outcome_indicator_id"/>
+                </xpath>
+            </field>
+        </record>
+        <record model="ir.ui.view" id="df_asset_invoice_view_asset_move_search">
+            <field name="name">df.asset.invoice.view.asset.move.search</field>
+            <field name="model">df.asset.move</field>
+            <field name="type">search</field>
+            <field name="priority">1</field>
+            <field name="inherit_id" ref="df_asset.view_asset_move_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="/search/group[@string='Group By...']/filter[@string='Operation type']" position="after">
+                    <filter string="Move the sale asset" name="asset_move_category_code" domain="[('asset_move_category_code','=','07')]" icon="terp-stock_symbol-selection" help = "Move the sale asset."/>
+                </xpath>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_asset_move_tree">
+            <field name="name">df.asset.move.tree</field>
+            <field name="model">df.asset.move</field>
+            <field name="type">tree</field>
+            <field name="priority">1</field>
+            <field name="inherit_id" ref="df_asset.view_asset_move_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='state']" position="after">
+                    <field name="invoice_state"/>
+                </xpath>
+                <xpath expr="//button[@name='revert']" position="replace">
+                    <button name="revert" string="Revert" icon="gtk-revert-to-saved" type="object" attrs="{'invisible':['|','|','|','|',('state','in', (False,'draft','canceled','approved')),('revert_move','=',False),('is_linking_module','!=',False),('move_confirmed','!=',True),('invoice_state','not in',('none','2binvoiced'))]}"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</openerp>

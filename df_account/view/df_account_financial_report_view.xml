@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	<!--
+	    =========================
+	    Financial Report
+	    =========================
+	    -->
+		   	<!--  Form     -->
+		<record id="df_view_account_financial_report_form_inherit" model="ir.ui.view">
+		    <field name="name">df.account.financial.report.inherit</field>
+			<field name="model">account.financial.report</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="account.view_account_financial_report_form" />
+			<field name="arch" type="xml">
+				 <data>
+				 	<xpath expr="//field[@name='style_overwrite']" position="after">
+                        <field name="editable" invisible='1'/>
+                        <field name="change_sign" attrs="{'readonly': [('editable','=',False)]}"/>
+                        <field name="show_in_document" attrs="{'readonly': [('editable','=',False)]}"/>
+                        <field name="sumable" attrs="{'readonly': [('editable','=',False)]}"/>                        
+                	</xpath>
+				 	
+				 	<field name="name" position="replace">
+				 		<field name="name" attrs="{'readonly': [('editable','=',False)]}" /> 
+                	</field>
+                	
+                	<field name="parent_id" position="replace">
+                    	<field name="parent_id" attrs="{'readonly': [('editable','=',False)]}"/>
+                    </field>	
+                    
+                    <field name="sequence" position="replace">	
+                        <field name="sequence" attrs="{'readonly': [('editable','=',False)]}"/>
+                    </field>
+                    
+                    <field name="type" position="replace">                    
+                        <field name="type" attrs="{'readonly': [('editable','=',False)]}"/>
+                    </field>
+                    
+                    <field name="sign" position="replace"> 
+                        <field name="sign" attrs="{'readonly': [('editable','=',False)]}"/>
+                    </field>
+                        
+                    <field name="style_overwrite" position="replace"> 
+                        <field name="style_overwrite" attrs="{'readonly': [('editable','=',False)]}"/>	
+                    </field>
+                        
+                    <field name="display_detail" position="replace"> 
+                        <field name="display_detail" attrs="{'invisible': [('type','not in',['accounts','account_type'])],'readonly': [('editable','=',False)]}"  colspan="2"/>
+                    </field>
+                    
+                    <field name="account_ids" position="replace"> 
+                        <field name="account_ids" nolabel="1" colspan="6" attrs="{'invisible': [('type', '!=', 'accounts')],'readonly': [('editable','=',False)]}"/>
+                    </field>
+                    
+                    <field name="account_report_id" position="replace"> 
+                        <field name="account_report_id" attrs="{'invisible': [('type', '!=', 'account_report')],'readonly': [('editable','=',False)]}"/>
+                    </field>
+                        
+                   <field name="account_type_ids" position="replace"> 
+                        <field name="account_type_ids" nolabel="1" attrs="{'invisible': [('type', '!=', 'account_type')],'readonly': [('editable','=',False)]}"/>
+				 	</field>
+				 	
+                    <field name="sequence" position="replace">
+                    	<field name="sequence" on_change="onchange_sequence(sequence)" attrs="{'readonly': [('editable','=',False)]}"/>
+                	</field>
+                 </data>
+            </field>
+       	</record>	
+	</data>
+</openerp>

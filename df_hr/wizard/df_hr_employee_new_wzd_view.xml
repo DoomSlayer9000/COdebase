@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="df_hr_employee_new_wzd_view_form" model="ir.ui.view">
+            <field name="name">df.hr.employee.new.wzd.view.form</field>
+            <field name="model">df.hr.employee.new.wzd</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="New Employee Info">
+                    <group colspan="4" col="8">
+                        <group colspan="6" col="6">
+	                        <field name="code_length" invisible="1" />
+							<field name="code_equal_id_card" invisible="1" />
+							<field name="code_from_id_number" invisible="1" />
+							<field name="use_id_card" invisible="1" />
+							<field name="id_card_length" invisible="1" />
+					        <field name="name" on_change="onchange_name(name)" required="1" options='{"regex":"^[a-zA-Zá-úüÁ-ÚÜ][a-zA-Zá-úüÁ-ÚÜ\\-_\\ \\.]*$", "invalidMsg": "It should not contain special characters"}'/>
+							<field name="last_name1" on_change="onchange_last_name1(last_name1)" required="1" options='{"regex":"^[a-zA-Zá-úüÁ-ÚÜ][a-zA-Zá-úüÁ-ÚÜ\\-_\\ \\.]*$", "invalidMsg": "It should not contain special characters"}'/>
+							<field name="last_name2" on_change="onchange_last_name2(last_name2)" required="1" options='{"regex":"^[a-zA-Zá-úüÁ-ÚÜ][a-zA-Zá-úüÁ-ÚÜ\\-_\\ \\.]*$", "invalidMsg": "It should not contain special characters"}'/>
+							<newline />
+							<field name="identification_id" required="1" on_change="onchange_identification_id(identification_id)" options='{"regex":"(^[0-9]{2}(0[1-9]|1[012])(0[1-9]|[12][0-9]|3[01])[0-9]{5}$)|(^[0-9]{6}$)","invalidMsg":"Invalid value. Only accept number of 11 or 6 digit."}'/>
+							<newline />
+							<field name="birthday" on_change="onchange_birthday(birthday)" options='{"lessThan": "0"}'/>
+							<field name="age" required="1" />
+							<field name="gender" required="1"/>
+							<newline />
+							<field name="company_id" required="1" widget="selection" groups="base.group_multi_company,base.group_extended" on_change="onchange_company(company_id)"/>
+	                    </group>
+                        <group colspan="2" col="1">
+                          <field name="photo" widget='image' nolabel="1"/>
+                        </group>
+                    </group>
+                    <group colspan="4" col="8">
+				        <button icon="gtk-cancel" string="Cancel" special="cancel"/>
+				        <button icon="gtk-go-forward" string="Save" name="hire_employee" type="object"/>
+			        </group>
+               </form>
+            </field>
+        </record> 
+        
+    </data>
+</openerp>

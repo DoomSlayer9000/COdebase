@@ -1,0 +1,959 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_payment_request
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2014-07-23 18:38+0000\n"
+"PO-Revision-Date: 2014-07-23 18:38+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: df_payment_request
+#: field:df.payment.request,pending:0
+#: field:df.payment.request,pending_amount:0
+#: field:df.payment.request.line,pending_amount:0
+msgid "Pending amount"
+msgstr "Importe pendiente"
+
+#. module: df_payment_request
+#: field:df.payment.request,solicited_amount:0
+msgid "Amount solicited"
+msgstr "Importe solicitado"
+
+#. module: df_payment_request
+#: field:df.payment.request,provenance:0
+msgid "Provenance"
+msgstr "Procedencia"
+
+#. module: df_payment_request
+#: model:ir.actions.act_window,name:df_payment_request.df_payment_request_type_tree_view_action
+msgid "Request type"
+msgstr "Tipo de solicitud"
+
+#. module: df_payment_request
+#: code:addons\df_payment_request\df_payment_request.py:859
+#: field:df.payment.request,payed_amount:0
+#, python-format
+msgid "Payed amount"
+msgstr "Pagado"
+
+#. module: df_payment_request
+#: view:df.payment.request.line:0
+msgid "Reconciled ..."
+msgstr "Reconciliado ..."
+
+#. module: df_payment_request
+#: field:df.payment.request,cant_payment_order_generated:0
+msgid "cant_payment_order_generated"
+msgstr "cant_payment_order_generated"
+
+#. module: df_payment_request
+#: code:addons\df_payment_request\df_payment_request.py:172
+#, python-format
+msgid "The reception date can't less than the emission date."
+msgstr "La fecha de recepción no puede ser anterior a la fecha de emisión."
+
+#. module: df_payment_request
+#: field:df.payment.request.line,financial_id:0
+msgid "Financial indicator"
+msgstr "Indicador Financiero"
+
+#. module: df_payment_request
+#: constraint:df.finance.talonary:0
+msgid "The sequence is contained in other checkbook!"
+msgstr "La secuencia de este talonario está contenida dentro de otro."
+
+#. module: df_payment_request
+#: view:df.payment.request:0
+msgid "Reference order"
+msgstr "Orden referencia"
+
+#. module: df_payment_request
+#: field:df.payment.request,reception_date:0
+msgid "Reception date"
+msgstr "Fecha planificada"
+
+#. module: df_payment_request
+#: field:df.payment.request,partner_company_id:0
+msgid "partner_company_id"
+msgstr "Partner de la compañía"
+
+#. module: df_payment_request
+#: help:df.payment.request,name:0
+msgid "Name of the payment request compose by type short description, code and partner."
+msgstr "Nombre de la solicitud de pago que está compuesto por la descripción corta, código y proveedor."
+
+#. module: df_payment_request
+#: help:df.payment.request,emission_date:0
+msgid "Date it was issued the request."
+msgstr "La fecha de emisión de la solicitud es requerida."
+
+#. module: df_payment_request
+#: code:addons\df_payment_request\df_payment_request.py:881
+#, python-format
+msgid "There is not an active sequence by payment request type."
+msgstr "No existe un talonario activo para este tipo de solicitud."
+
+#. module: df_payment_request
+#: field:df.payment.request,company_id:0
+#: field:df.payment.request.type,company_id:0
+msgid "Company"
+msgstr "Compañía"
+
+#. module: df_payment_request
+#: field:df.payment.request.line,residual:0
+msgid "Residual"
+msgstr "Pendiente"
+
+#. module: df_payment_request
+#: view:df.finance.talonary:0
+msgid "Day: %(day)s"
+msgstr "Día: %(day)s"
+
+#. module: df_payment_request
+#: view:df.finance.talonary:0
+msgid "Minute: %(min)s"
+msgstr "Minuto: %(min)s"
+
+#. module: df_payment_request
+#: constraint:df.payment.request:0
+msgid "Error: The provider is not correct. Verify that the selected vendor is provider type if the selected provenance is Purchase, otherwise the provider must be of type employee."
+msgstr "Error: El proveedor seleccionado no es correcto. Verifique dependiendo de la naturaleza de la orden si debe seleccionar un cliente, un proveedor o un empleado."
+
+#. module: df_payment_request
+#: code:addons\df_payment_request\df_payment_request.py:364
+#: code:addons\df_payment_request\df_payment_request_line.py:68
+#: selection:df.payment.request,state:0
+#: selection:df.payment.request.line,state:0
+#, python-format
+msgid "Approved"
+msgstr "Aprobada"
+
+#. module: df_payment_request
+#: selection:df.payment.request,provenance:0
+msgid "Purchase"
+msgstr "Compra"
+
+#. module: df_payment_request
+#: help:df.payment.request,pending_amount:0
+#: help:df.payment.request.line,pending_amount:0
+msgid "Total pending amount due."
+msgstr "Monto que queda pendiente por pagar de la solicitud."
+
+#. module: df_payment_request
+#: field:df.payment.request,pay_ord_currency:0
+msgid "pay_ord_currency"
+msgstr "Moneda del tipo de solicitud"
+
+#. module: df_payment_request
+#: constraint:df.finance.talonary:0
+msgid "That prefix was already defined for another checkbook."
+msgstr "Este prefijo ya ha sido definido en otro talonario."
+
+#. module: df_payment_request
+#: constraint:df.finance.talonary:0
+msgid "The End number has to be bigger than Start Number."
+msgstr "El número final debe ser mayor que el número inicial."
+
+#. module: df_payment_request
+#: code:addons\df_payment_request\df_payment_request_line.py:307
+#: view:df.payment.request.line:0
+#, python-format
+msgid "Payment request line"
+msgstr "Línea de detalle de la solicitud"
+
+#. module: df_payment_request
+#: code:addons\df_payment_request\df_payment_request.py:366
+#: selection:df.payment.request,state:0
+#, python-format
+msgid "Discarded"
+msgstr "Descartada"
+
+#. module: df_payment_request
+#: help:df.payment.request,reception_date:0
+msgid "Date it was received the request."
+msgstr "La fecha de recepción de la solicitud es requerida."
+
+#. module: df_payment_request
+#: code:addons\df_payment_request\df_payment_request.py:986
+#, python-format
+msgid "You have to complete required fields."
+msgstr "Usted debe completar todos los campos requeridos para continuar."
+
+#. module: df_payment_request
+#: code:addons\df_payment_request\df_payment_request_line.py:313
+#, python-format
+msgid "Amount receivable"
+msgstr "Importe a cobrar"
+
+#. module: df_payment_request
+#: model:ir.model,name:df_payment_request.model_df_finance_state_historic
+msgid "df.finance.state.historic"
+msgstr "Histórico de estados"
+
+#. module: df_payment_request
+#: field:df.payment.request.line,reference:0
+msgid "Reference"
+msgstr "Referencia"
+
+#. module: df_payment_request
+#: field:df.payment.request,emission_date:0
+msgid "Emission date"
+msgstr "Fecha emisión"
+
+#. module: df_payment_request
+#: constraint:df.payment.request:0
+msgid "Error: -The company bank account has to be in the currency below to the payment request type. \n"
+"-The company bank account cant be closed."
+msgstr "Error: -La cuenta bancaria de la compañía tiene que estar en la moneda del tipo de solicitud seleccionada. \n"
+"-La cuenta bancaria de la compañía no puede estar cerrada."
+
+#. module: df_payment_request
+#: view:df.payment.request:0
+#: field:df.payment.request,payment_order_ids:0
+#: field:df.payment.request.line,payment_order_line_ids:0
+msgid "Payment Orders"
+msgstr "Órdenes de pago"
+
+#. module: df_payment_request
+#: field:df.payment.request,bank_account_id:0
+msgid "Company bank account"
+msgstr "Cuenta bancaria de la compañía"
+
+#. module: df_payment_request
+#: constraint:df.finance.talonary:0
+msgid "The request type must be unique per active sequence!"
+msgstr "El tipo de solicitud debe ser único por Talonario activo."
+
+#. module: df_payment_request
+#: code:addons\df_payment_request\df_payment_request_line.py:457
+#, python-format
+msgid "You can not cancel a detail line related with a live finance document."
+msgstr "No puede cancelar una línea de detalle de una orden que se encuenta relacionada con un documento financiero.."
+
+#. module: df_payment_request
+#: field:df.payment.request,partner_id:0
+msgid "Partner"
+msgstr "Nombre"
+
+#. module: df_payment_request
+#: help:df.payment.request,provenance:0
+msgid "Module that comes the request."
+msgstr "Módulo de procedencia de la solicitud."
+
+#. module: df_payment_request
+#: field:df.payment.request,is_debit:0
+#: field:df.payment.request.line,is_debit:0
+msgid "Is debit"
+msgstr "Es débito"
+
+#. module: df_payment_request
+#: field:df.payment.request.line,reconciled_move_id:0
+msgid "Reconciled Account Move"
+msgstr "Reconciled Account Move"
+
+#. module: df_payment_request
+#: help:df.payment.request.line,financial_id:0
+msgid "Financial indicator associated with the request detail line."
+msgstr "Indicador financiero asociado a la línea de detalle de la solicitud."
+
+#. module: df_payment_request
+#: help:df.payment.request.type,currency_id:0
+msgid "Type of currency associated with the type of request."
+msgstr "Moneda asociada al tipo de solicitud."
+
+#. module: df_payment_request
+#: view:df.finance.talonary:0
+msgid "Current Year with Century: %(year)s"
+msgstr "Año actual con el siglo: %(year)s"
+
+#. module: df_payment_request
+#: help:df.payment.request.line,amount:0
+msgid "Total amount of request detail line."
+msgstr "Importe total de todas las líneas de detalle."
+
+#. module: df_payment_request
+#: field:df.payment.request.line,account_analytic_id:0
+msgid "Analytic account"
+msgstr "Cuenta analítica"
+
+#. module: df_payment_request
+#: field:df.payment.request,state:0
+#: field:df.payment.request.line,state:0
+msgid "State"
+msgstr "Estado"
+
+#. module: df_payment_request
+#: constraint:df.payment.request.line:0
+msgid "Error: The detail line amount has to be bigger than cero and less than solicited amount."
+msgstr "Error: El importe de la línea de detalle tiene que ser mayor que cero y menor que el importe solicitado."
+
+#. module: df_payment_request
+#: code:addons\df_payment_request\df_payment_request_type.py:55
+#: selection:df.payment.request.type,nature:0
+#, python-format
+msgid "Debit"
+msgstr "Débito"
+
+#. module: df_payment_request
+#: view:df.finance.talonary:0
+msgid "Day of the week (0:Monday): %(weekday)s"
+msgstr "Día de la semana (0:Lunes): %(weekday)s"
+
+#. module: df_payment_request
+#: field:df.payment.request,type_doc:0
+msgid "Document type"
+msgstr "Tipo de documento"
+
+#. module: df_payment_request
+#: code:addons\df_payment_request\df_payment_request.py:367
+#: code:addons\df_payment_request\df_payment_request_line.py:71
+#: selection:df.payment.request,state:0
+#: selection:df.payment.request.line,state:0
+#, python-format
+msgid "Pending reconciled"
+msgstr "Pendiente a reconciliar"
+
+#. module: df_payment_request
+#: constraint:df.payment.request:0
+msgid "Error: The reception date can't less than the emission date."
+msgstr "Error: La fecha de recepción no puede ser anterior a la fecha de emisión."
+
+#. module: df_payment_request
+#: help:df.payment.request,letter_amount:0
+msgid "Total amount due in letter."
+msgstr "Importe de la orden escrito en letras."
+
+#. module: df_payment_request
+#: field:df.payment.request,state_historic_ids:0
+msgid "State historic"
+msgstr "Histórico de estados"
+
+#. module: df_payment_request
+#: code:addons\df_payment_request\df_payment_request.py:365
+#: code:addons\df_payment_request\df_payment_request_line.py:69
+#: selection:df.payment.request,state:0
+#: selection:df.payment.request.line,state:0
+#, python-format
+msgid "Rejected"
+msgstr "Rechazada"
+
+#. module: df_payment_request
+#: model:ir.model,name:df_payment_request.model_df_finance_talonary
+msgid "Talonary model for the use of financials documents"
+msgstr "Talonario para el uso en documentos financieros."
+
+#. module: df_payment_request
+#: constraint:df.payment.request:0
+msgid "Error: The reference payment request has to be in different currency that the current payment request."
+msgstr "Error: La solicitud de pago de referencia tiene que estar en una moneda diferente a la moneda de la presente solicitud de pago."
+
+#. module: df_payment_request
+#: code:addons\df_payment_request\df_payment_request.py:363
+#: code:addons\df_payment_request\df_payment_request_line.py:67
+#: view:df.payment.request:0
+#: selection:df.payment.request,state:0
+#: selection:df.payment.request.line,state:0
+#, python-format
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: df_payment_request
+#: view:df.payment.request:0
+msgid "Detail Lines"
+msgstr "Líneas de detalle"
+
+#. module: df_payment_request
+#: field:df.payment.request,is_employee:0
+msgid "Is employee"
+msgstr "Es empleado"
+
+#. module: df_payment_request
+#: view:df.payment.request:0
+msgid "Payment requests"
+msgstr "Solicitudes de pago"
+
+#. module: df_payment_request
+#: view:df.payment.request:0
+msgid "Observation"
+msgstr "Observaciones"
+
+#. module: df_payment_request
+#: field:df.payment.request,signature:0
+#: field:df.payment.request.line,signature:0
+#: field:df.payment.request.type,signature:0
+msgid "Row security signature"
+msgstr "Row security signature"
+
+#. module: df_payment_request
+#: view:df.payment.request:0
+msgid "Supplier information"
+msgstr "Información del proveedor"
+
+#. module: df_payment_request
+#: field:df.payment.request.line,move_line1_id:0
+msgid "Account Move Line 1"
+msgstr "Línea de movimiento 1"
+
+#. module: df_payment_request
+#: field:df.payment.request.line,move_line2_id:0
+msgid "Account Move Line 2"
+msgstr "Línea de movimiento 2"
+
+#. module: df_payment_request
+#: code:addons\df_payment_request\df_payment_request_line.py:309
+#, python-format
+msgid "Amount payable"
+msgstr "Importe a pagar"
+
+#. module: df_payment_request
+#: view:df.payment.request:0
+msgid "Search: Payment requests"
+msgstr "Buscar: Solicitudes de pago"
+
+#. module: df_payment_request
+#: field:df.payment.request,detail_lines_ids:0
+msgid "Detail lines"
+msgstr "Líneas de detalle"
+
+#. module: df_payment_request
+#: constraint:df.payment.request:0
+msgid "Error: The partner bank account selected don´t below to the partner selected."
+msgstr "Error: La cuenta bancaria del cliente/proveedor seleccionada no está dentro de las cuentas bancarias del cliente/proveedor seleccionado."
+
+#. module: df_payment_request
+#: constraint:df.payment.request.line:0
+msgid "The indicator must be unique by request, analytic account and reference!"
+msgstr "El indicador debe ser único por solicitud, cuenta analítica y referencia"
+
+#. module: df_payment_request
+#: view:df.payment.request:0
+msgid "States history"
+msgstr "Histórico de estados"
+
+#. module: df_payment_request
+#: field:df.payment.request.type,short_description:0
+msgid "Short description"
+msgstr "Descripción corta"
+
+#. module: df_payment_request
+#: view:df.finance.talonary:0
+msgid "Legend (for prefix)"
+msgstr "Leyenda (para los prefijos)"
+
+#. module: df_payment_request
+#: view:df.finance.talonary:0
+msgid "Talonary Data"
+msgstr "Datos del talonario"
+
+#. module: df_payment_request
+#: model:ir.model,name:df_payment_request.model_df_payment_request_line
+msgid "df.payment.request.line"
+msgstr "df.payment.request.line"
+
+#. module: df_payment_request
+#: field:df.payment.request.type,currency_id:0
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: df_payment_request
+#: view:df.payment.request:0
+msgid "State date"
+msgstr "Fecha del estado"
+
+#. module: df_payment_request
+#: field:df.payment.request.line,reconciled:0
+msgid "Reconciled"
+msgstr "Conciliado"
+
+#. module: df_payment_request
+#: code:addons\df_payment_request\df_payment_request_line.py:311
+#, python-format
+msgid "Recovery request line"
+msgstr "Línea de solicitud"
+
+#. module: df_payment_request
+#: constraint:df.finance.talonary:0
+msgid "The Increment Number has to be bigger than zero."
+msgstr "El número de incremento debe ser mayor que 0."
+
+#. module: df_payment_request
+#: constraint:df.payment.request.type:0
+msgid "Error: The description must be unique by request type."
+msgstr "Error: La descripción debe ser única por tipo de solicitud."
+
+#. module: df_payment_request
+#: code:addons\df_payment_request\df_payment_request.py:361
+#: code:addons\df_payment_request\df_payment_request_line.py:65
+#: view:df.payment.request:0
+#: selection:df.payment.request,state:0
+#: selection:df.payment.request.line,state:0
+#, python-format
+msgid "Draft"
+msgstr "Abierta"
+
+#. module: df_payment_request
+#: help:df.payment.request.line,account_analytic_id:0
+msgid "Analytical account associated with the request detail line."
+msgstr "Cuenta analítica asociada con la línea de detalle."
+
+#. module: df_payment_request
+#: field:df.payment.request,partner_bank_account_id:0
+msgid "Partner bank account"
+msgstr "Cuenta bancaria"
+
+#. module: df_payment_request
+#: constraint:df.finance.talonary:0
+msgid "Already exits an active checkbook by document type and bank account!"
+msgstr "Ya existe un talonario activo para este tipo de documento y cuenta bancaria."
+
+#. module: df_payment_request
+#: view:df.payment.request:0
+#: view:df.payment.request.line:0
+msgid "Status"
+msgstr "Estado"
+
+#. module: df_payment_request
+#: field:df.payment.request,payment_request_id:0
+msgid "Reference payment request"
+msgstr "Solicitud de referencia"
+
+#. module: df_payment_request
+#: field:df.payment.request.line,nature:0
+#: field:df.payment.request.type,nature:0
+msgid "Nature"
+msgstr "Naturaleza"
+
+#. module: df_payment_request
+#: field:df.payment.request,read_time_stamp:0
+#: field:df.payment.request.line,read_time_stamp:0
+#: field:df.payment.request.type,read_time_stamp:0
+msgid "unknown"
+msgstr "Desconocido"
+
+#. module: df_payment_request
+#: view:df.payment.request:0
+msgid "Total Amount"
+msgstr "Importe total"
+
+#. module: df_payment_request
+#: constraint:df.payment.request:0
+msgid "Error: Have to exist at least one valid detail line in the payment request."
+msgstr "Error: Debe existir como mínimo una línea de detalle para la solicitud."
+
+#. module: df_payment_request
+#: code:addons\df_payment_request\df_payment_request.py:368
+#: code:addons\df_payment_request\df_payment_request_line.py:72
+#: view:df.payment.request:0
+#: selection:df.payment.request,state:0
+#: selection:df.payment.request.line,state:0
+#, python-format
+msgid "Paid"
+msgstr "Pagada"
+
+#. module: df_payment_request
+#: constraint:df.finance.talonary:0
+msgid "The cant of checkbook can t be zero."
+msgstr "La cantidad de talones no debe ser cero."
+
+#. module: df_payment_request
+#: view:df.payment.request:0
+msgid "Request State"
+msgstr "Estado"
+
+#. module: df_payment_request
+#: view:df.finance.talonary:0
+msgid "Day of the year: %(doy)s"
+msgstr "Día del año: %(doy)s"
+
+#. module: df_payment_request
+#: view:df.payment.request:0
+msgid "User"
+msgstr "Usuario"
+
+#. module: df_payment_request
+#: help:df.payment.request.type,description:0
+msgid "Descriptive name of the type of request."
+msgstr "Nombre descriptivo para el tipo de solicitud."
+
+#. module: df_payment_request
+#: view:df.finance.talonary:0
+msgid "Hour 00->12: %(h12)s"
+msgstr "Hora 00->12: %(h12)s"
+
+#. module: df_payment_request
+#: field:df.payment.request,payment_request_type_id:0
+msgid "Payment request type"
+msgstr "Tipo de solicitud de pago"
+
+#. module: df_payment_request
+#: constraint:df.finance.talonary:0
+msgid "The Padding has to be bigger or equal than zero."
+msgstr "El relleno tiene que ser mayor o igual a cero."
+
+#. module: df_payment_request
+#: help:df.payment.request.type,nature:0
+msgid "Document's Nature. Credit or debit."
+msgstr "Naturaleza del tipo de solicitud. Crédito o débito."
+
+#. module: df_payment_request
+#: help:df.payment.request,payment_request_type_id:0
+msgid "Type associated with the request."
+msgstr "Tipo asociado a la solicitud."
+
+#. module: df_payment_request
+#: view:df.finance.talonary:0
+msgid "Search: Recovery/Payment request sequences"
+msgstr "Buscar: Talonarios de solicitudes"
+
+#. module: df_payment_request
+#: code:addons\df_payment_request\df_payment_request.py:705
+#: code:addons\df_payment_request\df_payment_request.py:711
+#, python-format
+msgid "Invalid action!"
+msgstr "Acción no válida!"
+
+#. module: df_payment_request
+#: code:addons\df_payment_request\df_payment_request_type.py:56
+#: selection:df.payment.request.type,nature:0
+#, python-format
+msgid "Credit"
+msgstr "Crédito"
+
+#. module: df_payment_request
+#: code:addons\df_payment_request\df_payment_request.py:160
+#: code:addons\df_payment_request\df_payment_request.py:172
+#: code:addons\df_payment_request\df_payment_request.py:329
+#: code:addons\df_payment_request\df_payment_request.py:881
+#: code:addons\df_payment_request\df_payment_request.py:985
+#: code:addons\df_payment_request\df_payment_request.py:1014
+#: code:addons\df_payment_request\df_payment_request_line.py:49
+#: code:addons\df_payment_request\df_payment_request_line.py:456
+#, python-format
+msgid "Error"
+msgstr "Error"
+
+#. module: df_payment_request
+#: field:df.payment.request.line,used_in_paid:0
+msgid "Used in some paid"
+msgstr "Usado en algún pago"
+
+#. module: df_payment_request
+#: view:df.payment.request.type:0
+#: model:ir.ui.menu,name:df_payment_request.df_payment_request_type_menu
+msgid "request type"
+msgstr "Tipo"
+
+#. module: df_payment_request
+#: view:df.payment.request:0
+msgid "Type"
+msgstr "Tipo"
+
+#. module: df_payment_request
+#: view:df.payment.request:0
+#: view:df.payment.request.line:0
+#: view:df.payment.request.type:0
+msgid "General information"
+msgstr "Información general"
+
+#. module: df_payment_request
+#: constraint:df.finance.talonary:0
+msgid "The acquire date can't be less than the opening of the bank account or bigger than today."
+msgstr "La fecha de adquisición no debe ser menor que la fecha de apertura de la cuenta bancaria ni posterior a la fecha actual."
+
+#. module: df_payment_request
+#: view:df.payment.request:0
+msgid "Number"
+msgstr "Número"
+
+#. module: df_payment_request
+#: view:df.finance.talonary:0
+msgid "Current Year without Century: %(y)s"
+msgstr "Año actual sin el siglo: %(y)s"
+
+#. module: df_payment_request
+#: model:ir.model,name:df_payment_request.model_df_payment_request_type
+msgid "df.payment.request.type"
+msgstr "Tipo de solicitud"
+
+#. module: df_payment_request
+#: help:df.payment.request.type,short_description:0
+msgid "Short description of the type of request."
+msgstr "Descripción corta del tipo de solicitud."
+
+#. module: df_payment_request
+#: view:df.finance.talonary:0
+msgid "Recovery/Payment request sequence"
+msgstr "Talonario de solicitud"
+
+#. module: df_payment_request
+#: code:addons\df_payment_request\df_payment_request.py:489
+#: selection:df.payment.request,provenance:0
+#, python-format
+msgid "Treasury"
+msgstr "Tesorería"
+
+#. module: df_payment_request
+#: code:addons\df_payment_request\df_payment_request.py:160
+#, python-format
+msgid "The emission date can't bigger than today."
+msgstr "La fecha de emisión no puede ser posterior a la fecha en curso."
+
+#. module: df_payment_request
+#: code:addons\df_payment_request\df_payment_request.py:330
+#: code:addons\df_payment_request\df_payment_request_line.py:49
+#, python-format
+msgid "The detail line amount has to be bigger than cero."
+msgstr "El importe de la línea de detalle tiene que ser mayor que cero."
+
+#. module: df_payment_request
+#: model:ir.actions.act_window,name:df_payment_request.df_action_payment_request_sequence
+msgid "Payment/Recovery request sequence"
+msgstr "Talonarios de solicitudes"
+
+#. module: df_payment_request
+#: help:df.payment.request,partner_bank_account_id:0
+msgid "Bank account associated with the partner."
+msgstr "Cuenta bancaria asociada al proveedor."
+
+#. module: df_payment_request
+#: constraint:df.finance.talonary:0
+msgid "The Start number has to be bigger than zero."
+msgstr "El número de inicio debe ser mayor que cero."
+
+#. module: df_payment_request
+#: help:df.payment.request,bank_account_id:0
+msgid "Prognosis Bank account."
+msgstr "Cuenta bancaria pronóstico."
+
+#. module: df_payment_request
+#: field:df.payment.request,observations:0
+msgid "Observations"
+msgstr "Observaciones"
+
+#. module: df_payment_request
+#: field:df.payment.request,payment_request_number:0
+msgid "Payment request number"
+msgstr "Número de la solicitud de pago"
+
+#. module: df_payment_request
+#: help:df.payment.request,payed_amount:0
+msgid "Total amount due."
+msgstr "Importe total de la orden. Es el resultado de la suma de los importes de cada una de las líneas de detalle."
+
+#. module: df_payment_request
+#: code:addons\df_payment_request\df_payment_request.py:706
+#: code:addons\df_payment_request\df_payment_request.py:712
+#, python-format
+msgid "You can not delete the payment request in this state."
+msgstr "No se puede borrar una solicitud en este estado."
+
+#. module: df_payment_request
+#: field:df.payment.request.line,solicited_amount:0
+msgid "Solicited amount"
+msgstr "Importe solicitado"
+
+#. module: df_payment_request
+#: field:df.finance.talonary,payment_request_type_id:0
+msgid "request Type"
+msgstr "Tipo de solicitud"
+
+#. module: df_payment_request
+#: constraint:df.finance.talonary:0
+msgid "The End number has to be bigger or equal than zero."
+msgstr "El número final debe ser mayor o igual a cero."
+
+#. module: df_payment_request
+#: field:df.payment.request.type,description:0
+msgid "Description"
+msgstr "Descripción"
+
+#. module: df_payment_request
+#: field:df.payment.request.line,amount:0
+msgid "Paid amount"
+msgstr "Importe pagado"
+
+#. module: df_payment_request
+#: code:addons\df_payment_request\df_payment_request_line.py:70
+#: selection:df.payment.request.line,state:0
+#, python-format
+msgid "Canceled"
+msgstr "Cancelado"
+
+#. module: df_payment_request
+#: field:df.payment.request,letter_amount:0
+msgid "Letter amount"
+msgstr "Importe en letras"
+
+#. module: df_payment_request
+#: view:df.payment.request:0
+msgid "Bank account"
+msgstr "Cuenta bancaria"
+
+#. module: df_payment_request
+#: code:addons\df_payment_request\df_payment_request_line.py:329
+#: code:addons\df_payment_request\df_payment_request_line.py:342
+#, python-format
+msgid "Revert reconciled account move line "
+msgstr "Revertir línea del asiento reconciliada "
+
+#. module: df_payment_request
+#: model:res.groups,name:df_payment_request.group_po_admin
+msgid "Payment Request's Specialist"
+msgstr "Especialista de solicitudes"
+
+#. module: df_payment_request
+#: help:df.payment.request,partner_id:0
+msgid "Partner who is making the request."
+msgstr "Entidad que realiza la petición."
+
+#. module: df_payment_request
+#: view:df.finance.talonary:0
+msgid "Seconde: %(sec)s"
+msgstr "Segundo: %(sec)s"
+
+#. module: df_payment_request
+#: view:df.payment.request:0
+#: help:df.payment.request,payment_request_id:0
+msgid "Reference request"
+msgstr "Referencia de la solicitud"
+
+#. module: df_payment_request
+#: help:df.payment.request.line,reference:0
+msgid "Character string that references the detail line of the bill."
+msgstr "Cadena de caracteres que hace referencia a la línea de detalle de la factura."
+
+#. module: df_payment_request
+#: view:df.payment.request:0
+msgid "Generate payment order"
+msgstr "Generar orden de pago"
+
+#. module: df_payment_request
+#: view:df.finance.talonary:0
+msgid "Week of the year: %(woy)s"
+msgstr "Semana del año: %(woy)s"
+
+#. module: df_payment_request
+#: field:df.finance.state.historic,payment_request_id:0
+#: view:df.payment.request:0
+#: field:df.payment.request.line,payment_request_id:0
+#: model:ir.ui.menu,name:df_payment_request.df_payment_request_menu
+msgid "Payment request"
+msgstr "Solicitud de pago"
+
+#. module: df_payment_request
+#: code:addons\df_payment_request\df_payment_request.py:533
+#: code:addons\df_payment_request\df_payment_request.py:941
+#: code:addons\df_payment_request\df_payment_request.py:973
+#, python-format
+msgid "No code"
+msgstr "Sin código"
+
+#. module: df_payment_request
+#: view:df.payment.request:0
+#: field:df.payment.request,name:0
+msgid "Name"
+msgstr "Nombre"
+
+#. module: df_payment_request
+#: model:ir.model,name:df_payment_request.model_df_payment_request
+msgid "df.payment.request"
+msgstr "df.payment.request"
+
+#. module: df_payment_request
+#: code:addons\df_payment_request\df_payment_request.py:362
+#: code:addons\df_payment_request\df_payment_request_line.py:66
+#: view:df.payment.request:0
+#: selection:df.payment.request,state:0
+#: selection:df.payment.request.line,state:0
+#: model:ir.ui.menu,name:df_payment_request.df_payment_request_conf_menu
+#: model:ir.ui.menu,name:df_payment_request.df_payment_request_general_menu
+#, python-format
+msgid "Request"
+msgstr "Solicitud"
+
+#. module: df_payment_request
+#: constraint:df.payment.request.type:0
+msgid "Error: The short description must be unique by request type."
+msgstr "Error: La descripción corta debe ser única por tipo de solicitud."
+
+#. module: df_payment_request
+#: field:df.payment.request,status_bar:0
+#: field:df.payment.request.line,status_bar:0
+msgid "Status Bar"
+msgstr "Barra de estados"
+
+#. module: df_payment_request
+#: view:df.finance.talonary:0
+msgid "Hour 00->24: %(h24)s"
+msgstr "Hora 00->24: %(h24)s"
+
+#. module: df_payment_request
+#: view:df.payment.request:0
+msgid "State History"
+msgstr "Histórico de estados"
+
+#. module: df_payment_request
+#: help:df.payment.request,payment_request_number:0
+msgid "Identification number of the request."
+msgstr "Número de identificación de la solicitud."
+
+#. module: df_payment_request
+#: field:df.payment.request,dummy:0
+msgid "dummy"
+msgstr "Ficticio"
+
+#. module: df_payment_request
+#: view:df.finance.talonary:0
+msgid "Month: %(month)s"
+msgstr "Mes: %(month)s"
+
+#. module: df_payment_request
+#: code:addons\df_payment_request\df_payment_request.py:1015
+#, python-format
+msgid "You can not change a payment request with reception date lower than today."
+msgstr "No se puede aprobar una solicitud de pago con fecha de recepción anterior a la fecha en curso."
+
+#. module: df_payment_request
+#: model:ir.ui.menu,name:df_payment_request.df_payment_request_sequence_item_menu
+msgid "request sequence"
+msgstr "Talonarios de solicitudes"
+
+#. module: df_payment_request
+#: view:df.payment.request:0
+msgid "Total Payed Amount"
+msgstr "Importe total pagado"
+
+#. module: df_payment_request
+#: view:df.payment.request:0
+msgid "Total Pending Amount"
+msgstr "Importe total pendiente"
+
+#. module: df_payment_request
+#: help:df.payment.request,amount:0
+msgid "Total amount."
+msgstr "Importe total"
+
+#. module: df_payment_request
+#: view:df.payment.request:0
+#: field:df.payment.request,amount:0
+msgid "Amount"
+msgstr "Importe"
+
+#. module: df_payment_request
+#: field:df.payment.request,payment_request_type_currency:0
+msgid "Payment request type currency"
+msgstr "Moneda del tipo de solicitud de pago"
+
+#. module: df_payment_request
+#: field:df.payment.request.line,type_doc:0
+msgid "Document Type"
+msgstr "Tipo de documento"
+

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+    <record id="df_internal_control_responsible_subprocess_tree_view" model="ir.ui.view">
+        <field name="name">df.internal.control.responsible.subprocess.tree</field>
+        <field name="model">df.internal.control.responsible.subprocess</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Responsible for Subprocesses" 
+            options='{"deletable": false, "addable": false, "selectable": true, "editable": false, "isClarkGable": false}'>
+                 <field name="subprocess_id"/>
+                 <field name="process_id"/>
+                 <field name="organizationunit_id"/>
+                 <field name="responsible_id"/>
+                 <field name="company_id"/>                    
+             </tree>
+        </field>
+    </record>
+
+	<record id="df_internal_control_responsible_subprocess_search_view" model="ir.ui.view">
+        <field name="name">df.internal.control.responsible.subprocess.search</field>
+        <field name="model">df.internal.control.responsible.subprocess</field>
+        <field name="type">search</field>
+        <field name="arch" type="xml">
+            <search string="Responsible for Subprocesses">
+              <group>                   
+              	   <field name="subprocess_id"/>
+                   <field name="process_id"/>
+                   <field name="organizationunit_id" widget="selection"/>
+                   <field name="responsible_id"/>
+                   <field name="company_id" widget="selection"/> 
+                </group>
+                <newline/>
+                <group string="Group by ...">
+                    <filter string="Process" icon="STOCK_EXECUTE" 
+                        context="{'group_by':'process_id'}" help="Group by process" domain="[]"/>
+                    <separator orientation="vertical"/>
+                    <filter string="Organizational Unit" icon="terp-personal" 
+                            domain="[]" context="{'group_by':'organizationunit_id'}" help="Group by organizational unit"/>
+                    <separator orientation="vertical"/>
+                    <filter string="Responsible" icon="terp-personal" 
+                    domain="[]" context="{'group_by':'responsible_id'}" help="Group by responsible of subprocess"/>
+                    <separator orientation="vertical"/>
+                    <filter string="Company" icon="STOCK_HOME" 
+                    context="{'group_by':'company_id'}" help="Group by company"/>
+                    <separator orientation="vertical"/>
+                </group>                
+            </search>
+        </field>
+    </record>
+    
+    <record id="df_action_internal_control_responsible_subprocess_tree" model="ir.actions.act_window">
+        <field name="res_model">df.internal.control.responsible.subprocess</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree</field>
+        <field name="search_view_id" ref="df_internal_control_responsible_subprocess_search_view"/>
+     </record>
+
+    <menuitem action="df_action_internal_control_responsible_subprocess_tree"
+             id="df_internal_control_process_management_process_specific_objective_responsubprocess_item_menu" 
+             name="Responsible For Subprocess" 
+             parent="df_internal_control_base.df_internal_control_analysis_group_menu"
+             sequence="3"/>
+
+</data>
+</openerp>

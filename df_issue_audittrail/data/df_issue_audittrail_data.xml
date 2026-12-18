@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+	
+		<!-- Issue configuring's rules -->
+		<record model="audittrail.rule" id="issue_crud_trail_rule">
+			<field name="name">Issue CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.issue')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+
+	</data>
+</openerp>

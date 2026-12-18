@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="df_versat_import_form_view" model="ir.ui.view">
+			<field name="name">df.versat.import.form</field>
+			<field name="model">df.versat.import</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="File name">
+					<group col="2" >
+						<group col="2" colspan="2">
+                            <separator string="Select a format." colspan="2"/>
+                            <field name="level_1" />
+                            <field name="level_2" />
+                            <field name="level_3" />
+                            <field name="level_4" />
+                            <field name="level_5" />
+						    <separator string="Select a account file to import." colspan="2"/>
+							<field name="account_file" />
+							<field name="company_id" groups="base.group_multi_company"/>
+						</group>
+						<group col="6" colspan="6">
+                            <separator colspan="6"/>
+						    <button special="cancel" string="Cancel" icon="gtk-cancel" />
+							<button name="check_import" string="Process" type="object" icon="gtk-apply" />
+							<group colspan="4"/>
+						</group>
+					</group>
+				</form>
+			</field>
+		</record>
+
+        <record id="df_action_versat_import" model="ir.actions.act_window">
+            <field name="name">VERSAT Import Account</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.versat.import</field>
+            <field name="view_id" ref="df_versat_import_form_view"/>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <record id="category_versat_configuration" model="ir.actions.todo.category">
+            <field name="name">Versat</field>
+            <field name="sequence">100</field>
+        </record>
+
+        <record id="df_versat_import_todo" model="ir.actions.todo">
+            <field name="action_id" ref="df_action_versat_import"/>
+            <field name="category_id" ref="category_versat_configuration"/>
+            <field name="sequence">100</field>
+            <field name="type">automatic</field>
+        </record>
+    </data>
+</openerp>

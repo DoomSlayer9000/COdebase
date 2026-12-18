@@ -1,0 +1,97 @@
+-
+  In order to test Initialize Schedule feature of Maintenance Preventive I create a Maintenance Object and I initialize the schedule, then I check that the Template associated is confirmed state
+
+-
+  I create a Intervention Activity 1
+-
+  !record {model: df.maintenance.intervention.activity, id: df_maintenance_intervention_activity_0}:
+    name: "Intervention 1"
+    sequence: 123
+-
+  I create a Intervention Product 1
+-
+  !record {model: df.maintenance.intervention.product, id: df_maintenance_intervention_product_0}:
+    quantity: 20
+    product_id: product.product_product_pc1
+    uom_id : product.product_uom_unit
+-
+  I create a Intervention Job
+-
+  !record {model: df.maintenance.intervention.job, id: df_maintenance_intervention_job_0}:
+    time: 423
+    job_id: hr.job_developer
+-
+  I create a Intervention 1
+-
+  !record {model: df.maintenance.intervention, id: df_maintenance_intervention_0}:
+    name: "Intervention 1"
+    abbreviation: "I1"
+    duration: 21
+    downtime: 70
+    activity_ids:
+      - name: "Activity 1"
+        sequence: 123
+      - name: "Activity 2"
+        sequence: 43
+      - name: "Activity 3"
+        sequence: 27
+    job_ids:
+      - time: 20
+        job_id: hr.job_developer
+-
+  I create a Maintenance Template
+-
+  !record {model: df.maintenance.template, id: df_maintenance_template_0}:
+    name: "Template 1"
+    description: "This is the Template 1"
+    frequency_schedule: 8
+    uom_calendar: "day"
+    reading_frequency: 452
+    uom_id: product.product_uom_unit
+    intervention_ids:
+      - intervention_id: df_maintenance_intervention_0
+        number_interval: 45
+-
+  I create a Maintenance Object Type
+-
+  !record {model: df.maintenance.object.type, id: df_maintenance_object_type_0}:
+    name: "Object Type 1"
+-
+  I create a Maintenance Object
+-
+  !record {model: df.maintenance.object, id: df_maintenance_object_0}:
+    resource_id: resource.resource_developer
+    code: 8507
+    description: "This is object 8507"
+    type_id: df_maintenance_object_type_0
+-
+    I test that the Maintenance Intervention Activity name is Intervention 1
+- 
+    !assert {model: df.maintenance.intervention.activity, id: df_maintenance_intervention_activity_0}:
+      - name == "Intervention 1"
+-
+    I test that the Maintenance Intervention Product quantity is 20
+- 
+    !assert {model: df.maintenance.intervention.product, id: df_maintenance_intervention_product_0}:
+      - quantity == 20
+-
+    I test that the Maintenance Intervention downtime is 70
+- 
+    !assert {model: df.maintenance.intervention, id: df_maintenance_intervention_0}:
+      - downtime == 70
+-
+    I test that the Maintenance Template state by default is draft and regimen is calendar
+- 
+    !assert {model: df.maintenance.template, id: df_maintenance_template_0}:
+      - state == "draft"
+      - regimen == "calendar"
+-
+  I Initialize the Programming of the Maintenance Object
+-
+  !python {model: df.maintenance.object}: |    
+    schedule_values = {
+        'object_id': ref('df_maintenance_object_0'),
+        'template_id': template_id        
+    }
+    self.initialize_schedule(cr, uid, schedule_values, context=None)
+-

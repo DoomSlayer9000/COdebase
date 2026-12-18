@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>      
+         
+      <!-- 
+      ====================
+      Resource Calendar
+      ====================   
+      -->  
+      <record id="df_hr_resource_calendar_view_form" model="ir.ui.view">
+            <field name="name">df.hr.resource.calendar.form</field>
+            <field name="model">resource.calendar</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="resource.resource_calendar_form"/>
+            <field name="arch" type="xml">
+                <form string="Working Time" position="replace">
+                    <form string="Working Schedule">
+                         <field colspan="2" name="name"/>
+	               		 <field colspan="2" name="date_start" required="1"/>
+	               		 <field colspan="2" name="type" invisible="1"/>
+	               		 <separator colspan="4" string ="Shift Sequences"/>  
+                         <newline/>
+	                     <field name="shift_ids" nolabel="1" colspan="4" on_change="on_change_shifts(shift_ids)" context="{'calendar_id':active_id}"/>   
+	                     <newline/>
+	                     <field name="company_id" groups="base.group_multi_company,base.group_extended"/>
+	                     <field name="worked_hours" widget="float_time"/>
+	               </form>
+                </form>
+            </field>
+        </record>
+
+      <record id="df_hr_resource_calendar_view_tree" model="ir.ui.view">
+            <field name="name">df.hr.resource.calendar.tree</field>
+            <field name="model">resource.calendar</field>
+            <field name="inherit_id" ref="resource.view_resource_calendar_tree"/>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Working Time" position="replace">
+                    <tree string="Working Schedules">
+	                    <field name="name"/>
+	                    <field name="date_start"/> 	                    
+	                    <field name="worked_hours" widget="float_time"/>
+	                </tree>
+                </tree>
+            </field>
+      </record>
+        
+      <record id="df_hr_resource_calendar_view_search" model="ir.ui.view">
+            <field name="name">df.hr.resource.calendar.search</field>
+            <field name="model">resource.calendar</field>
+            <field name="type">search</field>
+            <field name="inherit_id" ref="resource.view_resource_calendar_search"/>
+            <field name="arch" type="xml">
+                <search string="Search Working Time" position="replace">
+                    <search string="Working Schedules">
+	                    <field name="name"/>
+	                    <field name="date_start"/>                                                   
+                    </search> 
+                </search>
+            </field>
+      </record>
+        
+      <record id="df_hr_resource_calendar_action" model="ir.actions.act_window">
+            <field name="res_model">resource.calendar</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" eval="df_hr_resource_calendar_view_tree"/>
+            <field name="help">Define working hours and time table that could be scheduled to your project company</field>
+      </record>
+        
+      <!-- 
+      ========================
+      Resource Calendar Shifts
+      ========================   
+      --> 
+        
+       <record id="df_hr_resource_calendar_attendance_view_tree" model="ir.ui.view">
+            <field name="name">df.hr.resource.calendar.attendance.tree</field>
+            <field name="model">resource.calendar.attendance</field>
+            <field name="type">tree</field>
+            <field name="inherit_id" ref="resource.view_resource_calendar_attendance_tree"/>
+            <field name="arch" type="xml">
+                <tree string="Working Time" position="replace">
+                    <tree string="Shifts">
+	                    <field name="name"/>
+	                    <field name="hour_from" widget="float_time" />
+	                    <field name="hour_to" widget="float_time" />
+	                    <field name="rest_time" widget="float_time" />
+	                    <field name="time_out" widget="float_time"/>
+	                    <field name="worked_time" widget="float_time"/>
+	                    <field name="calendar_id" invisible="1"/>
+                    </tree>
+                </tree>
+            </field>
+       </record>
+
+        <record id="df_hr_resource_calendar_attendance_view_form" model="ir.ui.view">
+            <field name="name">df.hr.resource.calendar.attendance.form</field>
+            <field name="model">resource.calendar.attendance</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="df_base.view_resource_calendar_attendance_form1"/>
+            <field name="arch" type="xml">
+                <form string="Working Time" position="replace">
+                    <form string="Shift">
+                   		<group colspan="8" col="8">
+	                    	<field colspan="6" name="name" select="1" attrs="{'readonly':[('worked_time','=',0.0)]}"/>
+	                    	<field colspan="2" name="last_24_hours" on_change="on_change_values_shift(hour_from,hour_to,time_out,last_24_hours,context)"/>
+	                    	<newline/>	                    
+		                    <field name="hour_from" widget="float_time" on_change="on_change_values_shift(hour_from,hour_to,time_out,last_24_hours,context)"/>
+		                    <field name="hour_to" widget="float_time" attrs="{'readonly':[('last_24_hours','=',True)]}" on_change="on_change_values_shift(hour_from,hour_to,time_out,last_24_hours,context)"/>
+		                    <field name="rest_time" widget="float_time" attrs="{'readonly':[('last_24_hours','=',True)]}" />
+		                    <field name="time_out" widget="float_time" attrs="{'readonly':[('last_24_hours','=',True)]}" on_change="on_change_values_shift(hour_from,hour_to,time_out,last_24_hours,context)"/>
+	                    	<field name="worked_time" widget="float_time"/>
+	                    </group>
+	                    
+	                </form>
+                </form>
+            </field>
+        </record>
+        
+        <record id="df_hr_resource_calendar_attendance_view_search" model="ir.ui.view">
+            <field name="name">df.hr.resource.calendar.attendance.search</field>
+            <field name="model">resource.calendar.attendance</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Shifts">   
+                    <field name="name"/>                 
+                </search>
+            </field>
+        </record>
+        
+        <record id="df_hr_resource_calendar_attendance_action" model="ir.actions.act_window">
+            <field name="res_model">resource.calendar.attendance</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" eval="df_hr_resource_calendar_attendance_view_tree"/>
+        </record>
+        
+        
+      <!-- 
+      ====================================
+      Resource Calendar Shifts Relation
+      ====================================   
+      --> 
+        
+         <record id="df_hr_horary_shift_view_tree" model="ir.ui.view">
+            <field name="name">df.hr.horary.shift.tree</field>
+            <field name="model">df.hr.horary.shift</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Shifts">
+	                    <field name="order"/>
+	                    <field name="shift_id"/>
+	                    <field name="hour_from" widget="float_time" />
+	                    <field name="hour_to" widget="float_time" />
+	                    <field name="time_out" widget="float_time" />
+	                    <field name="worked_time" widget="float_time"/>
+	            </tree>
+            </field>
+        </record>
+
+        <record id="df_hr_horary_shift_view_form" model="ir.ui.view">
+            <field name="name">df.hr.horary.shift.form</field>
+            <field name="model">df.hr.horary.shift</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Shift">
+	                 <field name="order"/>
+	                 <field name="shift_id" on_change="on_change_shift(shift_id)"/>
+	                 <newline/>
+	                 <group colspan="8" col="8">
+		                 <field name="hour_from" colspan="2" widget="float_time" />
+		                 <field name="hour_to" colspan="2" widget="float_time" />
+		                 <field name="time_out" colspan="2" widget="float_time"/>
+		                 <field name="worked_time" colspan="2" widget="float_time"/>
+	                 </group>
+	            </form>
+            </field>
+        </record>      
+      
+    </data>
+</openerp>

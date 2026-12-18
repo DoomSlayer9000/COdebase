@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    
+    <!-- 
+        ========== 
+        Meter Readings Wizard View
+        ========== 
+    -->
+        <record id="df_reading_record_add_form_view" model="ir.ui.view">
+            <field name="name">reading.record.wizard</field>
+            <field name="model">df.reading.record.add</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Meter Reading Record"> 
+                    <field name="action" invisible="1" readonly="True"/> 
+                    <group col="16" colspan="8" string="Resource Data"> 
+                       <group col="1" colspan="8"> 
+                            <field name="resource_id" align="0.0" readonly="True"/> 
+                       </group> 
+                       <group colspan="1" col="1"> 
+                       </group> 
+                       <group col="1" colspan="2"> 
+                            <field name="uom_id" colspan="2" align="0.0" readonly="True"/> 
+                      </group> 
+                      <group colspan="1" col="1"> 
+                      </group> 
+                      <group col="1" colspan="4"> 
+                           <field name="average_value" align="0.0" readonly="True"/> 
+                     </group> 
+                  </group> 
+                  <group col="4" colspan="4"> 
+                     <group col="2" colspan="1" string="Meter Data">
+                          <field name="last_reading_date" readonly="True"/> 
+                          <field name="last_reading_value" readonly="True"/> 
+                          <field name="base_value" readonly="True"/> 
+                          <field name="accumulated_value" readonly="True"/> 
+                     </group> 
+                     <group col="2" colspan="1" string="Reading Data"> 
+	                    <field name="reading_date" attrs="{'invisible': [('action', '=','reset')]}"/> 
+	                    <field name="reading_value" attrs="{'invisible': [('action', '=','reset')]}"/> 
+	                    <field name="reset_date" attrs="{'invisible': [('action', '=','update')]}"/>
+                        <field name="reset_value" attrs="{'invisible': [('action', '=','update')]}"/>
+                        <field name="after_reset_value" attrs="{'invisible': [('action', '=','update')]}"/>
+	                    <field name="calc_usage" colspan="2"/>
+	                 </group>
+	             </group> 
+                 <separator string="" colspan="4"/> 
+                 <group colspan="6" col="5"> 
+                      <group colspan="2" col="2"> 
+                      </group>
+                      <button icon="STOCK_ADD" name="update_reset" string="Update Reading" type="object" attrs="{'invisible': [('action', '=','reset')]}"/> 
+                      <button icon="STOCK_REFRESH" name="update_reset" string="Reset Meter" type="object" attrs="{'invisible': [('action', '=','update')]}" />
+                      <button icon="gtk-cancel" special="cancel" string="Cancel"/> 
+                 </group> 
+            </form>
+            </field>
+        </record>
+        
+         <record id="df_action_reading_record_add_form" model="ir.actions.act_window">
+            <field name="name">Update Meter Reading</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.reading.record.add</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="df_reading_record_add_form_view"/>
+            <field name="target">new</field>
+        </record>
+        
+       <record id="df_action_reading_record_reset_form" model="ir.actions.act_window">
+            <field name="name">Reset Meter</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.reading.record.add</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="df_reading_record_add_form_view"/>
+            <field name="target">new</field>
+        </record>
+
+    </data>
+</openerp>

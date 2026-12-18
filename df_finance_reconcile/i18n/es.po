@@ -1,0 +1,1882 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_finance
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2013-03-25 13:32+0000\n"
+"PO-Revision-Date: 2013-03-25 13:32+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: df_finance
+#: field:df.finance.document,reconcile:0
+msgid "Allow Reconciliation"
+msgstr "¿Conciliado?"
+
+#. module: df_finance
+#: field:df.finance.document,partner_country:0
+msgid "Partner Country"
+msgstr "País cliente/proveedor"
+
+#. module: df_finance
+#: constraint:res.users:0
+msgid "The chosen company is not in the allowed companies for this user"
+msgstr "¡La compañía seleccionada no está en las compañías permitidas para este usuario!"
+
+#. module: df_finance
+#: help:df.finance.document,partner_id:0
+msgid "Partner of the company"
+msgstr "Compañía como cliente/proveedor."
+
+#. module: df_finance
+#: field:df.finance.talonary,invisible_account:0
+msgid "Invisible Account"
+msgstr "Cuenta invisible"
+
+#. module: df_finance
+#: model:ir.model,name:df_finance.model_df_change_state_step
+msgid "df.change.state.step"
+msgstr "Cambiar estado del documento"
+
+#. module: df_finance
+#: field:df.finance.document.line,indicator_id:0
+#: model:ir.model,name:df_finance.model_df_indicator
+msgid "Indicator"
+msgstr "Indicador"
+
+#. module: df_finance
+#: constraint:df.finance.talonary:0
+msgid "The End Number has to be bigger or equal than zero."
+msgstr "¡El número final debe ser mayor o igual a cero!"
+
+#. module: df_finance
+#: field:df.finance.document,emission_date:0
+msgid "Emission"
+msgstr "Emisión"
+
+#. module: df_finance
+#: field:df.finance.talonary,responsible:0
+msgid "Responsible"
+msgstr "Responsable"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_check.py:29
+#: code:addons/df_finance/df_finance_document.py:117
+#: code:addons/df_finance/df_finance_document.py:1074
+#: code:addons/df_finance/df_finance_document.py:1131
+#: view:df.finance.document:0
+#: selection:df.finance.document,state:0
+#, python-format
+msgid "Deposited"
+msgstr "Depositado"
+
+#. module: df_finance
+#: view:df.finance.talonary:0
+msgid "Checkbook"
+msgstr "Talonario"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:1097
+#: code:addons/df_finance/df_finance_document.py:1169
+#: code:addons/df_finance/df_finance_document.py:1204
+#, python-format
+msgid "Supplier"
+msgstr "Proveedor"
+
+#. module: df_finance
+#: constraint:res.company:0
+msgid "Value incorrect for the field: Extra Hours Before"
+msgstr "Valor incorrecto del campo: Minutos antes."
+
+#. module: df_finance
+#: field:df.finance.document.line,document_id:0
+#: field:df.finance.state.historic,finance_document_id:0
+msgid "Document"
+msgstr "Documento"
+
+#. module: df_finance
+#: constraint:res.company:0
+msgid "Value incorrect for the field: Extra Hours Max"
+msgstr "Valor incorrecto del campo: Horas máx."
+
+#. module: df_finance
+#: field:df.finance.document,today_date:0
+msgid "Today"
+msgstr "Fecha actual"
+
+#. module: df_finance
+#: sql_constraint:df.finance.document:0
+msgid "The code must be unique!."
+msgstr "¡El código debe ser único!"
+
+#. module: df_finance
+#: help:df.finance.document.line,indicator_id:0
+msgid "Financial indicator of the line"
+msgstr "Indicador financiero de la línea."
+
+#. module: df_finance
+#: constraint:df.indicator:0
+msgid "The code must be numeric"
+msgstr "¡El código debe ser numérico!"
+
+#. module: df_finance
+#: view:df.finance.document.category:0
+msgid "Search: Finance document Categories"
+msgstr "Buscar: Categorías de Documentos Financieros"
+
+#. module: df_finance
+#: field:df.finance.document,parent_id:0
+msgid "Parent"
+msgstr "Documento padre"
+
+#. module: df_finance
+#: model:ir.model,name:df_finance.model_df_finance_talonary
+msgid "Talonary model for the use of financials documents"
+msgstr "Talonario para el uso en documentos financieros"
+
+#. module: df_finance
+#: sql_constraint:df.finance.document.type:0
+msgid "The type of document must be unique!."
+msgstr "¡El tipo del documento debe ser único!"
+
+#. module: df_finance
+#: field:df.finance.document,company_id:0
+#: field:df.finance.document.category,company_id:0
+#: field:df.finance.talonary,company_talonary_id:0
+msgid "Company"
+msgstr "Compañía"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:377
+#, python-format
+msgid "You can not delete this category because it is associated with a "
+msgstr "No puede ser eliminada esta categoría porque está asociada a un documento de tipo "
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_talonary.py:411
+#: code:addons/df_finance/df_finance_talonary.py:446
+#, python-format
+msgid "The number start and             the number end can't be both 1."
+msgstr "¡El número inicial  y final no deben coincidir!"
+
+#. module: df_finance
+#: view:df.finance.talonary:0
+msgid "Day: %(day)s"
+msgstr "Día: %(day)s"
+
+#. module: df_finance
+#: constraint:df.finance.document:0
+msgid "Error! The bank accounts of the document and the cross_references have to be of different currencies."
+msgstr "¡Error! Las cuentas bancarias del documento base y los documentos de referencias cruzadas deben tener diferentes monedas."
+
+#. module: df_finance
+#: constraint:account.period:0
+msgid "Error ! The duration of the Period(s) is/are invalid. "
+msgstr "¡Error! La duración del periodo o periodos no es válida. "
+
+#. module: df_finance
+#: field:df.finance.document,partner_data:0
+msgid "Partner Data"
+msgstr "Datos cliente/proveedor"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:163
+#: selection:df.finance.document.type,type:0
+#, python-format
+msgid "ONAT Model"
+msgstr "Modelo de la ONAT"
+
+#. module: df_finance
+#: help:df.finance.document,lot:0
+msgid "Lot of the document"
+msgstr "Lote del documento."
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:170
+#: selection:df.finance.document.type,type:0
+#, python-format
+msgid "Automated Payments"
+msgstr "Pagos automáticos"
+
+#. module: df_finance
+#: constraint:res.partner.bank:0
+msgid "Error! You have not set an opening date."
+msgstr "¡Error! Usted no ha definido una fecha de apertura."
+
+#. module: df_finance
+#: field:df.finance.talonary,account_id:0
+msgid "Account"
+msgstr "Cuenta bancaria"
+
+#. module: df_finance
+#: help:df.finance.document.category,name:0
+msgid "Category's Name."
+msgstr "Nombre de la categoría."
+
+#. module: df_finance
+#: field:df.finance.talonary,required_account:0
+msgid "Required Account"
+msgstr "Cuenta requerida"
+
+#. module: df_finance
+#: model:ir.model,name:df_finance.model_df_finance_state_historic
+msgid "df.finance.state.historic"
+msgstr "Histórico de estados"
+
+#. module: df_finance
+#: constraint:df.finance.talonary:0
+msgid "The End Number has to be bigger than Start Number."
+msgstr "El número final debe ser mayor que el número inicial."
+
+#. module: df_finance
+#: constraint:df.finance.document:0
+msgid "Error! The cross-reference document must have the same partner that the base document"
+msgstr "¡Error! El cliente/proveedor del documento referenciado debe ser el mismo que el del documento base."
+
+#. module: df_finance
+#: field:df.finance.document,state_historic_ids:0
+msgid "State Historic"
+msgstr "Histórico de estados"
+
+#. module: df_finance
+#: help:df.finance.document,company_id:0
+msgid "My company"
+msgstr "Mi compañía."
+
+#. module: df_finance
+#: constraint:df.finance.document:0
+msgid "Error! The bank accounts of the document and theirchildren have to be in the same currency."
+msgstr "¡Error! Las cuentas bancarias del documento y sus hijas deben tener la misma moneda."
+
+#. module: df_finance
+#: view:df.finance.document:0
+#: field:df.finance.document,amount:0
+#: field:df.finance.document.line,amount:0
+msgid "Amount"
+msgstr "Importe"
+
+#. module: df_finance
+#: help:df.finance.document.category,indicator_id:0
+msgid "Financial indicator."
+msgstr "Indicador financiero."
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:2930
+#, python-format
+msgid "with a detail line of a "
+msgstr "con una línea de detalle de un documento de tipo "
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_check.py:32
+#: code:addons/df_finance/df_finance_document.py:107
+#: code:addons/df_finance/df_finance_document.py:1080
+#: view:df.finance.document:0
+#: selection:df.finance.document,state:0
+#, python-format
+msgid "Pending of Signature"
+msgstr "Pendiente de firma"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:3007
+#, python-format
+msgid "delete this period because it is associated with a "
+msgstr "eliminar este período porque está asociado a un documento de tipo "
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_check.py:25
+#: code:addons/df_finance/df_finance_document.py:114
+#: code:addons/df_finance/df_finance_document.py:1072
+#: code:addons/df_finance/df_finance_document.py:1086
+#: view:df.finance.document:0
+#: selection:df.finance.document,state:0
+#, python-format
+msgid "Cancelled"
+msgstr "Cancelado"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:164
+#: selection:df.finance.document.type,type:0
+#, python-format
+msgid "Liquidity letter"
+msgstr "Carta de liquidez"
+
+#. module: df_finance
+#: view:df.finance.document:0
+msgid "this action will cancel the financial document. Do you want to proceed?"
+msgstr "Esta acción cancelará el documento financiero. ¿Desea continuar?"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:367
+#: code:addons/df_finance/df_finance_document.py:1874
+#, python-format
+msgid "bank"
+msgstr "Banco"
+
+#. module: df_finance
+#: constraint:res.company:0
+msgid "Value incorrect for the field: Work Time Daily"
+msgstr "Valor incorrecto del campo: Horas de Trabajo diarias."
+
+#. module: df_finance
+#: help:df.finance.document,due_date:0
+msgid "Due date of document"
+msgstr "Fecha de vencimiento del documento."
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:120
+#: selection:df.finance.document,state:0
+#, python-format
+msgid "Pending to Confirm"
+msgstr "Pendiente a confirmar"
+
+#. module: df_finance
+#: view:df.finance.talonary:0
+#: model:ir.ui.menu,name:df_finance.df_sequence_group_menu
+msgid "Checkbooks"
+msgstr "Talonarios"
+
+#. module: df_finance
+#: field:df.finance.talonary,suffix:0
+msgid "Suffix"
+msgstr "Sufijo"
+
+#. module: df_finance
+#: constraint:res.partner.bank:0
+msgid "Error! Unable to save the cause of closure because you have not set a due date."
+msgstr "¡Error! Imposible salvar la causa del cierre porque no se ha seleccionado fecha de cierre."
+
+#. module: df_finance
+#: constraint:df.finance.talonary:0
+msgid "The Start Number has to be bigger than zero."
+msgstr "¡El número inicial debe ser mayor que cero!"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:178
+#: selection:df.finance.document.type,type:0
+#, python-format
+msgid "Petty Payment Voucher"
+msgstr "Vales para pagos menores"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_talonary.py:111
+#, python-format
+msgid "The acquire date                                     can't bigger than today."
+msgstr "¡La fecha de adquisición no debe ser posterior a la fecha actual!"
+
+#. module: df_finance
+#: help:df.finance.document,partner_bank_account_id:0
+msgid "Partner's bank account"
+msgstr "Cuenta bancaria cliente/proveedor."
+
+#. module: df_finance
+#: help:df.finance.document.type,type:0
+msgid "Type's name."
+msgstr "Tipo de documento financiero."
+
+#. module: df_finance
+#: field:df.finance.document.line,analytic_id:0
+#: model:ir.model,name:df_finance.model_account_analytic_account
+msgid "Analytic Account"
+msgstr "Cuenta analítica"
+
+#. module: df_finance
+#: view:df.finance.document:0
+msgid "this action will void the financial document. Do you want to proceed?"
+msgstr "Esta acción anulará el Documento Financiero. ¿Desea continuar?"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:376
+#: code:addons/df_finance/df_finance_document.py:2654
+#, python-format
+msgid "Warning"
+msgstr "Alerta"
+
+#. module: df_finance
+#: constraint:df.indicator:0
+msgid "The indicator should be income or outcome"
+msgstr "¡El indicador debe ser de ingreso o  de egreso!"
+
+#. module: df_finance
+#: help:df.finance.document,company_country:0
+msgid "Country of the company"
+msgstr "País de la compañía."
+
+#. module: df_finance
+#: field:df.finance.document,partner_id:0
+#: model:ir.model,name:df_finance.model_res_partner
+msgid "Partner"
+msgstr "Cliente/proveedor"
+
+#. module: df_finance
+#: constraint:account.analytic.account:0
+msgid "Error! You can not create recursive analytic accounts."
+msgstr "¡Error! No debe crear cuentas analíticas recursivas."
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:162
+#: selection:df.finance.document.type,type:0
+#, python-format
+msgid "Be payment"
+msgstr "Pagaré"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:171
+#: selection:df.finance.document.type,type:0
+#, python-format
+msgid "Automated Charges"
+msgstr "Cobros automáticos"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:159
+#: selection:df.finance.document.type,type:0
+#, python-format
+msgid "Check"
+msgstr "Cheque"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:177
+#: selection:df.finance.document.type,type:0
+#, python-format
+msgid "Advanced Petty Payment"
+msgstr "Anticipos para pagos menores"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:115
+#: code:addons/df_finance/df_finance_document.py:1073
+#: code:addons/df_finance/df_finance_document.py:1132
+#: view:df.finance.document:0
+#: selection:df.finance.document,state:0
+#, python-format
+msgid "Confirmed"
+msgstr "Confirmado"
+
+#. module: df_finance
+#: field:df.finance.document.category,doc_ids:0
+msgid "Documents"
+msgstr "Documentos"
+
+#. module: df_finance
+#: field:df.finance.talonary,current_number:0
+msgid "Current Number"
+msgstr "Número actual"
+
+#. module: df_finance
+#: field:df.finance.document,lot:0
+msgid "Lot"
+msgstr "Lote"
+
+#. module: df_finance
+#: view:df.finance.document.line:0
+msgid "Finance Document Lines"
+msgstr "Líneas del documento financiero"
+
+#. module: df_finance
+#: view:df.finance.talonary:0
+msgid "Current Year with Century: %(year)s"
+msgstr "Año actual con el siglo: %(año)s"
+
+#. module: df_finance
+#: constraint:res.company:0
+msgid "Error! You can not create recursive companies."
+msgstr "¡Error! Usted no debe crear compañías recursivas."
+
+#. module: df_finance
+#: constraint:res.company:0
+msgid "Value incorrect for the field: Extra Hours After"
+msgstr "Valor incorrecto del campo: Minutos después."
+
+#. module: df_finance
+#: help:df.finance.talonary,account_id:0
+msgid "Bank account to which you will attach the checkbook"
+msgstr "Cuenta bancaria a la cual asociará el talonario."
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:836
+#, python-format
+msgid "The due date cannot be                               before the emission date."
+msgstr "¡La fecha de vencimiento no debe ser anterior a la de emisión!"
+
+#. module: df_finance
+#: field:df.finance.talonary,number_end:0
+msgid "End Number"
+msgstr "Número final"
+
+#. module: df_finance
+#: field:df.finance.document.category,type:0
+msgid "Test"
+msgstr "Prueba"
+
+#. module: df_finance
+#: field:df.finance.talonary,number_increment:0
+msgid "Increment Number"
+msgstr "Incremento"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:1538
+#: view:df.finance.document:0
+#, python-format
+msgid "Partner information"
+msgstr "Partner information"
+
+#. module: df_finance
+#: view:df.finance.document.line:0
+msgid "Finance Document Line"
+msgstr "Línea de detalle del documento financiero"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:2935
+#, python-format
+msgid "delete this indicator account because it is associated "
+msgstr "borrar este indicador porque está asociado "
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:186
+#: selection:df.finance.document.category,nature:0
+#, python-format
+msgid "Debit"
+msgstr "Débito"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:176
+#: selection:df.finance.document.type,type:0
+#, python-format
+msgid "Advanced Traveler Payment"
+msgstr "Anticipo para gastos de viajes"
+
+#. module: df_finance
+#: view:df.finance.document:0
+msgid "Others"
+msgstr "Otros"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:3026
+#, python-format
+msgid "You can not delete this user because it is associated with a checkbook."
+msgstr "No puede ser eliminado este usuario porque está asociado a un talonario."
+
+#. module: df_finance
+#: view:df.finance.talonary:0
+msgid "Day of the week (0:Monday): %(weekday)s"
+msgstr "Día de la semana (0:Lunes): %(weekday)s"
+
+#. module: df_finance
+#: field:df.finance.document.category,type_id:0
+#: field:df.finance.document.type,type:0
+msgid "Type"
+msgstr "Tipo"
+
+#. module: df_finance
+#: sql_constraint:res.company:0
+msgid "The company name must be unique !"
+msgstr "¡El nombre de la compañía debe ser único!"
+
+#. module: df_finance
+#: sql_constraint:res.company:0
+msgid "The code must be unique!"
+msgstr "¡El código debe ser único!"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_talonary.py:660
+#, python-format
+msgid "You can not delete this user because it "
+msgstr "No puede ser eliminado este usuario porque está "
+
+#. module: df_finance
+#: field:df.finance.document.type,life:0
+msgid "Life"
+msgstr "Vigencia"
+
+#. module: df_finance
+#: field:df.finance.document,company_country:0
+msgid "Company Country"
+msgstr "País de la compañía"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:161
+#: selection:df.finance.document.type,type:0
+#, python-format
+msgid "Change letter"
+msgstr "Letra de cambio"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:2655
+#, python-format
+msgid "The document can not pass the expired state because has not reached its expiration date"
+msgstr "El documento no puede pasar al estado vencido porque su aún no ha llegado su fecha de vencimiento."
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:179
+#: selection:df.finance.document.type,type:0
+#, python-format
+msgid "Check Deposit"
+msgstr "Depósito de cheque"
+
+#. module: df_finance
+#: field:df.finance.document,acronym:0
+#: field:df.finance.document.category,acronym:0
+msgid "Acronym"
+msgstr "Siglas"
+
+#. module: df_finance
+#: field:df.finance.document,type_id:0
+msgid "Category document"
+msgstr "Categoría del documento financiero"
+
+#. module: df_finance
+#: view:df.finance.document.type:0
+msgid "Financial document type"
+msgstr "Tipo de documento financiero"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:2900
+#, python-format
+msgid "with a "
+msgstr "con un documento de tipo "
+
+#. module: df_finance
+#: field:df.finance.document.category,indicator_id:0
+msgid "Default Indicator"
+msgstr "Indicador por defecto"
+
+#. module: df_finance
+#: field:df.finance.talonary,acquired_date:0
+msgid "Acquired Date"
+msgstr "Fecha de adquisición"
+
+#. module: df_finance
+#: field:df.finance.document,state:0
+msgid "state"
+msgstr "Estado"
+
+#. module: df_finance
+#: field:df.change.state.step,state_date:0
+#: field:df.finance.state.historic,state_date:0
+msgid "State Date"
+msgstr "Fecha del estado"
+
+#. module: df_finance
+#: view:df.finance.document:0
+msgid "Detail Lines"
+msgstr "Líneas de detalle"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:2525
+#: code:addons/df_finance/df_finance_document.py:2531
+#: code:addons/df_finance/df_finance_document.py:2874
+#: code:addons/df_finance/df_finance_document.py:2898
+#: code:addons/df_finance/df_finance_document.py:2928
+#: code:addons/df_finance/df_finance_document.py:2934
+#: code:addons/df_finance/df_finance_document.py:2958
+#: code:addons/df_finance/df_finance_document.py:2982
+#: code:addons/df_finance/df_finance_document.py:3006
+#: code:addons/df_finance/df_finance_document.py:3042
+#: code:addons/df_finance/df_finance_document.py:3078
+#: code:addons/df_finance/df_finance_talonary.py:615
+#: code:addons/df_finance/df_finance_talonary.py:636
+#: code:addons/df_finance/df_finance_talonary.py:659
+#: code:addons/df_finance/df_finance_talonary.py:682
+#, python-format
+msgid "Invalid action !"
+msgstr "¡Acción inválida!"
+
+#. module: df_finance
+#: constraint:df.finance.document:0
+msgid "Error! Must be at least one detail line item in the financial document."
+msgstr "¡Error! Debe haber al menos una línea de detalle en el documento financiero."
+
+#. module: df_finance
+#: model:ir.ui.menu,name:df_finance.df_configuration_group_menu
+msgid "Configuration"
+msgstr "Configuración"
+
+#. module: df_finance
+#: field:df.finance.document,advanced:0
+msgid "Advanced"
+msgstr "Anticipado"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:180
+#: selection:df.finance.document.type,type:0
+#, python-format
+msgid "Cash Deposit"
+msgstr "Depósito de efectivo"
+
+#. module: df_finance
+#: sql_constraint:res.company:0
+msgid "The code must be unique per company!"
+msgstr "¡El código debe ser único por compañía!"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:123
+#: code:addons/df_finance/df_finance_document.py:181
+#: selection:df.finance.document,state:0
+#: selection:df.finance.document.type,type:0
+#, python-format
+msgid "Reimbursement"
+msgstr "Reembolso"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:823
+#, python-format
+msgid "The sum of the amount of detail lines is ' + str(total) +\n"
+"                                         ' and can not be greater than the amount of the financial document."
+msgstr "¡La suma del importe de las líneas de detalle es ' + str(total) +\n"
+"                                         ' y no debe ser mayor que el importe del documento financiero!"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:3043
+#, python-format
+msgid "delete this user because it is associated with a "
+msgstr "borrar este usuario porque está asociado con un documento de tipo "
+
+#. module: df_finance
+#: help:df.finance.talonary,suffix:0
+msgid "Suffix value of the record for the sequence"
+msgstr "Sufijo para la secuencia que genera el talonario."
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_talonary.py:637
+#, python-format
+msgid "You can not delete this company because it "
+msgstr "No puede ser eliminada esta compañía porque está asociada "
+
+#. module: df_finance
+#: view:df.change.state.step:0
+msgid "Change Document State"
+msgstr "Cambiar estado del documento"
+
+#. module: df_finance
+#: constraint:df.finance.document:0
+msgid "Error! The receipt date cannot be before the emission date and delivery date and after due date."
+msgstr "¡Error! La fecha de recepción no debe ser menor que la fecha de emisión y la fecha de entrega, ni mayor que la fecha de vencimiento."
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:1540
+#, python-format
+msgid "Supplier information"
+msgstr "Información del proveedor"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_talonary.py:683
+#, python-format
+msgid "You can not delete this contact because it "
+msgstr "No puede ser eliminado este contacto porque está "
+
+#. module: df_finance
+#: view:df.finance.document:0
+#: field:df.finance.document,child_ids:0
+msgid "Reference documents"
+msgstr "Documentos de referencia"
+
+#. module: df_finance
+#: selection:df.finance.document,delivered_by:0
+#: selection:df.finance.document,received_by:0
+#: selection:df.finance.talonary,responsible:0
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:2899
+#, python-format
+msgid "delete this analytic account because it is associated "
+msgstr "ser eliminada esta cuenta analítica porque está asociada "
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_talonary.py:638
+#: code:addons/df_finance/df_finance_talonary.py:661
+#: code:addons/df_finance/df_finance_talonary.py:684
+#, python-format
+msgid "is associated with a checkbook."
+msgstr "está asociada con un talonario."
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:815
+#: constraint:df.finance.document.line:0
+#, python-format
+msgid "The amount of detail lines must be greater than zero."
+msgstr "¡El importe de las líneas de detalle debe ser mayor que cero!"
+
+#. module: df_finance
+#: view:df.finance.talonary:0
+msgid "Search: Checkbooks"
+msgstr "Buscar: Talonarios"
+
+#. module: df_finance
+#: field:df.finance.state.historic,user_name:0
+msgid "User name"
+msgstr "Nombre del usuario"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:2526
+#: code:addons/df_finance/df_finance_document.py:2532
+#, python-format
+msgid "You can not delete the document in this state."
+msgstr "¡No está permitido eliminar el documento financiero en este estado!"
+
+#. module: df_finance
+#: model:ir.ui.menu,name:df_finance.df_finance_top_menu
+msgid "Finance"
+msgstr "Finanzas"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:3082
+#, python-format
+msgid "You can not delete this contact because it is associated with a checkbook."
+msgstr "No puede ser eliminado este contacto porque está asociado a un talonario."
+
+#. module: df_finance
+#: model:ir.model,name:df_finance.model_df_finance_document
+msgid "Base Document"
+msgstr "Documento base"
+
+#. module: df_finance
+#: view:df.finance.document:0
+msgid "States history"
+msgstr "Histórico de estados"
+
+#. module: df_finance
+#: view:df.finance.document:0
+msgid "Finance Document"
+msgstr "Documento financiero"
+
+#. module: df_finance
+#: view:df.finance.document:0
+msgid "State"
+msgstr "Estado"
+
+#. module: df_finance
+#: constraint:res.company:0
+msgid "Value incorrect for the field: Directory path of the output watch files"
+msgstr "Valor incorrecto para el campo: Directorio de salida de los ficheros."
+
+#. module: df_finance
+#: field:df.finance.document,delivery_date:0
+msgid "Delivery Date"
+msgstr "Fecha de entrega"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_check.py:33
+#: code:addons/df_finance/df_finance_document.py:109
+#: code:addons/df_finance/df_finance_document.py:1068
+#: code:addons/df_finance/df_finance_document.py:1081
+#: code:addons/df_finance/df_finance_document.py:1133
+#: view:df.finance.document:0
+#: selection:df.finance.document,state:0
+#, python-format
+msgid "Transit"
+msgstr "Tránsito"
+
+#. module: df_finance
+#: view:df.finance.document:0
+msgid "Search: Finance documents"
+msgstr "Buscar: Documentos Financieros"
+
+#. module: df_finance
+#: sql_constraint:res.partner.bank:0
+msgid "The account number must be unique!."
+msgstr "¡El número de cuenta debe ser único!"
+
+#. module: df_finance
+#: field:df.finance.state.historic,state:0
+msgid "State Name"
+msgstr "Nombre del estado"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:772
+#, python-format
+msgid "There is not an active                                checkbook by document type and bank account."
+msgstr "¡No existe un talonario activo para este tipo de documento y esta cuenta bancaria!"
+
+#. module: df_finance
+#: help:df.finance.talonary,number_end:0
+msgid "End number of this checkbook"
+msgstr "Número final del talonario"
+
+#. module: df_finance
+#: view:df.finance.document:0
+msgid "State date"
+msgstr "Fecha de estado"
+
+#. module: df_finance
+#: view:df.finance.document:0
+#: selection:df.finance.document,delivered_by:0
+#: selection:df.finance.document,received_by:0
+#: selection:df.finance.talonary,responsible:0
+msgid "User"
+msgstr "Usuario"
+
+#. module: df_finance
+#: help:df.finance.talonary,acquired_date:0
+msgid "Date on which the checkbook is acquired"
+msgstr "Fecha de adquisición del talonario."
+
+#. module: df_finance
+#: model:ir.model,name:df_finance.model_res_partner_address
+msgid "Partner Addresses"
+msgstr "Direcciones de empresa"
+
+#. module: df_finance
+#: field:df.finance.document,date_of_receipt:0
+msgid "Date of Receipt"
+msgstr "Fecha de recepción"
+
+#. module: df_finance
+#: constraint:df.finance.document.line:0
+msgid "The relation indicator and account analytic must beunique per document."
+msgstr "¡La combinación indicador y cuenta analítica debe ser única por documento!"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:371
+#: code:addons/df_finance/df_finance_document.py:1878
+#, python-format
+msgid "treasury"
+msgstr "Tesorería"
+
+#. module: df_finance
+#: model:ir.model,name:df_finance.model_df_finance_document_type
+msgid "df.finance.document.type"
+msgstr "Tipo de documento"
+
+#. module: df_finance
+#: view:df.finance.document:0
+msgid "Category"
+msgstr "Categoría"
+
+#. module: df_finance
+#: field:df.finance.document.category,bank_doc:0
+msgid "Bank Document"
+msgstr "Documento de banco"
+
+#. module: df_finance
+#: constraint:res.company:0
+msgid "Value incorrect for the field: Code Length"
+msgstr "Valor incorrecto del campo: Longitud del código."
+
+#. module: df_finance
+#: help:df.finance.document,date_of_receipt:0
+msgid "Date of Receipt of the document"
+msgstr "Fecha de recepción del documento."
+
+#. module: df_finance
+#: model:ir.model,name:df_finance.model_df_finance_document_line
+msgid "Document line"
+msgstr "Línea del documento"
+
+#. module: df_finance
+#: field:df.finance.document,letter_amount:0
+msgid "Letter Amount"
+msgstr "Importe en letras"
+
+#. module: df_finance
+#: sql_constraint:res.partner.bank:0
+msgid "The denomination must be unique!."
+msgstr "¡La denominación debe ser única!"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:398
+#, python-format
+msgid " days"
+msgstr " días"
+
+#. module: df_finance
+#: field:df.finance.document,due_date:0
+msgid "Due"
+msgstr "Vencimiento"
+
+#. module: df_finance
+#: field:df.finance.document,document_rel_id:0
+msgid "Document relation"
+msgstr "Documento que lo referencia como referencia cruzada."
+
+#. module: df_finance
+#: constraint:df.indicator:0
+msgid "Recursive relation"
+msgstr "¡Relación recursiva!"
+
+#. module: df_finance
+#: help:df.finance.document.category,acronym:0
+msgid "Category's Acronym."
+msgstr "Siglas de la categoría."
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:3079
+#, python-format
+msgid "delete this contact because it is associated with a "
+msgstr "ser eliminado este contacto porque está asociado con un "
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:106
+#: code:addons/df_finance/df_finance_document.py:1066
+#: code:addons/df_finance/df_finance_document.py:1079
+#: code:addons/df_finance/df_finance_document.py:1842
+#: selection:df.finance.document,state:0
+#, python-format
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: df_finance
+#: constraint:res.company:0
+msgid "Value incorrect for the field: Work Day Amount"
+msgstr "Valor incorrecto del campo: Cantidad de días de Trabajo."
+
+#. module: df_finance
+#: constraint:df.finance.document:0
+msgid "Error! The sum of the amount of detail lines can not be greater than the amount of the financial document."
+msgstr "¡Error! La suma del importe de las líneas de detalle no debe ser mayor al importe del Documento Financiero."
+
+#. module: df_finance
+#: sql_constraint:account.period:0
+msgid "The name of the period must be unique per company!"
+msgstr "¡El nombre del periodo debe ser único por compañia!"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:116
+#: code:addons/df_finance/df_finance_document.py:1087
+#: code:addons/df_finance/df_finance_document.py:1134
+#: view:df.finance.document:0
+#: selection:df.finance.document,state:0
+#, python-format
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: df_finance
+#: view:df.finance.document.type:0
+#: model:ir.ui.menu,name:df_finance.df_finance_document_type_item_menu
+msgid "Financial document types"
+msgstr "Tipos de documentos financieros"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:3077
+#, python-format
+msgid "You can not delete this contact because it is associated with a "
+msgstr "No puede ser eliminado este contacto porque está asociado con un documento de tipo "
+
+#. module: df_finance
+#: model:res.groups,name:df_finance.df_group_finance_specialist
+msgid "Specialist"
+msgstr "Especialista"
+
+#. module: df_finance
+#: sql_constraint:res.partner.bank:0
+msgid "The holder must be unique!."
+msgstr "¡El titular debe ser único!"
+
+#. module: df_finance
+#: help:df.finance.talonary,document_type_id:0
+msgid "Financial document type for establishing the checkbook"
+msgstr "Tipo de documento financiero al que se asociará el talonario."
+
+#. module: df_finance
+#: constraint:res.partner.bank:0
+msgid "Error! The open date can not be later than due date."
+msgstr "¡Error! La fecha de apertura no debe ser mayor que la fecha de cierre."
+
+#. module: df_finance
+#: field:df.finance.document,nature:0
+#: field:df.finance.document,nature_aux:0
+#: field:df.finance.document.category,nature:0
+msgid "Nature"
+msgstr "Naturaleza"
+
+#. module: df_finance
+#: field:df.finance.document,delivered_by:0
+msgid "Delivered by"
+msgstr "Entregado por"
+
+#. module: df_finance
+#: sql_constraint:res.users:0
+msgid "You can not have two users with the same login !"
+msgstr "¡No puede tener dos usuarios con el mismo identificador de usuario!"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:369
+#: code:addons/df_finance/df_finance_document.py:1876
+#, python-format
+msgid "cash"
+msgstr "Caja"
+
+#. module: df_finance
+#: constraint:df.finance.talonary:0
+msgid "The cant of checkbook can t be zero."
+msgstr "¡La cantidad de talonarios no debe ser cero!"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_check.py:34
+#: code:addons/df_finance/df_finance_document.py:112
+#: code:addons/df_finance/df_finance_document.py:1084
+#: view:df.finance.document:0
+#: selection:df.finance.document,state:0
+#, python-format
+msgid "Annulled"
+msgstr "Anulado"
+
+#. module: df_finance
+#: view:df.finance.talonary:0
+msgid "Day of the year: %(doy)s"
+msgstr "Día del año: %(dia)s"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:1194
+#, python-format
+msgid "Income receipt"
+msgstr "Recibo de ingreso"
+
+#. module: df_finance
+#: help:df.finance.document,type_id:0
+msgid "Category of the document"
+msgstr "Categoría del documento"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_talonary.py:617
+#, python-format
+msgid "checkbook"
+msgstr "Talonario"
+
+#. module: df_finance
+#: view:df.change.state.step:0
+msgid "save"
+msgstr "Guardar"
+
+#. module: df_finance
+#: field:df.finance.talonary,active:0
+msgid "Active"
+msgstr "Activo"
+
+#. module: df_finance
+#: view:df.finance.talonary:0
+msgid "Minute: %(min)s"
+msgstr "Minuto: %(min)s"
+
+#. module: df_finance
+#: field:df.finance.document,type:0
+msgid "type"
+msgstr "tipo"
+
+#. module: df_finance
+#: help:df.finance.talonary,padding:0
+msgid "OpenERP will automatically adds some '0' on the left of the 'Next Number' to get the required padding size."
+msgstr "La aplicación adicionará automáticamente algunos '0' a la izquierda del 'Próximo número' para obtener el tamaño de la cadena requerido."
+
+#. module: df_finance
+#: constraint:df.finance.document:0
+msgid "Error! The due date cannot be before the emission date."
+msgstr "¡Error! La fecha de vencimiento no debe ser anterior a la fecha de emisión."
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:173
+#: selection:df.finance.document.type,type:0
+#, python-format
+msgid "Cash Income Receipt"
+msgstr "Recibo de ingreso de efectivo"
+
+#. module: df_finance
+#: field:df.finance.document.line,note:0
+msgid "Note"
+msgstr "Nota"
+
+#. module: df_finance
+#: field:df.finance.document,received_by:0
+msgid "Received by"
+msgstr "Recibido por"
+
+#. module: df_finance
+#: help:df.finance.document,description:0
+msgid "Description of the document"
+msgstr "Descripción del documento."
+
+#. module: df_finance
+#: help:df.finance.document.category,nature:0
+msgid "Document's Nature. Credit or debit."
+msgstr "Naturaleza del documento. Crédito o débito."
+
+#. module: df_finance
+#: constraint:df.finance.document:0
+msgid "Error! The emission date cannot be after today and before the open date of company bank account."
+msgstr "¡Error! La fecha de emisión no debe ser posterior a la fecha actual ni anterior a la fecha de apertura de la cuenta bancaria de su compañía."
+
+#. module: df_finance
+#: help:df.finance.document.category,type_id:0
+msgid "Document's Type."
+msgstr "Tipo del documento."
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:2983
+#, python-format
+msgid "delete this company because it is associated with a "
+msgstr "ser eliminada esta compañía porque está asociada con un "
+
+#. module: df_finance
+#: view:df.finance.document:0
+#: field:df.finance.document,cross_reference_ids:0
+msgid "Cross-reference"
+msgstr "Referencia cruzada"
+
+#. module: df_finance
+#: model:ir.model,name:df_finance.model_res_company
+msgid "Companies"
+msgstr "Compañías"
+
+#. module: df_finance
+#: field:df.finance.state.historic,state_key:0
+msgid "State Key"
+msgstr "Llave del estado"
+
+#. module: df_finance
+#: help:df.finance.document.line,amount:0
+msgid "Amount of the line"
+msgstr "Importe de la línea."
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_talonary.py:57
+#: constraint:df.finance.talonary:0
+#, python-format
+msgid "The Increment Number has to be bigger than zero."
+msgstr "¡El número de incremento debe ser mayor que cero!"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_check.py:28
+#: code:addons/df_finance/df_finance_document.py:108
+#: code:addons/df_finance/df_finance_document.py:121
+#: code:addons/df_finance/df_finance_document.py:1067
+#: view:df.finance.document:0
+#: selection:df.finance.document,state:0
+#, python-format
+msgid "Pending to Deposit"
+msgstr "Pendiente por depositar"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:185
+#: selection:df.finance.document.category,nature:0
+#, python-format
+msgid "Credit"
+msgstr "Crédito"
+
+#. module: df_finance
+#: constraint:df.finance.document.category:0
+msgid "The relation type, acronym and nature must be unique per category of document!"
+msgstr "¡La combinación tipo, sigla y naturaleza debe ser única por categoría!"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:124
+#: selection:df.finance.document,state:0
+#, python-format
+msgid "Liquidated"
+msgstr "Liquidado"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:775
+#, python-format
+msgid "There is not an active                                checkbook by document type."
+msgstr "No existe un talonario activo para este tipo de documento."
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:537
+#: code:addons/df_finance/df_finance_document.py:772
+#: code:addons/df_finance/df_finance_document.py:775
+#: code:addons/df_finance/df_finance_document.py:814
+#: code:addons/df_finance/df_finance_document.py:822
+#: code:addons/df_finance/df_finance_document.py:836
+#: code:addons/df_finance/df_finance_talonary.py:56
+#: code:addons/df_finance/df_finance_talonary.py:111
+#: code:addons/df_finance/df_finance_talonary.py:411
+#: code:addons/df_finance/df_finance_talonary.py:446
+#: code:addons/df_finance/wizard/df_finance_state_historic.py:71
+#, python-format
+msgid "Error"
+msgstr "¡Error!"
+
+#. module: df_finance
+#: help:df.finance.document,delivery_date:0
+msgid "Delivery date of the document"
+msgstr "Fecha de entrega del documento."
+
+#. module: df_finance
+#: help:df.finance.talonary,prefix:0
+msgid "Prefix value of the record for the sequence"
+msgstr "Prefijo de la secuencia que genera el talonario."
+
+#. module: df_finance
+#: field:df.finance.document,code:0
+msgid "Code"
+msgstr "Código"
+
+#. module: df_finance
+#: view:df.finance.document:0
+msgid "this action will expire the financial document. Do you want to proceed?"
+msgstr "Esta acción vencerá el documento financiero. ¿Desea continuar?"
+
+#. module: df_finance
+#: help:df.finance.document,period_id:0
+msgid "Accounting period"
+msgstr "Período contable."
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:537
+#, python-format
+msgid "The emission                                     date cannot be after the actual day."
+msgstr "¡La fecha de emisión no debe ser posterior a la actual!"
+
+#. module: df_finance
+#: model:ir.model,name:df_finance.model_res_partner_bank
+msgid "Bank Accounts"
+msgstr "Cuentas bancarias"
+
+#. module: df_finance
+#: constraint:account.period:0
+msgid "Invalid period ! Some periods overlap or the date period is not in the scope of the fiscal year. "
+msgstr "¡Periodo inválido! Algunos periodos se superponen o la fecha del periodo no está dentro del intervalo del ejercicio fiscal. "
+
+#. module: df_finance
+#: field:df.finance.document,period_id:0
+msgid "Period"
+msgstr "Período"
+
+#. module: df_finance
+#: help:df.finance.document.category,company_id:0
+msgid "Company related to this category"
+msgstr "Compañía relacionada con la categoría."
+
+#. module: df_finance
+#: constraint:res.company:0
+msgid "Value incorrect for the field: Id Card Length"
+msgstr "Valor incorrecto del campo: Cantidad de dígitos del solapín."
+
+#. module: df_finance
+#: constraint:df.finance.talonary:0
+msgid "The acquire date can't bigger than today."
+msgstr "¡La fecha de adquisión no debe ser mayor que la fecha actual!"
+
+#. module: df_finance
+#: field:df.finance.talonary,prefix:0
+msgid "Prefix"
+msgstr "Prefijo"
+
+#. module: df_finance
+#: view:df.finance.talonary:0
+msgid "Current Year without Century: %(y)s"
+msgstr "Año actual sin el siglo: %(y)s"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:1542
+#, python-format
+msgid "Customer information"
+msgstr "Información del cliente"
+
+#. module: df_finance
+#: field:df.finance.document.category,used:0
+#: field:df.finance.talonary,used:0
+msgid "Used in Document"
+msgstr "¡La categoría ya está asociada a un documento financiero!"
+
+#. module: df_finance
+#: model:ir.model,name:df_finance.model_res_users
+msgid "res.users"
+msgstr "res.usuarios"
+
+#. module: df_finance
+#: constraint:res.partner.bank:0
+msgid "Error! The open date can not be before than the bank agency active date."
+msgstr "¡Error! La fecha de apertura no debe ser anterior a la fecha de apertura de la agencia bancaria."
+
+#. module: df_finance
+#: view:df.finance.talonary:0
+msgid "Checkbook Data"
+msgstr "Datos del talonario"
+
+#. module: df_finance
+#: field:df.finance.document,date_last_state:0
+msgid "Date last state"
+msgstr "Fecha del último estado"
+
+#. module: df_finance
+#: constraint:df.finance.document:0
+msgid "Error! The cross-reference document exists"
+msgstr "¡Error! La referencia cruzada del documento ya ha sido asignada."
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:167
+#: selection:df.finance.document.type,type:0
+#, python-format
+msgid "Surcharge"
+msgstr "Recargo"
+
+#. module: df_finance
+#: view:df.finance.talonary:0
+msgid "Hour 00->12: %(h12)s"
+msgstr "Hora 00->12: %(h12)s"
+
+#. module: df_finance
+#: help:df.finance.document.type,life:0
+msgid "Expiration time of document."
+msgstr "Cantidad de días para vencer este documento."
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:169
+#: selection:df.finance.document.type,type:0
+#, python-format
+msgid "Adjustment"
+msgstr "Ajuste"
+
+#. module: df_finance
+#: field:df.finance.document,amount_copy:0
+msgid "Temporal Amount"
+msgstr "Importe Temporal"
+
+#. module: df_finance
+#: help:df.finance.document,delivered_by:0
+msgid "Person delivering the document"
+msgstr "Persona que entrega el documento."
+
+#. module: df_finance
+#: view:df.finance.document.category:0
+msgid "Financial document category"
+msgstr "Categoría del documento financiero"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:160
+#: selection:df.finance.document.type,type:0
+#, python-format
+msgid "Transfer"
+msgstr "Transferencia"
+
+#. module: df_finance
+#: help:df.finance.talonary,current_number:0
+msgid "Next number of this sequence"
+msgstr "Próximo número del talonario."
+
+#. module: df_finance
+#: view:df.finance.talonary:0
+msgid "Legend (for prefix, suffix)"
+msgstr "Leyenda (para prefijo, sufijo)"
+
+#. module: df_finance
+#: help:df.finance.document.line,analytic_id:0
+msgid "Relation with the  Analytic Account"
+msgstr "Relación con la cuenta analítica."
+
+#. module: df_finance
+#: code:addons/df_finance/wizard/df_finance_state_historic.py:72
+#, python-format
+msgid "The status date has to be bigger than the last status date."
+msgstr "¡La fecha del estado no debe ser superior a la fecha del último estado!"
+
+#. module: df_finance
+#: constraint:df.finance.document:0
+msgid "Error! The delevery date cannot be before the emission date and after due date."
+msgstr "¡Error! La fecha de entrega no debe ser anterior a la fecha de emisión ni posterior a la fecha de vencimiento."
+
+#. module: df_finance
+#: field:df.finance.document,company_bank_account_id:0
+msgid "Company Bank account"
+msgstr "Cuenta bancaria de la compañía"
+
+#. module: df_finance
+#: view:df.finance.document:0
+msgid "General information"
+msgstr "Información general"
+
+#. module: df_finance
+#: field:df.finance.document,readonly_code:0
+msgid "Code Readonly"
+msgstr "Código solo lectura"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:118
+#: code:addons/df_finance/df_finance_document.py:1075
+#: code:addons/df_finance/df_finance_document.py:1088
+#: code:addons/df_finance/df_finance_document.py:1843
+#: view:df.finance.document:0
+#: selection:df.finance.document,state:0
+#, python-format
+msgid "From Bank"
+msgstr "En banco"
+
+#. module: df_finance
+#: field:df.change.state.step,observations:0
+#: view:df.finance.document:0
+#: field:df.finance.state.historic,observations:0
+msgid "Observations"
+msgstr "Observaciones"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:2874
+#: code:addons/df_finance/df_finance_document.py:2898
+#: code:addons/df_finance/df_finance_document.py:2928
+#: code:addons/df_finance/df_finance_document.py:2934
+#: code:addons/df_finance/df_finance_document.py:2958
+#: code:addons/df_finance/df_finance_document.py:2982
+#: code:addons/df_finance/df_finance_document.py:3006
+#: code:addons/df_finance/df_finance_document.py:3042
+#: code:addons/df_finance/df_finance_document.py:3078
+#: code:addons/df_finance/df_finance_talonary.py:615
+#, python-format
+msgid "You can not "
+msgstr "No puede "
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:122
+#: selection:df.finance.document,state:0
+#, python-format
+msgid "Pending to Liquidate"
+msgstr "Pendiente a liquidar"
+
+#. module: df_finance
+#: help:df.finance.talonary,number_increment:0
+msgid "The next number of the sequence will be incremented by this number"
+msgstr "El próximo número de la secuencia deberá ser incrementado por este número."
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:379
+#: code:addons/df_finance/df_finance_document.py:2876
+#: code:addons/df_finance/df_finance_document.py:2900
+#: code:addons/df_finance/df_finance_document.py:2930
+#: code:addons/df_finance/df_finance_document.py:2960
+#: code:addons/df_finance/df_finance_document.py:2984
+#: code:addons/df_finance/df_finance_document.py:3008
+#: code:addons/df_finance/df_finance_document.py:3044
+#: code:addons/df_finance/df_finance_document.py:3080
+#, python-format
+msgid " of "
+msgstr " de tipo "
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:174
+#: selection:df.finance.document.type,type:0
+#, python-format
+msgid "Check Income Receipt"
+msgstr "Recibo de cheque de ingreso"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:119
+#: selection:df.finance.document,state:0
+#, python-format
+msgid "Pending to Reimbursement"
+msgstr "Pendiente a reembolsar"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_check.py:26
+#: code:addons/df_finance/df_finance_document.py:110
+#: code:addons/df_finance/df_finance_document.py:125
+#: code:addons/df_finance/df_finance_document.py:1069
+#: code:addons/df_finance/df_finance_document.py:1082
+#: code:addons/df_finance/df_finance_document.py:1136
+#: selection:df.finance.document,state:0
+#, python-format
+msgid "Returned"
+msgstr "Devuelto"
+
+#. module: df_finance
+#: constraint:df.finance.talonary:0
+msgid "You cannot create a checkbook with a sequence already!"
+msgstr "¡No se debe crear un talonario con un rango que ya se haya definido!"
+
+#. module: df_finance
+#: constraint:df.finance.talonary:0
+msgid "The Padding has to be bigger or equal than zero."
+msgstr "¡El relleno tiene que ser mayor o igual a cero!"
+
+#. module: df_finance
+#: model:ir.model,name:df_finance.model_account_period
+msgid "Account period"
+msgstr "Período contable"
+
+#. module: df_finance
+#: view:df.finance.document:0
+msgid "Bank account"
+msgstr "Cuenta bancaria"
+
+#. module: df_finance
+#: help:df.finance.document,emission_date:0
+msgid "Emission date of document"
+msgstr "Fecha de emisión del documento."
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:2929
+#, python-format
+msgid "delete this indicator because it is associated "
+msgstr "ser eliminado este indicador porque está asociado "
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:2959
+#, python-format
+msgid "delete a partner because it is associated with a "
+msgstr "ser eliminado este cliente/proveedor porque está asociado "
+
+#. module: df_finance
+#: view:df.finance.talonary:0
+msgid "Seconde: %(sec)s"
+msgstr "Segundo: %(sec)s"
+
+#. module: df_finance
+#: view:df.finance.talonary:0
+msgid "Week of the year: %(woy)s"
+msgstr "Semana del año: %(woy)s"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_check.py:30
+#: code:addons/df_finance/df_finance_check.py:35
+#: code:addons/df_finance/df_finance_document.py:113
+#: code:addons/df_finance/df_finance_document.py:1071
+#: code:addons/df_finance/df_finance_document.py:1085
+#: view:df.finance.document:0
+#: selection:df.finance.document,state:0
+#, python-format
+msgid "Expired"
+msgstr "Vencido"
+
+#. module: df_finance
+#: view:df.finance.document:0
+#: field:df.finance.document,description:0
+msgid "Notes"
+msgstr "Notas"
+
+#. module: df_finance
+#: model:res.groups,name:df_finance.df_group_finance_user
+msgid "User - Read only"
+msgstr "Usuario - Solo Lectura"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:168
+#: selection:df.finance.document.type,type:0
+#, python-format
+msgid "banking Commission"
+msgstr "Comisión bancaria"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:1099
+#: code:addons/df_finance/df_finance_document.py:1171
+#: code:addons/df_finance/df_finance_document.py:1206
+#, python-format
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:2875
+#: code:addons/df_finance/df_finance_talonary.py:616
+#, python-format
+msgid "delete this bank account because it is associated with a "
+msgstr "ser eliminada esta cuenta bancaria porque está asociada con un "
+
+#. module: df_finance
+#: view:df.finance.document:0
+msgid "States History"
+msgstr "Histórico de estados"
+
+#. module: df_finance
+#: view:df.finance.document:0
+#: field:df.finance.document.category,name:0
+msgid "Name"
+msgstr "Nombre"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:2711
+#, python-format
+msgid "You can not delete this account because it is associated with a "
+msgstr "No puede ser eliminada esta cuenta bancaria porque está asociada a un documento de tipo "
+
+#. module: df_finance
+#: help:df.finance.document,company_bank_account_id:0
+msgid "My company bank account"
+msgstr "Cuenta bancaria de mi compañía."
+
+#. module: df_finance
+#: field:df.finance.document,invisible_code:0
+msgid "Code Invisible"
+msgstr "Código invisible"
+
+#. module: df_finance
+#: field:df.finance.document,line_ids:0
+msgid "Lines"
+msgstr "Líneas"
+
+#. module: df_finance
+#: constraint:res.company:0
+msgid "Value incorrect for the field: Start Date"
+msgstr "Valor incorrecto del campo: Fecha de comienzo."
+
+#. module: df_finance
+#: model:ir.ui.menu,name:df_finance.df_report_group_menu
+msgid "Reports"
+msgstr "Informes"
+
+#. module: df_finance
+#: field:df.finance.document,status_bar:0
+msgid "Status Bar"
+msgstr "Barra de estados"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:2936
+#, python-format
+msgid "with a category"
+msgstr "con una categoría de documento"
+
+#. module: df_finance
+#: constraint:res.partner.bank:0
+#: sql_constraint:res.partner.bank:0
+msgid "The IBAN code must be unique!."
+msgstr "¡El código IBAN debe ser único!"
+
+#. module: df_finance
+#: view:df.finance.talonary:0
+msgid "Hour 00->24: %(h24)s"
+msgstr "Hora 00->24: %(h24)s"
+
+#. module: df_finance
+#: constraint:df.finance.talonary:0
+msgid "The payment order type must be unique per active sequence!"
+msgstr "Solamente debe existir una secuencia activa por tipo de orden de pago!"
+
+#. module: df_finance
+#: help:df.finance.document,partner_country:0
+msgid "Country of the partner"
+msgstr "País del cliente/proveedor."
+
+#. module: df_finance
+#: field:df.finance.talonary,padding:0
+msgid "Number Padding"
+msgstr "Número de relleno"
+
+#. module: df_finance
+#: help:df.finance.talonary,acquired_date:0
+msgid "Date on which the checkbook is acquired"
+msgstr "Fecha de adquisición del talonario."
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:165
+#: selection:df.finance.document.type,type:0
+#, python-format
+msgid "Credit letter"
+msgstr "Carta de crédito"
+
+#. module: df_finance
+#: view:df.finance.document:0
+msgid "Finance documents"
+msgstr "Documentos Financieros"
+
+#. module: df_finance
+#: field:df.finance.talonary,number_start:0
+msgid "Start Number"
+msgstr "Número inicial"
+
+#. module: df_finance
+#: model:ir.model,name:df_finance.model_df_finance_document_category
+msgid "df.finance.document.category"
+msgstr "Categoría del documento financiero"
+
+#. module: df_finance
+#: view:df.finance.talonary:0
+msgid "Month: %(month)s"
+msgstr "Mes: %(month)s"
+
+#. module: df_finance
+#: sql_constraint:df.indicator:0
+msgid "The code must be unique"
+msgstr "¡El código debe ser único!"
+
+#. module: df_finance
+#: constraint:df.finance.document:0
+msgid "Error! The person who receives the document must be different from the person who deliver."
+msgstr "¡Error! La persona que recibe el documento tiene que ser diferente a la persona que lo entrega."
+
+#. module: df_finance
+#: help:df.finance.document,reconcile:0
+msgid "Allow Reconciliation?"
+msgstr "¿Conciliado?"
+
+#. module: df_finance
+#: help:df.finance.document,code:0
+msgid "Code of document"
+msgstr "Código del documento fianciero."
+
+#. module: df_finance
+#: constraint:df.finance.document:0
+msgid "Error! The emission date cannot be after of the checkbook acquired date."
+msgstr "Error! La fecha de emisión no puede ser después de la fecha de adquisición del talanario."
+
+#. module: df_finance
+#: field:df.finance.talonary,cant_talonary:0
+msgid "Cant of stub"
+msgstr "Cantidad de talones"
+
+#. module: df_finance
+#: view:df.finance.document.category:0
+#: model:ir.ui.menu,name:df_finance.df_finance_document_category_item_menu
+msgid "Financial document categories"
+msgstr "Categorías de documentos financieros"
+
+#. module: df_finance
+#: constraint:res.partner.bank:0
+msgid "The code can only be formed by numbers."
+msgstr "¡El código solo debe estar formado por números!"
+
+#. module: df_finance
+#: constraint:df.finance.talonary:0
+msgid "The financial document type must be unique per active checkbook!"
+msgstr "¡El tipo de documento financiero debe ser único por talonario activo!"
+
+#. module: df_finance
+#: constraint:df.finance.document:0
+msgid "Error! A document cannot be referenced to the same"
+msgstr "¡Error! Un documento no se debe referenciar a sí mismo."
+
+#. module: df_finance
+#: model:res.groups,name:df_finance.df_group_finance_manager
+msgid "Manager"
+msgstr "Manager"
+
+#. module: df_finance
+#: model:ir.ui.menu,name:df_finance.df_general_configuration_group_menu
+#: model:ir.ui.menu,name:df_finance.df_general_group_menu
+#: model:ir.ui.menu,name:df_finance.df_general_report_group_menu
+msgid "General"
+msgstr "General"
+
+#. module: df_finance
+#: constraint:res.company:0
+msgid "Value incorrect for the field: Work Time Month"
+msgstr "Valor incorrecto del campo: Horas de Trabajo mensuales."
+
+#. module: df_finance
+#: constraint:df.finance.document.category:0
+msgid "The relation type, name and nature must be unique per category of document!"
+msgstr "¡La combinación tipo, nombre y naturaleza debe ser única por categoría!"
+
+#. module: df_finance
+#: field:df.finance.document,partner_bank_account_id:0
+msgid "Partner Bank account"
+msgstr "Cuenta bancaria cliente/proveedor"
+
+#. module: df_finance
+#: help:df.finance.document,received_by:0
+msgid "Person who receives the document"
+msgstr "Persona que recibe el documento."
+
+#. module: df_finance
+#: help:df.finance.talonary,number_start:0
+msgid "Start number of this checkbook"
+msgstr "Número inicial del talonario."
+
+#. module: df_finance
+#: field:df.finance.talonary,document_type_id:0
+msgid "Document Type"
+msgstr "Tipo de documento"
+
+#. module: df_finance
+#: code:addons/df_finance/df_finance_document.py:111
+#: code:addons/df_finance/df_finance_document.py:1070
+#: code:addons/df_finance/df_finance_document.py:1083
+#: code:addons/df_finance/df_finance_document.py:1135
+#: code:addons/df_finance/df_finance_document.py:1844
+#: view:df.finance.document:0
+#: selection:df.finance.document,state:0
+#, python-format
+msgid "Processed"
+msgstr "Tramitado"
+

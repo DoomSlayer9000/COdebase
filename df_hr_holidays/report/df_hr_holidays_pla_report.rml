@@ -1,0 +1,122 @@
+<?xml version="1.0"?>
+<document filename="test.pdf">
+  <template pageSize="(612.0,792.0)" title="Test" author="Martin Simon" allowSplitting="20">
+    <pageTemplate id="first">
+      <frame id="first" x1="63.0" y1="71.0" width="486" height="650"/>
+    </pageTemplate>
+  </template>
+  <stylesheet>
+    <blockTableStyle id="Standard_Outline">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="Tabla1">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <initialize>
+      <paraStyle name="all" alignment="justify"/>
+    </initialize>
+    <paraStyle name="P1" fontName="Helvetica" fontSize="10.0" leading="13" alignment="CENTER"/>
+    <paraStyle name="P2" fontName="Helvetica" fontSize="10.0" leading="13" alignment="JUSTIFY"/>
+    <paraStyle name="P3" fontName="Helvetica" fontSize="10.0" leading="13" alignment="JUSTIFY"/>
+    <paraStyle name="P4" fontName="Helvetica-Bold" fontSize="10.0" leading="13" alignment="CENTER"/>
+    <paraStyle name="Standard" fontName="Helvetica" fontSize="12.0" leading="15"/>
+    <paraStyle name="Header" fontName="Helvetica" fontSize="14.0" leading="17" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="Text body" fontName="Helvetica" fontSize="12.0" leading="15" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="List" fontName="Helvetica" fontSize="12.0" leading="15" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="Caption" fontName="Helvetica-Oblique" fontSize="12.0" leading="15" spaceBefore="6.0" spaceAfter="6.0"/>
+    <paraStyle name="Index" fontName="Helvetica" fontSize="12.0" leading="15"/>
+    <paraStyle name="Table Contents" fontName="Helvetica" fontSize="12.0" leading="15"/>
+    <paraStyle name="Table Heading" fontName="Helvetica-Bold" fontSize="12.0" leading="15" alignment="CENTER"/>
+    <images/>
+  </stylesheet>
+  <story>
+    <para style="P4"><font face="Helvetica"/>I. SOLICITUD DE VACACIONES </para>
+    <para style="P1">[[repeatIn(objects,'request')]]</para>
+    <para style="P3">
+      <font face="Helvetica">Yo </font>
+      <font face="Helvetica">[[ request.employee_id.full_name or ____________________________________________]]</font>
+      <font face="Helvetica">, con número de carné de identidad </font>
+      <font face="Helvetica">[[ request.employee_id.identification_id or ___________________________]]</font>
+      <font face="Helvetica">, trabajador de la entidad </font>
+      <font face="Helvetica">[[ request.employee_id.company_id.name or ______________________]]</font>
+      <font face="Helvetica">, del Área </font>
+      <font face="Helvetica">[[ request.employee_id.department_id.name or __________________________________]]</font>
+      <font face="Helvetica"> solicito me sean autorizados </font>
+      <font face="Helvetica">[[ get_business_days(cr,uid,request.date_start,request.date_end,request.company_id.id) or ______  ]]</font>
+      <font face="Helvetica"> días de vacaciones, en el período correspondido entre el </font>
+      <font face="Helvetica">[[ get_start_date(request.date_start)['day'] or ____ ]]</font>
+      <font face="Helvetica">/</font>
+      <font face="Helvetica">[[ get_start_date(request.date_start)['month'] or ____  ]]</font>
+      <font face="Helvetica"> y el </font>
+      <font face="Helvetica">[[ get_end_date(request.date_end)['day'] or ____  ]]</font>
+      <font face="Helvetica">/</font>
+      <font face="Helvetica">[[ get_end_date(request.date_end)['month'] or ____   ]]</font>
+      <font face="Helvetica"> del año </font>
+      <font face="Helvetica">[[ get_start_date(request.date_start)['year'] or ____  ]]</font>
+      <font face="Helvetica">, debiendo incorporarme al Centro el día </font>
+      <font face="Helvetica">[[ get_coalesce(cr,uid,request.date_end,request.employee_id.id) or ________________  ]]</font>
+      <font face="Helvetica">. Y para que así conste, firma la presente a los días </font>
+      <font face="Helvetica">[[ get_reporting_date(request.reporting_date)['day'] or ____ ]]</font>
+      <font face="Helvetica"> del mes </font>
+      <font face="Helvetica">[[ get_reporting_date(request.reporting_date)['month'] or ____  ]]</font>
+      <font face="Helvetica"> del año </font>
+      <font face="Helvetica">[[ get_reporting_date(request.reporting_date)['year'] or ____  ]]</font>
+      <font face="Helvetica">. </font>
+    </para>
+    <para style="P2">
+      <font color="white"> </font>
+    </para>
+    <blockTable colWidths="249.0,237.0" style="Tabla1">
+      <tr>
+        <td>
+          <para style="P1">_____________________</para>
+        </td>
+        <td>
+          <para style="P1">_____________________</para>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <para style="P1">Firma del Trabajador<font color="white"> .........</font></para>
+        </td>
+        <td>
+          <para style="P1">Firma del Jefe Inmediato </para>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <para style="P1">[[request.employee_id.full_name]]</para>
+        </td>
+        <td>
+          <para style="P1">
+            <font color="white"> </font>
+          </para>
+        </td>
+      </tr>
+    </blockTable>
+    <para style="P1">
+      <font color="white"> .........</font>
+      <font color="white"> .........</font>
+      <font color="white"> .........</font>
+      <font color="white"> .........</font>
+      <font color="white"> .........</font>
+    </para>
+    <para style="P1">
+      <font color="white"> .........</font>
+    </para>
+    <para style="P2">
+      <font color="white"> </font>
+    </para>
+    <para style="Standard">
+      <font color="white"> </font>
+    </para>
+    <para style="Standard">
+      <font color="white"> </font>
+    </para>
+    <para style="Standard">
+      <font color="white"> </font>
+    </para>
+  </story>
+</document>

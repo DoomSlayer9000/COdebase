@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>   
+            <record model="ir.actions.act_window" id="df_action_internal_control_risk_measurement_evaluation_form">
+                <field name="res_model">df.internal.control.evaluation.measurement</field>         
+                <field name="view_type">form</field>
+                <field name="view_mode">tree,form</field>  
+                <field name="domain">[('type_rule_evaluation_id.index','=','1')]</field>
+                <field name="search_view_id" ref="df_internal_control_base.df_internal_control_measurement_evaluation_search_view"/>
+                <field name="limit">20</field>                          
+            </record>            
+            
+            <menuitem id="df_internal_control_risk_measurement_evaluation_item_menu"
+                      name="Evaluation Measurement" 
+                      parent="df_internal_control_base.df_internal_control_risk_assessment_monitoring_control_group_menu" 
+                      action="df_action_internal_control_risk_measurement_evaluation_form"/> 
+    </data>
+</openerp>

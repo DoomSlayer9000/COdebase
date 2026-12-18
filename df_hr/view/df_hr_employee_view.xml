@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>   
+
+		<!-- Employee -->
+		<record id="df_hr_employee_view_form_inherit" model="ir.ui.view">
+			<field name="name">df.hr.employee.view.form.inherit</field>
+			<field name="model">hr.employee</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="df_hr_base.view_employee_form_inherit" />
+			<field name="arch" type="xml">
+				<data>
+				    <xpath expr="//form[@string='Employee']" position="attributes">
+                    	<attribute name="options">{"deletable":false,"save_action": {"model": "hr.employee", "method": "save_data_employee", "args": []}}</attribute>
+                    </xpath>
+                    <field name='user_id' position="attributes">
+                        <attribute name="attrs">{'invisible':[('status','in',['not_hired','in_hiring'])]}</attribute>
+					</field>
+                    <field name='company_id' position="after">
+                        <newline/>
+						<field name="status" attrs="{'invisible':[('status','in',('not_hired','hired'))]}" />
+						<button type="action" name="%(df_hr_contract_employee_tree_action)d" string="Approve Contract"
+								icon="terp-check" attrs="{'invisible':[('status','!=','in_hiring')]}" groups="base.group_hr_manager,base.group_hr_user,df_hr.group_hr_approve_contract" />
+					</field>					
+					<field name="parent_id" position="replace" />
+					<field name="coach_id" position="replace"/>						    
+                    <xpath expr='//group[@name="group_emp_manager_tutor"]' position="replace"/>
+
+					<page name="job_info" string="Job Information" position="replace">
+						<page name="job_info" string="Job Information" attrs="{'invisible':[('status','in',['not_hired','in_hiring'])]}">
+						       <field name="contract_id" invisible="1" />
+						       <field name="is_training" invisible="1" />
+						       <field name="contract_type_code" invisible="1" />
+							   <field name="position_id" invisible="1"/>
+							   <field name="department_id" invisible="1"/>
+							   <field name="available_job_ids" invisible="1" />
+							   <field name="selected_concept_ids" invisible="1" />
+							   <group colspan="8" col="8">
+									<separator string="About the Job" colspan="4"/>
+							        <separator string="Additional Pays" colspan="4" />
+							        <group colspan="4" col="6">
+							        	<field name="job_id" colspan="4" options='{"nocreate": true}' attrs="{'readonly':[('contract_type_code','!=','1')]}" 
+							        	       on_change="onchange_values(job_id,other_payment_ids)" domain="[('id','in',eval(available_job_ids))]"/>
+							            <newline/>
+							            <field name="occupational_cat_id"/>
+										<field name="scholarly_level_id"/>
+										<newline/>
+										<field name="salarial_group_id"/>
+										<field name="scale_salary"/>
+									    <newline/>	
+									    <field name="basic_salary" readonly="1"/>
+										<field name="total_salary" readonly="1"/>
+										<newline/>
+										<field name="struct_id"/>
+							   	        <field name="schedule_pay" readonly="1"/>
+							   	        <newline/>
+							   	        <field name="working_schedule_id" colspan="4" options='{"nocreate": true}'/>
+								        <newline/>
+								        <field name="parent_id" colspan="4" options='{"nocreate": true}' string="Manager" domain="[('status','not in',['not_hired','in_hiring']),('id','!=',id)]"/>	
+				                        <newline/>
+				                        <field name="coach_id" colspan="4" options='{"nocreate": true}' string="Tutor" domain="[('status','not in',['not_hired','in_hiring']),('id','!=',id)]" attrs="{'invisible':[('is_training','=',False)]}"/>						
+									    <newline/>
+								        <field name="type_workforce" colspan="2" options='{"nocreate": true}'/>	
+				                        <field name="direct_production"/>				                         
+									</group>
+							        <field name="other_payment_ids" colspan="4" nolabel="1"   
+							               attrs="{'readonly':[('contract_type_code','!=','1')]}" on_change="onchange_values(job_id,other_payment_ids)"
+							               domain="[('id','not in',eval(selected_concept_ids))]"/> <!-- options='{"nocreate": true}' -->
+							        <newline/>	
+							        <separator string="Other info" colspan="8"/>
+							        <field name="contract_type_id"/>
+							   		<field name="start_date" string="Contract's Start Date" readonly="1"/>
+							   		<field name="end_date" string="Contract's End Date" attrs="{'invisible':[('contract_type_code','=','1')]}" readonly="1" />
+							        <newline/>
+							       	<field name="social_service_start_date" attrs="{'invisible':[('is_training','=',False)]}"/>
+							   		<field name="social_service_end_date" attrs="{'invisible':[('is_training','=',False)]}" options='{"greaterThan": "social_service_start_date"}'/>
+							        <newline/>
+							        <field name="work_time_daily" />
+									<field name="work_time_month" />
+									<field name="work_day_month" />
+							   </group>
+						</page>									
+						<page name="professions" string="Professions">
+							<field name="my_scholarly_level_id" />
+							<field name="academic_category" />
+							<separator string='Courses' colspan="4" />
+							<field name="profession_ids" nolabel="1" colspan="4">
+								<tree string="Profession">
+									<field name="academic_title_id" />
+									<field name="academic_degree_id" />
+									<field name="place" />
+									<field name="date_start" />
+									<field name="date_end" />
+									<field name="base_title" />
+								</tree>
+								<form string="Profession">
+									<group col="2" colspan="4">
+										<field name="academic_title_id"/>
+										<field name="place" />
+									</group>
+									<group col="6" colspan="6">
+										<field name="date_start" options='{"lessThan": "date_end"}' />
+										<field name="date_end" options='{"lessThan": "0", "le": "1"}' />
+									</group>
+									<group col="8" colspan="4">
+										<field name="tome" />
+										<field name="folio" />
+										<field name="number" />
+									</group>
+									<group col="6" colspan="4">
+										<field name="date_record" options='{"lessThan": "0", "le": "1"}' />
+										<field name="base_title" />
+									</group>
+								</form>
+							</field>
+						</page>
+						<page string="Medical">
+							<group col="6" colspan="4">
+								<field name="medic_exam" on_change="on_change_medical_exam_date(medic_exam)"
+									options='{"lessThan": "0", "le": "1"}' />
+								<field name="overpassed_medic_exam_date" options='{"greaterThan": "medic_exam", "ge": "1"}' />
+								<field name="blood_type" />
+							</group>
+							<separator colspan="2" string="Chronic Disease" />
+							<separator colspan="2" string="Allergic To" />
+							<field name="chronic_disease" colspan="2" nolabel="1" />
+							<field name="allergic" colspan="2" nolabel="1" />
+						</page>
+						<page string="Military info">
+						    <group colspan="4" col="8">
+								<field name="defense_location" />
+								<field name="last_update_location" />
+								<newline/>
+								<field name="defense_situation" colspan="4"/>
+								<field name="defense_indispensable" />
+							</group>
+							<newline/>
+							<separator string="Military Movilizations" colspan="8" />
+							<field name="militar_mov_ids" colspan="8" nolabel="1" context="{'employee_id': active_id}">
+								<tree editable="bottom">
+									<field name="employee_id" invisible="1" />
+									<field name="date_start" />
+									<field name="date_end" />
+									<field name="location" /> 
+									<field name="observations" /> 
+								</tree>
+								<form>
+									<field name="employee_id" invisible="1" />
+									<field name="date_start" options='{"lessThan": "date_end"}' />
+							    	<field name="date_end" options='{"lessThan": "0", "le": "1"}' />
+									<field name="location" /> 
+									<field name="observations" />  
+								</form>
+							</field>
+						</page>	
+						<page name="movement_info" string="Payroll Movements" attrs="{'readonly':1,'invisible':[('status','in',['not_hired','in_hiring'])]}">
+						    <field name="movement_ids" colspan="4" nolabel="1" readonly="1" 
+						           options='{"deletable":false,"addable":null,"isClarkGable":false}'
+						           domain="[('contract_id','=',contract_id)]">
+							    <tree>
+							    	<field name="date"/>
+							        <field name="type_id"/>
+							        <field name="motive_id"/>
+							        <field name="position_id"/>
+							        <field name="department_id"/>   
+							    </tree>
+							    <form>
+							    	<field name="date"/>
+							        <field name="type_id"/>
+							        <field name="motive_id"/>
+							        <field name="position_id"/>
+							        <field name="department_id"/>   
+							    </form>
+							</field>
+						</page>		
+						<page string="Working Trajectory">
+							<field name="working_trajectory_ids" nolabel="1" />
+						</page>
+						<page string="Penalizations">
+						    <field name="penalization_ids" colspan="8" nolabel="1" context="{'employee_id': active_id}">
+								<tree editable="bottom">
+									<field name="employee_id" invisible="1" />
+									<field name="date_start" />
+									<field name="date_end" />
+									<field name="type_id" /> 
+									<field name="observations" /> 
+								</tree>
+								<form>
+									<field name="employee_id" invisible="1" />
+									<field name="date_start" options='{"lessThan": "date_end"}' />
+							    	<field name="date_end" options='{"lessThan": "0", "le": "1"}' />
+									<field name="type_id" /> 
+									<field name="observations" />  
+								</form>
+							</field>
+						</page>	
+						<page string="Political Affiliations" >
+							<field name="political_aff_ids" nolabel="1">
+								<tree editable="bottom">
+									<field name="name" />
+									<field name="description" invisible="1"/>
+								</tree>
+								<form>
+									<field name="name"/>
+									<field name="description" invisible="1"/>
+								</form>
+							</field>
+					    </page>
+						<page string="Family">
+							<field name="family_ids" nolabel="1" />
+						</page>
+						<page string="Awards">
+							<field name="award_ids" nolabel="1" />
+						</page>
+						<page string="Languages">
+							<field name="language_ids" nolabel="1"
+								context="{'employee_id': active_id}">
+								<tree editable="bottom">
+									<field name="employee_id" invisible="1" />
+									<field name="language_id" />
+									<field name="speak" />
+									<field name="write" />
+									<field name="read" />
+								</tree>
+								<form>
+									<field name="employee_id" invisible="1" />
+									<field name="language_id" />
+									<field name="speak" />
+									<field name="write" />
+									<field name="read" />
+								</form>
+							</field>
+						</page>
+						<page string="Outward Voyage">
+						    <group colspan="4" col="8">
+						        <field name="passport_id" colspan="4" options='{"regex":"^[a-zA-Z0-9]*$","invalidMsg":"Passport number incorrect."}' />
+							    <label colspan="4"/>
+							    <newline/>	
+								<field name="outward_voyage_ids" nolabel="1" colspan="8"/>
+						    </group>
+						</page>
+						<page string="Driving License">
+						    <field name="license_id" invisible="1" context="{'employee_id':active_id}"/>
+						    <newline/>    
+						    <group col="6" colspan="4">
+								<field name="license_number"  options='{"regex":"^[a-zA-Z0-9]+$","invalidMsg":"Wrong license number."}'/>
+						        <field name="expedite_date" options='{"lessThan": "0", "le": "1"}' on_change="onchange_expedite_date(expedite_date,context)"/>
+								<field name="expire_date" options='{"greaterThan": "expedite_date"}'/>
+								<newline/>
+							</group>
+							<separator colspan="6" string="License Types"/>
+							<field name="type_ids" colspan="6" nolabel="1"/>
+							<newline/>
+							<field name="vehicle" options='{"regex":"^[a-zA-Z0-9]*$","invalidMsg":"Invalid vehicule number."}'/>
+						    <field name="vehicle_distance"/>
+						</page>
+					    <page string="Material Resources" attrs="{'invisible':[('status','in',['not_hired','in_hiring'])]}">
+							<separator string="Uniform" colspan="6" />
+							<field name="clothing_item_ids" colspan="6" nolabel="1"
+								context="{'employee_id': active_id}">
+								<tree editable="bottom">
+									<field name="employee_id" invisible="1" />
+									<field name="clothing_item_id" />
+									<field name="size" />
+								</tree>
+								<form>
+									<field name="employee_id" invisible="1" />
+									<field name="clothing_item_id" />
+									<field name="size" />
+								</form>
+							</field>
+						</page>				
+					</page>
+				</data>
+			</field>
+		</record>
+
+		<record id="df_hr_employee_view_tree" model="ir.ui.view">
+			<field name="name">Employees</field>
+			<field name="model">hr.employee</field>
+			<field name="type">tree</field>
+			<field name="priority">20</field>
+			<field name="inherit_id" ref="df_hr_base.view_employee_tree_inherit" />
+			<field name="arch" type="xml">
+				<data>
+				    <tree position="attributes">
+						<attribute name='options'>{"deletable":false}</attribute> 
+				    </tree>
+				    
+				    <xpath expr='//field[@name="occupational_cat_id"]' position="replace"/>
+				    <xpath expr='//field[@name="scholarly_level_id"]' position="replace"/>
+				    <xpath expr='//field[@name="salarial_group_id"]' position="replace"/>
+				    
+				    <field name="gender" position="after">
+						<field name="working_schedule_id" invisible="1" />
+						<field name="status" invisible="1" />
+						<field name="end_date" invisible="1" />
+						<field name="contract_type_code" invisible="1" />
+						<field name="occupational_cat_id" invisible="1"/>
+						<field name="scholarly_level_id" invisible="1"/>
+						<field name="salarial_group_id" invisible="1"/>
+						<field name="type_workforce" invisible="1"/>
+						<field name="contract_type_id" invisible="1"/>
+					</field>
+					
+					<field name="company_id" position="after">
+						<button type="action" name="%(df_hr_contract_employee_tree_action)d" string="Approve Contract"
+								icon="terp-check" attrs="{'invisible':[('status','!=','in_hiring')]}" groups="base.group_hr_manager,base.group_hr_user,df_hr.group_hr_approve_contract"/>
+					</field>
+				</data>
+			</field>
+		</record>
+
+		<record id="df_hr_kanban_view_employees_kanban" model="ir.ui.view" >
+			<field name="name">Employees</field>
+			<field name="model">hr.employee</field>
+			<field name="priority">20</field>
+			<field name="inherit_id"
+				ref="df_hr_base.df_hr_base_kanban_view_employees_kanban" />
+			<field name="arch" type="xml">
+			    <!--  
+			    <xpath expr="//kanban" position="attributes">
+			    	<attribute name="options">{"action_buttons": false}</attribute>
+			    </xpath>
+			    --> 
+			    <xpath expr="//div[@class='oe_employee_details']/ul/li" position="after">
+                      	<li t-if="record.status.raw_value &amp;&amp; record.status.raw_value != 'not_hired' &amp;&amp; record.status.raw_value != 'hired'">
+										    <span t-if="record.lang_install.raw_value == 'es'">Estado:<field t-if="record.lang_install.raw_value == 'en'" name="lang_install"/></span>
+                                            <span t-if="record.lang_install.raw_value == 'en'">Status:<field t-if="record.lang_install.raw_value == 'es'" name="lang_install"/></span>
+		                              		<span t-if="record.status.raw_value"
+												t-att-class="record.status.raw_value == 'in_hiring' ? 'oe_kanban_color_4':
+												             record.status.raw_value == 'hired' ? 'oe_kanban_color_5' :
+				                    			             record.status.raw_value == 'on_holidays' ? 'oe_kanban_color_3' : 
+													         record.status.raw_value == 'license' ? 'oe_kanban_color_6' :
+				                    			             record.status.raw_value == 'med_certificate' ? 'oe_kanban_color_7' :
+				                    			             record.status.raw_value == 'call_up' ? 'oe_kanban_color_8' :
+				                    			             record.status.raw_value == 'interrupted' ? 'oe_kanban_color_1' : 'oe_kanban_color_0'">
+												<span class="oe_kanban_button" style="font-size: 100%%">
+													<field name="status" />
+													<a t-if="record.status.raw_value &amp;&amp; record.status.raw_value == 'in_hiring'"
+													   type="action" name="%(df_hr_contract_employee_tree_action)d" 
+ 													   string="Hire" icon="terp-check" /> 
+												</span>											
+											</span>
+		          	    </li> 
+                </xpath>
+			</field>
+		</record>
+
+		<record id="df_hr_employee_view_filter" model="ir.ui.view">
+			<field name="name">Employees</field>
+			<field name="model">hr.employee</field>
+			<field name="type">search</field>
+			<field name="priority">20</field>
+			<field name="inherit_id" ref="df_hr_base.view_employee_filter_inherit" />
+			<field name="arch" type="xml">
+			    <xpath expr='//field[@name="position_id"]' position="replace"/>
+			    <xpath expr='//field[@name="department_id"]' position="replace"/>
+			    <xpath expr='//field[@name="occupational_cat_id"]' position="replace"/>
+			    <xpath expr='//field[@name="scholarly_level_id"]' position="replace"/>
+			    <xpath expr='//field[@name="salarial_group_id"]' position="replace"/>
+			    
+			    <xpath expr='//field[@name="otherid"]' position="after">
+				    <newline />
+				    <group expand="1" string="Extended Filters">
+						<field name="position_id" widget="selection"/>
+					    <field name="occupational_cat_id" widget="selection"/>
+					    <field name="scholarly_level_id" widget="selection"/>
+					    <field name="salarial_group_id" widget="selection"/>
+					    <newline/>
+					    <field name="department_id"  widget="selection"/>
+						<field name="type_workforce"  widget="selection"/>
+						<field name="contract_type_id"  widget="selection"/>
+						<newline/>
+						<newline/>
+						<group>
+		 				    <filter string="Trained Employees" icon="terp-personal-"
+								domain="[('position_id.is_training','=',True)]" help="Show employees under job training"/>
+							<filter string="Overpassed medical exam" icon="gtk-dialog-warning"
+								domain="[('overpassed_medic_exam_date','&lt;',__import__('time').strftime('%%Y-%%m-%%d'))]" help="Show employees with overpassed medical exam"/>
+						</group>
+				    </group>
+				</xpath>
+				<xpath expr='//filter[@string="Position"]' position="before">
+					<filter string="Status" icon="terp-stock_symbol-selection"
+						context="{'group_by':'status'}" help="Group by State(Hired|In hiring)" />
+				</xpath>
+				<xpath expr='//filter[@string="Department"]' position="after">
+					<filter string="Employee Working Schedule" icon="terp-project"
+						context="{'group_by':'working_schedule_id'}" help="Group by Working Schedule" />
+				</xpath>
+			</field>
+		</record>
+		
+		<record id="df_hr_employee_action" model="ir.actions.act_window">
+		    <field name="res_model">hr.employee</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">kanban,tree,form</field>
+			<field name="limit">15</field>
+			<field name="context">{'all':True}</field>
+			<field name="domain">[('status','not in',('not_hired','in_hiring'))]</field>
+			<field name="view_id" ref="df_hr_base.view_employee_tree_inherit" />
+			<field name="search_view_id" ref="df_hr_base.view_employee_filter_inherit" />	
+		</record>
+		
+		<record id="df_hr_base.df_hr_employee_view_kanban_action" model="ir.actions.act_window.view">
+		    <field name="sequence" eval="0" />
+			<field name="view_mode">kanban</field>
+			<field name="view_id" ref="hr.hr_kanban_view_employees" />
+			<field name="act_window_id" ref="df_hr_employee_action" />
+		</record>
+
+		<record id="df_hr_base.df_hr_employee_view_tree_action" model="ir.actions.act_window.view">
+			<field name="sequence" eval="1" />
+			<field name="view_mode">tree</field>
+			<field name="view_id" ref="df_hr_base.view_employee_tree_inherit" />
+			<field name="act_window_id" ref="df_hr_employee_action" />
+		</record>
+
+		<record id="df_hr_base.df_hr_employee_view_form_action" model="ir.actions.act_window.view">
+			<field name="sequence" eval="2" />
+			<field name="view_mode">form</field>
+			<field name="view_id" ref="df_hr_base.view_employee_form_inherit" />
+			<field name="act_window_id" ref="df_hr_employee_action"/>
+		</record>	
+		 
+		
+	</data>
+</openerp>

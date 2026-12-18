@@ -1,0 +1,93 @@
+<?xml version="1.0"?>
+<openerp>
+	<data>
+		<record model="workflow" id="df_treasury_credit_letter_workflow">
+			<field name="name">credit_letter.wkf</field>
+			<field name="osv">df.treasury.credit.letter</field>
+			<field name="on_create">True</field>
+		</record>
+
+		<!-- **********     BEGIN ACTIVITY   ********* -->
+		<record model="workflow.activity" id="act_credit_letter_draft">			<!--	DRAFT - Default	  -->
+			<field name="wkf_id" ref="df_treasury_credit_letter_workflow" />		<!--	FLOW START	  -->
+			<field name="name">credit_letter_draft</field>
+			<field name="kind">function</field>
+			<field name="action">credit_letter_draft()</field>
+			<field name="flow_start">True</field>
+		</record>
+		<record model="workflow.activity" id="act_credit_letter_pend_signature">	<!--	Pending of Signature	--> 
+			<field name="wkf_id" ref="df_treasury_credit_letter_workflow" />
+			<field name="name">credit_letter_pend_signature</field>
+			<field name="kind">function</field>
+			<field name="action">credit_letter_pend_signature()</field>
+		</record>
+		<record model="workflow.activity" id="act_credit_letter_processed">		<!--	Processed	-->
+			<field name="wkf_id" ref="df_treasury_credit_letter_workflow" />		<!--	FLOW STOP	  -->
+			<field name="name">credit_letter_processed</field>
+			<field name="kind">function</field>
+			<field name="action">credit_letter_processed()</field>
+			<field name="flow_stop">True</field>
+		</record>
+		<record model="workflow.activity" id="act_credit_letter_annulled">		<!--	Annulled	-->
+			<field name="wkf_id" ref="df_treasury_credit_letter_workflow" />
+			<field name="name">credit_letter_annulled</field>
+			<field name="kind">function</field>
+			<field name="action">credit_letter_annulled()</field>
+		</record>
+		<record model="workflow.activity" id="act_credit_letter_pending">		<!--	Pending	-->
+			<field name="wkf_id" ref="df_treasury_credit_letter_workflow" />
+			<field name="name">credit_letter_pending</field>
+			<field name="kind">function</field>
+			<field name="action">credit_letter_pending()</field>
+		</record>
+		<!-- *********  END ACTIVITY  ********* -->
+
+
+		<!-- **********  BEGIN TRANSITIONS  ********* -->
+
+		<!-- BEGIN DRAFT   -->
+		<record model="workflow.transition" id="t1_credit_letter_draft">						<!--	DRAFT - Default	  					-->
+			<field name="act_from" ref="act_credit_letter_draft" />				<!--			to	  						-->
+			<field name="act_to" ref="act_credit_letter_pend_signature" />		<!--				Pending of Signature	-->
+			<field name="signal">credit_letter_pend_signature</field>
+		</record>
+		<!--  END DRAFT  -->
+
+		<!--  BEGIN PEND_SIGNATURE  -->
+		<record model="workflow.transition" id="t1_credit_letter_pend_signature">				<!--	Pending of Signature				-->
+			<field name="act_from" ref="act_credit_letter_pend_signature" />	<!--			to	  						-->
+			<field name="act_to" ref="act_credit_letter_annulled" />			<!--				Annulled				-->
+			<field name="signal">credit_letter_annulled</field>
+		</record>
+		<record model="workflow.transition" id="t2_credit_letter_pend_signature">				<!--	Pending of Signature				-->
+			<field name="act_from" ref="act_credit_letter_pend_signature" />	<!--			to	  						-->
+			<field name="act_to" ref="act_credit_letter_pending" />				<!--				Pending					-->
+			<field name="signal">credit_letter_pending</field>
+		</record>
+		<record model="workflow.transition" id="t3_credit_letter_pend_signature">				<!--	Pending of Signature				-->
+			<field name="act_from" ref="act_credit_letter_pend_signature" />	<!--			to	  						-->
+			<field name="act_to" ref="act_credit_letter_draft" />				<!--				Draft					-->
+			<field name="signal">credit_letter_draft</field>
+		</record>
+		<!--  END PEND_SIGNATURE  -->
+
+		<!--  BEGIN ANNULLED -->
+		<record model="workflow.transition" id="t1_credit_letter_annulled">					<!--	Annulled							-->
+			<field name="act_from" ref="act_credit_letter_annulled" />			<!--			to	  						-->
+			<field name="act_to" ref="act_credit_letter_pend_signature" />		<!--				Pending of Signature	-->
+			<field name="signal">credit_letter_pend_signature</field>
+		</record>
+		<!--  END ANNULLED  -->
+
+		<!--  BEGIN PENDING -->
+		<record model="workflow.transition" id="t1_credit_letter_pending">						<!--	Pending								-->
+			<field name="act_from" ref="act_credit_letter_pending" />			<!--			to	  						-->
+			<field name="act_to" ref="act_credit_letter_processed" />			<!--				Processed				-->
+			<field name="signal">credit_letter_processed</field>
+		</record>
+		<!--  END PENDING  -->
+		
+		<!-- ********** END TRANSITIONS ********* -->
+
+	</data>
+</openerp>

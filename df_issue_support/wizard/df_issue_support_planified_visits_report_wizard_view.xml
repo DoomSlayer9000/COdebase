@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+       <record id="view_issue_support_planified_visit_report_wizard" model="ir.ui.view">
+            <field name="name">Issue by Client</field>
+            <field name="model">df.issue.support.planified.visits.report.wizard</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Report"  >
+                    <group col="2" colspan="2">
+                        <group col="1" colspan="1">
+                        <field name="company_id"  /> 
+                        </group>
+                        <group col="1" colspan="1">
+                          <field name="partner_id"  /> 
+                          </group>
+                          <group col="1" colspan="1">
+                              <field name="initial_date"/> 
+                          </group> 
+                          <group col="1" colspan="1">
+                              <field name="end_date"/>
+                          </group> 
+                                                                 	
+                        <separator string="" colspan="2"/>
+                       
+                        <group colspan="2" col="2">
+                            <button icon='gtk-cancel' special="cancel" string="Cancel" />
+                            <button name="print_report" string="Print Report" colspan="1" type="object" icon="gtk-print" />
+                        </group>
+                        
+                    </group>
+                </form>
+            </field>
+        </record>
+        
+                    
+        
+        <record id="df_action_issue_planned_visits_by_partner_report_wizard" model="ir.actions.act_window">
+            <field name="name">Planned Visits by Client Report1</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.issue.support.planified.visits.report.wizard</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="view_id" ref="view_issue_support_planified_visit_report_wizard"/>
+        </record>
+	</data>
+</openerp>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    <!--
+    =========================
+    Account Journal inherit
+    =========================
+    -->
+        <record id="df_view_account_journal_form_inherit" model="ir.ui.view">
+            <field name="name">df.account.journal.form.inherit</field>
+            <field name="inherit_id" ref="account.view_account_journal_form"/>
+            <field name="model">account.journal</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+            	<field name="type" position="after" >
+	            	<field name="require_analysis" groups="base.group_extended"/>
+	            </field>
+	            <xpath expr="/form/notebook/page[@string='General Information']" position="after">
+	                <page string="Restrictions" attrs="{'invisible':[('require_analysis','=', False)]}"
+	                       groups="base.group_extended">
+	                    <group col="4" colspan="4">
+	                        <group colspan="4" col="4">
+                               <group colspan="4" col="4">
+                                   <separator string="Restrictions Control" colspan="4"/>
+                                   <field name="post_analysis" />
+                               </group>
+                            </group>
+                            <group colspan="4" col="4">
+                               <field name="black_list"/>
+                               <separator string="Require Account Analysis"/>
+                               <newline />
+                               <field nolabel="1" name="analysis" height="250" widget="one2many_list"  attrs="{'required':[('require_analysis','=', True)]}"
+                                      on_change="onchange_analysis(analysis)" context="{'list_internal_type': black_list}" >
+                                  <tree editable="top">
+                                      <field name="f_internal_type" invisible="1"/>
+                                      <field name="internal_type" options='{"nocreate": true, "noopen":true}'/>
+                                      <field name="require_indicator"/>
+                                      <field name="require_analytic_account"/>
+                                      <field name="require_parent"/>
+                                  </tree>
+                               </field>
+                            </group>
+                        </group>
+                        <newline />
+                        <group col="4" colspan="4">
+                            <field name="black_list_analytic_account"/>
+                            <separator string="Require Analytic Account Analysis"/>
+                            <newline />
+                            <field nolabel="1" name="analysis_analytic_account" height="250" widget="one2many_list"
+                                   on_change="onchange_analysis_analytic_account(analysis_analytic_account)" context="{'list_analytic_account': black_list_analytic_account}" >
+                               <tree editable="top">
+                                   <field name="f_analytic_account" invisible="1"/>
+                                   <field name="analytic_account_id"/>
+                                   <field name="nature"/>
+                               </tree>
+                            </field>
+                        </group>
+	                </page>
+                </xpath>
+                <xpath expr="/form/notebook/page[@string='General Information']/group/group/field[@name='default_debit_account_id']" position="replace">
+	                <field name="default_debit_account_id" attrs="{'required':[('type','in', ('cash', 'bank', 'situation'))]}" domain="[('type','&lt;&gt;','view'),('type','&lt;&gt;','consolidation')]"/>
+                </xpath>
+                <xpath expr="/form/notebook/page[@string='General Information']/group/group/field[@name='default_credit_account_id']" position="replace">
+	                <field name="default_credit_account_id" attrs="{'required':[('type','in',('cash', 'bank', 'situation'))]}" domain="[('type','&lt;&gt;','view'),('type','&lt;&gt;','consolidation')]"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</openerp>

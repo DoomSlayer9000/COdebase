@@ -1,0 +1,107 @@
+<?xml version="1.0"?>
+<openerp>
+	<data noupdate="0">
+		<!-- Bank account types -->
+        <record id="bank_ty_oc" model="res.partner.bank.type">
+            <field name="name">Operaciones Corrientes</field>
+            <field name="code">CBOC</field>
+            <field name="denomination">Cuenta de Operaciones Corrientes</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="bank_ty_inv" model="res.partner.bank.type">
+            <field name="name">Inversiones</field>
+            <field name="code">CBINV</field>
+            <field name="denomination">Cuenta de Inversiones</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="bank_ty_cc" model="res.partner.bank.type">
+            <field name="name">Caja Central</field>
+            <field name="code">CBCC</field>
+            <field name="denomination">Cuenta de la Caja Central</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="bank_ty_re" model="res.partner.bank.type">
+        	<field name="name">Reserva Estatal</field>
+            <field name="code">CBRE</field>
+            <field name="denomination">Cuenta de la Reserva Estatal</field>
+            <field name="active">True</field>
+        </record>
+        
+        <!-- Bank -->
+        <record id="bank_bandec" model="res.bank">
+        	<field name="name">BANDEC</field>
+            <field name="code">9011</field>
+            <field name="short_description">Banco de Crédito y Comercio</field>
+        	<field name="active">True</field>
+            <field name="active_date">01/01/2013</field>
+            <field name="bic_code">12345678</field>
+        </record>
+        
+        <record id="bank_bicsa" model="res.bank">
+        	<field name="name">BICSA</field>
+            <field name="code">105</field>
+            <field name="short_description">Banco Internacional de Comercio, S.A.</field>
+        	<field name="active">True</field>
+            <field name="active_date">01/01/2013</field>
+            <field name="bic_code">23456789</field>
+        </record>
+        
+        <record id="bank_bna" model="res.bank">
+        	<field name="name">BNA</field>
+            <field name="code">3210</field>
+            <field name="short_description">Banco Nacional de Cuba</field>
+        	<field name="active">True</field>
+            <field name="active_date">01/01/2013</field>
+            <field name="bic_code">34567891</field>
+        </record>
+        
+        <record id="bank_bfi" model="res.bank">
+        	<field name="name">BFI</field>
+            <field name="code">61</field>
+            <field name="short_description">Banco Financiero Internacional</field>
+        	<field name="active">True</field>
+            <field name="active_date">01/01/2013</field>
+            <field name="bic_code">45678912</field>
+        </record>
+        
+        <record id="bank_bcc" model="res.bank">
+        	<field name="name">BCC</field>
+            <field name="code">2570</field>
+            <field name="short_description">Banco Central de Cuba</field>
+        	<field name="active">True</field>
+            <field name="active_date">01/01/2013</field>
+            <field name="bic_code">56789123</field>
+        </record>
+        
+        <record id="bank_bex" model="res.bank">
+        	<field name="name">BEX</field>
+            <field name="code">2590</field>
+            <field name="short_description">Banco Exterior de Cuba</field>
+        	<field name="active">True</field>
+            <field name="active_date">01/01/2013</field>
+            <field name="bic_code">67891234</field>
+        </record>
+        
+        <record id="bank_bm" model="res.bank">
+        	<field name="name">BM</field>
+            <field name="code">3880</field>
+            <field name="short_description">Banco Metropolitano, S.A</field>
+        	<field name="active">True</field>
+            <field name="active_date">01/01/2013</field>
+            <field name="bic_code">78912345</field>
+        </record>
+        
+        <record id="bank_binv" model="res.bank">
+        	<field name="name">BINV</field>
+            <field name="code">3850</field>
+            <field name="short_description">Banco de Inversiones</field>
+        	<field name="active">True</field>
+            <field name="active_date">01/01/2013</field>
+            <field name="bic_code">89123456</field>
+        </record>
+        
+	</data>
+</openerp>

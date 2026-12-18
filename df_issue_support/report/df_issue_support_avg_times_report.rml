@@ -1,0 +1,103 @@
+<?xml version="1.0"?>
+<document filename="test.pdf">
+  <template pageSize="(612.0,792.0)" title="Test" author="Martin Simon" allowSplitting="20">
+    <pageTemplate id="first">
+	  <pageGraphics>
+			<!--
+					Corporate header
+			-->
+			<setFont name="Helvetica-Bold" size="15"/> 
+			<drawString x="2cm" y="25.5cm">Average Response, Solution and Close Time</drawString> 
+			<image x="17cm" y="24.5cm" height="40.0" width="40.0">[[ company.logo or removeParentNode('image') ]]</image> 					
+			<setFont name="Helvetica-Bold" size="12"/>	
+			<drawString x="2cm" y="25cm">From: [[ formatLang(data['form']['initial_date'],date=True) ]]      To: [[ formatLang(data['form']['end_date'],date=True) ]]</drawString> 
+			<drawString x="2cm" y="24.5cm">Printed: [[ formatLang(time.strftime('%Y-%m-%d'),date=True) ]]</drawString> 
+			<drawString x="2cm" y="24cm">[[ get_company_data(data['form']) ]]         [[ get_section_data(data['form']) ]]</drawString> 		
+			<drawString x="2cm" y="23.5cm">[[ get_product_data(data['form']) ]]         [[ get_responsible_data(data['form']) ]]</drawString> 	 	
+<!--
+			Table header				
+-->
+			<drawString x="2.5cm" y="22.5cm">Issue</drawString> 
+			<drawString x="5.7cm" y="22.5cm">Issue Date</drawString> 
+			<drawString x="9cm" y="22.5cm">Solution Date</drawString> 
+			<drawString x="12.3cm" y="22.5cm">Response Time</drawString> 
+			<drawString x="15cm" y="22.5cm">Solution Time</drawString> 
+			<drawString x="17.3cm" y="22.5cm">Close Time</drawString> 					
+	  </pageGraphics>
+      <frame id="first" x1="57.0" y1="57.0" width="498" height="580"/>
+    </pageTemplate>
+
+  </template>
+  <stylesheet>
+    <blockTableStyle id="Standard_Outline">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="Tabla2">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="Tabla4">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <initialize>
+      <paraStyle name="all" alignment="justify"/>
+    </initialize>
+    <paraStyle name="P1" fontName="Helvetica" fontSize="13.0" leading="16"/>
+    <paraStyle name="P2" fontName="Helvetica" fontSize="12.0" leading="15"/>
+    <paraStyle name="Standard" fontName="Helvetica"/>
+    <paraStyle name="Header" fontName="Helvetica" fontSize="14.0" leading="17" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="Text body" fontName="Helvetica" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="List" fontName="Helvetica" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="Caption" fontName="Helvetica" fontSize="12.0" leading="15" spaceBefore="6.0" spaceAfter="6.0"/>
+    <paraStyle name="Index" fontName="Helvetica"/>
+    <paraStyle name="Table Contents" fontName="Helvetica"/>
+    <paraStyle name="terp_header" fontName="Helvetica-Bold" fontSize="15.0" leading="19" alignment="LEFT" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="terp_default_8" fontName="Helvetica" fontSize="8.0" leading="10" alignment="LEFT" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="terp_default_Centre_8" fontName="Helvetica" fontSize="8.0" leading="10" alignment="CENTER" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="Table Heading" fontName="Helvetica" alignment="CENTER"/>
+    <paraStyle name="Heading" fontName="Helvetica" fontSize="14.0" leading="17" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="Heading 1" fontName="Helvetica-Bold" fontSize="115%" leading="NaN" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="Heading 2" fontName="Helvetica-BoldOblique" fontSize="14.0" leading="17" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="Heading 3" fontName="Helvetica-Bold" fontSize="14.0" leading="17" spaceBefore="12.0" spaceAfter="6.0"/>
+    <images/>
+  </stylesheet>
+  <story>
+    <blockTable colWidths="499.0" style="Tabla2">
+      <tr>
+        <td>
+          <para style="Standard">[[repeatIn(issue_data(data['form']), 'support')]]</para>
+          <blockTable colWidths="90.0,103.0,102.0,68.0,62.0,59.0" style="Tabla4">
+            <tr>
+              <td>
+                <para style="Standard">[[support.ref]] [[inc_time(support.response_time,support.solution_time,support.close_time)]]</para>
+              </td>
+              <td>
+                <para style="Standard">[[ formatLang(support.date, date_time=True) ]]</para>
+              </td>
+              <td>
+                <para style="Standard">[[ formatLang(support.solution_date, date_time=True) ]]</para>
+              </td>
+              <td>
+                <para style="Standard">[[ '%.2f'%support.response_time ]]</para>
+              </td>
+              <td>
+                <para style="Standard">[[ '%.2f'%support.solution_time ]]</para>
+              </td>
+              <td>
+                <para style="Standard">[[ '%.2f'%support.close_time ]]</para>
+              </td>
+            </tr>
+          </blockTable>
+          <para style="P1">
+            <font color="white"> </font>
+          </para>
+        </td>
+      </tr>
+    </blockTable>
+    <para style="P2">Response average time: [[ get_response_time_medium() ]]</para>
+    <para style="P2">Solution average time: [[ get_solution_time_medium() ]]</para>
+    <para style="P2">Close average time: [[ get_close_time_medium() ]]</para>
+  </story>
+</document>

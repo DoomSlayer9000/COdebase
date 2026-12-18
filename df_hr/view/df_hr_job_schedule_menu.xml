@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>   
+         
+        <!-- ==================== Work Schedule Menus ==================== -->
+		<menuitem name="Job Scheduling" id="df_hr_work_shedule_group_menu" parent="df_hr_base.df_hr_classifier_top_menu" sequence="2" groups="base.group_hr_manager,base.group_hr_user"/>
+		<menuitem name="Shifts" id="df_hr_shift_item_menu"  action="df_hr_resource_calendar_attendance_action" parent="df_hr_work_shedule_group_menu" sequence="0" groups="base.group_hr_manager,base.group_hr_user"/>
+		
+		<menuitem name="Working Schedules" id="df_hr_working_schedule_item_menu" parent="hr.menu_hr_configuration" action="df_hr_resource_calendar_action" sequence="7" groups="base.group_hr_manager,base.group_hr_user"/>
+            
+    </data>
+</openerp>

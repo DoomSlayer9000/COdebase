@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data noupdate="1">
+      
+      <function model="df.hr.init.config" name="_update_installer" />
+	 
+      <!--Types of Watch-->
+      <record id="type1" model="df.hr.watch.type">
+          <field name="name">Banda magnética</field>
+      </record>
+            
+      <record id="type2" model="df.hr.watch.type">
+          <field name="name">Huellas dactilares</field>
+      </record>
+      
+      
+      <!--Roles of the Watch-->
+      <record id="role1" model="df.hr.watch.role">
+          <field name="code">1</field>
+          <field name="name">Control de asistencia</field>
+      </record>
+            
+      <record id="role2" model="df.hr.watch.role">
+          <field name="code">2</field>
+          <field name="name">Comedor</field>
+      </record>
+      
+      <record id="role3" model="df.hr.watch.role">
+          <field name="code">3</field>
+          <field name="name">Control de presencia</field>
+      </record>
+    
+        <!--  
+        =================================
+        Attendance Causes  
+        =================================
+        -->
+        
+        <record id="imp" model="hr.action.reason">
+            <field name="name">Impuntualidad</field>
+            <field name="code">IMP</field>
+            <field name="type">deduct</field>
+            <field name="is_domain">True</field>
+            <field name="to_be_pay" eval="False"/>
+        </record> 
+        
+        <record id="mm1" model="hr.action.reason">
+            <field name="name">Movilización militar - 10 días</field>
+            <field name="code">MM1</field>
+            <field name="type">deduct</field>
+            <field name="is_domain">True</field> 
+            <field name="to_be_pay" eval="True"/>
+        </record>   
+        
+        <record id="mm2" model="hr.action.reason">
+            <field name="name">Movilización militar + 10 días</field>
+            <field name="code">MM2</field>
+            <field name="type">deduct</field>
+            <field name="is_domain">True</field> 
+            <field name="to_be_pay" eval="True"/>
+        </record> 
+        
+        <record id="il" model="hr.action.reason">
+            <field name="name">Interrupción laboral 100%</field>
+            <field name="code">IL</field>
+            <field name="type">deduct</field>
+            <field name="is_domain">True</field>
+            <field name="to_be_pay" eval="True"/> 
+        </record>
+        
+        <record id="il60" model="hr.action.reason">
+            <field name="name">Interrupción laboral 60 %</field>
+            <field name="code">IL60</field>
+            <field name="type">deduct</field>
+            <field name="is_domain">True</field> 
+            <field name="to_be_pay" eval="True"/> 
+        </record>
+        
+        <record id="s70" model="hr.action.reason">
+            <field name="name">Sábado al 70%</field>
+            <field name="code">S70</field>
+            <field name="type">deduct</field>
+            <field name="is_domain">True</field>
+            <field name="to_be_pay" eval="True"/>
+        </record>
+        
+        <record id="aa" model="hr.action.reason">
+            <field name="name">Ausencia autorizada</field>
+            <field name="code">AA</field>
+            <field name="type">deduct</field>
+            <field name="is_domain">True</field> 
+            <field name="to_be_pay" eval="False"/>
+        </record>
+        
+        <record id="ai" model="hr.action.reason">
+            <field name="name">Ausencia injustificada</field>
+            <field name="code">AI</field>
+            <field name="type">deduct</field>
+            <field name="is_domain">True</field> 
+            <field name="to_be_pay" eval="False"/>
+        </record>
+          
+        <record id="ct" model="hr.action.reason">
+            <field name="name">Como trabajado</field>
+            <field name="code">CT</field>
+            <field name="type">no_deduct</field>
+            <field name="is_domain">True</field> 
+            <field name="to_be_pay" eval="False"/> 
+        </record> 
+        
+        <record id="ccl" model="hr.action.reason">
+            <field name="name">Curso de capacitación laboral</field>
+            <field name="code">CCL</field>
+            <field name="type">no_deduct</field>
+            <field name="is_domain">True</field> 
+            <field name="to_be_pay" eval="False"/>
+        </record> 
+        
+        <record id="df" model="hr.action.reason">
+            <field name="name">Día feriado o festivo</field>
+            <field name="code">DF</field>
+            <field name="type">deduct</field>
+            <field name="is_domain">True</field> 
+            <field name="to_be_pay" eval="True"/> 
+        </record> 
+        
+        <record id="ds" model="hr.action.reason">
+            <field name="name">Donación de sangre</field>
+            <field name="code">DS</field>
+            <field name="type">no_deduct</field>
+            <field name="is_domain">True</field> 
+            <field name="to_be_pay" eval="False"/>
+        </record>
+        
+        <record id="mchf" model="hr.action.reason">
+            <field name="name">Muerte cony.: madre/padre, hijo(a), hermano(a)</field>
+            <field name="code">MCHF</field>
+            <field name="type">no_deduct</field>
+            <field name="is_domain">True</field>
+            <field name="to_be_pay" eval="False"/>  
+        </record>
+        
+        <record id="pta" model="hr.action.reason">
+            <field name="name">Prisión de trabajo absuelto</field>
+            <field name="code">PTA</field>
+            <field name="type">no_deduct</field>
+            <field name="is_domain">True</field> 
+            <field name="to_be_pay" eval="False"/>
+        </record> 
+        
+        <record id="uni" model="hr.action.reason">
+            <field name="name">Universidad</field>
+            <field name="code">UNI</field>
+            <field name="type">deduct</field>
+            <field name="is_domain">True</field>
+            <field name="to_be_pay" eval="True"/> 
+        </record> 
+        
+        <record id="ma" model="hr.action.reason">
+            <field name="name">Movilización agrícola</field>
+            <field name="code">MA</field>
+            <field name="type">deduct</field>
+            <field name="is_domain">True</field> 
+            <field name="to_be_pay" eval="True"/> 
+        </record> 
+           
+        <record id="cmj" model="hr.action.reason">
+            <field name="name">Citación militar o judicial</field>
+            <field name="code">CMJ</field>
+            <field name="type">no_deduct</field>
+            <field name="is_domain">True</field> 
+            <field name="to_be_pay" eval="False"/> 
+        </record>  
+        
+        <record id="mcb" model="hr.action.reason">
+            <field name="name">Microbrigada</field>
+            <field name="code">MCB</field>
+            <field name="type">deduct</field>
+            <field name="is_domain">True</field> 
+            <field name="to_be_pay" eval="True"/>
+        </record>  
+        
+        <record id="opm" model="hr.action.reason">
+            <field name="name">Org. políticas y de masas</field>
+            <field name="code">OPM</field>
+            <field name="type">no_deduct</field>
+            <field name="is_domain">True</field> 
+            <field name="to_be_pay" eval="False"/> 
+        </record>
+       
+        <record id="min" model="hr.action.reason">
+            <field name="name">Misión internacionalista</field>
+            <field name="code">MIN</field>
+            <field name="type">no_deduct</field>
+            <field name="is_domain">True</field> 
+            <field name="to_be_pay" eval="False"/>
+        </record> 
+        
+        <record id="tb" model="hr.action.reason">
+            <field name="name">Trámite de baja</field>
+            <field name="code">TB</field>
+            <field name="type">deduct</field>
+            <field name="is_domain">True</field>
+           <field name="to_be_pay" eval="False"/> 
+        </record> 
+              
+        <record id="ta" model="hr.action.reason">
+            <field name="name">Trámite de alta</field>
+            <field name="code">TA</field>
+            <field name="type">deduct</field>
+            <field name="is_domain">True</field>
+           <field name="to_be_pay" eval="False"/>
+        </record>         
+              
+        <record id="psoc" model="hr.action.reason">
+            <field name="name">Prestación de servicio en otro centro</field>
+            <field name="code">PSOC</field>
+            <field name="type">deduct</field>
+            <field name="is_domain">True</field> 
+            <field name="to_be_pay" eval="True"/>
+        </record>  
+       
+        <record id="lltj" model="hr.action.reason">
+            <field name="name">Llegada tarde justificada</field>
+            <field name="code">LLTJ</field>
+            <field name="type">deduct</field>
+            <field name="is_domain">True</field> 
+            <field name="to_be_pay" eval="False"/>
+        </record> 
+      
+        <record id="llti" model="hr.action.reason">
+            <field name="name">Llegada tarde injustificada</field>
+            <field name="code">LLTI</field>
+            <field name="type">deduct</field>
+            <field name="is_domain">True</field> 
+            <field name="to_be_pay" eval="False"/>
+        </record> 
+        
+        <record id="saj" model="hr.action.reason">
+            <field name="name">Salida anticipada justificada</field>
+            <field name="code">SAJ</field>
+            <field name="type">deduct</field>
+            <field name="is_domain">True</field> 
+            <field name="to_be_pay" eval="False"/>
+        </record>
+        
+        <record id="sai" model="hr.action.reason">
+            <field name="name">Salida anticipada injustificada</field>
+            <field name="code">SAI</field>
+            <field name="type">deduct</field>
+            <field name="is_domain">True</field> 
+            <field name="to_be_pay" eval="False"/>
+        </record>
+        
+        <record id="sai" model="hr.action.reason">
+            <field name="name">Salida en horario laboral</field>
+            <field name="code">SHL</field>
+            <field name="type">deduct</field>
+            <field name="is_domain">True</field> 
+            <field name="to_be_pay" eval="False"/>
+        </record>     
+        
+       <record id="sai" model="hr.action.reason">
+            <field name="name">Accidente del trabajo</field>
+            <field name="code">ACT</field>
+            <field name="type">no_deduct</field>
+            <field name="is_domain">True</field> 
+            <field name="to_be_pay" eval="False"/>
+        </record>    
+        
+       <record id="sai" model="hr.action.reason">
+            <field name="name">Accidente de  trayecto</field>
+            <field name="code">ACTY</field>
+            <field name="type">no_deduct</field>
+            <field name="is_domain">True</field> 
+            <field name="to_be_pay" eval="False"/>
+        </record>           
+ 
+        <record id="sai" model="hr.action.reason">
+            <field name="name">Chequeos médicos planificados</field>
+            <field name="code">CHMP</field>
+            <field name="type">no_deduct</field>
+            <field name="is_domain">True</field> 
+            <field name="to_be_pay" eval="False"/>
+        </record>                 
+
+        <record id="sai" model="hr.action.reason">
+            <field name="name">Cursos de capacit. política y de masas</field>
+            <field name="code">CUP</field>
+            <field name="type">no_deduct</field>
+            <field name="is_domain">True</field> 
+            <field name="to_be_pay" eval="False"/>
+        </record>                  
+      
+        <record id="sai" model="hr.action.reason">
+            <field name="name">Delegados o inv. a eventos (Nac. o Intern.)</field>
+            <field name="code">DCE</field>
+            <field name="type">no_deduct</field>
+            <field name="is_domain">True</field> 
+            <field name="to_be_pay" eval="False"/>
+        </record>         
+                
+        <!-- ================== Noctural Ranks ================== -->
+		
+		<record id="r1" model="df.hr.classifier.nocturnal.rank">
+			<field name="name">Rango de 7 PM a 11 PM</field>
+			<field name="initial_time">19.0</field>
+			<field name="end_time">23.0</field>
+			<field name="rank_tax">0.08</field>
+		</record>
+		
+		<record id="r2" model="df.hr.classifier.nocturnal.rank">
+			<field name="name">Rango de 11 PM a 7 AM</field>
+			<field name="initial_time">23.0</field>
+			<field name="end_time">7.0</field>
+			<field name="rank_tax">0.16</field>
+		</record>
+        
+        <!--  
+        =================================
+        Attendance Card  
+        =================================
+        -->
+        
+        <record id="attendance_card" model="df.hr.timesheet.attendance.card.wzd">
+            <field name="name">Attendance Card</field>            
+        </record>
+        
+        <!--  
+        =================================
+        Cron job
+        =================================
+        -->
+        
+        <record id="cron_read_watch" model="ir.cron">
+            <field name="name">Lectura del reloj de marcas</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">0</field>
+            <field name="doall">True</field>
+            <field name="model">df.hr.watch.component</field>
+            <field name="function">read_electronic_mark</field>
+            <field name="priority">0</field>
+        </record>
+        
+        <record id="cron_process_marks" model="ir.cron">
+            <field name="name">Procesar marcas de asistencia</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">0</field>
+            <field name="doall">True</field>
+            <field name="model">df.hr.watch.component</field>
+            <field name="function">process_attendances</field>
+            <field name="priority">1</field>
+        </record> 
+                
+    </data>
+</openerp>

@@ -1,0 +1,656 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+
+       <delete model="ir.values" search="[('name','=','action_crm_send_mass_convert'),('model','=','crm.lead')]" />
+       <delete model="ir.values" search="[('name','=','action_merge_opportunities'),('model','=','crm.lead')]" />
+       
+       <!-- Lead/Opportunity form -->
+        <record id="df_crm_leads_form_view_inherite" model="ir.ui.view">
+            <field name="name">df_crm_leads_form_view_inherite</field>
+            <field name="model">crm.lead</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="crm.crm_case_form_view_leads"/>
+			<field name="priority" eval="1"/>
+			<field name="arch" type="xml">
+			
+				<xpath expr="//form[@string='Leads Form']" position="attributes">
+				    <attribute name="colors">red: create_date &lt; two_months_before_date</attribute>
+					<attribute name="string">Lead</attribute>
+	        	</xpath>
+
+			
+				<field name="partner_name" position="attributes">
+                    <attribute name="required">1</attribute>
+                </field>
+               
+                
+                <field name="name" position="attributes">
+                    <attribute name="string">Lead</attribute>
+                </field>
+                
+                
+                
+                <field name="optout" position="replace"> </field>
+                
+                                
+                <field name="stage_id" position="replace">
+                    <field name="stage_id" attrs="{'readonly':[('state','in',['draft','pending','cancel','done'])]}"/>
+                 
+                </field>
+                
+                <field name="section_id" position="attributes">
+                    <attribute name="help">Sales Team</attribute>
+                 
+                </field>
+                							
+			   <!-- Adding Category and Section fields to Lead  -->
+				<field name="categ_id" position="attributes">
+					<attribute name="widget">many2one</attribute>
+				</field>
+				
+				
+				<field name="section_id" position="attributes">
+					<attribute name="widget">many2one</attribute>
+				</field>
+					
+				<!-- Converting a Lead to Opportunity only when the Lead has state "open" -->			
+				<button name="%(crm.action_crm_lead2opportunity_partner)d" position="attributes">
+					<attribute name="states">open</attribute>
+					<attribute name="icon">gtk-index</attribute>
+				</button>
+				
+				<button name="stage_previous" position="attributes">
+					<attribute name="help">Previous Stage</attribute>
+					<attribute name="states">open</attribute>
+				</button>
+				<button name="stage_next" position="attributes">
+					<attribute name="help">Next Stage</attribute>
+					<attribute name="states">open</attribute>
+				</button>
+				
+				<button name="case_mark_lost" position="attributes">
+                    <attribute name="name">case_close</attribute>
+                    
+                </button>
+				
+				
+				
+				<xpath expr="//notebook/page[@string='Lead']/group[2]" position="replace">
+					<group colspan="2" col="4">
+                        <separator string="Contact" colspan="4" col="4"/>
+                        <!--<field name="contact_name" colspan="4" />-->
+                        <field name="first_name" colspan="2" />
+                        <field name="last_name" colspan="2" />
+
+                        <newline/>
+                              <field domain="[('domain', '=', 'contact')]" name="title" widget="selection" attrs="{'readonly':[('state','in',['done','cancel'])]}" />
+                        	  <field name="function" attrs="{'readonly':[('state','in',['done','cancel'])]}"/>
+                        	  <group colspan="2" col="2">
+					              <field name="street" on_change="onchange_street(street)" options='{"regex": "^[\\da-zA-ZáéíóúüÁÉÍÓÚÜ\\-_\\ \\.]+$"}' attrs="{'readonly':[('state','in',['done','cancel'])]}"/>
+					              <field name="number" attrs="{'readonly':[('street','=', False), ('state','in',['done','cancel'])]}" options='{"regex": "^[1-9][0-9]*$"}' />
+								  <field name="street2" attrs="{'readonly':[('street','=', False), ('state','in',['done','cancel'])]}" on_change="onchange_street2(street2)" options='{"regex": "^[\\da-zA-ZáéíóúüÁÉÍÓÚÜ\\-_\\ \\.]+$"}' />
+								  <field name="street3" attrs="{'readonly':['|',('street','=', False),('street2','=', False), ('state','in',['done','cancel'])]}" options='{"regex": "^[\\da-zA-ZáéíóúüÁÉÍÓÚÜ\\-_\\ \\.]+$"}' />
+			                  </group>
+				              <group colspan="2" col="2">
+				                  <field name="city" options='{"regex": "^[a-zA-ZáéíóúüÁÉÍÓÚÜ\\-_\\ \\.]+$"}' attrs="{'readonly':[('state','in',['done','cancel'])]}"/>
+								  <field name="country_id" on_change="on_change_country(country_id,state_id,municipality_id)" attrs="{'readonly':[('state','in',['done','cancel'])]}"/>
+								  <field name="state_id"
+										attrs="{'readonly':[('country_id','=', False), ('state','in',['done','cancel'])]}" 
+										on_change="on_change_state(country_id,state_id,municipality_id)"
+										domain="[('country_id','=',country_id)]"  />
+								  <field name="municipality_id"  
+										attrs="{'readonly':['|',('country_id','=', False),('state_id','=', False), ('state','in',['done','cancel'])]}" 
+										on_change="on_change_municipality(country_id,state_id,municipality_id)" 
+										domain="[('state_id','=',state_id)]"  />
+								<field name="zip" options='{"regex": "^([1-9]{2}|[0-9][1-9]|[1-9][0-9])[0-9]{3}$"}' attrs="{'readonly':[('state','in',['done','cancel'])]}"/>
+							 </group>
+				             
+			            
+			        </group>
+                       
+		        </xpath>
+		        
+		        <xpath expr="//notebook/page[@string='Lead']/group[3]" position="replace">
+					<group colspan="2" col="3">
+			            <separator string="Communication" colspan="4" col="3"/>
+			            <field name="phone" colspan="3" options='{"regex": "^\\+?(\\d+[\\-|\\ ]{0,1})+\\d+$"}' attrs="{'readonly':[('state','in',['done','cancel'])]}"/>
+						<field name="phone2" colspan="3" options='{"regex": "^\\+?(\\d+[\\-|\\ ]{0,1})+\\d+$"}' attrs="{'readonly':[('state','in',['done','cancel'])]}"/>
+						<field name="phone3" colspan="3" options='{"regex": "^\\+?(\\d+[\\-|\\ ]{0,1})+\\d+$"}' attrs="{'readonly':[('state','in',['done','cancel'])]}" />
+						<field name="mobile" colspan="3" options='{"regex": "^\\+?(\\d+[\\-|\\ ]{0,1})+\\d+$"}' attrs="{'readonly':[('state','in',['done','cancel'])]}"/>
+						<field name="mobile2" colspan="3" options='{"regex": "^\\+?(\\d+[\\-|\\ ]{0,1})+\\d+$"}' attrs="{'readonly':[('state','in',['done','cancel'])]}" />
+						<field name="fax" colspan="3" options='{"regex": "^\\+?(\\d+[\\-|\\ ]{0,1})+\\d+$"}' attrs="{'readonly':[('state','in',['done','cancel'])]}"/>						
+			            <field name="email_from" widget="email" colspan="3" attrs="{'readonly':[('state','in',['done','cancel'])]}"/>
+			            <field name="website" colspan="3" options='{"regex": "^(https?:\/\/)?(([\\da-z-_]+)\\.)+[a-z]+\/?$"}' attrs="{'readonly':[('state','in',['done','cancel'])]}" />
+			            
+			        </group>
+			        <group colspan="4" col="4">
+			        <separator string="Links" colspan="4"/>
+                        <field name="partner_id" string="Customer" on_change="onchange_default_partner_id(partner_name, partner_id)" colspan="3"/>
+                        <button 
+                            name="%(crm.action_crm_lead2partner)d"
+                            icon="terp-partner" type="action"
+                            string="Create"
+                            attrs="{'invisible':[('partner_id','!=',False)]}"/>
+                    </group>   
+		        </xpath>
+		        
+		        <button name="%(crm.action_crm_lead2partner)d" position="replace"> </button>
+		        <field name="priority" position="replace"> </field>
+		        <field name="type" position="after">
+                    <field name="priority" />
+                </field>
+                <field name="name" position="attributes">
+                    <attribute name="colspan">4</attribute>
+                </field>
+			
+			</field>
+        </record>
+
+		<record model="ir.ui.view" id="df_crm_opportunities_form_view_inherite">
+			<field name="name">df_crm_opportunities_form_view_inherite</field>
+			<field name="model">crm.lead</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="crm.crm_case_form_view_oppor" />
+			<field name="priority" eval="1"/>
+			<field name="arch" type="xml">
+				<xpath expr="//form[@string='Opportunities']" position="attributes">
+					<attribute name="string">Opportunity</attribute>
+				</xpath>
+				
+				
+				<xpath expr="//notebook/page[@string='Lead']/group[1]" position="replace">
+                    <group colspan="2" col="4">
+                        <separator string="Contact" colspan="4" col="4"/>
+                            <field name="first_name" colspan="2" />
+                            <field name="last_name" colspan="2" />
+
+                        <newline/>
+                              <field domain="[('domain', '=', 'contact')]" name="title" widget="selection"/>
+                              <field name="function" />
+                              <group colspan="2" col="2">
+                                  <field name="street" on_change="onchange_street(street)" options='{"regex": "^[\\da-zA-ZáéíóúüÁÉÍÓÚÜ\\-_\\ \\.]+$"}' />
+                                  <field name="number" attrs="{'readonly':[('street','=', False)]}" options='{"regex": "^[1-9][0-9]*$"}' />
+                                  <field name="street2" attrs="{'readonly':[('street','=', False)]}" on_change="onchange_street2(street2)" options='{"regex": "^[\\da-zA-ZáéíóúüÁÉÍÓÚÜ\\-_\\ \\.]+$"}' />
+                                  <field name="street3" attrs="{'readonly':['|',('street','=', False),('street2','=', False)]}" options='{"regex": "^[\\da-zA-ZáéíóúüÁÉÍÓÚÜ\\-_\\ \\.]+$"}' />
+                              </group>
+                              <group colspan="2" col="2">
+                                  <field name="city" options='{"regex": "^[a-zA-ZáéíóúüÁÉÍÓÚÜ\\-_\\ \\.]+$"}' />
+                                  <field name="country_id" on_change="on_change_country(country_id,state_id,municipality_id)" />
+                                  <field name="state_id"
+                                        attrs="{'readonly':[('country_id','=', False)]}" 
+                                        on_change="on_change_state(country_id,state_id,municipality_id)"
+                                        domain="[('country_id','=',country_id)]"  />
+                                  <field name="municipality_id"  
+                                        attrs="{'readonly':['|',('country_id','=', False),('state_id','=', False)]}" 
+                                        on_change="on_change_municipality(country_id,state_id,municipality_id)" 
+                                        domain="[('state_id','=',state_id)]"  />
+                                <field name="zip" options='{"regex": "^([1-9]{2}|[0-9][1-9]|[1-9][0-9])[0-9]{3}$"}' />
+                             </group>
+                             
+                        
+                    </group>
+                       
+                </xpath>
+                
+                <xpath expr="//notebook/page[@string='Lead']/group[2]" position="replace">
+                    <group colspan="2" col="3">
+                        <separator string="Communication" colspan="4" col="3"/>
+                        <field name="phone" colspan="3" options='{"regex": "^\\+?(\\d+[\\-|\\ ]{0,1})+\\d+$"}' />
+                        <field name="phone2" colspan="3" options='{"regex": "^\\+?(\\d+[\\-|\\ ]{0,1})+\\d+$"}' />
+                        <field name="phone3" colspan="3" options='{"regex": "^\\+?(\\d+[\\-|\\ ]{0,1})+\\d+$"}' />
+                        <field name="mobile" colspan="3" options='{"regex": "^\\+?(\\d+[\\-|\\ ]{0,1})+\\d+$"}' />
+                        <field name="mobile2" colspan="3" options='{"regex": "^\\+?(\\d+[\\-|\\ ]{0,1})+\\d+$"}' />
+                        <field name="fax" colspan="3" options='{"regex": "^\\+?(\\d+[\\-|\\ ]{0,1})+\\d+$"}' />                     
+                        <field name="email_from" widget="email" colspan="3" />
+                        <field name="website" colspan="3" options='{"regex": "^(https?:\/\/)?(([\\da-z-_]+)\\.)+[a-z]+\/?$"}' />
+                        
+                    </group>
+                  </xpath>
+                    
+                  				
+                <field name="name" position="attributes">
+                    <attribute name="colspan">4</attribute>
+                </field>
+                
+                <field name="partner_id" position="attributes">
+                    <attribute name="required">1</attribute>
+                </field> 
+                
+                <field name="user_id" position="replace"> </field>
+                <field name="probability" position="after">
+                    <field name="user_id" />
+                </field>
+                <field name="date_deadline" position="replace"> </field>
+                <field name="date_action" position="before">
+                    <field name="date_deadline" />
+                </field>
+                
+                <field name="priority" position="replace"> </field>
+                <field name="date_action" position="after">
+                    <field name="priority" />
+                </field>
+                <field name="title_action" position="replace"> </field>
+                
+                <field name="probability" position="attributes">
+                    <attribute name="on_change">onchange_probability(probability)</attribute>
+                </field>
+                
+                <field name="optout" position="replace"> </field>
+                
+                <field name="stage_id" position="attributes">
+                    <attribute name="attrs">{'readonly':[('state','in',['draft','cancel','done'])]}</attribute>
+                </field>
+                
+                			
+			</field>
+		</record>
+		
+		
+		<record id="df_crm_case_tree_view_oppor_inherite" model="ir.ui.view">
+            <field name="name">df_crm_case_tree_view_oppor_inherite</field>
+            <field name="model">crm.lead</field>
+            <field name="type">tree</field>
+            <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                              
+                <field name="user_id" position="replace"></field>
+                <field name="partner_id" position="after">
+                    <field name="user_id" />
+                
+                </field>
+                <field name="stage_id" position="replace"></field>
+                <field name="user_id" position="after">
+                    <field name="stage_id" />
+                
+                </field>
+                <button name="stage_previous" position="replace"></button>
+                <field name="stage_id" position="after">
+                    <button name="stage_previous" string="Previous Stage" states="open,pending" type="object" icon="gtk-go-back" />
+                
+                </field>
+                <button name="stage_next" position="replace"></button>
+                <button name="stage_previous" position="after">
+                    <button name="stage_next" string="Next Stage" states="open,pending" type="object" icon="gtk-go-forward" />
+                
+                </button>
+                
+                <field name="title_action" position="replace">
+                    <field name="date_deadline" />
+                </field>
+            
+            </field>
+        </record>
+		
+		<record model="ir.ui.view" id="df_crm_opportunities_kanban_view_inherite">
+			<field name="name">df_crm_opportunities_kanban_view_inherite</field>
+			<field name="model">crm.lead</field>
+			<field name="type">kanban</field>
+			<field name="inherit_id" ref="crm.crm_case_kanban_view_leads" />
+			<field name="priority" eval="1"/>
+			<field name="arch" type="xml">
+				<xpath expr="//kanban" position="attributes">
+					<attribute name="string">Opportunities</attribute>
+				</xpath>
+				<!-- 
+					Se reemplazan los elementos a traducir por escapes a la función js de traducción, la cual a su vez hará uso del diccionario
+					creado por los valores con comentarios 'openerp-web' en los archivos .po del lenguaje correspondiente. 
+					Debe por tanto, incluirse en el correspondiente archivo de traducciones, una entrada por cada elemento que se desee traducir 
+					de esta manera, con el comentario antes mencionado. De no existir, el framework mostrará el término original sin traducir.
+					
+					Las entradas a incluir serán similares a esta:
+					
+					#. openerp-web
+					#. module: crm
+					#: code:addons/crm/crm_lead_view.xml:0
+					#, python-format
+					msgid "Probability:"
+					msgstr "Probabilidad:"
+				 -->
+				<xpath expr="//t[@t-name='lead_details']" position="replace">
+					<t t-name="lead_details">
+	                    <ul class="oe_kanban_tooltip">
+	                    	<li t-if="record.phone.raw_value"><b><t t-esc="_t('Phone:')"/></b> <field name="phone"/></li>
+	                       	<li><b><t t-esc="_t('Probability:')"/></b> <field name="probability"/>%%</li>
+	                       	<li><b><t t-esc="_t('Creation date:')"/></b> <field name="create_date"/></li>
+	                       	<li t-if="record.date_deadline.raw_value"><b><t t-esc="_t('Date deadline:')"/></b> <field name="date_deadline"/></li>
+	                   	</ul>
+                    </t>
+				</xpath>
+			</field>
+		</record>
+
+		<record model="ir.ui.view" id="df_crm_opportunities_calendar_view_inherite">
+			<field name="name">df_crm_opportunities_calendar_view_inherite</field>
+			<field name="model">crm.lead</field>
+			<field name="type">calendar</field>
+			<field name="priority" eval="1" />
+			<field name="inherit_id" ref="crm.crm_case_calendar_view_leads" />
+			<field name="arch" type="xml">
+				<xpath expr="//calendar" position="attributes">
+					<attribute name="string">Opportunities</attribute>
+				</xpath>
+			</field>
+		</record>
+		
+		<record model="ir.ui.view" id="df_crm_opportunities_graph_view_inherite">
+	        <field name="name">CRM - Opportunity Graph</field>
+	        <field name="model">crm.lead</field>
+	        <field name="type">graph</field>
+	        <field name="inherit_id" ref="crm.crm_case_graph_view_opportunity" />
+	        <field name="arch" type="xml">
+				<xpath expr="//graph" position="attributes">
+					<attribute name="string">Opportunities</attribute>
+				</xpath>
+			</field>
+    	</record>
+        
+        <!-- Lead tree -->
+        <!-- Highlighting in red the lead when passed two months afther its creation and has not been converted to opportunity  -->	
+        <record id="df_crm_leads_tree_view_inherite" model="ir.ui.view">
+            <field name="name">df_crm_leads_tree_view_inherite</field>
+            <field name="model">crm.lead</field>
+            <field name="type">tree</field>
+            <field name="inherit_id" ref="crm.crm_case_tree_view_leads"/>
+			<field name="priority" eval="1"/>
+			<field name="arch" type="xml">
+			      
+			    <!-- Converting a Lead to Opportunity only when the Lead has state "open" -->            
+                <button name="%(crm.action_crm_lead2opportunity_partner)d" position="attributes">
+                    <attribute name="states">open</attribute>
+                    
+                </button>
+                			
+				<field name="date_deadline" position="after">
+					<field name="two_months_before_date"  invisible="1"/>
+				</field>
+				<xpath expr="//tree[@string='Leads']" position="attributes">
+				    <attribute name="colors">red: create_date &lt; two_months_before_date</attribute>
+	        	</xpath>
+	        	<button string="Previous Stage" position="attributes">
+					<attribute name="help">Previous Stage</attribute>
+				</button>
+				<button string="Next Stage" position="attributes">
+					<attribute name="help">Next Stage</attribute>
+				</button>
+				
+				<field name="contact_name" position="replace">
+				    <field name="partner_name" string="Customer" />
+				
+				</field>
+				<field name="user_id" position="replace"></field>
+				<field name="partner_name" position="after">
+                    <field name="user_id" />
+                
+                </field>
+				
+				<field name="name" position="attributes">
+                    <attribute name="string">Lead</attribute>
+                </field>
+				<field name="stage_id" position="replace"></field>
+				<field name="email_from" position="after">
+                    <field name="stage_id" />
+                </field>
+                <field name="phone" position="replace"></field>
+                <button name="stage_next" position="after">
+                    <field name="phone" />
+                
+                </button>
+               
+                
+	        	
+			
+			</field>
+        </record>
+        
+        <!-- CRM Lead Search View-->
+       
+        <record id="df_crm_view_crm_case_leads_filter_inherite" model="ir.ui.view">
+            <field name="name">DF- CRM - Leads Search View Inherite</field>
+            <field name="model">crm.lead</field>
+            <field name="type">search</field>
+            <field name="inherit_id" ref="crm.view_crm_case_leads_filter"/>
+			<field name="priority" eval="1"/>
+			<field name="arch" type="xml">
+				
+				<xpath expr="//search[@string='Search Leads']" position="attributes">
+				    <attribute name="string">Leads</attribute>
+	        	</xpath>
+				<filter string="Open" position="attributes">
+					<attribute name="help">Lead opened</attribute>
+					<attribute name="string">In Process</attribute>
+				</filter>
+				<filter string="Pending" position="attributes">
+					<attribute name="help">Lead state Pending</attribute>
+				</filter>
+				
+				<field name="name" string="Lead / Customer">
+                    <filter 
+                        domain="['|','|',('partner_name','ilike',self),('email_from','ilike',self),('name','ilike',self)]"
+                        help="Buscar por el nombre de la iniciativa o el nombre de la empresa" />
+                </field>
+                
+                	                
+				<filter name="pending" position="after">
+                    <filter icon="gtk-close"
+                    string="Closed"
+                    name="case_close"
+                    help="Lead state Closed"
+                    domain="[('state','=','done')]"/>
+                
+                </filter>
+				
+				<group string="Group By..." position="attributes">
+					<attribute name="expand">1</attribute>
+				</group>
+				<filter string="Salesman" position="attributes">
+					<attribute name="help">Salesman</attribute>
+				</filter>
+				<filter string="Team" position="attributes">
+					<attribute name="help">Team Sales</attribute>
+				</filter>
+				<filter string="Referrer" position="attributes">
+					<attribute name="help">Referrer</attribute>
+				</filter>
+				<filter string="Category" position="attributes">
+					<attribute name="help">Category Sale</attribute>
+				</filter>
+				<filter string="Campaign" position="attributes">
+					<attribute name="help">Campaign Marketing</attribute>
+				</filter>
+				<filter string="Channel" position="attributes">
+					<attribute name="help">Channel Marketing</attribute>
+				</filter>
+				<filter string="Stage" position="attributes">
+					<attribute name="help">Stage Lead</attribute>
+				</filter>
+				<filter string="State" position="attributes">
+                    <attribute name="help">State Lead</attribute>
+                </filter>
+				
+				<field name="subjects" position="replace">
+				    <field name="email_from" />
+                
+				</field>
+				
+				
+				<field name="email_from" position="after">
+                    <field name="stage_id"  widget="selection"/>
+                
+                </field>
+                <field name="country_id" position="replace"></field>
+			</field>
+        </record>
+        
+        <!-- CRM Oportunity Search View-->
+       
+        <record id="df_crm_view_crm_case_opportunities_filter_inherite" model="ir.ui.view">
+            <field name="name">DF- CRM - Opportunities Search View Inherite</field>
+            <field name="model">crm.lead</field>
+            <field name="type">search</field>
+            <field name="inherit_id" ref="crm.view_crm_case_opportunities_filter"/>
+			<field name="priority" eval="1"/>
+			<field name="arch" type="xml">
+				<xpath expr="//search[@string='Search Opportunities']" position="attributes">
+				    <attribute name="string">Opportunities</attribute>
+	        	</xpath>
+				<group string="Group By..." position="attributes">
+					<attribute name="expand">1</attribute>
+				</group>
+				<filter string="Salesman" position="attributes">
+					<attribute name="help">Salesman</attribute>
+				</filter>
+				<filter string="Stage" position="attributes">
+					<attribute name="help">Stage Oportunity</attribute>
+				</filter>
+				<filter string="Priority" position="attributes">
+					<attribute name="help">Priority Oportunity</attribute>
+				</filter>
+				<filter string="Category" position="attributes">
+					<attribute name="help">Category Sale</attribute>
+				</filter>
+				<filter string="Campaign" position="attributes">
+					<attribute name="help">Campaign Marketing</attribute>
+				</filter>
+				<filter string="Channel" position="attributes">
+					<attribute name="help">Channel Marketing</attribute>
+				</filter>
+				<filter string="State" position="attributes">
+					<attribute name="help">State Oportunity</attribute>
+				</filter>
+				<filter string="Creation" position="attributes">
+					<attribute name="help">Date Creation</attribute>
+				</filter>
+				<field name="user_id" position="after">
+                    <field name="stage_id"  widget="selection"/>
+                
+                </field>
+                <filter name="pending" position="after">
+                    <filter icon="gtk-close"
+                    string="Closed"
+                    name="done"
+                    help="Opportunity Closed"
+                    domain="[('state','=','done')]"/>
+                
+                </filter>
+                
+                <filter string="Open" position="attributes">                    
+                    <attribute name="string">In Process</attribute>
+                </filter>
+			</field>
+        </record>
+        
+               
+        
+	   	<!-- CRM Stage Form View-->
+	   <record model="ir.ui.view" id="df_crm_case_stage_form_inherite">
+            <field name="name">crm.case.stage.form</field>
+            <field name="model">crm.case.stage</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="crm.crm_case_stage_form"/>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+            	<field name="probability" position="attributes">
+					<attribute name="on_change">onchange_probability(probability)</attribute>
+				</field>
+                    
+            </field>
+        </record>
+        
+        
+        <!-- Add New Note view -->
+
+        <record model="ir.ui.view" id="crm_add_new_note_view_inherite">
+            <field name="name">crm.new.add.note.form</field>
+            <field name="model">crm.add.note</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="crm.crm_add_new_note_view"/>
+            <field name="arch" type="xml">
+                <field name="state" position="replace"> </field>
+                                        
+            </field>
+        </record>
+        
+        <record model="ir.ui.view" id="crm_case_section_view_form_inherite">
+            <field name="name">crm.case.section.form</field>
+            <field name="model">crm.case.section</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="crm.crm_case_section_view_form"/>
+            <field name="arch" type="xml">
+                <field name="code" position="attributes">
+                    <attribute name="required">1</attribute>
+                </field>
+                                        
+            </field>
+        </record>
+        
+        <record id="crm_case_section_view_tree_inherit" model="ir.ui.view">
+            <field name="name">crm.case.section.tree</field>
+            <field name="model">crm.case.section</field>
+            <field name="type">tree</field>            
+            <field name="inherit_id" ref="crm.crm_case_section_view_tree"/>            
+            <field name="arch" type="xml">
+                <xpath expr="//tree[@string='Sales Team']" position="attributes">
+                    <attribute name="string">Sales Teams</attribute>
+                </xpath>
+            </field>
+        </record>
+        
+        
+        <record id="df_crm_case_section_act" model="ir.actions.act_window">
+            <field name="res_model">crm.case.section</field>
+            <field name="view_type">form</field>
+            <field name="view_id" ref="crm.crm_case_section_view_tree"/>
+            <field name="help">Define a Sales Team to organize your different salesmen or sales departments into separate teams. Each team will work in its own list of opportunities, sales orders, etc. Each user can set a default team in his user preferences. The opportunities and sales order displayed, will automatically be filtered according to his team.</field>
+        </record>
+        
+        <menuitem action="df_crm_case_section_act"
+            id="crm.menu_crm_case_section_act" sequence="4"
+            name="Sales Teams" parent="base.menu_sale_config_sales" />
+        
+             <!-- Case Categories Form View -->
+
+        <record id="df_crm_case_categ-view" model="ir.ui.view">
+            <field name="name">df_crm.case.categ.form</field>
+            <field name="model">crm.case.categ</field>
+            <field name="type">form</field>
+            <field name="priority">1</field>
+            <field name="inherit_id" ref="crm.crm_case_categ-view"/>
+            <field name="arch" type="xml">
+            	<xpath expr="//form[@string='Case Category']" position="attributes">
+				    <attribute name="string">Category</attribute>
+	        	</xpath>
+            </field>
+        </record>
+
+        <!-- Case Categories Tree View -->
+
+        <record id="df_crm_case_categ_tree-view" model="ir.ui.view">
+            <field name="name">df_crm.case.categ.tree</field>
+            <field name="model">crm.case.categ</field>
+            <field name="type">tree</field>
+            <field name="priority">1</field>
+            <field name="inherit_id" ref="crm.crm_case_categ_tree-view"/>            
+            <field name="arch" type="xml">
+            	<xpath expr="//tree[@string='Case Category']" position="attributes">
+				    <attribute name="string">Categories</attribute>
+	        	</xpath>
+            </field>
+        </record>
+        
+        <record id="df_crm_lead_categ_action" model="ir.actions.act_window">            
+            <field name="res_model">crm.case.categ</field>
+            <field name="view_type">form</field>
+            <field name="view_id" ref="crm.crm_case_categ_tree-view"/>
+            <field name="context" eval="{'object_id': ref('model_crm_lead')}"/>
+            <field name="domain">[('object_id.model', '=', 'crm.lead')]</field>
+            <field name="help">Create specific categories that fit your company's activities to better classify and analyse your leads and opportunities. Such categories could for instance reflect your product structure or the different types of sales you do.</field>
+        </record>
+
+        <menuitem action="df_crm_lead_categ_action"
+            id="crm.menu_crm_lead_categ" name="Categories"
+            parent="base.menu_crm_config_lead" sequence="1"/>
+        
+    </data>
+</openerp>

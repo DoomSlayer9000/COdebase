@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<openerp>
+	<data>
+        <record model="ir.ui.view" id="df_finance_reconcile_wizard_view">
+            <field name="name">df.document.reconcile</field>
+            <field name="model">df.finance.reconcile</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Invoice to pay">
+                    <field name="type" />
+                    <field name='source' />
+                    <field name="partner_id" />
+                    <field name="reconcile_invoice_ids" colspan="4" nolabel='1' attrs="{'invisible':[('source','!=','document')]}" >
+                        <tree string="Invoices"  options='{"addable": null}'  editable="bottom">
+                            <field name="invoice_id" invisible="1" />
+                            <field name="name" readonly="1" />
+                            <field name="amount_total" readonly="1" />
+                            <field name="amount_original" readonly="1" />
+                            <field name="reconcile" on_change="onchange_reconcile(reconcile, amount, amount_original, context)" />
+                            <field name="amount" sum="Total to Pay" on_change="onchange_amount(amount, amount_original, context)" />
+                        </tree>
+                    </field>
+                    <field name="reconcile_document_ids" colspan='4' nolabel='1' attrs="{'invisible':[('source','!=','invoice')]}" >
+                        <tree string="Financial Documents"  options='{"addable": null}'  editable="bottom">
+                            <field name="document_id" invisible="1" />
+                            <field name="name" readonly="1" />
+                            <field name="amount_total" readonly="1" />
+                            <field name="amount_original" readonly="1" />
+                            <field name="reconcile" on_change="onchange_reconcile(reconcile, amount, amount_original, context)" />
+                            <field name="amount" sum="Total to Pay" on_change="onchange_amount(amount, amount_original, context)" />
+                        </tree>
+                    </field>
+                    <field name="narration" colspan="4" />
+                    <button special="cancel" string="Cancel" icon="gtk-cancel" />
+                    <button name="applay" string="Pay" type="object" icon="gtk-refresh" />
+                </form>
+            </field>
+        </record>
+	</data>
+</openerp>

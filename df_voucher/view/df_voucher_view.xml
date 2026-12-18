@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<record model="ir.ui.view" id="df_view_voucher_tree">
+            <field name="name">account.voucher.tree</field>
+            <field name="inherit_id" ref="account_voucher.view_voucher_tree" />
+            <field name="model">account.voucher</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+            	<field name="amount" position="after">
+            		<field name="currency_id"/>
+            	</field>		
+				 <button name="proforma_voucher" string="Post" position="attributes">
+				 	<attribute name="string">Validate</attribute>
+				 	<attribute name="icon">gtk-go-forward</attribute>
+				 </button>
+            </field>
+        </record>
+        <record id="action_vendor_receipt_inherit" model="ir.actions.act_window">
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">account.voucher</field>
+            <field name="view_type">form</field>
+            <field name="domain">[('journal_id.type', 'in', ['bank', 'cash']), ('type','=','receipt')]</field>
+            <field name="context">{'type':'receipt'}</field>
+            <field name="search_view_id" ref="account_voucher.view_voucher_filter_customer_pay"/>
+            <field name="view_id" eval="False"/>
+            <field name="target">current</field>
+            <field name="help">Sales payment allows you to register the payments you receive from your customers. In order to record a payment, you must enter the customer, the payment method (=the journal) and the payment amount. OpenERP will propose to you automatically the reconciliation of this payment with the open invoices or sales receipts.</field>
+        </record>
+		<record id="action_vendor_receipt_tree" model="ir.actions.act_window.view">
+			<field eval="1" name="sequence" />
+			<field name="view_mode">tree</field>
+			<field name="view_id" ref="account_voucher.view_voucher_tree" />
+			<field name="act_window_id" ref="action_vendor_receipt_inherit" />
+		</record>
+		<record id="action_vendor_receipt_form" model="ir.actions.act_window.view">
+			<field eval="2" name="sequence" />
+			<field name="view_mode">form</field>
+			<field name="view_id" ref="account_voucher.view_vendor_receipt_form" />
+			<field name="act_window_id" ref="action_vendor_receipt_inherit" />
+		</record>
+        
+        
+        <record id="action_vendor_payment_inherit" model="ir.actions.act_window">
+            <field name="res_model">account.voucher</field>
+            <field name="view_type">form</field>
+            <field name="domain">[('journal_id.type', 'in', ['bank', 'cash']), ('type','=','payment')]</field>
+            <field name="context">{'type':'payment'}</field>
+            <field name="view_id" eval="False"/>
+            <field name="search_view_id" ref="account_voucher.view_voucher_filter_vendor_pay"/>
+            <field name="target">current</field>
+            <field name="help">The supplier payment form allows you to track the payment you do to your suppliers. When you select a supplier, the payment method and an amount for the payment, OpenERP will propose to reconcile your payment with the open supplier invoices or bills.</field>
+        </record>
+        <record id="action_vendor_payment_tree" model="ir.actions.act_window.view">
+            <field eval="1" name="sequence"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="account_voucher.view_voucher_tree" />
+            <field name="act_window_id" ref="action_vendor_payment_inherit"/>
+        </record>
+        <record id="action_vendor_payment_form" model="ir.actions.act_window.view">
+            <field eval="2" name="sequence"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="account_voucher.view_vendor_payment_form"/>
+            <field name="act_window_id" ref="action_vendor_payment_inherit"/>
+        </record>
+            
+	</data>
+</openerp>

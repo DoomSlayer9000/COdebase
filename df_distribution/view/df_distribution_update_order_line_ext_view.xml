@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+       <!--Document tree inherit view-->
+       <record id="df_distribution_update_order_line_inherit" model="ir.ui.view">
+           <field name="name">distribution.update.order.line</field>
+           <field name="model">df.update.payment.order.line</field>
+           <field name="inherit_id" ref="df_payment_order.df_update_payment_order_line_view"/>
+           <field name="type">form</field>
+           <field name="arch" type="xml">
+               <data>
+	               <xpath expr='//field[@name="financial_id"]' position='after'>
+	                     <field name='provenance' invisible="1"/>
+	                     <field name='concept_id' attrs="{'invisible':[('provenance','!=','distribution')], 'required':[('provenance','=','distribution')]}" context="{'indicator_id': financial_id}"/> 
+	               </xpath>
+	               <xpath expr="//field[@name='amount']" position='attributes'>
+                         <attribute name="attrs">{'readonly': [('nature', 'in', ['income','credit'])]}</attribute>
+                   </xpath>
+                   <xpath expr="//button[@name='update_payment_order_line']" position='attributes'>
+                         <attribute name="name">update_payment_order_line2</attribute>
+                   </xpath>
+               </data>   
+           </field>
+       </record>
+       <!--End document tree inherit view-->
+    </data>
+</openerp>

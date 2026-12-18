@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	   
+	    <!-- =================== Positions =================== -->
+		<record id="df_hr_position_report_view_tree" model="ir.ui.view">
+			<field name="name">df.hr.p1.model.rpt.tree</field>
+			<field name="model">df.hr.p1.model.rpt</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="P1 Model" options='{"deletable":false,"addable":false,"isClarkGable":false}'>
+					<field name="name" selection="1" />
+					<field name="salarial_group_id" selection="1" />
+					<field name="occupational_cat_id" selection="1" />
+					<field name="scholarly_level_id" selection="1" />
+					<field name="type_workforce" selection="1" />					
+					<field name="no_approved_job" />
+					<field name="no_occupied_job" />
+					<field name="no_vacancy_job" />
+					<field name="company_id" invisible="1"/>
+				</tree>
+			</field>
+		</record>
+
+        <record id="df_hr_position_report_view_search" model="ir.ui.view">
+			<field name="name">df.hr.p1.model.rpt.search</field>
+			<field name="model">df.hr.p1.model.rpt</field>
+			<field name="type">search</field>
+			<field name="priority" eval="0"/>
+			<field name="arch" type="xml">
+				<search string="P1 Model">
+					<group expand="1" string="Group By...">
+						<filter string="Salary Group" icon="terp-dolar"
+							context="{'group_by':'salarial_group_id'}"  help="Group by Salary Group"/>
+						<filter string="Occupational Category" icon="terp-personal"
+							context="{'group_by':'occupational_cat_id'}"  help="Group by Occupational Category"/>
+						<filter string="Scholarly Level" icon="terp-personal+"
+							context="{'group_by':'scholarly_level_id'}" help="Group by Scholarly Level" />
+						<filter string="Workforce Type" icon="gtk-unindent"
+								context="{'group_by':'type_workforce'}" />
+						<filter string="Company" icon="terp-go-home" context="{'group_by':'company_id'}" help="Group by Company" />
+					</group>
+				</search>
+			</field>
+		</record>
+		
+		<record id="df_hr_position_report_action" model="ir.actions.act_window">
+		    <field name="name">P1 Model</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.p1.model.rpt</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree</field>
+			<field name="view_id" ref="df_hr_position_report_view_tree" />
+			<field name="search_view_id" ref="df_hr_position_report_view_search" />
+		</record>
+
+		<!-- ================= Jobs ================= -->
+		<record id="df_hr_job_report_view_tree" model="ir.ui.view">
+			<field name="name">df.hr.p2.model.rpt.tree</field>
+			<field name="model">df.hr.p2.model.rpt</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="P2 Model" options='{"deletable":false,"addable":false,"isClarkGable":false}'>
+					<field name="position_id" selection="1" />
+					<field name="department_id" selection="1" />
+					<field name="salarial_group_id" selection="1" />
+					<field name="occupational_cat_id" selection="1" />
+					<field name="scholarly_level_id" selection="1" />	
+					<field name="type_workforce" selection="1" />					
+					<field name="no_approved_job"  />
+					<field name="no_vacancy_job"  />
+					<field name="no_occupied_job" />
+					<field name="company_id" invisible="1" />
+					<field name="state" invisible="1"/>
+				</tree>
+			</field>
+		</record>
+		 
+		<record id="df_hr_job_report_filter" model="ir.ui.view">
+			<field name="name">df.hr.p2.model.rpt.search</field>
+			<field name="model">df.hr.p2.model.rpt</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+			  	<search string="P2 Model">
+					   	<filter string="Vacancy" icon="gtk-apply" domain="[('state','=','vacancy')]"
+							help="Vacancy" />
+						<filter string="Occupied" icon="gtk-cancel" domain="[('state','=','occupied')]"
+							help="Occupied" />
+						<newline />
+						<group expand="1" string="Group By...">
+							<filter string="Position" icon="terp-personal+" help="Position"
+								context="{'group_by':'position_id'}" />
+					        <filter string="Department" icon="terp-partner" help="Department"
+								context="{'group_by':'department_id'}" />
+					   	    <filter string="Salary Group" icon="terp-stock_symbol-selection"
+								context="{'group_by':'salarial_group_id'}"/>
+							<filter string="Occupational Category" icon="terp-personal"
+								context="{'group_by':'occupational_cat_id'}" />
+							<filter string="Scholarly Level" icon="gtk-about"
+								context="{'group_by':'scholarly_level_id'}" />
+							<filter string="Workforce Type" icon="gtk-unindent"
+								context="{'group_by':'type_workforce'}" />
+		    				<filter string="Company" icon="terp-go-home" 
+		    				    context="{'group_by':'company_id'}" help="Group by Company" />
+						</group>
+					</search>
+				</field>
+		</record>		 
+		
+		<record id="df_hr_job_report_action" model="ir.actions.act_window">
+		    <field name="name">P2 Model</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.p2.model.rpt</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree</field>
+			<field name="view_id" ref="df_hr_job_report_view_tree" />
+			<field name="search_view_id" ref="df_hr_job_report_filter" />
+		</record>	
+	    
+	    <menuitem name="Company's Jobs" id="df_hr_job_report_item_menu" parent="hr.menu_hr_reporting" sequence="5"
+				groups="base.group_hr_manager,base.group_hr_user"/>
+						
+		<menuitem id="df_hr_job_report_p1_menu" parent="df_hr_job_report_item_menu" sequence="0"
+				action ="df_hr_position_report_action" groups="base.group_hr_manager,base.group_hr_user"/>	
+				
+		<menuitem id="df_hr_job_report_p2_menu" parent="df_hr_job_report_item_menu" sequence="1"
+				action ="df_hr_job_report_action" groups="base.group_hr_manager,base.group_hr_user"/>	
+       
+	   
+	</data>
+</openerp>

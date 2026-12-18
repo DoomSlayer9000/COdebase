@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<!-- Menus borrados del modulo hr_evaluation
+		<delete model="ir.ui.menu" search="[('name','=','Appraisal Analysis'),('parent_id','=','Reporting')]" />-->
+	
+	<delete model="ir.ui.menu" search="[('name','=','Interview Requests'),('parent_id','=','Appraisal')]" />
+	
+	<delete model="ir.ui.menu" search="[('name','=','Appraisal'),('parent_id','=','Appraisal')]" />
+	
+	<!-- Deleting Appraisal Interviews Button on Employee Form	 -->
+	<delete model="ir.actions.act_window" search="[('name','=','Appraisal Interviews')]" />
+	
+	<!-- Deleting Interview Requests link to HR Board -->
+	<delete model="ir.ui.view" search="[('name','=','board.hr.evaluation.form')]" />
+	
+	<!-- hide surveys menus -->    
+		<record id="menu_evaluation_hide" model="ir.ui.menu.hider">
+			<field name="hidden_items"	eval="[(6, 0, [ref('survey.menu_surveys'),ref('survey.menu_define_survey'),ref('survey.menu_answer_surveys'),
+					ref('base.menu_lunch_reporting'),ref('survey.menu_reporting'),ref('survey.menu_survey_form'), 
+					ref('survey.menu_survey_page_form1'),ref('survey.menu_survey_type_form1'),ref('survey.menu_run_survey_form')])]" />
+		</record>
+	
+	<!-- Change menu sequence order -->            		
+	<menuitem id="hr.menu_hr_reporting" name="Reporting" parent="hr.menu_hr_root" sequence="130" />
+	<menuitem name="Appraisal" id="hr_evaluation.menu_eval_hr" parent="hr.menu_hr_root" sequence="25"/>
+
+	<menuitem name="Surveys" id="survey.menu_reporting" parent="df_base.menu_left_df_reporting_tools" sequence="2"/>
+
+	<!-- Linking Employee Appraisals Button on Employee Form -->
+      <act_window
+      context="{'search_default_employee_id': [active_id]}"
+      id="act_hr_employee_2_hr_evaluation_evaluation"
+      name="Employee Appraisals"
+      res_model="hr_evaluation.evaluation"
+      src_model="hr.employee"/>
+	
+	<record id="hr_evaluation.open_view_hr_evaluation_tree" model="ir.actions.act_window">
+    </record>	
+	
+	<menuitem name="Appraisals" parent="hr_evaluation.menu_eval_hr" id="menu_open_view_hr_evaluation_tree"
+            action="hr_evaluation.open_view_hr_evaluation_tree"
+            groups="df_hr_base.group_hr_my_user,base.group_hr_evaluator,base.group_user"/>
+		
+           
+		<!-- Menus adicionados-->
+		<menuitem name="Periodic Appraisal" 
+			parent="df_hr_base.df_hr_classifier_top_menu" 
+			id="hr_evaluation.menu_eval_hr_config" sequence="3"/>
+		
+		
+		<menuitem name="Ordinal Domains"
+			parent="hr_evaluation.menu_eval_hr_config"
+			id="df_hr_evaluation_ordinal_domain_item_menu" action="df_hr_evaluation_ordinal_domain_action"
+			sequence="2" groups="base.group_hr_user"/>
+		<menuitem name="Evaluation Models"
+			parent="hr_evaluation.menu_eval_hr_config"
+			id="df_hr_evaluation_model_evaluation_item_menu" action="df_hr_evaluation_model_evaluation_action"
+			sequence="3" groups="base.group_hr_user" />
+		<menuitem name="Evaluators"
+			parent="hr_evaluation.menu_eval_hr_config"
+			id="df_hr_evaluation_evaluators_item_menu" action="df_hr_evaluation_evaluators_action"
+			sequence="4" groups="base.group_hr_user" />
+		
+	<!-- 	<menuitem name="Employees Hierarchy" id="df_hr_managers_item_menu" action="df_hr_employees_hierarchy_action" parent="df_hr.df_hr_classifier_contract_group_menu" sequence="3" />  -->
+
+	<!--NOMINATIVE REPORT MENU-->
+	<menuitem id="df_hr_evaluations_group_menu" parent="df_hr.df_hr_nominative_reports_group_menu" name="Evaluations" sequence="3" action="df_hr_evaluations_reports_action" groups="base.group_user"/>
+		
+		
+	</data>
+</openerp> 

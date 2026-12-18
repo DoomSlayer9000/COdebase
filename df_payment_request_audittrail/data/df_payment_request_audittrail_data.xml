@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+		<record model="audittrail.rule" id="payment_request_crud_trail_rule">
+			<field name="name">Payment Request CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.payment.request')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="payment_request_line_crud_trail_rule">
+			<field name="name">Payment Request Line CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.payment.request.line')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="payment_request_type_crud_trail_rule">
+			<field name="name">Payment Request Type CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.payment.request.type')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+	</data>
+</openerp>

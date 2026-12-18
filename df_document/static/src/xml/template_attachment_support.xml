@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+		<t t-name="FormView.sidebar.attachments">
+	    <div class="oe-sidebar-attachments-toolbar">
+	        <div class="oe-binary-file-set" style="float: right">
+	            <form class="oe-binary-form" t-attf-target="#{element_id}_iframe"
+	                method="post" enctype="multipart/form-data" t-att-action='_s + "/web/binary/upload_attachment"'>
+	                <input type="hidden" name="session_id" t-att-value="session.session_id"/>
+	                <input type="hidden" name="callback" t-attf-value="#{element_id}_iframe"/>
+	                <input type="hidden" name="model" t-att-value="view.dataset.model"/>
+	                <input type="hidden" name="id" t-att-value="view.datarecord.id"/>
+	                <button class="oe_button" type="button">
+	                    <img t-att-src='_s + "/web/static/src/img/throbber.gif"' width="16" height="16" style="display: none"/>
+	                    <span>Add</span>
+	                </button>
+	                <input type="file" class="oe-binary-file" name="ufile" title="Add attachment" t-att-onclick="view.datarecord.id ? null : 'alert(\'No tiene registro seleccionado ! Solo puede adjuntar a un registro creado.\'); return false;'"/>
+	            </form>
+	            <iframe t-attf-id="#{element_id}_iframe" t-attf-name="#{element_id}_iframe" style="display: none"/>
+	        </div>
+	    </div>
+	    <br style="clear: both"/>
+	    <ul class="oe-sidebar-attachments-items">
+			<li t-foreach="attachments" t-as="attachment">
+				<a class="oe-sidebar-attachments-link" t-att-href="_s + '/df_document/binary/saveas?session_id='
+					+ session.session_id + '&amp;model=ir.attachment&amp;id=' + attachment.id
+					+ '&amp;field=datas&amp;filename_field=name&amp;t=' + (new Date().getTime())" target="_blank">
+					<t t-esc="attachment.name"/>
+				</a>
+				<a href="#" class="oe-sidebar-attachment-delete" t-att-data-id="attachment.id" t-attf-title="Delete the attachment #{attachment.name}">
+					<img t-att-src='_s + "/web/static/src/img/attachments-close.png"' width="15" height="15" border="0"/>
+				</a>
+			</li>
+		</ul>
+	</t>
+	
+	<!--	<t t-name="FormView.dialog">
+			<div class="oe-select-dialog-type">
+				<select class="oe-dialog-selecction">
+					<option t-att-value="default" t-att-selected="1"></option>
+					<option t-att-value="support">Support</option>
+				</select>
+			</div>
+			<div class="oe-context-dialog-type">
+			</div>
+			<br style="clear: both"/>
+
+		</t>
+		-->
+	
+	
+	<!--	<t t-extend="ViewManagerAction">
+				<t t-jquery=".oe-shortcut-toggle" t-operation="after">
+					<a class="oe-share_link" style="display: none"></a>  
+					<a class="oe-share" href="#share" title="Share with..."><img t-att-src='_s + "/share/static/src/img/share.png"'/></a>
+				</t>
+		 </t> -->
+
+	<t t-name="FieldSelectFolder">
+		<table cellpadding="0" cellspacing="0" border="0" width="100%">
+			<tr>
+				<td width="100%">
+					<input type="text" size="1" style="width: 100%"
+						/>
+				</td>
+				<td class="oe-binary" nowrap="true">
+					<table cellspacing="0" cellpadding="0" border="0">
+						<tr>
+							<td>
+								<div class="oe-binary-file-set" style="width: 80px; height:22px;">
+										<button class="oe_button oe_field_button" type="button" title="Set Image">
+											<img t-att-src='_s + "/web/static/src/img/icons/STOCK_DIRECTORY.png"'/>
+											<span>Select</span>
+										</button>
+										<input type="file" class="oe-binary-file" name="ufile"/>									
+								</div>
+							</td>
+						</tr>
+					</table>
+				</td>
+				<td class="oe-binary-progress" style="display: none" nowrap="true">
+					<img t-att-src='_s + "/web/static/src/img/throbber.gif"' width="16" height="16"/>
+					<b>Uploading ...</b>
+					<iframe t-att-id="widget.iframe" t-att-name="widget.iframe" style="display: none"/>
+				</td>
+			</tr>
+		</table>
+	</t>
+    
+</templates>
+

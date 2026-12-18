@@ -1,0 +1,75 @@
+<openerp>
+    <data>
+    <!-- Data Journal view -->	
+     <!-- Journal view -->
+        <record id="journal_col12" model="account.journal.column">
+            <field name="view_id" ref="account.account_journal_view"/>
+            <field name="name">Expense Elements</field>
+            <field name="field">indicator_id</field>
+            <field eval="15" name="sequence"/>
+        </record>
+     <!-- Sale/Purchase Journal View -->
+       <record id="sp_journal_col12" model="account.journal.column">
+            <field name="view_id" ref="account.account_sp_journal_view"/>
+            <field name="name">Expense Elements</field>
+            <field name="field">indicator_id</field>
+            <field eval="15" name="sequence"/>
+       </record>
+     <!-- Sale/Purchase Refund Journal View-->
+        <record id="sp_refund_journal_col12" model="account.journal.column">
+            <field name="view_id" ref="account.account_sp_refund_journal_view"/>
+            <field name="name">Expense Elements</field>
+            <field name="field">indicator_id</field>
+            <field eval="15" name="sequence"/>
+        </record>
+    <!-- Analytic Journal view -->
+    <record id="account.analytic_journal_sale" model="account.analytic.journal">
+            <field name="name">Sales</field>
+            <field name="type">sale</field>
+            <field name="code">SALA</field>
+    </record>
+    <record id="account.analytic_journal_general" model="account.analytic.journal">
+            <field name="name">General</field>
+            <field name="type">general</field>
+            <field name="code">GENERAL</field>
+    </record>
+    <record id="account.analytic_journal_open_close" model="account.analytic.journal">
+            <field name="name">Opening/Closing</field>
+            <field name="type">situation</field>
+            <field name="code">AOPEJ</field>
+    </record>
+
+
+
+
+    <!-- Data Analytic Type Internal -->
+    <record id="analysis_type_internal_other" model="journal.analysis.type.internal">
+            <field name="code">other</field>
+            <field name="name">Regular</field>
+    </record>
+    <record id="analysis_type_internal_income" model="journal.analysis.type.internal">
+            <field name="code">income</field>
+            <field name="name">Income</field>
+    </record>
+    <record id="analysis_type_internal_expense" model="journal.analysis.type.internal">
+            <field name="code">expense</field>
+            <field name="name">Expense</field>
+    </record>
+    <record id="analysis_type_internal_receivable" model="journal.analysis.type.internal">
+            <field name="code">receivable</field>
+            <field name="name">Receivable</field>
+    </record>
+    <record id="analysis_type_internal_payable" model="journal.analysis.type.internal">
+            <field name="code">payable</field>
+            <field name="name">Payable</field>
+    </record>
+    <record id="analysis_type_internal_liquidity" model="journal.analysis.type.internal">
+            <field name="code">liquidity</field>
+            <field name="name">Liquidity</field>
+    </record>
+    <record id="analysis_type_internal_result" model="journal.analysis.type.internal">
+            <field name="code">result</field>
+            <field name="name">Result</field>
+    </record>
+  	</data>
+</openerp>

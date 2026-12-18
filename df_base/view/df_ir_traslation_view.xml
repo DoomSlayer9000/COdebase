@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<!-- Form View -->
+		<record id="df_ir_traslation" model="ir.ui.view">
+			<field name="name">Translation</field>
+			<field name="model">ir.translation</field>
+			<field name="inherit_id" ref="base.view_translation_form" />
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Translations" position="attributes">
+					<attribute name='string'>Translation</attribute>
+				</form>
+			</field>
+		</record>
+		
+		<!-- Action -->
+		 <record id="df_action_translation" model="ir.actions.act_window">
+            <field name="res_model">ir.translation</field>
+            <field name="view_type">form</field>
+            <field name="view_id" ref="base.view_translation_tree"/>
+        </record>
+        
+        <!-- Menu -->
+        <menuitem action="df_action_translation" id="base.menu_action_translation" parent="base.menu_translation_app" name="Translated Terms"/>
+        
+        
+         <!-- Form View -->
+		<record id="df_res_lang_form" model="ir.ui.view">
+            <field name="name">res.lang.form</field>
+            <field name="model">res.lang</field>
+			<field name="inherit_id" ref="base.res_lang_form" />
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Languages" position="attributes">
+					<attribute name='string'>Language</attribute>
+				</form>
+				<xpath expr="/form[@string='Language']/group[1]/field[@name ='name']" position="replace">
+	                <field name="name" options='{"regex": "^[a-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\-_\\ \\/]+$"}'/>
+	            </xpath>
+	            <xpath expr="/form[@string='Language']/group[1]/field[@name ='decimal_point']" position="attributes">
+					<attribute name="options">{"regex": "^[,.]+$"}</attribute>
+				</xpath>
+	            <xpath expr="/form[@string='Language']/group[1]/field[@name ='thousands_sep']" position="attributes">
+					<attribute name="options">{"regex": "^[,.]+$"}</attribute>
+				</xpath>
+				<xpath expr="/form[@string='Language']/group[1]/field[@name ='date_format']" position="attributes">
+					<attribute name="options">{"regex": "^(%%[abcjxydmABUWYX\\,\\ ]+\\/?)+$"}</attribute>   
+				</xpath>
+				<xpath expr="/form[@string='Language']/group[1]/field[@name ='time_format']" position="attributes">
+					<attribute name="options">{"regex": "^(%%[cpHMSIX\\,\\ ]+\\:?)+$"}</attribute>   
+				</xpath>
+			</field>
+		</record>
+		
+		<!-- Action -->
+		<record id="df_res_lang_act_window" model="ir.actions.act_window">
+            <field name="res_model">res.lang</field>
+            <field name="view_type">form</field>
+            <field name="context">{'active_test': False}</field>
+            <field name="search_view_id" ref="base.res_lang_search"/>
+        </record>
+        
+        <!-- Menu -->
+        <menuitem action="df_res_lang_act_window" id="base.menu_res_lang_act_window" parent="base.menu_translation" groups="base.group_extended" sequence="1" name="Languages"/>
+		
+		<!-- Form View -->
+		<record id="df_view_base_import_language" model="ir.ui.view">
+            <field name="name">Import Translation</field>
+            <field name="model">base.language.import</field>
+            <field name="inherit_id" ref="base.view_base_import_language" />
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+            	<xpath expr="/form/group[1]/group[2]/field[@name='data']" position="before">
+	                  <field name="file_name" invisible='1'/>
+	            </xpath> 
+            	<xpath expr="/form/group[1]/group[2]/field[@name='data']" position="attributes">
+	                  <attribute name="required">1</attribute>
+	                  <attribute name="filename">file_name</attribute>
+	            </xpath> 
+            </field>
+        </record>
+		
+	</data>
+</openerp>

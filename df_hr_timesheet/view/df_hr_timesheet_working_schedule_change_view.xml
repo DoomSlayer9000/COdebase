@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+   <data>
+        
+        <!-- 
+   		=====================
+   		Resource calendar change
+   		=====================
+   		-->
+   		<record id="df_hr_resource_calendar_change_view_tree" model="ir.ui.view">
+            <field name="name">df.hr.resource.calendar.change.tree</field>
+            <field name="model">df.hr.resource.calendar.change</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                   <tree string="Working Schedule Changes">
+                      <field name="calendar_id" select="1"/> 
+                      <field name="date_start" select="1"/>
+                      <field name="date_end" select="1"/>
+                   </tree>
+            </field>
+        </record>        
+       
+        <record id="df_hr_resource_calendar_change_view_form" model="ir.ui.view">
+            <field name="name">df.hr.resource.calendar.change.form</field>
+            <field name="model">df.hr.resource.calendar.change</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                   <form string="Working Schedule Change">
+                      <group colspan="4" col="8">
+                    	<field name="calendar_id"  required="1" colspan="4"/> 
+                    	<field name="date_start" required="1"/>
+                    	<field name="date_end" required="1"/>
+                    	<newline/>
+                        <separator string="Employees" colspan="8"/>
+                        <field name="employee_ids" colspan="8" nolabel="1" options='{"nocreate": true}'>
+                        	<tree>
+		                        <field name="code"/> 
+		                        <field name="full_name"/>
+		                        <field name="position_id"/>
+		                        <field name="department_id"/>
+                   			</tree>
+                        </field>
+                      </group>
+                   </form>
+            </field>
+        </record>
+        
+        
+        <record id="df_hr_resource_calendar_change_view_search" model="ir.ui.view">
+            <field name="name" >df.hr.resource.calendar.change.search</field>
+            <field name="model">df.hr.resource.calendar.change</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Working Schedule Changes">  
+                    <field name="calendar_id"/>   
+                    <newline/>
+                    <group expand="1" string="Group By...">
+	                   <filter string="Working Schedule" icon="terp-project" context="{'group_by':'calendar_id'}"/>
+	                </group>                                                                          
+                </search>
+            </field>
+     	</record>        
+        
+        <record id="df_hr_resource_calendar_change_action" model="ir.actions.act_window">
+            <field name="name">Working Schedule Changes</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.hr.resource.calendar.change</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="df_hr_resource_calendar_change_view_tree"/>
+        </record>   
+        
+        <menuitem id="df_hr_resource_calendar_change_item_menu" parent="df_hr_timesheet_top_menu" name="Working Schedule Changes" action="df_hr_resource_calendar_change_action" sequence="1" groups="base.group_user,df_hr_base.group_hr_my_user,base.group_hr_manager"/>
+      
+   </data>
+</openerp> 

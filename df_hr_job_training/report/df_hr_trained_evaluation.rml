@@ -1,0 +1,175 @@
+<?xml version="1.0"?>
+<document filename="test.pdf">
+  <template pageSize="(595.0,842.0)" title="Reporte de Evaluación de adiestramiento laboral" author="hiram@hlg.desoft.cu" allowSplitting="20">
+    <pageTemplate id="first">
+      <frame id="first" x1="57.0" y1="20.0" width="498" height="758"/>
+    </pageTemplate>
+  </template>
+  <stylesheet>
+    <blockTableStyle id="Standard_Outline">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="Tabla12">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <initialize>
+      <paraStyle name="all" alignment="justify"/>
+    </initialize>
+    <paraStyle name="P1" fontName="Helvetica" fontSize="11.0" leading="14" alignment="CENTER"/>
+    <paraStyle name="P2" fontName="Helvetica" fontSize="11.0" leading="14" alignment="CENTER"/>
+    <paraStyle name="P3" fontName="Helvetica" fontSize="11.0" leading="14" alignment="CENTER"/>
+    <paraStyle name="P4" fontName="Helvetica" fontSize="11.0" leading="14" alignment="JUSTIFY"/>
+    <paraStyle name="P5" fontName="Helvetica-Bold" fontSize="11.0" leading="14" alignment="JUSTIFY"/>
+    <paraStyle name="P6" rightIndent="0.0" leftIndent="0.0" fontName="Helvetica" fontSize="11.0" leading="14" alignment="CENTER"/>
+    <paraStyle name="P7" rightIndent="0.0" leftIndent="0.0" fontName="Helvetica-Bold" fontSize="11.0" leading="14" alignment="JUSTIFY"/>
+    <paraStyle name="P8" rightIndent="0.0" leftIndent="0.0" fontName="Helvetica-Bold" fontSize="11.0" leading="14" alignment="JUSTIFY"/>
+    <paraStyle name="P9" fontName="Helvetica" fontSize="11.0" leading="14" alignment="CENTER" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="P10" fontName="Helvetica-Bold" fontSize="11.0" leading="14" alignment="CENTER"/>
+    <paraStyle name="P11" fontName="Helvetica" fontSize="11.0" leading="14" alignment="LEFT"/>
+    <paraStyle name="P12" fontName="Helvetica-Bold" fontSize="11.0" leading="14" alignment="CENTER"/>
+    <paraStyle name="P13" fontName="Helvetica" fontSize="11.0" leading="14" alignment="JUSTIFY"/>
+    <paraStyle name="P14" fontName="Helvetica" fontSize="11.0" leading="14" alignment="CENTER"/>
+    <paraStyle name="P15" fontName="Helvetica-Bold" fontSize="11.0" leading="14" alignment="JUSTIFY"/>
+    <paraStyle name="P16" fontName="Helvetica" fontSize="11.0" leading="14"/>
+    <paraStyle name="P17" fontName="Helvetica" fontSize="11.0" leading="14"/>
+    <paraStyle name="P18" fontName="Helvetica" fontSize="11.0" leading="14" alignment="JUSTIFY" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="P19" fontName="Helvetica-Bold" fontSize="11.0" leading="14" alignment="CENTER"/>
+    <paraStyle name="P20" fontName="Helvetica-Bold" fontSize="11.0" leading="14" alignment="JUSTIFY"/>
+    <paraStyle name="P21" fontName="Helvetica-Bold" fontSize="11.0" leading="14" alignment="JUSTIFY"/>
+    <paraStyle name="P22" fontName="Helvetica-Bold" fontSize="11.0" leading="14" alignment="JUSTIFY"/>
+    <paraStyle name="P23" fontName="Helvetica-Bold" fontSize="11.0" leading="14" alignment="JUSTIFY"/>
+    <paraStyle name="Standard" fontName="Helvetica" fontSize="11.0" leading="14"/>
+    <paraStyle name="Heading" fontName="Helvetica" fontSize="14.0" leading="17" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="Text body" fontName="Helvetica" fontSize="11.0" leading="14" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="List" fontName="Helvetica" fontSize="11.0" leading="14" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="Caption" fontName="Helvetica-Oblique" fontSize="12.0" leading="15" spaceBefore="6.0" spaceAfter="6.0"/>
+    <paraStyle name="Index" fontName="Helvetica" fontSize="11.0" leading="14"/>
+    <paraStyle name="Heading (user)" fontName="Helvetica-Bold" fontSize="11.0" leading="14" alignment="CENTER"/>
+    <paraStyle name="Caption (user)" fontName="Helvetica-Oblique" fontSize="12.0" leading="15" spaceBefore="6.0" spaceAfter="6.0"/>
+    <paraStyle name="Index (user)" fontName="Helvetica" fontSize="11.0" leading="14"/>
+    <paraStyle name="Header" fontName="Helvetica" fontSize="11.0" leading="14"/>
+    <paraStyle name="Footer" fontName="Helvetica" fontSize="11.0" leading="14"/>
+    <paraStyle name="Texto de globo" fontName="Helvetica" fontSize="8.0" leading="10"/>
+    <paraStyle name="P&#xE1;rrafo de lista" rightIndent="0.0" leftIndent="36.0" fontName="Helvetica" fontSize="11.0" leading="14" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="Heading 1" fontName="Helvetica-Bold" fontSize="115%" leading="NaN" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="Table Contents" fontName="Helvetica" fontSize="11.0" leading="14"/>
+    <paraStyle name="Table Heading" fontName="Helvetica-Bold" fontSize="11.0" leading="14" alignment="CENTER"/>
+    <images/>
+  </stylesheet>
+  <story>
+    <para style="P19">
+      <font color="white"> </font>
+    </para>
+    <para style="P10">
+      <font color="white"> </font>
+    </para>
+    <para style="P11">[[repeatIn(objects,'evaluation')]]</para>
+    <para style="P12">EVALUACI<font face="Helvetica">Ó</font>N TRIMESTRAL DEL ADIESTRADO</para>
+    <para style="P5">
+      <font color="white"> </font>
+    </para>
+    <para style="P4">
+      <font face="Helvetica-Bold">Nombre y apellidos:</font>
+      <font face="Helvetica"> [[evaluation.employee_id.full_name]]</font>
+    </para>
+    <para style="P4">
+      <font face="Helvetica-Bold">Especialidad:</font>
+      <font face="Helvetica"> [[evaluation.specialty_id.name]]</font>
+    </para>
+    <para style="P4">
+      <font face="Helvetica-Bold">Departamento:</font>
+      <font face="Helvetica"> [[evaluation.department_id.complete_name]]</font>
+    </para>
+    <para style="P4">
+      <font face="Helvetica-Bold">Cargo para el que se prepara:</font>
+      <font face="Helvetica"> [[evaluation.position_id.name]]</font>
+    </para>
+    <para style="P4">
+      <font face="Helvetica-Bold">Período de evaluación: Desde</font>
+      <font face="Helvetica"> [[formatLang(evaluation.since_date,date=True) or '________']]</font>
+      <font face="Helvetica-Bold"> hasta </font>
+      <font face="Helvetica">[[formatLang(evaluation.until_date,date=True) or '________']]</font>
+    </para>
+    <para style="P4">
+      <font face="Helvetica-Bold">Tutor:</font>
+      <font face="Helvetica"> [[evaluation.employee_id.coach_id.full_name]]</font>
+    </para>
+    <para style="P16">
+      <font color="white"> </font>
+    </para>
+    <para style="P4">
+      <font face="Helvetica-Bold">Etapa de evaluación:</font>
+      <font face="Helvetica"> [[evaluation.evaluation_stage_id.name]]</font>
+    </para>
+    <para style="P16">
+      <font color="white"> </font>
+    </para>
+    <para style="P15">
+      <font face="Helvetica">Actitud ante el trabajo y responsabilidad ante las tareas:</font>
+    </para>
+    <para style="P4">[[evaluation.attitude]]</para>
+    <para style="P4">
+      <font color="white"> </font>
+    </para>
+    <para style="P15">
+      <font face="Helvetica">Resultados en la disciplina laboral:</font>
+    </para>
+    <para style="P4">[[evaluation.discipline]]</para>
+    <para style="P4">
+      <font color="white"> </font>
+    </para>
+    <para style="P20">Relaciones con el colectivo de trabajo:</para>
+    <para style="P4">[[evaluation.relation]]</para>
+    <para style="P4">
+      <font color="white"> </font>
+    </para>
+    <para style="P4">
+      <font face="Helvetica-Bold">[[removeParentNode('para') if not evaluation.end_stage else 'Etapa concluida:']]</font>
+      <font face="Helvetica"> [[ evaluation.ended_stage_id.name]]</font>
+    </para>
+    <para style="P15">
+      <font face="Helvetica-Bold">[[removeParentNode('para') if not evaluation.end_stage else 'Resultados en la etapa concluida:']]</font>
+    </para>
+    <para style="P17">
+      <font face="Helvetica" size="11.0">[[evaluation.stage_result if evaluation.end_stage else removeParentNode('para')]]</font>
+    </para>
+    <para style="P18">
+      <font face="Helvetica" size="11.0"/>
+    </para>
+    <para style="P4">
+      <font face="Helvetica">Por todo lo antes expuesto se le concede la evaluación de</font>
+      <font face="Helvetica-Bold"> [[evaluation.evaluation_domain_id.name]]</font>
+      <font face="Helvetica">.</font>
+    </para>
+    <para style="P13">
+      <font color="white"> </font>
+    </para>
+    <para style="P23">
+      <font face="Helvetica" size="11.0"/>
+    </para>
+    <blockTable colWidths="181.0,179.0,197.0" style="Tabla12">
+      <tr>
+        <td>
+          <para style="P2">________________________</para>
+          <para style="P1">[[evaluation.employee_id.full_name]]</para>
+          <para style="P9">[[evaluation.employee_id.position_id.name]]</para>
+        </td>
+        <td>
+          <para style="P14">________________________</para>
+          <para style="P3">[[evaluation.employee_id.coach_id.full_name]]</para>
+          <para style="P6">Tutor</para>
+        </td>
+        <td>
+          <para style="P3">________________________ </para>
+          <para style="P3">[[evaluation.approved_by.full_name]]</para>
+          <para style="P6">Jefe de [[evaluation.employee_id.department_name]]</para>
+        </td>
+      </tr>
+    </blockTable>
+    <para style="Standard">
+      <font color="white"> </font>
+    </para>
+  </story>
+</document>

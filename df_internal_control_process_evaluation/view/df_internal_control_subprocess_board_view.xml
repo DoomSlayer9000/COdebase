@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record model="ir.ui.view" id="df_internal_control_evaluation_board_tree">
+            <field name="name">df.internal.control.evaluation.board.tree</field>
+            <field name="model">df.internal.control.evaluation</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Evaluations">
+                    <field name="evaluation_plan_id"/>
+                    <field name="evaluation_subprocess_id"/>
+                    <field name="option_evaluation_id"/>
+                    <field name="evaluation_result"/>
+                </tree>
+            </field>            
+        </record>   
+                      
+        <record model="ir.ui.view" id="df_internal_control_evaluation_board_form">
+            <field name="name">df.internal.control.evaluation.board.form</field>
+            <field name="model">df.internal.control.evaluation</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Evaluations">
+                    <field name="evaluation_plan_id" options='{"nocreate": true}'/>
+                    <field name="evaluation_subprocess_id" required="not context.get('form',False)" 
+                               invisible="context.get('form',False)" options='{"nocreate": true}' 
+                               on_change="onchange_variable_evaluation_domain(evaluation_subprocess_id)"/>
+                    <field name="variable_evaluation_id" options='{"nocreate": true}'/>
+                    <field name="option_evaluation_id" options='{"nocreate": true}' 
+                               on_change="onchange_evaluation_result(option_evaluation_id)"/>
+                    <field name="evaluation_result" options='{"rosend":"1"}'/>
+                </form>
+            </field>            
+        </record>
+        
+        <record model="ir.actions.act_window" id="df_action_internal_control_evaluation_board_form">
+            <field name="res_model">df.internal.control.evaluation</field>         
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="df_internal_control_evaluation_board_tree"/>
+            <field name="limit">10</field>
+        </record>
+            
+        <record model="ir.ui.view" id="df_internal_control_subprocess_measurement_users_tree_view">
+            <field name="name">df.internal.control.subprocess.measurement.users.tree</field>
+            <field name="model">df.internal.control.measurement.evaluation.subprocess</field>
+            <field name="type">tree</field>
+            <field name="priority">20</field>
+            <field name="arch" type="xml">
+                <tree
+                colors="red:((rest_days &#62;&#61; 0) and (rest_days &#60;&#61; 7) and (state not in ['close', 'cancel']));blue:(rest_days &#62;&#61; 8) and (state not in ['close', 'cancel']);green:(state in ['close', 'cancel']);gray:(rest_days &#60; 0)"
+                options='{"isClarkGable": false, "selectable": false}'>
+                    <field name="responsible_id"/>
+                    <field name="name"/>                       
+                    <field name="type_rule_id"/>
+                    <field name="date"/>
+                    <field name="state" invisible="1"/>
+                    <field name="accomplishment_date"/>
+                    <field name="rest_days" invisible="1"/>
+                </tree>
+            </field>
+        </record>
+        
+        <record model="ir.actions.act_window" id="df_action_internal_control_subprocess_measurement_users_tree_view">
+            <field name="res_model">df.internal.control.measurement.evaluation.subprocess</field>
+            <field name="view_type">tree</field>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_internal_control_subprocess_measurement_users_tree_view"/>
+        </record>
+        
+        
+        <record model="ir.ui.view" id="df_internal_control_subprocess_board_form_view">
+          <field name="name">df.internal.control.subprocess.board.form</field>
+          <field name="model">board.board</field>
+          <field name="type">form</field>
+          <field name="arch" type="xml">
+              <form string="Evaluation of Subprocess">
+                    <board style="2-1">
+                        <column>
+                            <action name="%(df_action_internal_control_subprocess_measurement_users_tree_view)d" 
+                                    string="Monitoring Measurements"/>
+                            <action name="%(df_action_internal_control_measure_evaluation_subprocess_graph)d" 
+                                    string="Measurement by Accomplish State"/>
+                            <action name="%(df_action_internal_control_evaluation_plan_form)d" 
+                                    creatable="true" string="Evaluation Plan"/>                            
+                        </column>
+                        <column>
+                             <action name="%(df_action_internal_control_evaluation_subprocess_form)d" 
+                                    creatable="true" string="Subprocess Evaluation"/>
+                        </column>                                              
+                    </board>
+              </form>
+          </field>
+        </record>    
+        
+        <record model="ir.actions.act_window" id="df_action_internal_control_subprocess_board_form_view">
+            <field name="name">Subprocess Evaluation Dashboard</field>                
+            <field name="res_model">board.board</field>		   
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="usage">menu</field>
+            <field name="view_id" ref="df_internal_control_subprocess_board_form_view"/>
+        </record>
+
+	    <menuitem id="df_internal_control_subprocess_menu" 
+                  name="Subprocess Evaluation" 
+                  parent="df_internal_control_base.df_internal_control_dashboard_group_menu" 
+                  action="df_action_internal_control_subprocess_board_form_view" 
+                  sequence="4"/>
+       
+       <!-- 
+        =====================================================================        
+                Main Board adding Subprocess                
+        =====================================================================   
+        -->        
+        <record model="ir.ui.view" id="df_internal_control_board_form_view">
+            <field name="name">df.internal.control.board.form</field>
+            <field name="model">board.board</field>
+            <field name="inherit_id" ref="df_internal_control_process_management.df_internal_control_board_form_view"/>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                    <xpath expr="/form/board/column[2]" position="inside">
+                        <action name="%(df_action_internal_control_evaluation_subprocess_form)d" 
+                        string="Subprocesses Evaluations"/>                    
+                    </xpath>
+            </field>
+        </record>  
+        
+    </data>
+</openerp>

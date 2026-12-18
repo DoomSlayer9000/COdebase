@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+    <data>
+        <record id="estado_inversiones" model="account.financial.report">
+            <field name="name">Estado de Inversiones</field>
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="inversiones_ei" model="account.financial.report">
+            <field name="name">SECCIÓN I:INVERSIONES</field>
+            <field name="parent_id" ref="estado_inversiones"/>
+            <field name="type">sum</field>
+            <field name="sequence" eval="1" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="2" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+       
+        <record id="reparaciones_generales_proceso_ei" model="account.financial.report">
+            <field name="name">Reparaciones Generales en Proceso</field>
+            <field name="parent_id" ref="inversiones_ei"/>
+            <field name="sequence" eval="1" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-COO_247')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="inversiones_proceso_ei" model="account.financial.report">
+            <field name="name">Inversiones en Proceso</field>
+            <field name="parent_id" ref="inversiones_ei"/>
+            <field name="sequence" eval="2" />
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="contruccion_montaje_ei" model="account.financial.report">
+            <field name="name">Construcción y Montaje</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="1" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-COO_389'),ref('PPC-COO_404'),ref('PPC-COO_419'),ref('PPC-COO_434'),ref('PPC-COO_449'),ref('PPC-COO_464'),ref('PPC-COO_479'),ref('PPC-COO_494'),ref('PPC-COO_509'),ref('PPC-COO_524'),ref('PPC-COO_539'),ref('PPC-COO_554'),ref('PPC-COO_569'),ref('PPC-COO_584'),ref('PPC-COO_599')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="equipos_ei" model="account.financial.report">
+            <field name="name">Equipos</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="2" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-COO_390'),ref('PPC-COO_405'),ref('PPC-COO_420'),ref('PPC-COO_435'),ref('PPC-COO_450'),ref('PPC-COO_465'),ref('PPC-COO_480'),ref('PPC-COO_495'),ref('PPC-COO_510'),ref('PPC-COO_525'),ref('PPC-COO_540'),ref('PPC-COO_555'),ref('PPC-COO_570'),ref('PPC-COO_585'),ref('PPC-COO_600')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="otros_gastos_ei" model="account.financial.report">
+            <field name="name">Otros Gastos</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="3" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-COO_391'),ref('PPC-COO_406'),ref('PPC-COO_421'),ref('PPC-COO_436'),ref('PPC-COO_451'),ref('PPC-COO_466'),ref('PPC-COO_481'),ref('PPC-COO_496'),ref('PPC-COO_511'),ref('PPC-COO_526'),ref('PPC-COO_541'),ref('PPC-COO_556'),ref('PPC-COO_571'),ref('PPC-COO_586'),ref('PPC-COO_601')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="plan_preparacion_nversiones_ei" model="account.financial.report">
+            <field name="name">Plan de Preparación de Inversiones</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="4" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-COO_392'),ref('PPC-COO_407'),ref('PPC-COO_422'),ref('PPC-COO_437'),ref('PPC-COO_452'),ref('PPC-COO_467'),ref('PPC-COO_482'),ref('PPC-COO_497'),ref('PPC-COO_512'),ref('PPC-COO_527'),ref('PPC-COO_542'),ref('PPC-COO_557'),ref('PPC-COO_572'),ref('PPC-COO_587'),ref('PPC-COO_602')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="fomento_agricola_ei" model="account.financial.report">
+            <field name="name">Fomentos Agrícolas</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="5" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-COO_393'),ref('PPC-COO_408'),ref('PPC-COO_423'),ref('PPC-COO_438'),ref('PPC-COO_453'),ref('PPC-COO_468'),ref('PPC-COO_483'),ref('PPC-COO_498'),ref('PPC-COO_513'),ref('PPC-COO_528'),ref('PPC-COO_543'),ref('PPC-COO_558'),ref('PPC-COO_573'),ref('PPC-COO_588'),ref('PPC-COO_603')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="fomento_desarrollo_minero_ei" model="account.financial.report">
+            <field name="name">Fomentos y Desarrollo Mineros</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="6" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-COO_394'),ref('PPC-COO_409'),ref('PPC-COO_424'),ref('PPC-COO_439'),ref('PPC-COO_454'),ref('PPC-COO_469'),ref('PPC-COO_484'),ref('PPC-COO_499'),ref('PPC-COO_514'),ref('PPC-COO_529'),ref('PPC-COO_544'),ref('PPC-COO_559'),ref('PPC-COO_574'),ref('PPC-COO_589'),ref('PPC-COO_604')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="fomento_desarrollo_forestal_ei" model="account.financial.report">
+            <field name="name">Fomentos y Desarrollo Forestales</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="7" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-COO_395'),ref('PPC-COO_410'),ref('PPC-COO_425'),ref('PPC-COO_440'),ref('PPC-COO_455'),ref('PPC-COO_470'),ref('PPC-COO_485'),ref('PPC-COO_500'),ref('PPC-COO_515'),ref('PPC-COO_530'),ref('PPC-COO_545'),ref('PPC-COO_560'),ref('PPC-COO_575'),ref('PPC-COO_590'),ref('PPC-COO_605')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="fondo_medio_ambiente_ei" model="account.financial.report">
+            <field name="name">Fondo para el Medio Ambiente</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="8" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-COO_396'),ref('PPC-COO_411'),ref('PPC-COO_426'),ref('PPC-COO_441'),ref('PPC-COO_456'),ref('PPC-COO_471'),ref('PPC-COO_486'),ref('PPC-COO_501'),ref('PPC-COO_516'),ref('PPC-COO_531'),ref('PPC-COO_546'),ref('PPC-COO_561'),ref('PPC-COO_576'),ref('PPC-COO_591'),ref('PPC-COO_606')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="fondo_nacional_ciencia_innovacion_tecnologica_ei" model="account.financial.report">
+            <field name="name">Fondo Nacional de Ciencia e Innovación Tecnológica</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="9" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-COO_397'),ref('PPC-COO_412'),ref('PPC-COO_427'),ref('PPC-COO_442'),ref('PPC-COO_457'),ref('PPC-COO_472'),ref('PPC-COO_487'),ref('PPC-COO_502'),ref('PPC-COO_517'),ref('PPC-COO_532'),ref('PPC-COO_547'),ref('PPC-COO_562'),ref('PPC-COO_577'),ref('PPC-COO_592'),ref('PPC-COO_607')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="otros_no_especificados_ei" model="account.financial.report">
+            <field name="name">Otros no Especificados</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="10" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-COO_398'),ref('PPC-COO_413'),ref('PPC-COO_428'),ref('PPC-COO_443'),ref('PPC-COO_458'),ref('PPC-COO_473'),ref('PPC-COO_488'),ref('PPC-COO_503'),ref('PPC-COO_518'),ref('PPC-COO_533'),ref('PPC-COO_548'),ref('PPC-COO_563'),ref('PPC-COO_578'),ref('PPC-COO_593'),ref('PPC-COO_608')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="dondo_fomento_desarrollo_ganadero_ei" model="account.financial.report">
+            <field name="name">Fondo de Fomento Desarrollo Ganadero</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="11" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-COO_399'),ref('PPC-COO_414'),ref('PPC-COO_429'),ref('PPC-COO_444'),ref('PPC-COO_459'),ref('PPC-COO_474'),ref('PPC-COO_489'),ref('PPC-COO_504'),ref('PPC-COO_519'),ref('PPC-COO_534'),ref('PPC-COO_549'),ref('PPC-COO_564'),ref('PPC-COO_579'),ref('PPC-COO_594'),ref('PPC-COO_609')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="compra_activos_fijos_tangibles_ei" model="account.financial.report">
+            <field name="name">Compra de Activos Fijos Tangibles</field>
+            <field name="parent_id" ref="inversiones_ei"/>
+            <field name="sequence" eval="3" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-COO_622')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="compra_activos_fijos_intangibles_ei" model="account.financial.report">
+            <field name="name">Compra de Activos Fijos Intangibles</field>
+            <field name="parent_id" ref="inversiones_ei"/>
+            <field name="sequence" eval="4" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-COO_626')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="inversiones_financieras_ei" model="account.financial.report">
+            <field name="name">SECCIÓN II:INVERSIONES FINANCIERAS</field>
+            <field name="parent_id" ref="estado_inversiones"/>
+            <field name="type">sum</field>
+            <field name="sequence" eval="2" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="1" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="inversiones_largo_plazo_permanentes_ei" model="account.financial.report">
+            <field name="name">Inversiones a Largo Plazo o Permanentes</field>
+            <field name="parent_id" ref="inversiones_financieras_ei"/>
+            <field name="sequence" eval="1" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-COO_350'),ref('PPC-COO_351'),ref('PPC-COO_352'),ref('PPC-COO_353'),ref('PPC-COO_354'),ref('PPC-COO_355'),ref('PPC-COO_356'),ref('PPC-COO_357'),ref('PPC-COO_358'),ref('PPC-COO_359')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+    </data>
+</openerp>

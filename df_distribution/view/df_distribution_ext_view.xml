@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+            <!--Document tree inherit view-->
+            <record id="df_finance_document_general_search_view_inherit" model="ir.ui.view">
+                <field name="name">finance.document.general.tree</field>
+                <field name="model">df.finance.document</field>
+                <field name="inherit_id" ref="df_finance.df_finance_document_general_tree_view"/>
+                <field name="type">tree</field>
+                <field name="arch" type="xml">
+                    <data>
+                        <xpath expr="//field[@name='state']" position="after">
+                                <field name="is_distribution"/>
+                                <field name="amount_to_cv"/>
+                                <field name="cv_state"/>
+                                <field name="percent"/> 
+                                <button name="close_document" 
+                                        string="Close document"
+                                        icon="gtk-cancel"
+                                        type="object"
+                                        confirm="Do you really want close this document?"
+                                        attrs="{'invisible': ['|','|',('cv_state','=','open'),('cv_state','=','cv_closed'),'&amp;',('is_distribution','=','distribution'),('amount_to_cv','!=','0')]}"/>
+                        </xpath>
+                        <xpath expr="/tree" position='attributes'>
+                                <attribute name="colors">red:cv_state == 'open';green:cv_state == 'available';blue:cv_state == 'cv_closed'</attribute>
+                        </xpath>
+                    </data>   
+                </field>
+            </record>
+            <!--End document tree inherit view-->
+
+    </data>
+</openerp>

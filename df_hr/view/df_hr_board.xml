@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+   <data>
+   		<!-- HR Board  -->  
+   		<record id="df_hr_employee_board_form_inherits1" model="ir.ui.view">
+			<field name="name">df.hr.employee.board.form.inherits1</field>
+			<field name="model">board.board</field>
+			<field name="inherit_id" ref="df_hr_base.df_hr_employee_board_form2" />
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<xpath expr="//form/board/column/action[@string='Total of Employees per Sex']" position="replace">
+			         <action name="%(df_hr_base.df_hr_employee_per_gender_rpt_action)d" string="Total of Employees per Sex"/>	                
+	         	</xpath>	         	
+	         	<xpath expr="//form/board/column/action[@string='Total of Employees per Skin Color']" position="replace">
+			         <action name="%(df_hr_base.df_hr_employee_per_skin_color_rpt_action)d" string="Total of Employees per Skin Color"/>	                
+	            	 <action name="%(df_hr_employee_overpassed_medic_card_date_rpt_action)d" string="Employees with overpassed or about to overpass in the next month the medical card" />
+			 	</xpath>
+			 	
+	         	<xpath expr='//form/board/column/action[@string="Employees Today&apos;s Birthday"]' position="replace">
+			         <action name="%(df_hr_base.df_hr_base_employee_rpt_action)d" string="Employees Today's Birthday"/>	                
+	         	</xpath>
+	         		         		 				
+			</field>
+		</record>
+		
+		 <!-- View tree for contract board  -->     
+ 	   <record id="view_employee_tree_new" model="ir.ui.view">
+			<field name="name">Employees</field>
+			<field name="model">hr.employee</field>
+			<field name="priority">20</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+			    <tree>
+			        <field name="code" />
+					<field name="full_name" />
+					<field name="position_id"/>
+		  	        <field name="department_id"/>
+			    </tree>
+			</field>
+		</record>	
+		
+        <!-- Board List View -->		
+		<record id="df_hr_employee_action_board1" model="ir.actions.act_window">
+			<field name="name">Employees</field>
+			<field name="res_model">hr.employee</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="domain">[('status','not in',['not_hired','in_hiring']),('contract_type_code','!=','1'),('end_date','&lt;', time.strftime('%Y-%m-%d'))]</field>
+			<field name="view_id" ref="view_employee_tree_new" />
+		</record>
+		
+		
+		<record id="board_df_hr_contract_form" model="ir.ui.view">
+	        <field name="name">board.df.hr.form</field>
+	        <field name="model">board.board</field>
+	        <field name="type">form</field>
+	        <field name="arch" type="xml">
+	            <form string="Contracts Board">
+	                <board style="1">
+	                   <column>
+	                    	<action name="%(df_hr_employee_action_board1)d"
+									string="Employees with temporary contracts overpassed"/>
+					   </column>                        
+	                </board>
+	            </form>
+	        </field>
+        </record> 
+        
+        <record id="df_hr_contract_board" model="ir.actions.act_window">
+			<field name="res_model">board.board</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>			 
+			<field name="view_id" ref="board_df_hr_contract_form" />
+		</record>
+        <!--  
+        <menuitem id="df_hr_contract_board_item_menu" action="df_hr_contract_board" parent="hr.menu_hr_dashboard" name="Contracts Board" sequence="4" groups="base.group_user,base.group_hr_manager"/>
+        -->   
+     
+   </data>
+</openerp>

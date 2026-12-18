@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<!-- Main Finance Menu -->
+		<menuitem id="df_finance_top_menu" name="Finance" sequence="25"
+			web_icon="images/finance.png" web_icon_hover="images/financehover.png" />
+		<!-- End Main Finance Menu -->
+
+		<!-- Main Finance Configuration Menu -->
+		<menuitem id="df_finance_conf_group_menu" name="Configuration"
+			sequence="100" parent="df_finance_top_menu" />
+		<!-- End Main Finance Configuration Menu -->
+
+		<!-- Main Finance Report Menu -->
+		<menuitem id="df_finance_report_group_menu" name="Reporting"
+			sequence="90" parent="df_finance_top_menu" />
+		<!-- End Main Finance Report Menu -->
+
+		<menuitem name="Extras" id="menu_extra_global" sequence="40" />
+		<menuitem name="Reporting" id="menu_left_df_reporting_extras"
+			sequence="39" parent="menu_extra_global" />
+		<menuitem name="Configuration" id="menu_left_df_configuration_extras"
+			sequence="40" parent="menu_extra_global" />
+
+
+		<menuitem icon="STOCK_PREFERENCES" id="base.menu_tools" name="Tools"
+			sequence="45" web_icon="images/tools.png" web_icon_hover="images/tools-hover.png" />
+		<menuitem name="Reporting" id="menu_left_df_reporting_tools"
+			sequence="39" parent="base.menu_tools" />
+		<menuitem name="Configuration" id="menu_left_df_configuration_tools"
+			sequence="40" parent="base.menu_tools" />
+
+		<!--menuitem name="Structure" id="menu_structure_global" /> <menuitem name="Companies" 
+			id="menu_left_df_companies" sequence="1" parent="menu_structure_global" /> 
+			<menuitem name="Bank Accounts" id="menu_left_df_bank_accounts_list" sequence="2" 
+			parent="menu_left_df_companies" action="df_action_bank_account_form"/> <menuitem 
+			name="Configuration" id="menu_left_df_config" sequence="5" parent="menu_structure_global"/> 
+			<menuitem name="Companies" id="menu_left_df_companies_config" sequence="1" 
+			parent="menu_left_df_config" /> <menuitem name="Banks" id="menu_left_df_banks_list" 
+			sequence="2" parent="menu_left_df_companies_config" action="df_action_bank_agency_form"/> 
+			<menuitem name="Bank Account Categories" id="menu_left_df_banks_accounts_types_list" 
+			sequence="2" parent="menu_left_df_companies_config" action="df_action_bank_account_category_form"/ -->
+
+		<!-- Inside Setting begin -->
+
+		<menuitem name="Company Categories" id="menu_left_df_companies_categories_list"
+			sequence="10" parent="base.menu_res_company_global" action="normal_action_df_company_category" />
+		<menuitem name="Locals" id="menu_left_df_local_list"
+			sequence="2" parent="base.menu_administration" />
+		<menuitem name="Locals" id="menu_left_df_local" sequence="1"
+			parent="menu_left_df_local_list" action="normal_action_df_local_list" />
+		<menuitem name="Resources" id="menu_left_df_resource_list"
+			sequence="2" parent="base.menu_administration" />
+		<menuitem name="Resources" id="menu_left_df_resource"
+			sequence="1" parent="menu_left_df_resource_list" action="normal_action_df_resources_list" />
+		<menuitem name="Resource categories" id="menu_left_df_resource_category_list"
+			sequence="2" parent="menu_left_df_resource_list" action="normal_df_resource_category_list" />
+		<menuitem name="Localizations" id="menu_left_df_localization_config"
+			sequence="3" parent="base.menu_administration" />
+		<!--menuitem name="Countries" id="menu_left_df_country_list"
+			sequence="1" parent="menu_left_df_localization_config" action="base.action_country" />
+		<menuitem name="States" id="menu_left_df_country_state_list"
+			sequence="2" parent="menu_left_df_localization_config" action="base.action_country_state" /-->
+		<menuitem name="Municipalities" id="menu_left_df_municipality_list"
+			sequence="3" parent="menu_left_df_localization_config" action="action_state_municipality" />
+		<!--menuitem name="Currencies" id="menu_left_df_currency_list" sequence="4" 
+			parent="menu_left_df_localization_config" action="base.action_currency_form"/ -->
+		<menuitem name="Municipalities" action="action_state_municipality"
+			id="menu_left_df_municipality_list_crm" parent="base.menu_localisation"
+			sequence="2" />
+		<!-- Inside Setting end -->
+
+		
+		<record id="df_action_country" model="ir.actions.act_window">
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">res.country</field>
+            <field name="view_type">form</field>
+            <field name="help">Display and manage the list of all countries that can be 
+            	assigned to your partner records. You can create or delete countries to
+				make sure the ones you are working on will be maintained.
+			</field>
+        </record>
+        
+        <menuitem name="Countries" id="menu_left_df_country_list"
+			sequence="1" parent="menu_left_df_localization_config" action="df_action_country" />
+			
+		<record id="df_action_country_state" model="ir.actions.act_window">
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">res.country.state</field>
+            <field name="view_type">form</field>
+            <field name="help">If you are working on the American market, you can manage the
+            	 different federal states you are working on from here. Each state is attached
+            	 to one country.</field>
+        </record>
+        
+        <menuitem name="States" id="menu_left_df_country_state_list"
+			sequence="2" parent="menu_left_df_localization_config" action="df_action_country_state" />
+
+		<record id="df_action_res_company_form" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">res.company</field>
+			<field name="view_type">form</field>
+			<field name="help">Create and manage the companies that will be
+				managed by OpenERP from here. Shops or subsidiaries can be created
+				and maintained from here.
+			</field>
+		</record>
+
+		<menuitem action="df_action_res_company_form" name="Companies"
+			id="base.menu_action_res_company_form" parent="base.menu_res_company_global" />
+
+		<record id="df_product_category_action_form" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">product.category</field>
+			<field name="view_type">form</field>
+			<field name="search_view_id" ref="product.product_category_search_view" />
+			<field name="view_id" ref="product.product_category_list_view" />
+		</record>
+
+		<menuitem action="df_product_category_action_form" groups="base.group_extended"
+			id="product.menu_product_category_action_form" name="Product Categories"
+			parent="product.prod_config_main" sequence="2" />
+			
+		<record id="df_product_category_action" model="ir.actions.act_window">
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">product.category</field>
+            <field name="domain">[('parent_id','=',False)]</field>
+            <field name="view_type">tree</field>
+            <field name="view_id" ref="product.product_category_tree_view"/>
+            <field name="help">Here is a list of all your products classified by category. 
+            	You can click a category to get the list of all products linked to this category
+            	or to a child of this category.</field>
+        </record>
+        <menuitem
+            action="df_product_category_action"
+            id="product.menu_products_category"
+            groups="base.group_extended"
+            parent="base.menu_product" 
+            name="Product Categories"
+            sequence="0"/>
+            
+         <record id="df_product_normal_action_sell" model="ir.actions.act_window">
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">product.product</field>
+            <field name="view_mode">tree,form,kanban</field>
+            <field name="view_type">form</field>
+            <field name="context">{"search_default_filter_to_sell":1}</field>
+            <field name="view_id" ref="product.product_product_tree_view"/>  
+            <field name="search_view_id" ref="product.product_search_form_view"/>            
+            <field name="help">You must define a Product for everything you buy or sell. Products
+            	can be raw materials, stockable products, consumables or services. The Product form
+            	contains detailed information about your products related to procurement logistics, 
+            	sales price, product category, suppliers and so on.</field>
+        </record>
+        
+         <menuitem action="df_product_normal_action_sell" id="product.menu_products" parent="base.menu_product" name="Products" sequence="1"/>
+			
+		 <record id="df_action_res_groups" model="ir.actions.act_window">
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">res.groups</field>
+            <field name="view_type">form</field>
+            <field name="help">A group is a set of functional areas that will be assigned
+            	to the user in order to give them access and rights to specific applications
+            	and tasks in the system. You can create custom groups or edit the ones 
+            	existing by default in order to customize the view of the menu that users will
+            	be able to see. Whether they can have a read, write, create and delete access
+            	right can be managed from here.
+            </field>
+        </record>
+        
+        <menuitem action="df_action_res_groups" name="Groups" id="base.menu_action_res_groups" parent="base.menu_users"
+            groups="base.group_extended"/>
+            
+        <record id="df_action_res_users" model="ir.actions.act_window">
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">res.users</field>
+            <field name="view_type">form</field>
+            <field name="search_view_id" ref="base.view_users_search"/>
+            <field name="help">Create and manage users that will connect to the system. 
+            	Users can be deactivated should there be a period of time during which
+            	they will/should not connect to the system. You can assign them groups 
+            	in order to give them specific access to the applications they need to 
+            	use in the system.
+            </field>
+        </record>  
+        
+         <record id="base.action_res_users_view1" model="ir.actions.act_window.view">
+            <field eval="10" name="sequence"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="base.view_users_tree"/>
+            <field name="act_window_id" ref="df_action_res_users"/>
+        </record>
+        <record id="base.action_res_users_view2" model="ir.actions.act_window.view">
+            <field eval="20" name="sequence"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="base.view_users_form"/>
+            <field name="act_window_id" ref="df_action_res_users"/>
+        </record>      
+
+        <menuitem action="df_action_res_users" name="Users" id="base.menu_action_res_users" parent="base.menu_users"/>
+        
+        <record id="df_open_module_tree" model="ir.actions.act_window">
+            <field name="res_model">ir.module.module</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="context">{'search_default_app':1, 'search_default_no_hidden': 1}</field>
+            <field name="search_view_id" ref="base.view_module_filter"/>
+            <field name="help">You can install new modules in order to activate new features, menu, reports or data in your OpenERP instance. To install some modules, click on the button "Install", or 
+            				click on the name of module from the form view and then click on "Install".
+            </field>
+        </record>
+        
+        <record model="ir.ui.view" id="df_module_kanban_view">
+            <field name="name">Modules Kanban</field>
+            <field name="model">ir.module.module</field>
+			<field name="type">kanban</field>
+			<field name="inherit_id" ref="base.module_view_kanban" />
+			<field name="arch" type="xml">
+				<xpath expr="//kanban" position="attributes">
+					<attribute name="string">Modules Kanban</attribute>
+				</xpath>
+			</field>
+		</record>
+        
+        <menuitem action="df_open_module_tree" id="base.menu_module_tree" parent="base.menu_management" sequence="1" name="Modules"/>
+        
+        
+        <record id="df_action_partner_form" model="ir.actions.act_window">
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">kanban</field>
+            <field name="context">{"search_default_customer":1}</field>
+            <field name="search_view_id" ref="base.view_res_partner_filter"/>
+            <field name="help">A customer is an entity you do business with, like a company or an organization. A customer can have several contacts or addresses which are the people working for this company. You can use the history tab, to follow all transactions related to a customer: sales order, emails, opportunities, claims, etc. If you use the email gateway, the Outlook or the Thunderbird plugin, don't forget to register emails to each contact so that the gateway will automatically attach incoming emails to the right partner.</field>
+        </record>
+        <record id="action_partner_form_view1" model="ir.actions.act_window.view">
+            <field eval="10" name="sequence"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="base.view_partner_tree"/>
+            <field name="act_window_id" ref="df_action_partner_form"/>
+        </record>
+        <record id="action_partner_form_view2" model="ir.actions.act_window.view">
+            <field eval="20" name="sequence"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="base.view_partner_form"/>
+            <field name="act_window_id" ref="df_action_partner_form"/>
+        </record>
+        
+        <record model="ir.ui.view" id="df_client_kanban_view">
+            <field name="name">Customers / Suppliers Kanban</field>
+            <field name="model">res.partner</field>
+            <field name="type">kanban</field>
+            <field name="inherit_id" ref="base.res_partner_kanban_view" />
+            <field name="arch" type="xml">
+				<xpath expr="//kanban" position="attributes">
+					<attribute name="string">Customers / Suppliers Kanban</attribute>
+				</xpath>
+			</field>
+		</record>
+        
+        <menuitem action="df_action_partner_form" id="base.menu_partner_form" parent="base.menu_address_book" sequence="2" name="Clients"/>
+        
+       
+	</data>
+</openerp>

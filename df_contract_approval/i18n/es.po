@@ -1,0 +1,843 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_contract_approval
+#	* df_approval_committee
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2014-03-25 16:25+0000\n"
+"PO-Revision-Date: 2014-03-25 16:25+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.act,emission_date:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_emission_date
+msgid "Emission Date"
+msgstr "Fecha de Emisión"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.agreement,number_:0
+#: field:df.approval.committee.agreement.approve,agreement_number:0
+#: field:df.approval.committee.agreement.approve.wizard,agreement_number:0
+#: field:df.approval.committee.agreement.wizard,number_:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_agreement_number
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_wizard_agreement_number
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_number_
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_wizard_number_
+msgid "Agreement Number"
+msgstr "Número del Acuerdo"
+
+#. module: df_approval_committee
+#: model:ir.ui.menu,name:df_approval_committee.menu_approval_committee_acts
+msgid "Acts"
+msgstr "Actas"
+
+#. module: df_approval_committee
+#: model:ir.model,name:df_approval_committee.model_df_approval_committee_notify
+msgid "df.approval.committee.notify"
+msgstr "df.approval.committee.notify"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act:0
+msgid "Approval Committee Acts"
+msgstr "Actas del Comité de Aprobación"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.agreement:0
+#: field:df.approval.committee.agreement.approve,agreement_id:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_agreement_id
+msgid "Agreement"
+msgstr "Acuerdo"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.agreement.approve:0
+#: model:ir.ui.menu,name:df_approval_committee.configuration_lateral_menu_aggr_apprv
+msgid "Agreements to Approve"
+msgstr "Acuerdos a Aprobar"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act.approve:0
+msgid "Group By..."
+msgstr "Agrupar por..."
+
+#. module: df_approval_committee
+#: sql_constraint:df.approval.committee.act.notify:0
+msgid "The member and the document type for a notification must be unique per approval committee act!"
+msgstr "El miembro y el tipo de documento para una notificacion deben ser únicos !"
+
+#. module: df_approval_committee
+#: model:ir.ui.menu,name:df_approval_committee.pendant_lateral_menu
+msgid "Approval Pendant"
+msgstr "Pendiente de Aprobación"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.document,is_ready_for_approval:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_document_is_ready_for_approval
+msgid "Ready for Approval"
+msgstr "Listo para Aprobación"
+
+#. module: df_approval_committee
+#: sql_constraint:df.approval.committee.agreement.approve:0
+msgid "The Document type and the User that approve an approval committee agreement must be unique !"
+msgstr "El tipo de documento y el aprobador que aprueba un acuerdo deben ser únicos !"
+
+#. module: df_approval_committee
+#: model:res.groups,name:df_approval_committee.approval_reviewers
+msgid "Approver"
+msgstr "Aprobador"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act:0
+#: field:df.approval.committee.act,approved:0
+#: field:df.approval.committee.act.approve,approved:0
+#: field:df.approval.committee.act.approve.wizard,approved:0
+#: field:df.approval.committee.agreement,approved:0
+#: field:df.approval.committee.agreement.approve,approved:0
+#: field:df.approval.committee.agreement.approve.wizard,approved:0
+#: field:df.approval.committee.agreement.wizard,approved:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_approve_approved
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_approve_wizard_approved
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_approved
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_approved
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_wizard_approved
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approved
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_wizard_approved
+msgid "Approved"
+msgstr "Aprobado"
+
+#. module: df_approval_committee
+#: model:ir.actions.act_window,name:df_approval_committee.action_approval_committee_act
+msgid "Approval Acts"
+msgstr "Actas"
+
+#. module: df_approval_committee
+#: constraint:df.approval.committee.act:0
+msgid "The act can not contain any document with date greater than the emission date of the act"
+msgstr "El acta no puede contener ningún documento con fecha mayor a la fecha de emisión del acta"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act:0
+#: model:ir.model,name:df_approval_committee.model_df_approval_committee_agreement_wizard
+msgid "Approval Committee Act"
+msgstr "Comité de Aprobación del Acta"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.act.approve,member_approve_level:0
+#: field:df.approval.committee.agreement.approve,member_approve_level:0
+#: field:df.approval.committee.approve,member_approve_level:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_approve_member_approve_level
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_member_approve_level
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_approve_member_approve_level
+msgid "Approve Level"
+msgstr "Nivel de Aprobación"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act:0
+msgid "Un Approved"
+msgstr "Sin Aprobar"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.act.approve,reviewed_date:0
+#: field:df.approval.committee.act.approve.wizard,reviewed_date:0
+#: field:df.approval.committee.agreement.approve,reviewed_date:0
+#: field:df.approval.committee.agreement.approve.wizard,reviewed_date:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_approve_reviewed_date
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_approve_wizard_reviewed_date
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_reviewed_date
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_wizard_reviewed_date
+msgid "Reviewed Date"
+msgstr "Fecha de Revisión"
+
+#. module: df_approval_committee
+#: help:df.approval.committee.act,state:0
+msgid "The state is set to 'Draft', when a act is created.            \n"
+"If the act is in progress the state is set to 'Open'.            \n"
+"When the act is approved by all approval committee members, the state is set to 'Done'.            \n"
+"If the case needs to be reviewed then the state is set to 'Pending'."
+msgstr "El estado es puesto a 'Borrador', cuando el acta es creada.            \n"
+"Si el acta está en progrso el estado es puesto a 'Abierto'.            \n"
+"Cuando el acta es aprobada por todos los mienbros del Comité de Aprobación, el estado es puesto a 'Hecho'.            \n"
+"Si el caso necesita ser revisado el estado es puesto a 'Pendiente'."
+
+#. module: df_contract_approval
+#: constraint:df.contract:0
+msgid "Grind the probability should be in the range 0-100 %"
+msgstr "Rectifique la probabilidad debe estar en el rango de 0-100 %"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act:0
+msgid "Approval Committee Members"
+msgstr "Miembros del Comité de Aprobación"
+
+#. module: df_approval_committee
+#: model:ir.actions.act_window,help:df_approval_committee.action_approval_committee_act
+msgid "Manage your company's approval committee act where\n"
+"				proform document are approved."
+msgstr "Gestiona actas del comité de aprobación\n"
+"				donde se aprobó el documento proforma."
+
+#. module: df_approval_committee
+#: field:df.approval.committee.act,notify_member_ids:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_notify_member_ids
+msgid "Notifiers"
+msgstr "Notificadores"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act.approve:0
+#: model:ir.ui.menu,name:df_approval_committee.pendant_lateral_menu_acts_apprv
+msgid "Acts to Approve"
+msgstr "Actas a Aprobar"
+
+#. module: df_approval_committee
+#: model:ir.actions.act_window,help:df_approval_committee.action_approve_form
+msgid "Define your company's employees that must be approved document type updates."
+msgstr "Define los empleados de su compañía que deben aprobar las actualizaciones de los tipos de documentos."
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act.approve.wizard:0
+#: model:ir.model,name:df_approval_committee.model_df_approval_committee_act_approve_wizard
+msgid "Approve Approval Committee Act"
+msgstr "Aprobar Acta del Comité de Aprobación"
+
+#. module: df_approval_committee
+#: model:ir.actions.act_window,name:df_approval_committee.act_to_approve_action
+msgid "Approval Committee Acts to Approve"
+msgstr "Actas a Aprobar del Comité de Aprobación"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.act,state:0
+#: field:df.approval.committee.document,state:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_state
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_document_state
+msgid "State"
+msgstr "Estado"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act:0
+#: field:df.approval.committee.act,agreement_ids:0
+#: view:df.approval.committee.agreement:0
+#: field:df.approval.committee.document,agreement_ids:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_agreement_ids
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_document_agreement_ids
+msgid "Agreements"
+msgstr "Acuerdos"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act.approve.wizard:0
+#: view:df.approval.committee.agreement.approve.wizard:0
+msgid "Save"
+msgstr "Salvar"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act:0
+msgid "Open Acts"
+msgstr "Actas en Estado Abierto"
+
+#. module: df_contract_approval
+#: field:df.contract,document_id:0
+#: model:ir.model.fields,field_description:df_contract_approval.field_df_contract_document_id
+msgid "Document"
+msgstr "Documento"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act:0
+msgid "Description "
+msgstr "Descripción"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.act,creation_date:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_creation_date
+msgid "Creation Date"
+msgstr "Fecha de Creación"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.agreement,approved_level:0
+#: field:df.approval.committee.agreement.wizard,approved_level:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approved_level
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_wizard_approved_level
+msgid "Approved Level"
+msgstr "Nivel de Aprobación"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act.approve:0
+msgid "Act to Approve"
+msgstr "Actas a Aprobar"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.act.approve,act_number:0
+#: field:df.approval.committee.act.approve.wizard,act_number:0
+#: field:df.approval.committee.agreement,act_number:0
+#: field:df.approval.committee.agreement.approve,act_number:0
+#: field:df.approval.committee.agreement.approve.wizard,act_number:0
+#: field:df.approval.committee.agreement.wizard,act_number:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_approve_act_number
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_approve_wizard_act_number
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_act_number
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_act_number
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_wizard_act_number
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_wizard_act_number
+msgid "Act Number"
+msgstr "Número del Acta"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act:0
+msgid "Approval Committee Act that are approved"
+msgstr "Actas del Comité de Aprobación que han sido aprobadas"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.act.approve,member_job_id:0
+#: field:df.approval.committee.act.notify,member_job_id:0
+#: field:df.approval.committee.agreement.approve,act_responsible_job_id:0
+#: field:df.approval.committee.agreement.approve,member_job_id:0
+#: view:df.approval.committee.approve:0
+#: field:df.approval.committee.approve,member_job_id:0
+#: field:df.approval.committee.notify,member_job_id:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_approve_member_job_id
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_notify_member_job_id
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_act_responsible_job_id
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_member_job_id
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_approve_member_job_id
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_notify_member_job_id
+msgid "Job"
+msgstr "Empleo"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.act,responsible_job_id:0
+#: field:df.approval.committee.act.approve,act_responsible_job_id:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_approve_act_responsible_job_id
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_responsible_job_id
+msgid "Responsible Job"
+msgstr "Empleo del Responsable"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act:0
+msgid "Done Acts"
+msgstr "Actas en Estado Hecho"
+
+#. module: df_approval_committee
+#: model:ir.module.category,name:df_approval_committee.module_category_approval_ctte_management
+msgid "Approval Committe Management"
+msgstr "Comité de Aprobación"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.agreement.approve:0
+msgid "Un approved Agreements that are viewed or reviewed"
+msgstr "Acuerdos sin aprobar que han sido revisados"
+
+#. module: df_approval_committee
+#: model:ir.actions.act_window,name:df_approval_committee.action_approve_form
+msgid "approvals"
+msgstr "Aprobadores"
+
+#. module: df_approval_committee
+#: model:ir.model,name:df_approval_committee.model_df_approval_committee_agreement
+msgid "df.approval.committee.agreement"
+msgstr "df.approval.committee.agreement"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.agreement.wizard:0
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.agreement.wizard,dictamen:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_wizard_dictamen
+msgid "Opinion"
+msgstr "Opinión"
+
+#. module: df_approval_committee
+#: model:ir.model,name:df_approval_committee.model_df_approval_committee_act_notify
+msgid "df.approval.committee.act.notify"
+msgstr "df.approval.committee.act.notify"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.agreement.approve:0
+msgid "Agreement to Approve"
+msgstr "Acuerdos a Aprobar"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.document,pending_state:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_document_pending_state
+msgid "Approval Pending State"
+msgstr "Estado Pendiente a Aprobación"
+
+#. module: df_approval_committee
+#: model:res.groups,name:df_approval_committee.approval_document_approvers
+msgid "Approval Committee Document Approvers"
+msgstr "Comité de Aprobación de documentos aprobados"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act.approve:0
+msgid "Un approved Acts that are not viewed or reviewed yet"
+msgstr "Actas sin aprobar que no han sido revisadas"
+
+#. module: df_approval_committee
+#: constraint:df.approval.committee.act.approve:0
+#: constraint:df.approval.committee.act.notify:0
+#: constraint:df.approval.committee.agreement.approve:0
+#: constraint:df.approval.committee.approve:0
+#: constraint:df.approval.committee.notify:0
+msgid "The employee must have an user assigned !"
+msgstr "El empleado debe tener un usuario asignado !"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act:0
+msgid "Pending Acts"
+msgstr "Actas en Estado Pendiente"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.act.approve,commend:0
+#: field:df.approval.committee.act.approve.wizard,commend:0
+#: field:df.approval.committee.agreement.approve,commend:0
+#: field:df.approval.committee.agreement.approve.wizard,commend:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_approve_commend
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_approve_wizard_commend
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_commend
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_wizard_commend
+msgid "Commend"
+msgstr "Comentario"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act:0
+msgid "Approval Committee Acts not approved yet"
+msgstr "Actas sin Aprobar del Comité de Aprobación"
+
+#. module: df_approval_committee
+#: constraint:df.approval.committee.act:0
+msgid "Can't save two or more agreements with the same document"
+msgstr "No se pueden salvar dos o más acuerdos con el mismo documento"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.document,date_field_value:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_document_date_field_value
+msgid "Date Field Value"
+msgstr "Valor del Campo Fecha"
+
+#. module: df_approval_committee
+#: model:ir.model,name:df_approval_committee.model_df_approval_committee_act_approve
+msgid "df.approval.committee.act.approve"
+msgstr "df.approval.committee.act.approve"
+
+#. module: df_approval_committee
+#: model:ir.model,name:df_approval_committee.model_df_approval_committee_agreement_approve
+msgid "df.approval.committee.agreement.approve"
+msgstr "df.approval.committee.agreement.approve"
+
+#. module: df_approval_committee
+#: model:ir.model,name:df_approval_committee.model_df_approval_committee_document
+msgid "df.approval.committee.document"
+msgstr "df.approval.committee.document"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act:0
+#: view:df.approval.committee.agreement:0
+#: view:df.approval.committee.agreement.approve:0
+msgid "Detail"
+msgstr "Detalle"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.act.approve,member_id:0
+#: field:df.approval.committee.act.notify,member_id:0
+#: field:df.approval.committee.agreement.approve,member_id:0
+#: field:df.approval.committee.approve,member_id:0
+#: field:df.approval.committee.notify,member_id:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_approve_member_id
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_notify_member_id
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_member_id
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_approve_member_id
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_notify_member_id
+msgid "Member"
+msgstr "Miembro"
+
+#. module: df_approval_committee
+#: selection:df.approval.committee.act,state:0
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act:0
+#: selection:df.approval.committee.act,state:0
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act.approve:0
+#: view:df.approval.committee.agreement.approve:0
+msgid "Review & Approve"
+msgstr "Revisar y Aprobar"
+
+#. module: df_approval_committee
+#: model:ir.actions.act_window,help:df_approval_committee.act_agreement_to_approve_action
+msgid "Approve and/or review pending Agreements."
+msgstr "Aprobar y/o revisar acuerdos Pendientes."
+
+#. module: df_contract_approval
+#: view:df.contract:0
+msgid "Approval Committe"
+msgstr "Comité de Aprobación"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.act,read_time_stamp:0
+#: field:df.approval.committee.act.approve,read_time_stamp:0
+#: field:df.approval.committee.act.notify,read_time_stamp:0
+#: field:df.approval.committee.agreement,read_time_stamp:0
+#: field:df.approval.committee.agreement.approve,read_time_stamp:0
+#: field:df.approval.committee.approve,read_time_stamp:0
+#: field:df.approval.committee.document,read_time_stamp:0
+#: field:df.approval.committee.notify,read_time_stamp:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_approve_read_time_stamp
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_notify_read_time_stamp
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_read_time_stamp
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_read_time_stamp
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_read_time_stamp
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_approve_read_time_stamp
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_document_read_time_stamp
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_notify_read_time_stamp
+msgid "unknown"
+msgstr "Desconocido"
+
+#. module: df_approval_committee
+#: sql_constraint:df.approval.committee.act:0
+msgid "The Act Number must be unique per document type in a Year!"
+msgstr "El número del acta debe ser único por tipo de documento en el año!"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.document,in_approval_process:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_document_in_approval_process
+msgid "In Approval Process"
+msgstr "En Proceso de Aprobación"
+
+#. module: df_contract_approval
+#: constraint:df.contract:0
+msgid "The contract number or the combination of number and serie must be unique!"
+msgstr "El número del contrato o la combinación del número y la serie tienen que ser únicos!"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act:0
+msgid "Draft and Open Acts"
+msgstr "Actas en Estado Borrador y Abierto"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.act.approve,act_year:0
+#: field:df.approval.committee.act.approve.wizard,act_year:0
+#: field:df.approval.committee.agreement,act_year:0
+#: field:df.approval.committee.agreement.approve,act_year:0
+#: field:df.approval.committee.agreement.approve.wizard,act_year:0
+#: field:df.approval.committee.agreement.wizard,act_year:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_approve_act_year
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_approve_wizard_act_year
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_act_year
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_act_year
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_wizard_act_year
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_wizard_act_year
+msgid "Act Year"
+msgstr "Año"
+
+#. module: df_approval_committee
+#: model:ir.actions.act_window,name:df_approval_committee.act_agreement_to_approve_action
+msgid "Approval Committee Act Agreements to Approve\n"
+"			"
+msgstr "Comité de Aprobación: Acuerdos a Aprobar\n"
+"			"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act:0
+#: field:df.approval.committee.act,approve_member_ids:0
+#: field:df.approval.committee.agreement,approve_member_ids:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_approve_member_ids
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_member_ids
+msgid "Approvers"
+msgstr "Aprobadores"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act:0
+msgid "Agreemment Approvals"
+msgstr "Aprobadores del Acuerdo"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.agreement,dictamen:0
+#: view:df.approval.committee.agreement.wizard:0
+#: field:df.approval.committee.document,dictamen:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_dictamen
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_document_dictamen
+msgid "Dictamen"
+msgstr "Dictamen"
+
+#. module: df_approval_committee
+#: model:ir.actions.act_window,help:df_approval_committee.act_to_approve_action
+msgid "Approve and/or review pending Acts."
+msgstr "Aprobar y/o revisar actas pendientes."
+
+#. module: df_approval_committee
+#: field:df.approval.committee.agreement,document_id:0
+#: field:df.approval.committee.agreement.approve,related_document_id:0
+#: field:df.approval.committee.agreement.approve.wizard,related_document_id:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_related_document_id
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_wizard_related_document_id
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_document_id
+msgid "Approval Document"
+msgstr "Documento a Aprobar"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.agreement.approve:0
+msgid "Un approved Agreements that are not viewed or reviewed yet"
+msgstr "Acuerdos sin aprobar que no han sido revisados"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act.approve:0
+#: view:df.approval.committee.agreement.approve:0
+msgid "Un Reviewed"
+msgstr "Sin Revisar"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.act,number_:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_number_
+msgid "Number"
+msgstr "Número"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act.approve:0
+#: field:df.approval.committee.act.approve,reviewed:0
+#: field:df.approval.committee.act.approve.wizard,reviewed:0
+#: view:df.approval.committee.agreement.approve:0
+#: field:df.approval.committee.agreement.approve,reviewed:0
+#: field:df.approval.committee.agreement.approve.wizard,reviewed:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_approve_reviewed
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_approve_wizard_reviewed
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_reviewed
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_wizard_reviewed
+msgid "Reviewed"
+msgstr "Revisada"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act:0
+#: selection:df.approval.committee.act,state:0
+msgid "Done"
+msgstr "Hecho"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act.approve.wizard:0
+#: view:df.approval.committee.agreement.approve.wizard:0
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.act,signature:0
+#: field:df.approval.committee.act.approve,signature:0
+#: field:df.approval.committee.act.notify,signature:0
+#: field:df.approval.committee.agreement,signature:0
+#: field:df.approval.committee.agreement.approve,signature:0
+#: field:df.approval.committee.approve,signature:0
+#: field:df.approval.committee.document,signature:0
+#: field:df.approval.committee.notify,signature:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_approve_signature
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_notify_signature
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_signature
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_signature
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_signature
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_approve_signature
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_document_signature
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_notify_signature
+msgid "Session id"
+msgstr "Sesión id"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act:0
+#: selection:df.approval.committee.act,state:0
+msgid "Open"
+msgstr "Abierto"
+
+#. module: df_approval_committee
+#: model:ir.model,name:df_approval_committee.model_df_approval_committee_act
+msgid "df.approval.committee.act"
+msgstr "df.approval.committee.act"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.act,responsible_id:0
+#: field:df.approval.committee.act.approve,act_responsible_id:0
+#: field:df.approval.committee.act.approve.wizard,act_responsible_id:0
+#: field:df.approval.committee.agreement.approve,act_responsible_id:0
+#: field:df.approval.committee.agreement.approve.wizard,act_responsible_id:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_approve_act_responsible_id
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_approve_wizard_act_responsible_id
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_responsible_id
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_act_responsible_id
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_wizard_act_responsible_id
+msgid "Responsible"
+msgstr "Responsable"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act:0
+msgid "Current"
+msgstr "Actual"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.act.approve,approved_date:0
+#: field:df.approval.committee.act.approve.wizard,approved_date:0
+#: field:df.approval.committee.agreement.approve,approved_date:0
+#: field:df.approval.committee.agreement.approve.wizard,approved_date:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_approve_approved_date
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_approve_wizard_approved_date
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_approved_date
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_wizard_approved_date
+msgid "Approved Date"
+msgstr "Fecha de Aprobación"
+
+#. module: df_approval_committee
+#: model:ir.model,name:df_approval_committee.model_df_approval_committee_approve
+msgid "df.approval.committee.approve"
+msgstr "df.approval.committee.approve"
+
+#. module: df_approval_committee
+#: model:ir.ui.menu,name:df_approval_committee.configuration_lateral_menu
+#: model:ir.ui.menu,name:df_approval_committee.menu_approval_committee
+#: model:ir.ui.menu,name:df_approval_committee.menu_approval_committee_acts_act
+msgid "Approval Committee"
+msgstr "Comité de Aprobación"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act:0
+#: field:df.approval.committee.act,description:0
+#: field:df.approval.committee.agreement,description:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_description
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_description
+msgid "Description"
+msgstr "Descripción"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.approve:0
+#: model:ir.ui.menu,name:df_approval_committee.configuration_lateral_menu_approve
+msgid "Approvals"
+msgstr "Aprobadores"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.act,document_pending_state:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_document_pending_state
+msgid "Document Type Pending State"
+msgstr "Estado Pendiente del Tipo de Documento"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.agreement.wizard:0
+msgid "Document Detail"
+msgstr "Detalle del Documento"
+
+#. module: df_approval_committee
+#: sql_constraint:df.approval.committee.act.approve:0
+msgid "The Document type and the User that approve a approval committee act must be unique !"
+msgstr "El Tipo de Documento y el Aprobador del acta deben ser únicos !"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.agreement.approve,is_approvable:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_is_approvable
+msgid "Is approvable"
+msgstr "Es aprobable"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.document,name:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_document_name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.agreement.approve.wizard:0
+#: model:ir.model,name:df_approval_committee.model_df_approval_committee_agreement_approve_wizard
+msgid "Approve Approval Committee Agreement"
+msgstr "Aprobar Acuerdo del Comité de Aprobación"
+
+#. module: df_approval_committee
+#: code:addons/df_approval_committee/df_approval_committee.py:753
+#: view:df.approval.committee.agreement.wizard:0
+#, python-format
+msgid "Approval Committee Agreement"
+msgstr "Acuerdo del Comité de Aprobación"
+
+#. module: df_contract_approval
+#: model:ir.model,name:df_contract_approval.model_df_contract
+msgid "Contract"
+msgstr "Contrato"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.act.approve,act_id:0
+#: field:df.approval.committee.act.approve.wizard,approved_act:0
+#: field:df.approval.committee.act.notify,act_id:0
+#: field:df.approval.committee.agreement,act_id:0
+#: field:df.approval.committee.agreement.approve,act_id:0
+#: view:df.approval.committee.agreement.wizard:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_approve_act_id
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_approve_wizard_approved_act
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_notify_act_id
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_act_id
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_act_id
+msgid "Act"
+msgstr "Acta"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.approve:0
+msgid "Approve"
+msgstr "Aprobar"
+
+#. module: df_contract_approval
+#: view:df.contract:0
+msgid "Acts History"
+msgstr "Histórico de Actas"
+
+#. module: df_approval_committee
+#: view:df.approval.committee.act.approve:0
+msgid "Un approved Acts that are viewed or reviewed"
+msgstr "Actas sin aprobar que han sido revisadas"
+
+#. module: df_approval_committee
+#: sql_constraint:df.approval.committee.approve:0
+#: sql_constraint:df.approval.committee.notify:0
+msgid "The member and the document type must be unique !"
+msgstr "El aprobador y el tipo de documento deben ser únicos !"
+
+#. module: df_approval_committee
+#: model:res.groups,name:df_approval_committee.approval_managers
+msgid "Manager"
+msgstr "Administrador"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.act,year_:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_year_
+msgid "Year"
+msgstr "Año"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.document,date_field:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_document_date_field
+msgid "Document Field Date"
+msgstr "Campo Fecha del Documento"
+
+#. module: df_approval_committee
+#: field:df.approval.committee.act,document_type:0
+#: view:df.approval.committee.act.approve:0
+#: field:df.approval.committee.act.approve,document_type:0
+#: field:df.approval.committee.act.notify,document_type:0
+#: field:df.approval.committee.agreement,document_type:0
+#: field:df.approval.committee.agreement.approve,document_type:0
+#: field:df.approval.committee.agreement.approve,related_document_type:0
+#: field:df.approval.committee.agreement.approve.wizard,related_document_type:0
+#: field:df.approval.committee.approve,document_type:0
+#: field:df.approval.committee.document,document_type:0
+#: field:df.approval.committee.notify,document_type:0
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_approve_document_type
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_document_type
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_act_notify_document_type
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_document_type
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_related_document_type
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_approve_wizard_related_document_type
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_agreement_document_type
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_approve_document_type
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_document_document_type
+#: model:ir.model.fields,field_description:df_approval_committee.field_df_approval_committee_notify_document_type
+msgid "Document Type"
+msgstr "Tipo de Documento"
+

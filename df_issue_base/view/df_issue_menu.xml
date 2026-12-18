@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+   <data>
+     <!-- Issue Support Root -->
+	   
+           <!--Issue Management Group Menu -->
+           		<menuitem name="Issue Management" id="df_issue_group_menu" parent="df_issue.df_issue_top_menu" sequence="1" />
+           		 <!-- Issue Base Menu Item -->
+                <menuitem name="Issue" id="df_issue_base_item_menu" parent="df_issue_group_menu" action="df_action_issue_base_tree" sequence="0" />
+                <menuitem name="Knowledge Base" id="df_issue_base_kb_group_menu" parent="df_issue_group_menu" sequence="3" />
+                <!-- Response Menu Items -->
+                <menuitem name="Response" id="df_issue_response_item_menu" parent="df_issue_base_kb_group_menu" action="df_action_response_tree"  sequence="2"/> 		        
+      <!-- Article Menu Items -->
+     			<menuitem name="Article" id="df_issue_article_item_menu" parent="df_issue_base_kb_group_menu" action="df_action_article_tree" sequence="1" /> 		        
+   </data>
+</openerp>
+    

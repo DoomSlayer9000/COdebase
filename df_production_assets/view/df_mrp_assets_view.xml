@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+		
+		<record id="mrp_routing_workcenter_form_view_assets" model="ir.ui.view">
+            <field name="name">mrp.routing.workcenter.form</field>
+            <field name="model">mrp.routing.workcenter</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="mrp.mrp_routing_workcenter_form_view"/>
+            <field name="arch" type="xml">
+            	<form string="Routing Work Centers" position="replace">
+	                <form string="Routing Work Centers">
+	            		<notebook colspan="4" >
+							<page string="General Information">
+			                    <field colspan="4" name="name" select="1"/>
+			                    <field name="sequence" select="1"/>
+			                    <field name="workcenter_id"/>
+			                    <field name="cycle_nbr"/>
+			                    <field name="hour_nbr" widget="float_time"/>
+			                    <field name="company_id" widget="selection" groups="base.group_multi_company"/>
+			                    <separator colspan="4" string="Description"/>
+			                    <field colspan="4" name="note" nolabel="1"/>
+			                </page>
+			                <page string="Assets">
+			                	<field name="asset_ids" nolabel="1"/>
+			                </page>
+			             </notebook>
+	                </form>
+	            </form>
+            </field>
+        </record>
+
+    </data>
+</openerp>

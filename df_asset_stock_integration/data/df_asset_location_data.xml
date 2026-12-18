@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data noupdate="1">
+        <!-- Location type -->
+        <!--<record id="loc_type_asset" model="df.location.type">-->
+            <!--<field name="name">Account Asset</field>-->
+            <!--<field name="code">asset</field>-->
+        <!--</record>-->
+        <record id="loc_type_asset" model="df.location.type">
+         	<field name="name">Asset</field>
+            <field name="code">asset</field>
+        </record>
+        <!-- End location type -->
+
+        <!--<record id="stock_location_asset" model="stock.location">-->
+            <!--<field name="name">Asset Location</field>-->
+            <!--<field name="usage">asset</field>-->
+            <!--<field name="code">AST</field>-->
+            <!--<field eval="NULL" name="company_id" />-->
+            <!--<field name="location_id" ref="stock.stock_location_locations_virtual"/>-->
+        <!--</record>-->
+
+        <record id="stock_location_asset" model="stock.location">
+            <field name="name">Asset</field>
+            <field name="usage">asset</field>
+            <field name="code">AST</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="location_id"
+            	ref="df_stock.stock_location_00"/>
+        </record>
+
+        <record id="stock_location_asset_area" model="stock.location">
+            <field name="name">Areas</field>
+            <field name="usage">inventory</field>
+            <field name="code">ARE</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="location_id"
+            	ref="stock.stock_location_locations_virtual"/>
+        </record>
+
+        <record id="mov_21" model="df.stock.move.type">
+        	<field name="name">Salida para activos fijos</field>
+        	<field name="title">VALE DE SALIDA</field>
+			<field name="type">out</field>
+			<field eval="True" name="auto_price" />
+	        <field name="invoice_config">not_invoice</field>
+			<field name="sequence_id" ref="df_stock.seq_2"/>
+			<field name="location_id" ref="df_asset_stock_integration.stock_location_asset_area"/>
+        </record>
+
+
+    </data>
+</openerp>

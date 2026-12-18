@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+
+		<record id="menu_purchase_config_purchase_hide" model="ir.ui.menu.hider">
+			<field name="hidden_items"
+				eval="[(6, 0, [ref('df_contract.menu_purchase_config_purchase')])]" />
+
+		</record>
+
+
+		<menuitem id="df_contract.df_contract_purchase_config_item_menu"
+			sequence="10" name="Procurement" parent="purchase.menu_purchase_config_purchase" />
+
+
+
+		<!-- Vista Form -->
+		<record id="purchase_order_view_form" model="ir.ui.view">
+			<field name="name">df_contract_purchases_form</field>
+			<field name="model">purchase.order</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="purchase.purchase_order_form" />
+			<field name="arch" type="xml">
+				<field name="origin" position="after">
+					<field name="contract_id" options='{"nocreate": true}'
+						attrs="{'invisible':[('state','in',['done','draft','pending','refuse','cancel'])]}"
+						context="{'cpurchases': True}"
+						domain="[('state','=','active'),('purchases','=',True),('pricelist_id','=',pricelist_id),('partner_id','=',partner_id),('supplement_amount','!=','reduction')]" 
+						on_change="onchange_contract_id(contract_id, partner_id, pricelist_id)" />
+				</field>
+				<field name="state" position="after">
+					<group attrs="{'invisible': ['|','|',('convert', '!=', False),('contract_id','!=',''),('state','in',['done','draft','pending','refuse','cancel'])]}">
+						<button name="%(action_df_contract_purchases_order2proform)d"
+							type="action" states='approved_request' string="Create Proform"
+							icon="gtk-convert" attrs="{'invisible': ['|','|',('convert', '!=', False),('contract_id','!=',''),('state','in',['done','draft','pending','refuse','cancel'])]}" />
+						<field name="convert" invisible="1" />
+						<field name="contract_state" invisible="1"/>
+					</group>
+				</field>
+
+				<button name="purchase_confirm" position="attributes">
+					<attribute name="attrs">{'invisible': [('state','!=','draft')],'readonly': ['|',('contract_id','=',False),('contract_id','!=',False),('contract_state','!=','active')]}</attribute>					
+					<attribute name="type">object</attribute>
+				</button>
+
+			</field>
+		</record>
+
+		<!-- Vista Form -->
+		<record id="df_purchase_order_contract_view_form" model="ir.ui.view">
+			<field name="name">df_contract_purchases_form1</field>
+			<field name="model">purchase.order</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="df_purchase.purchase_order_line_form_view" />
+			<field name="arch" type="xml">
+				<button name="purchase_confirm" position="before" >
+					<!-- <field name="contract_id" invisible="1"/> -->
+					<field name="convert" invisible="1" />
+					<field name="contract_state" invisible="1"/>
+				</button>
+				<button name="purchase_confirm" position="attributes">
+					<attribute name="attrs">{'invisible': [('state','!=','draft')],'readonly': ['|',('contract_id','=',False),('contract_id','!=',False),('contract_state','!=','active')]}</attribute>
+					<attribute name="type">object</attribute>
+				</button>
+				
+				<button name="purchase_pending" position="before">
+					<field name="ctto_supp_execu" invisible="1"/>
+				</button>
+				<button name="purchase_pending" position="attributes">
+					<attribute name="states"></attribute>
+					<attribute name="attrs">{'invisible': ['|',('state','not in',['draft','refuse']),'&amp;',('ctto_supp_execu','!=',False),('state','in',['draft','refuse'])]}</attribute>
+				</button>
+				
+			</field>
+		</record>
+		
+	<!--	<record id="df_purchase_contract_view_form" model="ir.ui.view">
+			<field name="name">df_contract_purchases_form1</field>
+			<field name="model">df.contract</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="df_contract.view_contract_proform_form" />
+			<field name="arch" type="xml">
+				<page string="Information" position="after">
+					<page string="Purchases"  attrs="{'invisible':['|',('sales','=',True),('state','not in',['active','done'])]}">
+						<field colspan="4" name="purchases_ids" nolabel="1" readonly="1" >
+							<tree colors="grey:state=='cancel';blue:state in ('wait','confirmed');red:state in ('except_invoice','except_picking')" string="Purchase Order">
+			                    <field name="name" string="Reference"/>
+			                    <field name="date_order" />
+			                    <field name="partner_id"/>
+			                    <field name="company_id" groups="base.group_multi_company" widget="selection"/>
+			                    <field name="minimum_planned_date" invisible="context.get('quotation_only', False)"/>
+			                    <field name="origin"/>
+			                    <field name="invoiced_rate" widget="progressbar" invisible="context.get('quotation_only', False)"/>
+			                    <field name="shipped_rate" widget="progressbar" invisible="context.get('quotation_only', False)"/>
+			                    <field name="amount_untaxed" sum="Total Untaxed amount"/>
+			                    <field name="amount_total" sum="Total amount"/>
+			                    <field name="state"/>
+	                		</tree>
+						</field>
+					</page>
+				</page>
+			</field>
+		</record>-->
+		
+		 <!-- Tree de Oferta de compra  -->
+        <record id="df_purchase_offer_tree_inherit" model="ir.ui.view">
+            <field name="name">df.purchase.order.tree</field>
+            <field name="model">purchase.order</field>
+            <field name="type">tree</field>
+            <field name="inherit_id" ref="df_purchase.df_purchase_order_tree_inherits"/>
+            <field name="arch" type="xml">
+				
+				<button name="purchase_cancel" position="after">
+					<field name="convert" invisible="1"/>
+					<field name="state" invisible="1"/>
+					<field name="contract_id" invisible="1"/>
+					<field name="contract_state" invisible="1"/>
+            		<button name="%(action_df_contract_purchases_order2proform)d" type="action" 
+            				attrs="{'invisible': ['|','|',('convert', '!=', False),('contract_id','!=',''),('state','in',['done','draft','pending','refuse','cancel'])]}"
+            		 		string="Create Proform" icon="gtk-convert"/>
+            	</button>
+            	
+            	<button name="purchase_confirm" position="attributes">
+					<attribute name="attrs">{'invisible': ['|','|',('state','!=','draft'),('contract_id','=',False),('contract_id','!=',False),('contract_state','!=','active')]}</attribute>
+					<attribute name="states">replace</attribute>
+					<attribute name="type">object</attribute>
+				</button>
+				
+				<button name="purchase_pending" position="before">
+					<field name="ctto_supp_execu" invisible="1"/>
+				</button>
+				<button name="purchase_pending" position="attributes">
+					<attribute name="states"></attribute>
+					<attribute name="attrs">{'invisible': ['|',('state', 'not in',['draft','refuse']),'&amp;',('ctto_supp_execu','!=',False), ('state', 'in',['draft','refuse'])]}</attribute>
+				</button>
+            					
+			</field>
+		</record>
+		
+		<act_window 
+	         
+	        id="act_df_purchase_contract_opened" 
+	        name="Purchases" 
+	        res_model="purchase.order" 
+	        src_model="df.contract"/>
+		
+	</data>
+</openerp>

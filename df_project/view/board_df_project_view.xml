@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+  <record id="action_view_df_project_issue_tree" model="ir.actions.act_window">
+        <field name="name">My Project Issues</field>
+        <field name="res_model">df.project.issue</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('state','not in',('cancel','done')),('user_id','=',uid)]</field>
+    </record>
+  <record id="action_view_df_project_pending_task_tree" model="ir.actions.act_window">
+        <field name="name">Pending tasks</field>
+        <field name="res_model">project.task</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">['|', ('state','in',('pending',)),('date_end','&lt;', time.strftime('%Y-%m-%d'))]</field>
+    </record>
+    <record id="action_view_df_project_open_task_tree" model="ir.actions.act_window">
+        <field name="name">My Open Tasks</field>
+        <field name="res_model">project.task</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('asigner_id.member_id.user_id', '=', uid),('state','=','open')]</field>
+        <field name="view_id" ref="df_project_task_tree"/>
+    </record>
+   <record id="df_project_board_my_project_issue_form" model="ir.ui.view">
+        <field name="name">df.project.issue.form.inherit</field>
+        <field name="model">board.board</field>
+        <field name="type">form</field>
+        <field name="inherit_id" ref="project_issue.board_my_project_issue_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="/form/board/column/action[@string='My Issues']" position="replace">
+                    <action name="%(action_view_df_project_issue_tree)d" string="My Issues" creatable="true"/>							
+            </xpath>
+			<xpath expr="/form/board/column/action[@string='My Open Tasks']" position="replace" >
+                    <action name="%(action_view_df_project_open_task_tree)d" string="My Open Tasks" creatable="true"/>
+			</xpath>
+			<xpath expr="/form/board/column/action[@string='My Delegated Tasks']" position="replace" >
+                    <action name="%(action_view_df_project_pending_task_tree)d" string="Pending tasks" creatable="true"/>
+			</xpath>                       	
+		
+		
+        </field>
+    </record>
+		
+	</data>
+</openerp>

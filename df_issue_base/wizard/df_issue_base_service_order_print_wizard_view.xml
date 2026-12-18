@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+       <record id="df_issue_base_service_order_print_wizard" model="ir.ui.view">
+            <field name="name">Issue Base Service Order Print</field>
+            <field name="model">df.issue.base.service.order.print.wizard</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Service Order Print"  >
+                    <group col="3" colspan="3">
+                       <group colspan="3" col="3">
+                            <button name="print_blank" string="Print Blank" colspan="1" type="object" icon="STOCK_EDIT" />
+                            <button name="print_filled" string="Print Filled" colspan="1" type="object" icon="STOCK_DND" />
+                            
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+        
+        <record id="df_action_issue_base_service_order_print_wizard" model="ir.actions.act_window">
+            <field name="name">Issue Base Service Order Print</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.issue.base.service.order.print.wizard</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="view_id" ref="df_issue_base_service_order_print_wizard"/>
+        </record>
+	</data>
+</openerp>

@@ -1,0 +1,420 @@
+<openerp>
+	<data noupdate="1">
+		<!-- Documents Type -->
+		
+		<!-- Check -->
+		<record id="check" model="df.finance.document.type">
+            <field name="type">check</field>
+            <field name="life">60</field>
+            <field name="percent_surcharge">2</field>
+        </record>
+        
+        <!-- Transfer -->
+		<record id="transfer" model="df.finance.document.type">
+            <field name="type">transfer</field>
+            <field name="life">0</field>
+            <field name="percent_surcharge">0</field>
+        </record>
+        
+        <!-- Change letter -->
+		<record id="change_letter" model="df.finance.document.type">
+            <field name="type">change_letter</field>
+            <field name="life">0</field>
+            <field name="percent_surcharge">0</field>
+        </record>
+        
+        <!-- Be payment -->
+		<record id="be_payment" model="df.finance.document.type">
+            <field name="type">be_payment</field>
+            <field name="life">0</field>
+            <field name="percent_surcharge">0</field>
+        </record>
+        
+        <!-- ONAT Model -->
+		<record id="onat_model" model="df.finance.document.type">
+            <field name="type">onat_model</field>
+            <field name="life">0</field>
+            <field name="percent_surcharge">0</field>
+        </record>
+        
+        <!-- Liquidity letter -->
+		<record id="liquidity_letter" model="df.finance.document.type">
+            <field name="type">liquidity_letter</field>
+            <field name="life">0</field>
+            <field name="percent_surcharge">0</field>
+        </record>
+        
+        <!-- Credit letter -->
+		<record id="credit_letter" model="df.finance.document.type">
+            <field name="type">credit_letter</field>
+            <field name="life">0</field>
+            <field name="percent_surcharge">0</field>
+        </record>
+        
+        <!-- Surcharge -->
+		<record id="surcharge" model="df.finance.document.type">
+            <field name="type">surcharge</field>
+            <field name="life">0</field>
+            <field name="percent_surcharge">0</field>
+        </record>
+        
+        <!-- Banking Commission -->
+		<record id="banking_commission" model="df.finance.document.type">
+            <field name="type">banking_commission</field>
+            <field name="life">0</field>
+            <field name="percent_surcharge">0</field>
+        </record>
+        
+        <!-- Adjustment -->
+		<record id="adjustment" model="df.finance.document.type">
+            <field name="type">adjustment</field>
+            <field name="life">0</field>
+            <field name="percent_surcharge">0</field>
+        </record>
+        
+        <!-- Automated Payments -->
+		<record id="automated_payments" model="df.finance.document.type">
+            <field name="type">automated_payments</field>
+            <field name="life">0</field>
+            <field name="percent_surcharge">0</field>
+        </record>
+        
+        <!-- Automated Charges -->
+		<record id="automated_charges" model="df.finance.document.type">
+            <field name="type">automated_charges</field>
+            <field name="life">0</field>
+            <field name="percent_surcharge">0</field>
+        </record>
+        
+        <!-- Cash Income Receipt -->
+		<record id="cash_income_receipt" model="df.finance.document.type">
+            <field name="type">cash_income_receipt</field>
+            <field name="life">0</field>
+            <field name="percent_surcharge">0</field>
+        </record>
+        
+        <!-- Check Income Receipt -->
+		<record id="check_income_receipt" model="df.finance.document.type">
+            <field name="type">check_income_receipt</field>
+            <field name="life">0</field>
+            <field name="percent_surcharge">0</field>
+        </record>
+        
+        <!-- Advanced Traveler Payment -->
+		<record id="advanced_traveler_payment" model="df.finance.document.type">
+            <field name="type">advanced_traveler_payment</field>
+            <field name="life">60</field>
+            <field name="percent_surcharge">2</field>
+        </record>
+        
+        <!-- Advanced Petty Payment -->
+		<record id="advanced_petty_payment" model="df.finance.document.type">
+            <field name="type">advanced_petty_payment</field>
+            <field name="life">60</field>
+            <field name="percent_surcharge">2</field>
+        </record>
+        
+        <!-- Petty Payment Vouchers -->
+		<record id="petty_payment_voucher" model="df.finance.document.type">
+            <field name="type">petty_payment_voucher</field>
+            <field name="life">60</field>
+            <field name="percent_surcharge">2</field>
+        </record>
+        
+        <!-- Check Deposit -->
+		<record id="check_deposit" model="df.finance.document.type">
+            <field name="type">check_deposit</field>
+            <field name="life">60</field>
+            <field name="percent_surcharge">2</field>
+        </record>
+        
+        <!-- Cash Deposit -->
+		<record id="cash_deposit" model="df.finance.document.type">
+            <field name="type">cash_deposit</field>
+            <field name="life">60</field>
+            <field name="percent_surcharge">2</field>
+        </record>
+        
+        <!-- Reimbursement -->
+		<record id="reimbursement" model="df.finance.document.type">
+            <field name="type">reimbursement</field>
+            <field name="life">60</field>
+            <field name="percent_surcharge">2</field>
+        </record>
+        
+        <!-- End Documents Type -->
+        
+        <!-- Document Category -->
+        
+        <!-- Operations Check -->
+        <record id="chqop_d" model="df.finance.document.category">
+            <field name="name">Cheque de Operaciones</field>
+            <field name="type_id" ref="check"/>
+            <field name="acronym">CHQOP</field>
+            <field name="nature">debit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        
+        <!-- Operations Transfer -->
+        <record id="transop_d" model="df.finance.document.category">
+            <field name="name">Transferencia de Operaciones</field>
+            <field name="type_id" ref="transfer"/>
+            <field name="acronym">TransferOP</field>
+            <field name="nature">debit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        
+        <!-- Transfer RC -->
+        <record id="transrc_c" model="df.finance.document.category">
+            <field name="name">Transferencias Recibidas</field>
+            <field name="type_id" ref="transfer"/>
+            <field name="acronym">TransferRC</field>
+            <field name="nature">credit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        
+        <!-- Clients Check -->
+        <record id="chqc_c" model="df.finance.document.category">
+            <field name="name">Cheque de Clientes</field>
+            <field name="type_id" ref="check"/>
+            <field name="acronym">CHQC</field>
+            <field name="nature">credit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        
+        <!-- Depósitos de Empresas -->
+        <record id="depemp_c" model="df.finance.document.category">
+            <field name="name">Depósitos de Empresas</field>
+            <field name="type_id" ref="check"/>
+            <field name="acronym">DepEmp</field>
+            <field name="nature">credit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        
+        <!-- Check INV-->       
+        <record id="chqinv_d" model="df.finance.document.category">
+            <field name="name">Cheque de Inversiones</field>
+            <field name="type_id" ref="check"/>
+            <field name="acronym">CHQInv</field>
+            <field name="nature">debit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        
+        <!-- Capacidad Financiera-->       
+        <record id="cf_d" model="df.finance.document.category">
+            <field name="name">Capacidad Financiera</field>
+            <field name="type_id" ref="liquidity_letter"/>
+            <field name="acronym">CF</field>
+            <field name="nature">debit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        
+        <!-- Cartas de Liquidez-->       
+        <record id="cl_d" model="df.finance.document.category">
+            <field name="name">Carta de Liquidez</field>
+            <field name="type_id" ref="liquidity_letter"/>
+            <field name="acronym">CL</field>
+            <field name="nature">debit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        
+        <!-- Crédito por Liquidez-->       
+        <record id="cxl_c" model="df.finance.document.category">
+            <field name="name">Crédito por Liquidez</field>
+            <field name="type_id" ref="liquidity_letter"/>
+            <field name="acronym">CxL</field>
+            <field name="nature">credit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        
+        <!-- CR09 ONAT-->       
+        <record id="cr09_d" model="df.finance.document.category">
+            <field name="name">CR09 ONAT</field>
+            <field name="type_id" ref="onat_model"/>
+            <field name="acronym">CR09</field>
+            <field name="nature">debit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        
+        <!-- Recibo de Ingresos Efectivo-->       
+        <record id="rie_c" model="df.finance.document.category">
+            <field name="name">Recibo de Ingresos Efectivo</field>
+            <field name="type_id" ref="cash_income_receipt"/>
+            <field name="acronym">RIE</field>
+            <field name="nature">credit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        
+        <!-- Recibo de Ingresos Cheques-->       
+        <record id="ric_c" model="df.finance.document.category">
+            <field name="name">Recibo de Ingresos Cheques</field>
+            <field name="type_id" ref="check_income_receipt"/>
+            <field name="acronym">RIC</field>
+            <field name="nature">credit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        
+        <!-- Vales para pagos Menores -->       
+        <record id="vpm_d" model="df.finance.document.category">
+            <field name="name">Vales para pagos Menores</field>
+            <field name="type_id" ref="petty_payment_voucher"/>
+            <field name="acronym">vpm</field>
+            <field name="nature">debit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        
+        <!-- Anticipos para Pagos Menores -->       
+        <record id="apm_d" model="df.finance.document.category">
+            <field name="name">Anticipos para Pagos Menores</field>
+            <field name="type_id" ref="advanced_petty_payment"/>
+            <field name="acronym">APM</field>
+            <field name="nature">debit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        
+        <!-- Anticipos para Gastos de Viajes -->       
+        <record id="agv_d" model="df.finance.document.category">
+            <field name="name">Anticipos para Gastos de Viajes</field>
+            <field name="type_id" ref="advanced_traveler_payment"/>
+            <field name="acronym">AGV</field>
+            <field name="nature">debit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        
+        <!-- Reembolsos -->       
+        <record id="rem_d" model="df.finance.document.category">
+            <field name="name">Reembolso</field>
+            <field name="type_id" ref="reimbursement"/>
+            <field name="acronym">RMBS</field>
+            <field name="nature">credit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        
+        <!-- Deposito de Efectivo-->       
+        <record id="de_c" model="df.finance.document.category">
+            <field name="name">Depósito Efectivo</field>
+            <field name="type_id" ref="cash_deposit"/>
+            <field name="acronym">DEfect</field>
+            <field name="nature">credit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        
+        <!-- Deposito de Cheques-->       
+        <record id="dc_c" model="df.finance.document.category">
+            <field name="name">Depósito Cheques</field>
+            <field name="type_id" ref="check_deposit"/>
+            <field name="acronym">DCheck</field>
+            <field name="nature">credit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        
+        <!-- Fondo Propios Líquidos Credito-->       
+        <record id="fpl_c" model="df.finance.document.category">
+            <field name="name">Fondo Propios Líquidos Crédito</field>
+            <field name="type_id" ref="liquidity_letter"/>
+            <field name="acronym">FPLC</field>
+            <field name="nature">credit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        
+        <!-- Fondo Propios Líquidos Debito-->       
+        <record id="fpl_d" model="df.finance.document.category">
+            <field name="name">Fondo Propios Líquidos Débito</field>
+            <field name="type_id" ref="liquidity_letter"/>
+            <field name="acronym">FPLD</field>
+            <field name="nature">debit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        
+        <!-- Precio de Transferencias-->       
+        <record id="pt_c" model="df.finance.document.category">
+            <field name="name">Precio de Transferencias</field>
+            <field name="type_id" ref="liquidity_letter"/>
+            <field name="acronym">PT</field>
+            <field name="nature">credit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        
+        <!-- Letra de Cambio Crédito-->       
+        <record id="lc_c" model="df.finance.document.category">
+            <field name="name">Letra de Cambio Crédito</field>
+            <field name="type_id" ref="change_letter"/>
+            <field name="acronym">LCC</field>
+            <field name="nature">credit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        
+        <!-- Letra de Cambio Débito-->       
+        <record id="lc_d" model="df.finance.document.category">
+            <field name="name">Letra de Cambio Débito</field>
+            <field name="type_id" ref="change_letter"/>
+            <field name="acronym">LCD</field>
+            <field name="nature">debit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        
+        <!-- Carta de Crédito -->       
+        <record id="cc_d" model="df.finance.document.category">
+            <field name="name">Carta de Crédito</field>
+            <field name="type_id" ref="credit_letter"/>
+            <field name="acronym">CC</field>
+            <field name="nature">debit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        
+        <!-- Débitos Bancarios-->       
+        <record id="dbanc_d" model="df.finance.document.category">
+            <field name="name">Débitos Bancarios</field>
+            <field name="type_id" ref="automated_charges"/>
+            <field name="acronym">DBanc</field>
+            <field name="nature">debit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        
+        <!-- Créditos Bancarios-->       
+        <record id="cbanc_c" model="df.finance.document.category">
+            <field name="name">Créditos Bancarios</field>
+            <field name="type_id" ref="automated_payments"/>
+            <field name="acronym">CBanc</field>
+            <field name="nature">credit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        
+        <!-- Transferencia Banca Remota       
+        <record id="transferbr_c" model="df.finance.document.category">
+            <field name="name">Transferencia Banca Remota</field>
+            <field name="type_id" ref="automated_payments"/>
+            <field name="acronym">TransFerBR</field>
+            <field name="nature">credit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>-->
+        
+        <!-- Comisión Bancaria-->       
+        <record id="cmbanc_d" model="df.finance.document.category">
+            <field name="name">Comisión Bancaria</field>
+            <field name="type_id" ref="banking_commission"/>
+            <field name="acronym">CMBanc</field>
+            <field name="nature">debit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        
+        <!-- Recargos Financieros-->       
+        <record id="recargo_d" model="df.finance.document.category">
+            <field name="name">Recargos Financieros</field>
+            <field name="type_id" ref="surcharge"/>
+            <field name="acronym">Recargo</field>
+            <field name="nature">debit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        
+        <!-- Orden de Cobro Automática-->       
+        <record id="oca_d" model="df.finance.document.category">
+            <field name="name">Orden de Cobro Automática</field>
+            <field name="type_id" ref="automated_charges"/>
+            <field name="acronym">OCA</field>
+            <field name="nature">debit</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        <!-- End Document Category-->
+	</data>
+</openerp>

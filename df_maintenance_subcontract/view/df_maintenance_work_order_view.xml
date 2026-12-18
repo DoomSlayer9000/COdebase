@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+       <!-- 
+       ======================== 
+        Maintenance Work Order 
+       ======================== 
+       -->
+        <record id="view_maintenance_subcontract_work_order_form_view" model="ir.ui.view">
+            <field name="name">maintenance.subcontract.work.order.form</field>
+            <field name="model">df.maintenance.work.order</field>
+            <field name="inherit_id" ref="df_maintenance.df_maintenance_work_order_form_view" />
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+	           <xpath expr="//field[@name='downtime']" position="after" >	           	
+	               <field name="type_operation"/>
+	           </xpath>	            
+            	<xpath expr="//notebook/page[@string='Labor']" position="after">
+            		<page string="Subcontracts"  attrs="{'invisible':[('type_operation','=', 'internal')]}">            			
+            			<group col="4" colspan="4">
+            				<group colspan="2" col="2">  
+            					<separator colspan="2" string="Supplier"/>          				 
+		            				 <field name="partner_id" select="1"
+		                                on_change="onchange_partner_id(partner_id)"
+		                                /> 
+		            				 <field name='partner_address_id' select="1"  on_change="onchange_partner_address_id(partner_address_id, email_from)"/>
+		            				 <field name="email_from" widget="email" />
+		            				 <field name="phone" attrs="{'editable': False}"/>
+		            				 <field name="work_order_evaluate_only_one" invisible="1"/>
+		            				 <group colspan="6" col="6">
+										<group col="2" colspan="5"/>
+											<group col="2" colspan="1"> 
+												<button name="eval_partner" icon="gtk-media-play" colspan="1" string="Evaluate Partner" 						    		
+						    						context="{'partner_id':partner_id,'work_order_id':id}" type="object"
+						    						attrs="{'invisible':[('work_order_evaluate_only_one','=',True)],'readonly':[('partner_id','=','')]}"/>	
+									    	</group>							    	
+						   				</group>			            				             				 		            				 		            				 		            															            				 
+							</group>							  
+							<group colspan="2" col="2">
+								<separator colspan="2" string="Contract"/>
+								<field name="number"/>
+								<field name="filing_date"/>								
+								<field name="current_date"/>								
+								<field name="state_contract"/>
+								<group colspan="6" col="6">
+									<group col="2" colspan="5"/>
+										<group col="2" colspan="1"> 
+											<button name="contract_partner" icon="gtk-media-play" colspan="1" string="Contract Partner" 						    		
+									    		 type="object"/>
+								    	</group>							    	
+						   		</group>																						    	
+							</group>
+								
+						</group>
+						<separator colspan="2" string="Supplier Evaluations"/>
+						<!---<group col="6" colspan="6">
+        			    	<group col="2" colspan="1"> 
+						    	<button name="eval_partner" icon="gtk-media-play" colspan="1" string="Evaluate Partner" 						    		
+						    		 type="object"/>						    	
+							</group>
+							<group col="2" colspan="5"/>
+						</group>     !-->
+						<field name="evaluation_supplier_ids" colspan="4" nolabel="1">							
+						</field>						    			              	    							                   		                		            	    							
+					</page>
+				</xpath>	
+            </field>
+        </record>
+			<!-- tree work_order -->
+		 <record id="view_maintenance_subcontract_work_order_tree_view" model="ir.ui.view">
+            <field name="name">df.maintenance.work.order.list</field>
+            <field name="model">df.maintenance.work.order</field>
+            <field name="inherit_id" ref="df_maintenance.df_maintenance_work_order_tree_view" />
+            <field name="type">tree</field>
+            <field name="priority" eval="5" />
+            <field name="arch" type="xml">
+             <xpath expr="//field[@name='local_id']" position="after" >	           	
+	               <field name="type_operation"/>
+	         </xpath>                 
+            </field>
+        </record>
+    </data>
+</openerp>

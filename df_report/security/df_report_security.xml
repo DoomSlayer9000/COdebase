@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<openerp>
+<data>
+
+	<!--<record model="ir.module.category" id="module_category_df_report">
+        <field name="name">DesoftERP - Reportes</field>      
+        <field name="sequence">26</field>
+    </record>-->
+
+    <record model="res.groups" id="group_report_designer">
+        <field name="name">Report Designers</field>
+        <field name="category_id" ref="df_report_base.module_category_df_report_base"/>
+    </record>
+    
+    <record model="res.groups" id="group_report_designer_trusted">
+        <field name="name">Report Designers Trusted</field>
+        <field name="category_id" ref="df_report_base.module_category_df_report_base"/>
+    </record>
+    
+
+</data>
+</openerp>
+

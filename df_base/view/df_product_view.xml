@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<!-- ========================= product - product ========================= -->
+				
+		<record id="product_search_form_inherit_view" model="ir.ui.view">
+			<field name="name">Products</field>
+            <field name="model">product.product</field>
+			<field name="inherit_id" ref="product.product_search_form_view" />
+			<field name="type">search</field>
+			<field name="arch" type="xml"> 
+				<filter string="Category" position="replace">
+				    	<filter string='Category' icon="terp-stock_symbol-selection" domain="[]" 
+				    		context="{'group_by' : 'categ_id'}" groups="base.group_extended"
+				    		help="Filter category" />
+	                </filter>
+	                <filter string="Default UOM" position="replace">
+				    	<filter string='Default UOM' icon="terp-mrp" domain="[]" 
+				    		context="{'group_by' : 'uom_id'}" help="Filter default UOM" />
+	                </filter>                
+	                <filter string="Type" position="replace">
+				    	<filter string='Type' icon="terp-stock_symbol-selection" domain="[]" 
+				    		context="{'group_by' : 'type'}" help="Filter type" />
+	                </filter>          
+			</field>
+		</record>
+		
+		<record model="ir.ui.view" id="df_product_kanban_view">
+            <field name="name">Product Kanban</field>
+            <field name="model">product.product</field>
+			<field name="type">kanban</field>
+			<field name="inherit_id" ref="product.product_kanban_view" />
+			<field name="arch" type="xml">
+				<xpath expr="//kanban" position="attributes">
+					<attribute name="string">Product Kanban</attribute>
+				</xpath>
+			</field>
+		</record>		
+						        		
+		<!-- ========================= product - category ========================= -->
+		
+		<record id="product_category_search_inherit_view" model="ir.ui.view">
+			<field name="name">Product Categories</field>
+			<field name="model">product.category</field>
+			<field name="inherit_id" ref="product.product_category_search_view" />
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Product Categories" position="replace">
+                    <search string="Product Categories" position="replace">
+	                    <field name="name"/>
+	                    <field name="parent_id"/>
+                	</search>
+                </search>
+			</field>
+		</record>
+		
+		<record id="product_category_form_inherit_view" model="ir.ui.view">
+            <field name="name">Product Category</field>
+            <field name="model">product.category</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="product.product_category_form_view" />
+            <field name="arch" type="xml">
+            	<form string="Product Categories" position="attributes">
+	                <attribute name='string'>Product Category</attribute>
+                </form>
+                <field name="parent_id" position="replace">
+                	<field name="parent_id" domain="[('id','!=',id)]"/>
+                </field>
+            </field>
+        </record>                
+		
+	</data>
+</openerp>

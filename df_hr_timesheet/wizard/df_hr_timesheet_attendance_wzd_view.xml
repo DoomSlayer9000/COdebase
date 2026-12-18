@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+   <data>       
+       
+        <!-- 
+   		=====================
+   		Attendance Card
+   		=====================
+   		-->
+     	
+     	<record id="df_hr_timesheet_attendance_card_wzd_view_form" model="ir.ui.view">
+            <field name="name">df.hr.timesheet.attendance.card.wzd.form</field>
+            <field name="model">df.hr.timesheet.attendance.card.wzd</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Attendance Card">
+                    <group colspan="4" col="12">
+                        <field name="use_watch" invisible="1"/>
+                        <field name="use_id_card" invisible="1"/>
+                        <field name="edit" invisible="1"/>
+                      	<field name="employee_code" on_change="onchange_code(employee_code,employee_id,context)" attrs="{'readonly':[('edit','=',False)]}"/> 
+                    	<field name="employee_otherid" on_change="onchange_otherid(employee_otherid,context)" attrs="{'invisible':[('use_id_card','=',False)]}"/> 
+                      	<newline/>
+                      	<field name="employee_id" colspan="4" options='{"nocreate":true}' domain="['|',('active','=',True),('active','=',False)]" context="{'all':True}" on_change="onchange_employee(employee_id,month,year,context)"/>
+                        <field name="department_id" readonly="1" colspan="4"/> 
+                        <newline/>   
+                    	<field name="month" on_change="onchange_month_year(employee_id,month,year,context)"/>   
+                    	<field name="year" on_change="onchange_month_year(employee_id,month,year,context)"/>
+             			<button type="action" name="%(df_hr_timesheet_incidence_for_all_action)d" string="Register Grouping Incidence" help="Register incidence to a group of employees"
+								icon="gtk-paste-v" groups="base.group_hr_manager,base.group_hr_user" colspan="2"
+								context="{'emp_id':employee_id,'month':month,'year':year,'dep_id':department_id,'code':employee_code,'other_id':employee_otherid}"/>
+			            <button type="action" name="%(df_hr_timesheet_incidence_for_all_remove_action)d" string="Remove Grouping Incidence" help="Remove incidence to a group of employees"
+								icon="gtk-missing-image" groups="base.group_hr_manager,base.group_hr_user" colspan="2"
+								context="{'emp_id':employee_id,'month':month,'year':year,'dep_id':department_id,'code':employee_code,'other_id':employee_otherid}"/>
+			        	<separator colspan="12" string="Attendances"/>
+                    	<field name="attendance_ids" attrs="{'readonly':[('edit','=',False)]}" context="{'use_watch':use_watch,'emp_id':employee_id,'month':month,'year':year}"  nolabel="1" colspan="12" domain="[('date_month','=',month),('date_year','=',year)]">
+                    	   <tree colors = "red: franc == True ; green: (attendance_id != False) and (has_incidences == False); blue: has_incidences == True;" string="" editable="bottom" options='{"deletable":false,"addable":null, "modifiers": {"isClarkGable": [["account_id", "!=", null]]}}'>
+                    	        <field name="has_incidences" invisible="1"/>
+                    	        <field name="franc" invisible="1"/>
+				                <field name="employee_id" invisible="1" options='{"nocreate": true}'/>
+				                <field name="contract_id" invisible="1"/>
+				                <field name="state" invisible="1"/>
+				                <field name="nocturnal_pay" invisible="1"/>
+				                <field name="shift_id" invisible="1"/>
+				                <field name="attendance_id" invisible="1"/>
+				                <field name="date_info" readonly="1"/>
+				                <field name="date" readonly="1"/>
+				                <field name="account_id" readonly="1"/> <!-- on_change="onchange_value(attendance_id,account_id,context)" attrs="{'readonly':[('account_id','=',False)]}" -->
+				                <field name="shift_name" readonly="1"/>
+				                <button name="show_shift_change" string="Shift Change" type="object" icon="STOCK_SAVE" context="{'date':date,'attendance_id':attendance_id,'emp_id':employee_id,'month':month,'year':year}" attrs="{'invisible':['|',('state','=','cancel'),('shift_id','=',False)]}" groups="base.group_hr_manager,base.group_hr_user"/>
+				                <field name="in_time" widget="float_time" readonly="1" invisible="1"/>
+				                <field name="out_time" widget="float_time" readonly="1" invisible="1"/>
+				                <field name="shift_work_time" widget="float_time" readonly="1"/>
+				                <field name="in_mark" invisible="not context.get('use_watch',True)" readonly="1"/>
+				                <field name="out_mark" invisible="not context.get('use_watch',True)" readonly="1"/>
+				                <field name="incidences" readonly="1"/>
+				                <button name="show_incidences" string="View Incidences" type="object" icon="STOCK_FIND_AND_REPLACE" attrs="{'invisible':['|','|',('state','=','cancel'),('incidences','=',False),('shift_id','=',False)]}" context="{'date':date}" groups="base.group_hr_manager,base.group_hr_user"/>
+				                <button name="add_incidences" string="Add Incidence" type="object" icon="STOCK_EDIT" context="{'date':date,'attendance_id':attendance_id,'shift_work_time':shift_work_time}" attrs="{'invisible':['|','|',('state','=','cancel'),('franc','=',True),('shift_id','=',False)]}" groups="base.group_hr_manager,base.group_hr_user"/>
+				                <field name="worked_time" widget="float_time" readonly="1"/> 
+				                <field name="extra_hour_id" invisible="1"/>
+				                <field name="extra_hour" widget="float_time" invisible="not context.get('pay_extra_hours',True)" readonly="1"/>
+				                <button name="delete_extra_hours" string="Delete extra hours"  confirm="This action will delete the extra hours. Do you want to proceed?" type="object" icon="STOCK_CLOSE" context="{'date':date,'attendance_id':attendance_id,'extra_hour_id':extra_hour_id}" invisible="not context.get('pay_extra_hours',True)" attrs="{'invisible':['|','|','|','|',('state','=','cancel'),('shift_id','=',False),('extra_hour_id','=',False),('franc','=',True),('date','&gt;',__import__('time').strftime('%%Y-%%m-%%d'))]}" groups="base.group_hr_manager,base.group_hr_user"/>
+				                <button name="edit_extra_hours" string="Edit extra hours" type="object" icon="STOCK_FIND_AND_REPLACE" context="{'date':date,'attendance_id':attendance_id,'extra_hour_id':extra_hour_id}" invisible="not context.get('pay_extra_hours',True)" attrs="{'invisible':['|','|','|','|',('state','=','cancel'),('shift_id','=',False),('extra_hour_id','=',False),('franc','=',True),('date','&gt;=',__import__('time').strftime('%%Y-%%m-%%d'))]}" groups="base.group_hr_manager,base.group_hr_user"/>
+				                <button name="add_extra_hours" string="Add extra hours" type="object" icon="STOCK_EDIT" context="{'date':date,'attendance_id':attendance_id,'extra_hour_id':extra_hour_id}" invisible="not context.get('pay_extra_hours',True)" attrs="{'invisible':['|','|','|','|',('state','=','cancel'),('shift_id','=',False),('extra_hour_id','!=',False),('franc','=',True),('date','&gt;=',__import__('time').strftime('%%Y-%%m-%%d'))]}" groups="base.group_hr_manager,base.group_hr_user"/>
+				                <field name="nocturnal_report" widget="float_time" invisible="not context.get('pay_nocturnity',True)" readonly="1"/>
+				                <button name="show_nocturnal_reports" string="View nocturnality reports" type="object" icon="STOCK_FIND"  groups="base.group_hr_manager,base.group_hr_user" context="{'date':date,'attendance_id':attendance_id}" invisible="not context.get('pay_nocturnity',True)" attrs="{'invisible':['|','|','|',('state','=','cancel'),('shift_id','=',False),('franc','=',True),('nocturnal_report','=',0.0)]}" /> <!-- attrs="{'invisible':['|','|',('franc','=',True),('nocturnal_report','=',0.0),('date','&gt;',__import__('time').strftime('%%Y-%%m-%%d'))]}"  -->
+				                <button name="add_nocturnal_reports" string="Add nocturnality report" type="object" icon="STOCK_EDIT"   groups="base.group_hr_manager,base.group_hr_user" context="{'date':date,'attendance_id':attendance_id}" invisible="not context.get('pay_nocturnity',True)"  attrs="{'invisible':['|','|','|',('state','=','cancel'),('shift_id','=',False),('franc','=',True),('nocturnal_pay','!=',True)]}"/>	<!-- attrs="{'invisible':['|','|',('franc','=',True),('nocturnal_pay','!=',True),('date','&gt;=',__import__('time').strftime('%%Y-%%m-%%d'))]}" -->			                 
+	                       </tree>	   
+				           <form string="Attendance">    
+				        		<field name="shift_name" />
+				                <field name="date_info" />
+				                <field name="date" />
+				                <field name="account_id"/>
+				                <field name="in_time" widget="float_time" />
+				                <field name="out_time" widget="float_time" />
+				                <field name="shift_work_time" widget="float_time" />
+				                <field name="in_mark" invisible="not context.get('use_watch',True)" />
+				                <field name="out_mark" invisible="not context.get('use_watch',True)" />
+				              	<field name="incidences"/>				                
+				                <field name="worked_time" widget="float_time"/> 
+				               	<field name="extra_hour" widget="float_time" invisible="not context.get('pay_extra_hours',True)"/>
+				                <field name="nocturnal_report" widget="float_time" invisible="not context.get('pay_nocturnity',True)"/>
+				           </form>	                  
+                    	</field>
+                    </group>
+                </form>
+            </field>
+     	</record>
+        
+     	<record id="df_hr_timesheet_attendance_card_wzd_action" model="ir.actions.act_window">
+            <field name="name">Attendance Card</field>
+            <field name="res_model">df.hr.timesheet.attendance.card.wzd</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="view_id" ref="df_hr_timesheet_attendance_card_wzd_view_form"/>                              
+     	</record>  
+     	
+     	<menuitem action="df_hr_timesheet_attendance_card_wzd_action" id="df_hr_timesheet_attendance_card_wzd_item_menu" 
+                  parent="df_hr_timesheet_top_menu" sequence="3"  groups="base.group_user,df_hr_base.group_hr_my_user"/>
+        
+   </data>
+</openerp> 

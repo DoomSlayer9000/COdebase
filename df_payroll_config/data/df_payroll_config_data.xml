@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data noupdate="1">
+    
+    	<!-- Deleting Salary Rules previously created in hr_payroll>
+        <delete model="hr.salary.rule" search="[('name','=','Basic')]"/>
+        <delete model="hr.salary.rule" search="[('name','=','Gross')]"/>
+        <delete model="hr.salary.rule" search="[('name','=','Net')]"/-->
+        
+        <delete model="ir.ui.menu" search="[('name','=','Contribution Registers'),('parent_id','=','Payroll')]"/>
+        
+        <!-- Deleting Salary Structures previously created in hr_payroll -->
+        <delete model="hr.payroll.structure" search="[('name','=','Base for new structures')]"/>
+        
+        <record id="hr_payroll.BASIC" model="hr.salary.rule.category">
+            <field name="name">BÁSICO</field>
+    	</record> 
+    	
+    	<record id="hr_payroll.ALW" model="hr.salary.rule.category">
+            <field name="name">SUBSIDIO</field>
+        </record>
+
+        <record id="hr_payroll.GROSS" model="hr.salary.rule.category">
+            <field name="name">BRUTO</field>
+        </record>
+
+        <record id="hr_payroll.DED" model="hr.salary.rule.category">
+            <field name="name">DEDUCCIÓN</field>
+        </record>
+
+        <record id="hr_payroll.NET" model="hr.salary.rule.category">
+            <field name="name">NETO</field>
+        </record>
+
+        <record id="hr_payroll.COMP" model="hr.salary.rule.category">
+            <field name="name">CONTRIBUCIÓN</field>
+        </record>
+    	
+		<!-- CATEGORIAS SALARIALES NUEVAS-->
+		<record id="hr_rule_category_FIJOS" model="hr.salary.rule.category">
+            <field name="name">VALORES FIJOS</field>
+            <field name="code">FIJOS</field>
+        </record>
+    </data>
+</openerp>

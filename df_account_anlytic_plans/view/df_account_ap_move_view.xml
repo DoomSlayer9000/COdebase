@@ -1,0 +1,23 @@
+<openerp>
+    <data>
+	
+	<!--
+    ================================
+    Account Move Line Redefitinition
+    ================================
+    -->
+        <record id="df_view_ap_move_line_tree_inherit" model="ir.ui.view">
+            <field name="name">df.account.app.move.line.tree</field>
+            <field name="model">account.move.line</field>
+            <field name="type">tree</field>
+            <field name="inherit_id" ref="df_account.df_view_move_line_tree_inherit" />
+            <field name="arch" type="xml">
+		<field name="analytic_account_id" position="replace">
+		    <field name="analytics_id" position="after">
+			    <field name="indicator_id"/>
+		    </field>
+		</field>
+	    </field>
+        </record>
+   </data>
+</openerp>

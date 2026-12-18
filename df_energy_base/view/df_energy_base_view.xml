@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>      
+		
+    <!-- Objeto de activities company -->
+	<record model="ir.ui.view" id="df_energy_activities_company_form_view">
+    <field name="name">df.energy.activities.company.form</field>
+    <field name="model">df.energy.activities.company</field>
+    <field name="type">form</field>
+    <field name="arch" type="xml">
+        <form string="Activity">
+            <field name="name" /> 
+            <field name="um" />           
+            <field name="activity_type" />
+            <field name="active" />                                                    
+        </form>
+    </field>
+    </record>
+    
+    <record model="ir.ui.view" id="df_energy_activities_company_tree_view">
+        <field name="name">df.energy.activities.company.tree</field>
+        <field name="model">df.energy.activities.company</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Activities">
+                <field name="name" />
+                <field name="um" />           
+            	<field name="activity_type" />                                                         
+            </tree>
+        </field>
+    </record>
+    
+    <record id="df_energy_activities_company_search_view" model="ir.ui.view">
+            <field name="name">df.energy.activities.company.search</field>
+            <field name="model">df.energy.activities.company</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Search Activities">
+                    <separator orientation="vertical"/>
+                    <field name="name" />
+                    <field name="um" />
+                    <field name="activity_type" />
+                   
+                    <newline/>                         
+                    <group expand="0" string="Group By...">
+                        
+                       <filter string="U. Measure" icon="terp-tools"
+                            domain="[]" help="Units of Measure"
+                            context="{'group_by':'um'}" />
+                   
+                   	   <separator orientation="vertical"/>
+                    
+                    	<filter string="Activity type" icon="terp-tools"
+                            domain="[]" help="Activity type"
+                            context="{'group_by':'activity_type'}" />
+                   
+                    
+                   </group>
+                </search>
+            </field>
+        </record>
+    
+    <record model="ir.actions.act_window" id="df_action_energy_activities_company_form">
+        <field name="res_model">df.energy.activities.company</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!-- Fin objeto de activities company -->
+    
+    <!-- Objeto de type -->
+		<record model="ir.ui.view" id="df_energy_type_form_view">
+        <field name="name">df.energy.type.form</field>
+        <field name="model">df.energy.type</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Type energy source">
+                <field name="name" />
+                <field name="uom_id" />
+                <field name="row" options='{"regex": "^(\\d){0,10}$"}'/> 
+                <field name="generic_id" />              
+            </form>
+        </field>
+    	</record>
+    	    	
+    	<record model="ir.ui.view" id="df_energy_type_tree_view">
+        <field name="name">df.energy.type.tree</field>
+        <field name="model">df.energy.type</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Type energy sources">
+                <field name="name" />
+                <field name="uom_id" />
+                <field name="row" /> 
+                <field name="generic_id" />                                                         
+            </tree>
+        </field>
+    </record>
+    
+    <record id="df_energy_type_search_view" model="ir.ui.view">
+        <field name="name">df.energy.type.search</field>
+        <field name="model">df.energy.type</field>
+        <field name="type">search</field>
+        <field name="arch" type="xml">
+            <search string="Search Type">
+                <separator orientation="vertical"/>
+                <field name="name" />
+                <field name="uom_id" />
+                <field name="row" />
+                <field name="generic_id" />
+               
+                <newline/>                         
+                <group expand="0" string="Group By...">
+                    
+                   <filter string="U. Measure" icon="terp-tools"
+                        domain="[]" help="Units of Measure"
+                        context="{'group_by':'uom_id'}" />
+               
+               	   <separator orientation="vertical"/>
+                
+                	<filter string="Generic" icon="terp-tools"
+                        domain="[]" help="Generic energy source"
+                        context="{'group_by':'generic_id'}" />
+                
+               </group>
+            </search>
+        </field>
+    </record>
+            
+    <record model="ir.actions.act_window" id="df_action_energy_type_form">
+        <field name="res_model">df.energy.type</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!-- Fin objeto de type -->
+    
+    <!-- Objeto de generic -->
+		<record model="ir.ui.view" id="df_energy_generic_form_view">
+        <field name="name">df.energy.generic.form</field>
+        <field name="model">df.energy.generic</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Generic energy source">
+                <field name="name" select="1"/>
+                <field name="conversion_factor" select="2" options='{"regex": "^(\\d){0,10}$"}'/>
+                <field name="liters_tons" select="2" options='{"regex": "^(\\d){0,10}$"}'/> 
+                <field name="caloric_value" select="2" options='{"regex": "^(\\d){0,10}$"}'/>              
+            </form>
+        </field>
+    </record>
+    
+    <record model="ir.ui.view" id="df_energy_generic_tree_view">
+        <field name="name">df.energy.generic.tree</field>
+        <field name="model">df.energy.generic</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Generic energy sources">
+                <field name="name" select="1"/>
+                <field name="conversion_factor" select="2"/>
+                <field name="liters_tons" select="2"/> 
+                <field name="caloric_value" select="2"/>                                                        
+            </tree>
+        </field>
+    </record>
+    
+    <record id="df_energy_generic_energy_source_search_view" model="ir.ui.view">
+        <field name="name">df.energy.generic.search</field>
+        <field name="model">df.energy.generic</field>
+        <field name="type">search</field>
+        <field name="arch" type="xml">
+            <search string="Search Generic">
+                <separator orientation="vertical"/>
+                <field name="name" />
+                
+            </search>
+        </field>
+    </record>
+    
+    <record model="ir.actions.act_window" id="df_action_energy_generic_form">
+        <field name="res_model">df.energy.generic</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!-- Fin objeto de generic -->
+	
+	<!-- Objeto de energy source -->
+		<record model="ir.ui.view" id="df_energy_source_form_view">
+        <field name="name">df.energy.source.form</field>
+        <field name="model">df.energy.source</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Energy Source">
+                <field name="code" options='{"regex": "^(\\d){0,10}$"}'/>
+                <field name="name" />
+                <field name="price" attrs="{'readonly':[('visibility','=',False)]}"/>
+                <field name="currency_id" />
+                <field name="uom_id" />
+                <field name="type_id" />
+                <field name="indicator_id" />  
+                <field name="active" />
+                <field name="visibility"  invisible="1" nolabel="1"/>                 
+            </form>
+        </field>
+    </record>
+    
+    <record model="ir.ui.view" id="df_energy_source_tree_view">
+        <field name="name">df.energy.source.tree</field>
+        <field name="model">df.energy.source</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Energy Sources">
+                <field name="code" />
+                <field name="name" />
+                <field name="price" />
+                <field name="currency_id" />
+                <field name="uom_id" />
+                <field name="type_id" />
+                <field name="indicator_id" />  
+                <field name="active"/>                                          
+            </tree>
+        </field>
+    </record>
+    
+    <record id="df_energy_source_search_view" model="ir.ui.view">
+        <field name="name">df.energy.source.search</field>
+        <field name="model">df.energy.source</field>
+        <field name="type">search</field>
+        <field name="arch" type="xml">
+            <search string="Search Energy source">
+                <separator orientation="vertical"/>
+                <field name="code" />
+                <field name="name" />
+                <field name="currency_id" />
+                <field name="uom_id" />
+                <field name="type_id" />
+                
+                <newline/>                         
+                <group expand="0" string="Group By...">
+                    
+                   <filter string="Currency" icon="terp-tools"
+                        domain="[]" help="Currency"
+                        context="{'group_by':'currency_id'}" />
+               
+               	   <separator orientation="vertical"/>
+                
+                	<filter string="U. Measure" icon="terp-tools"
+                        domain="[]" help="Units of Measure"
+                        context="{'group_by':'uom_id'}" />
+                        
+                   <separator orientation="vertical"/>
+                
+                	<filter string="Type energy source" icon="terp-tools"
+                        domain="[]" help="Type energy source"
+                        context="{'group_by':'type_id'}" />
+                
+               </group>
+            </search>
+        </field>
+    </record>
+    
+    <record model="ir.actions.act_window" id="df_action_energy_source_form">
+        <field name="res_model">df.energy.source</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!-- Fin objeto de energy source -->
+	 	
+  </data>
+</openerp> 

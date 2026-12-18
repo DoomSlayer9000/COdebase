@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp><!-- 28 noviembre 4:45pm -->
+	<data>
+	<!-- Surchage Document Search  26 - 11 2012  10:00 am-->
+    	<record id="df_surcharge_filter" model="ir.ui.view">
+	        <field name="name">surchage.document.search</field>
+	        <field name="model">df.finance.document</field>
+	        <field name="type">search</field>
+	        <field name="arch" type="xml">
+	            <search string="Surchage document Search">
+		            <group>
+						<field name="company_id" widget="selection" groups="base.group_multi_company"/>
+						<field name="company_bank_account_id" widget="selection"/>
+						<field name="type_id" widget="selection"/>
+						<field name="code" />
+						<field name="lot" />
+						<field name="partner_id" widget="selection"/>
+						<field name="emission_date" />
+					</group>
+					<newline/>
+					<group>
+						<field name="amount" />
+						<field name="state" />
+						<field name="due_date" />
+					</group>
+	            </search>
+	        </field>
+	    </record>
+    	 <!-- End Surchage Document Search -->
+    
+   	    <!-- Surchage Document Tree -->
+        <record id="df_surcharge_document_tree_view" model="ir.ui.view">
+            <field name="name">surchage.document.tree</field>
+            <field name="model">df.finance.document</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Surcharge document" options='{"deletable": false, "addable": null, "isClarkGable": false, "editable": false, "nocreate": true}'>
+                  <field name="company_id" groups="base.group_multi_company"/>
+                  <field name="company_bank_account_id" />
+                  <field name="acronym"/>
+                  <field name="code"  />
+                  <field name="lot" />
+                  <field name="partner_id" />
+                  <field name="emission_date"  />
+                  <field name="percent_surcharge"/>  
+                  <field name="amount" sum="Total"/>
+                </tree>
+            </field>
+        </record>
+        <!-- End Surchage Document Tree -->
+               
+       <!-- Surchage document Form -->
+        <record id="df_surcharge_document_form_view" model="ir.ui.view">
+            <field name="name">surchage.document.form</field>
+            <field name="model">df.finance.document</field>
+            <field name="type">form</field>
+            <field eval="1" name="priority"/>
+            <field name="arch" type="xml">
+                <form string="Surcharge Document">
+                	<separator orientation="horizontal" string="General information" colspan="6" />
+	                	<group colspan="4" col="8">
+	                		<field name="company_id" on_change="onchange_company_data(company_id,company_bank_account_id,context)" groups="base.group_multi_company"/>
+	                		<field name="company_bank_account_id" on_change="onchange_company_data(company_id,company_bank_account_id,context)" required="context.get('cbaid_r',False)" options='{"nocreate": true}'/>
+	                		<field name="type_id" domain="[('type','=',context.get('type',' ')), ('nature','=',context.get('nature',' '))]" context="{'type':context.get('type',' '), 'nature':context.get('nature',' '), 'action_invisible':True}" on_change="onchange_code(type_id,context)" />
+                			<field name="code"/>
+                			<field name="emission_date" readonly="context.get('date_ec',False)"/>
+                			<field name="lot"/>
+	                	</group>
+                	<separator orientation="horizontal" name="information" string="Partner information" colspan="6"/>
+                	<group colspan="4" col="4">
+                		<field string="Name" name="partner_id" colspan="1" on_change="onchange_partner_data(partner_id,company_id,partner_bank_account_id,context)" required="False" />
+						<field name="partner_bank_account_id" on_change="onchange_partner_data(partner_id,company_id,partner_bank_account_id,context)" invisible="context.get('pbaid_i',False)" required="context.get('pad_r',False)" options='{"nocreate": true}'/>
+						<field name="parent_id" invisible="1"/>
+						<label string="" colspan="4"/>
+                	</group>
+                	<separator orientation="horizontal" string="Amount" colspan="6" />
+                	<group colspan="4" col="6">
+                		<field name="amount"/>
+                       	<field name="analytic_id"/>
+                       	<field name="percent_surcharge"/>
+                	</group>
+                       <notebook colspan="4">
+                      		<page string="Detail Lines">
+			                     <field name="line_ids"  widget="one2many"  readonly="1" on_change="onchange_test_amount(line_ids,context)" mode="tree,form" nolabel="1"  colspan="4" context="{'type_id':context.get('type',' '),'nature':context.get('nature',' ')}">
+			                     	<tree string="Detail Lines">
+	                                    <field name="indicator_id"/>
+	                                    <field name="analytic_id" />
+	                                    <field name="amount"/>
+	                                     <field name="concept_id"/>
+	                                     <field name="note"/>
+	                                    <button name="show_update_detail_line_wizard" string="Edit" icon="gtk-edit" type="object" />
+	                                </tree>
+							     </field> 
+			                    <!-- <field name="line_ids" widget="one2many" mode="tree,form" nolabel="1" colspan="4" required="context.get('ld_r',False)" context="{'type_id':context.get('type',' '),'nature':context.get('nature',' '),'cat_doc_id':type_id}" on_change="onchange_test_amount(line_ids,context)"/> -->
+				   			</page>
+				   			
+                      		<page string="Reference documents" invisible="context.get('cids_i',False)">
+		                        <field name="child_ids" widget="many2many" domain="['|','|',('type','=','check'),('type','=','transfer'),('type','=','credit_letter'),('company_bank_account_id.id', '=',company_bank_account_id),('nature','=','debit'),('emission_date','&lt;=',context.get('date_ec',False)),('percent_surcharge','=',0.00),'|',('state','=','processed'),('state','=','bank_statement')]"  nolabel="1" colspan="4" context="{'surcharge':True, 'type':'check', 'nature':context.get('nature',' '), 'partner_id':partner_id, 'company_bank_account_id':company_bank_account_id, 'active_id':active_id, 'child_ro': True}" options='{"nocreate": true}' required="1"> 
+		                        	<tree>               
+										 <field name="type_id" />           
+										 <field name="code"  />
+										 <field name="lot" />
+										<!--   <field name="period_id"/> -->
+										 <field name="emission_date" />
+										 <field name="amount" />
+										 <field name="equivalent_amount" />
+		                        	     <field name="amount_surcharge" sum="Total"/>
+		                        	     <field name="percent_surcharge"/>
+		                        	</tree>
+                   				</field>
+                   				<group col="6">
+                   					<label string="" colspan="4"/>
+                   					<button  name="function_calculate_percent_surchrge" type="object" icon="gtk-add" string = "Calculate percent surchrge"/>
+                   				</group>	
+		                	</page>
+		                	
+	               	  		 <page string="States History" groups="base.group_extended">
+								<field name="state_historic_ids" colspan="4" nolabel="1" mode="tree" attrs="{'readonly': True}">
+									<tree string="States history">
+										<field name="state" string="State" />
+										<field name="state_date" string="State date" />
+										<field name="user_name" string="User" />
+										<field name="observations" string="Observations" />
+									</tree>
+							   </field>
+							</page>   
+							
+							<page string="Notes">
+	                        	<field name="description" nolabel="1" colspan="4"/>
+	                	  	</page>        	  			                    
+                      </notebook>   
+	                   	<group col="6">
+							<field name="state" invisible="1"/>
+							<field name="status_bar" widget="statusbar" colspan="4"/>
+							<button name="document_confirmed" type="object" string="Confirmed" states="draft,cancelled" icon="terp-camera_test"/>
+							<!-- <button name="document_draft" type="object" string="Draft" states="pend_signature,pend_depos,confirmed" />
+							<button name="document_processed" type="object" string="Processed" states="transit,confirmed,pending,deposited" /> -->
+						</group>  
+                </form>
+            </field>
+        </record>
+        
+        <!-- End Surchage Document  Form -->
+        
+       <!-- Surchage Document Action -->
+        <record id="df_action_surchage_document" model="ir.actions.act_window">
+			<field name="name">Surchage Document</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.finance.document</field>
+			<field name="view_mode">tree</field>
+			<field name="view_id" ref="df_surcharge_document_tree_view"/>
+			<field name="context">{'type':'surcharge','nature':'debit'}</field>
+			<field name="domain">[('type','=','surcharge'),('nature','=','debit')]</field>
+			
+		</record>
+        <!-- End Surchage Document Action -->      
+        
+        <!-- Finance Document Menu-->
+    	<menuitem id="df_finance_document_item_menu" 
+            		name="Surcharge"
+            		parent="df_bank_debit_group_menu" 
+            		action="df_action_surchage_document" 
+            		sequence="2" />
+    	<!-- End Finance Document Menu -->
+        
+        
+<!--         Finance Document Line Tree
+    	<record id="df_document_tree_view" model="ir.ui.view">
+            <field name="name">finance.document.line.tree</field>
+            <field name="model">df.finance.document.line</field>
+            <field name="type">tree</field>
+            <field eval="6" name="priority"/>
+            <field name="arch" type="xml">
+                <tree string="Finance Document Line">
+                	<field name="indicator_id"/>
+                	<field name="analytic_id" />
+                	<field name="amount"/>
+                	<field name="note"/>                	
+                </tree>
+            </field>
+        </record>
+    	End Finance Document Line Tree
+    	
+    	Finance Document Line Form
+    	<record id="df_document_form_view" model="ir.ui.view">
+            <field name="name">finance.document.line.form</field>
+            <field name="model">df.finance.document.line</field>
+            <field name="type">form</field>
+            <field eval="1" name="priority"/>
+            <field name="arch" type="xml">
+                <form string="Finance Document Line">
+                		<field name="indicator_id"/>
+	                	<field name="amount"/>
+	                	<field name="analytic_id" />
+	                	<field name="note" colspan="4"/> 
+                </form>
+            </field>
+        </record>
+    	End Finance Document Line Form -->
+
+	</data>
+</openerp>

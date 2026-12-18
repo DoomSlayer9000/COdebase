@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+		<!-- Issue Post-Implementation Revision Form -->
+		<record id="df_issue_error_post_implementation_revision_form_view" model="ir.ui.view">
+			<field name="name">issue.error.post.implementation.revision.form</field>
+			<field name="model">df.issue.error.post.implementation.revision</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Post-Implementation Revision for Error">
+					<group col="2" colspan="4">						
+						<field name="error_id" options='{"nocreate": true}' />
+            <field name="post_implementation_revision" />
+					</group>					
+				</form>
+			</field>
+		</record>
+		
+		<!-- Issue Post-Implementation Revision Tree -->
+		<record id="df_issue_error_post_implementation_revision_tree_view" model="ir.ui.view">
+			<field name="name">issue.error.post.implementation.revision.tree</field>
+			<field name="model">df.issue.error.post.implementation.revision</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Post-Implementation Revision for Errors">
+          <field name="error_id" />
+          <field name="post_implementation_revision" />
+				</tree>
+			</field>
+		</record>
+		
+		<!-- Open Issue Post-Implementation Revision Form Action -->
+		<record id="df_action_issue_error_post_implementation_revision_tree" model="ir.actions.act_window">
+			<!-- <field name="name">Post-Implementation Revision</field> -->
+			<field name="res_model">df.issue.error.post.implementation.revision</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form,tree</field>
+			<field name="view_id" ref="df_issue_error_post_implementation_revision_tree_view" />
+		</record>
+		
+		<!-- Issue Post-Implementation Revision Search -->
+		<record id="df_issue_error_post_implementation_revision_search_view" model="ir.ui.view">
+			<field name="name">issue.error.post.implementation.revision.search</field>
+			<field name="model">df.issue.error.post.implementation.revision</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Post-Implementation Revision for Errors">
+					<field name="error_id" select="1" />
+          <field name="post_implementation_revision" />
+				</search>
+			</field>
+		</record>
+         
+    <!-- Issue Post-Implementation Revision Menu Item -->
+    <menuitem name="Post-Implementation Revision" id="df_issue_error_post_implementation_revision_item_menu" 
+    			parent="df_issue_problem_group_menu" 
+              action="df_action_issue_error_post_implementation_revision_tree" 
+              sequence="4" />
+	</data>  
+</openerp>

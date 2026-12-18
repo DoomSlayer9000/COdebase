@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<record model="ir.ui.view" id="df_plan_ind_real_base_currency_board_tree_view">
+			<field name="model">df.budget.plan.indicator</field>
+			<field name="name">df.plan.ind.real.base.currency.board.tree.view</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Plan Indicators" colors="red:(controllable_budget == True) and ((january &lt; real_january) or (february &lt; real_february) or (march &lt; real_march) or (april &lt; real_april) or 
+														(may &lt; real_may) or (june &lt; real_june) or (july &lt; real_july) or (august &lt; real_august) or (september &lt; real_september) or (october &lt; real_october) or (november &lt; real_november) or (december &lt; real_december) or (total_annual &lt; real_total_annual));blue:type == 'view';
+													   green:(controllable_budget == True and income == True) and ((january &lt; real_january) or (february &lt; real_february) or (march &lt; real_march) or (april &lt; real_april) or 
+														(may &lt; real_may) or (june &lt; real_june) or (july &lt; real_july) or (august &lt; real_august) or (september &lt; real_september) or (october &lt; real_october) or (november &lt; real_november) or (december &lt; real_december) or (total_annual &lt; real_total_annual))" 
+				                                       options='{"isClarkGable":false, "editable":false, "deletable":false, "addable":false}'>
+					<field name="type" invisible="1"/>
+					<field name="indicator_id"/>
+					<field name="controllable_budget" invisible="1"/>
+					<field name="january" string="P.JAN"/>
+					<field name="real_january"/>
+					<field name="february" string="P.FEB"/>
+					<field name="real_february"/>
+					<field name="march" string="P.MAR"/>
+					<field name="real_march"/>
+					<field name="april" string="P.APR"/>
+					<field name="real_april"/>
+					<field name="may" string="P.MAY"/>
+					<field name="real_may"/>
+					<field name="june" string="P.JUN"/>
+					<field name="real_june"/>
+					<field name="july" string="P.JUL"/>
+					<field name="real_july"/>
+					<field name="august" string="P.AUG"/>
+					<field name="real_august"/>
+					<field name="september" string="P.SEP"/>
+					<field name="real_september"/>
+					<field name="october" string="P.OCT"/>
+					<field name="real_october"/>
+					<field name="november" string="P.NOV"/>
+					<field name="real_november"/>
+					<field name="december" string="P.DEC"/>
+					<field name="real_december"/>
+					<field name="total_annual" string="P.ANNUAL"/>
+					<field name="real_total_annual"/>
+				</tree>
+			</field>
+		</record>
+		
+		<record model="ir.ui.view" id="df_plan_ind_real_report_tree_view">
+			<field name="model">df.budget.plan.indicator.report</field>
+			<field name="name">df.plan.ind.real.report.tree.view</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Real Executed" colors="red:(controllable_budget == True and outcome == True) and (overdrawn == 1);blue:type == 'view';
+													 green:(controllable_budget == True and income == True) and (overdrawn == 1)" 
+														options='{"isClarkGable":false, "editable":false, "deletable":false, "addable":false, "selectable": false}'>
+					<field name="company_id" invisible="1"/>
+					<field name="year" invisible="1"/>
+					<field name="currency_id" invisible="1"/>
+					<field name="analytic_account_id" invisible="1"/>
+					<field name="partner_id" invisible="1"/>
+					<field name="indicator_id"/>
+					<field name="type" invisible="1"/>
+					<field name="controllable_budget" invisible="1"/>
+					<field name="income" invisible="1"/>
+					<field name="outcome" invisible="1"/>
+					<field name="overdrawn" invisible="1"/>
+					<field name="plan_id" invisible="1"/>
+					<field name="entity" invisible="1"/>
+					<field name="code" invisible="1"/>
+					<field name="january" string="P.JAN"/>
+					<field name="real_january"/>
+					<field name="february" string="P.FEB"/>
+					<field name="real_february"/>
+					<field name="march" string="P.MAR"/>
+					<field name="real_march"/>
+					<field name="april" string="P.APR"/>
+					<field name="real_april"/>
+					<field name="may" string="P.MAY"/>
+					<field name="real_may"/>
+					<field name="june" string="P.JUN"/>
+					<field name="real_june"/>
+					<field name="july" string="P.JUL"/>
+					<field name="real_july"/>
+					<field name="august" string="P.AUG"/>
+					<field name="real_august"/>
+					<field name="september" string="P.SEP"/>
+					<field name="real_september"/>
+					<field name="october" string="P.OCT"/>
+					<field name="real_october"/>
+					<field name="november" string="P.NOV"/>
+					<field name="real_november"/>
+					<field name="december" string="P.DEC"/>
+					<field name="real_december"/>
+					<field name="total_annual" string="P.ANNUAL"/>
+					<field name="real_total_annual"/>
+				</tree>
+			</field>
+		</record>
+		
+		<!-- view search -->
+		<record model="ir.ui.view" id="df_plan_ind_real_report_search_view">
+			<field name="model">df.budget.plan.indicator.report</field>
+			<field name="name">df.plan.ind.real.report.search.view</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Real Executed">
+					<group col="6" colspan="6">
+						<field name="year" />
+						<field name="currency_id" />
+						<field name="analytic_account_id" />
+						<field name="partner_id" />
+						<field name="indicator_id"/>
+					</group>
+				</search>
+			</field>
+		</record>
+	</data>
+</openerp>

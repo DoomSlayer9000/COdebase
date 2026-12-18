@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<openerp>
+	<data>
+		<!-- Treasury Menu -->
+		<menuitem name="Customers payments" parent="df_treasury_group_menu"
+			id="df_customers_payments_group_menu" />
+		
+		<record id="df_action_finance_document_customers" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="name">Income list</field>
+			<field name="res_model">df.finance.document</field>
+			<field name="view_mode">tree</field>
+            <field name="view_id" ref="df_finance.df_finance_document_general_tree_view"/>
+            <field name="context" eval="{'nature':'credit'}"/>
+			<field name="domain">[('nature','=','credit'),('type','in',['check','transfer','change_letter','be_payment','liquidity_letter']),('document_rel_id','=',False), ('child_ids', '=', False)]</field>
+		</record>
+		
+		<menuitem id="df_doc_customers_item_menu" parent="df_customers_payments_group_menu" name="Income list"
+			action="df_action_finance_document_customers" sequence="0" />
+
+		<menuitem name="Suppliers payments" parent="df_treasury_group_menu"
+			id="df_suppliers_payments_group_menu" />
+			
+		<record id="df_action_finance_document_suppliers" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="name">Outcome list</field>
+			<field name="res_model">df.finance.document</field>
+			<field name="view_mode">tree</field>
+			<field name="view_id" ref="df_finance.df_finance_document_general_tree_view"/>
+			<field name="context" eval="{'nature':'debit'}"/>
+			<field name="domain">[('nature','=','debit'),('type','in',['check','transfer','change_letter','be_payment','liquidity_letter','onat_model','credit_letter']),('document_rel_id','=',False), ('child_ids', '=', False)]</field>
+		</record>
+		
+		<menuitem id="df_doc_suppliers_item_menu" parent="df_suppliers_payments_group_menu" name="Outcome list"
+			action="df_action_finance_document_suppliers" sequence="0" />
+
+		<!-- Customers effects Menu -->
+		<menuitem name="Effects" parent="df_customers_payments_group_menu"
+			id="df_customers_effects_group_menu" sequence="4"/>
+
+		<!-- Suppliers effects Menu -->
+		<menuitem name="Effects" parent="df_suppliers_payments_group_menu"
+			id="df_suppliers_effects_group_menu" sequence="4"/>
+	</data>
+</openerp>

@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<openerp>
+	<data>
+
+		<!-- View to select the details lines from the contract to create the order -->
+		<record model="ir.ui.view" id="view_contract_sale_offer_form">
+			<field name="name">df.contract.sale.contract.memory.form</field>
+			<field name="model">df.contract.sale.contract.memory</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+			<form string="Create Order from Contract">
+			<group col="8" colspan="4">
+				<!--<field name="shop_id" colspan="3" required="1" on_change="onchange_shop_id(shop_id)"></field>-->
+				<newline/>
+				<field name="lines_ids" colspan="8">
+					<tree editable="bottom">
+						<field name="line_product" />
+						<field name="quantity" />
+						<field name="quantity_selected"
+							on_change="onchange_product_units(quantity_selected,price,quantity)" />
+						<field name="currency_id" />
+						<field name="amount" />
+						<field name="amount_selected" on_change="onchange_product_units(quantity_selected,price,quantity)"/>
+						<field name="price" />
+					</tree> 
+				</field>
+				<newline/>
+				<label string="" colspan="4"></label>
+				<button type="object" name="action_reset_offer" icon="gtk-execute" string="Reset Detail Lines" colspan="2"></button>
+				<button type="object" name="action_create_offer" icon="gtk-execute" string="Create Offer" colspan="2"></button>
+			</group>
+			</form>
+			</field>
+		</record>
+
+		<!-- Adding the Create Order button to the contract view -->
+
+		<record model="ir.ui.view" id="view_contract_sale_form">
+			<field name="name">df.contract.sale.contract.form</field>
+			<field name="model">df.contract</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="df_contract.view_contract_proform_form" />
+			<field name="arch" type="xml">
+				<xpath expr="//field[@name='lines_ids']" position="after">
+                    <field name="remainder_amount" invisible="1" />
+					<button name="action_create_offer" string="Create Offer"
+						type="object" icon="gtk-execute" context="{'contract_id':id }" attrs="{'invisible': ['|',('sales','=',False), '|', ('remainder_amount','=',0), ('state','not in',['active'])]}"/>
+				</xpath>
+			</field>
+		</record>
+	</data>
+</openerp>

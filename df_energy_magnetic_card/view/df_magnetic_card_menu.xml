@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		
+		<!-- Parent Menu -->
+    	
+    	<menuitem id="menu_left_desoft_energy_magnetic_card" name="Magnetic Card" parent="df_energy_base.menu_top_desoft_erp" sequence="1"/>
+    	
+    	<!-- Parent menu end -->
+    	
+    	<!-- Magnetic card move -->
+    	<menuitem name="Magnetic Cards"  id="menu_energy_magnetic_card" parent="menu_left_desoft_energy_magnetic_card" action="df_action_energy_magnetic_card_form" sequence="1"/>
+    	<menuitem name="Cards Loads" id="menu_card_load" parent="menu_left_desoft_energy_magnetic_card" action="df_magnetic_card.df_action_magnetic_card_load_form" sequence="2"/>
+    	<menuitem name="Deliveries and returns cards" id="menu_card_deliver_give_back"  parent="menu_left_desoft_energy_magnetic_card" action="df_action_magnetic_card_deliver_give_back_form" sequence="3"/>
+   		<menuitem name="Cards Consumes" id="menu_card_consume"  parent="menu_left_desoft_energy_magnetic_card" action="df_magnetic_card.df_action_magnetic_card_consume_form" sequence="4"/>
+		<menuitem name="Cards Transfers Amount" id="menu_card_transfer_amount"  parent="menu_left_desoft_energy_magnetic_card" action="df_magnetic_card.df_action_magnetic_card_transfer_amount_form" sequence="5"/>
+    	<menuitem name="Transfers Cards Dependence" id="menu_card_transfer_dependence"  parent="menu_left_desoft_energy_magnetic_card" action="df_magnetic_card.df_action_magnetic_card_transfer_dependence_form" sequence="6"/>
+    	<menuitem name="Adjusts Balance Cards" id="menu_card_adjustment_balance"  parent="menu_left_desoft_energy_magnetic_card" action="df_magnetic_card.df_action_magnetic_card_adjustment_amount_form" sequence="7"/>
+    	<menuitem name="Changes Energy Source" id="menu_energy_card_change_energy"  parent="menu_left_desoft_energy_magnetic_card" action="df_action_energy_card_change_energy_form" sequence="8" /> 
+    	<!-- Magnetic card move end -->
+    
+    	<!-- Configurar cuentas -->
+    	<menuitem name="Setup accounts" action="df_action_energy_card_account_form" id="menu_card_energy_account" sequence="100" parent="df_energy_base.menu_left_desoft_energy_configuration_card"/>
+		
+		<!-- Fin de configurar cuentas -->
+	
+    	
+    	<!-- Cerrar carga inicial -->    	
+    	<menuitem name="Closing initial load" action="df_action_magnetic_card_state_form" id="menu_left_energy_close" sequence="1" parent="df_energy_base.menu_left_desoft_energy_periodical_processing"/>
+    	<!--<menuitem name="Prueba" action="df_action_magnetic_card_confirm_transfer_form" id="menu_left_energy_close1" sequence="2" parent="df_energy_base.menu_left_desoft_energy_periodical_processing"/>-->
+    	
+		<!-- Fin de cerrar carga inicial -->
+	
+		<!-- Reportes -->
+	 	<menuitem name="Magnetic Cards" id="menu_left_report_magnetic_card" sequence="1" parent="df_energy_base.menu_left_desoft_energy_report"/> 	
+
+ 	 	<menuitem name="Consume" action="df_action_magnetic_card_report_form" id="menu_left_card_report_consume" sequence="2" parent="menu_left_report_magnetic_card"/> 
+	 	<menuitem name="Balance" action="df_action_magnetic_card_report_balance_form" id="menu_left_card_report_balance" sequence="3" parent="menu_left_report_magnetic_card"/>
+	 	<menuitem name="Existence" action="df_action_magnetic_card_report_existence_form" id="menu_left_card_report_existence" sequence="4" parent="menu_left_report_magnetic_card"/>
+	 	<menuitem name="Expiration" action="df_action_magnetic_card_report_expiry_form" id="menu_left_card_report_expiry" sequence="5" parent="menu_left_report_magnetic_card"/>
+	 	<menuitem name="General ledger" action="df_action_magnetic_card_general_ledger_form" id="menu_left_card_report_general" sequence="6" parent="menu_left_report_magnetic_card"/>  
+
+    	<!-- Fin de reportes -->
+
+	</data>
+</openerp>

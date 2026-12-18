@@ -1,0 +1,425 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_meter_reading
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2012-11-08 20:22+0000\n"
+"PO-Revision-Date: 2012-11-08 20:22+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: df_meter_reading
+#: selection:df.reading.history,action:0
+#: selection:df.reading.record.add,action:0
+msgid "Reset"
+msgstr "Reinicio"
+
+#. module: df_meter_reading
+#: view:df.reading.record:0
+msgid "Search Meter Readings Record"
+msgstr "Buscar Registro de Lecturas de Medidores"
+
+#. module: df_meter_reading
+#: view:df.reading.record:0
+#: view:df.reading.record.add:0
+#: view:df.reading.record.usage:0
+#: model:ir.model,name:df_meter_reading.model_df_reading_record
+#: model:ir.model,name:df_meter_reading.model_df_reading_record_add
+msgid "Meter Reading"
+msgstr "Lectura del Medidor"
+
+#. module: df_meter_reading
+#: view:df.reading.record:0
+msgid "Meter Readings Record"
+msgstr "Registro de Lecturas de Medidores"
+
+#. module: df_meter_reading
+#: field:df.reading.record,average_value:0
+#: field:df.reading.record.add,average_value:0
+#: field:df.reading.record.history,average_value:0
+msgid "Daily Average Usage"
+msgstr "Uso Promedio Diario"
+
+#. module: df_meter_reading
+#: field:df.reading.record.add,last_reading_value:0
+msgid "Last Reading Value"
+msgstr "Valor Última Lectura"
+
+#. module: df_meter_reading
+#: model:ir.model,name:df_meter_reading.model_df_reading_record_usage
+msgid "Meter Reading Usage Calculation"
+msgstr "Cálculo del uso del medidor"
+
+#. module: df_meter_reading
+#: field:df.reading.record.add,reset_date:0
+msgid "Reset date"
+msgstr "Fecha de Reinicio"
+
+#. module: df_meter_reading
+#: code:df_meter_reading/df_meter_readings.py:0
+#, python-format
+msgid "Two different dates are required to calculate usage. Please select another set of dates."
+msgstr "Se requieren de dos fechas diferentes para calcular el uso promedio. Por favor seleccione un conjunto distinto de fechas."
+
+#. module: df_meter_reading
+#: help:df.reading.record.add,calc_usage:0
+msgid "Calculate Daily Average Usage with provided data"
+msgstr "Calcular uso promedio diario con datos suministrados"
+
+#. module: df_meter_reading
+#: field:df.reading.record.usage,average_value_old:0
+msgid "Present Value"
+msgstr "Valor Actual"
+
+#. module: df_meter_reading
+#: code:df_meter_reading/df_meter_readings.py:23
+#, python-format
+msgid "The reading date must be equal to or less than today."
+msgstr "La fecha de lectura debe ser menor o igual que la fecha actual."
+
+#. module: df_meter_reading
+#: view:df.reading.record:0
+msgid "Group By..."
+msgstr "Agrupar por..."
+
+#. module: df_meter_reading
+#: view:df.reading.record:0
+msgid "This action will delete the last meter reading record and establish the reading previous to the last as the new last registered meter reading. Please confirm intention to do so."
+msgstr "Esta acción eliminará el último registro de lectura y establecerá la lectura anterior a la última como el último registro de lectura. Desea realizar estas operaciones."
+
+#. module: df_meter_reading
+#: field:df.reading.record.add,after_reset_value:0
+msgid "Value after Reset"
+msgstr "Valor después de Reinicio"
+
+#. module: df_meter_reading
+#: view:df.reading.record.usage:0
+msgid "Confirm Change"
+msgstr "Confirmar Cambio"
+
+#. module: df_meter_reading
+#: field:df.reading.record.add,last_reading_date:0
+msgid "Last Reading date"
+msgstr "Fecha Última Lectura"
+
+#. module: df_meter_reading
+#: field:df.reading.history,accumulated_value:0
+#: field:df.reading.record,accumulated_value:0
+#: field:df.reading.record.add,accumulated_value:0
+msgid "Accumulated Value"
+msgstr "Valor Acumulado"
+
+#. module: df_meter_reading
+#: field:df.reading.record.usage,from_date:0
+msgid "From"
+msgstr "Desde"
+
+#. module: df_meter_reading
+#: field:df.reading.history,reading_id:0
+#: field:df.reading.record.usage,reading_id:0
+msgid "Reading"
+msgstr "Lectura"
+
+#. module: df_meter_reading
+#: field:df.reading.record.usage,until_date:0
+msgid "Until"
+msgstr "Hasta"
+
+#. module: df_meter_reading
+#: view:df.reading.record:0
+#: field:df.reading.record,calc_usage:0
+#: field:df.reading.record.add,calc_usage:0
+msgid "Calculate Usage"
+msgstr "Calcular Uso"
+
+#. module: df_meter_reading
+#: view:df.reading.record:0
+#: view:df.reading.record.add:0
+msgid "Update Reading"
+msgstr "Actualizar Lectura"
+
+#. module: df_meter_reading
+#: model:ir.actions.act_window,name:df_meter_reading.df_action_reading_record_add_form
+msgid "Update Meter Reading"
+msgstr "Actualizar Lectura del Medidor"
+
+#. module: df_meter_reading
+#: view:df.reading.record:0
+#: model:ir.actions.act_window,name:df_meter_reading.df_action_reading_record_history_form
+#: model:ir.model,name:df_meter_reading.model_df_reading_history
+msgid "Meter Reading History"
+msgstr "Historial de Lecturas"
+
+#. module: df_meter_reading
+#: sql_constraint:df.reading.record:0
+msgid "The resource and meter combination of values must be unique."
+msgstr "La combinación de recurso y medidor debe ser única."
+
+#. module: df_meter_reading
+#: view:df.reading.record:0
+#: view:df.reading.record.add:0
+#: model:ir.actions.act_window,name:df_meter_reading.df_action_reading_record_reset_form
+msgid "Reset Meter"
+msgstr "Reiniciar Medidor"
+
+#. module: df_meter_reading
+#: model:ir.model,name:df_meter_reading.model_df_reading_record_history
+msgid "Meter Reading Record History"
+msgstr "Historial del Registro de Lectura"
+
+#. module: df_meter_reading
+#: selection:df.reading.history,action:0
+#: selection:df.reading.record.add,action:0
+msgid "Update"
+msgstr "Actualización"
+
+#. module: df_meter_reading
+#: view:df.reading.record.add:0
+msgid "Resource Data"
+msgstr "Datos del recurso"
+
+#. module: df_meter_reading
+#: view:df.reading.record:0
+#: view:df.reading.record.add:0
+msgid "Meter Data"
+msgstr "Datos del Medidor"
+
+#. module: df_meter_reading
+#: sql_constraint:df.reading.history:0
+msgid "There must be one unique meter reading per date."
+msgstr "Debe existir una única lectura de medidor por fecha."
+
+#. module: df_meter_reading
+#: view:df.reading.record:0
+msgid "This allow to group by Reading Date"
+msgstr "Permite agrupar por Fecha de Lectura"
+
+#. module: df_meter_reading
+#: field:df.reading.record.add,reset_value:0
+msgid "Value at Reset"
+msgstr "Valor al Reiniciar"
+
+#. module: df_meter_reading
+#: field:df.reading.history,reading_value:0
+#: field:df.reading.record,reading_value:0
+#: field:df.reading.record.add,reading_value:0
+msgid "Reading Value"
+msgstr "Valor de Lectura"
+
+#. module: df_meter_reading
+#: code:df_meter_reading/df_meter_readings.py:0
+#, python-format
+msgid "Error occurred while validating the field(s)"
+msgstr "Ha ocurrido un error validando el(los) campo(s)"
+
+#. module: df_meter_reading
+#: selection:df.reading.history,action:0
+#: selection:df.reading.record.add,action:0
+msgid "Create"
+msgstr "Adicionar"
+
+#. module: df_meter_reading
+#: code:df_meter_reading/df_meter_readings.py:116
+#, python-format
+msgid "The reading value should be bigger than the last reading value."
+msgstr "El valor de lectura debe ser mayor que el valor de última lectura."
+
+#. module: df_meter_reading
+#: code:df_meter_reading/df_meter_readings.py:116
+#, python-format
+msgid "The reset value should be equal to or bigger than the last reading value."
+msgstr "El valor de reinicio debe ser mayor que el valor de última lectura."
+
+#. module: df_meter_reading
+#: view:df.reading.record:0
+#: view:df.reading.record.add:0
+msgid "Reading Data"
+msgstr "Datos de la Lectura"
+
+#. module: df_meter_reading
+#: code:df_meter_reading/df_meter_readings.py:109
+#, python-format
+msgid "The reading date should be posterior to the last reading date."
+msgstr "La fecha de lectura debe ser posterior a la última fecha de lectura."
+
+#. module: df_meter_reading
+#: view:df.reading.record:0
+msgid "Reading Date"
+msgstr "Fecha de Lectura"
+
+#. module: df_meter_reading
+#: model:ir.actions.act_window,name:df_meter_reading.df_action_reading_record_usage_form
+msgid "Calculate Daily Average Usage"
+msgstr "Calcular Uso Promedio Diario"
+
+#. module: df_meter_reading
+#: view:df.reading.record:0
+msgid "Meter Reading Data"
+msgstr "Datos de Lectura de Medidor"
+
+#. module: df_meter_reading
+#: view:df.reading.record.usage:0
+msgid "Daily Average Usage Values"
+msgstr "Valores de Uso Promedio Diario"
+
+#. module: df_meter_reading
+#: view:df.reading.record:0
+msgid "Meter"
+msgstr "Medidor"
+
+#. module: df_meter_reading
+#: code:df_meter_reading/df_meter_readings.py:15
+#, python-format
+msgid "Average usage values must be bigger than zero."
+msgstr "El valor del uso promedio debe ser mayor que cero."
+
+#. module: df_meter_reading
+#: field:df.reading.record.add,action:0
+msgid "Action"
+msgstr "Acción"
+
+#. module: df_meter_reading
+#: field:df.reading.history,reading_date:0
+#: field:df.reading.record,reading_date:0
+#: field:df.reading.record.add,reading_date:0
+msgid "Reading date"
+msgstr "Fecha Lectura"
+
+#. module: df_meter_reading
+#: view:df.reading.record:0
+msgid "Show History"
+msgstr "Mostrar Historial"
+
+#. module: df_meter_reading
+#: code:df_meter_reading/df_meter_readings.py:224
+#, python-format
+msgid "There is only one meter reading record and it can't be deleted."
+msgstr "Existe solamente un registro de lectura y no puede ser eliminado."
+
+#. module: df_meter_reading
+#: field:df.reading.record,history_ids:0
+#: field:df.reading.record.history,history_ids:0
+msgid "History"
+msgstr "Historial"
+
+#. module: df_meter_reading
+#: constraint:df.reading.record:0
+#: code:df_meter_reading/df_meter_readings.py:188
+#, python-format
+msgid "Average usage values can't be zero."
+msgstr "El valor de uso promedio no puede ser cero."
+
+#. module: df_meter_reading
+#: view:df.reading.record:0
+msgid "Resource and Meter Data"
+msgstr "Datos del recurso y medidor"
+
+#. module: df_meter_reading
+#: view:df.reading.record:0
+msgid "Delete Last Reading"
+msgstr "Eliminar Última Lectura"
+
+#. module: df_meter_reading
+#: field:df.reading.history,base_value:0
+#: field:df.reading.record,base_value:0
+#: field:df.reading.record.add,base_value:0
+msgid "Base Value"
+msgstr "Valor Base"
+
+#. module: df_meter_reading
+#: view:df.reading.record:0
+#: field:df.reading.record,resource_id:0
+#: field:df.reading.record.add,resource_id:0
+#: field:df.reading.record.history,resource_id:0
+msgid "Resource"
+msgstr "Recurso"
+
+#. module: df_meter_reading
+#: field:df.reading.record,uom_id:0
+#: field:df.reading.record.add,uom_id:0
+#: field:df.reading.record.history,uom_id:0
+msgid "Meter"
+msgstr "Medidor"
+
+#. module: df_meter_reading
+#: view:df.reading.record:0
+msgid "This allow to group by Meter"
+msgstr "Permite agrupar por Medidor"
+
+#. module: df_meter_reading
+#: view:df.reading.record:0
+msgid "This allow to group by Resource"
+msgstr "Permite agrupar por Recurso"
+
+#. module: df_meter_reading
+#: view:df.reading.record.usage:0
+msgid "Time Interval to Consider"
+msgstr "Intervalo de Tiempo a Considerar"
+
+#. module: df_meter_reading
+#: view:df.reading.record.add:0
+#: view:df.reading.record.usage:0
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: df_meter_reading
+#: field:df.reading.history,action:0
+msgid "Operation"
+msgstr "Acción"
+
+#. module: df_meter_reading
+#: field:df.reading.record.usage,average_value:0
+msgid "Calculated Value"
+msgstr "Valor Calculado"
+
+#. module: df_meter_reading
+#: code:df_meter_reading/df_meter_readings.py:112
+#, python-format
+msgid "The reset date should be posterior to the last reading date."
+msgstr "La fecha de reinicio debe ser posterior a la última fecha de lectura."
+
+#. module: df_meter_reading
+#: view:df.reading.record.history:0
+msgid "_OK"
+msgstr "_OK"
+
+#. module: df_meter_reading
+#: view:df.reading.record.add:0
+#: view:df.reading.record.usage:0
+#: model:ir.model,name:df_meter_reading.model_df_reading_record
+#: model:ir.model,name:df_meter_reading.model_df_reading_record_add
+msgid "Meter Reading Record"
+msgstr "Lectura del Medidor"
+
+#. module: df_meter_reading
+#: view:df.reading.record.usage:0
+msgid "Calculate"
+msgstr "Calcular"
+
+#. module: df_meter_reading
+#: sql_constraint:df.reading.record:0
+msgid "The reading value must be positive!"
+msgstr "El valor de lectura debe ser positivo."
+
+#. module: df_meter_reading
+#: sql_constraint:df.reading.record:0
+msgid "The average value must be positive!"
+msgstr "El uso promedio debe ser positivo."
+
+#. module: df_meter_reading
+#: code:df_meter_reading/df_meter_readings.py:0
+#, python-format
+msgid "From date must be early than Until Date."
+msgstr "La fecha de inicio debe ser menor que la fecha final del intervalo de tiempo a considerar."
+
+#. module: df_meter_reading
+#: model:ir.actions.act_window,help:df_meter_reading.df_action_reading_record_tree
+msgid "In order to control the usability of a Maintenance Object you must create a Meter reading for each one, also you must update the meter each time that you use the resource."
+msgstr "Para lograr el control de la usabilidad de los Objetos de Mantenimento debe crear un Medidor de Lectura por cada uno, además debe actualizar el Medidor cada vez que utilice el recurso."

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+            <record model="ir.ui.view" id="df_order_treasury_reconciled_order_line_view">
+                <field name="name">df.payment.order.treasury.reconciled.order.line.view.form</field>
+                <field name="model">df.payment.order.treasury.reconciled.order.line</field>
+                <field name="type">form</field>
+                <field name="arch" type="xml">
+					<form string="Reconciled order line">
+						<separator orientation="horizontal" string="General information" colspan="6" />
+						<group col="4" colspan="4">
+<!-- 							<field name='company_childs_account_id' invisible="1"/> -->
+							<field name='amount'/>
+							<field name='move_line1_account_id'/>
+							<field name='company_account_id' />
+						</group>
+						<group col="4" colspan="4">
+							<group col="5">
+								<button name="payment_order_line_reconciled" icon="gtk-apply" string="Reconciled" type="object" groups="df_payment_order.group_po_admin"/>
+								<button name="payment_order_line_canceled" icon="gtk-cancel" string="Cancel" type="object" groups="df_payment_order.group_po_admin"/>
+							</group>
+						</group>
+					</form>
+                </field>
+            </record>
+
+	</data>
+</openerp>

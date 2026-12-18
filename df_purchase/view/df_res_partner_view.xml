@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+
+		<!-- Hide History tabs to res.partner form -->
+		<record id="df_purchase_res_partner_form_view" model="ir.ui.view">
+	    	<field name="name">df_purchase_res_partner_form_view</field>
+		    <field name="model">res.partner</field>
+		    <field name="type">form</field>
+		    <field name="inherit_id" ref="df_base.view_partner_form_inherit"/>
+		    <field name="arch" type="xml">
+	        	<page string="Contacts" position="after">
+	            	<page string="Purchases">
+                    	<field name="purchase_ids" colspan="4" nolabel="1" >
+							<tree string="Offers and purchases" >
+								<field name="name" />
+								<field name="state" />
+								<field name="date_order" />
+								<field name="amount_total" />
+								<field name="partner_id" />
+		                    </tree>
+	                	</field>
+                		<field name="invoice_purchases_ids" colspan="4" nolabel="1">
+                			<tree string="Invoices" >
+								<field name="name" />
+								<field name="state" />
+								<field name="date_invoice" />
+								<field name="amount_total" />
+								<field name="partner_id" />
+		                    </tree>
+	                	</field>
+		           	</page>
+				</page>               
+		    </field>
+		</record>
+		
+		<record id="df_view_partner_property_group_form_inherit" model="ir.ui.view">
+            <field name="name">df.res.partner.purchase.property.form.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="type">form</field>
+            <field name="priority">37</field>
+            <field name="inherit_id" ref="df_base.view_partner_property_form_inherit"/>
+            <field name="arch" type="xml">
+            	<!-- <xpath expr="//notebook/page[@string='Sales &amp; Purchases']/group/separator[@string='Purchase Properties']" position="replace"/> -->
+            	<separator string="Purchase Properties" position="replace"/>
+            	<field name="property_product_pricelist_purchase" position="replace"/>			
+            </field>
+        </record>
+        
+    </data>
+</openerp>

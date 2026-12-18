@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+<t t-name="template_jsPlumb">
+    <meta http-equiv="content-type" content="text/html; charset=iso-8859-1"/>
+    <script>
+        $('template_jsPlumb').focusout(function() {
+            alert('Handler for .unload() called.');
+        });
+    </script>
+    <div id="dialog-confirm" title="Delete Node ?">
+        <p>
+            <span class="ui-icon ui-icon-alert" style="float:left; margin:0 7px 20px 0;">
+            </span>These node will be permanently deleted and cannot be recovered. Are you sure?
+        </p>
+    </div>
+    <div id="etl-help" style="display:none">
+		<ul id="etl-slides">
+			<li><img src="/df_bi_etl_tool/static/src/img/etl-help1.png" alt="Viewer help" title="Click to close"/></li>
+			<li><img src="/df_bi_etl_tool/static/src/img/etl-help2.png" alt="Viewer help" title="Click to close" /></li>
+			<li><img src="/df_bi_etl_tool/static/src/img/etl-help3.png" alt="Viewer help" title="Click to close" /></li>
+		</ul>
+	</div>
+    <div id="etl-container">
+        <div id="etl-left">
+            <div id="etl-left-header">
+                <h2>
+                    Design
+                </h2>
+            </div>
+            <div id="etl-left-content">
+                <div id="etl-input-div">
+                    <h2>
+                        Input
+                    </h2>
+                    <ul>
+                        <li id="sql_source">
+                            <a >
+                                SQL Source
+                            </a>
+                        </li>
+                        <li id="csv_source">
+                            <a >
+                                CSV Source
+                            </a>
+                        </li>
+                        <li id="date_generator">
+                            <a >
+                                Date Generator
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div id="etl-transform-div">
+                    <h2>
+                        Transform
+                    </h2>
+                    <ul>
+                        <li id="fil">
+                            <a>
+                                Filter Row
+                            </a>
+                        </li>
+                        <li id="derive">
+                            <a>
+                                Calculator
+                            </a>
+                        </li>
+                        <li id="select">
+                            <a>
+                                Select Value
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div id="etl-output-div">
+                    <h2>
+                        Output
+                    </h2>
+                    <ul>
+                        <li id="sql_target">
+                            <a >
+                                SQL Target
+                            </a>
+                        </li>
+                        <li id="csv_target">
+                            <a>
+                                CSV Target
+                            </a>
+                        </li>
+                        <li id="cache">
+                            <a>
+                                Clear cache
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div id="etl-jobs-div">
+                    <h2>
+                        Jobs
+                    </h2>
+                    <ul>
+                        <li id="start">
+                            <a >
+                                Start
+                            </a>
+                        </li>
+                        <li id="transf">
+                            <a>
+                                Transformation
+                            </a>
+                        </li>
+                        <li id="job">
+                            <a>
+                                Job
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div id="etl-right">
+            <div id="etl-right-header">
+                <div id="etl-execute-div" title ="Execute">
+                    arrow
+                </div>
+                <div class="button_vertical_separator_etl">
+                </div>
+                <div class="buttons_style" id="etl-new-div" title ="Clear Workspace">
+                    new
+                </div>
+                <div class="buttons_style" id="etl-save-div" title ="Save">
+                    arrow
+                </div>
+                <div class="buttons_style" id="etl-edit-div" title ="Edit">
+                    arrow
+                </div>
+                <div class="button_vertical_separator_etl">
+                </div>
+                <div class="buttons_style" id="etl-open-div" title ="Open Transformation">
+                    arrow
+                </div>
+                <div class="buttons_style" id="etl-open-job-div" title ="Open Job">
+                    arrow
+                </div>
+                <div class="button_vertical_separator_etl">
+                </div>
+                <!--div id="zoom" class="icon-zoom-in">
+                    zoom
+                </div-->
+                <div id="preview" class="preview" title = "Preview">
+                    preview
+                </div>
+                <div class="buttons_style" id="etl-help-div" title ="Help">
+                    arrow
+                </div>
+                <!--div id="etl-tips-div" title ="Show tips">
+                    <input type="checkbox"/>
+                </div-->
+                <!--div id="exit" style="float:right;">
+                    <button>Close</button>
+                </div-->
+                <div id="widget-information">
+                    <ul class="oe-arrow-list">
+                        <li id="new" class="">
+                            <span>
+                                New
+                            </span>
+                            <span class="oe-arrow-list-after"/>
+                        </li>
+                        <li id="saved" class="oe-arrow-list-selected">
+                            <span class="oe-arrow-list-before"/>
+                            <span class="no-first">
+                                Saved
+                            </span>
+                            <span class="oe-arrow-list-after"/>
+                        </li>
+                        <li id="unsaved">
+                            <span class="oe-arrow-list-before"/>
+                            <span class="no-first">
+                                Modified
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+                <div id="etl-filter-div">
+                </div>
+                <li id="transf-name"></li>
+                <!--div class="searchbox">
+                    <input placeholder="Search Products" />
+                    <img class="search-clear" src="/point_of_sale/static/src/img/search_reset.gif" />
+                </div-->
+            </div>
+            <div id="etl-right-content">
+                <div id="etl-bottom-content">
+                </div>
+                <div id="separatorrr">
+                </div>
+                <div id="etl-log-palette">
+                    <a id="log">
+                        <div class="buttons_style" id="etl-save-log-div" title ="Save log file">
+                            arrow
+                        </div>
+                    </a>
+                    <div class="button_vertical_separator_etl">
+                    </div>
+                    <div class="buttons_style" id="etl-clear-log-div" title ="Clear">
+                        arrow
+                    </div>
+                </div>
+                <div id="etl-bottom-content-info">
+                </div>
+                <!--span title="Droppable Area" class="ui-state-default ui-corner-all ui-icon ui-icon-help">?</span-->
+            </div>
+        </div>
+    </div>
+    <div id="dialog-confirm-cache" title="Clear Workspace">
+        <p>
+            <span class="ui-icon ui-icon-alert" style="float:left; margin:0 7px 20px 0;">
+            </span>Workspace will be cleaned.
+        </p>
+    </div>
+    <div style="display:none;" id="preview-zoomj≥•œ_÷{’Ú{Œr*©Ö°	sÒôn^±u.‘mÉf1µà%¬F‘–ù(M“¨-ÉöIZß5π)LQ?%é~
+«>TÄ⁄f∂Ü∆ïˆWoÊ_«∂ÌnwË7ï[ÚTº$L/…≤% %º¨1îÓÅÛﬂ§/’9Õo≥irïÉb>ô◊9—Ñåîg]≠√Ÿ≥@"ÿﬁ6\“Ø„F:ÛwπBÄ≥5∂i!¨Y)ˇèyÌ#c0±∑›ÃW"K÷|ë(ıa∞ @æÁ∂î≠´ùcAÚûH$Ë¬ãE9?Î†>ªL§Ö,5Y=VÜWârÒ4èÑ’c
+¸îá√>JR¨ç†û
+ë XπqcM5æµ≈}pïSÒ3§Ô,‹øÈIÓ|üO⁄ÇyT+√¡’e7sÈRéUÖRt∂“K·J Élì¥å
+fºoø»à\‡3?'tõo9W£·>gæ,ÕÜÄ¢ëç∂[%añ≤x¸>íã∆vGµçv›ùTF;€Wa˝ÁÎïLØ0ttûgOY÷+≥¸¯„9D|=Å”+W¸+»©~tQ≥•›%Å≤)9§Ôï*Ω7œ¢Ø¶Ωg.“˙@‹≥·X‰ÅF@_´wÎf`r|YÉ#ù?g|N{Ro—◊+16ØZßÍE¿G&'" ÀÿµIπw:˜I ô¸IÅø1Hhoÿ∫ÿ2xÂ7kQk‰†1_)WΩçí€ †3rÑ¿›|'•ô¬C™pÑµÆü]ª[m‰Ç0S€Ÿu†Ït»+Á∫fR›ÆáîpÓ‰íˇ•âÂºmŸ≥<Õ,`/¸ahIñMëGLól˙IÖéFS“ıÿ^π÷¶¢Ï∞æRùLeﬁtﬂnwÕ‹¶◊%≈yo ¥®_E°á£^«z·EìÏÿtÖ 7Ü_p˘€çè)õ^«eÂ‰DzÌÆjı√ómØ;j˛%B'^›• K·¯Õ;˝π[@ .z≈Iˆ“»(◊5#!~»L:Çs}‡√c¿,◊<«T;N)ê¿Jø[ç*c¶‹´<gÜøÍÕC$[6ƒ•⁄ÔûùÚ¡Ç…«ëSÊ˛)
+›@	Tm¿◊(f˜™«kC‚”Ek0âOÜ€‹vÀFK·ÄYvvË·J?¡≥â≈’e5‹«·ú¸Ö &z≠m…Ç¶…‡Mf\Å‹®ÅöMú—e±∫®Duﬂ˙~Õ¸Í∑åz&I∞†Âë∑+⁄Õ´x…ñÕ¡’x~Åw ¬)dà 3@– …ù‡ÖΩ˙ó√π;ã≈í-Óéö∑Ωâ˘ãΩÑ≤sK´¨¢Í≤|?8og,	∞†,âL–ÿcrë@A÷-Ü‹cxM‰ﬁñC5˜;_≠¿d8l VFáyª\„Ê˜«NïŒïEu]µC4∑Pü≤eöfØ´œú∏‰ÔˇNB‰o› GÔA0S`Ó‹¥ÚH94√¢[™göuËà•Y'Ω,kßl–V5”uÇ&´Ïoó°Ø˚MØ¥u—Pˇ†k&0º∂8>>À<¸∞¬2ŒMKÈ€$yAˆÏê…z"Â–Åeˆ®4Z@c2Y)ë\/˜ì"πv•^M¢sPÀÎk7ÙåÔ;oÊ∆ÇÇ.~ÀÅñ+Ó‰2•÷È∫l≈ßâ»§í–t ÿâtÛMF^ﬁ+Ö ¸Ó¿iÊÅLÂBß5ìGÍÄã∏3Pôv|"ÂŒûÄÍ˜o˘ùÉﬂ∑∞∂∂µÀ∂çáo§ˇ•‘†D´G?R)∂ZòF≥ß.3~=Hr˜k·6TV&aÁ9˝PwÆÅy¯`KŸ˜˜Ìıªøƒøœ∆£v3Ã„âF¶¨Ã5ˇ°AÆÜˆÖà„$C˜Uüîœ¿Äù]ÔÕ9g0∏NjÁÃsE˝¶Ô6@TÊí(î3Öÿ∑8œÕò|∏>§†Ú9æﬁY`ıãlcÚ/ëÕ©#¢≠È3t¯ã˜≠°8ÃñN.0ZÏ?[∏˚ù5¢¿¢©O2p-ÿ%(˘˙I@πH©yvÛπ_pD7‚ÅûÁ  ù{⁄IÿBDÉ2Ã!˚‚Ïì1ßv\,ÑMv◊3ªz5dﬁ≥íZqk)ƒD5óeJ™tp
+óí¿ÉŒñ–“Ï∫Ò˘?È ¯B…wx4·F5pÜ“©ú1C›˙UÎà{û€!„*‹Ï`¯Ç˘ ∆–∫4≤8π˘lI∞…b…ÃøVK÷hüˇœn•aÌU◊+2@•EÓ∂ñ.Yº¨üûŒ3ˇ<qüPk£Ë
+ç7©_DÃâ˛ü ‡–}{ÑÊ∑
+’\◊r&^%úmåÊRG+v‘A8ûJ<çﬁ/Ò…◊$Fm#oE<;ûÓ&…[UΩ‘∆Àm˚öFœFÛ*ä*u[µT_∫ ˙R$¢≈ló‡^˘˝‘$P∏±w⁄g£È.é".ó$í*2”*Ó∑≠y¶ÿh>◊qtySâ¯=æ2ÉÕoÍDõ ˙n )π≈Ê3ÆH=N"w3/‹ƒpÃ5oÈ%È√0S≠ZŒ∫ìã‘N∑kŒYìA°öü<gÙ‹÷qF=‚3©îf.`<PKÆæã∂≥˙D
+‘íi*˘≤√wí÷Öj@Zä‹Buo⁄Éº◊vnÕ)	ˆ…ùK'(?∞ûYbø]£Ê;NÈ“$‹‰0˚îSÛâIËK:‘M@I
+SgŒ55?p‰cÆΩ√‡Ò4’r©Ô;fAdı¶Ù‰ıË∏€Ín˘7Ò◊ƒd>R|mPvV:AxèB
+I]’l<Fi·oIÜë†|…HyˆãÚ®uö±±ömµO8ËØLz©Î'∏Ã¢àT¢vñR™T∞P;p êıª£Ï ë¸JŸÊtÿd·†NŒìªèƒ>îL‘
+‚#¨™l√ ˛¡qRF˝¸8i ı	èvCìE-4“∂V9≈ß™r·ÈÛl˝≥ÿ)=≈~+ ©û•S∑ﬂ˚È‚æ„ËÿFU≤ø»”Ãπª:uPÃ`hy˝Ï≈s\ïÎn˛z¸Õf∏Ôå›&ﬁÖ„NÒ dÂOÖfp˚…ˇ9¶Qµ»¸Ê,ÅÖ\ûdoê—sAY•öü€ué–úÈ∞î‘ë87ˇlü˙ÅçKÌ‡

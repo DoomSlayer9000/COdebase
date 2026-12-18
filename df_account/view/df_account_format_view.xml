@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	<!--
+	    =========================
+	    Account format
+	    =========================
+	    -->
+	        	<!-- Search -->
+    	<record id="df_format_line_filter" model="ir.ui.view">
+	        <field name="name">Account format line search</field>
+	        <field name="model">df.format.line</field>
+	        <field name="type">search</field>
+	        <field name="arch" type="xml">
+	           <search string="Account Format Line">
+                    <group>
+		            	<field name="code"/>
+		            	<field name="name"/>
+		               	<field name="format_id"/>
+		               	<field name="level"/>
+	               	</group>
+              </search>
+	        </field>
+	    </record>
+    	<!-- End Search -->
+
+		   	<!--  Form     -->
+		<record id="df_view_account_format_form" model="ir.ui.view">
+		    <field name="name">df.account.format.form</field>
+		    <field name="model">df.format</field>
+		    <field name="type">form</field>
+		    <field name="arch" type="xml">
+		        <form string="Account Format">
+		           	<group colspan="4" col="6">
+		    		 	<field name="code" />
+		       			<field name="name" options='{"regex": "^[a-zA-ZáéíóúüÁÉÍÓÚÜ\\-_\\ \\.]{1,40}$"}'/>
+		       			<field name="state" attrs="{'readonly': True}"/>
+		             	<field name="company_id" required="1" groups="base.group_multi_company"/>
+		             	<field name="separator" select="1" groups="base.group_extended"/>
+		       			<field name="active" groups="base.group_extended"/>
+	       				<field name="format_lines_id" />
+		            </group><!--
+		            <notebook>
+		                <page string="Line Format">
+		                	<field name="format_lines_id" nolabel="1" height="250" widget="many2one_list">
+			             		<tree colors="blue:type == 'view' ;black:type == 'normal' " editable="top" string="Format Items">
+			         		 		<field name="code" />
+			         				<field name="name" options='{"regex": "^[a-zA-ZáéíóúüÁÉÍÓÚÜ\\-_\\ \\.]{1,20}$"}'/>
+			         				<field name="level" />					            
+			         				<field name="length_level" options='{"regex": "^[1-9]{1,4}$"}'/>
+			         				<field name="parent_id" on_change="onchange_parent_id(parent_id)" context="{'parent': True}" options='{"nocreate": true}'/>
+    								<field name="descendants" invisible="1"/>								            
+		         					<field name="type" select="1"/>				         
+			                    </tree>
+		                    </field>
+		                </page>
+		            </notebook> -->
+		        </form>
+	    	</field>
+		</record>
+
+		<record id="df_view_account_format_line_form" model="ir.ui.view">
+		    <field name="name">df.account.format.line.form</field>
+		    <field name="model">df.format.line</field>
+		    <field name="type">form</field>
+		    <field name="arch" type="xml">
+		        <form string="Account Format">
+		           	<group colspan="4" col="6">
+       		 		<field name="code" />
+       				<field name="name" options='{"regex": "^[a-zA-ZáéíóúüÁÉÍÓÚÜ\\-_\\ \\.]{1,50}$"}'/>
+       				<field name="level" />					            
+       				<field name="length_level" options='{"regex": "^[1-9]{1,4}$"}'/>
+       				<field name="parent_id" on_change="onchange_parent_id(parent_id)" context="{'parent': True}" options='{"nocreate": true,"noopen": 1}'/>
+						<field name="descendants" invisible="1"/>
+      				<field name="type" select="1"/>	
+		            </group>
+		        </form>
+	    	</field>
+		</record>
+	        <!--  tree    	-->
+		<record id="df_view_account_format_list" model="ir.ui.view">
+			<field name="name">df.account.format.list</field>
+			<field name="model">df.format</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+	        	<tree colors="red:state == 'incomplete' ;black:state == 'complete' " string="Accounts format">
+					<field name="code" />
+		         	<field name="name" options='{"regex": "^[a-zA-ZáéíóúüÁÉÍÓÚÜ\\-_\\ \\.]{1,40}$"}'/>
+		         	<field name="state" attrs="{'readonly':True}"/>
+	            	<field name="company_id" required="1" groups="base.group_multi_company"/>
+	        	</tree>
+			</field>
+		</record>
+
+		<record id="df_view_account_format_line_list" model="ir.ui.view">
+			<field name="name">df.account.format.line.list</field>
+			<field name="model">df.format.line</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+          		<tree colors="blue:type == 'view' ;black:type == 'normal' " editable="top" string="Format Items">
+       		 		<field name="code" />
+       				<field name="name" options='{"regex": "^[a-zA-ZáéíóúüÁÉÍÓÚÜ\\-_\\ \\.]{1,50}$"}'/>
+       				<field name="level" />
+       				<field name="length_level" options='{"regex": "^[1-9]{1,4}$"}'/>
+       				<field name="parent_id" on_change="onchange_parent_id(parent_id)" context="{'parent': True}" options='{"nocreate": true}'/>
+						<field name="descendants" invisible="1"/>
+      				<field name="type" select="1"/>
+      				<field name="child_parent_ids"/>
+                  </tree>
+			</field>
+		</record>
+
+	        <!--  actions     --> 
+		<record id="action_account_format" model="ir.actions.act_window">
+			<field name="name">Account Format</field>
+			<field name="res_model">df.format</field>
+			<field name="view_id" ref="df_view_account_format_list"/>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="help">Create and manage the accounts format.</field>
+		</record>
+
+		<record id="action_account_format_line" model="ir.actions.act_window">
+			<field name="name">Account Format Line</field>
+			<field name="res_model">df.format.line</field>
+			<field name="view_id" ref="df_view_account_format_line_list"/>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="help">Create and manage the accounts format line.</field>
+		</record>
+	
+	         <!-- Left Main Menu -->
+		<menuitem name="Account Format" 
+					id="menu_action_account_format" 
+					parent="account.account_account_menu" 
+					sequence="12" groups="base.group_extended"/>
+		<menuitem name="Format" 
+					action="action_account_format" 
+					id="menu_action_format" 
+					parent="menu_action_account_format" 
+					sequence="12" groups="base.group_extended"/>
+		<menuitem name="Format Lines" 
+					action="action_account_format_line" 
+					id="menu_action_format_line" 
+					parent="menu_action_account_format" 
+					sequence="12" groups="base.group_extended"/>
+	</data>
+</openerp>

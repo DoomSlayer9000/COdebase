@@ -1,0 +1,69 @@
+<openerp>
+	<data>
+
+		<record id="df_wizard_init_config_view" model="ir.ui.view">
+			<field name="name">df.hr.init.config.form</field>
+			<field name="model">df.hr.init.config</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="base.res_config_view_base" />
+			<field name="arch" type="xml">
+				<data>
+					<form position="attributes">
+						<attribute name="string">Human Resources Configuration</attribute>
+					</form>
+					<separator string="title" position="attributes">
+						<attribute name="string">Company Settings for Human Resources</attribute>
+					</separator>
+					<xpath expr="//label[@string='description']" position="attributes">
+						<attribute name="string">This will configure your company settings for human resources</attribute>
+						<attribute name="width">150</attribute>
+					</xpath>
+					<xpath expr='//separator[@string="vsep"]' position='attributes'>
+						<attribute name='rowspan'>15</attribute>
+						<attribute name='string'></attribute>
+					</xpath>
+					<xpath expr="//button[@string='Cancel']" position="replace"/>
+                    <group string="res_config_contents" position="replace">
+						<field name="company_id" widget="selection"
+							on_change="onchange_company(company_id)" />
+						<field name="start_date" />
+						<field name="company_type" />
+						<field name="formula_p2_calculation" />
+						<newline />
+						<separator col="4" colspan="6" string="About Id Cards and Employee's Code" />
+						<group colspan="6" col="6">
+							<field name="use_id_card" on_change="onchange_use_id_card(use_id_card)" />
+							<field name="code_equal_id_card"
+								on_change="onchange_code_equal_id_card(code_equal_id_card,code_length)" />
+							<field name="code_from_id_number" />
+						</group>
+						<field name="code_length"
+							on_change="onchange_code_length(code_equal_id_card,code_length)" />
+						<field name="id_card_length"
+							on_change="onchange_id_card_length(code_equal_id_card,id_card_length)"
+							attrs="{'invisible':[('use_id_card','=',False)]}" />
+					</group>
+				</data>
+			</field>
+		</record>
+
+		<record id="action_df_wizard_init_config" model="ir.actions.act_window">
+			<field name="name">Human Resources Configuration</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.init.config</field>
+			<field name="view_id" ref="df_wizard_init_config_view" />
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="target">new</field>
+		</record>
+
+		<!-- register configuration wizard -->
+		<record id="todo_df_wizard_init_config" model="ir.actions.todo">
+			<field name="action_id" ref="action_df_wizard_init_config" />
+			<field name="category_id" ref="hr.category_hr_management_config" />
+			<field name="type">automatic</field>
+			<field name="sequence">11</field>
+		</record>
+
+	</data>
+</openerp>

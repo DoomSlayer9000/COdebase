@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<!-- Bank account category action -->
+		<record id="df_action_automatic_bank_charges" model="ir.actions.act_window">
+			<field name="name">Automatic Bank Charges</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.finance.document</field>
+			<field name="view_mode">tree</field>
+			<field name="view_id" ref="df_finance.df_finance_document_general_tree_view"/>
+			<field name="context">{}</field>
+			<field name="domain">[('type','=','automated_charges'),('nature','=','debit')]</field>
+			
+			
+		</record>
+
+		<!-- Bank account category menu option --> 
+		<menuitem id="df_automatic_bank_charges_item_menu" 
+					name="Automatic bank charges"
+					parent="df_bank_group_menu" 
+					action="df_action_automatic_bank_charges" 
+					sequence="3" />
+	</data>
+</openerp>

@@ -1,0 +1,189 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_cash_treasury
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2014-03-05 15:50+0000\n"
+"PO-Revision-Date: 2014-03-05 15:50+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: df_cash_treasury
+#: model:ir.model,name:df_cash_treasury.model_df_finance_document_line
+msgid "Document line"
+msgstr "Línea del documento"
+
+#. module: df_cash_treasury
+#: code:addons/df_cash_treasury/wizard/df_finance_document_line_update2.py:45
+#, python-format
+msgid "Update Financial Document Line"
+msgstr "Actualizar Línea de Documento Financiero"
+
+#. module: df_cash_treasury
+#: code:addons/df_cash_treasury/df_cash_finance_document_line.py:265
+#, python-format
+msgid "You must define the bank account."
+msgstr "Debe definir las cuentas del diario asociado a la cuenta bancaria."
+
+#. module: df_cash_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The delevery date cannot be before the emission date and after due date."
+msgstr "¡Error! La fecha de entrega no debe ser anterior a la fecha de emisión, ni posterior a la fecha de vencimiento."
+
+#. module: df_cash_treasury
+#: field:df.finance.document.line.update2,note:0
+#: model:ir.model.fields,field_description:df_cash_treasury.field_df_finance_document_line_update2_note
+msgid "Note"
+msgstr "Notas"
+
+#. module: df_cash_treasury
+#: code:addons/df_cash_treasury/df_cash_finance_document_line.py:302
+#, python-format
+msgid "You must define fund associated to line."
+msgstr "Debe definir el fondo asociado a la línea."
+
+#. module: df_cash_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The sum of the amount of detail lines can not be greater than the amount of the financial document."
+msgstr "¡Error! La suma del importe de las líneas de detalle no debe ser mayor al importe del documento financiero."
+
+#. module: df_cash_treasury
+#: view:df.finance.document.line.update2:0
+msgid "Finance Document Line"
+msgstr "Línea de detalle del documento financiero."
+
+#. module: df_cash_treasury
+#: constraint:df.finance.document.line:0
+msgid "The amount of detail lines must be greater than zero."
+msgstr "El importe de las líneas de detalle debe ser mayor que cero."
+
+#. module: df_cash_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The code must be unique."
+msgstr "Error: El código debe ser único."
+
+#. module: df_cash_treasury
+#: constraint:df.finance.document:0
+msgid "Error: All payment order´s suppliers                     must be equals than financial document´s partner."
+msgstr "Error: Los proveedores de las órdenes y de los documentos financieros deben coincidir."
+
+#. module: df_cash_treasury
+#: view:df.finance.document.line.update2:0
+msgid "Update"
+msgstr "Actualizar"
+
+#. module: df_cash_treasury
+#: constraint:df.finance.document:0
+msgid "Error: Have to exist at least one valid                     payment order detail line in the document."
+msgstr "Error: Debe existir al menos una línea de detalle de orden válida en el documento financiero."
+
+#. module: df_cash_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The bank accounts of the document and the cross_references have to be of different currencies."
+msgstr "¡Error! La cuenta bancaria de la compañía del documento y las de los documentos de referencias cruzadas deben tener diferentes monedas."
+
+#. module: df_cash_treasury
+#: constraint:df.finance.document:0
+msgid "Error! Must be at least one detail line item in the financial document."
+msgstr "¡Error! Debe haber al menos una línea de detalle en el documento financiero."
+
+#. module: df_cash_treasury
+#: code:addons/df_cash_treasury/df_cash_finance_document_line.py:310
+#, python-format
+msgid "You must define the operation account."
+msgstr "Debe definir la cuenta asociada a la operación."
+
+#. module: df_cash_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The due date cannot be before the emission date."
+msgstr "¡Error! La fecha de vencimiento no debe ser anterior a la fecha de emisión."
+
+#. module: df_cash_treasury
+#: constraint:df.finance.document:0
+msgid "Error: All reception date´s payment order´s lines                     must be bigger than emmission date´s financial document."
+msgstr "Error: Las fechas de recepción de las órdenes deben ser anteriores a las fechas de emisión del documento financiero."
+
+#. module: df_cash_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The emission date cannot be after today and before the open date of company bank account."
+msgstr "¡Error! La fecha de emisión no debe ser posterior a la fecha actual, ni anterior a la fecha de apertura de la cuenta bancaria de su compañía."
+
+#. module: df_cash_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The cross-reference document must have the same partner that the base document"
+msgstr "¡Error! El cliente/proveedor del documento referenciado debe ser el mismo que el del documento que lo referencia."
+
+#. module: df_cash_treasury
+#: field:df.finance.document.line,fund_id:0
+#: field:df.finance.document.line.update2,fund_id:0
+#: model:ir.model.fields,field_description:df_cash_treasury.field_df_finance_document_line_fund_id
+#: model:ir.model.fields,field_description:df_cash_treasury.field_df_finance_document_line_update2_fund_id
+msgid "Cash Fund"
+msgstr "Fondo de Caja"
+
+#. module: df_cash_treasury
+#: code:addons/df_cash_treasury/df_cash_finance_document_line.py:265
+#: code:addons/df_cash_treasury/df_cash_finance_document_line.py:301
+#: code:addons/df_cash_treasury/df_cash_finance_document_line.py:309
+#, python-format
+msgid "Error!"
+msgstr "¡Error!"
+
+#. module: df_cash_treasury
+#: constraint:df.finance.document:0
+msgid "Error: All payment order´s supplier bank accounts                     must be equals than financial document´s partner                          bank accounts."
+msgstr "Error: Todas las cuentas bancarias de proveedores de las órdenes deben ser iguales a las cuentas bancarias asociadas de documentos financieros."
+
+#. module: df_cash_treasury
+#: model:ir.model,name:df_cash_treasury.model_df_finance_document_line_update2
+msgid "df.finance.document.line.update2"
+msgstr "df.finance.document.line.update2"
+
+#. module: df_cash_treasury
+#: help:df.finance.document.line,fund_id:0
+#: help:df.finance.document.line.update2,fund_id:0
+msgid "It is used for accounting for this document"
+msgstr "Es usado en la contabilización de este documento."
+
+#. module: df_cash_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The bank accounts of the document and their children have to be in the same currency."
+msgstr "¡Error! Las cuentas bancarias de un documento y las subcuentas de estas deben tener la misma moneda."
+
+#. module: df_cash_treasury
+#: model:ir.model,name:df_cash_treasury.model_df_finance_document
+msgid "Base Document"
+msgstr "Documento base"
+
+#. module: df_cash_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The person who receives the document must be different from the person who deliver."
+msgstr "¡Error! La persona que recibe el documento tiene que ser diferente a la persona que lo entrega."
+
+#. module: df_cash_treasury
+#: constraint:df.finance.document:0
+msgid "Error: All payment order´s company bank accounts                     must be equals than financial document´s company                          bank account."
+msgstr "Error: Las cuentas bancarias de la compañía y las cuentas bancarias de los documentos financieros deben coincidir."
+
+#. module: df_cash_treasury
+#: constraint:df.finance.document:0
+msgid "Error! A document cannot be referenced to the same"
+msgstr "¡Error! Un documento no se debe referenciar a sí mismo."
+
+#. module: df_cash_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The receipt date cannot be before the emission date and delivery date and after due date."
+msgstr "¡Error! La fecha de recepción no debe ser menor que la fecha de emisión y la fecha de entrega, ni mayor que la fecha de vencimiento."
+
+#. module: df_cash_treasury
+#: constraint:df.finance.document:0
+msgid "Error! The cross-reference document exists"
+msgstr "¡Error! La referencia cruzada del documento ya ha sido asignada."
+

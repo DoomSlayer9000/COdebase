@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<openerp>
+    <data noupdate="1">
+        <record id="dep_support" model="hr.department">
+			<field name="name">Soporte</field>
+			<field name="category">support</field>
+		</record>
+		
+		<record id="support_company" model="res.company">
+            <field name="name">Acueducto y Alcantarillado</field>
+        </record>
+        
+        <record id="support_partner" model="res.partner">
+            <field name="name">Transporte Provincial</field>
+        </record>
+        
+         <record id="partner_address" model="res.partner.address">
+            <field name="name">Pino Manuel</field>
+            <field name="active">True</field>
+            <field name="country_id">200000052</field>
+            <field name="last_name">Pino</field>
+            <field name="first_name">Manuel</field>
+            <field name="partner_id" ref="support_partner"/>
+        </record>
+        
+              
+        <record id="support_company2" model="res.company">
+            <field name="name">Desoft</field>
+        </record>
+        
+            <record id="support_employee" model="hr.employee">
+			<field name="name">Diana</field>
+			<field name="last_name1">Rodríguez</field>
+			<field name="last_name2">Paz</field>
+			<field name="code">020</field>
+			<field name="gender">female</field>
+			<field name="identification_id">84032822261</field>
+			<field name="birthday">1984-03-28</field>
+			<field name="phone">327273</field>
+			<field name="mobile_phone">505256991</field>
+			<field name="email">diana@ssp.desoft.cu</field>
+			</record>
+    </data>
+</openerp>

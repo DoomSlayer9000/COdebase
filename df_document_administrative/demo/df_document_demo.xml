@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<record id="provincia_ciego_de_avila" model="res.country.state">
+			<field name="name">Ciego de Ávila</field>
+			<field name="code">CAV</field>
+			<field model="res.country" name="country_id" ref="base.us"/>
+		</record>
+		<!--
+			Serie
+			-->    
+		<record id="serie_1" model="df.document.classification">
+			<field name="name">Serie Documental 1</field>
+			<field name="classification_type">5</field>
+			<field name="parent_id" ref="df_document_classification" />
+			<field name="code">SD</field>
+		</record>
+        
+		<record id="carpeta_documento" model="df.document.classification">
+			<field name="name">Mis Documentos</field>
+			<field name="parent_id" ref="serie_1" />
+			<field name="classification_type">0</field>
+			<field name="isfile">True</field>
+		</record>
+		
+		<record id="soporte" model="df.document.support">
+			<field name="name">Soporte</field>
+		</record>
+		
+		<record id="tipo_documental" model="df.document.type">
+			<field name="name">Tipo Documental</field>
+		</record>
+		
+		<record id="procedencia" model="res.partner.address">
+			<field name="name">Procedencia</field>
+			<field name="zip">2</field>
+			<field name="fax">033-21-3337</field>
+			<field name="email">jose.inda@cav.desoft.cu</field>
+			<field name="phone">033-21-3337</field>
+			<field name="state_id" ref="provincia_ciego_de_avila"/>
+			<field model="res.country" name="country_id" ref="base.us"/>
+		</record>
+		
+		
+		<!--<record id="doc1" model="df.document.administrative">
+				<field name="name">Documento 1</field>
+				<field name="datas_fname">Documento 1</field>
+				<field name="classification">qualification_information</field>
+				<field name="support" ref="soporte"/>
+				<field name="means_of_production">txt</field>
+				<field name="procedence" ref="procedencia"/>
+				<field name="document_type" ref="tipo_documental"/>
+				<field name="issue">Asunto</field>
+				<field name="location">Localizacion</field>
+				<field eval="time.strftime('%Y-%m-03')" name="pending_date" />
+				<field name="state">created</field>
+				<field name="responsible" model="res.users" ref="base.user_root"/>
+				<field name="parent_id" ref="carpeta_documento"/>
+			</record>
+
+			<record id="doc2" model="df.document.administrative">
+				<field name="name">Documento 2</field>
+				<field name="datas_fname">Documento 2</field>
+				<field name="classification">qualification_information</field>
+				<field name="support" ref="soporte"/>
+				<field name="means_of_production">txt</field>
+				<field name="procedence" ref="procedencia"/>
+				<field name="document_type" ref="tipo_documental"/>
+				<field name="issue">Asunto</field>
+				<field name="location">Localizacion</field>
+				<field eval="time.strftime('%Y-%m-03')" name="pending_date" />
+				<field name="state">created</field>
+				<field name="responsible" model="res.users" ref="base.user_root"/>
+
+			</record>
+			-->
+	</data>
+</openerp>

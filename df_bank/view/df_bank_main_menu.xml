@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+		<!-- Bank Main Menu-->
+    	<menuitem id="df_bank_group_menu" 
+    				name="Bank" 
+    				sequence="2" 
+            		parent="df_base.df_finance_top_menu" 
+            		groups="group_bank_user"/>
+        <!-- End Bank Main Menu-->
+        
+        <!-- Credits -->
+        <menuitem id="df_bank_credit_group_menu" 
+					name="Credits" 
+					sequence="1" 
+					parent="df_bank_group_menu" />
+        <!-- End Credits Menu -->
+        
+        <!-- Debits -->
+        <menuitem id="df_bank_debit_group_menu" 
+					name="Debits" 
+					sequence="2" 
+					parent="df_bank_group_menu" />
+        <!-- End Debits Menu -->
+        
+
+              
+       <!-- Bank Configuration Menu-->
+		<menuitem id="df_bank_credit_group_menu" 
+					name="Bank" 
+					sequence="2" 
+					parent="df_bank_group_menu" />
+		<!--End Bank Configuration Menu-->
+		
+		<!--Banking Configuration Main Menu-->
+		<menuitem id="df_banking_conf_menu" 
+					name="Banking"
+					parent="df_base.df_finance_conf_group_menu"
+					sequence="3" 
+					groups="group_bank_user"/>
+		<!--End Banking Configuration Main Menu-->
+		
+		<!--Banking Agency Menu-->
+		<menuitem id="df_banking_agency_item_menu" 
+					name="Bank Agencies" 
+					parent="df_banking_conf_menu"
+					action="base.action_res_bank_form" 
+					sequence="0" />
+		<!--Banking Agency Menu-->
+			
+	   <!-- Bank Account Category Menu-->
+		<menuitem id="df_bank_account_category_item_menu" 
+					name="Bank account categories"
+					parent="df_banking_conf_menu" 
+					action="df_base.df_action_bank_account_category_form" 
+					sequence="1" />
+		
+		<!--Bank account menu option-->
+		<menuitem id="df_bank_account_item_menu" 
+					name="Bank accounts" 
+					parent="df_banking_conf_menu"
+					action="df_base.df_action_bank_account_form" 
+					sequence="2" />
+	</data>
+</openerp>

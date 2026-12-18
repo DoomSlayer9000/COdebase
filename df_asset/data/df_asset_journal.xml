@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data noupdate="1">
+
+        <record id="account_asset_analytic_journal" model="account.analytic.journal">
+            <field name="name">Asset Analytic Journal</field>
+            <field name="code">ACASA</field>
+            <field name="type">asset</field>
+        </record>
+
+        <record id="sequence_asset_journal" model="ir.sequence">
+            <field name="name">Asset Journal</field>
+            <field eval="1" name="padding"/>
+            <field name="prefix">AAS/%(year)s/</field>
+        </record>
+
+        <record id="view_account_asset_category_view" model="account.journal.view">
+            <field name="name">Asset Category Journal View</field>
+        </record>
+        <record id="asset_col1_multi" model="account.journal.column">
+            <field name="view_id" ref="view_account_asset_category_view"/>
+            <field name="name">Journal Entry</field>
+            <field name="field">move_id</field>
+            <field eval="False" name="required"/>
+            <field eval="1" name="sequence"/>
+        </record>
+
+        <record id="account_asset_journal" model="account.journal">
+            <field name="name">Asset Journal</field>
+            <field name="code">ACAS</field>
+            <field name="type">asset</field>
+            <field name="analytic_journal_id" ref="df_asset.account_asset_analytic_journal"/>
+            <field name="view_id" ref="view_account_asset_category_view"/>
+            <field name="sequence_id" ref="df_asset.sequence_asset_journal"/>
+        </record>
+    </data>
+</openerp>

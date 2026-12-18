@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	 <data>
+    	    <record model="ir.ui.view" id="df_budget_plan_restore_historic_rejected_form_wizard">
+                <field name="name">df.budget.plan.restore.historic.rejected.form</field>
+                <field name="model">df.budget.plan.restore.historic.rejected</field>
+                <field name="type">form</field>
+                <field name="arch" type="xml">
+                    <form string="Restore a plan from the historic of rejected plans">
+                    	<group col="4" colspan="4">
+	               			<separator string="Enter the new code for the plan" colspan="4"/>
+			                <group col="2" colspan="2" states="restore">
+			                    <field name="code" />
+			                </group>
+			                <field name="state" invisible="1" colspan="2"/>
+			                <newline />
+			                <separator colspan="4"/>
+			                <button string="Cancel" special="cancel" icon="gtk-cancel" states="restore" />
+			                <button string="Restore" name="restore_plan" type="object" icon="gtk-execute" states="restore" />
+			                <group colspan="2"/>
+		                </group>
+                    </form>
+                </field>
+            </record>
+            
+            <record id="df_budget_plan_restore_historic_rejected_wizard" model="ir.actions.act_window">
+	            <field name="name">Restore a plan from the historic of rejected plans</field>
+	            <field name="model">df.budget.plan.historic.rejected</field>
+	            <field name="res_model">df.budget.plan.restore.historic.rejected</field>
+	            <field name="view_type">form</field>
+	            <field name="view_mode">form</field>
+	            <field name="target">new</field>
+        	</record>
+    </data>
+</openerp>

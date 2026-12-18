@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	   <!-- 
+       ==========================
+       ==== Key Process Value ===
+       ==========================
+       -->
+            <record model="ir.ui.view" id="df_internal_control_key_process_value_tree_view">
+                <field name="name">df.internal.control.key.proces.value.tree</field>
+                <field name="model">df.internal.control.key.process.value</field>
+                <field name="type">tree</field>
+                <field name="arch" type="xml">
+                    <tree string="Key Process Value" editable="top"
+                    options='{"deletable": false, "addable": null, "selectable": true}'>
+                        <field name="value"/>
+                    </tree>
+                </field>
+            </record>	   
+
+            <record model="ir.actions.act_window" id="df_action_internal_control_key_process_value_tree_view">
+                <field name="res_model">df.internal.control.key.process.value</field>
+                <field name="view_type">form</field>
+                <field name="view_mode">tree</field>
+                <field name="view_id" ref="df_internal_control_key_process_value_tree_view"/>
+            </record>
+
+            <menuitem id="df_internal_control_key_process_value_access_item_menu" 
+            name="Key Process Value" 
+            parent="df_internal_control_base.df_internal_control_configuration_top_menu"
+            action="df_action_internal_control_key_process_value_tree_view"/>  
+	   
+	   <!-- 
+	   ==========================
+	   ====== Key Process =======
+	   ==========================
+	    -->
+		<record model="ir.ui.view" id="df_internal_control_key_process_tree_view">
+            <field name="name">df.internal.control.key.process.tree</field>
+            <field name="model">df.internal.control.key.process</field>
+            <field name="priority">16</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Key Processes"
+                colors="green:is_key_process == True; gray:is_key_process == False">
+                    <field name="process_id"/>
+                    <field name="result_total"/>
+                    <field name="result_sum_impact"/>
+                    <field name="result_porcent_impact" widget="progressbar"/>
+                    <field name="is_key_process" invisible="1"/>
+                </tree>
+            </field>
+        </record>
+        
+        <record model="ir.ui.view" id="df_internal_control_key_process_form_view">
+            <field name="name">df.internal.control.key.process.form</field>
+            <field name="model">df.internal.control.key.process</field>
+            <field name="type">form</field>
+            <field name="priority">16</field>
+            <field name="arch" type="xml">
+                <form string="Key Process" options='{"duplicate": false}'>
+                    <group colspan="4" col="7">
+                        <field name="process_id" colspan="7" domain="[('state', '=', 'vacancy')]"/>
+                        <field name="result_total"/>
+                        <field name="result_sum_impact"/>
+                        <field name="result_porcent_impact" widget="progressbar"
+                        options='{"modifiers": {"color":{"green": [["is_key_process", "&#61;", 1]], "gray": [["is_key_process", "&#61;", 0]]}}}'/>    
+                        <field name="is_key_process" invisible="1"/>  
+                        <field name="state" invisible="1"/>
+                    </group>
+                    <notebook colspan="4">
+                        <page string="Key Subprocesses">
+                            <field name="key_subprocess_ids" 
+                            colspan="4" nolabel="1"
+                            context="{'form':'key_process', 'process_id': process_id}">
+                                <tree options='{"deletable": false, "addable": null}'
+                                colors="green:is_key_subprocess == True; gray:is_key_subprocess == False">
+                                    <field name="subprocess_id"/>
+                                    <field name="result_total" sum="Total"/>
+                                    <field name="result_sum_impact" sum="Total"/>
+                                    <field name="result_porcent_impact" widget="progressbar"/> 
+                                    <field name="is_key_subprocess" invisible="1"/>                                   
+                                </tree>
+                            </field>
+                        </page>                        
+                    </notebook>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="df_internal_control_key_process_search_view">
+            <field name="name">df.internal.control.key.process.search</field>
+            <field name="model">df.internal.control.key.process</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="process_id"/>                    
+                </search>
+            </field>
+        </record>
+        <record model="ir.actions.act_window" id="df_action_internal_control_key_process_form">
+            <field name="res_model">df.internal.control.key.process</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="df_internal_control_key_process_tree_view"/>
+            <field name="search_view_id" ref="df_internal_control_key_process_search_view"/>
+        </record>
+
+		<menuitem id="df_key_process_item_menu"
+			name="Key Process"
+			parent="df_internal_control_base.df_internal_control_process_management_top_menu"
+			action="df_action_internal_control_key_process_form" sequence="10"/>
+	</data>
+</openerp>

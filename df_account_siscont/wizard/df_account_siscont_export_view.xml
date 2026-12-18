@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+
+<!-- Export data from siscont -->
+
+  		<record id="df_account_siscont_export_form_view" model="ir.ui.view">
+			<field name="name">df.account.siscont.export.form.view</field>
+			<field name="model">df.account.siscont.export</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Export">
+				    <group col="6">
+						<separator string="The file is created." colspan="6"/>
+						<field name="module_file" filename="module_filename" readonly="1" colspan="4"/>
+						<field name="module_filename" invisible="1" colspan="2"/>
+						<separator colspan="6"/>
+						<button special="cancel" string="Close" icon="gtk-cancel" colspan="1"/>
+						<group colspan="5"/>
+					</group>
+				</form>
+			</field>
+		</record>
+
+		<record id="df_action_account_siscont_export_form" model="ir.actions.act_window">
+			<field name="name">Export</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.account.siscont.export</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="target">new</field>
+		</record>
+
+        <act_window id="df_action_account_siscont_export"
+    		key2="client_action_multi" name="Export data to SISCONT"
+    		res_model="df.account.siscont.export" src_model="account.move"
+    		view_mode="form" target="new" view_type="form"/>
+
+
+    </data>
+</openerp>

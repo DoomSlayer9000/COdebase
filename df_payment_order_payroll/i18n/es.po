@@ -1,0 +1,283 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+# 	* df_payment_order_payroll
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2013-12-03 15:29+0000\n"
+"PO-Revision-Date: 2014-01-17 15:08-0500\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+"X-Generator: Poedit 1.5.4\n"
+
+#. module: df_payment_order_payroll
+#: field:df.payroll.treasury,financial_id:0
+msgid "Indicator"
+msgstr "Indicador"
+
+#. module: df_payment_order_payroll
+#: constraint:account.move:0
+msgid "You can not create more than one move per period on centralized journal"
+msgstr ""
+"No puede crear más de un movimiento por periodo en un diario centralizado"
+
+#. module: df_payment_order_payroll
+#: view:df.payment.order.payroll.wizard:0
+msgid "Payroll's payment order"
+msgstr "Orden de pago de nómina"
+
+#. module: df_payment_order_payroll
+#: constraint:df.payment.order:0
+msgid ""
+"Error: The partner bank account has to be in the currency below to the "
+"payment order type and cant be closed."
+msgstr ""
+"Error: La cuenta bancaria del cliente/proveedor debe ser de la misma moneda "
+"de la orden y no debe estar cerrada."
+
+#. module: df_payment_order_payroll
+#: help:df.payment.order.payroll.wizard,payment_order_type_id:0
+#: help:df.payroll.treasury,payment_order_type_id:0
+msgid "Type associated with the payment order."
+msgstr "Tipo de la orden de pago a solicitar."
+
+#. module: df_payment_order_payroll
+#: constraint:df.payment.order:0
+msgid ""
+"Error: Have to exist at least one valid detail line in the payment order."
+msgstr ""
+"Error: Tiene que existir al menos una línea de detalle válida en la orden."
+
+#. module: df_payment_order_payroll
+#: constraint:hr.payslip.run:0
+msgid "Payslip 'Date Start' must be before 'Date End'."
+msgstr "Fecha de inicio del slip de pago debe ser anterior a la de fin"
+
+#. module: df_payment_order_payroll
+#: field:df.payment.order.payroll.wizard,payment_order_type_id:0
+#: field:df.payroll.treasury,payment_order_type_id:0
+msgid "Payment order type"
+msgstr "Tipo de orden de pago"
+
+#. module: df_payment_order_payroll
+#: field:hr.payslip.run,payroll_payment_order_ids:0
+msgid "Payroll Payment Order"
+msgstr "Orden de pago de nómina"
+
+#. module: df_payment_order_payroll
+#: help:df.payment.order.payroll.wizard,employee_id:0
+#: help:df.payroll.treasury,supplier_id:0
+msgid "Supplier (of employee''s type) who is directed to the payment order."
+msgstr "Proveedor (de tipo empleado) a quien va dirigida la orden de pago."
+
+#. module: df_payment_order_payroll
+#: field:df.payroll.payment.order,payslip_run_id:0
+msgid "Payslip run"
+msgstr "Ciclo de pago"
+
+#. module: df_payment_order_payroll
+#: field:df.payment.order.payroll.wizard,employee_id:0
+msgid "Employee"
+msgstr "Empleado"
+
+#. module: df_payment_order_payroll
+#: constraint:df.payment.order:0
+msgid ""
+"Error: The reference payment order has to be in different currency that the "
+"current payment order"
+msgstr ""
+"Error: La orden de referencia tiene que estar en una moneda distinta a la de "
+"la orden."
+
+#. module: df_payment_order_payroll
+#: field:df.payroll.treasury,title:0
+msgid "Payment Order Title"
+msgstr "Título de la Orden de pago"
+
+#. module: df_payment_order_payroll
+#: model:ir.model,name:df_payment_order_payroll.model_df_payroll_payment_order
+msgid "df.payroll.payment.order"
+msgstr "df.payroll.payment.order"
+
+#. module: df_payment_order_payroll
+#: help:df.payroll.treasury,is_by_employee:0
+msgid "If its checked, indicates that payment order line is by employee"
+msgstr ""
+"Si está marcado, indica que la Orden de pago tiene una línea por cada "
+"empleado. "
+
+#. module: df_payment_order_payroll
+#: constraint:df.payment.order:0
+msgid "Error: The reception date can't less than the emission date."
+msgstr ""
+"Error: La fecha de recepción no puede ser anterior a la fecha de emisión."
+
+#. module: df_payment_order_payroll
+#: field:df.payroll.payment.order,inherit_order_id:0
+#: field:df.payroll.payment.order,read_time_stamp:0
+#: field:df.payroll.treasury,read_time_stamp:0
+msgid "unknown"
+msgstr "Desconocido"
+
+#. module: df_payment_order_payroll
+#: field:df.payment.order.payroll.wizard,bank_account_id:0
+msgid "Bank account"
+msgstr "Cuenta de banco"
+
+#. module: df_payment_order_payroll
+#: code:addons/df_payment_order_payroll/df_payment_order_payroll.py:0
+#: field:df.payroll.treasury,payroll_id:0
+#: selection:df.payment.order,provenance:0
+#, python-format
+msgid "Payroll"
+msgstr "Nómina"
+
+#. module: df_payment_order_payroll
+#: constraint:df.payment.order:0
+msgid ""
+"Error: The company bank account has to be in the currency below to the "
+"payment order type and cant be closed."
+msgstr ""
+"Error: La cuenta bancaria de la compañía tiene que estar en la moneda del "
+"tipo de orden seleccionada y no puede estar cerrada."
+
+#. module: df_payment_order_payroll
+#: code:addons/df_payment_order_payroll/wizard/df_payment_order_payroll.py:0
+#, python-format
+msgid "\"%s\" payroll has not an indicator associated."
+msgstr "La nómina \"%s\" no tiene ningún indicador asociado."
+
+#. module: df_payment_order_payroll
+#: model:ir.model,name:df_payment_order_payroll.model_hr_payslip_run
+msgid "Payslip Batches"
+msgstr "Ciclo de pago"
+
+#. module: df_payment_order_payroll
+#: view:df.payment.order.payroll.wizard:0 view:hr.payslip.run:0
+msgid "Solicit payment order"
+msgstr "Crear solicitud de pago"
+
+#. module: df_payment_order_payroll
+#: model:ir.model,name:df_payment_order_payroll.model_df_payroll_treasury
+msgid "Payroll- Payment Order"
+msgstr "Nómina - Orden de Pago"
+
+#. module: df_payment_order_payroll
+#: constraint:hr.payslip.run:0
+msgid "The payroll already has a pay cycle for these dates."
+msgstr "La nómina ya tiene un ciclo de pago para estas fechas."
+
+#. module: df_payment_order_payroll
+#: field:df.payroll.treasury,is_by_employee:0
+msgid "Lines by employee"
+msgstr "Líneas por empleado"
+
+#. module: df_payment_order_payroll
+#: constraint:df.payment.order:0
+msgid "Error: The emission date can't bigger than today."
+msgstr "Error: La fecha de emisión no puede ser posterior a la fecha actual."
+
+#. module: df_payment_order_payroll
+#: code:addons/df_payment_order_payroll/df_payment_order_payroll.py:66
+#, python-format
+msgid "You can not delete a payment order with provenace from payroll."
+msgstr "No puede eliminar una orden de pago con procedencia de nómina."
+
+#. module: df_payment_order_payroll
+#: model:ir.model,name:df_payment_order_payroll.model_df_payment_order
+msgid "df.payment.order"
+msgstr "Orden de Pago"
+
+#. module: df_payment_order_payroll
+#: help:df.payment.order.payroll.wizard,bank_account_id:0
+#: help:df.payroll.treasury,bank_account_id:0
+msgid "Bank account from which payment solicit to made."
+msgstr "Cuenta bancaria de la cual se solicita realizar el pago."
+
+#. module: df_payment_order_payroll
+#: help:df.payroll.payment.order,payslip_run_id:0
+msgid "Payroll linked with payment order."
+msgstr "Orden de pago enlazada con el ciclo de pago"
+
+#. module: df_payment_order_payroll
+#: code:addons/df_payment_order_payroll/df_payment_order_payroll.py:134
+#, python-format
+msgid "Asking payroll payment order"
+msgstr "Solicitando orden de pago de nómina"
+
+#. module: df_payment_order_payroll
+#: code:addons/df_payment_order_payroll/df_payment_order_payroll.py:66
+#, python-format
+msgid "Error"
+msgstr "Error"
+
+#. module: df_payment_order_payroll
+#: field:df.payroll.treasury,supplier_bank_account_id:0
+msgid "Supplier bank account"
+msgstr "Cuenta bancaria del proveedor"
+
+#. module: df_payment_order_payroll
+#: constraint:df.payment.order:0
+msgid ""
+"Error: The partner bank account selected don´t below to the partner selected."
+msgstr ""
+"Error: La cuenta bancaria del cliente/proveedor seleccionada no está dentro "
+"de las cuentas bancarias del cliente/proveedor seleccionado."
+
+#. module: df_payment_order_payroll
+#: model:ir.model,name:df_payment_order_payroll.model_df_payment_order_payroll_wizard
+msgid "df.payment.order.payroll.wizard"
+msgstr "df.payment.order.payroll.wizard"
+
+#. module: df_payment_order_payroll
+#: model:ir.model,name:df_payment_order_payroll.model_account_move
+msgid "Account Entry"
+msgstr "Asiento contable"
+
+#. module: df_payment_order_payroll
+#: constraint:df.payment.order:0
+msgid ""
+"Error: The provider is not correct. Verify that the selected vendor is "
+"provider type if the selected provenance is Purchase, otherwise the provider "
+"must be of type employee."
+msgstr ""
+"Error: El proveedor seleccionado no es correcto. Verifique dependiendo de la "
+"naturaleza de la orden si debe seleccionar un cliente, un proveedor o un "
+"empleado."
+
+#. module: df_payment_order_payroll
+#: field:df.payroll.treasury,supplier_id:0
+msgid "Supplier"
+msgstr "Proveedor"
+
+#. module: df_payment_order_payroll
+#: field:df.payment.order.payroll.wizard,partner_company_id:0
+#: field:df.payroll.treasury,partner_company_id:0
+msgid "Partner company"
+msgstr "Cliente/proveedor de mi compañía"
+
+#. module: df_payment_order_payroll
+#: field:hr.payslip.run,payment_order_id:0
+msgid "Payment order"
+msgstr "Orden de pago"
+
+#. module: df_payment_order_payroll
+#: field:df.payroll.treasury,bank_account_id:0
+msgid "Company bank account"
+msgstr "Cuenta bancaria de la compañía"
+
+#. module: df_payment_order_payroll
+#: field:df.payment.order.payroll.wizard,currency_id:0
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: df_payment_order_payroll
+#: field:df.payroll.treasury,salary_rule_id:0
+msgid "Salary Rule"
+msgstr "Regla salarial"

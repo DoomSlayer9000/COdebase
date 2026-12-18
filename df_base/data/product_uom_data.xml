@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<openerp>
+    <data noupdate="1">
+		<!-- Resource: product.uom.categ -->
+		<record id="product_uom_categ_vol" model="product.uom.categ">
+			<field name="name">Volume / Capacity</field>
+		</record>
+			
+		<!-- Resource: product.uom -->
+		<record id="product_uom_cc" model="product.uom">
+	            <field name="category_id" ref="product_uom_categ_vol"/>
+	            <field name="name">mL</field>
+	            <field name="factor" eval="1000000"/>
+	            <field name="rounding" eval="1.000"></field>
+	            <field name="uom_type">smaller</field>
+	    </record>
+		<record id="product_uom_lit" model="product.uom">
+            <field name="category_id" ref="product_uom_categ_vol"/>
+            <field name="name">L</field>
+            <field name="factor" eval="1000"/>
+            <field name="rounding" eval="0.001"></field>
+            <field name="uom_type">smaller</field>
+        </record>
+        <record id="product_uom_m3" model="product.uom">
+            <field name="category_id" ref="product_uom_categ_vol"/>
+            <field name="name">m³</field>
+            <field name="factor" eval="1"/>
+            <field name="rounding" eval="0.000001"></field>
+        </record>
+    </data>
+</openerp>

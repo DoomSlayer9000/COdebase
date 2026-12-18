@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+		
+	    
+        <record id="act_invoice_picking" model="workflow.activity">
+            <field name="wkf_id" ref="sale.wkf_sale"/>
+            <field name="name">invoice.picking</field>
+            <field name="kind">subflow</field>
+            <field name="subflow_id" search="[('name','=','account.invoice.basic')]"/>
+            <field name="action">action_invoice_picking_create()</field>
+        </record>
+        
+        <record id="sale.trans_wait_invoice_invoice" model="workflow.transition">
+            <field name="act_from" ref="sale.act_wait_invoice"/>
+            <field name="act_to" ref="sale.act_invoice"/>
+            <field name="condition"> ((order_policy=='postpaid') and shipped)</field>
+        </record>
+		
+	    <!--<record id="trans_wait_invoice_picking_invoice" model="workflow.transition">
+            <field name="act_from" ref="sale.act_wait_invoice"/>
+            <field name="act_to" ref="act_invoice_picking"/>
+            <field name="condition">order_policy_prepaid()</field>
+        </record>-->
+        
+        <record id="sale.trans_wait_invoice_invoice_manual" model="workflow.transition">
+            <field name="act_from" ref="sale.act_wait_invoice"/>
+            <field name="act_to" ref="act_invoice_picking"/>
+            <field name="signal">manual_invoice</field>
+        </record>
+        
+        <record id="trans_invoice_invoice_picking_end" model="workflow.transition">
+            <field name="act_from" ref="act_invoice_picking"/>
+            <field name="act_to" ref="sale.act_invoice_except"/>
+            <field name="signal">subflow.cancel</field>
+        </record>
+        
+        <record id="trans_invoice_invoice_picking_except" model="workflow.transition">
+            <field name="act_from" ref="act_invoice_picking"/>
+            <field name="act_to" ref="sale.act_invoice_end"/>
+            <field name="signal">subflow.paid</field>
+        </record>
+        
+   	</data>
+</openerp>
+	  

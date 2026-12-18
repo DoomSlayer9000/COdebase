@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+  <data>
+    <!-- Model Class -->
+    <record model="ir.actions.act_window" id="df_action_support_article_tree">
+      <field name="res_model">df.issue.support.article</field>
+      <field name="domain">[]</field>
+    </record>
+  
+    <!-- Listado de Articulos de la KB -->
+    <record model="ir.ui.view" id="df_support_article_tree_view">
+      <field name="name">df.issue.support.article</field>
+      <field name="model">df.issue.support.article</field>
+      <field name="type">tree</field>
+      <field name="priority" eval="5" />
+      <field name="arch" type="xml">
+        <tree string="Articles" options='{"searchable":true}'>
+          <field name="name" />
+          <field name="date" />
+          <field name="category_id" />
+          <field name="abstract" />
+          <field name="tags" />
+          <field name="validated" />
+          <button name="convert_to_response" string="Convert to Response" type="object" icon="gtk-convert" attrs="{'invisible': [('validated', '=', False)]}" /> 
+        </tree>
+      </field>
+    </record>
+    
+    <!-- Panel de filtros en la KB  -->
+    <record model="ir.ui.view" id="df_support_article_search_view">
+      <field name="name">df.issue.support.article</field>
+      <field name="model">df.issue.support.article</field>
+      <field name="type">search</field>
+      <field name="arch" type="xml">
+        <search string="Search in Knowledge Base">
+          <filter icon="gtk-go-forward" string="Open" 
+                  domain="[('state','=','open')]" help="Open Articles" />
+          <filter icon="terp-dialog-close" string="Closed" 
+                  domain="[('state','=','done')]" help="Closed Articles" />
+          
+          <separator orientation="vertical" />
+          
+          <filter icon="terp-go-today" string="Today" domain="[('date','&gt;=',current_date), ('date','&lt;=',current_date)]"
+            help="Todays's Articles" />
+          <filter icon="terp-go-week" string="7 Days" help="Articles created during the last 7 days"
+            domain="[('date','&lt;',current_date), ('date','&gt;=',(datetime.date.today()-datetime.timedelta(days=7)).strftime('%%Y-%%m-%%d'))]" />
+            
+          <separator orientation="vertical" />
+          
+          <filter icon="terp-check" string="Validated" help="Articles validated" 
+                  domain="[('validated','=',True)]" />
+          <filter icon="terp-gtk-media-pause" string="Not Validated" help="Articles not validated yet" 
+                  domain="[('validated','=',False)]" />
+            
+          <newline />
+          
+          <field name="name" string="Title" />
+          <field name="date" />
+          <field name="category_id" widget="selection" />
+          <field name="abstract" />
+          <field name="development" />
+          <field name="tags" />
+          
+          <newline />          
+         
+          <group expand="0" string="Group By...">
+            <filter string="Category" icon="terp-product" domain="[]" help="Group by Category" context="{'group_by':'category_id'}" />
+            
+            <separator orientation="vertical" />
+            
+            <filter string="Validated" icon="terp-rating-rated" domain="[]" help="Group by Validated" context="{'group_by':'validated'}" />
+            
+            <separator orientation="vertical" />
+            
+            <filter string="Date" icon="terp-go-month" domain="[]" help="Group by Date" context="{'group_by':'date'}" />
+          </group>          
+        </search>
+      </field>
+    </record>    
+    
+    <!-- Formulario de un Articulo de la KB -->
+    <record model="ir.ui.view" id="df_support_article_form_view">
+      <field name="name">df.issue.support.article</field>
+      <field name="model">df.issue.support.article</field>
+      <field name="type">form</field>
+      <field name="priority" eval="5" />
+      <field name="arch" type="xml">
+        <form string="Article" options='{"action_buttons":true}'> 
+          <group colspan="2" col="2">
+            <field name="name" />
+            <field name="date" />
+            <field name="validated" />
+          </group>
+          
+          <group colspan="2" col="2">
+             <field name="category_id" />
+             <field name="tags" />
+          </group>
+          
+        <group colspan="4" col="2">  
+             <field name="abstract" />
+             <field name="development" />
+        </group>
+        
+        </form>
+      </field>
+    </record>  
+    
+     <!-- Article Menu Items -->
+     <menuitem name="Article" id="df_issue_support_article_item_menu" parent="df_issue_support_kb_group_menu" action="df_action_support_article_tree" sequence="1"/>  
+   </data>
+</openerp>   

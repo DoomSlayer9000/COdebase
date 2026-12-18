@@ -1,0 +1,157 @@
+<?xml version="1.0"?>
+<document filename="convocatoria.pdf">
+  <template pageSize="(595.0,842.0)" title="convocatoria" author="fidel@hlg.desoft.cu" allowSplitting="20">
+    <pageTemplate id="first">
+      <frame id="first" x1="57.0" y1="57.0" width="481" height="728"/>
+    </pageTemplate>
+  </template>
+  <stylesheet>
+    <blockTableStyle id="Standard_Outline">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <initialize>
+      <paraStyle name="all" alignment="justify"/>
+    </initialize>
+    <paraStyle name="P1" fontName="Helvetica" alignment="JUSTIFY"/>
+    <paraStyle name="P2" fontName="Helvetica-Bold" fontSize="12.0" leading="15"/>
+    <paraStyle name="P3" fontName="Helvetica-Bold" fontSize="12.0" leading="15" alignment="CENTER"/>
+    <paraStyle name="P4" fontName="Helvetica-Bold" fontSize="12.0" leading="15" alignment="JUSTIFY"/>
+    <paraStyle name="P5" fontName="Helvetica-Bold" fontSize="12.0" leading="15" alignment="JUSTIFY"/>
+    <paraStyle name="P6" fontName="Helvetica-Bold" fontSize="12.0" leading="15" alignment="JUSTIFY"/>
+    <paraStyle name="P7" fontName="Helvetica" fontSize="12.0" leading="15"/>
+    <paraStyle name="P8" fontName="Helvetica" fontSize="12.0" leading="15" alignment="JUSTIFY"/>
+    <paraStyle name="P9" fontName="Helvetica" fontSize="12.0" leading="15" alignment="JUSTIFY"/>
+    <paraStyle name="P10" fontName="Helvetica" fontSize="12.0" leading="15" alignment="JUSTIFY"/>
+    <paraStyle name="P11" fontName="Helvetica" fontSize="12.0" leading="15" alignment="JUSTIFY"/>
+    <paraStyle name="P12" fontName="Helvetica-Bold" fontSize="12.0" leading="15" alignment="JUSTIFY"/>
+    <paraStyle name="P13" fontName="Helvetica-Bold" fontSize="12.0" leading="15" alignment="JUSTIFY"/>
+    <paraStyle name="P14" fontName="Helvetica" fontSize="12.0" leading="15"/>
+    <paraStyle name="P15" fontName="Helvetica" fontSize="12.0" leading="15" alignment="JUSTIFY"/>
+    <paraStyle name="P16" rightIndent="0.0" leftIndent="18.0" fontName="Helvetica" fontSize="12.0" leading="15" alignment="JUSTIFY"/>
+    <paraStyle name="Standard" fontName="Helvetica"/>
+    <paraStyle name="Heading" fontName="Helvetica" fontSize="14.0" leading="17" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="Text body" fontName="Helvetica" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="List" fontName="Helvetica" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="Caption" fontName="Helvetica" fontSize="12.0" leading="15" spaceBefore="6.0" spaceAfter="6.0"/>
+    <paraStyle name="Index" fontName="Helvetica"/>
+    <images/>
+  </stylesheet>
+  <story>
+    <para style="P3">
+      <font face="Helvetica">CONVOCATORIA DE PLAZAS</font>
+    </para>
+    <para style="P3">
+      <font face="Helvetica">[[ repeatIn(objects,'call') ]]</font>
+    </para>
+    <para style="P3">
+      <font face="Helvetica">[[ call.name ]]</font>
+    </para>
+    <para style="P8">
+      <font color="white"> </font>
+    </para>
+    <para style="P8">
+      <font face="Helvetica">DENOMINACIÓN DEL PUESTO:</font> <font face="Helvetica-Bold">[[call.department_id.complete_name ]] / [[ call.job_id.position_id.name ]]</font>
+    </para>
+    <para style="P8">Categoría ocupacional:<font face="Helvetica-Bold"> [[ call.occupational_cat_id.name ]]</font> <font color="white"> .........</font> Salario total:<font face="Helvetica-Bold"> [[ call.salary ]]</font> </para>
+
+    <para style="P8">
+      <font face="Helvetica">Área:</font> <font face="Helvetica-Bold">[[ call.department_id.complete_name ]]</font>
+    </para>
+    <para style="P4">
+      <font color="white"> </font>
+    </para>
+    <para style="P8">Total de plazas: <font face="Helvetica">[[ call.number ]]</font></para>
+
+	<para style="P8">
+      <font color="white"> </font>
+    </para>
+
+    <para style="P8"><font face="Helvetica-Bold">FUNCIONES GENERALES</font></para>
+	<section>
+	 	[[ repeatIn(call.job_id.position_id.general_job_function_ids,'general_job_function') ]]
+		<para style="P8">- [[ general_job_function.name ]]</para>
+	</section>
+
+	<para style="P8">
+      <font color="white"> </font>
+    </para>
+
+	<para style="P8"><font face="Helvetica-Bold">FUNCIONES  ESPECÍFICAS</font></para>
+	<section>
+	 	[[ repeatIn(call.job_id.specific_job_function_ids,'specific_job_function') ]]
+		<para style="P8">- [[ specific_job_function.name ]]</para>
+	
+ 	</section>
+
+    <para style="P8">
+      <font color="white"> </font>
+    </para>
+    <para style="P14">
+      <font face="Helvetica"/>
+    </para>
+    <para style="P5">REQUISITOS DE CONOCIMIENTOS</para>
+    <para style="P9">Graduado [[ call.position_id.scholarly_level_id.name ]].</para>
+    <para style="P7">
+      <font color="white"> </font>
+    </para>
+    <para style="P12">Responsabilidades</para>
+	<section>
+	 	[[ repeatIn(call.job_id.responsibility_req_ids,'responsibility_req') ]]
+		<para style="P10">- [[ responsibility_req.name ]]</para>	
+ 	</section>
+   
+    <para style="P13">
+      <font color="white"> </font>
+    </para>
+<para style="P12">Riesgos laborales a que se expone:</para>
+	<section>
+	 	[[ repeatIn(call.job_id.working_risk_ids,'working_risk') ]]
+		<para style="P10">- [[ working_risk.name ]] </para>
+	
+ 	</section>
+    <para style="P13">
+      <font color="white"> </font>
+    </para>
+    <para style="P5">COMPETENCIAS QUE EXIGE EL PUESTO:</para>
+    <para style="P13">
+      <font color="white"> </font>
+    </para>
+	<para style="P13">
+      <font color="white"> </font>
+    </para>
+	<!--<section>
+	 	[[ repeatIn(call.job_id.profile_id.knowledge_ids,'knowledge') ]]
+		<para style="P10">- [[ knowledge.knowledge_id.name ]] </para>	
+ 	</section>
+    -->
+    <para style="P5">
+      <font face="Helvetica">Relación de Documentos a entregar:</font>
+    </para>
+	<section>
+	 	[[ repeatIn(call.doc_ids,'doc') ]]
+		<para style="P8"><font face="Helvetica">- [[ doc.name ]]</font> </para>	
+ 	</section>
+ 	
+    <para style="P8">
+      <font color="white"> </font>
+    </para>
+<para style="P8">
+      <font color="white"> </font>
+    </para>
+    <para style="P8">
+      <font color="white"> </font>
+    </para>
+    <para style="P8">Fecha de inicio de la convocatoria: [[ call.start_date ]]</para>
+    <para style="P8">
+      <font color="white"> </font>
+    </para>
+    <para style="P8">Fecha de culminación de la convocatoria: [[ call.end_date or '__/___/_____' ]]</para>
+    <para style="P8">
+      <font color="white"> </font>
+    </para>
+    <para style="P1">
+      <font face="Helvetica-Bold" size="12.0">Los interesados deberán dirigirse a: la Subgerencia de Recursos Humanos de Desoft, División Holguín, sita en: Carretera Central Esquina Martí; Telf.: _468888 Ext. 136; correo: alvaro@hlg.desoft.cu.</font>
+    </para>
+  </story>
+</document>

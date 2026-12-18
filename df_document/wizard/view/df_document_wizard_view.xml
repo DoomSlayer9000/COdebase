@@ -1,0 +1,42 @@
+<openerp>
+	<data>
+		<record id="df_document_versions_wizard_view" model="ir.ui.view">
+            <field name="name">Documents Versions</field>
+            <field name="model">df.document.view.versions</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Version Document"  >
+                    <group col="3" colspan="3">
+                   	<field name="ir_attachment_ids">
+                   		<tree string="Documents files" options='{"addable": false,"deletable": false, "isClarkGable":false, "selectable": true}'>					
+							<field name="name" string="Name" colspan="4" />
+							<field name="number" string="Number" />
+							<field name="document_type_id" string="Documentary" />
+							<field name="create_uid" string="Creator" />
+							<field name="create_date" string="Create Date" />					
+							<field name="responsible_id" string="Responsible" />
+							<field name="state" string="State" />
+						</tree>	
+                   	</field>
+                       <group colspan="3" col="3">                       		
+                            <button name="view_versions_documents" string="Checkout" colspan="1" type="object" icon="STOCK_EDIT" />
+                           	<button special="cancel" string="Close" icon="gtk-cancel"/>                            
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+        
+        <record id="df_action_document_versions_wizard" model="ir.actions.act_window">
+            <field name="name">Versions Documents</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.document.view.versions</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="view_id" ref="df_document_versions_wizard_view"/>
+        </record>	
+
+	</data>
+</openerp>
+

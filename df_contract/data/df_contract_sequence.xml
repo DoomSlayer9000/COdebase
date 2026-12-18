@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data noupdate="1">
+    
+        <!-- sales -->
+        <record id="seq_type_sales_contract" model="ir.sequence.type">
+            <field name="name">Sales Contract</field>
+            <field name="code">df.contract.sales</field>
+        </record>
+        
+        <record id="seq_sales_contract" model="ir.sequence">
+            <field name="name">Sales Contract</field>
+            <field name="code">df.contract.sales</field>
+            <field name="prefix">CTV%(year)s</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <record id="seq_type_sales_frame_contract" model="ir.sequence.type">
+            <field name="name">Sales Frame Contract</field>
+            <field name="code">df.contract.frame.sales</field>
+        </record>
+        
+        <record id="seq_sales_frame_contract" model="ir.sequence">
+            <field name="name">Sales Frame Contract</field>
+            <field name="code">df.contract.frame.sales</field>
+            <field name="prefix">CMV%(year)s</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record> 
+        
+        <!-- purchase  -->
+        <record id="seq_type_purchase_contract" model="ir.sequence.type">
+            <field name="name">Purchase Contract</field>
+            <field name="code">df.contract.purchase</field>
+        </record>
+        
+        <record id="seq_purchase_contract" model="ir.sequence">
+            <field name="name">Purchase Contract</field>
+            <field name="code">df.contract.purchase</field>
+            <field name="prefix">CTC%(year)s</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <record id="seq_type_purchase_frame_contract" model="ir.sequence.type">
+            <field name="name">Purchase Frame Contract</field>
+            <field name="code">df.contract.frame.purchase</field>
+        </record>
+        
+        <record id="seq_purchase_frame_contract" model="ir.sequence">
+            <field name="name">Purchase Frame Contract</field>
+            <field name="code">df.contract.frame.purchase</field>
+            <field name="prefix">CMC%(year)s</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+    </data>
+</openerp>

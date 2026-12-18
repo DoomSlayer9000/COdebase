@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+		<record id="df_see_conciliation_form_view" model="ir.ui.view">
+			<field name="name">df.see.conciliation.form</field>
+			<field name="model">df.see.conciliation</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<field name="acronym"/> 
+                <field name="code"/>
+                <field name="lot"/> 
+                <field name="partner_id"/>
+                <field name="emission_date"/> 
+                <field name="due_date"/>
+                <field name="nature"/> 
+                <field name="state"/>
+                <field name="state_date"/>
+                <field name="debits"/> 
+                <field name="credits"/>
+			</field>
+		</record>
+		
+		<!-- See Conciliation Statement Tree-->
+		<record id="df_see_conciliation_tree_view" model="ir.ui.view">
+			<field name="name">df.see.conciliation.tree</field>
+			<field name="model">df.see.conciliation</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree options='{"deletable": false,"isClarkGable": false}'>
+					<field name="acronym"/> 
+	                <field name="code"/>
+	                <field name="lot"/> 
+	                <field name="partner_id"/>
+	                <field name="emission_date"/> 
+	                <field name="due_date"/>
+	                <field name="nature"/> 
+	                <field name="state"/>
+	                <field name="state_date"/>
+	                <field name="debits" sum="suma"/> 
+	                <field name="credits" sum="suma"/>
+	                <field name="conciliation_date" invisible = "1"/>
+	                <field name="type" invisible = "1"/>
+	            </tree>    
+			</field>
+		</record>
+		
+		<!-- Search view 
+		 <record id="df_see_conciliation_search_view" model="ir.ui.view">
+			<field name="name">df.see.conciliation.search</field>
+			<field name="model">df.see.conciliation</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search>
+             	</search>
+			</field>
+		 </record> -->
+			
+		<!--  Statements Action -->
+		<record id="df_action_see_conciliation_form" model="ir.actions.act_window">
+			<field name="name">Bank Conciliation</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.see.conciliation</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_see_conciliation_tree_view"/> 
+		</record>
+		
+		<!-- <record model="ir.actions.act_window.view" id="action_bank_conciliationt_tree">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_bank_conciliation_tree_view"/>
+            <field name="act_window_id" ref="df_action_bank_conciliation_form"/>
+        </record>
+        <record model="ir.actions.act_window.view" id="action_bank_conciliation_form">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="df_bank_conciliation_form_view"/>
+            <field name="act_window_id" ref="df_action_bank_conciliation_form"/>
+        </record>-->
+		<!-- Statements Action -->
+		<!--Statements Menu Item-->
+		<!--<menuitem id="df_conciliation1_item_menu" 
+					name="See conciliation" 
+					parent="df_bank_group_menu"
+					action="df_action_see_conciliation_form" 
+					sequence="6"/>	 
+		 End Statements Menu Item -->
+	</data>
+</openerp>

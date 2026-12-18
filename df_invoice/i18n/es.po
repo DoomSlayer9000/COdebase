@@ -1,0 +1,971 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_invoice
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2013-09-26 16:38+0000\n"
+"PO-Revision-Date: 2013-09-26 16:38+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: df_invoice
+#: field:account.invoice,emission_date_invoice:0
+msgid "Emission Date"
+msgstr "Fecha de emisión"
+
+#. module: df_invoice
+#: model:ir.actions.act_window,help:df_invoice.df_action_invoice_supplier_refund
+msgid "With Supplier Refunds you can manage the credit notes you receive from your suppliers. A refund is a document that credits an invoice completely or partially. You can easily generate refunds and reconcile them directly from the invoice form."
+msgstr "Con facturas rectificativas de proveedor puede gestionar las facturas de abono que recibe de sus proveedores. Una factura rectificativa es un documento que abona una factura total o parcialmente. Puede fácilmente generar facturas rectificativas y conciliarlas directamente desde el formulario de factura."
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:428
+#, python-format
+msgid "Can't find any account journal of %s type for this company.\n"
+"\n"
+"You can create one in the menu: \n"
+"Configuration\\Financial Accounting\\Accounts\\Journals."
+msgstr "Si no encuentra un diario de cuenta %s para esta empresa.\n"
+"\n"
+"Usted puede crear una en el menú: \n"
+"Configuración\\Contabilidad Financiera\\Cuentas\\Diarios."
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:415
+#, python-format
+msgid "Purchase refund"
+msgstr "Factura rectificativa de proveedor"
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:721
+#, python-format
+msgid "Invoice  created from invoice %s."
+msgstr "Factura creada rectificando la factura %s."
+
+#. module: df_invoice
+#: selection:account.partner.invoice,partner_selection:0
+#: field:account.partner.invoice,supplier_id:0
+#: code:addons/df_invoice/wizard/df_account_partner_invoice.py:46
+#, python-format
+msgid "Supplier"
+msgstr "Proveedor"
+
+#. module: df_invoice
+#: model:ir.actions.act_window,help:df_invoice.df_action_invoice
+msgid "With Customer Invoices you can create and manage sales invoices issued to your customers. OpenERP can also generate draft invoices automatically from sales orders or deliveries. You should only confirm them before sending them to your customers."
+msgstr "Con las facturas de cliente puede crear y gestionar las facturas de venta emitidas a sus clientes. OpenERP también puede generar automáticamente facturas borrador desde los pedidos o desde albaranes. Sólo deberá confirmarlas antes de ser enviadas a sus clientes."
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:167
+#, python-format
+msgid "Emission date invoice must be greater than or equal to the last validated invoice."
+msgstr "La fecha de emisión de la factura debe ser mayor o igual a la última factura validada."
+
+#. module: df_invoice
+#: field:account.partner.invoice,company_id:0
+msgid "Company"
+msgstr "Compañia"
+
+#. module: df_invoice
+#: field:account.partner.invoice,plan:0
+msgid "Charts of Accounts"
+msgstr "Plan contable"
+
+#. module: df_invoice
+#: report:df_invoice.partner_invoice:0
+msgid "Residual"
+msgstr "Residual"
+
+#. module: df_invoice
+#: view:account.invoice.refund:0
+msgid "Refund Invoice: Creates the refund invoice, ready for editing."
+msgstr "Factura rectificativa: Crea la factura de abono, preparada para editarla."
+
+#. module: df_invoice
+#: model:ir.model,name:df_invoice.model_account_period_close
+msgid "period close"
+msgstr "cierre periodo"
+
+#. module: df_invoice
+#: field:account.partner.invoice,journal_ids:0
+msgid "Journals"
+msgstr "Diarios"
+
+#. module: df_invoice
+#: selection:account.partner.invoice,result_selection:0
+#: code:addons/df_invoice/report/df_account_partner_invoice.py:524
+#, python-format
+msgid "Receivable and Payable Accounts"
+msgstr "Cuenta de pago anticipado"
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:713
+#, python-format
+msgid "No Period found on Invoice!"
+msgstr "No hay período en la factura!"
+
+#. module: df_invoice
+#: selection:account.partner.invoice,partner_selection:0
+msgid "Customers and suppliers"
+msgstr "Clientes y proveedores"
+
+#. module: df_invoice
+#: code:addons/df_invoice/report/df_account_partner_invoice.py:243
+#, python-format
+msgid "Unknown Partner"
+msgstr "Cliente desconocido"
+
+#. module: df_invoice
+#: view:account.invoice.line:0
+msgid "Notes"
+msgstr "Notas"
+
+#. module: df_invoice
+#: selection:account.partner.invoice,partner_selection:0
+#: code:addons/df_invoice/wizard/df_account_partner_invoice.py:46
+#, python-format
+msgid "All Suppliers"
+msgstr "Todos los proveedores"
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:409
+#, python-format
+msgid "Sale"
+msgstr "Venta"
+
+#. module: df_invoice
+#: model:ir.ui.menu,name:df_invoice.menu_procurement_management_product
+#: model:ir.ui.menu,name:df_invoice.menu_procurement_partner_contact_form
+msgid "Products"
+msgstr "Productos"
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:191
+#, python-format
+msgid "Please verify the price of the invoice !\n"
+"The real total does not match the computed total."
+msgstr "Por favor, verifique el precio de la factura !\n"
+"El total real no coincide con el total del computarizada."
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:511
+#, python-format
+msgid "Invoice Lines with amount 0.0 !"
+msgstr "Líneas de factura con importe 0.0 !"
+
+#. module: df_invoice
+#: report:df_invoice.partner_invoice:0
+msgid "Partner/Invoice"
+msgstr "Cliente/Factura"
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:202
+#, python-format
+msgid "Can not create the invoice !\n"
+"The related payment term is probably misconfigured as it gives a computed amount greater than the total invoiced amount. The latest line of your payment term must be of type 'balance' to avoid rounding issues."
+msgstr "No se puede crear la factura !\n"
+"El plazo de pago relacionado es probablemente mal configurado, ya que da una cantidad calculada mayor que el importe de la factura total. La última línea de su plazo de pago tiene que ser de 'balance' para evitar problemas de redondeo."
+
+#. module: df_invoice
+#: help:account.invoice,payment_instrument:0
+msgid "Specifies the instrument from which it agreed to pay."
+msgstr "Especifica el instrumento del que se comprometió a pagar."
+
+#. module: df_invoice
+#: model:ir.ui.menu,name:df_invoice.menu_management_invoice_client
+msgid "Customer Invoices"
+msgstr "Facturas de cliente"
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:277
+#, python-format
+msgid "You cannot create an invoice on a centralised journal. Uncheck the centralised counterpart box in the related journal from the configuration menu."
+msgstr "No se puede crear una factura en un diario centralizado. Desactive la casilla de contrapartida central en la revista relacionada desde el menú de configuración."
+
+#. module: df_invoice
+#: field:account.partner.invoice,filter:0
+msgid "Filter by"
+msgstr "Filtrar por"
+
+#. module: df_invoice
+#: view:board.board:0
+msgid "Invoice Board"
+msgstr "Tablero de facturación"
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:675
+#, python-format
+msgid "Can not %s draft/proforma/cancel invoice."
+msgstr "No se puede %s borrador/proforma/cancelar factura."
+
+#. module: df_invoice
+#: model:ir.ui.menu,name:df_invoice.menu_product_by_category_purchase_form
+msgid "Products by Category"
+msgstr "Productos por categoría"
+
+#. module: df_invoice
+#: model:ir.ui.menu,name:df_invoice.menu_procurement_management_invoice
+msgid "Invoice Control"
+msgstr "Facturación"
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:150
+#: code:addons/df_invoice/df_invoice.py:174
+#, python-format
+msgid "No Invoice Lines !"
+msgstr "No hay líneas de factura !"
+
+#. module: df_invoice
+#: constraint:account.invoice:0
+#: code:addons/df_invoice/df_invoice.py:113
+#, python-format
+msgid "Emission date must be less than Invoice date."
+msgstr "Fecha de emisión debe ser menor que la fecha de factura."
+
+#. module: df_invoice
+#: code:addons/df_invoice/wizard/df_account_partner_invoice.py:93
+#, python-format
+msgid "You must enter a period length that cannot be 0 or below !"
+msgstr "Debe introducir un período de duración que no puede ser 0 !"
+
+#. module: df_invoice
+#: view:account.partner.invoice:0
+msgid "Print"
+msgstr "Imprimir"
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:148
+#: code:addons/df_invoice/df_invoice.py:165
+#: code:addons/df_invoice/df_invoice.py:167
+#: code:addons/df_invoice/df_invoice.py:172
+#: code:addons/df_invoice/df_invoice.py:202
+#: code:addons/df_invoice/df_invoice.py:675
+#: code:addons/df_invoice/df_invoice.py:677
+#, python-format
+msgid "Error !"
+msgstr "Error !"
+
+#. module: df_invoice
+#: view:board.board:0
+msgid "My Customer Invoices"
+msgstr "Mis Facturas de Cliente"
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:307
+#, python-format
+msgid "Invoice date must be in selected period"
+msgstr "La fecha de la factura debe estar en el periodo seleccionado."
+
+#. module: df_invoice
+#: view:account.partner.invoice:0
+msgid "Report Options"
+msgstr "Opciones de informe"
+
+#. module: df_invoice
+#: code:addons\df_invoice\df_account_period_close.py:45
+#, python-format
+msgid "Invoice '%s' journal entries not validated."
+msgstr "La factura '%s' tiene asientos contables sin validar."
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:771
+#, python-format
+msgid "Invoice created modifying the invoice %s."
+msgstr "Factura creada modificando la factura %s."
+
+#. module: df_invoice
+#: view:account.partner.invoice:0
+msgid "Dates"
+msgstr "Fechas"
+
+#. module: df_invoice
+#: model:ir.ui.menu,name:df_invoice.menu_management_invoice_corrective
+msgid "Customer Refunds"
+msgstr "Facturas rectificativas de cliente"
+
+#. module: account
+#: model:ir.actions.act_window,name:account.action_invoice_tree3
+#: model:ir.ui.menu,name:account.menu_action_invoice_tree3
+msgid "Customer Refunds"
+msgstr "Facturas rectificativas de cliente"
+
+#. module: df_invoice
+#: selection:account.partner.invoice,partner_selection:0
+#: code:addons/df_invoice/wizard/df_account_partner_invoice.py:43
+#, python-format
+msgid "All Customers"
+msgstr "Todos los clientes"
+
+#. module: df_invoice
+#: view:account.invoice:0
+msgid "Receive date"
+msgstr "Fecha de recepción"
+
+#. module: df_invoice
+#: field:account.partner.invoice,period_to:0
+msgid "End Period"
+msgstr "Fin del período"
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:307
+#: code:addons/df_invoice/df_invoice.py:311
+#: code:addons/df_invoice/df_invoice.py:315
+#, python-format
+msgid "ERROR"
+msgstr "ERROR"
+
+#. module: df_invoice
+#: field:account.partner.invoice,period_length:0
+msgid "Period Length (days)"
+msgstr "Período (días)"
+
+#. module: df_invoice
+#: view:account.invoice:0
+msgid "Invoices"
+msgstr "Facturas"
+
+#. module: df_invoice
+#: selection:account.partner.invoice,result_selection:0
+#: code:addons/df_invoice/report/df_account_partner_invoice.py:522
+#, python-format
+msgid "Payable Accounts"
+msgstr "Cuentas por pagar"
+
+#. module: df_invoice
+#: model:ir.model,name:df_invoice.model_account_invoice_line
+msgid "Invoice Line"
+msgstr "Línea de factura"
+
+#. module: df_invoice
+#: selection:account.partner.invoice,result_selection:0
+#: code:addons/df_invoice/report/df_account_partner_invoice.py:520
+#, python-format
+msgid "Receivable Accounts"
+msgstr "Cuentas por cobrar"
+
+#. module: df_invoice
+#: selection:account.partner.invoice,direction_selection:0
+msgid "Past"
+msgstr "Anterior"
+
+#. module: df_invoice
+#: view:account.invoice:0
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: df_dual_currency_invoice
+#: field:account.invoice,currency_name:0
+#: field:account.invoice.tax,currency_id:0
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: df_invoice
+#: view:account.partner.invoice:0
+#: report:df_invoice.partner_invoice:0
+msgid "Partner Invoices"
+msgstr "Facturas de empresa"
+
+#. module: df_invoice
+#: field:account.period.close,read_time_stamp:0
+msgid "unknown"
+msgstr "desconocido"
+
+#. module: df_invoice
+#: field:account.partner.invoice,date_from:0
+#: report:df_invoice.partner_invoice:0
+msgid "Start Date"
+msgstr "Fecha inicio"
+
+#. module: df_invoice
+#: selection:account.partner.invoice,target_move:0
+#: code:addons/df_invoice/report/df_account_partner_invoice.py:90
+#, python-format
+msgid "All Entries"
+msgstr "Todos los comentarios"
+
+#. module: df_invoice
+#: model:ir.ui.menu,name:df_invoice.menu_action_invoice_tree4
+msgid "Supplier Refunds"
+msgstr "Facturas rectificativas de proveedor"
+
+#. module: df_invoice
+#: view:account.invoice:0
+msgid "(keep empty to use the current period)"
+msgstr "(vacío para período actual)"
+
+#. module: df_invoice
+#: view:board.board:0
+msgid "My Supplier Invoices"
+msgstr "Mis Facturas de Proveedor"
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:402
+#, python-format
+msgid "Invoice line account company does not match with invoice company."
+msgstr "La cuenta de la línea de factura de la empresa no coincide con la factura de la empresa."
+
+#. module: df_invoice
+#: report:df_invoice.partner_invoice:0
+msgid "Period Length(days)"
+msgstr "Período duración (días)"
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:191
+#, python-format
+msgid "Bad total !"
+msgstr "Totales !"
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:378
+#: code:addons/df_invoice/df_invoice.py:393
+#: code:addons/df_invoice/df_invoice.py:401
+#: code:addons/df_invoice/df_invoice.py:428
+#: code:addons/df_invoice/df_invoice.py:466
+#, python-format
+msgid "Configuration Error !"
+msgstr "Error de configuración !"
+
+#. module: df_invoice
+#: report:df_invoice.partner_invoice:0
+msgid "Chart of Accounts"
+msgstr "Plan general de contabilidad"
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:467
+#, python-format
+msgid "Can not find a chart of accounts for this company, you should create one."
+msgstr "No se puede encontrar un catálogo de cuentas para esta empresa, se debe crear una."
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:148
+#: code:addons/df_invoice/df_invoice.py:172
+#, python-format
+msgid "Please define sequence on the journal related to this invoice."
+msgstr "Por favor, defina la secuencia en el diario en relación con esta factura."
+
+#. module: df_invoice
+#: selection:account.partner.invoice,filter:0
+#: report:df_invoice.partner_invoice:0
+msgid "Date"
+msgstr "Fecha"
+
+#. module: df_invoice
+#: help:account.invoice,emission_date_invoice:0
+msgid "Invoice creation date \n"
+" Keep empty to use the current date after open the invoice"
+msgstr "Fecha de creación de facturas \n"
+" Mantenga vacío para utilizar la fecha actual después de abrir la factura"
+
+#. module: df_invoice
+#: field:account.invoice,reference_number:0
+msgid "Reference Number"
+msgstr "Número de referencia"
+
+#. module: df_invoice
+#: field:account.invoice,payment_instrument:0
+msgid "Payment instrument"
+msgstr "Instrumento de pago"
+
+#. module: df_invoice
+#: selection:account.partner.invoice,target_move:0
+#: code:addons/df_invoice/report/df_account_partner_invoice.py:91
+#, python-format
+msgid "All Posted Entries"
+msgstr "Todas las entradas publicadas"
+
+#. module: df_invoice
+#: model:ir.actions.report.xml,name:df_invoice.df_partner_invoice
+msgid "Partner Invoice for age"
+msgstr "Factura cliente por edad"
+
+#. module: df_invoice
+#: model:ir.actions.report.xml,report_name:account.account_invoices
+msgid "df_invoice.account.invoice"
+msgstr "df_reporte_factura"
+
+#. module: df_invoice
+#: help:account.partner.invoice,fiscalyear_id:0
+msgid "Keep empty for all open fiscal year"
+msgstr "Mantenga vacío para todo el año fiscal abierto"
+
+#. module: df_invoice
+#: view:account.invoice:0
+msgid "Journal Items"
+msgstr "Elementos del diario"
+
+#. module: df_invoice
+#: selection:account.partner.invoice,filter:0
+msgid "No Filters"
+msgstr "No hay filtros"
+
+#. module: df_invoice
+#: code:addons/df_invoice/report/df_account_partner_invoice.py:110
+#, python-format
+msgid "Error"
+msgstr "Error"
+
+#. module: df_invoice
+#: view:account.invoice.refund:0
+msgid "Modify Invoice: Cancels the current invoice and creates a new copy of it ready for editing."
+msgstr "Modificar factura: Cancela la factura actual y crea una nueva copia preparada para editar."
+
+#. module: df_invoice
+#: model:ir.model,name:df_invoice.model_account_invoice_tax
+msgid "Invoice Tax"
+msgstr "Impuesto de factura"
+
+#. module: df_invoice
+#: sql_constraint:account.invoice:0
+msgid "Invoice Number must be unique per Company!"
+msgstr "¡El número de factura debe ser único por compañía!"
+
+#. module: df_invoice
+#: model:ir.actions.act_window,help:df_invoice.df_action_invoice_refund
+msgid "With Customer Refunds you can manage the credit notes for your customers. A refund is a document that credits an invoice completely or partially. You can easily generate refunds and reconcile them directly from the invoice form."
+msgstr "Con las facturas rectificativas (abonos) a clientes puede gestionar las devoluciones de sus clientes. Una factura rectificativa es un documento que abona una factura completa o parcialmente. Puede generar fácilmente facturas rectificativas y conciliarlas directamente desde el formulario de factura."
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:712
+#, python-format
+msgid "Data Insufficient !"
+msgstr "Datos insuficiente !"
+
+#. module: df_invoice
+#: model:ir.model,name:df_invoice.model_account_partner_invoice
+msgid "Account Partner Invoice"
+msgstr "Cuenta de facturas de empresa"
+
+#. module: df_invoice
+#: view:account.partner.invoice:0
+#: selection:account.partner.invoice,filter:0
+msgid "Periods"
+msgstr "Períodos"
+
+#. module: df_invoice
+#: model:ir.model,name:df_invoice.model_account_invoice
+msgid "Invoice"
+msgstr "Factura"
+
+#. module: df_invoice
+#: view:account.partner.invoice:0
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: df_invoice
+#: view:account.invoice:0
+msgid "Open"
+msgstr "Abierto"
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:418
+#, python-format
+msgid "Purchase"
+msgstr "Compra"
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:150
+#: code:addons/df_invoice/df_invoice.py:174
+#: code:addons/df_invoice/df_invoice.py:580
+#, python-format
+msgid "Please create some invoice lines."
+msgstr "Por favor, cree algunas líneas de factura."
+
+#. module: df_invoice
+#: constraint:account.invoice:0
+#: code:addons/df_invoice/df_invoice.py:115
+#, python-format
+msgid "Invoice date does not belong to selected period!"
+msgstr "Fecha de la factura no pertenece al periodo seleccionado!"
+
+#. module: df_invoice
+#: help:account.invoice,reference_number:0
+msgid "Serial number pre-printed model if it is a bill of sale, and in the case of the purchase invoice is the number of the supplier's invoice."
+msgstr "Modelo preimpreso número de serie si se trata de un contrato de compra-venta, y en el caso de la factura de compra es el número de la factura del proveedor."
+
+#. module: df_invoice
+#: help:account.invoice,journal_id:0
+msgid "Journal where collected daily accounting entries. This field is automatically loaded by the daily sales / purchase existing, giving the possibility to switch to another Journal."
+msgstr "Diario donde recogió los asientos contables diarios. Este campo se carga automáticamente las ventas diarias / compra existente, dando la posibilidad de cambiar a otro diario."
+
+#. module: df_invoice
+#: help:account.invoice,number:0
+msgid "Invoice's Number or Origin"
+msgstr "Número de Factura u Origen."
+
+#. module: df_invoice
+#: help:account.invoice,currency_id:0
+msgid "Currency in which the bill is performed. Default is selected base currency of the entity, if you want to work with the two currencies should leave this field as it appears by default. If you want to work with another currency other than the base and the alternative of the company must select the desired currency."
+msgstr "Moneda en que se realiza las negociaciones. Por defecto se selecciona la moneda base de la entidad, si desea trabajar con las dos monedas debería dejar este campo, ya que aparece de forma predeterminada. Si quieres trabajar con otra moneda que no sea la base y la alternativa de la empresa debe seleccionar la moneda deseada."
+
+#. module: df_invoice
+#: help:account.invoice,number:0
+msgid "Invoice number. This number is automatically generated from daily once the invoice has been validated and is not editable. Example for diary of Sale, the number generated has the following format: VENT / Current year / row."
+msgstr "Número de factura. Este número se genera automáticamente a partir de todos los días una vez que la factura haya sido validado y no se puede editar. Ejemplo de diario de venta, el número generado tiene el siguiente formato: VENT / año / fila actual."
+
+#. module: df_invoice
+#: view:account.invoice.refund:0
+msgid "Cancel Invoice: Creates the refund invoice, validate and reconcile it to cancel the current invoice."
+msgstr "Cancelar factura: Crea la factura de abono (rectificativa), la valida y concilia para cancelar la factura actual."
+
+#. module: df_invoice
+#: model:ir.actions.act_window,name:df_invoice.open_board_purchase_invoice
+#: model:ir.actions.act_window,name:df_invoice.open_board_sale_invoice
+msgid "Invoicing Dashboard"
+msgstr "Tablero facturación"
+
+#. module: df_invoice
+#: model:ir.ui.menu,name:df_invoice.menu_management_invoice
+msgid "Invoicing"
+msgstr "Facturación"
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:677
+#, python-format
+msgid "Can not %s invoice which is already reconciled, invoice should be unreconciled first. You can only Refund this invoice"
+msgstr "No se puede %s factura que ya se reconcilió, la factura debe reconciliarse primero. Solo se puede reembolsar la factura"
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:412
+#, python-format
+msgid "Sale refund"
+msgstr "Reembolso venta"
+
+#. module: df_invoice
+#: field:account.partner.invoice,partner_selection:0
+#: field:account.partner.invoice,result_selection:0
+msgid "Partner's"
+msgstr "Empresa"
+
+#. module: df_invoice
+#: constraint:account.invoice:0
+#: code:addons/df_invoice/df_invoice.py:94
+#: code:addons/df_invoice/df_invoice.py:311
+#: code:addons/df_invoice/df_invoice.py:315
+#, python-format
+msgid "Due date must be greater than emission date."
+msgstr "Fecha de vencimiento debe ser mayor que la fecha de emisión."
+
+#. module: df_invoice
+#: model:ir.ui.menu,name:df_invoice.menu_account_partner_invoice
+msgid "Partner Invoices  for Age"
+msgstr "Facturas de cliente por edad"
+
+#. module: df_invoice
+#: code:addons/df_invoice/report/df_account_partner_invoice.py:110
+#, python-format
+msgid "Not implemented"
+msgstr "No implementado"
+
+#. module: df_invoice
+#: field:account.partner.invoice,chart_account_id:0
+msgid "Chart of Account"
+msgstr "Plan de cuentas"
+
+#. module: df_invoice
+#: field:account.partner.invoice,target_move:0
+msgid "Target Moves"
+msgstr "Se mueve de destino"
+
+#. module: df_invoice
+#: model:ir.actions.act_window,name:df_invoice.df_invoice_account_partner_invoice
+msgid "Select Period"
+msgstr "Seleccionar periodo"
+
+#. module: df_invoice
+#: help:account.partner.invoice,chart_account_id:0
+msgid "Select Charts of Accounts"
+msgstr "Seleccione plan de cuentas"
+
+#. module: df_invoice
+#: field:account.partner.invoice,customer_id:0
+#: selection:account.partner.invoice,partner_selection:0
+#: code:addons/df_invoice/wizard/df_account_partner_invoice.py:43
+#, python-format
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: df_invoice
+#: field:account.partner.invoice,date_to:0
+msgid "End Date"
+msgstr "Fecha fin"
+
+#. module: df_invoice
+#: field:account.partner.invoice,period_from:0
+msgid "Start Period"
+msgstr "Período de Inicio"
+
+#. module: df_invoice
+#: model:ir.model,name:df_invoice.model_account_invoice_refund
+msgid "Invoice Refund"
+msgstr "Abono factura"
+
+#. module: df_invoice
+#: field:account.partner.invoice,direction_selection:0
+#: report:df_invoice.partner_invoice:0
+msgid "Analysis Direction"
+msgstr "Dirección de análisis"
+
+#. module: df_invoice
+#: model:ir.ui.menu,name:df_invoice.menu_action_invoice_tree2
+msgid "Supplier Invoices"
+msgstr "Facturas de proveedor"
+
+#. module: df_invoice
+#: field:account.partner.invoice,fiscalyear_id:0
+#: report:df_invoice.partner_invoice:0
+msgid "Fiscal Year"
+msgstr "Año fiscal"
+
+#. module: df_invoice
+#: selection:account.partner.invoice,direction_selection:0
+msgid "Future"
+msgstr "Siguiente"
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:165
+#, python-format
+msgid "Date invoice must be greater than or equal to the last validated invoice."
+msgstr "Fecha de recepción de la factura debe ser mayor o igual a la de la última factura validada."
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:276
+#: code:addons/df_invoice/wizard/df_account_partner_invoice.py:93
+#: code:addons/df_invoice/wizard/df_account_partner_invoice.py:95
+#, python-format
+msgid "UserError"
+msgstr "Error usuario"
+
+#. module: df_invoice
+#: model:ir.actions.act_window,help:df_invoice.df_action_invoice_supplier
+msgid "With Supplier Invoices you can enter and manage invoices issued by your suppliers. OpenERP can also generate draft invoices automatically from purchase orders or receipts. This way, you can control the invoice from your supplier according to what you purchased or received."
+msgstr "Con las facturas de proveedor puede introducir y gestionar facturas emitidas por sus proveedores. OpenERP también puede generar borradores de factura automáticamente desde pedidos o albaranes de compra. De esta forma, puede contrastar la factura de su proveedor con lo comprado o recibido."
+
+#. module: df_invoice
+#: constraint:account.partner.invoice:0
+msgid "The fiscalyear, periods or chart of account chosen have to belong to the same company."
+msgstr "El año fiscal, los plazos o plan de cuentas elegidos tienen que pertenecer a la misma empresa."
+
+#. module: df_invoice
+#: field:account.invoice,all_move_lines:0
+msgid "Entry Lines"
+msgstr "Líneas de entrada "
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:379
+#: code:addons/df_invoice/df_invoice.py:394
+#, python-format
+msgid "Can not find a chart of account, you should create one from the configuration of the accounting menu."
+msgstr "No se puede encontrar un plan de cuentas, debe crear uno desde la configuración del menú de la contabilidad."
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:511
+#, python-format
+msgid "Please add import to invoice lines."
+msgstr "Por favor, añada importe de líneas de factura."
+
+#. module: df_invoice
+#: view:account.partner.invoice:0
+msgid "Filters"
+msgstr "Filtros"
+
+#. module: df_invoice
+#: code:addons/df_invoice/wizard/df_account_partner_invoice.py:95
+#, python-format
+msgid "Enter a Start date !"
+msgstr "Introduzca una fecha de inicio !"
+
+#. module: df_invoice
+#: report:df_invoice.partner_invoice:0
+msgid "Total"
+msgstr "Total"
+
+#. module: df_invoice
+#: field:account.invoice,projection_date:0
+msgid "Projection Date"
+msgstr "Fecha de Proyección"
+
+#. module: account
+#: help:account.invoice,date_due:0
+#: help:account.invoice,payment_term:0
+msgid ""
+"If you use payment terms, the due date will be computed automatically at the "
+"generation of accounting entries. If you keep the payment term and the due "
+"date empty, it means direct payment. The payment term may compute several "
+"due dates, for example 50% now, 50% in one month."
+msgstr ""
+"Si utiliza los plazos de pago, la fecha de vencimiento será calculada "
+"automáticamente en la generación de los asientos contables. Si se mantiene "
+"el plazo de pago y la fecha de vencimiento vacía, se pondrá por defecto "
+"la fecha de vencimiento a los 30 días a partir de la fecha de recepción. El plazo de pago podrá calcular varias fechas de vencimiento, por "
+"ejemplo, 50% ahora, 50% en un mes."
+
+#. module: df_invoice
+#: help:account.invoice,projection_date:0
+msgid ""
+"Projection date of payment of the invoice, leave empty if you want this be equal to Due Date when the invoice is validated."
+msgstr ""
+"La fecha de proyección del pago de la factura. "
+"Si se mantiene la fecha en blanco se asume la misma fecha de vencimiento "
+"de la factura en el momento de validar la factura. "
+"Esta fecha podrá modificarse mientras la factura tenga importe pendiente de pago."
+
+
+#. module: df_invoice
+#: constraint:account.invoice:0
+#: code:addons/df_invoice/df_invoice.py:96
+#: code:addons/df_invoice/df_invoice.py:311
+#: code:addons/df_invoice/df_invoice.py:315
+#, python-format
+msgid "Projection date must be greater than emission date and less than Due date."
+msgstr "Fecha de proyección debe ser mayor que la fecha de emisión y menor que la fecha de vencimiento."
+
+#. module: df_invoice
+#: model:res.groups,name:df_invoice.invoice_purchase_user
+msgid "Invoice Purchase User"
+msgstr "Facturador de Compras"
+
+#. module: df_invoice
+#: model:res.groups,name:df_invoice.invoice_sales_user
+msgid "Invoice Sales User"
+msgstr "Facturador de Ventas"
+
+#. module: df_invoice
+#: code:addons/account/account_invoice.py:364
+#, python-format
+msgid "Invoice '%s' is waiting for validation."
+msgstr "La factura '%s' esta esperando por ser validada."
+
+#. module: df_invoice
+#: model:ir.ui.menu,name:df_invoice.menu_board_invoice_sales
+#: model:ir.ui.menu,name:df_invoice.menu_board_purchase
+msgid "Invoice Dashboard"
+msgstr "Tablero de Facturación"
+
+#. module: df_invoice
+#: model:ir.module.category,name:df_invoice.module_category_invoice_management
+msgid "Invoice Management"
+msgstr "Facturación"
+
+#. module: df_invoice
+#: code:addons\df_invoice\df_invoice.py:379
+#, python-format
+msgid "Generated from Purchase invoice number %s"
+msgstr "Generado de la Factura de Compra número %s"
+
+#. module: df_invoice
+#: code:addons\df_invoice\df_invoice.py:381
+#, python-format
+msgid "Generated from Sale invoice number %s"
+msgstr "Generado de la Factura de Venta número %s"
+
+#. module: df_invoice
+#: report:df_invoice.account.invoice:0
+msgid "Signature:____________________"
+msgstr "Firma:____________________"
+
+#. module: df_invoice
+#: report:df_invoice.account.invoice:0
+msgid "Received for:"
+msgstr "Recibido por:"
+
+#. module: df_invoice
+#: report:df_invoice.account.invoice:0
+msgid "Committed for:"
+msgstr "Entregado por:"
+
+#. module: df_invoice
+#: report:df_invoice.account.invoice:0
+msgid "Account:"
+msgstr "Cuenta:"
+
+#. module: df_invoice
+#: report:df_invoice.account.invoice:0
+msgid "Description"
+msgstr "Descripción"
+
+#. module: df_invoice
+#: report:df_invoice.account.invoice:0
+msgid "Quantity"
+msgstr "Cantidad"
+
+#. module: df_invoice
+#: report:df_invoice.account.invoice:0
+msgid "Unit Price"
+msgstr "Precio unidad"
+
+#. module: df_invoice
+#: report:df_invoice.account.invoice:0
+msgid "Price"
+msgstr "Precio"
+
+#. module: df_invoice
+#: report:df_invoice.account.invoice:0
+msgid "Net Total:"
+msgstr "Base:"
+
+#. module: df_invoice
+#: report:df_invoice.account.invoice:0
+msgid "Taxes:"
+msgstr "Impuestos"
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:700
+#, python-format
+msgid "The unit price on detail lines must be greater than zero."
+msgstr "El precio unitario en las líneas de detalle no puede ser cero."
+
+#. module: df_invoice
+#: field:account.invoice,warehouse_id:0
+msgid "Warehouse"
+msgstr "Almacén"
+
+#. module: df_invoice
+#: code:addons/df_invoice/df_invoice.py:973
+#, python-format
+msgid "Warehouse, type, and characteristics, can't be changed\\"
+"\n"
+"in a product related with an invoice in pending state."
+msgstr "El almacén, tipo, y las caractiristicas, no se pueden cambiar\\"
+"\n"
+"en un producto asociando a una oferta en estado pendiente."
+
+#. module: account
+#: help:account.invoice,partner_bank_id:0
+msgid ""
+"Bank Account Number to which the invoice will be paid. A Company bank "
+"account if this is a Customer Invoice or Supplier Refund, otherwise a "
+"Partner bank account number."
+msgstr ""
+"Número de cuenta bancaria contra el que será pagada la factura. Una cuenta "
+"bancaria de la compañía si esta es una factura de cliente. En el caso de las facturas de proveedor "
+"es una cuenta bancaria del proveedor."
+
+#. module: df_invoice
+#: view:account.invoice:0
+msgid "Payment Terms Dates"
+msgstr "Fechas para Términos de Pago"
+
+#. module: account
+#: model:account.payment.term,name:account.account_payment_term_advance
+#: model:account.payment.term,note:account.account_payment_term_advance
+msgid "30% Advance End 30 Days"
+msgstr "30% adelanto después de 30 días"
+
+#. module: df_payment_order_sale
+#: code:addons/df_payment_order_sale/df_payment_order_sale.py:0
+#, python-format
+msgid "The related received order is not completely received or cancel."
+msgstr "La Orden de Cobro relacionada con esta factura no ha sido cobrada totalmente o cancelada."
+
+#. module: df_payment_order_purchase
+#: code:addons/df_payment_order_purchase/df_payment_order_purchase.py:0
+#, python-format
+msgid "The related payment order is not completely received or cancel."
+msgstr "La Orden de Pago relacionada con esta factura no ha sido pagada totalmente o cancelada."

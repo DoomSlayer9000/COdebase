@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    
+        <!-- SC 4-08 -->
+        <record id="view_df_payroll_sc408_list" model="ir.ui.view">
+            <field name="name">df.payroll.sc408.tree</field>
+            <field name="model">df.payroll.sc408</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="SC 4-08">
+                    <field name="year"/>
+                    <field name="name"/>
+                    <field name="total_accrued"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_df_payroll_sc408_form" model="ir.ui.view">
+            <field name="name">df.payroll.sc408.form</field>
+            <field name="model">df.payroll.sc408</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Employee SC 4-08">
+                    <group col="6" colspan="6">
+                    	<field name="year"/>
+	                    <field name="employee_id"/>
+	                    <field name="is_detailed_entry" 
+	                    	on_change="onchange_is_detailed_entry(is_detailed_entry, total, total_from_lines,)"/>
+                    	<field name="total" attrs="{'invisible': [('is_detailed_entry', '==', True)]}"
+                    		on_change="onchange_total(total)"/>
+	                    <field name="total_accrued" attrs="{'invisible': [('is_detailed_entry', '==', False)]}"/>
+	                    <field name="average_month" attrs="{'invisible': [('is_detailed_entry', '==', True)]}"/>
+	                    <field name="total_from_lines" invisible="1"/>
+                    </group>
+                    <group  attrs="{'invisible': [('is_detailed_entry', '==', False)]}">
+	                    <notebook>
+	                    	<page string="Months values">
+	                    		<group col="6" colspan="6">
+		                         	<field colspan="2" name="month_1"/>
+		                         	<field colspan="2" name="month_5"/>
+		                         	<field colspan="2" name="month_9"/>
+		                         	<field colspan="2" name="month_2"/>
+		                         	<field colspan="2" name="month_6"/>
+		                         	<field colspan="2" name="month_10"/>
+		                         	<field colspan="2" name="month_3"/>
+		                         	<field colspan="2" name="month_7"/>
+		                         	<field colspan="2" name="month_11"/>
+		                         	<field colspan="2" name="month_4"/>
+		                         	<field colspan="2" name="month_8"/>
+		                         	<field colspan="2" name="month_12"/>
+		                         </group>
+	                        </page>
+	                        <page string="SC 4-08 lines">
+		                         <field colspan="4" name="sc408_line_ids" nolabel="1"/>
+	                        </page>
+	                    </notebook>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_df_payroll_sc408_filter" model="ir.ui.view">
+            <field name="name">df.payroll.sc408.select</field>
+            <field name="model">df.payroll.sc408</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="SC 4-08">
+                    <group col="8" colspan="4">
+                        <field name="year"/>
+                        <field name="employee_last_name1"/>
+                        <field name="employee_last_name2"/>
+                        <field name="employee_name"/>
+                    </group>
+                    <newline/>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_view_df_payroll_sc408_list_form" model="ir.actions.act_window">
+            <field name="res_model">df.payroll.sc408</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_df_payroll_sc408_list"/>
+            <field name="search_view_id" ref="view_df_payroll_sc408_filter"/>
+        </record>
+        <menuitem
+            id="menu_df_payroll_sc408_view"
+            action="action_view_df_payroll_sc408_list_form"
+            parent="hr_payroll.menu_hr_root_payroll"
+            sequence="20"
+            name="SC 4-08"
+        />
+        <!-- END SC 4-08 -->
+        
+        <!-- SC 4-08 Line -->
+        <record id="view_df_payroll_sc408_line_list" model="ir.ui.view">
+            <field name="name">df.payroll.sc408.line.tree</field>
+            <field name="model">df.payroll.sc408.line</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Concepts values">
+                	<field name="run_id"/>
+                	<field name="month"/>
+                	<field name="snc_concept_id"/>
+                	<field name="value"/>
+                	<field name="total_accrued"/>
+                </tree>
+            </field>
+        </record>
+        
+        <record id="view_df_payroll_sc408_line_form" model="ir.ui.view">
+            <field name="name">df.payroll.sc408.line.form</field>
+            <field name="model">df.payroll.sc408.line</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Concept value">
+                	<field name="month"/>
+                	<field name="snc_concept_id"/>
+                	<field name="value"/>
+                </form>
+            </field>
+        </record>
+        
+        <!-- END SC 4-08 Line -->
+        
+        <!-- SC 4-08 Concept-->
+        <record id="view_df_payroll_sc408_concept_list" model="ir.ui.view">
+            <field name="name">df.payroll.sc408.concept.tree</field>
+            <field name="model">df.payroll.sc408.concept</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="SC 4-08 concepts">
+	                <field name="name"/>
+	                <field name="rule_ids_names"/>
+                </tree>
+            </field>
+        </record>
+        
+        <record id="view_df_payroll_sc408_concept_form" model="ir.ui.view">
+            <field name="name">df.payroll.sc408.concept.form</field>
+            <field name="model">df.payroll.sc408.concept</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="SC 4-08 concept">
+                   <field name="name"/>
+                   <notebook colspan="4">
+                         <page string="Salary rules">
+                           <field colspan="4" name="rel_rule_ids" nolabel="1">
+                           		<tree>
+                           			<field name="name"/>
+                           		</tree>
+                           </field>
+                         </page>
+                    </notebook>
+                </form>
+            </field>
+        </record>
+        
+        <record id="action_view_df_payroll_sc408_concept" model="ir.actions.act_window">
+            <field name="res_model">df.payroll.sc408.concept</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_df_payroll_sc408_concept_list"/>
+        </record>
+        <menuitem
+            id="menu_df_payroll_sc408_concept_view"
+            action="action_view_df_payroll_sc408_concept"
+            parent="hr_payroll.payroll_configure"
+            sequence="20"
+            name="SC 4-08 concepts definitions"
+        />
+        <!-- END SC 4-08 Concept-->
+    </data>
+</openerp>

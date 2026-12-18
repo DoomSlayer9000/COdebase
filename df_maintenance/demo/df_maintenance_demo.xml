@@ -1,0 +1,512 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>    
+    <data noupdate="0">   
+        
+        <!-- df.resource.category -->
+        <record id="df_resource_category_340000001" model="df.resource.category">
+			<field name="code">1</field>
+			<field name="name">COMPUTADORAS</field>					
+		</record>
+		
+        <record id="df_resource_category_340000002" model="df.resource.category">
+			<field name="code">2</field>
+			<field name="name">AUTOMOVILES</field>			
+		</record>
+		
+		<record id="df_resource_category_340000003" model="df.resource.category">
+			<field name="code">3</field>
+			<field name="name">BOMBAS</field>			
+		</record>
+		
+		<record id="df_resource_category_340000004" model="df.resource.category">
+			<field name="code">4</field>
+			<field name="name">EQUIPO DE CLIMATIZACION</field>			
+		</record>
+		
+		<record id="df_resource_category_340000013" model="df.resource.category">
+			<field name="code">5</field>
+			<field name="name">INMUEBLES</field>			
+		</record>
+		
+		<record id="df_resource_category_340000016" model="df.resource.category">
+			<field name="code">6</field>
+			<field name="name">EQUIPO DE BOMBEO</field>			
+		</record>
+		
+		<record id="df_resource_category_340000017" model="df.resource.category">
+			<field name="code">7</field>
+			<field name="name">COMPRESORES</field>
+		</record>
+		
+		<record id="df_resource_category_340000018" model="df.resource.category">
+			<field name="code">8</field>
+			<field name="name">EXTRACTORES DE AIRE</field>			
+		</record>		
+		
+		<record id="df_resource_category_340000019" model="df.resource.category">
+			<field name="code">9</field>
+			<field name="name">MONTACARGAS</field>					
+		</record>
+		
+		<record id="df_resource_category_340000020" model="df.resource.category">
+			<field name="code">10</field>
+			<field name="name">MOTORES</field>					
+		</record>
+	
+		<!-- df.maintenance.failure.type -->
+		<record id="df_maintenance_failure_type_340000002" model="df.maintenance.failure.type">
+			<field name="object_category_id" ref="df_resource_category_340000004"/>
+			<field name="name">Fallas de tipo eléctricas</field>			
+		</record>
+		
+		<record id="df_maintenance_failure_type_340000003" model="df.maintenance.failure.type">
+			<field name="object_category_id" ref="df_resource_category_340000004"/>
+			<field name="name">Fallas de tipo hidraúlicas</field>			
+		</record>
+		
+		<record id="df_maintenance_failure_type_340000004" model="df.maintenance.failure.type">
+			<field name="object_category_id" ref="df_resource_category_340000002"/>
+			<field name="name">Baterías</field>
+		</record>
+		
+		<record id="df_maintenance_failure_type_340000005" model="df.maintenance.failure.type">
+			<field name="object_category_id" ref="df_resource_category_340000002"/>
+			<field name="name">Golpes</field>			
+		</record>
+		
+		<record id="df_maintenance_failure_type_340000006" model="df.maintenance.failure.type">
+			<field name="object_category_id" ref="df_resource_category_340000002"/>
+			<field name="name">Generador</field>			
+		</record>
+		
+		<record id="df_maintenance_failure_type_340000007" model="df.maintenance.failure.type">
+			<field name="object_category_id" ref="df_resource_category_340000002"/>
+			<field name="name">Motor</field>			
+		</record>
+		
+		<record id="df_maintenance_failure_type_340000008" model="df.maintenance.failure.type">
+			<field name="object_category_id" ref="df_resource_category_340000020"/>
+			<field name="name">Rodamiento</field>			
+		</record>
+		
+		<record id="df_maintenance_failure_type_340000009" model="df.maintenance.failure.type">
+			<field name="object_category_id" ref="df_resource_category_340000020"/>
+			<field name="name">Fase Abierta</field>			
+		</record>
+		
+		<record id="df_maintenance_failure_type_340000010" model="df.maintenance.failure.type">
+			<field name="object_category_id" ref="df_resource_category_340000020"/>
+			<field name="name">Conexiones flojas</field>			
+		</record>
+		
+		<record id="df_maintenance_failure_type_340000011" model="df.maintenance.failure.type">
+			<field name="object_category_id" ref="df_resource_category_340000016"/>
+			<field name="name">Sellos</field>
+		</record>	
+		
+		<!-- df.maintenance.failure.cause -->
+		<record id="df_maintenance_failure_cause_340000001" model="df.maintenance.failure.cause">
+			<field name="name">Falta de aceite</field>			
+		</record>
+		
+		<record id="df_maintenance_failure_cause_340000002" model="df.maintenance.failure.cause">
+			<field name="name">Polvo en la caja de conexiones</field>			
+		</record>
+		
+		<record id="df_maintenance_failure_cause_340000003" model="df.maintenance.failure.cause">
+			<field name="name">Rodamientos en mal estado</field>			
+		</record>
+		
+		<record id="df_maintenance_failure_cause_340000004" model="df.maintenance.failure.cause">
+			<field name="name">Tornillería floja</field>			
+		</record>
+		
+		<record id="df_maintenance_failure_cause_340000005" model="df.maintenance.failure.cause">
+			<field name="name">Desgastes de partes en movimiento</field>			
+		</record>
+		
+		<record id="df_maintenance_failure_cause_340000006" model="df.maintenance.failure.cause">
+			<field name="name">Bajo aislamiento</field>			
+		</record>
+		
+		<record id="df_maintenance_failure_cause_340000007" model="df.maintenance.failure.cause">
+			<field name="name">Alta humedad</field>			
+		</record>
+		
+		<record id="df_maintenance_failure_cause_340000008" model="df.maintenance.failure.cause">
+			<field name="name">Elevada temperatura</field>			
+		</record>
+		
+		<record id="df_maintenance_failure_cause_340000013" model="df.maintenance.failure.cause">
+			<field name="name">Problemas de diseño o adaptaciones del equipo</field>			
+		</record>
+		
+		<record id="df_maintenance_failure_cause_340000014" model="df.maintenance.failure.cause">
+			<field name="name">Mala instalación de repuestos</field>			
+		</record>
+		
+		<record id="df_maintenance_failure_cause_340000015" model="df.maintenance.failure.cause">
+			<field name="name">Causas relacionadas con las instalaciones</field>			
+		</record>
+		
+		<record id="df_maintenance_failure_cause_340000016" model="df.maintenance.failure.cause">
+			<field name="name">Operación o uso inadecuado</field>			
+		</record>
+		
+		<record id="df_maintenance_failure_cause_340000017" model="df.maintenance.failure.cause">
+			<field name="name">Accidentes</field>			
+		</record>
+		
+		<record id="df_maintenance_failure_cause_340000018" model="df.maintenance.failure.cause">
+			<field name="name">Condiciones severas del medio ambiente (corrosión, polvo, etc.)</field>			
+		</record>
+		
+		<record id="df_maintenance_failure_cause_340000019" model="df.maintenance.failure.cause">
+			<field name="name">Empleo de repuestos no adecuados o de mala calidad</field>			
+		</record>
+		
+		<record id="df_maintenance_failure_cause_340000010" model="df.maintenance.failure.cause">
+			<field name="name">Falla natural de partes por uso o envejecimiento</field>			
+		</record>
+		
+		<record id="df_maintenance_failure_cause_340000012" model="df.maintenance.failure.cause">
+			<field name="name">Falla o desgaste prematuro de partes</field>			
+		</record>
+		
+		<record id="df_maintenance_failure_cause_340000020" model="df.maintenance.failure.cause">
+			<field name="name">Otros</field>			
+		</record>
+		
+		<!-- df.resource.resource -->
+		<record id="resource_resource_340000002" model="resource.resource">
+			<field eval="1.0" name="time_efficiency"/>
+			<field name="name">Desarrollo</field>
+			<field eval="1" name="active"/>
+			<field name="resource_type">local</field>
+			<field name="technical_state">in_use</field>			
+		</record>
+		
+		<record id="resource_resource_340000003" model="resource.resource">
+			<field eval="1.0" name="time_efficiency"/>
+			<field name="code">5690</field>
+			<field name="name">PC Haier1</field>
+			<field eval="1" name="active"/>
+			<field name="resource_type">material</field>
+			<field name="technical_state">in_use</field>			
+		</record>
+		
+		<record id="resource_resource_340000004" model="resource.resource">
+			<field eval="1.0" name="time_efficiency"/>
+			<field name="code">7845</field>
+			<field name="name">PC Haier2</field>
+			<field eval="1" name="active"/>
+			<field name="resource_type">material</field>
+			<field name="technical_state">in_use</field>			
+		</record>
+		
+		<record id="resource_resource_340000005" model="resource.resource">
+			<field eval="1.0" name="time_efficiency"/>
+			<field name="code">CVS12457</field>
+			<field name="name">Omnibus</field>
+			<field eval="1" name="active"/>
+			<field name="resource_type">material</field>
+			<field name="technical_state">in_use</field>			
+		</record>
+		
+		<record id="resource_resource_340000011" model="resource.resource">
+			<field eval="1.0" name="time_efficiency"/>			
+			<field name="name">Auto Lada</field>
+			<field eval="1" name="active"/>
+			<field name="resource_type">material</field>
+			<field name="technical_state">in_use</field>			
+		</record>
+		
+		<record id="resource_resource_340000012" model="resource.resource">
+			<field eval="1.0" name="time_efficiency"/>
+			<field name="code">1435</field>
+			<field name="name">Aire Acondicionado</field>
+			<field eval="1" name="active"/>
+			<field name="resource_type">material</field>
+			<field name="technical_state">in_use</field>			
+		</record>
+		
+		<!-- df.resource -->
+		<record id="df_resource_340000001" model="df.resource">			
+			<field eval="2012" name="fabrication_year"/>
+			<field name="resource_id" ref="resource_resource_340000003"/>
+			<field name="category_tool_id" ref="df_resource_category_340000001"/>
+			<field name="responsible_id" ref="df_hr_base.employee_mmbl"/>
+			<field name="department_id" ref="hr.dep_rd"/>			
+		</record>
+		
+		<record id="df_resource_340000002" model="df.resource">
+			<field eval="2012" name="fabrication_year"/>
+			<field name="resource_id" ref="resource_resource_340000004"/>
+			<field name="category_tool_id" ref="df_resource_category_340000001"/>			
+		</record>
+		
+		<record id="df_resource_340000003" model="df.resource">
+			<field eval="2011" name="fabrication_year"/>
+			<field name="resource_id" ref="resource_resource_340000005"/>
+			<field name="category_tool_id" ref="df_resource_category_340000002"/>
+			<field name="responsible_id" ref="df_hr_base.employee_rrcruz"/>
+			<field name="department_id" ref="hr.dep_rd"/>			
+		</record>
+		
+		<record id="df_resource_340000004" model="df.resource">
+			<field eval="2012" name="fabrication_year"/>
+			<field name="resource_id" ref="resource_resource_340000011"/>
+			<field name="category_tool_id" ref="df_resource_category_340000002"/>			
+		</record>
+		
+		<record id="df_resource_340000005" model="df.resource">
+			<field eval="2012" name="fabrication_year"/>
+			<field name="resource_id" ref="resource_resource_340000012"/>
+			<field name="category_tool_id" ref="df_resource_category_340000004"/>			
+		</record>
+	
+		<!-- df.maintenance.object -->
+		<record id="df_maintenance_object_340000001" model="df.maintenance.object">
+			<field eval="2" name="warranty"/>
+			<field name="code">5690</field>
+			<field eval="500.0" name="purchase_value"/>
+			<field name="resource2_id" ref="df_resource_340000001"/>
+			<field name="purchase_date">2010-01-01</field>
+			<field eval="1" name="active"/>
+			<field name="partner_id" ref="base.res_partner_asus"/>			
+		</record>
+		
+		<record id="df_maintenance_object_340000002" model="df.maintenance.object">
+			<field eval="1" name="warranty"/>
+			<field name="code">4781</field>
+			<field eval="30000.0" name="purchase_value"/>
+			<field name="resource2_id" ref="df_resource_340000004"/>
+			<field name="purchase_date">2012-05-08</field>
+			<field eval="1" name="active"/>
+			<field name="partner_id" ref="base.res_partner_asus"/>			
+		</record>
+		
+		<record id="df_maintenance_object_340000003" model="df.maintenance.object">
+			<field name="code">12457</field>
+			<field name="resource2_id" ref="df_resource_340000003"/>
+			<field eval="1" name="active"/>
+			<field name="partner_id" ref="base.res_partner_thymbra"/>
+		</record>
+		
+		<record id="df_maintenance_object_340000004" model="df.maintenance.object">
+			<field name="code">1435</field>
+			<field name="resource2_id" ref="df_resource_340000005"/>
+			<field eval="1" name="active"/>
+		</record>
+		
+		<record id="df_maintenance_object_340000005" model="df.maintenance.object">
+			<field name="code">7845</field>
+			<field name="resource2_id" ref="df_resource_340000002"/>
+			<field eval="1" name="active"/>			
+		</record>
+		
+		<!-- df.maintenance.object.product -->
+		<record id="df_maintenance_object_product_340000001" model="df.maintenance.object.product">
+			<field name="uom_id" ref="product.product_uom_unit"/>
+			<field name="product_id" ref="product.product_product_hdd1"/>
+			<field name="object_id" ref="df_maintenance_object_340000001"/>
+			<field eval="1.0" name="product_qty"/>			
+		</record>
+		
+		<record id="df_maintenance_object_product_340000002" model="df.maintenance.object.product">
+			<field name="uom_id" ref="product.product_uom_unit"/>
+			<field name="product_id" ref="product.product_product_ram"/>
+			<field name="object_id" ref="df_maintenance_object_340000001"/>
+			<field eval="1.0" name="product_qty"/>			
+		</record>
+		
+		<record id="df_maintenance_object_product_340000003" model="df.maintenance.object.product">
+			<field name="uom_id" ref="product.product_uom_unit"/>
+			<field name="product_id" ref="product.product_product_ram"/>
+			<field name="object_id" ref="df_maintenance_object_340000002"/>
+			<field eval="2.0" name="product_qty"/>			
+		</record>
+		
+		<record id="df_maintenance_object_product_340000004" model="df.maintenance.object.product">
+			<field name="uom_id" ref="product.product_uom_unit"/>
+			<field name="product_id" ref="product.product_product_span100"/>
+			<field name="object_id" ref="df_maintenance_object_340000003"/>
+			<field eval="1.0" name="product_qty"/>			
+		</record>
+		
+		<!-- df.work.order -->
+		<record id="df_work_order_340000001" model="df.work.order">
+			<field name="responsible_employee_id" ref="df_hr_base.employee_rrcruz"/>
+		</record>
+		
+		<record id="df_work_order_340000002" model="df.work.order">			
+			<field name="responsible_employee_id" ref="df_hr_base.employee_mmbl"/>
+		</record>
+		
+		<record id="df_work_order_340000003" model="df.work.order"/>			
+					
+		<record id="df_work_order_340000004" model="df.work.order"/>			
+					
+		<record id="df_work_order_340000005" model="df.work.order"/>
+							
+		<!-- df.maintenance.work.order -->
+		<record id="df_maintenance_work_order_340000001" model="df.maintenance.work.order">
+			<field name="completion">finished</field>
+			<field name="work_type">preventive</field>
+			<field eval="5.0" name="hours"/>
+			<field name="work_order_id" ref="df_work_order_340000001"/>			
+			<field name="object_id" ref="df_maintenance_object_340000001"/>
+			<field name="priority">normal</field>			
+		</record>	
+		
+		<record id="df_maintenance_work_order_340000002" model="df.maintenance.work.order">
+			<field name="completion">finished</field>
+			<field name="work_type">corrective</field>
+			<field name="work_order_id" ref="df_work_order_340000002"/>
+			<field name="object_id" ref="df_maintenance_object_340000002"/>	
+			<field name="date_start" eval="time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())"/>
+			<field name="date_end" eval="time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())"/>		
+			<field name="priority">normal</field>
+			<field name="failure_type_id" ref="df_maintenance_failure_type_340000002"/>
+			<field name="failure_cause_id" ref="df_maintenance_failure_cause_340000001"/>			
+		</record>
+		
+		<record id="df_maintenance_work_order_340000003" model="df.maintenance.work.order">
+			<field name="work_type">support</field>
+			<field name="work_order_id" ref="df_work_order_340000003"/>
+			<field name="object_id" ref="df_maintenance_object_340000003"/>
+			<field name="priority">normal</field>			
+		</record>
+		
+		<record id="df_maintenance_work_order_340000004" model="df.maintenance.work.order">
+			<field name="failure_type_id" ref="df_maintenance_failure_type_340000003"/>
+			<field name="completion">finished</field>
+			<field name="work_type">corrective</field>
+			<field name="date_start" eval="time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())"/>
+			<field name="date_end" eval="time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())"/>	
+			<field name="work_order_id" ref="df_work_order_340000005"/>
+			<field name="object_id" ref="df_maintenance_object_340000004"/>
+			<field name="failure_cause_id" ref="df_maintenance_failure_cause_340000007"/>
+			<field name="priority">normal</field>
+		</record>
+				
+		<record id="df_maintenance_work_order_340000005" model="df.maintenance.work.order">
+			<field name="completion">unfinished</field>
+			<field name="work_type">corrective</field>
+			<field name="work_order_id" ref="df_work_order_340000004"/>
+			<field name="object_id" ref="df_maintenance_object_340000005"/>
+			<field eval="2.0" name="downtime"/>
+			<field name="priority">normal</field>			
+		</record>
+		
+		<!-- df.maintenance.work.order.activity -->
+		<record id="df_work_order_activity_340000001" model="df.work.order.activity">
+			<field name="order_id" ref="df_work_order_340000001"/>
+			<field eval="1" name="done"/>
+			<field name="name">Revisar PC</field>
+			<field eval="1" name="sequence"/>
+		</record>
+		
+		<record id="df_work_order_activity_340000002" model="df.work.order.activity">
+			<field name="order_id" ref="df_work_order_340000001"/>
+			<field eval="1" name="done"/>
+			<field name="name">Limpiar ventilador de la PC</field>
+			<field eval="2" name="sequence"/>
+		</record>
+		
+		<record id="df_work_order_activity_340000003" model="df.work.order.activity">
+			<field name="order_id" ref="df_work_order_340000001"/>
+			<field eval="1" name="done"/>
+			<field name="name">Cambiar Memoria RAM</field>
+			<field eval="3" name="sequence"/>
+		</record>
+		
+		<record id="df_work_order_activity_340000004" model="df.work.order.activity">
+			<field name="order_id" ref="df_work_order_340000002"/>
+			<field name="name">Revisar motor de arranque</field>
+			<field eval="1" name="sequence"/>
+		</record>
+		
+		<record id="df_work_order_activity_340000005" model="df.work.order.activity">
+			<field name="order_id" ref="df_work_order_340000002"/>
+			<field name="name">Limpiar filtros</field>
+			<field eval="2" name="sequence"/>
+		</record>
+		
+		<record id="df_work_order_activity_340000006" model="df.work.order.activity">
+			<field name="order_id" ref="df_work_order_340000004"/>
+			<field eval="1" name="done"/>
+			<field name="name">revisar filtros</field>
+			<field eval="1" name="sequence"/>
+		</record>
+		
+		<record id="df_work_order_activity_340000007" model="df.work.order.activity">
+			<field name="order_id" ref="df_work_order_340000004"/>
+			<field eval="1" name="done"/>
+			<field name="name">limpiar filtros</field>
+			<field eval="2" name="sequence"/>
+		</record>
+		
+		<!-- df.maintenance.work.order.employee -->
+		<!-- <record id="df_work_order_employee_340000001" model="df.work.order.employee">
+			<field name="order_id" ref="df_work_order_340000001"/>
+			<field eval="20.0" name="amount"/>
+			<field name="employee_id" ref="df_hr_base.employee_sucel"/>
+			<field name="job_id" ref="df_hr_base.job_esp_sup"/>
+			<field eval="5.0" name="time"/>			
+		</record>
+		
+		  <record id="df_work_order_employee_340000002" model="df.work.order.employee">
+			<field name="order_id" ref="df_work_order_340000002"/>
+			<field eval="50.0" name="amount"/>
+			<field name="employee_id" ref="hr.employee_fp"/>
+			<field name="job_id" ref="hr.job_ceo"/>
+			<field eval="5.0" name="time"/>			
+		</record> --> 
+		
+		<!-- df.maintenance.work.order.product -->
+		<record id="df_work_order_product_340000001" model="df.work.order.product">
+			<field eval="1.0" name="product_req"/>
+			<field name="uom_id" ref="product.product_uom_unit"/>
+			<field name="product_id" ref="product.product_product_hdd1"/>
+			<field eval="1.0" name="product_qty"/>
+			<field name="order_id" ref="df_work_order_340000001"/>
+			<field eval="1.0" name="price_unit"/>
+		</record>
+		
+		<record id="df_work_order_product_340000002" model="df.work.order.product">
+			<field eval="1.0" name="product_req"/>
+			<field name="uom_id" ref="product.product_uom_unit"/>
+			<field name="product_id" ref="product.product_product_ram"/>
+			<field eval="1.0" name="product_qty"/>
+			<field name="order_id" ref="df_work_order_340000001"/>
+			<field eval="40.0" name="price_unit"/>
+		</record>
+		
+		<record id="df_work_order_product_340000003" model="df.work.order.product">
+			<field eval="10.0" name="product_req"/>
+			<field name="uom_id" ref="product.product_uom_unit"/>
+			<field name="product_id" ref="product.product_product_shelfofcm0"/>
+			<field eval="10.0" name="product_qty"/>
+			<field name="order_id" ref="df_work_order_340000002"/>
+			<field eval="50.0" name="price_unit"/>
+		</record>
+		
+		<record id="df_work_order_product_340000004" model="df.work.order.product">			
+			<field eval="10.0" name="product_req"/>
+			<field name="uom_id" ref="product.product_uom_unit"/>
+			<field name="product_id" ref="product.product_product_shelfofcm1"/>
+			<field eval="10.0" name="product_qty"/>
+			<field name="order_id" ref="df_work_order_340000002"/>
+			<field eval="80.0" name="price_unit"/>
+		</record>
+		
+		<workflow action="button_open" model="df.maintenance.work.order" ref="df_maintenance_work_order_340000001"/>
+		<workflow action="button_open" model="df.maintenance.work.order" ref="df_maintenance_work_order_340000002"/>
+		<workflow action="button_open" model="df.maintenance.work.order" ref="df_maintenance_work_order_340000004"/>
+		<workflow action="button_cancel" model="df.maintenance.work.order" ref="df_maintenance_work_order_340000003"/>
+		<workflow action="button_close" model="df.maintenance.work.order" ref="df_maintenance_work_order_340000002"/>
+		<workflow action="button_close" model="df.maintenance.work.order" ref="df_maintenance_work_order_340000004"/>	
+		
+	</data>
+</openerp>

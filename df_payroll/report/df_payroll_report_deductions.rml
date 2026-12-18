@@ -1,0 +1,227 @@
+<?xml version="1.0"?>
+<document filename="test.pdf">
+  <template pageSize="(595.0,842.0)" title="Test" author="Martin Simon" allowSplitting="20">
+    <pageTemplate id="first">
+      <frame id="first" x1="57.0" y1="57.0" width="481" height="728"/>
+    </pageTemplate>
+  </template>
+  <stylesheet>
+    <blockTableStyle id="Standard_Outline">
+      <blockAlignment value="RIGHT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    
+    <blockTableStyle id="tRetencion">
+      <blockAlignment value="RIGHT" start="0,0" stop="1,1"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    
+    <blockTableStyle id="tDepartamentos">
+      <blockAlignment value="LEFT">
+      </blockAlignment>
+      <blockValign value="TOP">
+    </blockValign>
+    </blockTableStyle>
+    
+    <blockTableStyle id="columnHeaders">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+      <lineStyle kind="GRID" colorName="black" thickness="1" start="0,0" stop="-1,-1"/>
+    </blockTableStyle>
+    <blockTableStyle id="tDetalle">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+      <lineStyle kind="GRID" colorName="black" thickness="1" start="0,0" stop="-1,-1"/>
+    </blockTableStyle>
+    <initialize>
+      <paraStyle name="all" alignment="justify"/>
+    </initialize>
+    <paraStyle name="Heading" fontName="Helvetica-Bold" fontSize="14.0" leading="17" spaceBefore="12.0" spaceAfter="6.0" alignment="CENTER"/>
+    <paraStyle name="P2" fontName="Helvetica-Bold" fontSize="12.0" leading="15"/>
+    <paraStyle name="Standard" fontName="Helvetica"/>
+    <paraStyle name="Table Contents" fontName="Helvetica"/>
+    <paraStyle name="Table Header" fontName="Helvetica-Bold"/>
+    <images/>
+  </stylesheet>
+  
+  <story>
+  	<para style="Standard"><font color="white">CAMBIO DE LINEA</font></para>
+    
+    <para style="Heading">[[report_title if report_title else 'Listado de retenciones aplicadas y no aplicadas']]</para>
+    
+    <para style="Standard"><font color="white">CAMBIO DE LINEA</font></para>
+    <blockTable colWidths="110.0,181.0,88.0,177.0" style="Standard_Outline">
+      <tr>
+        <td>
+          <para style="P9">Confeccionado por:</para>
+        </td>
+        <td>
+          <para style="P7">___________________________________</para>
+        </td>
+        <td>
+          <para style="P9">Revisado por:</para>
+        </td>
+        <td>
+          <para style="P7">__________________________________</para>
+        </td>
+      </tr>
+    </blockTable>
+    
+    <para style="Standard"><font color="white">CAMBIO DE LINEA</font></para>
+    
+    <blockTable colWidths="120.0,10.0,410.0" style="tDepartamentos">
+	    <tr>
+	      <td>
+	        <para style="Table Header">Tipo de retención:</para>
+	      </td>
+	      <td>
+	        <para> </para>
+	      </td>
+	      <td>
+	        <para style="Table Contents">[[deduction_type_name]]</para>
+	      </td>
+	    </tr>
+	    
+	    <tr>
+	      <td>
+	        <para style="Table Header">Período de pago:</para>
+	      </td>
+	      <td>
+	        <para> </para>
+	      </td>
+	      <td>
+	        <para style="Table Contents">Desde [[pp_desde]] hasta [[pp_hasta]]</para>
+	      </td>
+	    </tr>
+ 	</blockTable>
+ 	
+    <para style="Standard"><font color="white">CAMBIO DE LINEA</font></para>
+    <blockTable colWidths="200.0" style="columnHeaders">
+	    <tr>
+	      <td>
+	        <para style="P2">Retenciones aplicadas</para>
+	      </td>
+	    </tr>
+ 	</blockTable>
+
+    <para style="Standard"><font color="white">CAMBIO DE LINEA</font></para>
+    
+    <section>
+	    <para style="Standard">[[repeatIn(applied_departments,'dep')]]</para>	    
+	    <blockTable colWidths="128.0,430.0" style="tDepartamentos">
+	        <tr>
+	          <td>
+	            <para style="Table Header">Departamento:</para>
+	          </td>
+	          <td>
+	            <para style="Table Contents">[[ dep['department_name'] ]]</para>
+	          </td>
+	        </tr>
+	     </blockTable>
+	     
+	     <blockTable colWidths="60,100,250,130" style="columnHeaders">             
+         <tr>
+          <td>
+            <para style="Table Header">Código</para>
+          </td>
+          <td>
+            <para style="Table Header">C.Identidad</para>
+          </td>
+          <td>
+            <para style="Table Header">Nombres y apellidos</para>
+          </td>
+           <td>
+             <para style="Table Header">Importe aplicado</para>
+           </td> 
+            </tr>      
+          </blockTable>
+          
+	    <section>
+	      <para style="Standard">[[repeatIn(applied_departments_lines[dep['department_id'] ],'p')]]</para>
+	      
+	      <blockTable colWidths="60,100,250,130" style="tDetalle">
+	        <tr>
+	          <td>
+	            <para style="Table Contents">[[p['code'] ]]</para>
+	          </td>
+	          <td>
+	            <para style="Table Contents">[[p['ci'] ]]</para>
+	          </td>
+	          <td>
+	            <para style="Table Contents">[[ p['name'] ]]</para>
+	          </td>
+	          <td>
+	            <para style="Table Contents">[[p['amount'] ]]</para>
+	          </td>
+	        </tr>
+	      </blockTable>
+	    </section>
+    	<para style="Standard"><font color="white">CAMBIO DE LINEA</font></para>
+    </section>
+    
+    <para style="Standard"><font color="white">CAMBIO DE LINEA</font></para>
+    <para style="Standard"><font color="white">CAMBIO DE LINEA</font></para>
+    <blockTable colWidths="200.0" style="columnHeaders">
+	    <tr>
+	      <td>
+	        <para style="P2">Retenciones no aplicadas</para>
+	      </td>
+	    </tr>
+ 	</blockTable>
+    <para style="Standard"><font color="white">CAMBIO DE LINEA</font></para>
+    <section>
+	    <para style="Standard">[[repeatIn(not_applied_departments,'dep')]]</para>	    
+	    <blockTable colWidths="128.0,430.0" style="tDepartamentos">
+	        <tr>
+	          <td>
+	            <para style="Table Header">Departamento:</para>
+	          </td>
+	          <td>
+	            <para style="Table Contents">[[ dep['department_name'] ]]</para>
+	          </td>
+	        </tr>
+	     </blockTable>
+	     
+	     <blockTable colWidths="60,100,250,130" style="columnHeaders">             
+         <tr>
+          <td>
+            <para style="Table Header">Código</para>
+          </td>
+          <td>
+            <para style="Table Header">C.Identidad</para>
+          </td>
+          <td>
+            <para style="Table Header">Nombres y apellidos</para>
+          </td>
+           <td>
+             <para style="Table Header">Importe no aplicado</para>
+           </td> 
+            </tr>      
+          </blockTable>
+          
+	    <section>
+	      <para style="Standard">[[repeatIn(not_applied_departments_lines[dep['department_id'] ],'p')]]</para>
+	      
+	      <blockTable colWidths="60,100,250,130" style="tDetalle">
+	        <tr>
+	          <td>
+	            <para style="Table Contents">[[p['code'] ]]</para>
+	          </td>
+	          <td>
+	            <para style="Table Contents">[[p['ci'] ]]</para>
+	          </td>
+	          <td>
+	            <para style="Table Contents">[[ p['name'] ]]</para>
+	          </td>
+	          <td>
+	            <para style="Table Contents">[[p['amount_cash'] ]]</para>
+	          </td>
+	        </tr>
+	      </blockTable>
+	    </section>
+    	<para style="Standard"><font color="white">CAMBIO DE LINEA</font></para>
+    </section>
+    
+    <para style="Standard"><font face="Helvetica-Bold">Usuario:</font> [[user.name]]</para>
+  </story>
+</document>

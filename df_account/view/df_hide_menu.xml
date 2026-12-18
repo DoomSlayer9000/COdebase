@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+		<!-- HIDE THE MENUS -->
+	    <!--HIDE ORIGINAL MENU OF Balance Sheet-->
+	    <menuitem icon="STOCK_PRINT" 
+    		 name="Balance Sheet" 
+    		 action="account.action_account_report_bs" 
+    		 id="account.menu_account_report_bs" 
+    		 parent="df_account_hide"/>      
+    	 <!--HIDE ORIGINAL MENU OF Profit And Loss-->
+    	<menuitem icon="STOCK_PRINT"
+    		 name="Profit And Loss" 
+    		 action="account.action_account_report_pl" 
+    		 id="account.menu_account_report_pl" 
+    		 parent="df_account_hide"/>	 
+    	<!--HIDE ORIGINAL MENU OF Financial Report-->
+    	<menuitem icon="STOCK_PRINT"
+    		 name="Financial Report" 
+    		 action="account.action_account_report" 
+    		 id="account.menu_account_report" 
+    		 parent="df_account_hide" 
+    		 sequence="100"/>
+        <!--HIDE ORIGINAL MENU OF BALANCE REPORT-->
+        <menuitem
+                id="account.menu_general_Balance_report"
+                icon="STOCK_PRINT"
+                name="Trial Balance"
+                parent="df_account_hide"
+                action="account.action_account_balance_menu"
+               />
+	   <!--HIDE ORIGINAL MENU OF GENERAL LEDGER-->
+       <menuitem
+            id="account.menu_general_ledger"
+            icon="STOCK_PRINT"
+            name="General Ledger"
+            parent="df_account_hide"/>
+	   <!--HIDE ORIGINAL MENU OF SETUP YOUR BANK ACCOUNTS-->
+       <menuitem
+            id="account.menu_action_bank_tree"
+            icon="STOCK_PRINT"
+            name="Setup your Bank Accounts"
+            parent="df_account_hide"/>
+	   <!--HIDE ORIGINAL MENU OF BANK AND CASH-->
+        <menuitem id="account.menu_finance_bank_and_cash" 
+        name="Bank and Cash" 
+        parent="df_account_hide"/>
+        <!--HIDE STATEMENT MENU -->
+        <menuitem id="account.menu_account_pp_statements" 
+			name="Statements" 
+			parent="df_account_hide"/>
+		<!--HIDE TREASURY ANALYSIS MENU -->
+		<menuitem  id="account.menu_action_account_treasury_report_all"
+        			parent="df_account_hide"/>
+        
+        <!--HIDE CUSTOMERS MENU -->
+		<menuitem  id="account.menu_finance_receivables"
+        			parent="df_account_hide"/>
+        			
+		<!--HIDE SUPPLIERS MENU -->
+		<menuitem  id="account.menu_finance_payables"
+        			parent="df_account_hide"/>
+        
+		<menuitem  id="account.menu_action_account_invoice_report_all" 
+					parent="df_account_hide"/>
+
+	</data>
+</openerp> 

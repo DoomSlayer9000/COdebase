@@ -1,0 +1,381 @@
+<openerp>
+	<data>
+
+		<!-- <record id="action_recibir" model="ir.actions.server"> <field name="name">Receives</field> -->
+		<!-- <field name="model_id" ref="model_fetchmail_server"/> <field name="state">code</field> -->
+		<!-- <field name="code">self.fetch_only_mails_user(cr, uid, context=context)</field> -->
+		<!-- </record> <record id="ir_open_partial_move_wizard1" model="ir.values"> 
+			<field -->
+		<!-- eval="'client_action_multi'" name="key2"/> <field eval="'mail.message'" 
+			name="model"/> -->
+		<!-- <field name="name">Receive</field> <field eval="'ir.actions.server,%d'%action_recibir" -->
+		<!-- name="value"/> </record> -->
+
+<!-- 		<record id=”action_mail_inbox_feeds” model=”ir.actions.client”> -->
+<!-- 			<field name=”name”>Inbox</field> -->
+<!-- 			<field name=”tag”>mail.wall</field> -->
+<!-- 			<field name=”res_model”>mail.message</field> -->
+<!-- 			<field name=”context”></field> -->
+<!-- 			<field name=”params”></field> -->
+<!-- 			<field name=”help” type=”html”></field> -->
+
+<!-- 		</record> -->
+
+		<record model="ir.ui.view" id="view_email_message_search">
+			<field name="name">mail.message.search</field>
+			<field name="model">mail.message</field>
+			<field name="inherit_id" ref="fetchmail.email_message_search_view" />
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Email Search" position="replace">
+					<search string="Email Search">
+						<filter icon="terp-camera_test" name="received" string="Received"
+							domain="[('state','=','received')]" help="Group by received emails" />
+						<filter icon="terp-call-start" name="outgoing" string="Outgoing"
+							domain="[('state','=','outgoing')]" help="Group by outgoing emails" />
+						<filter icon="terp-check" name="sent" string="Sent"
+							domain="[('state','=','sent')]" help="Group by sent emails" />
+						<separator orientation="vertical" />
+						<filter icon="terp-gtk-stop" string="Failed"
+							domain="[('state','=','exception')]" help="Group by failed emails" />
+						<field name="date" />
+						<field name="subject" />
+						<field name="email_from" />
+						<field name="email_to" />
+						<newline />
+						<group expand="0" string="Extended Filters..." groups="base.group_extended">
+							<field name="user_id" string="User" />
+						</group>
+						<newline />
+						<group expand="0" string="Group By..." groups="base.group_extended">
+							<filter string="State" icon="terp-stock_effects-object-colorize"
+								domain="[]" context="{'group_by':'state'}" help="Group by state" />
+							<filter string="Partner" icon="terp-partner" domain="[]"
+								context="{'group_by':'partner_id'}" help="Group by partner" />
+							<filter string="User" name="User" icon="terp-personal"
+								context="{'group_by':'user_id'}" help="Group by user" />
+							<separator orientation="vertical" />
+							<filter string="Mail Server" icon="terp-accessories-archiver"
+								domain="[]" context="{'group_by':'fetchmail_server_id'}" help="Group by mail server" />
+							<filter string="Thread" icon="terp-mail-" domain="[]"
+								context="{'group_by':'message_id'}" help="Group by thread" />
+							<separator orientation="vertical" />
+							<filter string="Month" help="Creation Month" icon="terp-go-month"
+								domain="[]" context="{'group_by':'date'}" />
+						</group>
+					</search>
+				</search>
+			</field>
+		</record>
+		<!-- Modify View Message -->
+		<record model="ir.ui.view" id="view_email_message_form_distribution">
+			<field name="name">mail.message.form.inherit</field>
+			<field name="model">mail.message</field>
+			<field name="inherit_id" ref="mail.view_email_message_form" />
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<page string="Details" position="replace">
+					<page string="Details">
+						<group col="2" colspan="2">
+							<separator string="Recipients" colspan="4" />
+							<field name="email_from" invisible="1" />
+							<field name="email_to" />
+							<field name="email_cc" attrs="{'invisible':[('email_cc', '=', False)]}" />
+							<field name="email_bcc" groups="base.group_extended"
+								attrs="{'invisible':[('email_bcc', '=', False)]}" />
+							<field name="reply_to" attrs="{'invisible':[('reply_to', '=', False)]}" />
+						</group>
+						<notebook colspan="4">
+							<page string="Body (Rich)" attrs="{'invisible':[('subtype','=','plain')]}"
+								invisible="1">
+								<field name="body_html" widget="text_html" nolabel="1"
+									colspan="4" invisible="1" />
+							</page>
+							<page string="Body (Message)">
+								<field name="body_text" colspan="4" widget="text" nolabel="1" />
+							</page>
+						</notebook>
+						<separator string="" colspan="4" />
+						<group col="6" colspan="4">
+							<group col="4" colspan="2">
+								<button name="%(mail.action_email_compose_message_wizard)d"
+									string="Reply" type="action" icon="terp-mail-replied"
+									context="{'mail.compose.message.mode':'reply', 'message_id':active_id}" />
+							</group>
+						</group>
+					</page>
+				</page>
+			</field>
+		</record>
+
+		<record model="ir.ui.view" id="email_compose_message_wizard_form_distribution">
+			<field name="name">mail.compose.message.form.inherit</field>
+			<field name="model">mail.compose.message</field>
+			<field name="inherit_id" ref="mail.email_compose_message_wizard_form" />
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<field name="email_from" colspan="4" required="1" position="replace" />
+				<page string="Attachments" position="replace">
+					<page string="Attachments">
+						<field name="attachment_ids" colspan="4" nolabel="1"
+							context="{'search_default_my_attachments':True}" domain="[('parent_id','!=', 'mail'),('create_uid','=',uid)]" />
+					</page>
+				</page>
+			</field>
+		</record>
+		<record model="ir.actions.act_window" id="df_document_distribution_outgoing_server">
+			<field name="res_model">ir.mail_server</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="base.ir_mail_server_list" />
+			<field name="search_view_id" ref="base.view_ir_mail_server_search" />
+			<field name="domain">[('create_uid', '=',uid)]</field>
+		</record>
+		<record model="ir.actions.act_window" id="action_email_server_tree_distribution">
+			<field name="res_model">fetchmail.server</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="fetchmail.view_email_server_tree" />
+			<field name="search_view_id" ref="fetchmail.view_email_server_search" />
+			<field name="domain">[('create_uid', '=',uid)]</field>
+		</record>
+		<record id="action_view_mail_message_distribution" model="ir.actions.act_window">
+			<field name="res_model">mail.message</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="domain">[('create_uid', '=',uid)]</field>
+			<field name="search_view_id" ref="mail.view_email_message_search" />
+		</record>
+		<!-- <record id="action_view_mail_message_distribution" model="ir.actions.act_window"> -->
+		<!-- <field name="name">Messages.inherit</field> -->
+		<!-- <field name="res_model">mail.message</field> -->
+		<!-- <field name="view_type">form</field> -->
+		<!-- <field name="inherit_id" ref="mail.action_view_mail_message" /> -->
+		<!-- <field name="view_mode">tree,form</field> -->
+		<!-- <field name="domain">['|',('state','in',['outgoing','exception']),('email_from','!=', 
+			False), ('email_from', '!=', False), ('create_uid', '=',uid)]</field> -->
+		<!-- <field name="search_view_id" ref="view_email_message_search" /> -->
+		<!-- </record> -->
+
+		<record model="ir.ui.view" id="view_email_message_tree_distribution">
+			<field name="name">mail.message.form.inherit</field>
+			<field name="model">mail.message</field>
+			<field name="inherit_id" ref="fetchmail.email_message_tree_view" />
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<tree string="Emails" position="replace">
+					<tree string="Emails"
+						colors="grey:state in ('sent', 'cancel');blue:state=='outgoing';red:state=='exception';black:state=='received'"
+						options='{"isClarkGable": false, "custom_actions": [{"model": "fetchmail.server", "method": "fetch_only_mails_user", "args": [], "label": "Recibir"}]}'>
+						<field name="date" />
+						<field name="subject" />
+						<field name="email_from" />
+						<field name="user_id" string="User" />
+						<field name="message_id" invisible="1" />
+						<field name="partner_id" invisible="1" />
+						<field name="state" string="State" />
+						<button name="send" string="Send Now" type="object" icon="gtk-media-play"
+							states='outgoing' />
+						<button name="reply" string="Reply" type="object"
+							icon="terp-mail-replied" states='received' />
+						<button name="mark_outgoing" string="Retry" type="object"
+							icon="gtk-redo" states='exception,cancel,sent' />
+						<button name="cancel" string="Cancel" type="object" icon="terp-gtk-stop"
+							states='outgoing' />
+						<button name="open_document" string="Open Related Document"
+							type="object" icon="gtk-jump-to" invisible="1" />
+						<button name="open_attachment" string="Open Attachments"
+							type="object" icon="gtk-jump-to" />
+					</tree>
+				</tree>
+			</field>
+		</record>
+
+		<!-- <record model="ir.actions.act_window" id="action_email_server_tree"> -->
+		<!-- <field name="name">Incoming Mail Servers</field> -->
+		<!-- <field name="res_model">fetchmail.server</field> -->
+		<!-- <field name="view_type">form</field> -->
+		<!-- <field name="view_mode">tree,form</field> -->
+		<!-- <field name="view_id" ref="view_email_server_tree"/> -->
+		<!-- <field name="search_view_id" ref="view_email_server_search"/> -->
+		<!-- </record> -->
+		<record model="ir.ui.view" id="view_email_server_tree">
+			<field name="name">fetchmail.server.list</field>
+			<field name="model">fetchmail.server</field>
+			<field name="inherit_id" ref="fetchmail.view_email_server_tree" />
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree colors="blue:state == 'draft'" string="POP/IMAP Servers"
+					position="replace">
+					<tree colors="blue:state == 'draft'" string="Incoming Mail Servers">
+						<field name="name" string="Name" />
+						<field name="type" string="Type" />
+						<field name="is_ssl" string="Is SSL" />
+						<field name="date" string="Date" />
+						<field name="message_ids" string="# of emails" />
+						<field name="state" string="State" />
+					</tree>
+				</tree>
+			</field>
+		</record>
+		<record model="ir.ui.view" id="view_email_server_search">
+			<field name="name">fetchmail.server.search</field>
+			<field name="model">fetchmail.server</field>
+			<field name="inherit_id" ref="fetchmail.view_email_server_search" />
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Search Incoming Mail Servers" position="replace">
+					<search string="Search Incoming Mail Servers">
+						<filter string="IMAP" icon="terp-folder-green" domain="[('type','=','imap')]"
+							help="Server type IMAP." />
+						<filter string="POP" icon="terp-folder-orange" domain="[('type','=','pop')]"
+							help="Server type POP." />
+						<separator orientation="vertical" />
+						<filter string="SSL" icon="terp-camera_test" domain="[('is_ssl','=',True)]"
+							help="If SSL required." />
+						<separator orientation="vertical" />
+						<field name="name" string="Name" />
+					</search>
+				</search>
+			</field>
+		</record>
+		<record model="ir.ui.view" id="view_email_server_form_distribution">
+			<field name="name">fetchmail.server.form.inherit</field>
+			<field name="model">fetchmail.server</field>
+			<field name="inherit_id" ref="fetchmail.view_email_server_form" />
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Incoming Mail Server" position="replace">
+					<form string="Incoming Mail Server ">
+						<group colspan="4" col="6">
+							<field name="name" string="Name" select="1" />
+							<field name="type" string="Type" select="1"
+								on_change="onchange_server_type(type, is_ssl, object_id)" />
+							<field name="date" string="Date" select="1" />
+						</group>
+						<notebook colspan="4">
+							<page string="Server &amp; Login">
+								<group col="2" colspan="2"
+									attrs="{'invisible' : [('type', '=', 'local')]}">
+									<separator string="Server Information" colspan="2" />
+									<field name="server" string="Server" colspan="2"
+										attrs="{'required' : [('type', '!=', 'local')]}" />
+									<field name="port" string="Port" required="1"
+										attrs="{'required' : [('type', '!=', 'local')]}" />
+									<field name="is_ssl" string="Is SSL" select="1"
+										on_change="onchange_server_type(type, is_ssl)" />
+								</group>
+								<group col="2" colspan="2"
+									attrs="{'invisible' : [('type', '=', 'local')]}">
+									<separator string="Login Information" colspan="2" />
+									<field name="user" string="User"
+										attrs="{'required' : [('type', '!=', 'local')]}" />
+									<field name="password" string="Password" password="True"
+										attrs="{'required' : [('type', '!=', 'local')]}" />
+								</group>
+								<group attrs="{'invisible' : [('type', '!=', 'local')]}"
+									colspan="4" col="4">
+									<separator string="Configuration" colspan="4" />
+									<field name="configuration" string="Configuration"
+										colspan="4" />
+									<field name="script" string="script" colspan="4" widget="url" />
+								</group>
+							</page>
+							<page string="Avanzado" groups="base.group_extended">
+								<group colspan="2" col="2">
+									<separator string="Advanced options" colspan="2" />
+									<field name="priority" string="Priority" groups="base.group_extended" />
+									<field name="attach" string="Attachments" />
+									<field name="original" string="Keep Original" />
+									<field name="active" string="Active" select="1" />
+								</group>
+							</page>
+						</notebook>
+						<group colspan="4" col="6"
+							attrs="{'invisible' : [('type', '=', 'local')]}">
+							<field name="state" string="State" />
+							<button string="Reset Confirmation" type="object" name="set_draft"
+								icon="gtk-convert" states="done" />
+							<button string="Test &amp; Confirm" type="object"
+								name="button_confirm_login" states="draft" icon="gtk-apply" />
+							<button string="Fetch Now" type="object" name="fetch_mail"
+								states="done" icon="gtk-network" />
+						</group>
+					</form>
+				</form>
+			</field>
+		</record>
+
+
+		<!-- Saliente -->
+		<record model="ir.ui.view" id="ir_mail_server_form">
+			<field name="name">ir.mail.server.form</field>
+			<field name="model">ir.mail_server</field>
+			<field name="inherit_id" ref="base.ir_mail_server_form" />
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Outgoing Mail Servers" position="replace">
+					<form string="Outgoing Mail Server">
+						<group colspan="4">
+							<field name="name" string="Name" />
+							<field name="sequence" string="Sequence" />
+						</group>
+						<group col="2" colspan="4">
+							<separator string="Información de la Conexión" colspan="4" />
+							<field name="smtp_host" string="SMTP Server" />
+							<field name="smtp_port" string="Port" />
+							<field name="smtp_debug" string="Debug" groups="base.group_extended" />
+						</group>
+						<group col="2" colspan="4">
+							<separator string="Security and Authentication"
+								colspan="2" />
+							<field name="smtp_encryption" string="SMTP Encryption"
+								on_change="on_change_encryption(smtp_encryption)" />
+							<field name="smtp_user" string="User" />
+							<field name="smtp_pass" string="Password" password="True" />
+							<button name="test_smtp_connection" type="object" string="Probar Conexión"
+								icon="gtk-network" colspan="2" />
+						</group>
+					</form>
+				</form>
+			</field>
+		</record>
+
+		<record model="ir.ui.view" id="ir_mail_server_list">
+			<field name="name">ir.mail.server.list</field>
+			<field name="model">ir.mail_server</field>
+			<field name="inherit_id" ref="base.ir_mail_server_list" />
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Outgoing Mail Servers" position="replace">
+					<tree string="Outgoing Mail Servers">
+						<field name="sequence" string="Sequence" />
+						<field name="name" string="Name" />
+						<field name="smtp_host" string="SMTP Server" />
+						<field name="smtp_user" string="User" />
+						<field name="smtp_encryption" string="SMTP Encryption" />
+					</tree>
+				</tree>
+			</field>
+		</record>
+
+		<record id="view_ir_mail_server_search" model="ir.ui.view">
+			<field name="name">ir.mail.server.search</field>
+			<field name="model">ir.mail_server</field>
+			<field name="inherit_id" ref="base.view_ir_mail_server_search" />
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Outgoing Mail Servers" position="replace">
+					<search string="Outgoing Mail Servers">
+						<field name="name" string="Name" />
+						<field name="smtp_host" string="SMTP Server" />
+						<field name="smtp_user" string="User" />
+						<field name="smtp_encryption" string="SMTP Encryption" />
+					</search>
+				</search>
+			</field>
+		</record>
+
+
+	</data>
+</openerp>

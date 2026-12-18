@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+		<!-- Form view -->
+		<record id="df_bank_account_form_view" model="ir.ui.view">
+			<field name="name">df_finance_bank_account_from_statement_form_view</field>
+			<field name="model">res.partner.bank</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="df_base.df_bank_account_form_view" />
+			<field name="priority">19</field>
+			<field name="arch" type="xml">
+				<form string="Bank account" position="inside">
+					<field name="open_balance_re" invisible="True"/> 
+				</form>
+				<xpath expr="/form/notebook/page[@string='Balance information']/group[@name='owner']/field[@name='open_balance_bank']" position="replace">
+					<field name="open_balance_bank" required="1" 
+		           			 attrs="{'readonly':['|',('open_balance_re','!=',False),('blockaded_statement','!=',False)]}"/>
+				</xpath>
+				<xpath expr="/form/notebook/page[@string='Balance information']/group[@name='owner']/field[@name='current_balance_bank']" position="replace">
+					<field name="current_balance_bank" 
+		           			 attrs="{'readonly':['|',('open_balance_re','!=',False),('blockaded_statement','!=',False)]}"/>
+				</xpath>
+				
+			</field>
+		 </record>
+	</data>
+</openerp>

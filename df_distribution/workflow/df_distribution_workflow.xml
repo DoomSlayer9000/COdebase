@@ -1,0 +1,65 @@
+<?xml version="1.0" ?>
+<openerp>
+<data>
+
+    <!-- Workflow definition -->
+
+    <record model="workflow" id="df_distribution_workflow">
+        <field name="name">distribution.wkf</field>
+        <field name="osv">df.distribution</field>
+        <field name="on_create">True</field>
+    </record>
+
+	<!-- **********     BEGIN ACTIVITY   ********* -->
+	<record model="workflow.activity" id="act_distribution_draft"> <!--	DRAFT - Default	  -->
+	    <field name="wkf_id" ref="df_distribution_workflow" />
+	    <field name="flow_start">True</field>
+	    <field name="name">counter_draft</field>
+	    <field name="kind">function</field>
+	    <field name="action">distribution_draft()</field>
+	</record>
+	
+    <record model="workflow.activity" id="act_distribution_valid">   <!--	VALID	  -->  
+	    <field name="wkf_id" ref="df_distribution_workflow" />
+	    <field name="name">counter_valid</field>
+	    <field name="kind">function</field>
+	    <field name="action">distribution_valid()</field>
+	</record>
+	
+	<record model="workflow.activity" id="act_distribution_closed">   <!--	CLOSED	  -->
+	    <field name="wkf_id" ref="df_distribution_workflow" />
+	    <field name="name">counter_closed</field>
+	    <field name="kind">function</field>
+	    <field name="action">distribution_closed()</field>
+	</record>
+	
+	<!-- *********  END ACTIVITY  ********* -->
+	
+	<!-- **********  BEGIN TRANSITIONS  ********* -->
+	
+	<!-- BEGIN DRAFT   -->
+	<record model="workflow.transition" id="t1draft">   				<!--	DRAFT - Default	  -->
+	    <field name="act_from" ref="act_distribution_draft" />			<!--			to	      -->
+	    <field name="act_to" ref="act_distribution_valid" />			<!--	      Valid       -->
+	    <field name="signal">distribution_valid</field>
+	</record>
+	<!-- END DRAFT   -->
+	
+	<!-- BEGIN VALID   -->
+	
+	<record model="workflow.transition" id="t2valid">					<!--	Valid	  -->
+	    <field name="act_from" ref="act_distribution_valid" />			<!--     to	      -->
+	    <field name="act_to" ref="act_distribution_closed" />		<!--   Closed  -->
+	    <field name="signal">distribution_closed</field>
+	</record>
+	
+	<record model="workflow.transition" id="t3draft">					<!--	Valid	  -->
+	    <field name="act_from" ref="act_distribution_valid" />			<!--     to	      -->
+	    <field name="act_to" ref="act_distribution_draft" />			<!--    DRAFT     -->
+	    <field name="signal">distribution_draft</field>
+	</record>
+	<!-- END VALID   -->
+	<!-- **********  END TRANSITIONS  ********* -->
+	
+</data>
+</openerp>

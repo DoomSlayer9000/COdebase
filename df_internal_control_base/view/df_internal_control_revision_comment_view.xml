@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>            
+            <record model="ir.ui.view" id="df_internal_control_revision_comment_tree_view">
+                <field name="name">df.internal.control.revision.comment.tree</field>
+                <field name="model">df.internal.control.revision.comment</field>
+                <field name="type">tree</field>
+                <field name="arch" type="xml">
+                    <tree string="Comments of revision">
+                    	<field name="comment"/>
+                        <field name="reviser_id" select="1"/>
+                        <field name="date"/>
+                    </tree>
+                </field>
+            </record>
+
+            <record model="ir.ui.view" id="df_internal_control_revision_comment_form_view">
+                <field name="name">df.internal.control.revision.comment.form</field>
+                <field name="model">df.internal.control.revision.comment</field>
+                <field name="type">form</field>
+                <field name="arch" type="xml">
+                    <form string="Comment of revision" options='{"duplicate": false}'>
+                        <field name="reviser_id"
+                               options='{"nocreate": true}' />
+                               <!-- domain="[('user_id.groups_id', '=', group_id)]"/>-->
+                        <field name="date"/>  
+                        <field name="group_id" invisible="1"/>
+                        <separator string="Comment" colspan="4"/>
+                        <field name="comment" nolabel="1" colspan="4"/>
+                    </form>
+                </field>
+            </record>   
+            
+    </data>
+</openerp>

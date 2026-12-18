@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    
+		<record id="order_line_form_view" model="ir.ui.view">
+	    	<field name="name">purchase.order.line.inherits2</field>
+		    <field name="model">purchase.order.line</field>
+		    <field name="type">form</field>
+		    <field name="inherit_id" ref="purchase.purchase_order_line_form"/>
+		    <field name="arch" type="xml">
+		    	<field name="product_id" position="before" >
+		    		<field name="purchase_need" on_change="change_purchase_need(purchase_need)" colspan="2" domain="[ '|', ('partner_id','=',context.get('partner_id', False)), ('partner_id','=',False), ('state','=','pending'),('date_need_end','&gt;=',context.get('date_order')),('date_planned','&lt;=',context.get('date_order')),('company_id','=',context.get('company_id', False))]" options='{ "nocreate":true }' />   <!--widget="selection"  domain="[('state','=','pending')]" ('date_planned','&lt;=',context.get('date_order'))-->
+	    		</field>
+	    		<field name="product_id" position="attributes" >
+		    		<attribute name="colspan">2</attribute>
+		    		<attribute name="doain">[('company_id','=',company_id), ('purchase_ok','=',True)]</attribute>
+		    		<attribute name="on_change">onchange_product_id(parent.pricelist_id,product_id,product_qty,product_uom,parent.partner_id,taxes_id,parent.date_order,parent.fiscal_position,date_planned,name,price_unit,notes,True,context)</attribute>
+		    		<attribute name="context">{ 'warehouse_purchase': parent.warehouse_id , 'purchase_need': purchase_need }</attribute>
+	    		</field>
+	    		<field name="move_ids" position="attributes" >
+		    		<attribute name="widget">one2many</attribute>
+		    		<attribute name="sidebar">false</attribute>
+	    		</field>
+	    		<field name="price_unit" position="attributes" >
+		    		<attribute name="required">1</attribute>
+	    		</field>
+                <field name="product_qty" position="attributes" >
+                        <attribute name="on_change">onchange_product_id(parent.pricelist_id,product_id,product_qty,product_uom,parent.partner_id,taxes_id,parent.date_order,parent.fiscal_position,date_planned,name,price_unit,notes,False,context)</attribute>
+                		<attribute name="context">{ 'purchase_need': purchase_need }</attribute>
+                </field>
+                <field name="product_uom" position="attributes" >
+                        <attribute name="on_change">onchange_product_uom(parent.pricelist_id,product_id,product_qty,product_uom,parent.partner_id,taxes_id,parent.date_order,parent.fiscal_position,date_planned,name,price_unit,notes,False,context)</attribute>
+                </field>
+                <field name="account_analytic_id" position="attributes" >
+                		<attribute name="domain">[('company_id','=',company_id),('parent_id','!=',False)]</attribute>
+                		<attribute name="group">analytic.group_analytic_accounting</attribute>
+                </field>
+		    </field>
+		</record>
+		
+		<record id="purchase_order_line_form_view" model="ir.ui.view">
+	    	<field name="name">purchase.order.inherits2</field>
+		    <field name="model">purchase.order</field>
+		    <field name="type">form</field>
+		    <field name="inherit_id" ref="purchase.purchase_order_form"/>
+		    <field name="arch" type="xml">
+		    	<field name="name" position="replace" >
+		    		<field name="id" invisible="1"/>
+		    		<field name="name" attrs="{'readonly':['|',('id','=', False),'|',('state','=', 'wait'),'|',('state','=', 'confirmed'),
+		    		'|',('state','=', 'except_picking'),'|',('state','=', 'except_invoice'),'|',('state','=', 'done'),'|', ('state','=', 'pending'),
+		    		'|',('state','=', 'approved_request'),'|',('state','=', 'approved'),('state','=', 'cancel')],'required':[('id','!=', False)]}"/>
+	    		</field>
+	    		
+	    		<field name="partner_id" position="attributes" >
+	    			<attribute name="domain">[('company_id','=',company_id),('supplier','=',True)]</attribute>
+                </field> 
+                <field name="warehouse_id" position="replace">
+                <!--Campo que me dice si este pedido de compra esta asociado a algun procurement -->
+	    			<field name="associated_procurement" invisible="1"/>
+                	<field name="flag" invisible="1"/>
+                	<field name="warehouse_id" on_change="onchange_warehouse_id(warehouse_id, flag)" widget="selection" invisible="1"/>
+                </field>                   
+		    	<field name="order_line" position="attributes" >
+		    		<attribute name="context">{ 'date_order': date_order, 'partner_id': partner_id } </attribute>
+		    		<attribute name="attrs">{'readonly':['|',('partner_id','=',False), ('state','not in', ('draft')), ('state','not in', ('refuse'))]}</attribute>
+	    			<attribute name="on_change">onchange_line(order_line)</attribute>
+	    		</field>
+	    		<separator string="Invoices" position="attributes" >
+	    			<attribute name="attrs">{'invisible':['|','|',('state','in', ('draft')),('state','in', ('pending')),('state','in', ('approved_request'))]}</attribute>
+	    		</separator>
+	    		<field name="invoice_ids" position="attributes" >
+		    		<attribute name="readonly">1</attribute>
+		    		<attribute name="sidebar">false</attribute>
+		    		<attribute name="attrs">{'invisible':['|','|',('state','in', ('draft')),('state','in', ('pending')),('state','in', ('approved_request'))]}</attribute>
+	    		</field>
+	    		<button name="purchase_cancel" position="replace">
+	    			<button name="purchase_cancel" states="draft,refuse,approved_request,confirmed,wait_auth" string="Cancel" icon="gtk-cancel"/>
+            	</button>
+		    	<button name="purchase_confirm" position="replace">
+		    		<!--<button name="test" type="object" states="approved_request" string="Convert to Purchase Order" icon="gtk-go-forward"/>-->
+	    			<button name="purchase_confirm" states="approved_request" string="Convert to Purchase Order" icon="gtk-go-forward"/>
+		    	</button>
+		    	<page string="Purchase Order" position="attributes">
+					<attribute name="string">Details</attribute>
+				</page>
+				<tree string="Purchase Order Lines" position="attributes">
+					<attribute name="string">Lines</attribute>
+				</tree>
+				
+				<field name="order_line" position="attributes" mode="tree,form">
+					<attribute name="mode">tree</attribute>
+                </field>
+		    	<xpath expr="//form/notebook/page/group[2]" position="attributes">
+		    		<attribute name="col">19</attribute>
+	    		</xpath>
+		    	<button name="purchase_confirm" position="before">
+		    		<button name="purchase_pending" states="draft,refuse" string="Pending Order" icon="terp-gtk-media-pause" />
+	    			<button name="purchase_refused" states="pending" string="Refused Order" icon="gtk-close" />
+	    			<button name="purchase_approved_request" states="pending" string="Approved Order" icon="gtk-apply" />
+	    		</button>
+	    		<field name="pricelist_id" position="attributes">
+                    <attribute name="on_change">onchange_price_list(pricelist_id,order_line,partner_id,date_order, context)</attribute><!-- pricelist_id, lines_ids, partner_id, current_date, context-->
+                    <attribute name="context">{"default_type":"purchase", "search_default_type":"purchase"}</attribute>
+                </field>
+                <field name="pricelist_id" position="before">
+                	<field name="currency_id" invisible="1" />
+                </field>	
+                <xpath expr="//form/notebook/page/group[1]" position="attributes">
+                	<attribute name="name">amount</attribute>
+                </xpath>               
+                <button name="button_dummy" position="replace">
+             		<button name="button_dummy" states="draft,refuse" string="Compute" type="object" icon="gtk-execute"/>
+             	</button>
+             	
+             	<xpath expr="//button[@name='%(purchase.report_purchase_order)d']" position="replace"></xpath> 
+             	
+           	<!--  	<field name="date_planned" position="after" >
+		    		<field name="account_analytic_id" groups="analytic.group_analytic_accounting" domain="[('company_id','=',company_id),('parent_id','!=',False)]"/>
+	    		</field> -->
+	    		
+	    		<field name="location_id" position="attributes">
+                	<attribute name="required">1</attribute>
+	    		</field>
+	    		
+	    		<button name="action_cancel_draft" position="attributes">
+                	<attribute name="invisible">('associated_procurement','!=',False) and ('state','=','cancel')</attribute>
+                </button>
+		    </field>
+		</record>
+		
+		<!-- redefine string Quotations to modify translate [Request for Quotation for Offer] -->
+		<record id="df_purchase_offers_filter" model="ir.ui.view">
+            <field name="name">purchase.order.list.select.inherit1</field>
+            <field name="model">purchase.order</field>
+            <field name="type">search</field>
+		    <field name="inherit_id" ref="purchase.view_request_for_quotation_filter"/>
+            <field name="arch" type="xml">
+            	<xpath expr="//search[@string='Search Purchase Order']" position="attributes">
+            		<attribute name="string">Purchase Orders</attribute>
+            	</xpath>
+            	<filter name="draft" position="replace">
+                 	<filter icon="terp-document-new" name="draft" string="Request/Offer" domain="[('state','=','draft')]" help="Request/Offer that are in draft state"/>
+	    		</filter>
+	    		<filter name="draft" position="after">
+	    			<filter icon="terp-gtk-media-pause" name="pending" string="Pending" domain="[('state','=','pending')]" help="Pending offers"/>
+	    			<filter icon="gtk-close" name="refuse" string="Refused" domain="[('state','=','refuse')]" help="Refused offers"/>
+            		<filter icon="terp-check" name="approved_request" string="Approved" domain="[('state','=','approved_request')]" help="Approved offers"/>
+            		<separator orientation="vertical"/>
+            		<filter icon="gtk-cancel" name="cancel" string="Cancelled" domain="[('state','=','cancel')]" help="Cancel offers"/>
+            	</filter>
+            	<filter name="approved" position="replace"/>
+            	<filter name="exception" position="replace"/>
+            	<filter name="not_invoiced" position="replace"/>
+            	
+            	<filter string="Order Date" position="replace"/>
+                <filter string="Expected Date" position="replace"/>
+                <filter string="Origin" position="replace"/>
+                <filter string="State" position="replace"/>
+               
+                <filter string="Supplier" position="replace">
+                    <filter string="Supplier" icon="terp-partner" domain="[]" context="{'group_by':'partner_id'}" help="Group by Supplier"/>
+                </filter>
+                <separator orientation="vertical"/>
+                <filter string="Supplier" position="before">
+                        <filter string="Order Date" icon="terp-go-month" domain="[]" context="{'group_by':'date_order'}" help="Group by Order Date"/>
+                </filter>
+                <filter string="Supplier" position="after">
+                        <filter string="Expected Date" icon="terp-go-month" domain="[]" context="{'group_by':'minimum_planned_date'}" help="Group by Expected Date"/>
+                </filter>
+                <separator orientation="vertical"/>
+                <filter string="Expected Date" position="after">
+                        <filter string="Origin" icon="terp-gtk-jump-to-rtl" domain="[]" context="{'group_by':'origin'}" help="Group by Origin"/>
+                </filter>
+                <filter string="Origin" position="after">
+                        <filter string="State" icon="terp-stock_effects-object-colorize" domain="[]" context="{'group_by':'state'}" help="Group by State"/>
+                </filter>
+            </field>
+        </record>
+        
+		<!-- redefine string Quotations to modify translate [Request for Quotation for Offer] -->
+		<record id="df_purchase_order_filter" model="ir.ui.view">
+            <field name="name">purchase.order.list.select.inherit2</field>
+            <field name="model">purchase.order</field>
+            <field name="type">search</field>
+		    <field name="inherit_id" ref="purchase.view_purchase_order_filter"/>
+            <field name="arch" type="xml">
+            	<xpath expr="//search[@string='Search Purchase Order']" position="attributes">
+            		<attribute name="string">Purchase Orders</attribute>
+            	</xpath>            
+            	<filter name="draft" position="replace"/>
+            	<filter name="to_approve" position="replace"/>
+            	<filter name="approved" position="replace" >
+		    		<filter icon="terp-check" name="approved" string="Confirmed" domain="[('state','=','approved')]" help="Confirm purchase orders"/>
+	    		</filter>
+            	<filter name="not_invoiced" position="after">
+	    			<separator orientation="vertical"/>
+            		<filter icon="gtk-cancel" name="cancel" string="Cancelled" domain="[('state','=','cancel')]" help="Purchase Order are in state cancel."/>
+            	</filter>
+            	
+            	<filter string="Order Date" position="replace"/>
+                <filter string="Expected Date" position="replace"/>
+                <filter string="Origin" position="replace"/>
+                <filter string="State" position="replace"/>
+               
+                <filter string="Supplier" position="replace">
+                    <filter string="Supplier" icon="terp-partner" domain="[]" context="{'group_by':'partner_id'}" help="Group by Supplier"/>
+                </filter>
+                <separator orientation="vertical"/>
+                <filter string="Supplier" position="before">
+                        <filter string="Order Date" icon="terp-go-month" domain="[]" context="{'group_by':'date_order'}" help="Group by Order Date"/>
+                </filter>
+                <filter string="Supplier" position="after">
+                        <filter string="Expected Date" icon="terp-go-month" domain="[]" context="{'group_by':'minimum_planned_date'}" help="Group by Expected Date"/>
+                </filter>
+                <separator orientation="vertical"/>
+                <filter string="Expected Date" position="after">
+                        <filter string="Origin" icon="terp-gtk-jump-to-rtl" domain="[]" context="{'group_by':'origin'}" help="Group by Origin"/>
+                </filter>
+                <filter string="Origin" position="after">
+                        <filter string="State" icon="terp-stock_effects-object-colorize" domain="[]" context="{'group_by':'state'}" help="Group by State"/>
+                </filter>
+            </field>
+        </record>
+        
+        <!-- Tree de Pedido de compra  -->
+        <record id="df_purchase_order_tree" model="ir.ui.view">
+            <field name="name">df.purchase.order.tree</field>
+            <field name="model">purchase.order</field>
+            <field name="type">tree</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <tree colors="grey:state=='cancel';blue:state in ('wait','confirmed');red:state in ('except_invoice','except_picking')" 
+                options='{"addable": null, "show_actions": ["Merge Purchase orders", "Fusionar Pedidos"]}' string="Purchase Orders">
+                    <field name="name" string="Reference"/>
+                    <field name="date_order" />
+                    <field name="partner_id"/>
+                    <field name="company_id" groups="base.group_multi_company" widget="selection"/>
+                    <field name="minimum_planned_date" invisible="context.get('quotation_only', False)"/>
+                    <field name="origin"/>
+                    <field name="invoiced_rate" widget="progressbar" invisible="context.get('quotation_only', False)"/>
+                    <field name="shipped_rate" widget="progressbar" invisible="context.get('quotation_only', False)"/>
+                    <field name="amount_untaxed" sum="Total Untaxed amount"/>
+                    <field name="amount_total" sum="Total amount"/>
+                    <field name="state"/>  
+                    <button name="purchase_cancel" states="draft,refuse,approved_request,confirmed,wait_auth" string="Cancel" icon="gtk-cancel"/>
+                    <!--El campo associated_procurement dice si este pedido de compra esta asociado a algun procurement -->
+                    <field name="associated_procurement" invisible="1"/>
+                    <button name="action_cancel_draft" states="cancel" string="Set to Draft" type="object" icon="gtk-convert" invisible="('associated_procurement','!=',False) and ('state','=','cancel')" />
+                    <button name="action_cancel" states="approved,except_picking,except_invoice,wait" string="Cancel Purchase Order" type="object" icon="gtk-cancel"/>
+                    <button name="picking_ok" states="except_picking" string="Manually Corrected" icon="gtk-convert"/>
+                    <button name="invoice_ok" states="except_invoice" string="Manually Corrected" icon="gtk-convert"/>
+                    <button name="purchase_confirm" states="approved_request" string="Convert to Purchase Order" icon="gtk-go-forward"/>
+
+                    <button name="purchase_pending" states="draft,refuse" string="Pending Order" icon="terp-gtk-media-pause" />
+                    <button name="purchase_refused" states="pending" string="Refused Order" icon="gtk-close" />
+                    <button name="purchase_approved_request" states="pending" string="Approved Order" icon="gtk-apply" />
+
+                    <button name="purchase_appbuyer" states="wait_auth" string="Approve Purchase" icon="gtk-ok"/>
+                    <button name="purchase_approve" states="confirmed" string="Approved" icon="gtk-go-forward"/>                  
+                </tree>
+			</field>
+		</record>
+		<!-- Tree de Oferta de compra  -->
+        <record id="df_purchase_order_tree_inherits" model="ir.ui.view">
+            <field name="name">purchase.order.tree</field>
+            <field name="model">purchase.order</field>
+            <field name="type">tree</field>
+            <field name="inherit_id" ref="df_purchase.df_purchase_order_board_tree"/>
+            <field name="arch" type="xml">
+            	<tree string="Purchase Order" position="attributes">
+            		<attribute name="colors">grey:state=='cancel';blue:state in ('wait','confirmed','approved_request');red:state in ('except_invoice','except_picking','refuse')</attribute>
+                </tree>
+                <field name="state" position="after">
+                    <button name="purchase_cancel" states="draft,refuse,approved_request,confirmed,wait_auth" string="Cancel" icon="gtk-cancel"/>
+                    <!--El campo associated_procurement dice si este pedido de compra esta asociado a algun procurement -->
+                    <field name="associated_procurement" invisible="1"/>
+                    <button name="action_cancel_draft" states="cancel" string="Set to Draft" type="object" icon="gtk-convert" invisible="('associated_procurement','!=',False) and ('state','=','cancel')"/>                    
+                    <button name="action_cancel" states="approved,except_picking,except_invoice,wait" string="Cancel Purchase Order" type="object" icon="gtk-cancel"/>
+                    <button name="picking_ok" states="except_picking" string="Manually Corrected" icon="gtk-convert"/>
+                    <button name="invoice_ok" states="except_invoice" string="Manually Corrected" icon="gtk-convert"/>
+                    <button name="purchase_confirm" states="approved_request" string="Convert to Purchase Order" icon="gtk-go-forward" invisible="('associated_procurement','!=',False) and ('state','=','cancel')"/>
+
+                    <button name="purchase_pending" states="draft,refuse" string="Pending Order" icon="terp-gtk-media-pause" />
+                    <button name="purchase_refused" states="pending" string="Refused Order" icon="gtk-close" />
+                    <button name="purchase_approved_request" states="pending" string="Approved Order" icon="gtk-apply" />
+
+                    <button name="purchase_appbuyer" states="wait_auth" string="Approve Purchase" icon="gtk-ok"/>
+                    <button name="purchase_approve" states="confirmed" string="Approved" icon="gtk-go-forward"/>
+                </field>
+            </field>
+        </record>
+
+       <record model="ir.ui.view" id="df_purchase_order_calendar_case">
+            <field name="name">purchase.order.calendar.case</field>
+            <field name="model">purchase.order</field>
+            <field name="type">calendar</field>
+            <field name="arch" type="xml">
+                <calendar string="Requests/Offers" date_start="minimum_planned_date" color="partner_id">
+                    <field name="name"/>
+                    <field name="amount_total"/>
+                    <field name="partner_id"/>
+                </calendar>
+            </field>
+        </record>
+        
+        <record model="ir.ui.view" id="df_purchase_order_calendar">
+            <field name="name">df.purchase.order.calendar.inherit2</field>
+            <field name="model">purchase.order</field>
+            <field name="type">calendar</field>
+            <field name="inherit_id" ref="purchase.purchase_order_calendar"/>
+            <field name="arch" type="xml">
+            	<xpath expr="//calendar[@string='Calendar View']" position="attributes">
+            		<attribute name="string">Purchase Orders</attribute>
+            	</xpath>
+            </field>
+        </record>
+        
+        <record model="ir.ui.view" id="df_purchase_order_graph">
+            <field name="name">df.purchase.order.graph.inherit2</field>
+            <field name="model">purchase.order</field>
+            <field name="type">graph</field>
+            <field name="priority">1</field>
+            <field name="inherit_id" ref="purchase.purchase_order_graph"/>
+            <field name="arch" type="xml">
+            	<xpath expr="//graph[@string='Purchase Order']" position="attributes">
+            		<attribute name="string">Purchase Orders</attribute>
+            	</xpath>
+            </field>
+        </record>
+        
+        <record model="ir.ui.view" id="df_purchase_order_graph_case">
+            <field name="name">purchase.order.graph.case</field>
+            <field name="model">purchase.order</field>
+            <field name="type">graph</field>
+            <field name="arch" type="xml">
+                <graph string="Requests/Offers" type="bar">
+                    <field name="partner_id"/>
+                    <field name="amount_total" operator="+"/>
+                </graph>
+            </field>
+        </record>
+        
+        
+        <record id="df_purchase_form_action" model="ir.actions.act_window">
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">purchase.order</field>
+            <field name="view_mode">tree,form,graph,calendar</field>
+            <field name="context">{'search_default_approved': 1,'search_default_create_uid':uid}</field>
+            <field name="domain">[('state','in',['done','approved','except_invoice','cancel','except_picking'])]</field>
+            <field name="search_view_id" ref="df_purchase_order_filter"/>
+            <field name="help">Use this menu to search within your purchase orders by references, supplier, products, etc. For each purchase order, you can track the products received, and control the supplier invoices.</field>
+        </record>
+        
+    	<record id="df_purchase_form_action_view" model="ir.actions.act_window.view">
+			<field name="view_mode">tree</field>
+			<field name="view_id" ref="df_purchase_order_tree" />
+			<field name="act_window_id" ref="df_purchase_form_action" />
+		</record>
+		
+		<record id="df_purchase_graph_action_view" model="ir.actions.act_window.view">
+			<field name="view_mode">graph</field>
+			<field name="view_id" ref="df_purchase_order_graph" />
+			<field name="act_window_id" ref="df_purchase_form_action" />
+		</record>
+		
+		<record id="df_purchase_rfq" model="ir.actions.act_window">
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">purchase.order</field>
+            <field name="context">{'search_default_draft': 1}</field>
+            <field name="view_mode">tree,form,graph,calendar</field>
+            <field name="domain">[('state','in',['draft','pending','refuse','approved_request','cancel'])]</field>
+            <field name="search_view_id" ref="df_purchase_offers_filter"/>
+            <field name="help">You can create a request for quotation when you want to buy products to a supplier but the purchase is not confirmed yet. Use also this menu to review requests for quotation created automatically based on your logistic rules (minimum stock, MTO, etc). You can convert the request for quotation into a purchase order once the order is confirmed. If you use the extended interface (from user's preferences), you can select the way to control your supplier invoices: based on the order, based on the receptions or manual encoding.</field>
+        </record>
+        
+        <record id="df_purchase_rfq_tree_view" model="ir.actions.act_window.view">
+			<field name="view_mode">tree</field>
+			<field name="sequence" eval="0"/>
+			<field name="view_id" ref="purchase.purchase_order_tree" />
+			<field name="act_window_id" ref="df_purchase_rfq" />
+		</record>
+
+		<record id="df_purchase_rfq_form_view" model="ir.actions.act_window.view">
+			<field name="view_mode">form</field>
+			<field name="sequence" eval="1"/>
+			<field name="act_window_id" ref="df_purchase_rfq" />
+		</record>
+
+ 
+     	<record id="df_purchase_rfq_graph_view" model="ir.actions.act_window.view">
+			<field name="view_mode">graph</field>
+			<field name="sequence" eval="2"/>
+			<field name="view_id" ref="df_purchase_order_graph_case" />
+			<field name="act_window_id" ref="df_purchase_rfq" />
+		</record>
+        
+    	<record id="df_purchase_rfq_graph_view" model="ir.actions.act_window.view">
+    		<field name="sequence" eval="3"/>
+			<field name="view_mode">calendar</field>
+			<field name="view_id" ref="df_purchase_order_calendar_case" />
+			<field name="act_window_id" ref="df_purchase_rfq" />
+		</record>
+ 
+
+		<record id="menu_purchase_hide" model="ir.ui.menu.hider">
+			<field name="hidden_items"
+				eval="[(6, 0, [ref('purchase.menu_purchase_form_action'), ref('purchase.menu_purchase_rfq'),
+				ref('df_invoice.menu_procurement_management_invoice'), ref('purchase.menu_procurement_management_pending_invoice'),
+				ref('purchase.menu_purchase_line_order_draft'),ref('purchase.menu_action_picking_tree4_picking_to_invoice'),
+				ref('df_invoice.menu_procurement_management_product')])]" />
+		</record>
+		
+		<menuitem id="base.menu_purchase_root" name="Purchases" sequence="10"/>
+
+		<menuitem action="df_purchase_rfq" name="Requests for Quotation" id="menu_df_purchase_rfq" parent="purchase.menu_procurement_management" sequence="1" />
+		
+		<menuitem action="df_purchase_form_action" name="Purchase Orders" id="df_menu_purchase_form_action" parent="purchase.menu_procurement_management" sequence="2"/>
+        
+        <menuitem id="base.next_id_73" name="Reporting" parent="base.menu_purchase_root" sequence="90"
+        groups="purchase.group_purchase_manager"/>
+
+		<menuitem action="df_invoice.df_action_invoice_supplier" id="df_invoice.menu_action_invoice_tree2"
+			parent="purchase.menu_procurement_management_invoice" name="Supplier Invoices"/>
+		<menuitem action="df_invoice.df_action_invoice_supplier_refund" id="df_invoice.menu_action_invoice_tree4"
+			parent="purchase.menu_procurement_management_invoice" name="Supplier Refunds"/>
+			
+	
+		<delete model="ir.ui.menu" search="[('name','=','Receive Products')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Incoming Shipments')]" />
+							
+    </data>
+</openerp>
+

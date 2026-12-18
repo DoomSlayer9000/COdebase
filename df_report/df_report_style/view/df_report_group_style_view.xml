@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<openerp>
+    <data>
+    
+		<!-- Desoft Report Group Style Search View -->
+		
+	    <record model="ir.ui.view" id="df_group_style_search_view">
+	    	<field name="name" >df.report.group.style.search</field>
+	     	<field name="model">df.report.group.style</field>
+	     	<field name="type" >search</field>
+	     	<field name="arch" type="xml">
+	        	<search string="Styles for groups">
+	            	<group>
+	                	<field name="name"/>                                                                             
+	    			</group>                
+	         	</search>
+	     	</field>
+	    </record>
+	    
+	    <!-- Desoft Report Group Style Form View -->
+	   	 
+		<record model="ir.ui.view" id="df_group_style_form_view">
+			<field name="name" >df.report.group.style.form</field>
+	        <field name="model">df.report.group.style</field>                   		            
+	        <field name="type" >form</field>
+	        <field name="arch" type="xml">
+	        	<form string="Style for groups">
+	            	<group col="10" colspan="10" >				     			 					  
+				    	<field name="name" select="1" colspan="10"/>
+				        <field name="break_style_ids" select="1" colspan="10"/>
+	    	        </group>                                                                                                
+	            </form>                				
+	        </field>                       
+	    </record>        
+		
+		<!-- Desoft Report Group Style Tree View -->
+		
+        <record model="ir.ui.view" id="df_group_style_tree_view">
+            <field name="name" >df.report.group.style.tree</field>
+            <field name="model">df.report.group.style</field>      		            
+            <field name="type" >tree</field>            
+            <field name="arch" type="xml">
+                <tree string="Styles for groups">
+                    <field name="name"/>                  
+                </tree>
+            </field>
+        </record>
+		
+		<!-- Action for Desoft Report Group Style Form -->
+		
+	    <record model="ir.actions.act_window" id="df_action_group_style_form">
+	        
+	        <field name="res_model">df.report.group.style</field>
+	        <field name="view_type">form</field>
+	        <field name="view_mode">tree,form</field>
+	        <field name="search_view_id" ref="df_group_style_search_view"/>
+	    </record>
+	    
+	    <!-- Menu Item for Desoft Report Group Style -->
+	    
+	    <!-- desactvar hasta que se utilice la funcionalidad en los reportes
+	    
+	    <menuitem id="df_group_style_menu" name="For Groups" parent="df_report_style_main_menu" 
+	    	sequence="15" action="df_action_group_style_form"/>
+	    	
+	    	-->
+	    	
+	    	
+            
+    </data>
+</openerp>

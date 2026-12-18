@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+    <data>
+
+        <!-- edit view -->
+        <record id="view_approve_form" model="ir.ui.view">
+            <field name="name">df.approval.committee.approve.form</field>
+            <field name="model">df.approval.committee.approve</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Approve">
+                    <field name="member_id" select="1" on_change="onchange_member_user(member_id, member_job_id)" options='{"nocreate":true}'/>
+                    <field name="member_job_id" select="1" on_change="onchange_member_job(member_id, member_job_id)" options='{"nocreate":true}'/>
+                    <field name="document_type" select="1"/>
+                    <field name="member_approve_level" select="1"/>
+                </form>
+            </field>
+        </record>
+
+        <!-- search view -->
+        <record id="view_approve_search" model="ir.ui.view">
+            <field name="name">df.approval.committee.approve.search</field>
+            <field name="model">df.approval.committee.approve</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Approve">
+                    <field name="member_id" select="1" widget="selection" />
+                    <field name="member_job_id" string="Job"/>
+                    <field name="document_type" select="1"/>
+                    <field name="member_approve_level" select="1"/>
+                </search>
+            </field>
+        </record>
+        
+        <!-- list view -->
+        <record id="view_approve_list" model="ir.ui.view">
+            <field name="name">df.approval.committee.approve.list</field>
+            <field name="model">df.approval.committee.approve</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Approvals" toolbar="1">
+                    <field name="member_id"/>
+                    <field name="member_job_id" string="Job"/>
+                    <field name="document_type" />
+                    <field name="member_approve_level" select="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- action -->
+        <record id="action_approve_form" model="ir.actions.act_window">
+            <field name="name">approvals</field>
+            <field name="res_model">df.approval.committee.approve</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_approve_list"/>
+            <field name="search_view_id" ref="view_approve_search"/>
+            <field name="help">Define your company's employees that must be approved document type updates.</field>
+        </record>
+
+        <menuitem name="Approvals" id="configuration_lateral_menu_approve"  parent="configuration_lateral_menu" action="action_approve_form" sequence="41"/>
+        
+    </data>
+</openerp>

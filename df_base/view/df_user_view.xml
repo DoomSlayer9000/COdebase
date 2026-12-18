@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<!-- ========================= res.user ========================= -->
+		<!-- form -->
+		<record id="view_user_form_inherit" model="ir.ui.view">
+			<field name="name">Users</field>
+			<field name="model">res.users</field>
+			<field name="inherit_id" ref="base.view_users_form" />
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Users" position="attributes">
+					<attribute name='string'>User</attribute>
+				</form>
+				<xpath expr="/form/notebook/page[@string='User']/group[1]/group[1]/group[3]" position="attributes">
+					<attribute name="invisible">True</attribute>
+				</xpath>
+			</field>
+		</record>
+		
+		<record id="df_res_users_calendar_tree_view" model="ir.ui.view">
+	        <field name="name">Res User</field>
+	        <field name="model">res.users</field>
+	        <field name="type">tree</field>
+	        <field name="arch" type="xml">
+	            <tree string="Users">
+	                <field name="name" />	               
+					<field name="context_lang" />
+					<field name="user_email" />
+	            </tree>
+	        </field>
+	    </record>
+	    
+	    <record id="df_res_users_calendar_form_view" model="ir.ui.view">
+            <field name="name">res.users.form</field>
+            <field name="model">res.users</field>
+            <field name="type">form</field>
+            <field eval="1" name="priority"/>
+            <field name="arch" type="xml">
+                <form string="User">
+                    <field name="name"/>
+                     <field name="login" />
+        			<field name="context_lang"/>
+        			<field name="user_email"/>
+                </form>
+            </field>
+        </record>
+        
+        <record id="base.action_res_users" model="ir.actions.act_window">
+            <field name="name"> </field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">res.users</field>
+            <field name="view_type">form</field>
+            <field name="view_id" ref="base.view_users_tree"/>
+            <field name="search_view_id" ref="base.view_users_search"/>
+            <field name="help">Create and manage users that will connect to the system. Users can be deactivated should there be a period of time during which they will/should not connect to the system. You can assign them groups in order to give them specific access to the applications they need to use in the system.</field>
+        </record>
+        
+        <!-- ========================= res.groups ========================= -->
+		<!-- form -->
+        <record id="view_groups_form_inherit" model="ir.ui.view">
+			<field name="name">Group</field>
+			<field name="model">res.groups</field>
+			<field name="inherit_id" ref="base.view_groups_form" />
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Groups" position="attributes">
+					<attribute name='string'>Group</attribute>
+				</form>
+			</field>
+		</record>
+		
+		<record id="df_res_groups_tree_view" model="ir.ui.view">
+	        <field name="name">Groups</field>
+	        <field name="model">res.groups</field>
+	        <field name="type">tree</field>
+	        <field name="arch" type="xml">
+	            <tree string="Groups">
+	                <field name="name" />
+	                <field name="category_id" />
+	            </tree>
+	        </field>
+	    </record>
+	    
+	    <record id="base.action_res_groups" model="ir.actions.act_window">
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">res.groups</field>
+            <field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_res_groups_tree_view"/>
+            <field name="help">A group is a set of functional areas that will be assigned to the user in order to give them access and rights to specific applications and tasks in the system. You can create custom groups or edit the ones existing by default in order to customize the view of the menu that users will be able to see. Whether they can have a read, write, create and delete access right can be managed from here.</field>
+        </record>
+				
+	</data>
+</openerp>

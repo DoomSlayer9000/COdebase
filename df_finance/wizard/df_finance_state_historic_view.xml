@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+            <record model="ir.ui.view" id="df_change_state_step_view">
+                <field name="name">df.change.state.step.form</field>
+                <field name="model">df.change.state.step</field>
+                <field name="type">form</field>
+                <field name="arch" type="xml">
+                    <form string="Change Document State">
+						<group col="10" colspan="4" >
+							<field name="code" readonly="True" />
+							<field name="partner_id" readonly="True" />
+							<field name="emission_date" readonly="True" />
+    						<field name="state_date" required="True"/>
+    						<field name="observations" required="context.get('required_obsv')" invisible="context.get('invisible_obsv')" colspan="8"/><!-- readonly="context.get('readonly_obsv')" -->
+						</group>
+						<separator orientation="horizontal" colspan="8" />
+						<button string="Save" name="save_state_information" type="object" icon="gtk-ok"/>
+						<button string="Cancel" name="action_cancel" type="object" icon="gtk-cancel"/>
+                    </form>
+                </field>
+            </record>
+
+	</data>
+</openerp>

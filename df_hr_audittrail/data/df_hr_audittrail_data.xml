@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+		<record model="audittrail.rule" id="hr_contract_crud_trail_rule">
+			<field name="name">Contract CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','hr.contract')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		<record model="audittrail.rule" id="payroll_movement_crud_trail_rule">
+			<field name="name">Payroll Movement CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.hr.payroll.movement')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		<record model="audittrail.rule" id="pay_concept_crud_trail_rule">
+			<field name="name">Pay Concepts CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.hr.classifier.pay.concept')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		<record model="audittrail.rule" id="contract_other_payment_crud_trail_rule">
+			<field name="name">Other Payment CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.hr.contract.other.payment')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="payroll_mov_type_crud_trail_rule">
+			<field name="name">Payroll Movement Type CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.hr.classifier.payroll.movement.type')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="payroll_mov_motive_crud_trail_rule">
+			<field name="name">Payroll Movement Motive CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.hr.classifier.payroll.movement.motive')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="contract_type_crud_trail_rule">
+			<field name="name">Contract Type CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','hr.contract.type')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="resource_calendar_crud_trail_rule">
+			<field name="name">Resource Calendar CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','resource.calendar')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="resource_calendar_att_crud_trail_rule">
+			<field name="name">Resource Calendar Attendance CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','resource.calendar.attendance')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		
+		
+	</data>
+</openerp>

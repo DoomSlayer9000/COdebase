@@ -1,0 +1,37 @@
+<openerp>
+	<data>
+
+		<!-- Purchase menu configuration -->
+		
+		<!-- Approval Committe Main Menu -->
+		<menuitem name="Approval Committee" id="df_purchase_menu_approval_committee"
+			parent="base.menu_purchase_root" sequence="10" />
+
+		<!-- Pendant Lateral Menu -->
+		<menuitem name="Approval Pendant" id="df_purchase_pendant_lateral_menu"
+			parent="df_purchase_menu_approval_committee" sequence="20" />
+		<!-- Pendant Lateral Submenu Aggrements to Approve -->
+		<menuitem name="Agreements to Approve" id="df_purchase_lateral_menu_aggr_apprv"
+			parent="df_purchase_pendant_lateral_menu" sequence="21"
+			action="df_approval_committee.act_agreement_to_approve_action" />
+		<!-- Pendant Lateral Submenu Acts to Approve -->
+		<menuitem name="Acts to Approve" id="df_purchase_lateral_menu_acts_apprv"
+			parent="df_purchase_pendant_lateral_menu" sequence="22" 
+			action="df_approval_committee.act_to_approve_action" />
+
+		<!-- Acts lateral menu -->
+		<menuitem name="Approval Committee" id="df_purchase_approval_committee_menu"
+			parent="df_purchase_menu_approval_committee" sequence="30" />
+		<!-- Actas lateral submenu -->
+		<menuitem name="Acts" id="df_purchase_approval_committee_acts"
+			parent="df_purchase_approval_committee_menu" sequence="31"
+			action="df_approval_committee.action_approval_committee_act" />
+
+		<menuitem name="Approval Committe" id="df_purchase_approval_committe_configuration"
+			parent="purchase.menu_purchase_config_purchase" sequence="40" />
+		<menuitem name="Approvals" id="df_purchase_approval_committe_approve"  
+			parent="df_purchase_approval_committe_configuration" action="df_approval_committee.action_approve_form" 
+			sequence="41"/>
+
+	</data>
+</openerp>

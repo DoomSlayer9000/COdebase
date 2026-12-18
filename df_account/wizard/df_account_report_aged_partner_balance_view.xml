@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+     <data>
+
+        <record id="df_account_aged_balance_view" model="ir.ui.view">
+            <field name="name">Aged Partner Balance</field>
+            <field name="model">account.aged.trial.balance</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="account.account_aged_balance_view" />
+            <field name="arch" type="xml">
+            <data>            
+	            <xpath expr="//field[@name='direction_selection']" position="after">
+	            	<separator string="Partners" colspan="4"/>		                
+                    <field name="partner_ids" colspan="4" nolabel="1" />     
+	            </xpath>            
+            </data>
+            </field>
+        </record>
+
+         <record id="df_account_action_account_aged_balance_view" model="ir.actions.act_window">
+             <field name="name">Aged Partner Balance</field>
+             <field name="res_model">account.aged.trial.balance</field>
+             <field name="type">ir.actions.act_window</field>
+             <field name="view_type">form</field>
+             <field name="view_mode">tree,form</field>
+             <field name="view_id" ref="df_account_aged_balance_view"/>
+             <field name="context">{}</field>
+             <field name="target">new</field>
+       </record>
+
+        <menuitem icon="STOCK_PRINT"
+            name="Aged Partner Balance"
+            action="df_account_action_account_aged_balance_view"
+            id="account.menu_aged_trial_balance"
+            parent="account.next_id_22"/>
+
+    </data>
+</openerp>

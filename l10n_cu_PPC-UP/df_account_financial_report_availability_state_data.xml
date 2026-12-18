@@ -1,0 +1,570 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+    <data>
+        <record id="estado_disponibilidad" model="account.financial.report">
+            <field name="name">Estado de Disponibilidad</field>
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="analisis_disponibilidad_solo_ap_ed" model="account.financial.report">
+            <field name="name">SECCIÓN I:ANÁLISIS DE LA DISPONIBILIDAD SOLO ACTIVIDAD PRESUPUESTADA</field>
+            <field name="parent_id" ref="estado_disponibilidad"/>
+            <field name="type">sum</field>
+            <field name="sequence" eval="1" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="2" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="saldo_banco_segun_libro_fecha_ed" model="account.financial.report">
+            <field name="name">Saldo en Banco según Libro en esta fecha</field>
+            <field name="parent_id" ref="analisis_disponibilidad_solo_ap_ed"/>
+            <field name="type">sum</field>
+            <field name="sequence" eval="1" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="cuenta_corriente_children" model="account.financial.report">
+            <field name="name">Cuenta Corriente</field>
+            <field name="parent_id" ref="saldo_banco_segun_libro_fecha_ed"/>
+            <field name="sequence" eval="1" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_23')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="inversiones_children" model="account.financial.report">
+            <field name="name">Inversiones</field>
+            <field name="parent_id" ref="saldo_banco_segun_libro_fecha_ed"/>
+            <field name="sequence" eval="2" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_24')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="donaciones_children" model="account.financial.report">
+            <field name="name">Donaciones</field>
+            <field name="parent_id" ref="saldo_banco_segun_libro_fecha_ed"/>
+            <field name="sequence" eval="3" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_25')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="cuenta_gasto_children" model="account.financial.report">
+            <field name="name">Cuenta de Gastos</field>
+            <field name="parent_id" ref="saldo_banco_segun_libro_fecha_ed"/>
+            <field name="sequence" eval="4" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_26')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="obligaciones_corrientes_contraidas_ed" model="account.financial.report">
+            <field name="name">Obligaciones Corrientes Contraídas</field>
+            <field name="parent_id" ref="analisis_disponibilidad_solo_ap_ed"/>
+            <field name="type">sum</field>
+            <field name="sequence" eval="2" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="cuenta_pagar_largo_plazo_children" model="account.financial.report">
+            <field name="name">Cuentas por Pagar a Corto Plazo</field>
+            <field name="parent_id" ref="obligaciones_corrientes_contraidas_ed"/>
+            <field name="sequence" eval="1" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_260')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="obligaciones_presupuesto_estado_ap_children" model="account.financial.report">
+            <field name="name">Obligaciones con el Presupuesto del Estado – Actividad Presupuestada</field>
+            <field name="parent_id" ref="obligaciones_corrientes_contraidas_ed"/>
+            <field name="sequence" eval="2" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_285')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="obligaciones_organo_organismo_children" model="account.financial.report">
+            <field name="name">Obligaciones con el Órgano u Organismo</field>
+            <field name="parent_id" ref="obligaciones_corrientes_contraidas_ed"/>
+            <field name="sequence" eval="3" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_329')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="nominar_pagar-ap_children" model="account.financial.report">
+            <field name="name">Nóminas por Pagar - Actividad Presupuestada</field>
+            <field name="parent_id" ref="obligaciones_corrientes_contraidas_ed"/>
+            <field name="sequence" eval="4" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_330')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="retenciones_pagar_ap_children" model="account.financial.report">
+            <field name="name">Retenciones por Pagar – Actividad Presupuestada</field>
+            <field name="parent_id" ref="obligaciones_corrientes_contraidas_ed"/>
+            <field name="sequence" eval="5" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_332')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="gastos_acumulados_pagar_children" model="account.financial.report">
+            <field name="name">Gastos Acumulados por Pagar</field>
+            <field name="parent_id" ref="obligaciones_corrientes_contraidas_ed"/>
+            <field name="sequence" eval="6" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_351')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="cuentas_pagar_diversas_children" model="account.financial.report">
+            <field name="name">Cuentas por Pagar Diversas</field>
+            <field name="parent_id" ref="obligaciones_corrientes_contraidas_ed"/>
+            <field name="sequence" eval="7" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_368')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="cuentas_pagar_compra_moneda_children" model="account.financial.report">
+            <field name="name">Cuentas por Pagar - Compra de Moneda</field>
+            <field name="parent_id" ref="obligaciones_corrientes_contraidas_ed"/>
+            <field name="sequence" eval="8" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_EXT_566_0010')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="otras_obligaciones_autorizadas_children" model="account.financial.report">
+            <field name="name">Otras Obligaciones Autorizadas</field>
+            <field name="parent_id" ref="obligaciones_corrientes_contraidas_ed"/>
+            <field name="sequence" eval="9" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <!-- <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_377')])]"/> -->
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="pagos_anticipados_suministradores_ed" model="account.financial.report">
+            <field name="name">Pagos Anticipados a Suministradores</field>
+            <field name="parent_id" ref="analisis_disponibilidad_solo_ap_ed"/>
+            <field name="sequence" eval="3" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_55')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="adeudos_presupuesto_estado_ed" model="account.financial.report">
+            <field name="name">Adeudos del Presupuesto del Estado</field>
+            <field name="parent_id" ref="analisis_disponibilidad_solo_ap_ed"/>
+            <field name="sequence" eval="4" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_72')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="adeudos_organismo_superior_ed" model="account.financial.report">
+            <field name="name">Adeudos del Organismo Superior</field>
+            <field name="parent_id" ref="analisis_disponibilidad_solo_ap_ed"/>
+            <field name="sequence" eval="5" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_94')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="cuentas_cobrar_compra_moneda_ed" model="account.financial.report">
+            <field name="name">Cuentas por Cobrar - Compra de Moneda</field>
+            <field name="parent_id" ref="analisis_disponibilidad_solo_ap_ed"/>
+            <field name="sequence" eval="6" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_213')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="otras_disponibilidades_autorizadas_ed" model="account.financial.report">
+            <field name="name">Otras Disponibilidades Autorizadas</field>
+            <field name="parent_id" ref="analisis_disponibilidad_solo_ap_ed"/>
+            <field name="sequence" eval="7" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <!-- <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_213')])]"/> -->
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="obligaciones_capital_contraidas_ed" model="account.financial.report">
+            <field name="name">Obligaciones de Capital Contraídas</field>
+            <field name="parent_id" ref="analisis_disponibilidad_solo_ap_ed"/>
+            <field name="sequence" eval="8" />
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="cuentas_pagar_activos_fijos_tangibles_children" model="account.financial.report">
+            <field name="name">Cuentas por Pagar Activos Fijos Tangibles</field>
+            <field name="parent_id" ref="obligaciones_capital_contraidas_ed"/>
+            <field name="sequence" eval="1" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_266')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="cuentas_pagar_proceso_inversionista_children" model="account.financial.report">
+            <field name="name">Cuentas por Pagar del Proceso Inversionista</field>
+            <field name="parent_id" ref="obligaciones_capital_contraidas_ed"/>
+            <field name="sequence" eval="2" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_272')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="pagos_anticipados_proceso_inversionista_ed" model="account.financial.report">
+            <field name="name">Pagos Anticipados del Proceso Inversionista</field>
+            <field name="parent_id" ref="analisis_disponibilidad_solo_ap_ed"/>
+            <field name="sequence" eval="9" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_61')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="total_disponibilidad_demanda_recursos_operaciones_financieras_ed" model="account.financial.report">
+            <field name="name">Total de Disponibilidad o Demanda de Recursos por operaciones financieras</field>
+            <field name="parent_id" ref="analisis_disponibilidad_solo_ap_ed"/>
+            <field name="sequence" eval="10" />
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="saldo_banco_segun_libro_fecha_children" model="account.financial.report">
+            <field name="name">Saldo en Banco según Libro en esta fecha</field>
+            <field name="parent_id" ref="total_disponibilidad_demanda_recursos_operaciones_financieras_ed"/>
+            <field name="type">account_report</field>
+            <field name="sequence" eval="1" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_report_id" ref="saldo_banco_segun_libro_fecha_ed"/>
+            <field name="show_in_document" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="obligaciones_corrientes_contraidas_children" model="account.financial.report">
+            <field name="name">Obligaciones Corrientes Contraídas</field>
+            <field name="parent_id" ref="total_disponibilidad_demanda_recursos_operaciones_financieras_ed"/>
+            <field name="type">account_report</field>
+            <field name="sequence" eval="2" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_report_id" ref="obligaciones_corrientes_contraidas_ed"/>
+            <field name="show_in_document" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="pagos_anticipados_suministradores_children" model="account.financial.report">
+            <field name="name">Pagos Anticipados a Suministradores</field>
+            <field name="parent_id" ref="total_disponibilidad_demanda_recursos_operaciones_financieras_ed"/>
+            <field name="type">account_report</field>
+            <field name="sequence" eval="3" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_report_id" ref="pagos_anticipados_suministradores_ed"/>
+            <field name="show_in_document" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="adeudos_presupuesto_estado_children" model="account.financial.report">
+            <field name="name">Adeudos del Presupuesto del Estado</field>
+            <field name="parent_id" ref="total_disponibilidad_demanda_recursos_operaciones_financieras_ed"/>
+            <field name="type">account_report</field>
+            <field name="sequence" eval="4" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_report_id" ref="adeudos_presupuesto_estado_ed"/>
+            <field name="show_in_document" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="adeudos_organismo_superior_children" model="account.financial.report">
+            <field name="name">Adeudos del Organismo Superior</field>
+            <field name="parent_id" ref="total_disponibilidad_demanda_recursos_operaciones_financieras_ed"/>
+            <field name="type">account_report</field>
+            <field name="sequence" eval="5" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_report_id" ref="adeudos_organismo_superior_ed"/>
+            <field name="show_in_document" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="cuentas_cobrar_compra_moneda_children" model="account.financial.report">
+            <field name="name">Cuentas por Cobrar - Compra de Moneda</field>
+            <field name="parent_id" ref="total_disponibilidad_demanda_recursos_operaciones_financieras_ed"/>
+            <field name="type">account_report</field>
+            <field name="sequence" eval="6" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_report_id" ref="cuentas_cobrar_compra_moneda_ed"/>
+            <field name="show_in_document" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="otras_disponibilidades_autorizadas_children" model="account.financial.report">
+            <field name="name">Otras Disponibilidades Autorizadas</field>
+            <field name="parent_id" ref="total_disponibilidad_demanda_recursos_operaciones_financieras_ed"/>
+            <field name="type">account_report</field>
+            <field name="sequence" eval="7" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_report_id" ref="otras_disponibilidades_autorizadas_ed"/>
+            <field name="show_in_document" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="obligaciones_capital_contraidas_children" model="account.financial.report">
+            <field name="name">Obligaciones de Capital Contraídas</field>
+            <field name="parent_id" ref="total_disponibilidad_demanda_recursos_operaciones_financieras_ed"/>
+            <field name="type">account_report</field>
+            <field name="sequence" eval="8" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_report_id" ref="obligaciones_capital_contraidas_ed"/>
+            <field name="show_in_document" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="pagos_anticipados_proceso_inversionista_children" model="account.financial.report">
+            <field name="name">Pagos Anticipados del Proceso Inversionista</field>
+            <field name="parent_id" ref="total_disponibilidad_demanda_recursos_operaciones_financieras_ed"/>
+            <field name="type">account_report</field>
+            <field name="sequence" eval="9" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_report_id" ref="pagos_anticipados_proceso_inversionista_ed"/>
+            <field name="show_in_document" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="determinacion_recursos_aplicados_periodo_ed" model="account.financial.report">
+            <field name="name">SECCIÓN II:DETERMINACIÓN DE RECURSOS APLICADOS EN EL PERÍODO</field>
+            <field name="parent_id" ref="estado_disponibilidad"/>
+            <field name="type">sum</field>
+            <field name="sequence" eval="2" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="1" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="saldo_banco_libro_inicio_ed" model="account.financial.report">
+            <field name="name">Saldo en Banco según Libro al inicio de año</field>
+            <field name="parent_id" ref="determinacion_recursos_aplicados_periodo_ed"/>
+            <field name="sequence" eval="1" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_23'),ref('PPC-UP_24'),ref('PPC-UP_25'),ref('PPC-UP_26')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="recursos_recibidos_children" model="account.financial.report">
+            <field name="name">Recursos Recibidos</field>
+            <field name="parent_id" ref="saldo_banco_libro_inicio_ed"/>
+            <field name="sequence" eval="1" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_382'),ref('PPC-UP_383'),ref('PPC-UP_617_EXT_0040_002')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="recursos_entregados_children" model="account.financial.report">
+            <field name="name">Recursos Entregados</field>
+            <field name="parent_id" ref="saldo_banco_libro_inicio_ed"/>
+            <field name="sequence" eval="2" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_387')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="saldo_banco_segun_libro_fecha_children_uno" model="account.financial.report">
+            <field name="name">Saldo en Banco según Libro en esta fecha</field>
+            <field name="parent_id" ref="determinacion_recursos_aplicados_periodo_ed"/>
+            <field name="type">account_report</field>
+            <field name="sequence" eval="2" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_report_id" ref="saldo_banco_segun_libro_fecha_ed"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="total_pagado_periodo_ed" model="account.financial.report">
+            <field name="name">Total Pagado en el período</field>
+            <field name="parent_id" ref="determinacion_recursos_aplicados_periodo_ed"/>
+            <field name="type">sum</field>
+            <field name="sequence" eval="3" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="saldo_banco_libro_inicio_children_TPP" model="account.financial.report">
+            <field name="name">Saldo en Banco según Libro al inicio de año</field>
+            <field name="parent_id" ref="total_pagado_periodo_ed"/>
+            <field name="type">account_report</field>
+            <field name="sequence" eval="1" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_report_id" ref="saldo_banco_libro_inicio_ed"/>
+            <field name="show_in_document" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="recursos_recibidos_children_TPP" model="account.financial.report">
+            <field name="name">Recursos Recibidos</field>
+            <field name="parent_id" ref="total_pagado_periodo_ed"/>
+            <field name="type">account_report</field>
+            <field name="sequence" eval="2" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_report_id" ref="recursos_recibidos_children"/>
+            <field name="show_in_document" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="recursos_entregados_children_TPP" model="account.financial.report">
+            <field name="name">Recursos Entregados</field>
+            <field name="parent_id" ref="total_pagado_periodo_ed"/>
+            <field name="type">account_report</field>
+            <field name="sequence" eval="3" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_report_id" ref="recursos_entregados_children"/>
+            <field name="show_in_document" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="saldo_banco_segun_libro_fecha_children_uno_children_TPP" model="account.financial.report">
+            <field name="name">Saldo en Banco según Libro en esta fecha</field>
+            <field name="parent_id" ref="total_pagado_periodo_ed"/>
+            <field name="type">account_report</field>
+            <field name="sequence" eval="4" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_report_id" ref="saldo_banco_segun_libro_fecha_children_uno"/>
+            <field name="show_in_document" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="datos_informativos_saldo_cuenta_ed" model="account.financial.report">
+            <field name="name">Datos Informativo: Saldo de la Cuenta 109-0999 Otras Cuentas Bancarias</field>
+            <field name="parent_id" ref="determinacion_recursos_aplicados_periodo_ed"/>
+            <field name="sequence" eval="4" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_28')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+    </data>
+</openerp>

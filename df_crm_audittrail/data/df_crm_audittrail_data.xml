@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+		<record model="audittrail.rule" id="lead_crud_trail_rule">
+			<field name="name">CRM CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','crm.lead')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+        <record model="audittrail.rule" id="phonecall_crud_trail_rule">
+			<field name="name">CRM CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','crm.phonecall')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+        <record model="audittrail.rule" id="section_crud_trail_rule">
+			<field name="name">CRM CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','crm.case.section')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+        <record model="audittrail.rule" id="categ_crud_trail_rule">
+			<field name="name">CRM CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','crm.case.categ')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+        <record model="audittrail.rule" id="channel_crud_trail_rule">
+			<field name="name">CRM CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','crm.case.channel')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+        <record model="audittrail.rule" id="stage_crud_trail_rule">
+			<field name="name">CRM CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','crm.case.stage')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+        <record model="audittrail.rule" id="meeting_crud_trail_rule">
+			<field name="name">CRM CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','crm.meeting')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+        <record model="audittrail.rule" id="calendar_event_crud_trail_rule">
+			<field name="name">CRM CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','calendar.event')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+	</data>
+</openerp>

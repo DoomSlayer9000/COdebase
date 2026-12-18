@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+         <act_window name="Return Picking"
+		    res_model="stock.return.picking"
+		    src_model="stock.picking"
+		    view_mode="form"
+		    target="new"
+            key2="client_action_multi"
+            multi="True"
+		    id="stock.act_stock_return_picking"/>
+
+        <record id="stock_return_memory_tree_in" model="ir.ui.view">
+            <field name="name">stock.return.picking.memory.tree</field>
+            <field name="model">stock.return.picking.memory</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree editable="bottom" string="Product Moves"  options='{"deletable": false, "addable": null, "isClarkGable": false}'>
+                    <field name="product_id" readonly="1" options='{"rosend":1}'/>
+                    <field name="quantity" />
+                </tree>
+            </field>
+        </record>
+        
+        <record id="stock_return_memory_form_in" model="ir.ui.view">
+            <field name="name">stock.return.picking.memory.from</field>
+            <field name="model">stock.return.picking.memory</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form>
+                    <field name="product_id" />
+                    <field name="quantity" />
+                 </form>
+            </field>
+        </record>   
+
+        <record id="view_stock_return_picking_form" model="ir.ui.view">
+            <field name="name">Return lines</field>
+            <field name="model">stock.return.picking</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Return lines">
+                    <label string="Provide the quantities of the returned products. You can only return pickings in done state having its move type reversible and with still unreturned lines." colspan="4"/>
+                    <field name="return_ok" invisible="1" readonly="1"/>
+                    <separator string="" colspan="4"/>
+                    <field name="product_return_moves"  nolabel="1" colspan="6" attrs="{'invisible':[('return_ok','=',False)]}"/>
+                    <group col="2" colspan="4">
+                        <button special="cancel" string="_Cancel" icon="gtk-cancel"/>
+                        <button name="create_returns" string="Return" colspan="1" type="object" icon="gtk-apply" attrs="{'invisible':[('return_ok','=',False)]}"/>
+                    </group>
+                </form>
+            </field>
+        </record>
+        
+    </data>
+</openerp>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+	
+		
+		<record id="centro_costo_1" model="account.analytic.account">
+			<field name="name">Centro de Costo 1</field>
+		</record>
+		
+		<record id="centro_costo_2" model="account.analytic.account">
+			<field name="name">Centro de Costo 2</field>
+		</record>
+		
+		<record id="centro_costo_3" model="account.analytic.account">
+			<field name="name">Centro de Costo 3</field>
+		</record>
+		
+		<record id="centro_costo_4" model="account.analytic.account">
+			<field name="name">Centro de Costo 4</field>
+		</record>
+		
+		<record id="centro_costo_5" model="account.analytic.account">
+			<field name="name">Centro de Costo 5</field>
+		</record>
+		
+		<!-- Departments -->
+		<record id="hr.dep_management" model="hr.department">
+			<field name="account_id" ref="centro_costo_1" />
+		</record>
+
+		<record id="hr.dep_rd" model="hr.department">
+			<field name="account_id" ref="centro_costo_2" />
+		</record>
+
+		<record id="hr.dep_ps" model="hr.department">
+			<field name="account_id" ref="centro_costo_3" />
+		</record>
+
+		<record id="hr.dep_administration" model="hr.department">
+			<field name="account_id" ref="centro_costo_4" />
+		</record>
+
+		<record id="hr.dep_sales" model="hr.department">
+			<field name="account_id" ref="centro_costo_5" />
+		</record>
+		
+		
+	</data>
+</openerp>

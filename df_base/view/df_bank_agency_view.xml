@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+		<!-- Form view -->
+		<record model="ir.ui.view" id="df_bank_agency_form_view">
+			<field name="name">df_bank_agency_form_view</field>
+			<field name="model">res.bank</field>
+			<field name="inherit_id" ref="base.view_res_bank_form" />
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Bank" position="replace">
+					<form string="Bank" >
+						<group colspan="2" col="2">
+							<field name="name" options='{"regex": "^[a-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\-_\\ \\.\\d]+$"}'/>
+							<field name="short_description" required="True" options='{"regex": "^[a-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\-_\\ \\.\\d]+$"}'/>
+							<field name="active_date" required="True"/>	
+							<field name="active" attrs="{'readonly':[('accounts_ids','!=',False)]}"/>
+						</group>
+						<group colspan="2" col="2">
+							<field name="code" required="True" options='{"regex": "^[0-9]+$"}'/> 
+		                    <field name="bic_code" required="True" options='{"regex": "^(([0-9a-zA-Z]){8,8}|([0-9a-zA-Z]){11,11})$"}'/>
+		                    <field name="reeup" options='{"regex": "^(\\d+[\\-|\\ |\\.]{0,1})+\\d+$"}'/>
+						</group>
+						<notebook colspan="4"> 
+							<page string="Accounts">
+								<field name="accounts_ids" colspan="8" nolabel="1" options='{"nocreate": true,"form_view_options": {"readonly": true}}'>
+									<tree string="Bank accounts" options='{"deletable": false,"selectable": false, "addable": null, "isClarkGable": false}'>
+										<field name="acc_number"/>
+										<field name="denomination"/>
+										<field name="parent_id" />
+										<field name="currency" />
+										<field name="active"/>
+										<field name="holder" />
+										<field name="current_balance_bank" />
+										<field name="balance_bank_available" />
+									</tree>
+								</field>
+							</page>
+						</notebook>	
+					</form>
+				</form>
+			</field>
+		</record>
+		
+		<!-- Tree view -->
+		<record model="ir.ui.view" id="df_bank_agency_tree_view">
+			<field name="name"> df_bank_agency_tree_view</field>
+			<field name="model">res.bank</field>
+			<field name="type">tree</field>
+			<field name="inherit_id" ref="base.view_res_bank_tree"/>
+			<field name="arch" type="xml">
+				<field name="name" position="before">
+					<field name="code"/> 
+				</field>
+				<field name="name" position="after">
+					<field name="reeup"/> 
+				</field>					
+				<field name="name" position="after">
+                    	 <field domain="[('active', '=', False)]" name="active"/>
+               	</field>
+				<field name="name" position="after">
+					<field name="short_description"/> 
+				</field>		
+               	<field name="country" position="replace" />
+               	<field name="bic" position="replace" />
+			</field>
+		</record>
+		
+		<!-- Search view -->
+		 <record id="df_bank_agency_search_view" model="ir.ui.view">
+			<field name="name">df_bank_agency_search_view</field>
+			<field name="model">res.bank</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Bank agency">
+					<filter icon="terp-check" string="Actived" domain="[('active', '=', True)]"/>
+                    <filter icon="terp-dialog-close" string="Not Actived" domain="[('active', '=', False)]"/>
+					<separator orientation="vertical"/>
+					<field name="code"/>
+					<field name="short_description" string="Description"/>
+					<field name="reeup"/>
+				</search>
+			</field>
+		</record> 
+
+		<!-- Bank action -->
+		<record id="df_action_bank_agency_form" model="ir.actions.act_window">
+			<field name="name">Bank</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">res.bank</field>
+			<field name="view_type">form</field>
+		</record>
+
+	</data>
+</openerp>

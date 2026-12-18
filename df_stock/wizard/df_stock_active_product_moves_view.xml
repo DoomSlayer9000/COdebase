@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+
+    <!--   Active Product Moves -->
+
+		<record id="view_active_product_moves" model="ir.ui.view">
+		      <field name="name">Active Products Stock Moves</field>
+		      <field name="model">df_stock_active_product_moves</field>
+		      <field name="type">form</field>
+		      <field name="arch" type="xml">
+				<form string="Active Products Stock Moves">
+                    <separator colspan="4" string="Select parameters"/>
+				    <field name="initial_date" />
+				    <field name="final_date" />
+		    		<field colspan="4" name="product_ids" domain="[('type','=','product')]" string="Only these products">
+		    			<tree>
+		    				<field name="store_warehouse_id"/>
+		    				<field name="code"/>
+							<field name="name"/>
+						</tree>
+		    		</field>
+					<separator colspan="4"/>
+                    <group col="2" colspan="4">
+                         <button icon="gtk-cancel" special="cancel" string="Close"/>
+                         <button name="print_report" string="Print"  type="object"  icon="gtk-print"/>
+                    </group>
+				</form>
+		      </field>
+    	</record>
+
+        <act_window id="action_active_product_moves"
+    		key2="client_print_multi"
+            name="Active Products Stock Moves"
+    		res_model="df_stock_active_product_moves"
+            src_model="product.product"
+    		view_mode="form" target="new" view_type="form" 
+    	/>
+		<menuitem action="action_active_product_moves" id="menu_action_active_product_moves_report" parent="stock.next_id_61" sequence="5" name="Active Products Stock Moves"/>
+</data>
+</openerp>

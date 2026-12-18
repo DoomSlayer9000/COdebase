@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+    <data noupdate="1">
+    
+    	<!--Users -->
+		<record id="user_lihm" model="res.users">
+			<field name="name">Lázaro Ignacio Hurtado Matos</field>
+			<field name="login">lazaro.hurtado</field>
+			<field name="password">OpenErp6.1-1</field>
+		</record>
+		
+		
+		<!--Employees -->
+		<record id="employee_lihm" model="hr.employee">
+			<field name="name">Lázaro Ignacio</field>
+			<field name="last_name1">Hurtado</field>
+			<field name="last_name2">Matos</field>
+			<field name="user_id" ref="user_lihm" />
+			<field name="job_id" ref="df_hr_base.job_esp_sup" />
+			<field name="code">027</field>
+			<field name="gender">male</field>
+			<field name="identification_id">80060724927</field>
+			<field name="birthday">1980-06-07</field>
+			<field name="phone">021311637</field>			
+			<field name="email">lazaro@gtm.desoft.cu</field>
+		</record>
+    
+        <!-- Organizational Unit -->
+        <record model="df.internal.control.organizational.unit" id="ambient_area_1">
+            <field name="name">Desoft Guantanamo</field>
+            <field name="responsible_id" ref="employee_lihm"/>
+            <field name="company_id" ref="base.main_company" />
+        </record>
+
+        <!-- Possible Negative Manifestation-->
+        <record model="df.internal.control.possiblenemanif" id="ambient_possiblenemanif_1">
+            <field name="name">Baja calidad por el servicio prestado por los desarrolladores</field>
+        </record>
+        
+        <!-- Process -->
+        <record model="df.internal.control.process" id="ambient_process_1">
+            <field name="name">Desarrollo de software</field>            
+        </record>
+        
+        <record model="df.internal.control.process" id="ambient_process_2">
+            <field name="name">Proceso de relaciones con clientes</field>            
+        </record>
+        
+        <!-- Subprocess -->
+        <record model="df.internal.control.subprocess" id="ambient_subprocess_1">
+            <field name="name">Implementación de desarrollo de software</field>            
+            <field name="process_id" ref="ambient_process_1"/>            
+        </record>
+        
+        <record model="df.internal.control.subprocess" id="ambient_subprocess_2">
+            <field name="name">Sistema de información y comunicaciones</field>            
+            <field name="process_id" ref="ambient_process_2"/>            
+        </record>
+        
+        <record model="df.internal.control.subprocess" id="ambient_subprocess_3">
+            <field name="name">Contratación de ventas</field>            
+            <field name="process_id" ref="ambient_process_2"/>            
+        </record>
+        
+        <record model="df.internal.control.subprocess" id="ambient_subprocess_4">
+            <field name="name">Relaciones públicas y mercadotecnia</field>            
+            <field name="process_id" ref="ambient_process_2"/>            
+        </record>
+        
+       <!-- Activity -->
+        <record model="df.internal.control.activity" id="ambient_activity_1">
+            <field name="name">Implementar funcionalidades en el lenguaje de programación python para todos los productos a desarrollar</field>
+            <field name="subprocess_id" ref="ambient_subprocess_1"/>
+        </record>
+        
+        <!-- Operation -->
+        <record model="df.internal.control.operation" id="ambient_operation_1">
+            <field name="name">Implementar escenario funcional gestion de proceso</field>
+            <field name="activity_id" ref="ambient_activity_1"/>
+        </record>
+        
+        <!-- Strategic Objective -->
+        <record model="df.internal.control.objective.strategic" id="ambient_objectivestra_1">
+            <field name="name">Cumplir plan de producción de software de la empresa</field>
+        </record>
+        
+        <!-- Strategic Objective -->
+        <record model="df.internal.control.objective.strategic" id="ambient_objectivestra_2">
+            <field name="name">Cumplir los siguientes indicadores económicos : plan de ingresos, plan de ventas total y por líneas de venta, plan de valor agregado bruto, productividad en ventas, productividad VAB a nivel de empresa y en todas las divisiones</field>
+        </record>
+        
+        <!-- Strategic Objective -->
+        <record model="df.internal.control.objective.strategic" id="ambient_objectivestra_3">
+            <field name="name">Implementar un sistema para la administración de las relaciones con los clientes apoyado en herramientas informáticas</field>
+        </record>
+        
+        <!-- Strategic Objective -->
+        <record model="df.internal.control.objective.strategic" id="ambient_objectivestra_4">
+            <field name="name">Fomentar exportación de productos y servicios informáticos</field>
+        </record>
+        
+        <!-- Strategic Objective -->
+        <record model="df.internal.control.objective.strategic" id="ambient_objectivestra_5">
+            <field name="name">Contribuir a insertar la suite de soluciones de Desoft en el mercado nacional en el año 2014</field>
+        </record>
+        
+        <!-- General Objective -->
+        <record model="df.internal.control.objectivegeneral" id="ambient_objectivegral_1">
+            <field name="name">Cumplir con el desarrollo del proyecto Sistema Integrado de Información</field>
+            <field name="objectivestrategic_id" ref="ambient_objectivestra_1"/>
+        </record>        
+        
+        <!-- Specific Objective -->
+        <record model="df.internal.control.objectivespecific" id="ambient_objectivespecific_1">
+            <field name="name">1.1.1.1 Cumplir Hitos de etapas de desarrollo de software</field>
+            <field name="objectivegeneral_id" ref="ambient_objectivegral_1"/>
+            <field name="subprocess_id" ref="ambient_subprocess_1"/>
+        </record>
+        
+        <!-- Unit Process Responsible -->
+        <record model="df.internal.control.unit.process.responsible" id="ambient_unit_process_responsible_1">
+            <field name="organizational_unit_id" ref="ambient_area_1"/>
+            <field name="process_id" ref="ambient_process_1"/>
+            <field name="responsible_id" ref="employee_lihm"/>            
+        </record>
+        
+        <record model="df.internal.control.unit.process.responsible" id="ambient_unit_process_responsible_2">
+            <field name="organizational_unit_id" ref="ambient_area_1"/>
+            <field name="process_id" ref="ambient_process_2"/>
+            <field name="responsible_id" ref="employee_lihm"/>            
+        </record>
+        
+        <!-- Unit Subprocess Responsible -->
+        <record model="df.internal.control.unit.subprocess.responsible" id="ambient_unit_subprocess_responsible_1">
+            <field name="organizational_unit_id" ref="ambient_area_1"/>
+            <field name="subprocess_id" ref="ambient_subprocess_1"/>
+            <field name="responsible_id" ref="employee_lihm"/>
+        </record>
+        
+        <record model="df.internal.control.unit.subprocess.responsible" id="ambient_unit_subprocess_responsible_2">
+            <field name="organizational_unit_id" ref="ambient_area_1"/>
+            <field name="subprocess_id" ref="ambient_subprocess_2"/>
+            <field name="responsible_id" ref="employee_lihm"/>
+        </record>
+        
+        <record model="df.internal.control.unit.subprocess.responsible" id="ambient_unit_subprocess_responsible_3">
+            <field name="organizational_unit_id" ref="ambient_area_1"/>
+            <field name="subprocess_id" ref="ambient_subprocess_3"/>
+            <field name="responsible_id" ref="employee_lihm"/>
+        </record>
+        
+        <record model="df.internal.control.unit.subprocess.responsible" id="ambient_unit_subprocess_responsible_4">
+            <field name="organizational_unit_id" ref="ambient_area_1"/>
+            <field name="subprocess_id" ref="ambient_subprocess_4"/>
+            <field name="responsible_id" ref="employee_lihm"/>
+        </record>         
+        
+        <record model="df.internal.control.key.process" id="ambient_key_process_1">
+            <field name="process_id" ref="ambient_process_1"/>            
+        </record>
+        
+        <record model="df.internal.control.key.process" id="ambient_key_process_2">
+            <field name="process_id" ref="ambient_process_2"/>            
+        </record>
+        
+        <record model="df.internal.control.key.subprocess" id="ambient_key_subprocess_1">
+            <field name="subprocess_id" ref="ambient_subprocess_1"/>
+            <field name="key_process_id" ref="ambient_key_process_1"/>
+        </record>
+        
+        <record model="df.internal.control.key.subprocess" id="ambient_key_subprocess_2">
+            <field name="subprocess_id" ref="ambient_subprocess_2"/>
+            <field name="key_process_id" ref="ambient_key_process_2"/>
+        </record>
+        
+        <record model="df.internal.control.key.subprocess" id="ambient_key_subprocess_3">
+            <field name="subprocess_id" ref="ambient_subprocess_3"/>
+            <field name="key_process_id" ref="ambient_key_process_2"/>
+        </record>
+        
+        <record model="df.internal.control.key.subprocess" id="ambient_key_subprocess_4">
+            <field name="subprocess_id" ref="ambient_subprocess_4"/>
+            <field name="key_process_id" ref="ambient_key_process_2"/>
+        </record>
+        
+        <record model="df.internal.control.key.subprocess.strategic" id="ambient_key_subprocess_strategic_1">
+            <field name="objectivestrategic_id" ref="ambient_objectivestra_2"/>
+            <field name="key_subprocess_id" ref="ambient_key_subprocess_1"/>
+            <field name="value">10.00</field>
+        </record>
+        
+        <record model="df.internal.control.key.subprocess.strategic" id="ambient_key_subprocess_strategic_2">
+            <field name="objectivestrategic_id" ref="ambient_objectivestra_3"/>
+            <field name="key_subprocess_id" ref="ambient_key_subprocess_1"/>
+            <field name="value">10.00</field>
+        </record>
+        
+        <record model="df.internal.control.key.subprocess.strategic" id="ambient_key_subprocess_strategic_3">
+            <field name="objectivestrategic_id" ref="ambient_objectivestra_4"/>
+            <field name="key_subprocess_id" ref="ambient_key_subprocess_1"/>
+            <field name="value">10.00</field>
+        </record>
+        
+        <record model="df.internal.control.key.subprocess.strategic" id="ambient_key_subprocess_strategic_4">
+            <field name="objectivestrategic_id" ref="ambient_objectivestra_5"/>
+            <field name="key_subprocess_id" ref="ambient_key_subprocess_1"/>
+            <field name="value">10.00</field>
+        </record>
+        
+        <record model="df.internal.control.key.subprocess.strategic" id="ambient_key_subprocess_strategic_5">
+            <field name="objectivestrategic_id" ref="ambient_objectivestra_2"/>
+            <field name="key_subprocess_id" ref="ambient_key_subprocess_2"/>
+            <field name="value">8.00</field>
+        </record>
+        
+        <record model="df.internal.control.key.subprocess.strategic" id="ambient_key_subprocess_strategic_6">
+            <field name="objectivestrategic_id" ref="ambient_objectivestra_3"/>
+            <field name="key_subprocess_id" ref="ambient_key_subprocess_2"/>
+            <field name="value">10.00</field>
+        </record>
+        
+        <record model="df.internal.control.key.subprocess.strategic" id="ambient_key_subprocess_strategic_7">
+            <field name="objectivestrategic_id" ref="ambient_objectivestra_4"/>
+            <field name="key_subprocess_id" ref="ambient_key_subprocess_2"/>
+            <field name="value">7.00</field>
+        </record>
+        
+        <record model="df.internal.control.key.subprocess.strategic" id="ambient_key_subprocess_strategic_8">
+            <field name="objectivestrategic_id" ref="ambient_objectivestra_5"/>
+            <field name="key_subprocess_id" ref="ambient_key_subprocess_2"/>
+            <field name="value">7.00</field>
+        </record>
+        
+        <record model="df.internal.control.key.subprocess.strategic" id="ambient_key_subprocess_strategic_9">
+            <field name="objectivestrategic_id" ref="ambient_objectivestra_2"/>
+            <field name="key_subprocess_id" ref="ambient_key_subprocess_4"/>
+            <field name="value">10.00</field>
+        </record>
+        
+        <record model="df.internal.control.key.subprocess.strategic" id="ambient_key_subprocess_strategic_10">
+            <field name="objectivestrategic_id" ref="ambient_objectivestra_3"/>
+            <field name="key_subprocess_id" ref="ambient_key_subprocess_4"/>
+            <field name="value">10.00</field>
+        </record>
+        
+        <record model="df.internal.control.key.subprocess.strategic" id="ambient_key_subprocess_strategic_11">
+            <field name="objectivestrategic_id" ref="ambient_objectivestra_4"/>
+            <field name="key_subprocess_id" ref="ambient_key_subprocess_4"/>
+            <field name="value">10.00</field>
+        </record>
+        
+        <record model="df.internal.control.key.subprocess.strategic" id="ambient_key_subprocess_strategic_12">
+            <field name="objectivestrategic_id" ref="ambient_objectivestra_5"/>
+            <field name="key_subprocess_id" ref="ambient_key_subprocess_4"/>
+            <field name="value">10.00</field>
+        </record>
+        
+        <record model="df.internal.control.key.subprocess.strategic" id="ambient_key_subprocess_strategic_13">
+            <field name="objectivestrategic_id" ref="ambient_objectivestra_2"/>
+            <field name="key_subprocess_id" ref="ambient_key_subprocess_3"/>
+            <field name="value">10.00</field>
+        </record>
+        
+        <record model="df.internal.control.key.subprocess.strategic" id="ambient_key_subprocess_strategic_14">
+            <field name="objectivestrategic_id" ref="ambient_objectivestra_3"/>
+            <field name="key_subprocess_id" ref="ambient_key_subprocess_3"/>
+            <field name="value">5.00</field>
+        </record>
+        
+        <record model="df.internal.control.key.subprocess.strategic" id="ambient_key_subprocess_strategic_15">
+            <field name="objectivestrategic_id" ref="ambient_objectivestra_4"/>
+            <field name="key_subprocess_id" ref="ambient_key_subprocess_3"/>
+            <field name="value">10.00</field>
+        </record>
+        
+        <record model="df.internal.control.key.subprocess.strategic" id="ambient_key_subprocess_strategic_16">
+            <field name="objectivestrategic_id" ref="ambient_objectivestra_5"/>
+            <field name="key_subprocess_id" ref="ambient_key_subprocess_3"/>
+            <field name="value">3.00</field>
+        </record>
+        
+    </data>
+</openerp>

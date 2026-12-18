@@ -1,0 +1,74 @@
+<?xml version="1.0" ?>
+<openerp>
+	<data>
+
+		<!-- Form View -->
+		<record model="ir.ui.view" id="view_reportadmin_type_form">
+			<field name="name">reportadmin.type.form</field>
+			<field name="model">df.report.admin</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Report">				
+					<group col="4" colspan="4">
+						<field name="name" select="1" string="Name" required="1" />
+						<field name="model_id" select="1" string="Object" required="1" options='{"nocreate": true}'/>
+						<field name="output_format" select="1" string="Report type" required="1" />
+						<group col="4" colspan="2">
+							<field name="auto" string="Custom Parser" colspan="2" />
+							<field name="header" string="Corporative header" colspan="2" /> 
+						</group>
+					</group>
+					<separator string="Report template" colspan="4"/>
+					<group col="4" colspan="4">
+						<field name="file" string="File" required="1" filename="filename" 
+							on_change="onchange_report_template(filename,file)" />
+						<field name="filename" invisible="1" />
+					</group>
+				</form>
+			</field>
+		</record>
+
+		<!-- Tree View -->
+		<record model="ir.ui.view" id="view_reportadmin_type_tree">
+			<field name="name">reportadmin.type.tree</field>
+			<field name="model">df.report.admin</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Reports">
+					<field name="name" string="Name" />
+					<field name="model" string="Object" />
+					<field name="report_type" string="Report type" />
+				</tree>
+			</field>
+		</record>
+
+		<!-- Search View -->
+		<record id="view_reportadmin_filter" model="ir.ui.view">
+			<field name="name">reportadmin.list.select</field>
+			<field name="model">df.report.admin</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Search reports">
+					<group col="10" colspan="4">
+						<field name="name" string="Name" />
+						<field name="model" string="Object" />						
+						<field name="report_type" string="Report type" />
+					</group>
+					<newline />
+					<group expand="0" string="Group by" colspan="4">
+						<filter string="Report type" icon="terp-stock_symbol-selection" 
+							domain="[]" context="{'group_by':'report_type'}" help="This button allow, group by output format the reports. Example: pdf, odt, etc." />
+					</group>
+				</search>
+			</field>
+		</record>
+
+		<!-- Action -->
+		<record model="ir.actions.act_window" id="report_admin_action">		
+			<field name="res_model">df.report.admin</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+		</record>
+
+	</data>
+</openerp>

@@ -1,0 +1,127 @@
+<?xml version="1.0"?>
+<document filename="Prenómina.pdf">
+  <template pageSize="(840.0,595.0)" title="Prenómina" author="Desoft Hlg" allowSplitting="20">
+    <pageTemplate id="first">
+      <frame id="first" x1="57.0" y1="57.0" width="728" height="440"/>
+      <pageGraphics>		
+		<setFont name="DejaVu Sans Bold" size="14"/>
+		<drawRightString x="170" y="552">[[ company.partner_id.name ]]</drawRightString>
+		<fill color="black"/>
+		<setFont name="Helvetica" size="13"/>
+		<drawRightString x="800" y="525">SC-4-05</drawRightString>		
+		<fill color="#198a8a"/>		
+		<setFont name="Helvetica" size="13"/>
+		<drawRightString x="145" y="525">PRENÓMINA</drawRightString>
+		<fill color="black"/>
+        	<stroke color="black"/>
+        	<setFont name="DejaVu Sans" size="10"/>
+		<drawString x="702" y="505"> [[ formatLang(time.strftime("%Y-%m-%d"), date=True) ]]  [[ time.strftime("%H:%M") ]]</drawString>		
+		<fill color="black"/>
+        	<stroke color="black"/>
+        	<setFont name="DejaVu Sans" size="10"/>
+                <drawString x="65" y="505">Desde: [[ getDates(cr,uid,prepayroll_id)['start_date'] ]] Hasta: [[ getDates(cr,uid,prepayroll_id)['end_date'] ]]</drawString>
+                <stroke color="#000000"/> 
+                <lines>65 500 800 500</lines>
+		<drawString x="65" y="50">Elabora: ____________________  Revisa y Aprueba: ______________________  Recibido en Nóminas por:_______________________  Número:______ </drawString>
+        </pageGraphics>	
+    </pageTemplate>
+  </template>
+  <stylesheet>
+    <blockTableStyle id="Standard_Outline">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="tDepartamentos">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="Tabla1">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>      
+    </blockTableStyle>
+    <blockTableStyle id="Tabla2">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/> 
+    </blockTableStyle>
+    <blockTableStyle id="Tabla3">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>    
+    <blockTableStyle id="tSubtotales">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+      <lineStyle kind="LINEABOVE" colorName="#000000" start="0,0" stop="0,0"/>
+      [[lineStyles]]
+    </blockTableStyle>
+    <blockTableStyle id="tTotales">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+      <lineStyle kind="LINEABOVE" colorName="#000000" start="0,0" stop="0,0"/>
+      [[lineStyles]]
+    </blockTableStyle>
+    <initialize>
+      <paraStyle name="all" alignment="justify"/>
+    </initialize>
+    <paraStyle name="P1" fontName="Helvetica" fontSize="10.0" leading="13" alignment="JUSTIFY"/>
+    <paraStyle name="P2" fontName="Helvetica"/>
+    <paraStyle name="P3" fontName="Helvetica-Bold" fontSize="10.0" leading="13" alignment="JUSTIFY"/>
+    <paraStyle name="P4" fontName="Helvetica-Bold" fontSize="10.0" leading="13" alignment="JUSTIFY"/>
+    <paraStyle name="P5" fontName="Helvetica"/>
+    <paraStyle name="P6" fontName="Helvetica" alignment="JUSTIFY"/>
+    <paraStyle name="P7" fontName="Helvetica" fontSize="9.0" leading="11" alignment="CENTER"/>
+    <paraStyle name="P8" fontName="Helvetica" fontSize="9.0" leading="11" alignment="JUSTIFY"/>
+    <paraStyle name="P9" fontName="Helvetica" alignment="CENTER"/>
+    <paraStyle name="P10" fontName="Helvetica" fontSize="9.0" leading="11" alignment="JUSTIFY" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="P11" fontName="Helvetica-Bold" fontSize="10.0" leading="13" textColor="#000000"/>
+    <paraStyle name="P12" fontName="Helvetica" fontSize="9.0" leading="11" alignment="JUSTIFY"/>
+    <paraStyle name="P13" fontName="Helvetica-Bold" fontSize="10.0" leading="13" alignment="CENTER"/>
+    <paraStyle name="P14" fontName="Helvetica-BoldOblique" fontSize="10.0" leading="13" alignment="JUSTIFY"/>
+    <paraStyle name="P15" fontName="Helvetica-Bold" fontSize="10.0" leading="11" alignment="JUSTIFY"/>
+    <paraStyle name="Standard" fontName="Helvetica"/>
+    <paraStyle name="Header" fontName="Helvetica" fontSize="14.0" leading="17" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="Text body" fontName="Helvetica" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="List" fontName="Helvetica" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="Caption" fontName="Helvetica" fontSize="12.0" leading="15" spaceBefore="6.0" spaceAfter="6.0"/>
+    <paraStyle name="Index" fontName="Helvetica"/>
+    <paraStyle name="Table Contents" fontName="Helvetica"/>
+    <paraStyle name="Table Heading" fontName="Helvetica" alignment="CENTER"/>
+    <paraStyle name="Footer" fontName="Helvetica"/>
+    <paraStyle name="MP1" fontName="Helvetica"/>
+    <images/>
+  </stylesheet>
+  <story> 
+  <para style="P1">
+      <font color="white"> </font>
+  </para>
+ 
+  <section>
+	 <para style="P15">[[repeatIn(get_departments(cr,uid,prepayroll_id), 'dep')]]</para>
+	 <para style="P15">Departamento: [[ dep['name'] ]]</para>	 
+	<para style="P6">___________________________________________________________________________________________________________________________________________________</para>	
+	<para style="P3">
+	    <font color="white"> </font>
+      	</para>  
+	 
+	 [[headColumns]]
+
+	  <section>	
+		  <para style="P6">[[ repeatIn(get_employees(cr,uid,prepayroll_id,dep['id']),'employee') ]]</para>
+
+		  <section> 
+			  <para style="P6">[[ repeatIn(get_values(cr, uid,employee,dep['id']),'v') ]]</para>
+			  
+			  [[detailColumns]]        
+		  </section>
+	 
+	  </section>
+      
+      	 [[subtotalColumns]]
+
+	 <para style="P3">
+	     <font color="white"> </font>
+      	 </para>  
+   </section> 
+   [[totalColumns]]  
+  </story>
+</document>
+

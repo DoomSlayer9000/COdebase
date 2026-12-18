@@ -1,0 +1,2036 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_hr_timesheet
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2013-02-19 14:17+0000\n"
+"PO-Revision-Date: 2013-02-19 14:17+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: base
+#: model:ir.module.module,shortdesc:base.module_df_hr_timesheet
+msgid "Employee's Timesheet"
+msgstr "Control del tiempo trabajado"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.incidence:0
+msgid "Incidence List"
+msgstr "Lista de incidencias"
+
+#. module: df_hr_timesheet
+#: view:hr.action.reason:0 field:hr.action.reason,name:0
+msgid "Cause"
+msgstr "Clave"
+
+#. module: df_hr_timesheet
+#: view:hr.action.reason:0
+msgid "Attendance causes"
+msgstr "Claves de incidencias"
+
+#. module: df_hr_timesheet
+#: sql_constraint:hr.employee:0
+msgid "The otherid must be unique!"
+msgstr "El número de solapín debe ser único!"
+
+#. module: df_hr_timesheet
+#: view:df.hr.resource.calendar.change:0
+#: view:hr.action.reason:0
+#: view:df.hr.timesheet.attendance:0
+#: view:df.hr.timesheet.incidence:0
+#: view:df.hr.extra.hour:0
+#: view:df.hr.nocturnal.report:0
+msgid "Group By..."
+msgstr "Agrupar por..."
+
+#. module: df_hr_timesheet
+#: constraint:df.hr.resource.calendar.change:0
+msgid "The employee is not hired in the selected date."
+msgstr "El empleado no se encuentra contratado en la fecha seleccionada."
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.attendance.card.wzd,department_id:0
+#: field:df.hr.department.cost.center.rel,department_id:0
+msgid "Department"
+msgstr "Departamento"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.attendance,nocturnal_report_ids:0
+msgid "Nocturnal Report"
+msgstr "Reporte de nocturnidad"
+
+#. module: hr
+#: field:hr.department,account_id:0
+#, python-format
+msgid "Cost Center"
+msgstr "Centro de costo"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.attendance,account_id:0
+#: field:df.hr.timesheet.attendance.wzd,account_id:0
+#: field:df.hr.timesheet.attendance.card.wzd,cost_center_id:0
+#: field:df.hr.timesheet.employee.account,account_id:0
+#: view:hr.department:0
+#: field:hr.department,account_id:0
+#: view:hr.department.wzd:0
+#: field:hr.department.wzd,account_id:0
+#: field:df.hr.department.cost.center.rel,cost_center_id:0
+#: view:hr.employee:0
+#: field:hr.employee,account_id:0
+msgid "Cost Center"
+msgstr "Centro de costo"
+
+#. module: df_hr_timesheet
+#: view:hr.employee:0
+msgid "Group by Cost Center"
+msgstr "Agrupar por centro de costo"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.installer:0
+msgid "Timesheet Application Configuration"
+msgstr "Timesheet Application Configuration"
+
+#. module: df_hr_timesheet
+#: view:df.hr.extra.hour:0
+#: view:df.hr.nocturnal.report:0
+msgid "Extra hour"
+msgstr "Horas extras"
+
+#. module: df_hr_timesheet
+#: model:ir.model,name:df_hr_timesheet.model_df_hr_timesheet_incidence_wzd
+msgid "df.hr.timesheet.incidence.wzd"
+msgstr "df.hr.timesheet.incidence.wzd"
+
+#. module: df_hr_timesheet
+#: view:df.hr.watch.component:0
+msgid "_Close"
+msgstr "Cerrar"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.installer:0
+msgid "You can manage:"
+msgstr "You can manage:"
+
+#. module: df_hr_timesheet
+#: selection:df.hr.timesheet.attendance.card.wzd,month:0
+msgid "March"
+msgstr "Marzo"
+
+#. module: df_hr_timesheet
+#: constraint:hr.department:0
+msgid "Error! You can not create recursive departments."
+msgstr "¡Error! No puede crear departamentos recursivos."
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.incidence.for.all,show_quantity_hour:0
+msgid "Show quantity hour"
+msgstr "Mostrar cantidad de horas"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.installer:0
+msgid "title"
+msgstr "Título"
+
+#. module: df_hr_timesheet
+#: view:df.hr.watch.component:0
+msgid "Import File"
+msgstr "Importar fichero"
+
+#. module: df_hr_timesheet
+#: model:ir.model,name:df_hr_timesheet.model_df_hr_timesheet_electronic_mark
+msgid "df.hr.timesheet.electronic.mark"
+msgstr "Marcas electrónicas"
+
+#. module: df_hr_timesheet
+#: constraint:hr.employee:0
+msgid "Url incorrect"
+msgstr "Valor incorrecto del campo Sitio Web: Url incorrecta"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.electronic.mark,watch_id:0
+msgid "Watch"
+msgstr "Reloj"
+
+#. module: df_hr_timesheet
+#: model:ir.actions.todo.category,name:df_hr_timesheet.df_hr_timesheet_installer_configuration
+msgid "Timesheet"
+msgstr "Hoja de asistencia"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.incidence:0
+msgid "Holidays"
+msgstr "Vacaciones"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.incidence,reason_id:0
+#: field:df.hr.timesheet.incidence.for.all,reason_id:0
+#: field:df.hr.timesheet.incidence.wzd,reason_id:0
+#: view:df.hr.timesheet.incidence:0
+msgid "Reason"
+msgstr "Clave de asistencia"
+
+#. module: df_hr_timesheet
+#: constraint:hr.employee:0
+msgid "The employee's otherid length is incorrect"
+msgstr "La cantidad de dígitos del solapín del empleado está incorrecta!"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.attendance.card.wzd:0
+msgid "Relocate in the attendance card all the attendances for the employees"
+msgstr "Actualizar las asistencias en la tarjeta de asistencia para todos los empleados"
+
+#. module: df_hr_timesheet
+#: model:ir.model,name:df_hr_timesheet.model_df_hr_extra_hour
+msgid "df.hr.extra.hour"
+msgstr "Horas extras"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.attendance.card.wzd:0
+msgid "View nocturnality reports"
+msgstr "Ver reportes de nocturnidad"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.incidence.for.all:0
+msgid "Employees"
+msgstr "Empleados"
+
+#. module: df_hr_timesheet
+#: view:hr.action.reason:0
+msgid "Attendance reasons"
+msgstr "Causas de asistencia/ausencia"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.attendance,date_info:0
+#: field:df.hr.timesheet.attendance.wzd,date_info:0
+msgid "Day"
+msgstr "Día"
+
+#. module: df_hr_timesheet
+#: field:hr.employee,status_changed:0
+msgid "Status Changed"
+msgstr "Estado cambiado"
+
+#. module: df_hr_timesheet
+#: constraint:hr.employee:0
+msgid "The employee's age is incorrect"
+msgstr "La edad del empleado está incorrecta"
+
+#. module: hr_attendance,df_hr_timesheet
+#: model:ir.model,name:hr_attendance.model_hr_action_reason
+#: model:ir.model,name:df_hr_timesheet.model_hr_action_reason
+msgid "Action Reason"
+msgstr "Claves de asistencia"
+
+#. module: df_hr_timesheet
+#: model:ir.actions.act_window,name:df_hr_timesheet.df_hr_timesheet_incidence_for_all_remove_action
+#: view:df.hr.timesheet.attendance.card.wzd:0
+msgid "Remove Grouping Incidence"
+msgstr "Eliminar incidencia grupal"
+
+#. module: df_hr_timesheet
+#: view:df.hr.resource.calendar.change:0
+msgid "Working Schedule Change"
+msgstr "Cambio de horario de trabajo"
+
+#. module: df_hr_timesheet
+#: view:hr.action.reason:0
+msgid "Define attendance reason"
+msgstr "Defina motivo ausencia"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.incidence.for.all:0
+#: view:df.hr.timesheet.shift.change.wzd:0
+msgid "Register"
+msgstr "Registrar"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.attendance.wzd,in_time:0
+msgid "In time"
+msgstr "Hora de entrada"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.attendance,worked_time:0
+#: field:df.hr.timesheet.attendance.wzd,worked_time:0
+msgid "Worked time"
+msgstr "Tiempo trabajado"
+
+#. module: df_hr_timesheet
+#: sql_constraint:hr.action.reason:0
+msgid "The cause must be unique!"
+msgstr "La causa debe ser única!"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.installer:0
+msgid "*Extra hours"
+msgstr "*Horas extras"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.attendance.card.wzd:0
+msgid "Add extra hours"
+msgstr "Registrar horas extras"
+
+#. module: df_hr_timesheet
+#: constraint:hr.employee:0
+msgid "Select one profession as base"
+msgstr "Seleccione una profesión como base"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.employee.account:0
+msgid "Cost Centers/Employees"
+msgstr "Cambio de Centro de costo"
+
+#. module: df_hr_timesheet
+#: model:ir.model,name:df_hr_timesheet.model_df_hr_timesheet_employee_account
+msgid "Relation Cost Center/Employee"
+msgstr "Cambios de Centro de costo"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.attendance,get_data:0
+msgid "Get Data"
+msgstr "Obtener Datos"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.incidence.for.all:0
+msgid "Register Incidence"
+msgstr "Registrar incidencia"
+
+#. module: df_hr_timesheet
+#: constraint:hr.contract:0
+msgid "Rank of dates incorrect. The start date must be lower than the end date."
+msgstr "¡El rango de fechas está incorrecto. La fecha de comienzo debe ser menor que la fecha de finalización!"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.incidence,reason_name:0
+#: field:df.hr.timesheet.incidence.wzd,reason_name:0
+msgid "Reason Name"
+msgstr "Nombre"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.attendance.card.wzd:0
+msgid "View Incidences"
+msgstr "Ver incidencias"
+
+#. module: df_hr_timesheet
+#: model:ir.model,name:df_hr_timesheet.model_df_hr_nocturnal_report
+msgid "df.hr.nocturnal.report"
+msgstr "Reporte de nocturnidad"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.shift.change.wzd:0
+msgid "Shift change"
+msgstr "Cambio de turno"
+
+#. module: df_hr_timesheet
+#: constraint:hr.employee:0
+msgid "Select one profession as base"
+msgstr "Seleccione una profesión como base"
+
+#. module: df_hr_timesheet
+#: view:df.hr.resource.calendar.change:0
+#: field:df.hr.resource.calendar.change,calendar_id:0
+msgid "Working Schedule"
+msgstr "Horario de trabajo"
+
+#. module: df_hr_timesheet
+#: sql_constraint:hr.department:0
+msgid "The name must be unique per company!"
+msgstr "El nombre debe ser único por empresa!"
+
+#. module: df_hr_timesheet
+#: view:df.hr.nocturnal.report:0
+msgid "Nocturnal report"
+msgstr "Reporte de nocturnidad"
+
+#. module: df_hr_timesheet
+#: field:df.hr.extra.hour.wzd,attendance_id:0
+#: field:df.hr.nocturnal.report,attendance_id:0
+#: field:df.hr.nocturnal.report.wzd,attendance_id:0
+#: view:df.hr.timesheet.attendance:0
+#: view:df.hr.timesheet.attendance.card.wzd:0
+#: field:df.hr.timesheet.attendance.wzd,attendance_id:0
+#: field:df.hr.timesheet.incidence,attendance_id:0
+#: field:df.hr.timesheet.incidence.wzd,attendance_id:0
+#: field:df.hr.timesheet.shift.change.wzd,attendance_id:0
+#: model:ir.model,name:df_hr_timesheet.model_df_hr_timesheet_attendance
+#: model:ir.model,name:df_hr_timesheet.model_df_hr_timesheet_attendance_wzd
+#: model:ir.ui.menu,name:df_hr_timesheet.df_hr_timesheet_top_menu
+#: model:ir.ui.menu,name:df_hr_timesheet.df_hr_timesheet_group_menu
+#: model:ir.ui.menu,name:df_hr_timesheet.df_hr_classifier_attendance_group_menu
+msgid "Attendance"
+msgstr "Asistencia"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.attendance,nocturnal_report_ids:0
+msgid "Nocturnal Report"
+msgstr "Reporte de nocturnidad"
+
+#. module: df_hr_timesheet
+#: view:hr.action.reason:0
+#: field:hr.action.reason,to_be_pay:0
+msgid "To be pay"
+msgstr "A pagar"
+
+#. module: df_hr_timesheet
+#: field:df.hr.nocturnal.report.wzd,nocturnal_report_id:0
+msgid "Nocturnality Report"
+msgstr "Reporte de nocturnidad"
+
+#. module: df_hr_timesheet
+#: view:hr.action.reason:0
+msgid "Not to be pay"
+msgstr "No pagar"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.attendance.card.wzd:0
+msgid "Edit extra hours"
+msgstr "Editar horas extras"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.attendance.card.wzd,department_id:0
+msgid "Department"
+msgstr "Departamento"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.incidence:0
+msgid "Medical Certificate"
+msgstr "Certificado médico"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.attendance,out_time:0
+#: field:df.hr.timesheet.attendance.wzd,out_time:0
+msgid "Out time"
+msgstr "Hora de salida"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.attendance,employee_id:0
+#: field:df.hr.extra.hour,employee_id:0
+#: field:df.hr.extra.hour.wzd,employee_id:0
+#: field:df.hr.nocturnal.report,employee_id:0
+#: field:df.hr.nocturnal.report.wzd,employee_id:0
+#: field:df.hr.extra.hour.wzd,employee_id:0
+#: field:df.hr.timesheet.attendance,employee_id:0
+#: field:df.hr.timesheet.attendance.card.wzd,employee_id:0
+#: field:df.hr.timesheet.attendance.wzd,employee_id:0
+#: field:df.hr.timesheet.electronic.mark,employee_id:0
+#: field:df.hr.timesheet.incidence,employee_id:0
+#: field:df.hr.timesheet.incidence.wzd,employee_id:0
+#: field:df.hr.timesheet.shift.change.wzd,employee_id:0
+#: model:ir.model,name:df_hr_timesheet.model_hr_employee
+#: view:df.hr.timesheet.incidence:0
+#: view:df.hr.timesheet.attendance:0
+#: view:df.hr.nocturnal.report:0
+#: view:df.hr.extra.hour:0
+msgid "Employee"
+msgstr "Empleado"
+
+#. module: df_hr_timesheet
+#: view:df.hr.resource.calendar.change:0
+#: model:ir.actions.act_window,name:df_hr_timesheet.df_hr_resource_calendar_change_action
+#: model:ir.ui.menu,name:df_hr_timesheet.df_hr_resource_calendar_change_item_menu
+msgid "Working Schedule Changes"
+msgstr "Cambios de horarios"
+
+#. module: df_hr_timesheet
+#: view:hr.action.reason:0
+#: field:hr.action.reason,type:0
+msgid "Type"
+msgstr "Tipo"
+
+#. module: df_hr_timesheet
+#: constraint:df.hr.timesheet.incidence:0
+msgid "The time of incidence must not be greater than the working time."
+msgstr "El tiempo de las incidencias no debe ser mayor que el tiempo de trabajo."
+
+#. module: df_hr_timesheet
+#: view:df.hr.nocturnal.report.wzd:0
+msgid "Register nocturnality"
+msgstr "Registrar"
+
+#. module: df_hr_timesheet
+#: sql_constraint:hr.action.reason:0
+msgid "The code must be unique!"
+msgstr "El código debe ser único!"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.installer:0
+msgid "*Shift changes"
+msgstr "*Cambios de turno"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.attendance.wzd,out_mark:0
+msgid "Out mark"
+msgstr "Marca de salida"
+
+#. module: df_hr_timesheet
+#: selection:df.hr.timesheet.attendance.card.wzd,month:0
+msgid "July"
+msgstr "Julio"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.attendance,incidence_ids:0
+#: field:df.hr.timesheet.attendance,incidences:0
+#: field:df.hr.timesheet.attendance.wzd,incidences:0
+#: view:df.hr.timesheet.incidence:0
+#: view:df.hr.timesheet.incidence.tree.wzd:0
+#: field:df.hr.timesheet.incidence.tree.wzd,incidence_ids:0
+#: model:ir.actions.act_window,name:df_hr_timesheet.df_hr_timesheet_incidence_action
+#: model:ir.ui.menu,name:df_hr_timesheet.df_hr_timesheet_incidence_item_menu
+msgid "Incidences"
+msgstr "Incidencias"
+
+#. module: df_hr_timesheet
+#: model:ir.model,name:df_hr_timesheet.model_df_hr_timesheet_incidence
+msgid "Incidences"
+msgstr "Incidencias"
+
+
+#. module: df_hr_timesheet
+#: model:ir.actions.act_window,name:df_hr_timesheet.df_hr_timesheet_extra_hour_action
+#: model:ir.ui.menu,name:df_hr_timesheet.df_hr_timesheet_extra_hour_item_menu
+msgid "Extra hours"
+msgstr "Horas extras"
+
+#. module: df_hr_timesheet
+#: model:ir.actions.act_window,name:df_hr_timesheet.df_hr_timesheet_nocturnal_report_action
+#: model:ir.ui.menu,name:df_hr_timesheet.df_hr_timesheet_nocturnal_report_item_menu
+msgid "Nocturnal reports"
+msgstr "Reportes de nocturnidad"
+
+#. module: df_hr_timesheet
+#: sql_constraint:df.hr.extra.hour:0
+msgid "There is another record of extra hours for this employee in the work shift!"
+msgstr "Ya existe otro registro de horas extras para este empleado en el turno de trabajo!"
+
+#. module: df_hr_timesheet
+#: sql_constraint:df.hr.nocturnal.report:0
+msgid "There is another nocturnality report on the range for this employee in the work shift!"
+msgstr "Ya existe otro reporte de nocturnidad en el rango para este empleado en el turno de trabajo!"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.employee.account:0
+#: model:ir.actions.act_window,name:df_hr_timesheet.df_hr_timesheet_employee_account_action
+#: model:ir.ui.menu,name:df_hr_timesheet.df_hr_timesheet_employee_account_item_menu
+msgid "Cost Center/Employees"
+msgstr "Cambio de Centro de costo"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.incidence.for.all,rank_dates:0
+msgid "Rank of Dates"
+msgstr "Rango de fechas"
+
+#. module: df_hr_timesheet
+#: constraint:df.hr.timesheet.incidence:0
+msgid "You can not create or modify this incidence because in the selected date the employee is one the following states:[ On Holidays,Maternity License,Medical Certificate,Call Up,Interrupted]"
+msgstr "No puede crear o modificar la incidencia porque en la fecha seleccionada el empleado se encuentra en uno de los siguientes estados: [Vacaciones, Licencia de maternidad, Certificado médico, Movilización militar, Interrupto]"
+
+#. module: df_hr_timesheet
+#: constraint:hr.employee:0
+msgid "The employee's code and otherid must equals"
+msgstr "El código del empleado y su solapín deben ser iguales!"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.attendance,shift_change:0
+#: field:df.hr.timesheet.attendance,shift_change:0
+#: view:df.hr.timesheet.attendance.card.wzd:0
+#: field:df.hr.timesheet.attendance.wzd,shift_change:0
+msgid "Shift Change"
+msgstr "Cambio de turno"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.attendance.card.wzd:0
+msgid "Add Incidence"
+msgstr "Registrar incidencia"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.attendance.card.wzd:0
+msgid "Edit extra hours"
+msgstr "Editar horas extras"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.attendance.card.wzd:0
+msgid "Delete extra hours"
+msgstr "Eliminar horas extras"
+
+#. module: df_hr_timesheet
+#: help:hr.action.reason,code:0
+msgid "Specifies the code of the cause in three characters."
+msgstr "Especificar el código de la causa en tres caracteres."
+
+#. module: df_hr_timesheet
+#: help:hr.action.reason,name:0
+msgid "Specifies the cause."
+msgstr "Especificar la clave de asistencia."
+
+#. module: df_hr_timesheet
+#: view:df.hr.resource.calendar.change:0
+#: field:df.hr.resource.calendar.change,calendar_id:0
+msgid "Working Schedule"
+msgstr "Horario de trabajo"
+
+#. module: df_hr_timesheet
+#: help:hr.action.reason,to_be_pay:0
+msgid "Specifies whether the cause is to be pay or not."
+msgstr "Especificar si la clave será pagada o no."
+
+#. module: df_hr_timesheet
+#: model:ir.ui.menu,name:df_hr_timesheet.df_hr_timesheet_incidence_for_all_remove_menu_item
+msgid "Remove incidence"
+msgstr "Eliminar incidencia"
+
+#. module: df_hr_timesheet
+#: model:ir.model,name:df_hr_timesheet.model_df_hr_timesheet_installer
+msgid "df.hr.timesheet.installer"
+msgstr "df.hr.timesheet.installer"
+
+#. module: df_hr_timesheet
+#: model:ir.model,name:df_hr_timesheet.model_df_hr_timesheet_incidence
+msgid "df.hr.timesheet.incidence"
+msgstr "df.hr.timesheet.incidence"
+
+#. module: df_hr_timesheet
+#: constraint:df.hr.timesheet.employee.account:0
+msgid "There are employees who belongs to another cost center in the same rank of dates.                          The employee can not be in different cost center in a period of time."
+msgstr "Un empleado no puede pertenecer a varios centros de costo en el mismo período de tiempo."
+
+#. module: df_hr_timesheet
+#: constraint:hr.contract:0
+msgid "Error! contract start-date must be lower then contract end-date."
+msgstr "¡Error! La fecha de inicio de contrato debe ser anterior a la fecha de finalización."
+
+#. module: df_hr_timesheet
+#: view:df.hr.extra.hour.delete.wzd:0
+msgid "Delete"
+msgstr "Eliminar"
+
+#. module: df_hr_timesheet
+#: view:hr.action.reason:0
+#: selection:hr.action.reason,type:0
+msgid "Deduct"
+msgstr "Descontar"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.attendance:0
+msgid "Attendance report"
+msgstr "Reporte de asistencia"
+
+#. module: df_hr_timesheet
+#: selection:df.hr.timesheet.attendance.card.wzd,month:0
+msgid "September"
+msgstr "Septiembre"
+
+#. module: df_hr_timesheet
+#: selection:df.hr.timesheet.attendance.card.wzd,month:0
+msgid "December"
+msgstr "Diciembre"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.installer,config_logo:0
+msgid "Image"
+msgstr "Image"
+
+#. module: df_hr_timesheet
+#: constraint:hr.contract:0
+msgid "The job is incorrect"
+msgstr "El puesto de trabajo está incorrecto"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.attendance.card.wzd,month:0
+msgid "Month"
+msgstr "Mes"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.attendance.card.wzd:0
+msgid "Delete extra hours"
+msgstr "Eliminar horas extras"
+
+#. module: df_hr_timesheet
+#: constraint:hr.contract:0
+msgid "The contract has not a salary group set"
+msgstr "El contrato no tiene un grupo salarial asignado, chequee el puesto de trabajo!"
+
+#. module: df_hr_timesheet
+#: model:ir.actions.act_window,name:df_hr_timesheet.df_hr_import_file_action
+#: model:ir.ui.menu,name:df_hr_timesheet.df_hr_import_file_item_menu
+msgid "Import Watch File"
+msgstr "Importar fichero de reloj"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.incidence.for.all,start_date:0
+msgid "Start Date"
+msgstr "Fecha de inicio"
+
+#. module: df_hr_timesheet
+#: view:hr.action.reason:0
+msgid "Attendance Cause"
+msgstr "Causa de asistencia"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.attendance:0
+msgid "Attendance Calendar"
+msgstr "Asistencia"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.attendance,worked_time:0
+msgid "Worked time"
+msgstr "Tiempo trabajado"
+
+#. module: df_hr_timesheet
+#: constraint:df.hr.timesheet.employee.account:0
+#: constraint:df.hr.resource.calendar.change:0
+msgid "The start date must be lower than the end date."
+msgstr "La fecha de inicio debe ser menor que la fecha fin."
+
+#. module: df_hr_timesheet
+#: constraint:df.hr.timesheet.incidence:0
+msgid "The incidence must be unique per day."
+msgstr "La incidencia debe ser única por día."
+
+#. module: df_hr_timesheet
+#: constraint:hr.contract:0
+msgid "The employee already has this type of contract created"
+msgstr "El empleado ya tiene este tipo de contrato creado"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.shift.change.wzd:0
+msgid "Shift change"
+msgstr "Cambio de turno"
+
+#. module: df_hr_timesheet
+#: field:df.hr.nocturnal.report,nocturnal_rank_id:0
+#: field:df.hr.nocturnal.report.wzd,nocturnal_rank_id:0
+#: view:df.hr.nocturnal.report:0
+msgid "Nocturnality Rank"
+msgstr "Rango de nocturnidad"
+
+#. module: df_hr_timesheet
+#: field:df.hr.nocturnal.report,quantity_hour:0
+#: field:df.hr.nocturnal.report.wzd,quantity_hour:0
+msgid "Quantity of hours"
+msgstr "Cantidad de horas"
+
+#. module: df_hr_timesheet
+#: field:df.hr.extra.hour,hours_to_be_pay:0
+#: field:df.hr.extra.hour.wzd,hours_to_be_pay:0
+msgid "Hours to be pay"
+msgstr "Horas a pagar"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.electronic.mark,date_time:0
+msgid "Date and Time"
+msgstr "Fecha y hora"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.attendance.card.wzd,employee_otherid:0
+msgid "Otherid"
+msgstr "Solapín"
+
+#. module: df_hr_timesheet
+#: selection:df.hr.timesheet.attendance.card.wzd,month:0
+msgid "August"
+msgstr "Agosto"
+
+#. module: df_hr_timesheet
+#: model:ir.model,name:df_hr_timesheet.model_df_hr_nocturnal_report_tree_wzd
+msgid "df.hr.nocturnal.report.tree.wzd"
+msgstr "df.hr.nocturnal.report.tree.wzd"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.attendance,date_month:0
+#: field:df.hr.timesheet.attendance,date_year:0
+#: field:df.hr.timesheet.attendance,franc:0
+#: field:df.hr.timesheet.attendance.card.wzd,use_id_card:0
+#: field:df.hr.timesheet.attendance.card.wzd,use_watch:0
+#: field:df.hr.timesheet.attendance.wzd,date_month:0
+#: field:df.hr.timesheet.attendance.wzd,date_year:0
+#: field:df.hr.timesheet.attendance.wzd,franc:0
+#: field:df.hr.timesheet.electronic.mark,time:0
+msgid "unknown"
+msgstr "unknown"
+
+#. module: df_hr_timesheet
+#: view:df.hr.nocturnal.report.wzd:0
+msgid "Nocturnality report"
+msgstr "Reporte de nocturnidad"
+
+#. module: df_hr_timesheet
+#: selection:df.hr.timesheet.attendance.card.wzd,month:0
+msgid "June"
+msgstr "Junio"
+
+#. module: df_hr_timesheet
+#: sql_constraint:hr.employee:0
+msgid "The Id number must be unique!"
+msgstr "El número de identificación debe ser único!"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.installer:0
+msgid "Module for Timesheet Management on Cuban perspective"
+msgstr "Modulo para la gestión del tiempo trabajado desde la perspectiva cubana."
+
+#. module: df_hr_timesheet
+#: model:ir.model,name:df_hr_timesheet.model_df_hr_timesheet_shift_change_wzd
+msgid "Register a shift change for a date"
+msgstr "Registrar un cambio de turno para una fecha"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.attendance,date:0
+#: field:df.hr.extra.hour,date:0
+#: field:df.hr.extra.hour.wzd,date:0
+#: field:df.hr.nocturnal.report,date:0
+#: field:df.hr.nocturnal.report.wzd,date:0
+#: field:df.hr.timesheet.attendance,date:0
+#: field:df.hr.timesheet.attendance.wzd,date:0
+#: field:df.hr.timesheet.incidence,date:0
+#: field:df.hr.timesheet.incidence.for.all,date:0
+#: field:df.hr.timesheet.incidence.wzd,date:0
+#: field:df.hr.timesheet.shift.change.wzd,date:0
+#: field:df.hr.extra.hour.wzd,date:0
+#: view:df.hr.timesheet.incidence:0
+#: view:df.hr.timesheet.attendance:0
+#: view:df.hr.nocturnal.report:0
+#: view:df.hr.extra.hour:0
+msgid "Date"
+msgstr "Fecha"
+
+#. module: df_hr_timesheet
+#: selection:df.hr.timesheet.attendance.card.wzd,month:0
+msgid "November"
+msgstr "Noviembre"
+
+#. module: df_hr_timesheet
+#: constraint:hr.employee:0
+msgid "The employee can't be his own director or tutor"
+msgstr "El empleado no puede ser su propio jefe o tutor"
+
+#. module: df_hr_timesheet
+#: view:df.hr.extra.hour.wzd:0
+msgid "Save changes"
+msgstr "Guardar"
+
+#. module: df_hr_timesheet
+#: constraint:hr.employee:0
+msgid "Error ! You cannot create recursive Hierarchy of Employees."
+msgstr "¡Error! No se puede crear una jerarquía recursiva de empleados."
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.incidence,reason_code:0
+#: field:df.hr.timesheet.incidence.for.all,reason_code:0
+#: field:df.hr.timesheet.incidence.wzd,reason_code:0
+msgid "Reason Code"
+msgstr "Código"
+
+#. module: df_hr_timesheet
+#: selection:df.hr.timesheet.attendance.card.wzd,month:0
+msgid "October"
+msgstr "Octubre"
+
+#. module: df_hr_timesheet
+#: constraint:hr.contract:0
+msgid "Value incorrect for one of the following fields"
+msgstr "Valor incorrecto para uno de los siguientes campos"
+
+#. module: df_hr_timesheet
+#: model:ir.model,name:df_hr_timesheet.model_df_hr_nocturnal_report_wzd
+msgid "df.hr.nocturnal.report.wzd"
+msgstr "df.hr.nocturnal.report.wzd"
+
+#. module: df_hr_timesheet
+#: selection:df.hr.timesheet.attendance.card.wzd,month:0
+msgid "January"
+msgstr "Enero"
+
+#. module: df_hr_timesheet
+#: model:ir.model,name:df_hr_timesheet.model_hr_contract
+msgid "Contract"
+msgstr "Contrato"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.attendance,out_mark_id:0
+#: field:df.hr.timesheet.attendance.wzd,out_mark_id:0
+msgid "Out Mark"
+msgstr "Marca de salida"
+
+#. module: df_hr_timesheet
+#: field:hr.employee,nocturnal_pay:0
+#: field:df.hr.employee.wzd,nocturnal_pay:0
+msgid "Nocturnal Pay"
+msgstr "Se le paga nocturnidad"
+
+#. module: df_hr_timesheet
+#: field:df.hr.extra.hour,hours_to_be_pay:0
+#: field:df.hr.extra.hour.wzd,hours_to_be_pay:0
+msgid "Hours to be pay"
+msgstr "Horas a pagar"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.attendance,processed:0
+#: field:df.hr.timesheet.attendance.wzd,processed:0
+#: field:df.hr.timesheet.electronic.mark,processed:0
+msgid "Processed"
+msgstr "Procesado"
+
+#. module: df_hr_timesheet
+#: constraint:hr.contract:0
+msgid "The contract type is incorrect"
+msgstr "El tipo de contrato es incorrecto"
+
+#. module: df_hr_timesheet
+#: view:df.hr.process.attendances:0
+#: view:df.hr.timesheet.attendance.card.wzd:0
+#: model:ir.actions.act_window,name:df_hr_timesheet.df_hr_process_attendances_action
+#: model:ir.model,name:df_hr_timesheet.model_df_hr_process_attendances
+#: model:ir.ui.menu,name:df_hr_timesheet.df_hr_process_attendances_menu_item
+msgid "Process attendances"
+msgstr "Procesar asistencias"
+
+#. module: df_hr_timesheet
+#: view:hr.action.reason:0
+msgid "Contribute to SNC Card"
+msgstr "Contribuye a la Tarjeta SNC"
+
+#. module: df_hr_timesheet
+#: view:hr.action.reason:0
+msgid "No Contribute to SNC Card"
+msgstr "No contribuye a la Tarjeta SNC"
+
+#. module: df_hr_timesheet
+#: view:hr.action.reason:0
+msgid "Contribution to SNC Card"
+msgstr "Contribución a la Tarjeta SNC"
+
+#. module: df_hr_timesheet
+#: model:ir.model,name:df_hr_timesheet.model_df_hr_shift_change
+msgid "Shift change in specific date"
+msgstr "Cambio de turno en una fecha específica"
+
+#. module: df_hr_timesheet
+#: model:ir.actions.act_window,name:df_hr_timesheet.df_hr_timesheet_nocturnal_report_action
+#: model:ir.ui.menu,name:df_hr_timesheet.df_hr_timesheet_nocturnal_report_item_menu
+msgid "Nocturnal reports"
+msgstr "Reportes de nocturnidad"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.attendance.card.wzd,employee_code:0
+#: field:hr.action.reason,code:0
+msgid "Code"
+msgstr "Código"
+
+#. module: df_hr_timesheet
+#: sql_constraint:hr.action.reason:0
+msgid "The cause must be unique!"
+msgstr "La causa debe ser única!"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.installer:0
+msgid "Configure"
+msgstr "Configurar"
+
+
+#. module: df_hr_timesheet
+#: view:df.hr.process.attendances:0
+msgid "Process"
+msgstr "Procesar"
+
+#. module: df_hr_timesheet
+#: constraint:hr.contract:0
+msgid "The working schedule is incorrect"
+msgstr "El horario está incorrecto"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.attendance.card.wzd:0
+#: field:df.hr.timesheet.attendance.wzd,attendance_card_wzd_id:0
+#: model:ir.actions.act_window,name:df_hr_timesheet.df_hr_timesheet_attendance_card_wzd_action
+#: model:ir.model,name:df_hr_timesheet.model_df_hr_timesheet_attendance_card_wzd
+#: model:ir.ui.menu,name:df_hr_timesheet.df_hr_timesheet_attendance_card_wzd_item_menu
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_incidences_wzd.py:0
+#: code:addons/df_hr_timesheet/wizard/df_hr_nocturnal_report_wzd.py:0
+#: code:addons/df_hr_timesheet/wizard/df_hr_extra_hour_wzd.py:0
+msgid "Attendance Card"
+msgstr "Tarjeta de asistencia"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.attendance,in_mark_id:0
+#: field:df.hr.timesheet.attendance.wzd,in_mark:0
+#: field:df.hr.timesheet.attendance.wzd,in_mark_id:0
+msgid "In mark"
+msgstr "Marca de entrada"
+
+#. module: df_hr_timesheet
+#: view:hr.action.reason:0
+#: selection:hr.action.reason,type:0
+msgid "No Deduct"
+msgstr "No Descontar"
+
+#. module: df_hr_timesheet
+#: field:hr.action.reason,to_be_pay:0
+#: view:hr.action.reason:0
+#: view:df.hr.timesheet.incidence:0
+msgid "To be pay"
+msgstr "A pagar"
+
+#. module: df_hr_timesheet
+#: view:hr.action.reason:0
+msgid "Not to be pay"
+msgstr "No pagar"
+
+#. module: df_hr_timesheet
+#: view:df.hr.nocturnal.report.wzd:0
+#: view:df.hr.extra.hour.wzd:0
+#: view:df.hr.nocturnal.report.wzd:0
+#: view:df.hr.process.attendances:0
+#: view:df.hr.timesheet.incidence.for.all:0
+#: view:df.hr.timesheet.incidence.wzd:0
+#: view:df.hr.extra.hour.delete.wzd:0
+#: view:df.hr.timesheet.shift.change.wzd:0
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: df_hr_timesheet
+#: view:df.hr.extra.hour.wzd:0
+msgid "Save changes"
+msgstr "Guardar"
+
+#. module: df_hr_timesheet
+#: view:df.hr.nocturnal.report.tree.wzd:0
+#: view:df.hr.timesheet.incidence.tree.wzd:0
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: df_hr_timesheet
+#: sql_constraint:hr.employee:0
+msgid "The Code must be unique!"
+msgstr "El código debe ser único!"
+
+#. module: df_hr_timesheet
+#: field:df.hr.nocturnal.report,quantity_hour:0
+msgid "Quantity of hours"
+msgstr "Cantidad de horas"
+
+#. module: df_hr_timesheet
+#: constraint:df.hr.nocturnal.report:0
+msgid "The quantity of hours can't exceed the range."
+msgstr "La cantidad de horas no puede exceder al rango."
+
+#. module: df_hr_timesheet
+#: view:df.hr.extra.hour:0
+#: field:df.hr.extra.hour.delete.wzd,extra_hour_id:0
+#: view:df.hr.extra.hour.wzd:0
+#: field:df.hr.extra.hour.wzd,extra_hour_id:0
+#: field:df.hr.timesheet.attendance,extra_hour:0
+#: field:df.hr.timesheet.attendance,extra_hour_id:0
+#: field:df.hr.timesheet.attendance.wzd,extra_hour:0
+#: field:df.hr.timesheet.attendance.wzd,extra_hour_id:0
+#: model:ir.actions.act_window,name:df_hr_timesheet.df_hr_timesheet_extra_hour_action
+#: model:ir.ui.menu,name:df_hr_timesheet.df_hr_timesheet_extra_hour_item_menu
+msgid "Extra hours"
+msgstr "Horas extras"
+
+#. module: df_hr_timesheet
+#: sql_constraint:df.hr.resource.calendar.change:0
+msgid "The resource calendar must be unique per date"
+msgstr "El cambio de horario para un empleado debe ser único por fecha"
+
+#. module: df_hr_timesheet
+#: model:ir.actions.act_window,name:df_hr_timesheet.df_hr_timesheet_installer_action
+msgid "Timesheet Management"
+msgstr "Configuración del control del tiempo trabajado"
+
+#. module: df_hr_timesheet
+#: model:ir.model,name:df_hr_timesheet.model_df_hr_timesheet_incidence_tree_wzd
+msgid "df.hr.timesheet.incidence.tree.wzd"
+msgstr "df.hr.timesheet.incidence.tree.wzd"
+
+#. module: df_hr_timesheet
+#: constraint:hr.employee:0
+msgid "The employee's birthday must be less than today"
+msgstr "La fecha de nacimiento del empleado debe ser menor a la del día de hoy"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.attendance.card.wzd:0
+#: field:df.hr.timesheet.attendance.card.wzd,attendance_ids:0
+msgid "Attendances"
+msgstr "Asistencias"
+
+#. module: df_hr_timesheet
+#: model:ir.model,name:df_hr_timesheet.model_df_hr_extra_hour_delete_wzd
+msgid "df.hr.extra.hour.delete.wzd"
+msgstr "df.hr.extra.hour.delete.wzd"
+
+#. module: df_hr_timesheet
+#: model:ir.model,name:df_hr_timesheet.model_hr_department
+msgid "hr.department"
+msgstr "Departamento"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.installer:0
+msgid "*Incidences"
+msgstr "*Incidencias"
+
+#. module: df_hr_timesheet
+#: model:ir.ui.menu,name:df_hr_timesheet.df_hr_timesheet_incidence_for_all_menu_item
+msgid "Register incidence"
+msgstr "Registrar incidencia"
+
+#. module: df_hr_timesheet
+#: view:hr.action.reason:0
+#: model:ir.actions.act_window,name:df_hr_timesheet.df_hr_classifier_attendance_reason_action
+#: model:ir.ui.menu,name:df_hr_timesheet.df_hr_classifier_attendance_cause_item_menu
+msgid "Attendance Causes"
+msgstr "Claves de asistencia"
+
+#. module: df_hr_timesheet
+#: selection:df.hr.timesheet.attendance.card.wzd,month:0
+msgid "May"
+msgstr "Mayo"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.incidence:0
+#: view:df.hr.timesheet.incidence.for.all:0
+#: view:df.hr.timesheet.incidence.wzd:0
+#: field:df.hr.timesheet.incidence.wzd,incidence_id:0
+msgid "Incidence"
+msgstr "Incidencia"
+
+#. module: df_hr_timesheet
+#: constraint:hr.employee:0
+msgid "The employee's height is incorrect"
+msgstr "La altura del empleado está incorrecta"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.attendance,nocturnal_report:0
+#: field:df.hr.timesheet.attendance.wzd,nocturnal_report:0
+msgid "Nocturnality"
+msgstr "Nocturnidad"
+
+#. module: df_hr_timesheet
+#: view:df.hr.watch.component:0
+msgid "_Import"
+msgstr "_Importar"
+
+#. module: df_hr_timesheet
+#: field:hr.action.reason,is_domain:0
+msgid "Is domain"
+msgstr "Del dominio"
+
+#. module: df_hr_timesheet
+#: view:df.hr.extra.hour.delete.wzd:0
+msgid "Delete"
+msgstr "Eliminar"
+
+#. module: df_hr_timesheet
+#: view:df.hr.nocturnal.report.wzd:0
+msgid "Register nocturnality"
+msgstr "Registrar"
+
+#. module: df_hr_timesheet
+#: view:df.hr.extra.hour.wzd:0
+msgid "Register extra hours"
+msgstr "Registrar"
+
+#. module: df_hr_timesheet
+#: model:ir.model,name:df_hr_timesheet.model_df_hr_timesheet_incidence_for_all
+msgid "Register incidence"
+msgstr "Registrar incidencia"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.attendance,shift_work_time:0
+#: field:df.hr.timesheet.attendance.wzd,shift_work_time:0
+msgid "Work time"
+msgstr "A trabajar"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.incidence.for.all,end_date:0
+msgid "End Date"
+msgstr "Fecha de fin"
+
+#. module: df_hr_timesheet
+#: selection:df.hr.timesheet.attendance.card.wzd,month:0
+msgid "February"
+msgstr "Febrero"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.incidence.wzd:0
+msgid "Register incidence"
+msgstr "Registrar"
+
+#. module: df_hr_timesheet
+#: field:df.hr.extra.hour.delete.wzd,name:0
+#: field:df.hr.nocturnal.report.tree.wzd,name:0
+#: field:df.hr.process.attendances,name:0
+#: field:df.hr.timesheet.attendance.card.wzd,name:0
+#: field:df.hr.timesheet.incidence.tree.wzd,name:0
+#: field:df.hr.watch.component,name:0
+msgid "Name"
+msgstr "Nombre"
+
+#. module: df_hr_timesheet
+#: model:ir.actions.act_window,name:df_hr_timesheet.df_hr_timesheet_incidence_for_all_action
+#: view:df.hr.timesheet.attendance.card.wzd:0
+msgid "Register Grouping Incidence"
+msgstr "Registrar incidencia grupal"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.attendance,shift_id:0
+#: field:df.hr.timesheet.attendance,shift_name:0
+#: field:df.hr.timesheet.attendance.wzd,shift_id:0
+#: field:df.hr.timesheet.attendance.wzd,shift_name:0
+#: field:df.hr.timesheet.shift.change.wzd,shift_id:0
+msgid "Shift"
+msgstr "Turno"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.incidence.wzd,incidence_wzd_id:0
+msgid "Incidences wizard"
+msgstr "Asistente de incidencias"
+
+#. module: df_hr_timesheet
+#: view:df.hr.extra.hour.wzd:0
+msgid "Register extra hours"
+msgstr "Registrar"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.attendance,shift_id:0
+#: field:df.hr.timesheet.attendance.wzd,shift_id:0
+#: field:df.hr.timesheet.attendance.wzd,shift_name:0
+#: field:df.hr.timesheet.shift.change.wzd,shift_id:0
+msgid "Shift"
+msgstr "Turno"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.employee.account:0
+#: field:df.hr.timesheet.employee.account,employee_ids:0
+#: view:df.hr.timesheet.incidence.for.all:0
+#: field:df.hr.timesheet.incidence.for.all,employee_ids:0
+#: field:df.hr.resource.calendar.change,employee_ids:0
+#: view:df.hr.resource.calendar.change:0
+msgid "Employees"
+msgstr "Empleados"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.incidence.for.all:0
+msgid "Remove"
+msgstr "Eliminar"
+
+#. module: df_hr_timesheet
+#: view:df.hr.nocturnal.report.tree.wzd:0
+#: field:df.hr.nocturnal.report.tree.wzd,nocturnal_report_ids:0
+msgid "Nocturnality reports"
+msgstr "Reportes de nocturnidad"
+
+#. module: df_hr_timesheet
+#: selection:df.hr.timesheet.attendance.card.wzd,month:0
+msgid "April"
+msgstr "Abril"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.attendance.card.wzd:0
+#: field:df.hr.timesheet.attendance.card.wzd,attendance_ids:0
+#: model:ir.ui.menu,name:df_hr_timesheet.df_hr_timesheet_attendance_item_menu
+msgid "Attendances"
+msgstr "Asistencias"
+
+#. module: df_hr_timesheet
+#: model:ir.model,name:df_hr_timesheet.model_df_hr_resource_calendar_change
+msgid "Resource calendar change"
+msgstr "Cambio de horario de traabajo"
+
+#. module: df_hr_timesheet
+#: constraint:hr.employee:0
+msgid "The employee's code length is incorrect"
+msgstr "La longitud del código del empleado está incorrecta"
+
+#. module: df_hr_timesheet
+#: model:ir.model,name:df_hr_timesheet.model_df_hr_watch_component
+msgid "Watch Component"
+msgstr "Reloj electrónico"
+
+#. module: df_hr_timesheet
+#: field:df.hr.nocturnal.report.wzd,nocturnal_wzd_id:0
+msgid "Nocturnality wizard"
+msgstr "Asistente de nocturnidad"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.incidence:0
+msgid "Maternity Licence"
+msgstr "Licencia de maternidad"
+
+#. module: df_hr_timesheet
+#: model:ir.model,name:df_hr_timesheet.model_df_hr_shift_change
+msgid "Shift change in specific date"
+msgstr "Cambio de turno en una fecha específica"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.installer:0
+msgid "*Nocturnality reports"
+msgstr "*Reporte de nocturnidad"
+
+#. module: df_hr_timesheet
+#: field:df.hr.extra.hour,quantity_hour:0
+#: field:df.hr.extra.hour.wzd,quantity_hour:0
+#: field:df.hr.nocturnal.report.wzd,quantity_hour:0
+#: field:df.hr.timesheet.incidence,quantity_hour:0
+#: field:df.hr.timesheet.incidence.for.all,quantity_hour:0
+#: field:df.hr.timesheet.incidence.wzd,quantity_hour:0
+msgid "Quantity of Hours"
+msgstr "Cantidad de horas"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.attendance.card.wzd:0
+msgid "Add nocturnality report"
+msgstr "Registrar reporte de nocturnidad"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.attendance.card.wzd:0
+msgid "Add extra hours"
+msgstr "Registrar horas extras"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.attendance,in_time:0
+#: field:df.hr.timesheet.attendance.wzd,in_time:0
+msgid "In time"
+msgstr "Hora de entrada"
+
+#. module: df_hr_timesheet
+#: view:hr.action.reason:0
+msgid "Attendance Cause"
+msgstr "Causa de asistencia"
+
+#. module: df_hr_timesheet
+#: field:df.hr.watch.component,file:0
+msgid "File"
+msgstr "Fichero"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.attendance.card.wzd,year:0
+msgid "Year"
+msgstr "Año"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.installer:0
+msgid "This module allow you to manage all the information related to the timesheet of the employees of your company"
+msgstr "This module allow you to manage all the information related to the timesheet of the employees of your company"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.employee.account,date_start:0
+#: field:df.hr.resource.calendar.change,date_start:0
+msgid "Date Start"
+msgstr "Fecha de inicio"
+
+#. module: df_hr_timesheet
+#: field:df.hr.timesheet.employee.account,date_end:0
+#: field:df.hr.resource.calendar.change,date_end:0
+msgid "Date End"
+msgstr "Fecha de fin"
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_extra_hour_wzd.py:0
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_incidence_for_all.py:0
+#, python-format
+msgid "The field Quantity of Hours is required."
+msgstr "El campo Cantidad de horas es requerido."
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_extra_hour_wzd.py:0
+#, python-format
+msgid "The hours to be pay must be lower than or equals to the quantity of hours."
+msgstr "Las horas a pagar deben ser menor o igual que la cantidad de horas."
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_shift_change.py:0
+#, python-format
+msgid "The field shift is required."
+msgstr "El campo Turno es requerido."
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_nocturnal_report_wzd.py:0
+#, python-format
+msgid "The fields Nocturnality Rank and Quantity of Hours are required."
+msgstr "Los campos Rango de nocturnidad y Cantidad de horas son requeridos."
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_incidences_wzd.py:0
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_incidence_for_all.py:0
+#, python-format
+msgid "The field Reason is required."
+msgstr "El campo Clave de asistencia es requerido."
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/df_hr_timesheet.py:0
+#, python-format
+msgid "You can not modify this attendance cause because belongs to the domain's application!"
+msgstr "Usted no puede modificar esta clave de asistencia debido a que pertenece al dominio de la aplicación!"
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/df_hr_timesheet.py:0
+#, python-format
+msgid "You can not delete this attendance cause because belongs to the domain's application!"
+msgstr "Usted no puede eliminar esta clave de asistencia debido a que pertenece al dominio de la aplicación!"
+
+#. module: df_hr_timesheet
+#: view:res.config.installer:0
+msgid "Timesheet Application Configuration"
+msgstr "Configuración de Aplicación para Tiempo Trabajado"
+
+#. module: df_hr_timesheet
+#: model:ir.actions.act_window,name:df_hr_timesheet.df_hr_timesheet_installer_action
+msgid "Timesheet Management"
+msgstr "Configuración de Tiempo Trabajado"
+
+#. module: df_hr_timesheet
+#: view:res.config.installer:0
+msgid "Configure"
+msgstr "Configurar"
+
+#. module: df_hr_timesheet
+#: view:res.config.installer:0
+msgid "This module allow you to manage all the information related to the timesheet of the employees of your company"
+msgstr "Este módulo permite administrar toda la información referente al tiempo trabajado de los empleados de la compañía"
+
+#. module: df_hr_timesheet
+#: view:res.config.installer:0
+msgid "Module for Timesheet Management on Cuban perspective"
+msgstr "Módulo para la administración del tiempo trabajado desde la perspectiva cubana"
+
+#. module: df_hr_timesheet
+#: view:res.config.installer:0
+msgid "You can manage:"
+msgstr "Usted puede administrar:"
+
+#. module: df_hr_timesheet
+#: view:res.config.installer:0
+msgid "*Incidences"
+msgstr "*Incidencias"
+
+#. module: df_hr_timesheet
+#: view:res.config.installer:0
+msgid "*Extra hours"
+msgstr "*Horas extras"
+
+#. module: df_hr_timesheet
+#: view:res.config.installer:0
+msgid "*Nocturnality reports"
+msgstr "*Reportes de nocturnidad"
+
+#. module: df_hr_timesheet
+#: view:res.config.installer:0
+msgid "*Shift changes"
+msgstr "*Cambios de turno de trabajo"
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_attendance_wzd.py:0
+#, python-format
+msgid "The department has not set a cost center"
+msgstr "El departamento no tiene asignado un centro de costo"
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/df_hr_watch_component.py:0
+#, python-format
+msgid "The selected file doesn't contain the correct format of marks."
+msgstr "El archivo seleccionado no contiene el formato correcto de marcas."
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_incidence_for_all.py:0
+#, python-format
+msgid "You must select at least one employee."
+msgstr "Debe seleccionar al menos un empleado."
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/df_hr_watch_component.py:0
+#, python-format
+msgid "The company doesn't use mark watch."
+msgstr "La compañía no usa reloj para el control de asistencia."
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_incidence_for_all.py:0
+#, python-format
+msgid "It's not possible register the incidence because there are employees with incidences of Holidays, Maternity License or Medical Certificate."
+msgstr "No es posible registrar la incidencia porque hay empleados con incidencias de Vacaciones, Licencia de maternidad o Certificado médico."
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/df_hr_watch_component.py:0
+#, python-format
+msgid "You must select a file!"
+msgstr "Debe seleccionar un fichero!"
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_incidence_for_all.py:0
+#, python-format
+msgid "It's not possible register the incidence because at this date there are employees who don't work."
+msgstr "No es posible registrar la incidencia porque en esta fecha hay empleados que no trabajan."
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_attendance_wzd.py:0
+#, python-format
+msgid "At the selected employee does not get paid nocturnality on the contract of this attendance."
+msgstr "Al empleado seleccionado no se le paga nocturnidad por el contrato de esta asistencia."
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/df_hr_timesheet.py:0
+#, python-format
+msgid "You can't create an incidence of attendance at a later date to today!"
+msgstr "No puede crear una incidencia de asistencia en una fecha posterior a la actual!"
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_incidences_wzd.py:0
+#, python-format
+msgid "You can't create an incidence of attendance at a later date to today!"
+msgstr "No puede crear una incidencia de asistencia en una fecha posterior a la actual!"
+
+#. module: df_hr_timesheet
+#: constraint:df.hr.timesheet.incidence:0
+msgid "You must select a Saturday as day of the week."
+msgstr "La fecha debe corresponder a un sábado como día de la semana."
+
+#. module: df_hr_timesheet
+#: view:hr.department:0
+msgid "Group by Cost Center"
+msgstr "Agrupar por centro de costo"
+
+#. module: hr_timesheet_invoice
+#: field:account.analytic.account,to_invoice:0
+msgid "Invoice on Timesheet & Costs"
+msgstr "Facturación de tiempo y costos"
+
+#. module: hr_timesheet_invoice
+#: view:account.analytic.account:0
+msgid "Invoicing Statistics"
+msgstr "Estadísticas de facturación"
+
+#. module: hr_timesheet_invoice
+#: field:account.analytic.account,pricelist_id:0
+msgid "Customer Pricelist"
+msgstr "Listado de precio del cliente"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.attendance:0
+msgid "Absence"
+msgstr "Ausencia"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.attendance:0
+msgid "Leaving before time"
+msgstr "Salida anticipada"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.attendance:0
+msgid "Late arrival"
+msgstr "Llegada tarde"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.attendance:0
+msgid "Show attendances with absence inicidence"
+msgstr "Mostrar asistencias con incidencia de ausencia"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.attendance:0
+msgid "Show attendances with leaving before time inicidence"
+msgstr "Mostrar asistencias con incidencia de salida anticipada"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.attendance:0
+msgid "Show attendances with late arrival inicidence"
+msgstr "Mostrar asistencias con incidencia de llegada tarde"
+
+#. module: hr_timesheet_invoice
+#: view:hr.timesheet.invoice.create:0
+#: view:hr.timesheet.invoice.create.final:0
+#: model:ir.actions.act_window,name:hr_timesheet_invoice.action_hr_timesheet_invoice_create
+#: model:ir.actions.act_window,name:hr_timesheet_invoice.action_hr_timesheet_invoice_create_final
+msgid "Create Invoice"
+msgstr "Crear factura"
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/df_hr_timesheet_attendance.py:0
+#, python-format
+msgid "The time of incidence must not be greater than the working time."
+msgstr "El tiempo de las incidencias no debe ser mayor que el tiempo de trabajo del turno."
+
+#. module: df_hr_timesheet
+#: sql_constraint:df.hr.watch.type:0
+msgid "The type must be unique!"
+msgstr "El tipo debe ser único!"
+
+#. module: df_hr_timesheet
+#: view:df.hr.watch.type:0
+#: model:ir.model,name:df_hr_timesheet.model_df_hr_watch_type
+msgid "Watch Type"
+msgstr "Tipo de reloj"
+
+#. module: df_hr_timesheet
+#: field:df.hr.watch,type_id:0
+#: field:df.hr.watch.type,name:0
+msgid "Type"
+msgstr "Tipo"
+
+#. module: df_hr_timesheet
+#: field:df.hr.watch,read_time_stamp:0
+#: field:df.hr.watch.role,read_time_stamp:0
+#: field:df.hr.watch.type,read_time_stamp:0
+msgid "unknown"
+msgstr "Desconocido"
+
+#. module: df_hr_timesheet
+#: view:df.hr.watch.type:0
+msgid "Watch Types"
+msgstr "Tipos de relojes"
+
+#. module: df_hr_timesheet
+#: field:df.hr.watch,name:0
+msgid "Name"
+msgstr "Nombre"
+
+#. module: df_hr_timesheet
+#: field:df.hr.watch,role_id:0
+#: field:df.hr.watch.role,name:0
+msgid "Role"
+msgstr "Función"
+
+#. module: df_hr_timesheet
+#: field:df.hr.watch,company_id:0
+msgid "Company"
+msgstr "Compañía"
+
+#. module: df_hr_timesheet
+#: view:df.hr.watch:0
+#: model:ir.model,name:df_hr_timesheet.model_df_hr_watch
+msgid "Watch"
+msgstr "Reloj"
+
+#. module: df_hr_timesheet
+#: view:df.hr.watch.role:0
+msgid "Watch Roles"
+msgstr "Funciones del reloj"
+
+#. module: df_hr_timesheet
+#: view:df.hr.watch:0
+#: view:res.company:0
+#: view:df.hr.init.config:0
+#: field:res.company,watch_ids:0
+#: field:df.hr.init.config,watch_ids:0
+msgid "Watches"
+msgstr "Relojes"
+
+#. module: df_hr_timesheet
+#: view:df.hr.init.config2:0
+msgid "This will configure center cost for each departments of your company"
+msgstr "Permite configurar los centros de costo de cada departamento de la compañía"
+
+#. module: df_hr_timesheet
+#: field:df.hr.watch,location:0
+msgid "Location"
+msgstr "Ubicación"
+
+#. module: df_hr_timesheet
+#: sql_constraint:df.hr.watch:0
+msgid "The code must be unique!"
+msgstr "El código debe ser único!"
+
+#. module: df_hr_timesheet
+#: sql_constraint:df.hr.watch.role:0
+msgid "The role must be unique!"
+msgstr "La función debe ser única!"
+
+#. module: df_hr_timesheet
+#: field:df.hr.watch,code:0
+#: field:df.hr.watch.role,code:0
+msgid "Code"
+msgstr "Código"
+
+#. module: df_hr_timesheet
+#: view:df.hr.watch.role:0
+#: model:ir.model,name:df_hr_timesheet.model_df_hr_watch_role
+msgid "Watch Role"
+msgstr "Funciones"
+
+#. module: df_hr_timesheet
+#: field:res.company,watch_files_path:0
+#: field:df.hr.init.config,watch_files_path:0
+msgid "Directory path of the output watch files"
+msgstr "Directorio de ficheros de marcas del reloj"
+
+#. module: df_hr_timesheet
+#: field:res.company,use_watches_control_attendance:0
+#: field:df.hr.init.config,use_watches_control_attendance:0
+msgid "Use watches to control attendance"
+msgstr "Usa reloj"
+
+#. module: df_hr_timesheet
+#: help:res.company,watch_files_path:0
+#: help:df.hr.init.config,watch_files_path:0
+msgid "This is the path where the files read from the watches are located.The files must be of .DAT extension."
+msgstr "Directorio donde se guardan los ficheros que contienen las marcas electrónicas leídas del reloj. Los ficheros deben ser de extensión .DAT."
+
+#. module: df_hr_timesheet
+#: view:res.company:0
+#: view:df.hr.init.config:0
+msgid "Attendance Control Watches Configuration"
+msgstr "Configuración de los relojes"
+
+#. module: df_hr_timesheet
+#: constraint:res.company:0
+msgid "Value incorrect for the field: Directory path of the output watch files"
+msgstr "Valor incorrecto para el campo: Directorio de ficheros de marcas del reloj"
+
+#. module: df_hr_timesheet
+#: view:res.company:0
+#: view:df.hr.init.config:0
+msgid "Extra Hours Treatment"
+msgstr "Tratamiento de las horas"
+
+#. module: df_hr_timesheet
+#: view:res.company:0
+#: view:df.hr.init.config:0
+msgid "About extra hours"
+msgstr "Acerca de las horas extras"
+
+#. module: df_hr_timesheet
+#: field:res.company,pay_extra_hours:0
+#: field:df.hr.init.config,pay_extra_hours:0
+msgid "Pay Extra Hours"
+msgstr "Paga horas extras"
+
+#. module: df_hr_timesheet
+#: field:res.company,pay_nocturnity:0
+#: field:df.hr.init.config,pay_nocturnity:0
+msgid "Pay Nocturnity"
+msgstr "Paga nocturnidad"
+
+#. module: df_hr_timesheet
+#: field:res.company,extra_hour_before:0
+#: field:df.hr.init.config,extra_hour_before:0
+msgid "Minutes Before"
+msgstr "Minutos antes"
+
+#. module: df_hr_timesheet
+#: field:res.company,extra_hour_after:0
+#: field:df.hr.init.config,extra_hour_after:0
+msgid "Minutes After"
+msgstr "Minutos después"
+
+#. module: df_hr_timesheet
+#: field:res.company,extra_hour_max:0
+#: field:df.hr.init.config,extra_hour_max:0
+msgid "Max. Hours"
+msgstr "Horas máx."
+
+#. module: df_hr_timesheet
+#: constraint:res.company:0
+msgid "Value incorrect for the field: Extra Hours Before"
+msgstr "Valor incorrecto del campo: Minutos antes"
+
+#. module: df_hr_timesheet
+#: constraint:res.company:0
+msgid "Value incorrect for the field: Extra Hours After"
+msgstr "Valor incorrecto del campo: Minutos después"
+
+#. module: df_hr_timesheet
+#: constraint:res.company:0
+msgid "Value incorrect for the field: Extra Hours Max"
+msgstr "Valor incorrecto del campo: Horas máximas."
+
+#. module: df_hr_timesheet
+#: constraint:res.company:0
+msgid "Empty field: You must select a directory where to save the output watch files"
+msgstr "Campo vacío: Usted debe seleccionar un directorio donde guardar los ficheros de marcas del reloj"
+
+#. module: df_hr_timesheet
+#: constraint:res.company:0
+msgid "Empty field: You must set at least one watch"
+msgstr "Campo vacío: Usted debe configurar al menos un reloj"
+
+#. module: df_hr_timesheet
+#: field:resource.calendar,watch_id:0
+msgid "Watch"
+msgstr "Reloj"
+
+#. module: df_hr_timesheet
+#: view:resource.calendar:0
+msgid "Watches for attendance control"
+msgstr "Relojes para el control de asistencia"
+
+#. module: df_hr_timesheet
+#: view:resource.calendar:0
+msgid "Types of working schedules"
+msgstr "Tipos de horarios de trabajo"
+
+#. module: df_hr_timesheet
+#: view:resource.calendar:0
+msgid "Marking working schedule(In case the company has electronic watches to control attendances)."
+msgstr "Horario de trabajo de marca (En caso de que la empresa cuente con relojes electrónicos para el control de la asistencia)."
+
+#. module: df_hr_timesheet
+#: view:resource.calendar:0
+msgid "Free working schedule"
+msgstr "Horario de trabajo libre"
+
+#. module: df_hr_timesheet
+#: view:resource.calendar:0
+msgid "Marking"
+msgstr "Marcar"
+
+#. module: df_hr_timesheet
+#: view:df.hr.init.config:0
+#: view:df.hr.init.config2:0
+msgid "Departments and Cost Centers"
+msgstr "Departamentos y centros de costo"
+
+#. module: df_hr_timesheet
+#: view:resource.calendar:0
+msgid "Group By"
+msgstr "Agrupar por..."
+
+#. module: df_hr_timesheet
+#: view:resource.calendar:0
+msgid "Filter By Type"
+msgstr "Filtrado por tipo"
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_attendance_wzd.py:43
+#, python-format
+msgid "The department has not set a cost center"
+msgstr "El departamento no tiene asignado un centro de costo"
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_attendance_wzd.py:364
+#, python-format
+msgid "Shift Change"
+msgstr "Cambio de turno"
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_attendance_wzd.py:391
+#, python-format
+msgid "Incidence"
+msgstr "Incidencia"
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_attendance_wzd.py:433
+#, python-format
+msgid "Incidences"
+msgstr "Incidencias"
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_attendance_wzd.py:457
+#, python-format
+msgid "Remove Extra Hours"
+msgstr "Eliminar horas extras"
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_attendance_wzd.py:483
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_attendance_wzd.py:513
+#, python-format
+msgid "Extra Hours"
+msgstr "Horas extras"
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_attendance_wzd.py:548
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_attendance_wzd.py:577
+#, python-format
+msgid "Nocturnal Report"
+msgstr "Nocturnidad"
+
+#. module: df_hr_timesheet
+#: view:df.hr.init.config:0
+msgid "Nocturnal Report"
+msgstr "Nocturnidad"
+
+#. module: df_hr_timesheet
+#: view:df.hr.init.config:0
+msgid "Configure"
+msgstr "Configurar"
+
+#. module: df_hr_timesheet
+#: field:df.hr.init.config2,relation_ids:0
+msgid "Department/Cost Center"
+msgstr "Departamentos/Centros de costo"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.attendance:0
+msgid "Leaving without mark"
+msgstr "Salida sin marcar"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.attendance:0
+msgid "Show attendances without out mark"
+msgstr "Mostrar asistencias sin marca de salida"
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/installer.py:169
+#, python-format
+msgid "There are records without department set"
+msgstr "Existen registros sin departamento asignado"
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/installer.py:171
+#, python-format
+msgid "There are records without cost center set"
+msgstr "Existen registros sin centro de costo asignado" 
+
+#. module: df_hr_timesheet
+#: view:df.hr.init.config2:0
+msgid "Apply"
+msgstr "Aplicar"
+
+#. module: hr_timesheet
+#: model:ir.actions.act_window,name:hr_timesheet.action_define_analytic_structure
+msgid "Define your Analytic Structure"
+msgstr "Defina su estructura analítica"
+
+#. module: hr_timesheet
+#: model:account.analytic.journal,name:hr_timesheet.analytic_journal
+msgid "Timesheet Journal"
+msgstr "Registro de asistencia"
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/df_hr_watch_component.py:0
+msgid "You can not modify this function, it belongs to the application domain."
+msgstr "Usted no puede modificar esta función porque pertenece al dominio de la aplicacion."
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/df_hr_watch_component.py:0
+msgid "You can not delete this function, it belongs to the application domain."
+msgstr "Usted no puede eliminar esta función porque pertenece al dominio de la aplicacion."
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_incidence_for_all.py:0
+#, python-format
+msgid "Incidence not registered"
+msgstr "Incidencia no registrada"
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_incidence_for_all.py:0
+#, python-format
+msgid "This incidence could not be fully registered to the employees selected because they are on holidays, certificate or lisence in the period selected."
+msgstr "Esta incidencia no pudo ser registrada para el o todos los días del período seleccionado porque algunos de los eempleados seleccionados se encuentra de vacaciones, certificado o licencia de maternidad."
+
+#. module: df_hr_timesheet
+#: constraint:df.hr.resource.calendar.change:0
+msgid "There are employees who have another calendar change in the same rank of dates. The employee can not have several calendar changes in the same period of time."
+msgstr "Los empleados solo pueden tener en el mismo período de tiempo un solo cambio de horario."
+
+#. module: df_hr
+#: code:addons/df_hr_timesheet/df_hr_shift_resource_calendar_change.py:0
+msgid "There were errors on an employee attendance:\n%s"
+msgstr "Error validando el cambio de horario sobre asistencias existentes de algún empleado:\n%s"
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_incidence_for_all.py:0
+#, python-format
+msgid "The field Date is required."
+msgstr "El campo Fecha es requerido."
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_incidence_for_all.py:0
+#, python-format
+msgid "The field Start Date is required."
+msgstr "El campo Fecha de inicio es requerido."
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_incidence_for_all.py:0
+#, python-format
+msgid "The field End Date is required."
+msgstr "El campo Fecha de fin es requerido."
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.attendance.card.wzd:0
+msgid "This action will delete the extra hours. Do you want to proceed?"
+msgstr "Esta acción eliminará las horas extras. ¿Desea continuar?"
+
+#. module: df_hr_timesheet
+#: constraint:df.hr.timesheet.employee.account:0
+#: constraint:df.hr.resource.calendar.change:0
+msgid "You must set at least one employee."
+msgstr "Debe especificar al menos un empleado. La lista de empleados no puede estar vacía."
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_attendance_wzd.py:0
+#, python-format
+msgid "Mon"
+msgstr "Lun"
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_attendance_wzd.py:0
+#, python-format
+msgid "Tue"
+msgstr "Mar"
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_attendance_wzd.py:0
+#, python-format
+msgid "Wed"
+msgstr "Mié"
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_attendance_wzd.py:0
+#, python-format
+msgid "Thu"
+msgstr "Jue"
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_attendance_wzd.py:0
+#, python-format
+msgid "Fri"
+msgstr "Vie"
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_attendance_wzd.py:0
+#, python-format
+msgid "Sat"
+msgstr "Sáb"
+
+#. module: df_hr_timesheet
+#: code:addons/df_hr_timesheet/wizard/df_hr_timesheet_attendance_wzd.py:0
+#, python-format
+msgid "Sun"
+msgstr "Dom"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.incidence.wzd:0
+msgid "Register incidence to the employee"
+msgstr "Registrar incidencia al empleado"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.incidence.wzd:0
+msgid "Cancel incidence"
+msgstr "Cancelar incidencia"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.incidence.for.all:0
+msgid "Cancel incidence"
+msgstr "Cancelar acción"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.incidence.for.all:0
+msgid "Register incidence to the employees"
+msgstr "Registrar incidencia a los empleados"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.incidence.for.all:0
+msgid "Remove incidence to the employees"
+msgstr "Eliminar incidencia a los empleados"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.attendance.card.wzd:0
+msgid "Register incidence to a group of employees"
+msgstr "Registrar incidencia a un grupo de empleados"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.attendance.card.wzd:0
+msgid "Remove incidence to a group of employees"
+msgstr "Eliminar incidencia a un grupo de empleados"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.shift.change.wzd:0
+msgid "Register shift change to the employee"
+msgstr "Registrar cambio de turno al empleado"
+
+#. module: df_hr_timesheet
+#: view:df.hr.timesheet.shift.change.wzd:0
+msgid "Cancel shift change"
+msgstr "Cancelar cambio de turno"

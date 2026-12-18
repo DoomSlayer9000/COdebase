@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data noupdate="1">
+    	<function model="df.payroll.installer" name="_create_crosstab_for_reports"/>
+        
+        <!-- Conceptos para tarjeta SC 4-08-->
+        <record id="sc408_concept_salario" model="df.payroll.sc408.concept">
+            <field name="name">Salario</field>
+            <field name="rel_rule_ids" eval="[(6, 0, [ref('df_payroll_config.hr_rule_salariobasico'),ref('df_payroll_config.hr_rule_otrossalarios')])]"/>
+        </record>
+        <record id="sc408_concept_vacaciones" model="df.payroll.sc408.concept">
+            <field name="name">Vacaciones</field>
+            <field name="rel_rule_ids" eval="[(6, 0, [ref('df_payroll_config.hr_rule_disf_vacimp')])]"/>
+        </record>
+    </data>
+</openerp>

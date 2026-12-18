@@ -1,0 +1,576 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	
+		<!-- ========================= res.partner ========================= -->
+		<!-- tree -->
+		<record id="view_partner_tree_inherit" model="ir.ui.view">
+            <field name="name">res.partner.tree</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_tree" />
+            <field name="type">tree</field>
+            <field eval="8" name="priority"/>
+            <field name="arch" type="xml">
+                <tree string="Partners" position="replace" >
+	                <tree string="Customers / Suppliers" options='{"sidebar": false}'>
+	                	<field name="name"/>
+	                    <field name="phone"/>
+	                    <field name="email"/>
+	                    <field name="country"/>
+	                    <field name="user_id"/>
+	                </tree>
+                </tree>
+            </field>
+        </record>
+		
+		<!-- form -->
+		<record id="view_partner_form_inherit" model="ir.ui.view">
+			<field name="name">Partners</field>
+			<field name="model">res.partner</field>
+			<field name="inherit_id" ref="base.view_partner_form" />
+			<field name="priority">40</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form position="attributes">
+					<attribute name='string'>Customer / Supplier</attribute>
+				</form>
+				<xpath expr="//field[@name='title']" position="replace" />
+				<xpath expr="//field[@name='lang']" position="replace" />
+				<xpath expr="//notebook/page/field[@name='parent_id']" position="replace" />
+				<xpath expr="//field[@name='supplier']" position="after">
+					<field name="employee"/>
+				</xpath>
+				<xpath expr="//field[@name='name']" position="replace">
+					<group colspan="6" col="4">
+						<group colspan="2" col="2">	
+							<field name="name" options='{"regex": "^([a-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\d]+[\\-_\\ \\.]?)+$"}'/>
+							<field name="title" domain="[('domain', '=', 'partner')]" size="0" groups="base.group_extended"/>
+							<field name="parent_id" domain="[('id','!=',id)]" options='{"nocreate": true}' groups="base.group_extended"/>
+                            <field name="lang"/>
+						</group>
+						<group colspan="2" col="2">
+							<field name="short_description" options='{"regex": "^([a-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\d]+[\\-_\\ \\.]?)+$"}'/>
+							<field name="reup_code" options='{"regex": "^(\\d+[\\-|\\ |\\.]{0,1})+\\d+$"}'/>
+							<field name="nit_code" options='{"regex": "^(\\d+[\\-|\\ |\\.]{0,1})+\\d+$"}'/>
+							<field name="vat" options='{"regex": "^\\d+(.[\\d]{1,2})?$"}'/>
+						</group>
+					</group>
+				</xpath>
+				<xpath expr="//field[@name='ref']" position="attributes">
+					<attribute name="invisible">1</attribute>
+				</xpath>
+				<xpath expr="//notebook/page/field[@name='date']" position="attributes">
+					<attribute name="invisible">1</attribute>
+				</xpath>
+				<xpath expr="//notebook/page/separator[@string='General Information']" position="attributes">
+					<attribute name="invisible">1</attribute>
+				</xpath>
+				<xpath expr="//notebook/page/group/separator[@string='Categories']" position="replace"/>
+				<xpath expr="//notebook/page/group/field[@name='category_id']" position="replace"/>
+				<xpath expr="//notebook/page[@string='General']" position="after">
+					<page string="Categories" groups="base.group_extended">
+						<field colspan="4" name="category_id" nolabel="1" domain="[('code','!=','BNK')]"/>
+					</page>
+				</xpath>
+				<xpath expr="//notebook/page[@string='General']" position="replace">
+					<page string="Contacts" >
+						<field name="address" colspan="4" nolabel="1">
+							<tree>
+								<field name="first_name"/>
+								<field name="last_name"/>
+								<field name="phone"/>
+								<field name="mobile" />
+								<field name="email" />
+							</tree>
+							<form string="Contact">
+								<group col="8">
+									<group colspan="8" col="4">
+										<group colspan="2" col="2">	
+											<field name="first_name" options='{"regex": "^[a-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\-_\\ \\.]+$"}' required="True" />
+											<field name="last_name" options='{"regex": "^[a-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\-_\\ \\.]+$"}' required="True" />
+											<field domain="[('domain', '=', 'contact')]" name="title" />
+											<field name="function" options='{"regex": "^[a-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\-_\\ \\.]+$"}' />
+										</group>
+										<group colspan="2" col="2">	
+											<field name="active" />
+											<field name="company_id" groups="base.group_multi_company,base.group_extended" widget="selection" />
+										</group>
+									</group>
+									<group colspan="6" col="6">
+										<separator string="Postal Address" colspan="6" />
+										<newline />
+										<group colspan="3" col="2">
+											<field name="type" string="Type" />
+											<field name="street" on_change="onchange_street(street)" options='{"regex": "^[\\da-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\-_\\ \\.]+$"}' />
+											<field name="number" attrs="{'readonly':[('street','=', False)]}" options='{"regex": "^[1-9][0-9]*$"}' />
+											<field name="street2" attrs="{'readonly':[('street','=', False)]}" on_change="onchange_street2(street2)" options='{"regex": "^[\\da-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\-_\\ \\.]+$"}' />
+											<field name="street3" attrs="{'readonly':['|',('street','=', False),('street2','=', False)]}" options='{"regex": "^[\\da-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\-_\\ \\.]+$"}' />
+										</group>
+										<group colspan="3" col="2">
+											<field name="city" options='{"regex": "^[a-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\-_\\ \\.]+$"}' />
+											<field name="country_id" on_change="on_change_country(country_id,state_id,municipality_id)" required="1"/>
+											<field name="state_id"
+												   attrs="{'readonly':[('country_id','=', False)]}" 
+												   on_change="on_change_state(country_id,state_id,municipality_id)"
+												   domain="[('country_id','=',country_id)]" />
+											<field name="municipality_id"  
+												   attrs="{'readonly':['|',('country_id','=', False),('state_id','=', False)]}" 
+												   on_change="on_change_municipality(country_id,state_id,municipality_id)" 
+												   domain="[('state_id','=',state_id)]" />
+											<field name="zip" options='{"regex": "^([1-9]{2}|[0-9][1-9]|[1-9][0-9])[0-9]{3}$"}'/>
+										</group>
+									</group>
+									<group colspan="2" col="2">
+										<separator string="Communication" colspan="2"/>
+											<field name="phone" options='{"regex": "^\\+?(\\d+[\\-|\\ ]{0,1})+\\d+$"}'  on_change="onchange_phone(phone)"/>
+											<field name="phone2" options='{"regex": "^\\+?(\\d+[\\-|\\ ]{0,1})+\\d+$"}' attrs="{'readonly':[('phone','=', False)]}" on_change="onchange_phone2(phone2)"/>
+											<field name="phone3" options='{"regex": "^\\+?(\\d+[\\-|\\ ]{0,1})+\\d+$"}' attrs="{'readonly':['|',('phone','=', False),('phone2','=', False)]}"/>
+											<field name="mobile" options='{"regex": "^\\+?(\\d+[\\-|\\ ]{0,1})+\\d+$"}' on_change="onchange_mobile(mobile)"/>
+											<field name="mobile2" options='{"regex": "^\\+?(\\d+[\\-|\\ ]{0,1})+\\d+$"}' attrs="{'readonly':[('mobile','=', False)]}"/>
+											<field name="fax" options='{"regex": "^\\+?(\\d+[\\-|\\ ]{0,1})+\\d+$"}'/>
+											<field name="email" widget="email" />
+									</group>
+								</group>
+							</form>
+						</field>
+					</page>
+				</xpath>
+			</field>
+		</record>
+        
+        <record id="view_partner_property_form_inherit" model="ir.ui.view">
+            <field name="name">df.res.partner.purchase.property.form.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="type">form</field>
+            <field name="priority">38</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+            	<page string="Sales &amp; Purchases" position="inside">
+                    <group colspan="2" col="2" name="Purchase_Properties" groups="base.group_extended">
+                        <separator string="Purchase Properties" colspan="2"/>
+                        <field name="property_product_pricelist_purchase"/>
+                    </group>
+                </page>
+            </field>
+        </record>
+
+		
+		<!-- ========================= res.partner.category ========================= -->
+		<!-- Search -->
+		<record id="df_partner_category_search" model="ir.ui.view">
+			<field name="name">Partner Category</field>
+			<field name="model">res.partner.category</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Partner Category search">
+					<group>
+						<field name="name" />
+						<field name="code" />
+						<field name="parent_id" />
+					</group>
+					<newline />
+					<group expand="1" string="Group By...">
+						<filter string="Parent" context="{'group_by':'parent_id'}"/>
+					</group>
+				</search>
+			</field>
+		</record>
+		
+		<!-- Tree -->
+		<record id="view_partner_category_list_inherit" model="ir.ui.view">
+            <field name="name">Partner Categories</field>
+            <field name="model">res.partner.category</field>
+            <field name="inherit_id" ref="base.view_partner_category_list" />
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <field name="complete_name" position="after">
+                    <field name="code" select="1"/>
+                </field>
+            </field>
+        </record>
+		<!-- form -->
+		<record id="view_partner_category_form_inherit" model="ir.ui.view">
+			<field name="name">Partner Category</field>
+			<field name="model">res.partner.category</field>
+			<field name="type">form</field>
+			<field eval="8" name="priority" />
+			<field name="inherit_id" ref="base.view_partner_category_form" />
+			<field name="arch" type="xml">
+				<form string="Partner Category" position="replace">
+					<form string="Partner Category">
+	                    <field name="name" options='{"regex": "^[a-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\-_\\ \\.]+$"}' required="True"/>
+	                    <field name="code" />
+	                    <field name="parent_id" options='{"nocreate": true}' domain="[('code','!=','BNK')]"/>
+	                    <field name="active" groups="base.group_extended"/>
+	                    <separator colspan="4" string="Partners"/>
+	                    <field colspan="4" name="partner_ids" nolabel="1" >
+		                    <tree options='{"deletable": false, "addable": false, "sidebar": false}'>
+			                	<field name="name"/>
+			                    <field name="phone"/>
+			                    <field name="email"/>
+			                    <field name="country"/>
+			                    <field name="user_id"/>
+			                </tree>
+	                    </field>
+                    </form>
+                </form>
+			</field>
+		</record>
+			
+		<!-- ========================= res.partner.address ========================= -->
+		<!-- Tree -->
+		<record id="view_partner_address_tree_inherit" model="ir.ui.view">
+			<field name="name">Partner Address</field>
+			<field name="model">res.partner.address</field>
+			<field name="inherit_id" ref="base.view_partner_address_tree" />
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<xpath expr="//tree[@string='Partner Addresses']" position="replace">
+					 <tree string="Partner Addresses">
+						<field name="partner_id" />
+						<field name="name"/>
+						<field name="phone"/>
+						<field name="phone2" />
+						<field name="phone3" />
+						<field name="mobile" />
+						<field name="mobile2" />
+						<field name="email" />
+	                    <field name="country_id"/>
+	                    <field name="type"/>
+					</tree>
+				</xpath>
+			</field>
+		</record>
+
+		<!-- form -->
+		<record id="view_partner_address_form1_inherit" model="ir.ui.view">
+			<field name="name">Partner Address</field>
+			<field name="model">res.partner.address</field>
+			<field name="type">form</field>
+			<field eval="8" name="priority" />
+			<field name="inherit_id" ref="base.view_partner_address_form1" />
+			<field name="arch" type="xml">
+				<xpath expr="//form[@string='Address']" position="replace">
+					<form string="Contact">
+						<group col="8">
+							<group colspan="8" col="4">
+								<group colspan="2" col="2">	
+									<field name="first_name" options='{"regex": "^[a-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\-_\\ \\.]+$"}' required="True" />
+									<field name="last_name" options='{"regex": "^[a-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\-_\\ \\.]+$"}' required="True" />
+									<field domain="[('domain', '=', 'contact')]" name="title" />
+									<field name="function" options='{"regex": "^[a-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\-_\\ \\.]+$"}' />
+								</group>
+								<group colspan="2" col="2">	
+									<field name="active" />
+									<field name="partner_id" readonly="context.get('partner_id',False)"/>
+									<field name="company_id" groups="base.group_multi_company,base.group_extended" widget="selection" />
+								</group>
+							</group>
+							<group colspan="6" col="6">
+								<separator string="Postal Address" colspan="6" />
+								<newline />
+								<group colspan="3" col="2">
+									<field name="type" string="Type" />
+									<field name="street" on_change="onchange_street(street)" options='{"regex": "^[\\da-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\-_\\ \\.]+$"}' />
+									<field name="number" attrs="{'readonly':[('street','=', False)]}" options='{"regex": "^[1-9][0-9]*$"}' />
+									<field name="street2" attrs="{'readonly':[('street','=', False)]}" on_change="onchange_street2(street2)" options='{"regex": "^[\\da-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\-_\\ \\.]+$"}' />
+									<field name="street3" attrs="{'readonly':['|',('street','=', False),('street2','=', False)]}" options='{"regex": "^[\\da-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\-_\\ \\.]+$"}' />
+								</group>
+								<group colspan="3" col="2">
+									<field name="city" options='{"regex": "^[a-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\-_\\ \\.]+$"}' />
+									<field name="country_id" on_change="on_change_country(country_id,state_id,municipality_id)" required="1"/>
+									<field name="state_id"
+										   attrs="{'readonly':[('country_id','=', False)]}" 
+										   on_change="on_change_state(country_id,state_id,municipality_id)"
+										   domain="[('country_id','=',country_id)]" />
+									<field name="municipality_id"  
+										   attrs="{'readonly':['|',('country_id','=', False),('state_id','=', False)]}" 
+										   on_change="on_change_municipality(country_id,state_id,municipality_id)" 
+										   domain="[('state_id','=',state_id)]" />
+									<field name="zip" options='{"regex": "^([1-9]{2}|[0-9][1-9]|[1-9][0-9])[0-9]{3}$"}'/>
+								</group>
+							</group>
+							<group colspan="2" col="2">
+								<separator string="Communication" colspan="2"/>
+									<field name="phone" options='{"regex": "^\\+?(\\d+[\\-|\\ ]{0,1})+\\d+$"}'  on_change="onchange_phone(phone)"/>
+									<field name="phone2" options='{"regex": "^\\+?(\\d+[\\-|\\ ]{0,1})+\\d+$"}' attrs="{'readonly':[('phone','=', False)]}" on_change="onchange_phone2(phone2)"/>
+									<field name="phone3" options='{"regex": "^\\+?(\\d+[\\-|\\ ]{0,1})+\\d+$"}' attrs="{'readonly':['|',('phone','=', False),('phone2','=', False)]}"/>
+									<field name="mobile" options='{"regex": "^\\+?(\\d+[\\-|\\ ]{0,1})+\\d+$"}' on_change="onchange_mobile(mobile)"/>
+									<field name="mobile2" options='{"regex": "^\\+?(\\d+[\\-|\\ ]{0,1})+\\d+$"}' attrs="{'readonly':[('mobile','=', False)]}"/>
+									<field name="fax" options='{"regex": "^\\+?(\\d+[\\-|\\ ]{0,1})+\\d+$"}'/>
+									<field name="email" widget="email" />
+							</group>
+						</group>
+					</form>
+				</xpath>
+			</field>
+		</record>
+
+		
+		<!-- ========================= Country-State-Municipality ========================= -->
+
+		<record id="df_country_form" model="ir.ui.view">
+            <field name="name">Country</field>
+            <field name="model">res.country</field>
+            <field name="inherit_id" ref="base.view_country_form"/>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <field name="code" position="replace">
+			    	<field name="code" options='{"regex": "^[a-zA-ZñáéíóúüÑÁÉÍÓÚÜ]{2}$"}' select="1"/>			    	
+        		</field> 
+        		<field name="name" position="replace">
+			    	<field name="name" options='{"regex": "^[a-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\ ]+$"}' select="1"/>			    	
+        		</field> 
+            </field>
+        </record>		
+        <record id="df_view_country_tree" model="ir.ui.view">
+            <field name="name">Countries</field>
+            <field name="model">res.country</field>
+            <field name="type">tree</field>
+            <field name="inherit_id" ref="base.view_country_tree"/>
+            <field name="arch" type="xml">
+                <tree string="Country" position="attributes">
+					<attribute name='string'>Countries</attribute>
+				</tree>
+            </field>
+        </record>
+        <record id="action_country" model="ir.actions.act_window">
+         	<field name="name"> </field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">res.country</field>
+            <field name="view_type">form</field>
+            <field name="view_id" ref="df_view_country_tree"/>
+            <field name="help">Display and manage the list of all countries that can be assigned to your partner records. You can create or delete countries to make sure the ones you are working on will be maintained.</field>
+        </record>
+        
+
+		<record id="df_state_search" model="ir.ui.view">
+			<field name="name">States</field>
+			<field name="model">res.country.state</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="States">
+					<group>
+						<field name="name" />
+						<field name="code" />
+						<field name="country_id" />
+					</group>
+					<newline />
+					<group expand="0" string="Group By...">
+						<filter string="Country" context="{'group_by':'country_id'}"
+							help="Filter state according to the country context" />
+					</group>
+				</search>
+			</field>
+		</record>
+		
+		<record id="df_view_country_state_tree" model="ir.ui.view">
+            <field name="name">States</field>
+            <field name="model">res.country.state</field>
+            <field name="type">tree</field>
+            <field name="inherit_id" ref="base.view_country_state_tree"/>
+            <field name="arch" type="xml">
+                <tree string="State" position="attributes">
+					<attribute name='string'>States</attribute>
+				</tree>
+            </field>
+        </record>
+		<record id="df_country_state_form" model="ir.ui.view">
+            <field name="name">State</field>
+            <field name="model">res.country.state</field>
+            <field name="inherit_id" ref="base.view_country_state_form"/>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+            	<field name="name" position="replace">
+			    	<field name="name" options='{"regex": "^[a-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\_\\ ]+$"}' />
+        		</field>
+                <field name="code" position="replace">
+			    	<field name="code" options='{"regex": "^[a-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\d]+$"}' />
+        		</field> 
+            </field>
+        </record>		
+        <record id="action_country_state" model="ir.actions.act_window">
+        	<field name="name"> </field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">res.country.state</field>
+            <field name="view_type">form</field>
+            <field name="view_id" ref="df_view_country_state_tree"/>
+            <field name="help">If you are working on the American market, you can manage the different federal states you are working on from here. Each state is attached to one country.</field>
+        </record>
+        
+        
+        
+		<!--search -->
+		<record id="df_municipality_search" model="ir.ui.view">
+			<field name="name">Municipality</field>
+			<field name="model">df.municipality</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Municipality search">
+					<group>
+						<field name="name" />
+						<field name="code" />
+						<field name="state_id" />
+						<field name="country_id" />
+					</group>
+					<newline />
+					<group expand="0" string="Group By...">
+						<filter string="State" context="{'group_by':'state_id'}"
+							help="Filter municipality according to the state context" />
+					</group>
+				</search>
+			</field>
+		</record>
+		<!--tree -->
+		<record id="view_state_municipality_tree" model="ir.ui.view">
+			<field name="name">Municipality</field>
+			<field name="model">df.municipality</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Municipalities">
+					<field name="name" />
+					<field name="code" />
+					<field name="state_id" />
+					<field name="country_id" />
+				</tree>
+			</field>
+		</record>
+		<!--form -->
+		<record id="view_state_municipality_form" model="ir.ui.view">
+			<field name="name">Municipality</field>
+			<field name="model">df.municipality</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Municipality">
+					<field name="state_id" select="1" />
+					<field name="name" select="1" options='{"regex": "^[a-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\d\\_\\ ]+$"}'/>
+					<field name="code" select="1" options='{"regex": "^[a-zA-ZñáéíóúüÑÁÉÍÓÚÜ0-9]+$"}'/>
+				</form>
+			</field>
+		</record>		
+		<!--action -->
+		<record id="action_state_municipality" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.municipality</field>
+			<field name="view_type">form</field>
+			<field name="view_id" ref="view_state_municipality_tree" />
+		</record>
+		
+		
+		 <!--
+          =======================
+          Partner / Contact Titles
+          =======================
+        -->
+        
+        <!--  Partner  -->
+        
+        <record id="df_view_partner_title_search_partner" model="ir.ui.view">
+            <field name="name">Partner Titles</field>
+            <field name="model">res.partner.title</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Partner Titles">
+                   <field name="name" select="1"/>
+                   <field name="shortcut" select="1"/>
+                </search>
+            </field>
+        </record>
+        
+        <record id="df_view_partner_title_form_partner" model="ir.ui.view">
+            <field name="name">Partner Title</field>
+            <field name="model">res.partner.title</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="base.view_partner_title_form" />
+            <field name="arch" type="xml">
+            	<xpath expr="//form" position="attributes">
+					<attribute name="string">Partner Title</attribute>
+				</xpath>
+				<field name="domain" position="replace">
+					<field name="domain" readonly="1"/>
+				</field>
+            </field>
+        </record>
+        
+        <!--  Contact  -->
+        
+        <record id="df_view_partner_title_search" model="ir.ui.view">
+            <field name="name">Contact Titles</field>
+            <field name="model">res.partner.title</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Contact Titles">
+                   <field name="name" select="1"/>
+                   <field name="shortcut" select="1"/>
+                </search>
+            </field>
+        </record>
+        
+        <record id="df_view_partner_title_tree" model="ir.ui.view">
+            <field name="name">res.partner.title.tree</field>
+            <field name="model">res.partner.title</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Contact Titles">
+                    <field name="name" />
+                    <field name="shortcut" />
+                </tree>
+            </field>
+        </record>             
+        
+        <record id="df_view_partner_title_form" model="ir.ui.view">
+            <field name="name">res.partner.title.form</field>
+            <field name="model">res.partner.title</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <tree string="Contact Title">
+                    <field name="name" />
+                    <field name="shortcut" />
+                    <field name="domain" readonly="1"/>
+                </tree>
+            </field>
+        </record> 
+        
+        <record id="df_action_partner_title_partner" model="ir.actions.act_window">
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">res.partner.title</field>
+            <field name="view_type">form</field>
+            <field name="domain">[('domain','=','partner')]</field>
+            <field name="context">{'default_domain': 'partner'}</field>
+            <field name="view_id" ref="base.view_partner_title_tree"/>
+            <field name="search_view_id" ref="df_view_partner_title_search_partner"/> 
+            <field name="help">Manage the partner titles you want to have available in your system. The partner titles is the legal status of the company: Private Limited, SA, etc.</field>
+        </record>
+        
+        <menuitem action="df_action_partner_title_partner" id="base.menu_partner_title_partner" name="Partner Titles" parent="base.menu_config_address_book" sequence="2"/>
+
+        <record id="df_action_partner_title_contact" model="ir.actions.act_window">
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">res.partner.title</field>
+            <field name="view_type">form</field>
+            <field name="domain">[('domain','=','contact')]</field>
+            <field name="context">{'default_domain': 'contact'}</field>
+            <field name="view_id" ref="df_view_partner_title_tree"/>
+            <field name="search_view_id" ref="df_view_partner_title_search"/> 
+            <field name="help">Manage the contact titles you want to have available in your system and the way you want to print them in letters and other documents. Some example: Mr., Mrs. </field>
+        </record>
+        
+        <record id="open_view_product_tree1" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+           <field name="view_id" ref="df_view_partner_title_tree"/>
+            <field name="act_window_id" ref="df_action_partner_title_contact"/>
+        </record>
+        
+        <record id="open_view_product_form1" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="df_view_partner_title_form"/>
+            <field name="act_window_id" ref="df_action_partner_title_contact"/>
+        </record> 
+
+        <menuitem action="df_action_partner_title_contact" id="base.menu_partner_title_contact" name="Contact Titles" parent="base.menu_config_address_book" sequence="3"/>
+		
+		
+	</data>
+</openerp>

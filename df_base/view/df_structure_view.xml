@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<!-- ========================= Structure Company inherit ========================= -->
+		<!-- Search -->
+		<record id="df_search_company_filter" model="ir.ui.view">
+			<field name="name">Companies</field>
+			<field name="model">res.company</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Companies">
+					<group>
+						<field name="name" string="Name" />
+						<field name="code" />
+					</group>
+				</search>
+			</field>
+		</record>
+
+		<!-- Form -->
+		<record id="df_view_company_form" model="ir.ui.view">
+			<field name="name">Company</field>
+			<field name="model">res.company</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="base.view_company_form" />
+			<field name="arch" type="xml">
+				<form string="Company" position="replace">
+					<form string="Company">
+						<notebook colspan="4">
+							<page string="General">
+								<separator string="Informations" colspan="4" />
+								<group colspan="4" col="8">
+									<group colspan="6" col="4">
+										<group colspan="2" col="2">
+											<field name="name" options='{"regex": "^[a-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\-_\\ \\.\\d]+$"}'/>
+											<field name="partner_id" readonly="1" required="0"
+												groups="base.group_extended" />
+											<field name="descendants" invisible="1"/>
+											<field name="parent_id" domain="[('id','!=',id),('id','not in',descendants)]" options='{"nocreate": false}'
+												groups="base.group_multi_company,base.group_extended" />
+											<field name="category" />
+											<field name="currency_id" />
+										</group>
+										<group colspan="2" col="2">
+											<field name="code" options='{"regex": "^(\\d){4,4}$"}'/>
+											<field name="reup_code" options='{"regex": "^(\\d+[\\-|\\ |\\.]{0,1})+\\d+$"}'/>
+											<field name="nae" options='{"regex": "^[A-R]{1,1}(\\d){4,4}$"}'/>
+											<field name="nit_code" options='{"regex": "^(\\d+[\\-|\\ |\\.]{0,1})+\\d+$"}'/>
+											<field name="company_registry" options='{"regex": "^[a-zA-Z0-9]+$"}'/>
+											<field name="vat" options='{"regex": "^\\d+(.[\\d]{1,2})?$"}'/>
+										</group>
+									</group>
+									<group colspan="2" col="1">
+										<field name="logo" widget="image" nolabel="1" />
+									</group>
+									<newline />
+									<group colspan="8">
+										<separator colspan="8" string="Bank Accounts"/>
+										<field name="bank_ids" nolabel="1" colspan="8" context="{'companies':True}">
+											<tree options='{"deletable": false, "addable": null}'>
+												<field name="acc_number"/>
+												<field name="denomination" />
+											   	<field name="bank"/>
+											   	<field name="holder" />
+											   	<field name="current_balance_bank" />
+											</tree>
+										</field>
+									</group>
+								</group>
+
+							</page>
+							<page string="Address">
+								<group colspan="2" col="2">
+									<separator string="Postal Address" colspan="4" col="4" />
+									<field name="street" on_change="onchange_street(street)" options='{"regex": "^[\\da-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\-_\\ \\.]+$"}' />
+									<field name="number" attrs="{'readonly':[('street','=', False)]}" options='{"regex": "^[1-9][0-9]*$"}' />
+									<field name="street2" attrs="{'readonly':[('street','=', False)]}" on_change="onchange_street2(street2)" options='{"regex": "^[\\da-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\-_\\ \\.]+$"}' />
+									<field name="street3" attrs="{'readonly':['|',('street','=', False),('street2','=', False)]}" options='{"regex": "^[\\da-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\-_\\ \\.]+$"}' />
+									<field name="city" options='{"regex": "^[a-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\-_\\ \\.]+$"}' />
+									<field name="country_id" on_change="on_change_country(country_id,state_id,municipality_id)" required="1"/>
+									<field name="state_id"
+										   attrs="{'readonly':[('country_id','=', False)]}" 
+										   on_change="on_change_state(country_id,state_id,municipality_id)"
+										   domain="[('country_id','=',country_id)]" />
+									<field name="municipality_id"  
+										   attrs="{'readonly':['|',('country_id','=', False),('state_id','=', False)]}" 
+										   on_change="on_change_municipality(country_id,state_id,municipality_id)" 
+										   domain="[('state_id','=',state_id)]" />
+									<field name="zip" options='{"regex": "^([1-9]{2}|[0-9][1-9]|[1-9][0-9])[0-9]{3}$"}'/>
+								</group>
+								<group colspan="2" col="2">
+									<separator string="Communication" colspan="4" col="4" />
+									<field name="phone" options='{"regex": "^\\+?(\\d+[\\-\\ ]{0,1})+\\d+$"}' 
+										on_change="on_change_header(phone, phone2, phone3, email, fax, website)" />
+									<field name="phone2" options='{"regex": "^\\+?(\\d+[\\-\\ ]{0,1})+\\d+$"}' attrs="{'readonly':[('phone','=', False)]}"
+										on_change="on_change_header(phone, phone2, phone3,  email, fax, website)" />
+									<field name="phone3" options='{"regex": "^\\+?(\\d+[\\-\\ ]{0,1})+\\d+$"}'
+										on_change="on_change_header(phone, phone2, phone3,  email, fax, website)" attrs="{'readonly':['|',('phone','=', False),('phone2','=', False)]}"/>
+									<field name="fax" options='{"regex": "^\\+?(\\d+[\\-\\ ]{0,1})+\\d+$"}'
+										on_change="on_change_header(phone, phone2, phone3,  email, fax, website)" />
+									<field name="website" options='{"regex": "^(https?:\/\/)?(([\\da-z-_]+)\\.)+[a-z]+\/?$"}' 
+										on_change="on_change_header(phone, phone2, phone3,  email, fax, website)" />
+									<field name="email"  widget="email" 
+										on_change="on_change_header(phone, phone2, phone3,  email, fax, website)" />
+									
+								</group>
+							</page>
+							<page string="Configuration" invisible='1'>
+							</page>
+							<page string="Design" groups="base.group_extended">
+								<notebook>
+									<page string="Header/Footer" groups="base.group_extended">
+										<group colspan="2" col="4">
+											<field name="paper_format" on_change="onchange_paper_format(paper_format)" />
+										</group>
+										<field colspan="4" name="rml_header" nolabel="1" />
+									</page>
+									<page string="Internal Header/Footer" groups="base.group_extended">
+										<separator string="Portrait" colspan="2" />
+										<separator string="Landscape" colspan="2" />
+										<field colspan="2" name="rml_header2" nolabel="1" />
+										<field colspan="2" name="rml_header3" nolabel="1" />
+									</page>
+								</notebook>
+							</page>
+						</notebook>
+					</form>
+				</form>
+			</field>
+		</record>
+
+		<!-- Tree -->
+		<record id="view_company_tree_inherit" model="ir.ui.view">
+			<field name="name">Companies</field>
+			<field name="model">res.company</field>
+			<field name="type">tree</field>
+			<field name="field_parent">child_ids</field>
+			<field name="inherit_id" ref="base.view_company_tree" />
+			<field name="arch" type="xml">
+				<tree string="Companies" position="replace">
+					<tree string="Companies" >
+						<field name="name" />
+						<field name="code" />
+						<field name="category" />
+						<field name="partner_id" />
+					</tree>
+				</tree>
+			</field>
+		</record>
+		
+		<record id="action_res_company_form" model="ir.actions.act_window">
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">res.company</field>
+            <field name="view_type">form</field>
+            <field name="view_id" eval="view_company_tree_inherit" />
+            <field name="help">Create and manage the companies that will be managed by OpenERP from here. Shops or subsidiaries can be created and maintained from here.</field>
+        </record>
+		
+		<!-- ========================= Company Category ========================= -->
+		<!-- Search -->
+		<record id="df_search_company_category_filter" model="ir.ui.view">
+			<field name="name">Company Categories</field>
+			<field name="model">df.company.category</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Company Categories">
+					<group>
+						<field name="name" />
+						<field name="code" />
+					</group>
+				</search>
+			</field>
+		</record>
+		
+		<!-- Form -->
+		<record id="df_view_company_category_form" model="ir.ui.view">
+			<field name="name">Company Category</field>
+			<field name="model">df.company.category</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Company Category" >
+					<field name="name" options='{"regex": "^[a-zA-ZñáéíóúüÑÁÉÍÓÚÜ\\-_\\ \\.]+$"}'/>
+					<field name="code" options='{"regex": "^[A-Z]+$"}'/>
+				</form>
+			</field>
+		</record>
+		
+		<!-- Tree -->
+		<record id="view_company_category_tree" model="ir.ui.view">
+			<field name="name">Company Categories</field>
+			<field name="model">df.company.category</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Company Categories" >
+					<field name="name" />
+					<field name="code" />
+				</tree>
+			</field>
+		</record>
+		
+		<!-- Actions -->
+		<record id="normal_action_df_company_category" model="ir.actions.act_window">
+			<field name="res_model">df.company.category</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" eval="view_company_category_tree" />
+		</record>
+	</data>
+</openerp>

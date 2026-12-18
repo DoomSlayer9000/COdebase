@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+    <data>
+        <!-- Cash Count Tree -->
+        <record id="df_other_value_tree_view" model="ir.ui.view">
+            <field name="name">cash.count.tree</field>
+            <field name="model">df.cash.count</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Cash Counts">
+                    <field name="number_string" />
+                    <field name="cash_count_date"/>
+                    <field name="cash_count_type" />
+                    <field name="state_count" />
+                    <field name="auditor" />
+                    <field name="state" />
+                </tree>
+            </field>
+        </record>
+        <!-- End Cash Count Tree -->
+        
+        <record id="df_cash_count_form_view" model="ir.ui.view">
+            <field name="name">cash.count.form</field>
+            <field name="model">df.cash.count</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+             <form string="Cash Count">
+                <field name="number_string"/>
+                <field name="cash_count_date"/>
+                <field name="fund_type_id" on_change="onchange_fund_type(fund_type_id)" domain="['&amp;','&amp;',('currency_coins_dtls_ids','!=', False),('currency_bills_dtls_ids','!=', False),'|',('fund_state','=','constituted'),('fund_state','=','closed')]"/>
+                <field name="approved_amount" />
+                <field name="current_balance" />
+                <field name="cash_count_type" />
+                <field name="close_count" />
+                <field name="cashier" widget="selection"/>
+                <field name="auditor" />                                
+                <notebook colspan="4">
+                <page string="CashBox">
+                   <group col="2" colspan="2">
+                    <separator string="Bills's Denominations" colspan="2" />
+                     <field name="bills_dtls_ids" nolabel="1"  colspan="2">
+                         <tree editable="bottom" options='{"deletable": false, "addable": null}'>
+                            <field name="currency_id" invisible="1"/> 
+                            <field name="cash_type" invisible="1"/>
+                            <field name="denomination" nolabel="1"/>
+                            <field name="amount" nolabel="1" on_change="onchange_subtotal(denomination,amount)"/>
+                            <field name="subtotal" nolabel="1" sum="Total"/>
+                         </tree>
+                     </field>
+                     </group>
+                     <group col="2" colspan="2">
+                     <separator string="Coins's Denominations" colspan="2" />
+	                     <field name="coins_dtls_ids" nolabel="1" colspan="2">
+	                         <tree editable="bottom" options='{"deletable": false, "addable": null}'>
+	                            <field name="currency_id" invisible="1"/>
+	                            <field name="cash_type" invisible="1"/>
+	                            <field name="denomination" nolabel="1" />
+	                            <field name="amount" nolabel="1" on_change="onchange_subtotal(denomination,amount)"/>
+	                            <field name="subtotal" nolabel="1" sum="Total"/>
+	                         </tree>
+	                     </field> 
+                     </group>
+                 </page>
+               	 <page string="Documents Value in Box">
+               	  <field name="documents_value_dtls_ids" nolabel="1" colspan="2" readonly="True"  options='{"rosend": "1"}'>
+                         <tree>
+                            <field name="document_value_id" nolabel="1" />
+                            <field name="amount_dv" nolabel="1" sum="Total"/>
+                         </tree>
+                   </field>			
+               	 </page>
+                 <page string="Others Value in Box">
+                   <field name="others_value_dtls_ids" nolabel="1" colspan="2">
+                         <tree editable="bottom">
+                            <field name="other_value_id" nolabel="1" />
+                            <field name="amount_ov" nolabel="1" sum="Total"/>
+                         </tree>
+                   </field>
+                 </page>
+              </notebook>
+              <separator colspan="4"/>
+              <group col="6" colspan="4">
+                        <group col="2" colspan="2">
+                            <field name="total_amount_bills" />
+                            <field name="total_amount_coins" />
+                            <field name="total_cash_box" />
+                        </group>
+                        <group col="2" colspan="2">  
+                        	<field name="total_document_value" />
+                        	<field name="total_fund_count" />
+                        	<field name="difference" />
+                        </group>
+                        <group col="2" colspan="2">   
+                        	<field name="total_other_value" />
+                        	<field name="total_box_values" />
+                        	<field name="state_count" />
+                        </group>
+               </group> 
+               <group col="6" colspan="4">  
+               		<field name="state" widget="statusbar"/>
+               		<button name="Calculate" type="object" icon="terp-stock_format-scientific" string = "Calculate"/>
+               	    <button string="Confirm" name="Change_To_Confirmed" states="draft" type="object" icon="gtk-apply"/>
+               </group>
+          </form>  
+         </field> 
+         </record>
+
+        <record id="df_action_cash_count_form" model="ir.actions.act_window">
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.cash.count</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem id="df_cash_count_item_menu" 
+            name="Cash Counts"
+            parent="df_cash_group_menu" 
+            action="df_action_cash_count_form" 
+            sequence="10" />
+    </data>
+
+</openerp>

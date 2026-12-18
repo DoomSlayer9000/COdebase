@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<openerp>
+    <data>
+    	<!-- Finance Document Category Search -->
+		<record id="df_finance_document_category_search_view" model="ir.ui.view">
+			<field name="name">finance.document.category.search</field>
+			<field name="model">df.finance.document.category</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Search: Finance document Categories">
+					<group>
+						<field name="name"/>
+	                    <field name="type_id" widget="selection"/>
+	                    <field name="nature"/>
+					</group>
+				</search>
+			</field>
+		</record>
+		<!-- End Finance Document Category Search -->
+		
+    	<!-- Finance Document Category Form View -->
+        <record model="ir.ui.view" id="df_finance_document_category_form_view">
+            <field name="name">df.finance.document.category.form</field>
+            <field name="model">df.finance.document.category</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Financial document category">
+                	<field name="name"/>
+                    <field name="acronym"/>
+                    <field name="used"/>
+                    <field name="bank_doc"/>
+                    <field name="bank_doc_nature"/>
+                    <field name="type_id" invisible="context.get('action_invisible',False)" attrs="{'readonly':[('used','=',True)]}" on_change="onchange_indicator_search(type_id, nature, context)" options='{"nocreate": true}' context="{'bank':context.get('bank',' ')}"/>
+                    <field name="nature" invisible="context.get('action_invisible',False)" attrs="{'readonly':['|', ('used','=',True), ('bank_doc_nature','=',True)]}" on_change="onchange_indicator_search(type_id, nature, context)" options='{"rosend": "1"}'/> 
+                    <field name="indicator_id" on_change="onchange_indicator(indicator_id,type_id, nature,context)" attrs="{'required':[('bank_doc','=',True)], 'readonly':['|',('nature','=',False),('type_id','=',False)]}"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                </form>
+            </field>
+        </record>
+        <!-- End Finance Document Category Form View -->
+
+        <!-- Finance Document Category Tree View -->
+        <record model="ir.ui.view" id="df_finance_document_category_tree_view">
+            <field name="name">df.finance.document.category.tree</field>
+            <field name="model">df.finance.document.category</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Financial document categories">
+                    <field name="name"/>
+                    <field name="acronym"/>
+                    <field name="type_id"  />
+                    <field name="nature" />
+                    <field name="company_id" groups="base.group_multi_company"/>
+                </tree>
+            </field>
+        </record>
+        <!-- End Finance Document Category Tree View -->
+
+        <!-- Finance Document Category Action -->
+	    <record model="ir.actions.act_window" id="df_action_finance_document_category_tree">
+			<field name="type">ir.actions.act_window</field>
+        	<field name="res_model">df.finance.document.category</field>
+	        <field name="view_type">form</field>
+			<field name="view_id" ref="df_finance_document_category_tree_view"/>
+    	    <field name="view_mode">tree,form</field>
+	    </record>
+	    <!-- End Finance Document Category Action -->
+
+		<!-- Finance Document Category Menu -->
+	    <menuitem name="Financial document categories" 
+	    			parent="df_general_configuration_group_menu" 
+	    			id="df_finance_document_category_item_menu" 
+	    			action="df_action_finance_document_category_tree" 
+	    			sequence="1"/>
+	    <!-- End Finance Document Category Menu -->
+    </data>
+</openerp>

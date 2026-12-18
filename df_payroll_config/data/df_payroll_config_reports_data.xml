@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data noupdate="True">
+        
+        <!-- REPORTES DE NÓMINA -->
+        
+        <record id="reporte_submayor_vacaciones" model="hr.payroll.report.config">
+            <field name="name">Submayor de vacaciones</field>
+            <field name="title">Submayor de vacaciones</field>
+            <field name="service_name">REPSUBVAC</field>
+            <field name="payroll_report" eval="False"/>
+            <field name="payroll_id" eval="ref('payroll_salario')"/>
+            <field name="orientation">landscape</field>
+            <field name="rule_ids" type="list">
+	            <value model="hr.payroll.report.config.salary.rule"
+	                eval="[0,False,{'rule_id':ref('hr_rule_sub_vacdias'),'leaded':'DA','order':'0'}]"/>
+	            <value model="hr.payroll.report.config.salary.rule"
+	                eval="[0,False,{'rule_id':ref('hr_rule_sub_vacimp'),'leaded':'IA','order':'1'}]"/>
+	            <value model="hr.payroll.report.config.salary.rule"
+	                eval="[0,False,{'rule_id':ref('hr_rule_disf_vacdias'),'leaded':'VDD','order':'2'}]"/>
+	            <value model="hr.payroll.report.config.salary.rule"
+	                eval="[0,False,{'rule_id':ref('hr_rule_disf_vacimp'),'leaded':'VDI','order':'3'}]"/>
+	            <value model="hr.payroll.report.config.salary.rule"
+	                eval="[0,False,{'rule_id':ref('hr_rule_acumvacdias'),'leaded':'VPD','order':'4'}]"/>
+	            <value model="hr.payroll.report.config.salary.rule"
+	                eval="[0,False,{'rule_id':ref('hr_rule_acumvacimp'),'leaded':'VPI','order':'5'}]"/>
+	            <value model="hr.payroll.report.config.salary.rule"
+	                eval="[0,False,{'rule_id':ref('hr_rule_sub_acum_vacdias'),'leaded':'SAD','order':'6'}]"/>
+	            <value model="hr.payroll.report.config.salary.rule"
+	                eval="[0,False,{'rule_id':ref('hr_rule_sub_acum_vacimp'),'leaded':'SAI','order':'7'}]"/>
+            </field>
+        </record>
+        <!-- 
+        <record id="reporte_trabajadores_acum_mas_veinte" model="hr.payroll.report.config">
+            <field name="name">Trabajadores con mas de veinte días acumulados</field>
+            <field name="title">Trabajadores con mas de veinte días acumulados de vacaciones</field>
+            <field name="service_name">REPMAS20</field>
+            <field name="payroll_report" eval="False"/>
+            <field name="payroll_id" eval="ref('payroll_salario')"/>
+            <field name="orientation">landscape</field>
+            
+            <field name="rule_ids" type="list">
+	            <value model="hr.payroll.report.filter"
+	                eval="[0,False,{'rule_id':ref('hr_rule_sub_acum_vacdias'),'leaded':'Acum.Dias','order':'6'}]"/>
+	            <value model="hr.payroll.report.config.salary.rule"
+	                eval="[0,False,{'rule_id':ref('hr_rule_sub_acum_vacimp'),'leaded':'Acum.Imp','order':'7'}]"/>
+            </field>
+            
+            <field name="filter_ids" type="list">
+            	<value model="hr.payroll.report.config.salary.rule"
+	                eval="[0,False,{'name':'Mas de veinte días acumulados',
+	                				'payroll_id':ref('payroll_salario'),
+					                'rule_one':ref('hr_rule_sub_acum_vacdias'),
+					                'operator':'>=',
+					                'rule_two':ref('hr_rule_fix_veinte'),}]"/>
+            </field>
+        </record>
+         -->
+	</data>
+</openerp>

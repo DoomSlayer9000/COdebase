@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+     <data>
+        
+        <record id="df_draft_invoices_view" model="ir.ui.view">
+            <field name="name">Partner Invoice</field>
+            <field name="model">account.invoice.close.period</field>
+            <field name="type">form</field>
+        	<field name="arch" type="xml">
+                <form string="Report Options">
+                    <separator colspan="4" string=" Invoices"/>
+                    <newline/>
+                </form>
+            </field>
+        </record>
+
+         <record id="df_invoice_close_period" model="ir.actions.act_window">
+             <field name="name">Select Period</field>
+             <field name="res_model">account.partner.invoice</field>
+             <field name="type">ir.actions.act_window</field>
+             <field name="view_type">form</field>
+             <field name="view_mode">tree,form</field>
+             <field name="view_id" ref="df_draft_invoices_view"/>
+             <field name="context">{}</field>
+             <field name="target">new</field>
+       </record>
+
+        <menuitem icon="STOCK_PRINT"
+            name="Close Period"
+            action="df_invoice_close_period"
+            id="menu_invoice_close_period"
+            parent="menu_management_invoice"/>
+	
+     </data>
+ </openerp>

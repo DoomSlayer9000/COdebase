@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+  <data>
+    <!-- Model Class -->
+    <record model="ir.actions.act_window" id="df_action_issue_change_implementation_plan_tree">
+      <field name="res_model">df.issue.change.implementation.plan</field>
+      <field name="domain">[]</field>
+    </record>
+  
+    <!-- Issue Change Implementation Plan Form -->
+    <record id="df_issue_change_implementation_plan_form_view" model="ir.ui.view">
+      <field name="name">Implementation Plan</field>
+      <field name="model">df.issue.change.implementation.plan</field>
+      <field name="type">form</field>
+      <field name="arch" type="xml">
+        <form string="Implementation Plan">
+          <group colspan="2" col="2">
+            <field name="name" colspan="2" />
+            <separator colspan="2" string="Tasks" />
+           <!-- <field name="task_ids" colspan="2" nolabel="1" /> --> 
+           <field name="task_ids" colspan="2" nolabel="1" >
+           		<tree string="Tasks">
+          			<field name="name" />
+          			<field name="description" />
+          			<field name="start_date" />
+          			<field name="finish_date" />
+        		</tree>
+        		<form string="Task">
+          			<group colspan="4" col="4">
+            		<field name="name" colspan="4" />
+            		<field name="description" colspan="4" />
+            		<field name="start_date" colspan="2" />
+            		<field name="finish_date" colspan="2" />
+          			</group>                          
+        		</form>
+        		
+           </field>
+          </group>                          
+        </form>
+      </field>
+    </record>
+
+    <!-- Issue Change Implementation Plan Tree -->
+    <record id="df_issue_change_plan_tree_view" model="ir.ui.view">
+      <field name="name">Implementation Plans</field>
+      <field name="model">df.issue.change.implementation.plan</field>
+      <field name="type">tree</field>
+      <field name="arch" type="xml">
+        <tree string="Implementation Plans">
+          <field name="name" select="1"/>
+        </tree>
+      </field>
+    </record>
+    
+    <!-- Issue Change Implementation Plan Search -->
+    <record id="df_issue_change_implementation_plan_search_view" model="ir.ui.view">
+      <field name="name">Implementation Plans</field>
+      <field name="model">df.issue.change.implementation.plan</field>
+      <field name="type">search</field>
+      <field name="arch" type="xml">
+        <search string="Implementation Plans">
+          <field name="name" select="1"/>
+        </search>
+      </field>
+    </record>
+    
+    <!-- Issue Change Implementation Plan Menu Item -->
+    <menuitem name="Issue Change Implementation Plan" id="df_menu_issue_change_implementation_plan_item_menu" 
+              parent="df_version_item_menu" action="df_action_issue_change_implementation_plan_tree" sequence="2"/>       
+</data>
+</openerp>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>  
+
+    <!-- Menu stock energy -->  
+    
+    <menuitem id="menu_left_desoft_energy_stock" name="Stored energy sources" parent="df_energy_base.menu_top_desoft_erp" />
+    <menuitem name="Receive energy sources"  id="menu_stock_energy_receive" parent="menu_left_desoft_energy_stock" action="df_action_energy_stock_receive_form" sequence="1"/>  
+    <menuitem name="Consume energy sources"  id="menu_stock_energy_consume" parent="menu_left_desoft_energy_stock" action="df_action_energy_stock_consume_form" sequence="1"/>  
+	
+    <!-- Fin menu stock energy -->
+    
+    <!-- Reportes -->
+	
+	<menuitem name="Stored energy sources" id="menu_left_report_stock_energy" sequence="1" parent="df_energy_base.menu_left_desoft_energy_report"/>	
+ 	<menuitem name="Receptions" action="df_action_energy_stock_report_reception_form" id="menu_left_report_reception" sequence="1" parent="menu_left_report_stock_energy"/>
+	<menuitem name="Consumptions" action="df_action_energy_stock_report_consumption_form" id="menu_left_report_consumption" sequence="1" parent="menu_left_report_stock_energy"/>
+ 	
+ 	<!-- Fin de reportes -->
+
+  </data>
+</openerp> 

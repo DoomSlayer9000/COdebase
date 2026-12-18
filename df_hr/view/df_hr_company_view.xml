@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	
+		<!-- RES.COMPANY -->
+		<record id="df_hr_base_company_view_form_inherit" model="ir.ui.view">
+			<field name="name">df.hr.base.company.view.form.inherit</field>
+			<field name="model">res.company</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="df_hr_base.df_hr_base_company_view_form" />
+			<field name="arch" type="xml">
+				<xpath expr="//group[@name='main_info']" position="after">
+				        <group col="8" colspan="4" string="Work Time Treatment">
+							<field name="schedule_pay" required="1" on_change="onchange_schedule_pay(schedule_pay,work_time_month,work_day_amount,work_time_daily)"/>
+							<field name="work_day_amount" />
+							<field name="work_time_daily" />
+							<field name="work_time_month" />
+						</group>						
+				</xpath>
+				<xpath expr="//page[@string='Configuration']" position="after">
+				      <page string="Working Calendar">
+				          <group col="8" colspan="4">
+					          <field name="year" on_change="on_change_year(year,date_from)"/>
+					          <field name="date_from"/> 
+					          <field name="saturday_type" required="1"/>
+				          </group>
+				          <newline/> 
+				          <separator string="Public Holiday Days" colpan="8"/>
+				          <field name="public_holiday_day_ids" nolabel="1" colspan="4"/>
+				      </page>      						
+				</xpath>
+			</field>
+		</record>
+		 
+		
+	</data>
+</openerp>

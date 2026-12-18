@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <report id= "report_maintenance_plan_annual_report"
+	            model= "df.maintenance.plan"
+	            name= "Annual_Maintenance_Plan"
+	            header= "False"
+	            rml= "df_maintenance_plan/report/df_maintenance_plan_annual_report.rml"
+	            string= "Annual Maintenance Plan"
+	            menu= "False"
+	            attachment="'Annual_Maintenance_Plan.pdf'"/>
+    </data>
+    
+    <data>
+        <report id= "report_maintenance_plan_monthly_report"
+	            model= "df.maintenance.plan"
+	            name= "Monthly_Maintenance_Plan"
+	            header= "False"
+	            rml= "df_maintenance_plan/report/df_maintenance_plan_monthly_report.rml"
+	            string= "Monthly Maintenance Plan"
+	            menu= "False"
+	            attachment="'Monthly_Maintenance_Plan.pdf'"/>
+    </data>
+    <data>
+    	<report id="report_maintenance_product_plan_report" 
+	   			model="df.maintenance.plan" 
+	   			name="Maintenance_Material_Needs" 
+	   			header="False" 
+	   			rml="df_maintenance_plan/report/df_maintenance_product_plan_report.rml" 
+	   			string="Maintenance Material Needs" 
+	   			menu="False" 
+	   			attachment="'Maintenance_Material_Needs.pdf'"/>
+	</data>
+	<data>
+		<report id="report_maintenance_labor_plan_report" 
+				model="df.maintenance.plan" 
+				name="Maintenance_Labor_Needs" 
+				header="False" 
+				rml="df_maintenance_plan/report/df_maintenance_labor_plan_report.rml" 
+				string="Maintenance Labor Needs" 
+				menu="False" 
+				attachment="'Maintenance_Labor_Needs.pdf'"/>
+	</data>
+    
+</openerp>

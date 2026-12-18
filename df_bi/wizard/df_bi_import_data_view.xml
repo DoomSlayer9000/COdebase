@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+
+		<record id="view_import_schema" model="ir.ui.view">
+			<field name="name">Import database</field>
+			<field name="model">df.bi.import.schema</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+					<form string="Import schema">
+						<group col="4">
+							<field name="state" invisible="1" />
+							<group colspan="4">
+								<group states="init" col="4">
+									<field name="module_file" colspan="4" />
+								</group>
+								<group states="done" col="4">
+									<label string="The information has been imported successfully." colspan="4" />
+								</group>
+							</group>
+							<group colspan="4" col="2" states="init">
+								<separator string="" colspan="8" />
+								<button special="cancel" string="Cancel" icon="gtk-cancel" />
+								<button name="import_schema" string="Import" type="object" icon="gtk-apply" />
+							</group>
+							<group colspan="4" col="2" states="done">
+								<separator string="" colspan="8" />
+								<button special="cancel" string="Close" icon="gtk-ok" />
+							</group>
+						</group>
+					</form>
+			</field>
+		</record>
+		<record id="view_import_dashboard" model="ir.ui.view">
+			<field name="name">Import database</field>
+			<field name="model">df.bi.import.dashboard</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+					<form string="Import dashboard">
+						<group col="4">
+							<field name="state" invisible="1" />
+							<group colspan="4">
+								<group states="init" col="4">
+									<field name="module_file" colspan="4" />
+								</group>
+								<group states="done" col="4">
+									<label string="The information has been imported successfully." colspan="4" />
+								</group>
+							</group>
+							<group colspan="4" col="2" states="init">
+								<separator string="" colspan="8" />
+								<button special="cancel" string="Cancel" icon="gtk-cancel" />
+								<button name="import_dashboard" string="Import" type="object" icon="gtk-apply" />
+							</group>
+							<group colspan="4" col="2" states="done">
+								<separator string="" colspan="8" />
+								<button special="cancel" string="Close" icon="gtk-ok" />
+							</group>
+						</group>
+					</form>
+			</field>
+		</record>
+
+		<!--<record id="action_view_database_import" model="ir.actions.act_window">
+			<field name="name">Import schema</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.bi.import.schema</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="target">new</field>
+	</record>-->
+
+	</data>
+</openerp>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+    <record id="df_internal_control_risk_prevention_plan_risk_tree_view" model="ir.ui.view">
+        <field name="name">df.internal.control.prevention.plan.risk.tree</field>
+        <field name="model">df.internal.control.prevention.plan.risk</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Risk prevention plans" 
+                  options='{"deletable": false, "addable": false, "selectable": true, "editable": false, "isClarkGable": false}'>
+                 <field name="name"/>
+                 <field name="risk_id"/>
+                 <field name="organizational_unit_id"/>
+                 <field name="subprocess_ids_text"/>                                             
+             </tree>
+        </field>
+    </record>
+    
+	<record id="df_internal_control_risk_prevention_plan_risk_search_view" model="ir.ui.view">
+        <field name="name">df.internal.control.prevention.plan.risk.search</field>
+        <field name="model">df.internal.control.prevention.plan.risk</field>
+        <field name="type">search</field>
+        <field name="arch" type="xml">
+            <search>
+              <group>                   
+                   <field name="name"/>
+                   <separator orientation="vertical"/>
+                   <field name="risk_id"/>
+                   <separator orientation="vertical"/>
+                   <field name="organizational_unit_id" widget="selection"/>
+                   <separator orientation="vertical"/>                  
+                </group>
+                <newline/>
+                <group expand="1" string="Group by...">
+                    <filter string="Risk" icon="STOCK_DIALOG_WARNING" domain="[]" 
+                            context="{'group_by':'risk_id'}" help="Group by risk"/>
+	                <separator orientation="vertical"/>                    
+                    <filter string="Organizational Unit" name="organizational_unit" icon="STOCK_HOME" context="{'group_by':'organizational_unit_id'}" help="Group by Organizational Unit"/>
+                    <separator orientation="vertical"/>                                        
+                </group>                
+            </search>
+        </field>
+    </record>
+    
+    <record id="df_action_internal_control_risk_prevention_plan_risk_tree" model="ir.actions.act_window">
+        <field name="res_model">df.internal.control.prevention.plan.risk</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree</field>
+        <field name="search_view_id" ref="df_internal_control_risk_prevention_plan_risk_search_view"/>
+        <field name="limit">20</field>
+     </record>
+
+    <menuitem id="df_internal_control_risk_prevention_plan_risk_item_menu"
+              name="Risk Prevention Plan" 
+              parent="df_internal_control_base.df_internal_control_analysis_group_menu" 
+              action="df_action_internal_control_risk_prevention_plan_risk_tree"
+              sequence="7"/>
+
+</data>
+</openerp>

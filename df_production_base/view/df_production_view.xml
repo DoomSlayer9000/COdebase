@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    	<menuitem icon="terp-mrp" id="base.menu_mrp_root" parent="" name="Manufacturing"
+            groups="mrp.group_mrp_user,mrp.group_mrp_manager" sequence="20"
+            web_icon="images/manufacturing.png"
+            web_icon_hover="images/manufacturing-hover.png"/>
+		<!--
+          Manufacturing board
+        -->    
+    	<record id="df_board_mrp_manager_form" model="ir.ui.view">
+            <field name="name">df.board.mrp.manager.form</field>
+            <field name="model">board.board</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="mrp.board_mrp_manager_form" />
+            <field name="arch" type="xml">
+            	<form position="replace">
+	                <form string="Manufacturing board">
+	                    <board style="1">
+	                        <column>
+	                            <action name="%(procurement.procurement_exceptions)d" string="Procurements in Exception" domain="[('state','=','exception')]"/>                        
+	                            <action name="%(mrp.mrp_production_action2)d" string="Next Production Orders" creatable="true"/>
+	                        </column>
+	                    </board>
+	                </form>
+	            </form>
+            </field>
+        </record>
+        <!--
+          Manufacturing Properties
+        -->
+        <record id="df_mrp_property_form_view" model="ir.ui.view">
+            <field name="name">mrp.property.form</field>
+            <field name="model">mrp.property</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="mrp.mrp_property_form_view" />
+            <field name="arch" type="xml">
+            	<data>
+            		<field colspan="4" name="name" select="1" position="replace">  
+            		<field name="name" select="1"/>
+            		</field>
+                	<field name="composition" position="replace"/>
+                </data>
+            </field>
+        </record>        
+        <record id="df_mrp_property_tree_view" model="ir.ui.view">
+            <field name="name">mrp.property.tree</field>
+            <field name="model">mrp.property</field>
+            <field name="type">tree</field>
+            <field name="inherit_id" ref="mrp.mrp_property_tree_view" />
+            <field name="arch" type="xml">
+                <field name="composition" position="replace"/>                       
+            </field>
+        </record>        
+        <record id="df_view_mrp_property_search" model="ir.ui.view">
+            <field name="name">mrp.property.search</field>
+            <field name="model">mrp.property</field>
+            <field name="type">search</field>
+            <field name="inherit_id" ref="mrp.view_mrp_property_search" />
+            <field name="arch" type="xml">
+            	<field name="composition" position="replace"/>
+            </field>
+        </record>
+    </data>
+</openerp>

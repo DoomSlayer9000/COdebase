@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+            
+         <!--
+
+Wizard view for the load data 
+
+-->
+        <record id="bi_load_db_form" model="ir.ui.view">
+            <field name="name">df.bi.load.db.form</field>
+            <field name="model">df.bi.load.db.wizard</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml"> 
+                <form string="Load Database Tables">
+                    <field name="database_id" colspan = "2" on_change="on_change_database_id(database_id)"/>        
+                    <field name="schema_id" colspan = "2" attrs="{'readonly': [('database_id','=',False)]}" on_change="on_change_schema(schema_id,database_id)"/> 
+                    <!--<separator string="Tables" colspan="4"/>
+	                <field name="table_ids" colspan="4" nolabel="1" attrs="{'readonly':True}" options='{"rosend":"1"}'>
+	                	<tree options='{"limit": 10,"selectable":true,"isClarkGable":false,"deletable": false, "addable": null, "sidebar": false,"custom_actions": [{"model": "df.bi.load.db.wizard", "method": "action_load", "args": ["active_ids"], "label": "Show all"}]}'>
+	                		<field name="name"/>
+			                <field name="schema_name"/>
+	                	</tree>
+	                </field>-->
+                    <button special="cancel" string="Cancel" colspan="2" icon="gtk-cancel"/>
+                    <button name="show_tables" string="Next" type="object"  colspan="2" icon="gtk-go-forward"/>
+                </form>
+            </field>
+        </record>
+        <record id="act_bi_load_db_wizard" model="ir.actions.act_window">
+            <field name="res_model">df.bi.load.db.wizard</field>
+            <field name="name">Load Database Structure</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>   
+        </record>
+        <record model="ir.ui.view" id="view_df_bi_show_tables_tree">
+	        <field name="name">df.bi.show.tables.tree</field>
+	        <field name="model">df.bi.show.tables</field>
+	        <field name="type">tree</field>
+	        <field name="arch" type="xml">
+	            <tree string="Tables" options='{"limit": 10,"selectable":true,"isClarkGable":false,"deletable": false, "addable": null,"custom_actions": [{"model": "df.bi.show.tables", "method": "action_load", "args": [], "label": "Load structure"}]}'>
+	                <field name="name" select="1"/>
+	                <field name="schema_name"/>
+	                <field name="database_id"/>           
+	            </tree>     
+	        </field>
+	    </record>
+
+    </data>
+</openerp>

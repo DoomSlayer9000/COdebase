@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<!-- Form View -->
+		<record id="df_audittrail_log" model="ir.ui.view">
+			<field name="name">Audit Logs</field>
+			<field name="model">df.audittrail.log</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Log">
+					 <group col="8">
+						 <group colspan="3">
+                            <newline/>
+                            <label colspan="4" width="100" string="This wizard allows delete the audit logs that are equal and previous to the indicated date."/>
+	                    </group>
+	                    <separator orientation="vertical" rowspan="15"/>
+	                    <group colspan="4">
+	                    	<group colspan="2">
+		                    	<field name="delete_audit_rule"/>	
+		                    	<field name="delete_res_log"/>
+	                    	</group>	
+	                    
+	                        <separator string="Select date for delete" colspan="4"/>
+	                        <group colspan="2">
+		                        <field name="date_delete" options='{"lessThan": "0",  "le": "1"}'/>	
+								<button icon="gtk-delete" string="Delete Logs" name="delete_logs" type="object" />		
+								<button icon="gtk-cancel" special="cancel" string="Cancel"/> 
+							</group>	
+	                    </group>
+	                 </group>
+				</form>
+			</field>
+		</record>
+		
+		<!-- Action -->
+        <record model="ir.actions.act_window" id="df_action_delete_audit_register">
+        	<field name="name">Delete Audit Logs</field>
+			<field name="res_model">df.audittrail.log</field>			
+            <field name="type">ir.actions.act_window</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+  			<field name="target">new</field> 
+		</record>
+        
+        <!-- Menu -->
+        <menuitem action="df_action_delete_audit_register" id="menu_action_delete_audit_register" parent="base.menu_audit" name="Delete Audit Logs"/>
+                 		
+	</data>
+</openerp>

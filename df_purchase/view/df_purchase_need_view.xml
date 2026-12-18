@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+
+		<!-- Vista Form -->
+		<record id="need_purchase_form_view" model="ir.ui.view">
+			<field name="name">df_purchase.need.form</field>
+			<field name="model">purchase.need.line</field>
+			<field name="type">form</field>
+			<field name="priority">1</field>
+			<field name="arch" type="xml">
+				<form string="Purchase Need" options='{"modifiers": {"readonly": [["state", "=", "pending"],["state", "=", "close"]]}}'>
+					<group col="6">
+						<field name="id" invisible="1"/>
+						<field name="code_need" colspan="2" attrs="{'readonly':['|',('id','=', False),'|',('state','=', 'pending'),('state','=', 'close')],'required':[('id','!=', False)]}" />						
+						<field name="user_id" />
+						<field name="department_id" />
+					</group>
+					<newline />
+					<notebook>
+						<page string="Purchase Need">
+							<field name="product_id" domain="[('purchase_ok','=',True)]"
+								on_change="onchange_product_id(product_id)"
+								context="{'name': name,'price_unit': price_unit, 'product_uom': product_uom, 'product_id': product_id }" />
+							<field name="name" required="1" />
+							<field name="product_qty" required="1" />
+							<field name="product_uom" />
+							<field name="date_planned" widget="date"
+								on_change="onchange_date_need_end(date_need_end, date_planned)" />
+							<field name="date_need_end" widget="date" required="1"
+								on_change="onchange_date_need_end(date_need_end, date_planned)" />
+							<field name="price_unit" />
+							<field name="company_id" groups="base.group_multi_company" widget="selection"/>
+							<field name="account_analytic_id" colspan="4" groups="analytic.group_analytic_accounting" />
+							<newline />
+							<group col="11" colspan="4">
+								<field name="state" widget="statusbar" statusbar_visible="draft,open,pending,close"
+									statusbar_colors='{"wait":"blue"}' readonly="1" />
+								<button name="purchase_cancel" states="draft,open,pending"
+									string="Cancel Purchase Need" icon="gtk-cancel" />
+								<button name="purchase_opened" states="draft" string="Open"
+									icon="gtk-go-forward" />
+								<button name="purchase_pending" states="open" string="Pending"
+									icon="terp-gtk-media-pause" />
+								<button name="purchase_cancel_draft" states="cancel"
+									string="Set to Draft" type="object" icon="gtk-convert" />
+							</group>
+						</page>
+						<page string="Supplier">
+							<group col="4">
+								<field name="partner_ref" colspan="4" />
+								<field name="partner_id" on_change="onchange_partner_id(partner_id)"
+									context="{'partner_ref': partner_ref, 'search_default_supplier':1,'default_supplier':1,'default_customer':0}"
+									options='{"quick_create": false}' />
+								<field name="partner_address_id" options='{"quick_create": false}' />
+							</group>
+						</page>
+						<page string="Notes">
+							<field colspan="4" name="notes" nolabel="1" />
+						</page>
+					</notebook>
+				</form>
+			</field>
+		</record>
+
+
+
+		<record id="need_purchase_tree" model="ir.ui.view">
+			<field name="name">df_purchase.need.tree</field>
+			<field name="model">purchase.need.line</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Purchase Needs" colors="red:expired_date;">
+					<field name="code_need" />
+					<field name="expired_date" invisible="1" />
+					<field name="department_id" />
+					<field name="partner_id" />
+					<field name="company_id" groups="base.group_multi_company" widget="selection"/>
+					<field colspan="4" name="name" />
+					<field name="product_qty" />
+					<field name="price_unit" />
+					<field name="date_planned" widget="date" width="135" />
+					<field name="validity_date_progress" widget="progressbar" />
+					<field name="state" />
+					<button name="purchase_opened" string="Open" states="draft"
+						icon="gtk-go-forward" />
+					<button name="purchase_pending" string="Pending" states="open"
+						icon="terp-gtk-media-pause" />
+					<button name="purchase_cancel" string="Cancel" states="open,draft,pending"
+						icon="gtk-close" />
+					<button name="purchase_cancel_draft" string="Draft" states="cancel"
+						type="object" icon="gtk-go-back" />
+				</tree>
+			</field>
+		</record>
+
+		<!--Vista Search -->
+		<record id="need_purchase_search" model="ir.ui.view">
+			<field name="name">df_purchase.need.search</field>
+			<field name="model">purchase.need.line</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Search Purchase Needs">
+					<filter icon="terp-document-new" string="Draft" name="draf"
+						help="Purchase needs which are in draft state" domain="[('state','=','draft')]" />
+					<filter icon="terp-camera_test" string="Open" name="open"
+						help="Purchase needs which are in open state" domain="[('state','=','open')]" />
+					<filter icon="terp-gtk-media-pause" string="Pending" name="pending"
+						help="Purchase needs which are in pending state" domain="[('state','=','pending')]" />
+					<filter icon="gtk-convert" string="Step" name="pending"
+						help="Purchase needs which are in step state" domain="[('state','=','step')]" />
+					<separator orientation="vertical" />
+					<group>
+						<field name="code_need" />
+						<field name="department_id" />
+						<field name="partner_id" />
+						<field name="date_planned" />
+						<field name="date_need_end" />
+						<separator orientation="vertical" />
+						<field name="product_id" />
+					</group>
+					<newline />
+					<group expand="0" string="Group By...">
+						<filter string="Product" icon="terp-accessories-archiver"
+							domain="[]" context="{'group_by' : 'product_id'}" help="Group by Product" />
+						<separator orientation="vertical" />
+						<filter string="Supplier" icon="terp-partner" domain="[]"
+							context="{'group_by' : 'partner_id'}" help="Group by Supplier" />
+						<separator orientation="vertical" />
+						<filter string="State" icon="terp-stock_effects-object-colorize"
+							domain="[]" context="{'group_by' : 'state'}" help="Group by State" />
+					</group>
+				</search>
+			</field>
+		</record>
+
+		<!-- Bank action -->
+		<record id="df_action_need_purchase_form" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">purchase.need.line</field>
+			<field name="view_mode">tree,form</field>
+			<field name="context">{'search_default_draf': 1,'search_default_open': 1}</field>
+			<field name="view_id" ref="need_purchase_tree" />
+		</record>
+
+		<!-- Need Purchase menu option -->
+		<menuitem id="df_need_purchase_item_menu" name="Purchase Needs"
+			parent="purchase.menu_procurement_management" action="df_action_need_purchase_form"
+			groups="group_purchase_need_consultant"
+			sequence="0" />
+
+	</data>
+</openerp>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+
+    # --------------------------------------------------------------------
+    # Level Filters
+    # --------------------------------------------------------------------
+
+    <record model="ir.ui.view" id="view_df_bi_level_filter_tree">
+        <field name="name">df.bi.level.filter.tree</field>
+        <field name="model">df.bi.level.filter</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Level filter">
+                <field name="level_name"/>               
+            </tree>
+        </field>
+    </record>
+   <record model="ir.ui.view" id="view_df_bi_level_filter_form">
+        <field name="name">df.bi.level.filter.form</field>
+        <field name="model">df.bi.level.filter</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Level filter">
+               <field name="level_name"/> 
+               <field name="action"/> 
+            </form>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="action_view_df_bi_level_filter_form">
+                <field name="name">Level filter</field>
+                <field name="res_model">df.bi.level.filter</field>
+                <field name="view_type">form</field>
+            </record>
+
+</data>
+</openerp>

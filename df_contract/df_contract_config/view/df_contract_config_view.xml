@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	
+
+		<!-- Form - Types of contracts -->
+
+		<record model="ir.ui.view" id="view_contract_config_contract_type_form">
+			<field name="name">contract_config.contract_type.form</field>
+			<field name="model">df.contract_config.contract_type</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Type of Contract" col="8">
+					<field colspan="2" name="code" string="Code" required="True" />
+					<field colspan="4" name="name" string="Denomination"
+						required="True" />
+					<field colspan="2" name="number_days" string="Number of days"
+						required="True" />
+					<group colspan="8" col="8">
+						<separator colspan="6" string="Description" />
+						<field colspan="6" name="description" string="Description"
+							nolabel="1" />
+					</group>
+				</form>
+			</field>
+		</record>
+
+		<!-- Tree - Types of contracts -->
+
+		<record model="ir.ui.view" id="view_contract_config_contract_type_tree">
+			<field name="name">contract_config.contract_type.tree</field>
+			<field name="model">df.contract_config.contract_type</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Types of Contracts">
+					<field colspan="1" name="code" string="Code" nolabel="1" />
+					<field colspan="2" name="name" string="Denomination" nolabel="1" />
+					<field colspan="1" name="number_days" string="Number of days"
+						nolabel="1" />
+					<field colspan="4" name="description" string="Description"
+						nolabel="1" />
+				</tree>
+			</field>
+		</record>
+
+		<!-- Search - Types of contracts -->
+
+		<record id="view_contract_config_contract_type_search" model="ir.ui.view">
+			<field name="name">contract_config.contract_type.search</field>
+			<field name="model">df.contract_config.contract_type</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Types of Contracts">
+					<field name="code" string="Code" select="1" />
+					<field name="name" string="Denomination" select="1" />
+				</search>
+			</field>
+		</record>
+
+		<!-- Action - Types of contracts -->
+
+		<record model="ir.actions.act_window" id="action_contract_config_contract_type">
+			<field name="name">Types of contracts</field>
+			<field name="res_model">df.contract_config.contract_type</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form,tree</field>
+			<field name="view_id" ref="view_contract_config_contract_type_tree" />
+			<field name="search_view_id" ref="view_contract_config_contract_type_search" />
+		</record>
+
+		
+
+		<!-- State types -->
+
+		<!-- Form of State types -->
+
+		<record model="ir.ui.view" id="view_contract_config_state_type_form">
+			<field name="name">contract_config.tipoestado.form</field>
+			<field name="model">df.contract_config.state_types</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="States" col="8">
+					<field colspan="2" name="code" required="True" />
+					<field colspan="4" name="name" string="Name" required="True" />
+					<field colspan="1" name="level" string="Level" required="True" />
+					<group colspan="8" col="8">
+						<separator colspan="6" string="Description" />
+						<field colspan="6" name="description" nolabel="1" />
+					</group>
+				</form>
+			</field>
+		</record>
+
+		<!-- Tree of State types -->
+
+		<record model="ir.ui.view" id="view_contract_config_state_type_tree">
+			<field name="name">contract_config.state_type.tree</field>
+			<field name="model">df.contract_config.state_types</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="States">
+					<field colspan="1" name="code" nolabel="1" />
+					<field colspan="2" name="name" nolabel="1" />
+					<field colspan="4" name="level" nolabel="1" />
+					<field colspan="4" name="description" nolabel="1" />
+				</tree>
+			</field>
+		</record>
+
+		<!-- Action of State types -->
+
+		<record model="ir.actions.act_window" id="action_contract_config_state_type">
+			<field name="name">State types</field>
+			<field name="res_model">df.contract_config.state_types</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="view_contract_config_state_type_tree" />
+			<!-- <field name="search_view_id" ref="view_reeup_search"/> -->
+		</record>
+		
+		<menuitem id="menu_purchase_config_purchase" name="Configuration"
+            
+            parent="base.menu_purchase_root" sequence="100"/>
+
+		<menuitem id="df_contract_sales_config_item_menu" sequence="10"
+			name="Procurement" parent="base.menu_base_config" />
+		
+		<menuitem id="df_contract_purchase_config_item_menu" sequence="10"
+			name="Procurement" parent="menu_purchase_config_purchase" />
+		
+        
+        <menuitem
+            action="action_contract_config_contract_type" id="df_contract_sales_config_contract_type_item_menu"
+            parent="df_contract_sales_config_item_menu" sequence="20" />
+        <menuitem
+            action="action_contract_config_contract_type" id="df_contract_purchases_config_contract_type_item_menu"
+            parent="df_contract_purchase_config_item_menu" sequence="20" />
+        
+        
+        
+
+ <!-- Case Categories Tree View -->
+
+        <record id="df_contract_purchase_categ_tree-view" model="ir.ui.view">
+            <field name="name">crm.case.categ.tree</field>
+            <field name="model">crm.case.categ</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Categories">
+                    <field name="name"/>
+                    <field name="section_id" string="Purchases Team"/>
+                </tree>
+            </field>
+        </record>
+ <!-- Case Categories Form View -->       
+                <record id="crm_case_purchase_categ_form-view" model="ir.ui.view">
+            <field name="name">crm.case.categ.purchase.form</field>
+            <field name="model">crm.case.categ</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Case Category">
+                    <field name="name" select="1"/>
+                    <field name="section_id" select="1" string="Purchases Team"/>
+                    <field name="object_id"  invisible="1" />
+                </form>
+            </field>
+        </record>
+
+  <!-- Search -  Case Categories -->       
+		<record id="view_contract_config_purchase_categ_search" model="ir.ui.view">
+			<field name="name">contract_config.contract_purchase_categ.search</field>
+			<field name="model">crm.case.categ</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Categories">
+					<field name="name" select="1"/>
+                    <field name="section_id" string="Purchases Team" select="1"/>
+				</search>
+			</field>
+		</record>
+		
+		<record id="view_contract_config_sale_categ_search" model="ir.ui.view">
+			<field name="name">contract_config.contract_sale_categ.search</field>
+			<field name="model">crm.case.categ</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Categories">
+					<field name="name" select="1"/>
+                    <field name="section_id" string="Sales Team" select="1"/>
+				</search>
+			</field>
+		</record>       
+        
+        
+<!-- Contract Categories Action -->
+        <record id="df_contract_sales_categ_action" model="ir.actions.act_window">
+            <field name="res_model">crm.case.categ</field>
+            <field name="view_type">form</field>
+            <field name="view_id" ref="crm.crm_case_categ_tree-view"/>
+            <field name="search_view_id" ref="view_contract_config_sale_categ_search" />
+            <field name="context" eval="{'object_id': ref('model_df_contract')}"/>
+            <field name="domain">[('object_id.model', '=', 'df.contract')]</field>
+            <field name="help">Create specific categories for contracts</field>
+        </record>
+
+	<!--	<record id="df_contract_purchases_categ_action" model="ir.actions.act_window">           
+            <field name="res_model">crm.case.categ</field>
+            <field name="view_type">form</field>
+            <field name="search_view_id" ref="view_contract_config_purchase_categ_search" />
+            <field name="context" eval="{'object_id': ref('model_df_contract')}"/>
+            <field name="domain">[('object_id.model', '=', 'df.contract')]</field>
+            <field name="help">Create specific categories for contracts</field>
+        </record>
+        
+        <record id="df_contract_purchases_categ_action1" model="ir.actions.act_window.view">           
+            <field name="res_model">crm.case.categ</field>
+            <field name="view_type">tree</field>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_contract_purchase_categ_tree-view"/>
+            <field name="search_view_id" ref="view_contract_config_purchase_categ_search" />
+            <field name="context" eval="{'object_id': ref('model_df_contract')}"/>
+            <field name="domain">[('object_id.model', '=', 'df.contract')]</field>
+            <field name="help">Create specific categories for contracts</field>
+            <field name="act_window_id" ref="df_contract_purchases_categ_action"/>
+        </record>
+        
+        <record id="df_contract_purchases_categ_form_action" model="ir.actions.act_window.view">           
+            <field name="res_model">crm.case.categ</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="crm_case_purchase_categ_form-view"/>
+            <field name="search_view_id" ref="view_contract_config_purchase_categ_search" />
+            <field name="context" eval="{'object_id': ref('model_df_contract')}"/>
+            <field name="domain">[('object_id.model', '=', 'df.contract')]</field>
+            <field name="help">Create specific categories for contracts</field>
+            <field name="act_window_id" ref="df_contract_purchases_categ_action"/>
+          
+        </record>-->
+
+
+        <menuitem action="df_contract_sales_categ_action"
+            id="menu_df_contract_sales_categ" name="Categories"
+            parent="df_contract_sales_config_item_menu" sequence="1"/>
+        
+        <!--<menuitem action="df_contract_purchases_categ_action"
+            id="menu_df_contract_purchases_categ" name="Categories"
+            parent="df_contract_purchase_config_item_menu" sequence="1"/>-->
+        
+	</data>
+</openerp>

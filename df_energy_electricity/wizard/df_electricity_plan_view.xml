@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <!--   -->
+
+		<record id="df_electricity_plan_form_view" model="ir.ui.view">
+            <field name="name">Distribute plan</field>
+            <field name="model">df.electricity.plan</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Distribution plan">
+                    <group col="2" colspan="2">
+                        <separator string="Select" colspan="2"/>
+                        <field name="group" on_change="onchange_group(meter_id)"/> 
+                        <group colspan="4" col="4">	
+                        	<field name="visibility"  invisible="1" nolabel="1"/> 
+                        	<field name="year" on_change="onchange_meter_id(meter_id,year,month,group)" options='{"regex": "^(\\d){0,10}$"}' /> 
+                        	<field name="month" on_change="onchange_meter_id(meter_id,year,month,group)"/> 
+                        	<field name="meter_id"  on_change="onchange_meter_id(meter_id,year,month,group)"/>
+                        	<field name="monthly_plan" />
+                        </group>	
+                        <separator string="" colspan="2"/>
+                        <group colspan="4" col="4">	
+                        	<field name="monday"  colspan="2"  attrs="{'invisible':[('group','!=','1')]}"/>
+                        	<field name="tuesday" colspan="2"  attrs="{'invisible':[('group','!=','1')]}"/>
+                        	<field name="wednesday" colspan="2" attrs="{'invisible':[('group','!=','1')]}"/>
+                        	<field name="thursday" colspan="2" attrs="{'invisible':[('group','!=','1')]}"/>
+                        	<field name="friday"   colspan="2" attrs="{'invisible':[('group','!=','1')]}"/>
+                        	<field name="saturday" colspan="2" attrs="{'invisible':['|', ('group','=','2'), ('group','=','3')]}" on_change="onchange_saturday(group, meter_id, year, month)" />
+                        	<field name="sunday" colspan="2" attrs="{'invisible':[('group','=','3')]}" on_change="onchange_sunday(group, meter_id, year, month)" />
+                        	<field name="saturday_sunday" colspan="2" attrs="{'invisible': [('group','!=','3')]}" on_change="onchange_saturday_sunday(group)" />
+                        	<field name="weekday" colspan="2" attrs="{'readonly':[ ('group','&gt;','2')],'invisible':['|', ('group','=','1'), ('group','=','2')]}" />
+                        	<field name="weekday_saturday" colspan="2" attrs="{'readonly':[ ('group','=','2')],'invisible':[('group','!=','2')]}"  />
+                        </group>
+                       	<group colspan="2" col="2" >
+                        		<button name="calc_value" string="Calculate"
+                                     type="object" icon="gtk-execute" attrs="{'invisible':[('group','=','1')]}" />
+                        </group>        
+                        <separator string="" colspan="4"/>
+                        <label string="" colspan="2"/>
+                        <group colspan="2" col="2">
+                            <button icon='gtk-cancel' special="cancel"
+                                    string="Cancel" />
+                            <button name="save" string="Save"
+                                    colspan="1" type="object" icon="gtk-save" attrs="{'readonly':[('visibility','=',False)]}"  />
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+ 		<record id="df_action_electricity_plan_form" model="ir.actions.act_window">
+            <field name="name">Distribute plan</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.electricity.plan</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+
+	</data>
+</openerp>

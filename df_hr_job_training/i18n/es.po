@@ -1,0 +1,817 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_hr_job_training
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2012-12-05 17:48+0000\n"
+"PO-Revision-Date: 2012-12-05 17:48+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: base
+#: model:ir.module.module,shortdesc:base.module_df_hr_job_training
+msgid "Employee management in training period"
+msgstr "Adiestramiento Laboral"
+
+#. module: df_hr_job_training
+#: model:res.groups,name:df_hr_job_training.group_training_tutor
+msgid "HR Trainer"
+msgstr "Administrador de Adiestramiento Laboral"
+
+#. module: df_hr_job_training
+#: model:ir.model,name:df_hr_job_training.model_df_hr_job_training_plan
+msgid "Job training individual plan"
+msgstr "Plan individual de adiestramiento laboral"
+
+#. module: df_hr_job_training
+#: constraint:hr.department:0
+msgid "Error! You can not create recursive departments."
+msgstr "¡Error! No puede crear departamentos recursivos."
+
+#. module: df_hr_job_training
+#: model:ir.model,name:df_hr_job_training.model_df_hr_trained_evaluation
+msgid "Trained evaluation"
+msgstr "Evaluación del adiestrado"
+
+#. module: df_hr_job_training
+#: view:df.hr.job.training.plan:0
+#: field:df.hr.job.training.plan,stage_objective_task_ids:0
+msgid "Stage objectives and tasks"
+msgstr "Objetivos y tareas por etapa"
+
+#. module: df_hr_job_training
+#: model:df.hr.classifier.training.stage,name:df_hr_job_training.Presentation_initial
+msgid "Presentation and initial orientation"
+msgstr "Presentación y orientación inicial"
+
+#. module: df_hr_job_training
+#: view:df.hr.classifier.training.stage:0
+msgid "Training stages"
+msgstr "Etapas del adiestramiento"
+
+#. module: df_hr_job_training
+#: field:df.hr.trained.evaluation,until_date:0
+msgid "Until"
+msgstr "Hasta"
+
+#. module: df_hr_job_training
+#: model:df.hr.classifier.training.stage,name:df_hr_job_training.General_preparation
+msgid "General preparation"
+msgstr "Preparación general"
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.evaluation:0
+#: model:ir.ui.menu,name:df_hr_job_training.df_hr_trained_evaluation_item_menu
+msgid "Job training evaluation"
+msgstr "Evaluación de adiestramiento"
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.evaluation:0
+msgid "Job training evaluations"
+msgstr "Evaluaciones de adiestramiento"
+
+#. module: df_hr_job_training
+#: field:df.hr.job.training.plan,specialty_id:0
+#: field:df.hr.trained.evaluation,specialty_id:0
+msgid "Specialty"
+msgstr "Especialidad"
+
+#. module: df_hr_job_training
+#: view:df.hr.job.training.plan:0
+#: view:df.hr.trained.evaluation:0
+#: field:df.hr.job.training.plan,department_id:0
+#: field:df.hr.trained.evaluation,department_id:0
+msgid "Work area"
+msgstr "Departamento"
+
+#. module: df_hr_job_training
+#: constraint:df.hr.job.training.plan:0
+msgid "In stage objectives can only be an entry for each stage."
+msgstr "En los objetivos por etapa solo puede haber una entrada de cada etapa."
+
+#. module: df_hr_job_training
+#: constraint:df.hr.job.training.plan:0
+msgid "You must assign objectives for the stages:Presentation and initial orientation,General preparation,Specific preparation and Final evaluation."
+msgstr "Debe asignar objetivos para las etapas: Presentación y orientación inicial, Preparación general, Preparación específica y Evaluación final."
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.evaluation:0
+msgid "Attitude to work and responsibility tasks"
+msgstr "Actitud ante el trabajo y responsabilidad ante las tareas"
+
+#. module: df_hr_job_training
+#: selection:df.hr.job.training.plan,states:0
+msgid "Approved"
+msgstr "Aprobado"
+
+#. module: df_hr_job_training
+#: selection:df.hr.job.training.plan,states:0
+msgid "Modified"
+msgstr "Modificado"
+
+#. module: df_hr_job_training
+#: selection:df.hr.trained.evaluation,states:0
+msgid "Approved"
+msgstr "Aprobada"
+
+#. module: df_hr_job_training
+#: selection:df.hr.trained.evaluation,states:0
+msgid "Modified"
+msgstr "Modificada"
+
+#. module: df_hr_job_training
+#: view:df.hr.job.training.plan:0
+#: field:df.hr.trained.task,name:0
+#: view:df.hr.trained.task:0
+msgid "Task"
+msgstr "Tarea"
+
+#. module: df_hr_job_training
+#: view:df.hr.job.training.plan:0
+msgid "Modify plan"
+msgstr "Modificar plan"
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.evaluation:0
+msgid "Modify evaluation"
+msgstr "Modificar evaluación"
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.evaluation:0
+#: field:df.hr.trained.evaluation,responsibility:0
+msgid "Responsibility"
+msgstr "Responsabilidad"
+
+#. module: df_hr_job_training
+#: model:df.hr.classifier.training.stage,name:df_hr_job_training.Specific_preparation
+msgid "Specific preparation"
+msgstr "Preparación específica"
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.evaluation:0
+#: field:df.hr.trained.evaluation,relation:0
+msgid "Relations with the working collective"
+msgstr "Relaciones con el colectivo de trabajo"
+
+#. module: df_hr_job_training
+#: constraint:df.hr.trained.evaluation:0
+msgid "The evaluation period must be in the range of duration of the job training plan."
+msgstr "El período de evaluación debe estar dentro del rango de duración del plan de adiestramiento laboral."
+
+#. module: df_hr_job_training
+#: constraint:df.hr.trained.evaluation:0
+msgid "No stages added."
+msgstr "No hay etapas añadidas."
+
+#. module: df_hr_job_training
+#: view:df.hr.job.training.plan:0
+msgid "Tutor"
+msgstr "Tutor"
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.evaluation:0
+msgid "Objective results"
+msgstr "Resultados por objetivo"
+
+#. module: df_hr_job_training
+#: view:df.hr.job.training.plan:0
+#: view:df.hr.trained.task:0
+msgid "Date range"
+msgstr "Rango de fechas"
+
+#. module: df_hr_job_training
+#: view:df.hr.job.training.plan:0
+msgid "Stage objectives"
+msgstr "Objetivos por etapa"
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.evaluation:0
+msgid "End of stage"
+msgstr "¿Ha concluido una etapa?"
+
+#. module: df_hr_job_training
+#: view:df.hr.job.training.plan:0
+#: field:df.hr.trained.stage.objective.task,objective_ids:0
+msgid "Objectives"
+msgstr "Objetivos"
+
+#. module: df_hr_job_training
+#: view:df.hr.job.training.plan:0
+#: view:df.hr.trained.evaluation:0
+msgid "State"
+msgstr "Estado"
+
+#. module: df_hr_job_training
+#: model:ir.ui.menu,name:df_hr_job_training.df_hr_job_training_top_menu
+msgid "Job Training"
+msgstr "Adiestramiento laboral"
+
+#. module: df_hr_job_training
+#: model:ir.ui.menu,name:df_hr_job_training.df_hr_classifier_job_training_group_menu
+msgid "Job training"
+msgstr "Adiestramiento"
+
+#. module: df_hr_job_training
+#: view:df.hr.job.training.plan:0
+#: field:df.hr.job.training.plan,employee_id:0
+#: view:df.hr.trained.evaluation:0
+#: field:df.hr.trained.evaluation,employee_id:0
+msgid "Employee"
+msgstr "Empleado"
+
+#. module: df_hr_job_training
+#: field:df.hr.job.training.plan,start_date:0
+#: field:df.hr.trained.task,start_date:0
+msgid "Start date"
+msgstr "Fecha de inicio"
+
+#. module: df_hr_job_training
+#: field:df.hr.job.training.plan,name:0
+#: field:df.hr.trained.evaluation,name:0
+#: field:df.hr.trained.evaluation.domain,name:0
+msgid "Name"
+msgstr "Nombre"
+
+#. module: df_hr_job_training
+#: sql_constraint:df.hr.classifier.training.stage:0
+msgid "The code must be unique!"
+msgstr "El código debe ser único!"
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.evaluation:0
+msgid "Evaluation period"
+msgstr "Período de evaluación"
+
+#. module: df_hr_job_training
+#: field:df.hr.job.training.plan,position_id:0
+#: field:df.hr.trained.evaluation,position_id:0
+msgid "Job for preparing"
+msgstr "Cargo para el que se prepara"
+
+#. module: df_hr_job_training
+#: view:df.hr.job.training.plan:0
+#: field:df.hr.job.training.plan,stage_task_ids:0
+msgid "Stage tasks"
+msgstr "Tareas por etapa"
+
+#. module: df_hr_job_training
+#: view:df.hr.job.training.plan:0
+#: field:df.hr.trained.stage.objective.task,training_plan_id:0
+#: model:ir.ui.menu,name:df_hr_job_training.df_hr_trained_plan_item_menu
+msgid "Job training plan"
+msgstr "Plan de adiestramiento laboral"
+
+#. module: df_hr_job_training
+#: view:df.hr.job.training.plan:0
+msgid "Job training plans"
+msgstr "Planes de adiestramiento laboral"
+
+#. module: df_hr_job_training
+#: field:df.hr.classifier.training.stage,name:0
+#: view:df.hr.job.training.plan:0
+#: field:df.hr.trained.stage.objective.task,stage_id:0
+#: field:df.hr.evaluated.trained.objective,stage:0
+msgid "Stage"
+msgstr "Etapa"
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.evaluation:0
+msgid "Stages in the period"
+msgstr "Etapas contenidas en el período de evaluación"
+
+#. module: df_hr_job_training
+#: field:df.hr.trained.evaluation,stage_names:0
+#: field:df.hr.trained.evaluation,stage_ids:0
+msgid "Stages in the period"
+msgstr "Etapas en el período"
+
+#. module: df_hr_job_training
+#: selection:df.hr.job.training.plan,states:0
+msgid "Created"
+msgstr "Creado"
+
+#. module: df_hr_job_training
+#: selection:df.hr.trained.evaluation,states:0
+msgid "Created"
+msgstr "Creada"
+
+#. module: df_hr_job_training
+#: constraint:df.hr.trained.evaluation:0
+msgid "There are evaluations with that evaluation period."
+msgstr "Ya existen evaluaciones con ese período de evaluación."
+
+#. module: df_hr_job_training
+#: constraint:df.hr.job.training.plan:0
+msgid "The duration of the plan should not be less than six months."
+msgstr "El plan debe tener un mínimo de seis meses de duración."
+
+#. module: df_hr_job_training
+#: constraint:df.hr.job.training.plan:0
+msgid "In stage tasks the date rank should be in the duration rank of the plan."
+msgstr "En las tareas por etapa el rango de fechas debe estar dentro del rango de duración del plan."
+
+#. module: df_hr_job_training
+#: view:df.hr.job.training.plan:0
+#: field:df.hr.trained.stage.objective.task,task_ids:0
+msgid "Tasks"
+msgstr "Tareas"
+
+#. module: df_hr_job_training
+#: field:df.hr.trained.evaluation,attitude:0
+msgid "Attitude to work and responsibility tasks"
+msgstr "Actitud ante el trabajo y responsabilidad ante las tareas"
+
+#. module: df_hr_job_training
+#: model:ir.model,name:df_hr_job_training.model_df_hr_trained_objective
+msgid "Trained objective"
+msgstr "Objetivo del adiestrado"
+
+#. module: df_hr_job_training
+#: field:df.hr.evaluated.trained.objective,trained_evaluation_id:0
+msgid "Trained evaluations"
+msgstr "Evaluaciones del adiestrado"
+
+#. module: df_hr_job_training
+#: model:df.hr.classifier.training.stage,name:df_hr_job_training.Final_evaluation
+msgid "Final evaluation"
+msgstr "Evaluación final"
+
+#. module: df_hr_job_training
+#: model:ir.model,name:df_hr_job_training.model_hr_department
+msgid "hr.department"
+msgstr "hr.departamento"
+
+#. module: df_hr_job_training
+#: view:df.hr.job.training.plan:0
+#: view:df.hr.trained.evaluation:0
+msgid "Group by..."
+msgstr "Agrupar por..."
+
+#. module: df_hr_job_training
+#: model:ir.model,name:df_hr_job_training.model_df_hr_evaluated_trained_objective
+msgid "Evaluated objective"
+msgstr "Objetivo evaluado"
+
+#. module: df_hr_job_training
+#: constraint:hr.department:0
+#: sql_constraint:hr.department:0
+msgid "The name must be unique per department!"
+msgstr "El nombre debe ser único por departamento"
+
+#. module: df_hr_job_training
+#: field:df.hr.job.training.plan,flag_button:0
+msgid "Flat Button Approved"
+msgstr "Flat Button Approved"
+
+#. module: df_hr_job_training
+#: constraint:df.hr.trained.evaluation:0
+msgid "This employee already has a final evaluation."
+msgstr "Este empleado ya tiene una evaluación final."
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.evaluation:0
+msgid "Objectives to obtain in the period and results obtained"
+msgstr "Objetivos a lograr en el período y resultados alcanzados"
+
+#. module: df_hr_job_training
+#: field:df.hr.trained.evaluation,objective_ids:0
+msgid "Evaluated objectives"
+msgstr "Objetivos evaluados"
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.evaluation:0
+#: field:df.hr.evaluated.trained.objective,evaluation_domain_id:0
+#: field:df.hr.trained.evaluation,evaluation_domain_id:0
+msgid "Evaluation"
+msgstr "Evaluación"
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.evaluation:0
+msgid "Evaluation..."
+msgstr "Evaluación..."
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.evaluation:0
+msgid "Evaluation per objective..."
+msgstr "Evaluación por objetivo..."
+
+#. module: df_hr_job_training
+#: view:df.hr.job.training.plan:0
+msgid "Responsible for  plan compliance"
+msgstr "Responsable del cumplimiento del plan"
+
+#. module: df_hr_job_training
+#: model:ir.model,name:df_hr_job_training.model_df_hr_trained_task
+msgid "Trained task"
+msgstr "Tarea del adiestrado"
+
+#. module: df_hr_job_training
+#: field:df.hr.job.training.plan,employee_function:0
+#: field:df.hr.trained.evaluation,employee_function:0
+msgid "unknown"
+msgstr "unknown"
+
+#. module: df_hr_job_training
+#: view:df.hr.job.training.plan:0
+msgid "Responsible for plan approval"
+msgstr "Responsable de aprobar el plan"
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.evaluation:0
+msgid "Responsible for evaluation approval"
+msgstr "Responsable de aprobar la evaluación"
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.evaluation:0
+#: field:df.hr.trained.evaluation,stage_result:0
+msgid "Stage results"
+msgstr "Resultados en la etapa concluida"
+
+#. module: df_hr_job_training
+#: field:df.hr.job.training.plan,approved_by:0
+msgid "Approved by"
+msgstr "Aprobado por"
+
+#. module: df_hr_job_training
+#: field:df.hr.trained.evaluation,approved_by:0
+msgid "Approved by"
+msgstr "Aprobada por"
+
+#. module: df_hr_job_training
+#: view:df.hr.job.training.plan:0
+msgid "Stage tasks"
+msgstr "Tareas por etapa"
+
+#. module: df_hr_job_training
+#: field:df.hr.trained.evaluation,since_date:0
+msgid "Since"
+msgstr "Desde"
+
+#. module: df_hr_job_training
+#: view:df.hr.classifier.training.stage:0
+msgid "Training stages search"
+msgstr "Buscar etapas del adiestamiento"
+
+#. module: df_hr_job_training
+#: view:df.hr.job.training.plan:0
+msgid "Job training plan list"
+msgstr "Lista de plan de adiestramiento laboral"
+
+#. module: df_hr_job_training
+#: field:df.hr.job.training.plan,end_date:0
+#: field:df.hr.trained.task,end_date:0
+msgid "End date"
+msgstr "Fecha de fin"
+
+#. module: df_hr_job_training
+#: field:df.hr.classifier.training.stage,code:0
+#: field:df.hr.trained.evaluation.domain,code:0
+msgid "Code"
+msgstr "Código"
+
+#. module: df_hr_job_training
+#: view:df.hr.job.training.plan:0
+msgid "Approve plan"
+msgstr "Aprobar el plan"
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.evaluation:0
+msgid "Approve evaluation"
+msgstr "Aprobar evaluación"
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.evaluation:0
+#: field:df.hr.trained.evaluation,evaluation_date:0
+msgid "Evaluation date"
+msgstr "Fecha de la evaluación"
+
+#. module: df_hr_job_training
+#: constraint:df.hr.job.training.plan:0
+msgid "In stage objectives and tasks can only be an entry for each stage."
+msgstr "En Objetivos y tareas por etapa solo puede haber una entrada de cada etapa."
+
+#. module: df_hr_job_training
+#: help:df.hr.job.training.plan,approved_by:0
+msgid "The manager of the department to which is assigned the trained is responsible to approve the plan."
+msgstr "El jefe del departamento al que se asignó el adiestrado es el responsable de aprobar el plan."
+
+#. module: df_hr_job_training
+#: help:df.hr.trained.evaluation,approved_by:0
+msgid "The manager of the department to which is assigned the trained is responsible to approve the evaluation."
+msgstr "El jefe del departamento al que se asignó el adiestrado es el responsable de aprobar la evaluación."
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.evaluation:0
+#: field:df.hr.trained.evaluation,discipline:0
+msgid "Results in labor discipline"
+msgstr "Resultados en la disciplina laboral"
+
+#. module: df_hr_job_training
+#: view:df.hr.classifier.training.stage:0
+#: model:ir.model,name:df_hr_job_training.model_df_hr_classifier_training_stage
+msgid "Training stage"
+msgstr "Etapa del adiestramiento"
+
+#. module: df_hr_job_training
+#: sql_constraint:df.hr.classifier.training.stage:0
+msgid "Stage must be unique!"
+msgstr "La etapa debe ser única!"
+
+#. module: df_hr_job_training
+#: field:df.hr.job.training.plan,responsible_id:0
+msgid "Responsible"
+msgstr "Responsable"
+
+#. module: df_hr_job_training
+#: view:df.hr.job.training.plan:0
+msgid "General information"
+msgstr "Información general"
+
+#. module: df_hr_job_training
+#: field:df.hr.evaluated.trained.objective,objective:0
+#: field:df.hr.evaluated.trained.objective,objective_id:0
+#: field:df.hr.trained.evaluation,objective_id:0
+#: view:df.hr.job.training.plan:0
+#: view:df.hr.trained.evaluation:0
+#: field:df.hr.trained.objective,name:0
+msgid "Objective"
+msgstr "Objetivo"
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.evaluation:0
+msgid "Trained information"
+msgstr "Información del adiestrado"
+
+#. module: df_hr_job_training
+#: model:ir.model,name:df_hr_job_training.model_df_hr_trained_stage_objective_task
+msgid "Trained stage objective and task"
+msgstr "Objetivo y tarea por etapa del adiestrado"
+
+#. module: df_hr_job_training
+#: constraint:df.hr.trained.evaluation:0
+msgid "The start date must be equal or less than the end date of the job training plan."
+msgstr "La fecha de inicio debe ser menor o igual que la fecha de fin del plan de adiestramiento laboral."
+
+#. module: df_hr_job_training
+#: field:df.hr.trained.objective,stage_objective_id:0
+msgid "Trained stage objectives"
+msgstr "Objetivos por etapas del adiestrado"
+
+#. module: df_hr_job_training
+#: model:ir.actions.act_window,name:df_hr_job_training.df_hr_training_stage_action
+#: model:ir.ui.menu,name:df_hr_job_training.df_hr_training_stage_item_menu
+msgid "Training stages"
+msgstr "Etapas del adiestramiento"
+
+#. module: df_hr_job_training
+#: field:df.hr.trained.task,stage_task_id:0
+#: model:ir.model,name:df_hr_job_training.model_df_hr_trained_stage_task
+msgid "Trained stage task"
+msgstr "Tarea por etapa del adiestrado"
+
+#. module: df_hr_job_training
+#: field:df.hr.evaluated.trained.objective,result:0
+#: view:df.hr.trained.evaluation:0
+msgid "Results"
+msgstr "Resultados"
+
+#. module: df_hr_job_training
+#: view:df.hr.job.training.plan:0
+#: field:df.hr.job.training.plan,states:0
+#: view:df.hr.trained.evaluation:0
+#: field:df.hr.trained.evaluation,states:0
+msgid "State"
+msgstr "Estado"
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.evaluation:0
+msgid "Job training evaluation list"
+msgstr "Lista de evaluación del adiestramiento laboral"
+
+#. module: df_hr_job_training
+#: code:addons/df_hr_job_training/df_hr_job_training.py:0
+#, python-format
+msgid "You can not delete this stage because belongs to the domain\'s application!"
+msgstr "Usted no puede eliminar esa etapa debido a que pertenece al dominio de la aplicación!"
+
+#. module: df_hr_job_training
+#: code:addons/df_hr_job_training/df_hr_job_training.py:0
+#, python-format
+msgid "You can not modify this stage because belongs to the domain\'s application!"
+msgstr "Usted no puede modificar esa etapa debido a que pertenece al dominio de la aplicación!"
+
+#. module: df_hr_job_training
+#: code:addons/df_hr_job_training/df_hr_job_training.py:0
+#, python-format
+msgid "You can not change the employee for this plan."
+msgstr "Usted no puede cambiar el empleado para este plan."
+
+#. module: df_hr_job_training
+#: code:addons/df_hr_job_training/df_hr_job_training.py:0
+#, python-format
+msgid "You must assign a manager to the department to which belongs the trained."
+msgstr "Debe asignarse un jefe al departamento al cual pertenece el adiestrado."
+
+#. module: df_hr_job_training
+#: code:addons/df_hr_job_training/df_hr_job_training.py:0
+#, python-format
+msgid "You don\'t have permission to approve this plan."
+msgstr "Usted no tiene permisos para aprobar este plan."
+
+#. module: df_hr_job_training
+#: code:addons/df_hr_job_training/df_hr_job_training.py:0
+#, python-format
+msgid "You don\'t have permission to change the state of this plan to modified."
+msgstr "Usted no tiene permisos para cambiar el estado de este plan a modificado."
+
+#. module: df_hr_job_training
+#: code:addons/df_hr_job_training/df_hr_job_training.py:0
+#, python-format
+msgid "You don\'t have permission to remove this plan."
+msgstr "Usted no tiene permisos para eliminar este plan."
+
+#. module: df_hr_job_training
+#: code:addons/df_hr_job_training/df_hr_job_training.py:0
+#, python-format
+msgid "You don\'t have permission to approve this evaluation."
+msgstr "Usted no tiene permisos para aprobar esta evaluación."
+
+#. module: df_hr_job_training
+#: code:addons/df_hr_job_training/df_hr_job_training.py:0
+#, python-format
+msgid "You don\'t have permission to change the state of this evaluation to modified."
+msgstr "Usted no tiene permisos para cambiar el estado de esta evaluación a modificada."
+
+#. module: df_hr_job_training
+#: code:addons/df_hr_job_training/df_hr_job_training.py:0
+#, python-format
+msgid "You don\'t have permission to remove this evaluation."
+msgstr "Usted no tiene permisos para eliminar esta evaluación."
+
+#. module: df_hr_job_training
+#: model:ir.ui.menu,name:df_hr.df_hr_job_training_board_item_menu
+#: view:board.board:0
+#: model:ir.ui.menu,name:df_hr_job_training.df_hr_job_training_board_item_menu
+msgid "Job Training Board"
+msgstr "Adiestramiento"
+
+#. module: df_hr_job_training
+#: view:board.board:0
+#: model:ir.actions.act_window,name:df_hr_job_training.df_hr_job_training_board_action
+msgid "Current employees under job training"
+msgstr "Empleados en adiestramiento laboral"
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.evaluation.domain:0
+msgid "Domains training evaluation search"
+msgstr "Búsqueda de dominios de evaluación de adiestramiento"
+
+#. module: df_hr_job_training
+#: sql_constraint:df.hr.trained.evaluation.domain:0
+msgid "The name must be unique!"
+msgstr "El nombre debe ser único!"
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.evaluation.domain:0
+#: model:ir.model,name:df_hr_job_training.model_df_hr_trained_evaluation_domain
+msgid "Domain training evaluation"
+msgstr "Dominio de evaluación de adiestramiento"
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.evaluation.domain:0
+msgid "Domain training evaluation list"
+msgstr "Lista de dominios de evaluación de adiestramiento"
+
+#. module: df_hr_job_training
+#: model:ir.actions.act_window,name:df_hr_job_training.df_hr_trained_evaluation_domain_action
+#: model:ir.ui.menu,name:df_hr_job_training.df_hr_trained_evaluation_domain_item_menu
+msgid "Domains evaluation"
+msgstr "Dominios de evaluación"
+
+#. module: df_hr_job_training
+#: model:ir.ui.menu,name:df_hr_job_training.df_hr_trained_objective_item_menu
+msgid "Training objectives"
+msgstr "Objetivos del adiestrado"
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.objective:0
+#: model:ir.actions.act_window,name:df_hr_job_training.df_hr_trained_objective_action
+msgid "Training objective"
+msgstr "Objetivo del adiestrado"
+
+#. module: df_hr_job_training
+#: model:ir.actions.act_window,name:df_hr_job_training.df_hr_trained_evaluation_domain_action
+msgid "Domains training evaluation"
+msgstr "Dominios de evaluación de adiestramiento"
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.objective:0
+msgid "Training objective search"
+msgstr "Búsqueda de objetivos del adiestrado"
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.objective:0
+msgid "Training objective list"
+msgstr "Lista de objetivos del adiestrado"
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.evaluation:0
+msgid "Trained opinion"
+msgstr "Opinión del adiestrado"
+
+#. module: df_hr_job_training
+#: view:df.hr.job.training.plan:0
+msgid "Print Job Training Plan"
+msgstr "Imprimir plan"
+
+#. module: df_hr_job_training
+#: field:df.hr.trained.evaluation,ended_stage_id:0
+msgid "Ended Stage"
+msgstr "Etapa concluida"
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.evaluation:0
+#: field:df.hr.trained.evaluation,evaluation_stage_id:0
+msgid "Stage of evaluation"
+msgstr "Etapa de evaluación"
+
+#. module: df_hr_job_training
+#: field:df.hr.trained.evaluation,end_stage:0
+msgid "Yes"
+msgstr "Sí"
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.evaluation:0
+msgid "Print Trained Evaluation"
+msgstr "Imprimir evaluación"
+
+#. module: df_hr_job_training
+#: constraint:df.hr.trained.evaluation:0
+msgid "The evaluation date must be greater than or equal to the end of the evaluation period."
+msgstr "La fecha de la evaluación debe ser mayor o igual que la fecha de fin del período de evaluación."
+
+#. module: df_hr_job_training
+#: constraint:df.hr.trained.evaluation:0
+msgid "The stages in the period must contain the evaluation stage."
+msgstr "En las etapas contenidas en el período de evaluación debe incluirse la etapa de evaluación."
+
+#. module: df_hr_job_training
+#: constraint:df.hr.trained.evaluation:0
+msgid "The stages in the period must contain the ended stage."
+msgstr "En las etapas contenidas en el período de evaluación debe incluirse la etapa concluida."
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.evaluation:0
+msgid "Show evaluations with ended stage"
+msgstr "Mostrar evaluaciones con etapa concluida"
+
+#. module: df_hr_job_training
+#: view:df.hr.trained.evaluation:0
+msgid "Show final evaluations"
+msgstr "Mostrar evaluaciones finales"
+
+#. module: df_hr_job_training
+#: constraint:df.hr.trained.evaluation:0
+msgid "There are evaluations of that evaluation period."
+msgstr "Ya existen evaluaciones creadas dentro de ese período de evaluación."
+
+#. module: df_hr_job_training
+#: code:addons/df_hr_job_training/df_hr_job_training.py:0
+#, python-format
+msgid "The department %s can't be deleted because is used by other job training plans. Try deleting the job training plans first."
+msgstr "El departamento %s no puede eliminarse porque está siendo usado en un plan de adiestramiento laboral. Intente primero eliminar a el plan."
+
+#. module: df_hr_job_training
+#: code:addons/df_hr_job_training/df_hr_job_training.py:0
+#, python-format
+msgid "The department %s can't be deleted because is used by other trained evaluations. Try deleting the trained evaluations first."
+msgstr "El departamento %s no puede eliminarse porque está siendo usado en una evaluación de adiestramiento laboral. Intente primero eliminar la evaluación."
+
+#. module: df_hr_job_training
+#: code:addons/df_hr_job_training/df_hr_job_training.py:0
+#, python-format
+msgid "The position %s can't be deleted because is used by other job training plans. Try deleting the job training plans first."
+msgstr "El cargo %s no puede eliminarse porque está siendo usado en un plan de adiestramiento laboral. Intente primero eliminar a el plan."
+
+#. module: df_hr_job_training
+#: code:addons/df_hr_job_training/df_hr_job_training.py:0
+#, python-format
+msgid "The position %s can't be deleted because is used by other trained evaluations. Try deleting the trained evaluations first."
+msgstr "El cargo %s no puede eliminarse porque está siendo usado en una evaluación de adiestramiento laboral. Intente primero eliminar la evaluación."
+
+#. module: df_hr_job_training
+#: code:addons/df_hr_job_training/df_hr_job_training.py:0
+msgid "job.training.plan"
+msgstr "Plan de adiestramiento laboral"
+
+#. module: df_hr_job_training
+#: code:addons/df_hr_job_training/df_hr_job_training.py:0
+msgid "trained.evaluation"
+msgstr "Evaluación de adiestramiento laboral"

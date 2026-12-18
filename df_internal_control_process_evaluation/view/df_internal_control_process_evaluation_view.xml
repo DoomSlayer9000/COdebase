@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+    <data>                
+            <record model="ir.ui.view" id="df_internal_control_evaluation_tree_view">
+                <field name="name">df.internal.control.evaluation.tree</field>
+                <field name="model">df.internal.control.evaluation</field>
+                <field name="type">tree</field>
+                <field name="arch" type="xml">
+                    <tree string="Evaluations" editable="bottom">
+                        <field name="evaluation_plan_id" options='{"nocreate": true}'/>
+                        <field name="evaluation_subprocess_id" required="not context.get('form',False)" 
+                               invisible="context.get('form',False)" options='{"nocreate": true}' 
+                               on_change="onchange_variable_evaluation_domain(evaluation_subprocess_id)"/>
+                        <field name="variable_evaluation_id" options='{"nocreate": true}'
+                               on_change="onchange_variable_evaluation_domain(evaluation_subprocess_id)"/>
+                        <field name="option_evaluation_id" options='{"nocreate": true}' 
+                               on_change="onchange_evaluation_result(option_evaluation_id, variable_evaluation_id)"/>
+                        <field name="evaluation_result" options='{"rosend":"1"}'/>
+                    </tree>
+                </field>
+            </record>
+
+            <!-- Evaluation Search -->
+            <record model="ir.ui.view" id="df_internal_control_evaluation_search_view">
+                <field name="name">df.internal.control.evaluation.search</field>
+                <field name="model">df.internal.control.evaluation</field>
+                <field name="type">search</field>
+                <field name="arch" type="xml">
+                    <search>
+                        <group>
+                            <field name="evaluation_plan_id"/>
+                            <separator orientation="vertical"/>
+                            <field name="evaluation_subprocess_id" domain="[]"/>
+                            <separator orientation="vertical"/>
+                            <field name="variable_evaluation_id" domain="[]"/>
+                            <separator orientation="vertical"/>
+                            <field name="option_evaluation_id" domain="[]"/>
+                        </group>
+                        <newline/>
+                        <group string="Group by ...">
+                            <filter string="Evaluation Plan" icon="gtk-index" 
+                                    domain="[]" context="{'group_by':'evaluation_plan_id'}" 
+                                    help="Group to the evaluation according the evaluation plan"/>
+                            <separator orientation="vertical"/>
+                            <filter string="Subprocess Evaluation" icon="terp-project" 
+                                    domain="[]" context="{'group_by':'evaluation_subprocess_id'}" 
+                                    help="Group to the evaluation according the evaluation subprocess"/>
+                            <separator orientation="vertical"/>                            
+                            <filter string="Variable Evaluation" icon="terp-stock_format-scientific" 
+                                    domain="[]" context="{'group_by':'variable_evaluation_id'}" 
+                                    help="Group to the evaluation according the variable evaluation"/>
+                            <separator orientation="vertical"/>
+                            <filter string="Option Evaluation" icon="terp-stock_format-default" 
+                                    domain="[]" context="{'group_by':'option_evaluation_id'}" 
+                                    help="Group to the evaluation according the option evaluation"/>
+                            <separator orientation="vertical"/>
+                        </group>                                                      
+                    </search>
+                </field>
+            </record>            
+
+            <record model="ir.actions.act_window" id="df_action_internal_control_evaluation_form">
+                <field name="res_model">df.internal.control.evaluation</field>         
+                <field name="view_type">form</field>
+                <field name="view_mode">tree</field>
+                <field name="view_id" ref="df_internal_control_evaluation_tree_view"/>
+                <field name="limit">10</field>
+            </record>
+
+            <menuitem id="df_internal_control_evaluation_item_menu" 
+                      name="Evaluation" 
+                      parent="df_internal_control_base.df_internal_control_evaluation_subprocess_evaluation_group_menu" 
+                      action="df_action_internal_control_evaluation_form" sequence="5"
+                      groups="df_internal_control_base.group_internal_control_manager,df_internal_control_base.group_internal_control_user"/>
+    
+    </data>
+</openerp>

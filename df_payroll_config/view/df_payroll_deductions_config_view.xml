@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <!-- Deductions Type Definitions -->
+        <record id="view_df_payroll_deduction_type_list_view" model="ir.ui.view">
+            <field name="name">hr.payroll.deduction.type.tree</field>
+            <field name="model">hr.payroll.deduction.type</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Deduction types">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="rule_id"/>
+                </tree>
+            </field>
+        </record>
+        <record id="view_df_payroll_deduction_type_tree" model="ir.ui.view">
+            <field name="name">hr.payroll.deduction.type.tree</field>
+            <field name="model">hr.payroll.deduction.type</field>
+            <field name="type">tree</field>
+            <field name="field_parent">children_ids</field> 
+            <field name="arch" type="xml">
+                <tree string="Deduction types">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="rule_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_df_payroll_deduction_type_filter" model="ir.ui.view">
+            <field name="name">hr.payroll.deduction.type.select</field>
+            <field name="model">hr.payroll.deduction.type</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Deduction types">
+                    <group col="8" colspan="4">
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="rule_id"/>
+                    </group>
+                    <newline/>
+                </search>
+            </field>
+        </record>
+
+        <record id="view_df_employee_deduction_type_form" model="ir.ui.view">
+            <field name="name">hr.payroll.deduction.type.form</field>
+            <field name="model">hr.payroll.deduction.type</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Deduction type">
+                    <group col="6" colspan="6">
+                        <field name="name" select="1"/>
+                        <field name="code" select="1"/>
+                        <field name="rule_id" select="1"/>
+                        <field name="update_submayor"/>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_view_df_payroll_deduction_type_list_form" model="ir.actions.act_window">
+            <field name="res_model">hr.payroll.deduction.type</field>
+            <field name="view_type">form</field>
+            <field name="view_id" ref="view_df_payroll_deduction_type_list_view"/>
+        </record>
+        <menuitem
+            id="menu_df_payroll_deduction_type_view"
+            action="action_view_df_payroll_deduction_type_list_form"
+            parent="hr_payroll.payroll_configure"
+            sequence="05"
+            name="Deduction types"
+        />
+        <!-- End Deduction Definitions -->
+        
+    </data>
+</openerp>

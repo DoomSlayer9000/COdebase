@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		
+		<record id="df_procurement_form_view" model="ir.ui.view">
+            <field name="name">procurement.order.form.inherith</field>
+            <field name="model">procurement.order</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="procurement.procurement_form_view"/>
+            <field name="arch" type="xml">
+            	<field name="move_id" position="before">
+                        <field name="picking_id" />
+                </field>
+                <field name="close_move" position="replace">
+                	<field name="close_move" invisible="1" />
+                </field>
+                <field name="move_id" position="replace">
+                	<field name="move_id" invisible="1" />
+                </field>
+                <field name="location_id" position="replace">
+                        <field name="location_id" domain="[('usage','!=','view')]"/>
+                </field>
+            </field>
+        </record>
+        
+        <record id="procurement_exceptions" model="ir.actions.act_window">
+            <field name="name">Procurement Exception</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">procurement.order</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="procurement.view_procurement_filter"/>
+            <field name="help">Procurement Orders represent the need for a certain quantity of products, at a given time, in a given location. Sales Orders are one typical source of Procurement Orders (but these are distinct documents). Depending on the procurement parameters and the product configuration, the procurement engine will attempt to satisfy the need by reserving products from stock, ordering products from a supplier, or passing a manufacturing order, etc. A Procurement Exception occurs when the system cannot find a way to fulfill a procurement. Some exceptions will resolve themselves automatically, but others require manual intervention (those are identified by a specific error message).</field>
+        </record>
+		
+		<menuitem action="procurement_exceptions" id="procurement.menu_stock_procurement_action" parent="procurement.menu_stock_sched" sequence="50" groups="stock.group_stock_manager"/>
+
+		<!-- Procurement Request -->
+		<record model="ir.ui.view" id="view_procurement_request_form">
+			<field name="name">df.procurement.request.form</field>
+			<field name="model">df.procurement.request</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Request for Procurement">
+					<field name="code" readonly= '1'/>
+                    <field name="delivery_date" invisible="1"/> <!--attrs="{'readonly': [('state','!=','draft')]}"
+                           on_change="onchange_delivery_date(delivery_date, context)"-->
+                    <field name="emission_date" attrs="{'readonly': [('state','!=','draft')]}"/>
+                    <field name="date_planned" attrs="{'readonly': [('state','!=','draft')]}"/>
+                    <field name="location_id" domain="[('usage','in',('internal','asset'))]" attrs="{'readonly': [('state','!=','draft')]}"/>
+                    <field name="location_dest_id" domain="[('usage','not in',('internal','asset','view'))]" attrs="{'readonly': [('state','!=','draft')]}"/>
+                    <!-- <field name="remote_warehouse_id" attrs="{'readonly': [('state','!=','draft')]}"/> -->
+                    <notebook colspan="4">
+                        <page string="Products Request">
+                            <field name="line_ids" colspan="4" nolabel="1" attrs="{'readonly': [('state','!=','draft')]}">
+                                <tree editable="bottom">
+									<field name="product_id" on_change="onchange_product_id(product_id)" options='{"nocreate": true}'/>
+									<field name="product_uom" readonly="1" options='{"rosend": "1"}' />
+                                    <field name="required_qty"/>
+                                    <field name="state" readonly="1" options='{"rosend": "1"}' />
+								</tree>
+                            </field>
+
+                        </page>
+                    </notebook>
+                    <group colspan="3" col="4" name="states" >
+                        <field name="state" readonly="1" colspan="2" widget="statusbar"
+                            statusbar_visible="draft,request,done,cancel"
+                            statusbar_colors='{"request":"green","cancel":"darkgray","done":"darkgrey"}' />
+                    </group>
+                    <group colspan="1" col="4" name="button" >
+                        <button name="request" type="object" string="Request Products" states="draft"
+                                icon="terp-camera_test" help=""/>
+                        <button name="canceled"  type="object" string="Cancel"
+                                attrs="{'invisible': [('state','not in',('draft'))]}"
+                                icon="gtk-cancel" help=""/>
+                    </group>
+				</form>
+			</field>
+		</record>
+
+		<record model="ir.ui.view" id="view_procurement_request_tree">
+			<field name="name">df.procurement.request.tree</field>
+			<field name="model">df.procurement.request</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Request for Procurement" colors="green:state == 'request';darkgrey:state in ('cancel'); blue:state in ('done')">
+                    <field name="code" />
+                    <field name="emission_date" />
+                    <field name="date_planned" />
+                    <field name="location_id" />
+                    <field name="location_dest_id" />
+                    <field name="state"/>
+                </tree>
+			</field>
+		</record>
+
+        <record model="ir.ui.view" id="view_procurement_request_search">
+            <field name="name">df.procurement.request.search</field>
+            <field name="model">df.procurement.request</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Request for Procurement">
+	                <filter string="Draft"
+							name="draft"
+							icon="terp-document-new"
+							domain="[('state','=','draft')]"
+							help="Draft Procurement Requests" />
+					<filter string="Requested"
+							name="request"
+							icon="gtk-ok"
+							domain="[('state','=','request')]"
+							help="Requested Procurement Requests" />
+					<filter string="Done"
+							name="done"
+							icon="terp-folder-blue"
+							domain="[('state','=','done')]"
+							help="Done Procurement Requests" />
+					<filter string="Canceled"
+							name="cancel"
+							icon="gtk-cancel"
+							domain="[('state','=','cancel')]"
+							help="Canceled Procurement Requests" />
+                    <field name="code"/>
+                    <field name="emission_date"/>
+                    <field name="location_id"/>
+                </search>
+            </field>
+        </record>
+
+		<record model="ir.actions.act_window" id="df_action_procurement_request">
+			<field name="name">Procurement Request</field>
+			<field name="res_model">df.procurement.request</field>
+			<field name="context">{'search_default_draft': 1, 'search_default_request': 1}</field>
+		</record>
+
+        <menuitem action="df_action_procurement_request" id="menu_df_procurement_request"
+                  name="Request" parent="procurement.menu_stock_sched"/>
+
+
+
+
+    </data>
+</openerp>

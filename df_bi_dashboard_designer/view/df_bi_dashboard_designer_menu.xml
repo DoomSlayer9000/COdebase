@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+	<openerp>
+		<data>
+			# ------------------------------------------------------------------
+		    # Dashboard designer menu
+		    # ------------------------------------------------------------------    
+		    
+		   <menuitem name="Dashboard designer"  id="menu_dashboard_designer"  parent="df_bi.menu_bi" groups="df_bi.group_bi_manager"/>
+		    
+		    <record id="df_bi_dashboard_designer" model="ir.ui.menu"> 
+				<field name="name">Dashboard Designer</field>		
+				<field name="action" ref="action_dashboard_menu"/> 
+			</record>
+			
+			<record id="df_bi_dashboard_management" model="ir.ui.menu"> 
+				<field name="name">Dashboard Designer</field>		
+				<field name="action" ref="action_df_bi_dashboard_tree"/> 
+			</record>
+		    
+		    <menuitem name="Dashboard designer"  id="df_bi_dashboard_designer" parent="menu_dashboard_designer" groups="df_bi.group_bi_manager"/>
+		    
+		    <menuitem name="Dashboards"  id="df_bi_dashboard_management" parent="menu_dashboard_designer" groups="df_bi.group_bi_manager"/>
+    
+  		</data>
+	</openerp>

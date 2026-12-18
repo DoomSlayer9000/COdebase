@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+  <data>
+    
+		<!-- Issue Change Plan Form -->
+		<record id="df_issue_change_plan_form_view" model="ir.ui.view">
+			<field name="name">df.issue.change.plan.form</field>
+			<field name="model">df.issue.change.plan</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Issue Change Plan">
+					<group colspan="2" col="2">
+						<field name="name" select="1"/>
+                        <field name="change_ids" nolabel="1" colspan="4"/>                   
+                     
+                     <!-- <field name="task_ids" nolabel="1" colspan="4" context="{'form_view_ref' : 'df_issue_change_plan_task_form_view', 'tree_view_ref' : 'df_issue_change_plan_task_tree'}"
+                        	options='{"form_view_options": {"string": "Task"}}'/> -->   
+                        <field name="task_ids" nolabel="1" colspan="4" >
+                        	<tree string="Tasks">
+								<field name="name" select="1"/>
+								<field name="description" />
+                    			<field name="start_date" />
+                    			<field name="finish_date" />
+                        	</tree>
+                        	<form string="Task">
+								<group colspan="4" col="4">
+									<field name="name" select="1" required='True' />
+                        			<field name="start_date" required='True' />
+                        			<field name="description" required='True' />
+                        			<field name="finish_date" required='True' /> 
+								</group>                          
+							</form>
+                        	
+                        
+                        </field> 
+                    </group>                          
+				</form>
+			</field>
+		</record>	
+                        
+		<record id="df_issue_change_plan_issue_tree_view" model="ir.ui.view">
+			<field name="name">df.issue.change.plan.issue.tree.view</field>
+			<field name="model">df.issue.change.plan.issue</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree editable="top" string="Changes">
+                   <field name="issue_change_plan_ids" invisible="True"/>
+                   <field name="issue_change_plan_id" domain="[('id', 'in', eval(issue_change_plan_ids))]" options='{"nocreate": true}'/>
+                </tree>
+			</field>
+		</record>	
+
+		<!-- Issue Change Plan Tree -->
+		<record id="df_issue_change_plan_tree_view" model="ir.ui.view">
+			<field name="name">df.issue.change.plan.tree</field>
+			<field name="model">df.issue.change.plan</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Issue Change Plans">
+					<field name="name" select="1"/>
+                    <button name="show_taks_gantt" string="Tasks Gantt" type="object" icon="stock_gantt" />    			
+				</tree>
+			</field>
+		</record>
+		
+		
+				
+		<!-- Open Issue Change Plan Action -->
+		<record id="df_action_issue_change_plan_tree" model="ir.actions.act_window">
+			<field name="name">Issue Change Plans</field>
+			<field name="res_model">df.issue.change.plan</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_issue_change_plan_tree_view" />
+		</record>
+  <!-- Change Plan Issue Menu Item -->
+   <menuitem name="Issue Change Plan" id="df_menu_issue_change_plan_item_menu" parent="df_change_item_menu" action="df_action_issue_change_plan_tree" sequence="3"/>       
+</data>
+</openerp>

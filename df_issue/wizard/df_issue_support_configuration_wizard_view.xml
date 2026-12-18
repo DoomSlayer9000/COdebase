@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    
+    <record id="df_wizard_init_config_issue_inherit" model="ir.ui.view">
+			<field name="name">df.hr.init.config.form.issue.inherit</field>
+			<field name="model">df.hr.init.config</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="df_hr_base.df_wizard_init_config_view" />
+			<field name="arch" type="xml">
+				<data>
+					<xpath expr='//field[@name="formula_p2_calculation"]' position='after'>
+						<field name="hours" colspan="4" required="1" />
+				    </xpath>
+				</data>
+			</field>
+		</record> 
+    
+
+    </data>
+</openerp>

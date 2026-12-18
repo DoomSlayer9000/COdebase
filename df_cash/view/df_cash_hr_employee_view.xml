@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+		<record id="df_cash_employee_form_view_inherit" model="ir.ui.view">
+		    <field name="name">df.cash.employee.form.inherit</field>
+            <field name="model">hr.employee</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="df_hr_base.view_employee_form_inherit" />
+			<field name="arch" type="xml">
+				 <data>
+		            <xpath expr="//field[@name='user_id']" position="after">
+		            	<field name="create_partner"/>
+		            </xpath>
+		         </data>
+	        </field>
+	    </record>
+  	</data>
+</openerp>

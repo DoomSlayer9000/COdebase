@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+<document filename="test.pdf">
+  <template pageSize="(1000.0,612.0)" title="Test" author="Lisbety Carcasses" allowSplitting="20">
+    <pageTemplate id="first">
+		<pageGraphics>
+            <!--
+                    Corporate header
+            -->
+
+            <setFont name="Helvetica-Bold" size="15"/> 
+            <drawString x="12cm" y="20cm">PLANNED VISITS</drawString>
+            <setFont name="Helvetica-Bold" size="12"/>	
+			<drawString x="2cm" y="19cm">From: [[ formatLang(data['form']['initial_date'],date=True) ]]      To: [[ formatLang(data['form']['end_date'],date=True) ]]</drawString> 
+			<drawString x="2cm" y="18cm">Printed: [[ formatLang(time.strftime('%Y-%m-%d'),date=True) ]]</drawString> 
+                    
+<!--
+            Table header           
+-->            
+            <setFont name="Helvetica" size="12" />
+            <drawString x="1.3cm" y="16cm">Company</drawString>
+            <drawString x="5.8cm" y="16cm">Client</drawString>
+            <drawString x="14.5cm" y="16cm">Product</drawString>
+            <drawString x="19.0cm" y="16cm">Total</drawString>
+            <drawString x="21.0cm" y="16cm">Realized</drawString> 
+            
+                                      
+      </pageGraphics>
+      <frame id="first" x1="28.0" y1="57.0" width="678" height="380"/>
+    </pageTemplate>
+  </template>
+  <stylesheet>
+    <blockTableStyle id="Standard_Outline">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="Tabla4">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="Tabla3" rowHeights="1.25cm,1.25cm">
+	  <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <initialize>
+      <paraStyle name="all" alignment="justify"/>
+    </initialize>
+    
+    <paraStyle name="Standard" fontName="Helvetica" alignment="LEFT" fontSize="8.0"/>
+    <paraStyle name="Standard1" fontName="Helvetica" alignment="CENTER" fontSize="8.0"/>
+    <paraStyle name="Standardo" fontName="Helvetica"  leftIndent="0.0" fontSize="9.0"  leading="9" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="Standardt" fontName="Helvetica-Bold"  leftIndent="0.0" fontSize="10.0"  leading="9" spaceBefore="0.0" spaceAfter="0.0"/>
+    
+    <images/>
+  </stylesheet>
+  <story>
+    <blockTable colWidths="679.0" style="Tabla4">
+     <tr>  
+        <td>
+          <para style="Standard">[[repeatIn(get_visit_data(data['form']), 'visit') ]]</para>
+          <blockTable colWidths="122.0,250.0,113.0,70.0,40.0" rowHeights="0.50cm" style="Tabla3">
+            <tr>
+              <td>
+				<para style="Standardo">[[setTag('para','para',{'style': 'Standard'+visit.get('tipo')})]][[ visit.get('company') ]]</para>  
+			  </td>
+			  <td>         
+                <para style="Standard" >[[ visit['partner'] ]]
+                </para>
+              </td>
+              <td>         
+                <para style="Standard" >[[ visit['product'] ]]
+                </para>
+              </td>
+              <td>       
+                <para style="Standard1" >[[ visit['total'] ]]
+                </para>
+              </td> 
+              <td>         
+                <para style="Standard1" >[[ visit['realized'] ]]
+                </para>
+              </td>                   
+            </tr>
+          </blockTable>
+          <para style="Standard">
+            <font color="white"> </font>
+          </para>
+        </td>
+      </tr> 
+    </blockTable>    
+  </story>
+</document>

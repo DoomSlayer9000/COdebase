@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<openerp>
+   <data>
+  
+	    <record id="view_df_hr_ocupational_cat_wzd_form" model="ir.ui.view">
+	        <field name="name">df_hr.occupational_cat.wzd.view</field>
+	        <field name="model">df_hr.occupational.cat.wzd</field>
+	        <field name="type">form</field>
+	        <field name="arch" type="xml">
+	            <form string="Occupational Categories by Department Report">
+	                <label string="Generate report: Occupational Categories by Department" colspan="2" nolabel="1"/>
+	                <field name="extended" />
+	                <separator colspan="4"/>
+	                <group colspan="4" col="3">
+						<group colspan="1"></group>
+	                    <button icon='gtk-cancel' special="cancel" string="Cancel" />
+	                    <button icon="gtk-print" name="check_report" string="Generate Report" type="object" default_focus="1" />
+	                </group>
+	            </form>
+	        </field>
+	    </record> 
+	    
+		<record model="ir.actions.act_window" id="action_df_hr_occupational_cat_wzd">
+			<field name="name">Occupational Categories by Dptms</field>
+	        <field name="res_model">df_hr.occupational.cat.wzd</field>
+	        <field name="view_type">form</field>
+	        <field name="view_mode">form</field>
+	        <field name="target">new</field>
+		</record>
+	    
+	    <menuitem name="Occupational Categories by Dptms" id="menu_df_hr_occupational_cat_report" sequence="14" parent="menu_df_hr_template_reports_group_menu" action="action_df_hr_occupational_cat_wzd" />   
+  
+   </data>
+</openerp>

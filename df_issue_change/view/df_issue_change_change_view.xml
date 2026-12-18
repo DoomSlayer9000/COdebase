@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+
+		<!-- Issue Change Form -->
+		<record id="df_issue_change_change_form_view" model="ir.ui.view">
+			<field name="name">change.form</field>
+			<field name="model">df.issue.change.change</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Change">
+				  	<group col="2" colspan="2">						
+						<field name="type"/>
+						<field name="clasification"/>
+							
+					</group>
+						
+					<group colspan="2" col="2">
+						<field name="problem" select="1" />
+						<field name="estimated_time"/>  
+					</group>
+					<group colspan="4" col="1">
+					<separator colspan="8" string="Causes" />	
+						<field name="causes" nolabel="1"/>
+					<separator colspan="8" string="Description" />	
+						<field name="name" nolabel="1"/>	
+					</group>
+					  <separator colspan="4"/>
+					<field name="state" select="1" widget="statusbar" statusbar_visible="registered,accepted,rejected,implemented,closed" statusbar_colors='{"active":"blue"}'/>                            
+				</form>
+			</field>
+		</record>
+		
+		<!-- Issue Change Tree -->
+		<record id="df_issue_change_change_tree_view" model="ir.ui.view">
+			<field name="name">change.tree</field>
+			<field name="model">df.issue.change.change</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Changes">
+						<field name="name"/>
+						<field name="type"/>
+						<field name="acceptance_date"/>
+						<field name="closed_date"/>
+						<field name="state"/>
+						<button name="case_accept" string="Accept"
+                        states="registered" type="object" 
+                        icon="gtk-apply" />
+                        <button name="case_reject" string="Rejected"
+                        states="registered" type="object"
+                        icon="gtk-cancel" />						               
+				</tree>
+			</field>
+		</record>		
+		
+		<!-- Open Issue Problem Form Action -->
+		<record id="df_action_issue_change_change_tree" model="ir.actions.act_window">
+			<field name="name">Changes</field>
+			<field name="res_model">df.issue.change.change</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form,tree</field>
+			<field name="view_id" ref="df_issue_change_change_form_view" />
+		</record>
+		
+		<!-- Issue Change Search -->
+		<record id="df_issue_change_change_search_view" model="ir.ui.view">
+			<field name="name">change.search</field>
+			<field name="model">df.issue.change.change</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Changes">
+					<field name="type" select="1" />		              
+				</search>
+			</field>
+		</record>
+	</data>
+</openerp>

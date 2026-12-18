@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+	<openerp>
+	<data>
+
+		<record id="df_payment_request_form_view" model="ir.ui.view">
+			<field name="name">df.payment.request.form</field>
+			<field name="model">df.payment.request</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Payment request" >
+					<separator orientation="horizontal" string="General information" colspan="6" />
+					<group col="8" colspan="4">
+						<field name='id' invisible="1" />
+						<field name='company_id' on_change="onchange_company_id(company_id,context)" context="{'companies':True}" invisible="True"/>
+						<field name='is_debit' invisible="1" />
+						<field name='payment_request_type_id' string="Type" required="1" on_change="onchange_payment_request_type_id(partner_company_id,payment_request_type_id,partner_id,context)" domain="{('nature','=','debit')}" attrs="{'readonly': ['|',('state','not in',['draft','open']),('provenance','=','distribution')]}" context="{'is_debit':True,'travel':True}"/>
+						<field name='payment_request_type_currency' invisible="1" />
+						<field name='is_employee' invisible="1" />
+						<field name='pay_ord_currency' invisible="1" />
+						<field name='partner_company_id' invisible="1" />
+						<field name='payment_request_number' string="Number"/>
+						<field name='emission_date' on_change="onchange_check_emission_date(emission_date,context)" attrs="{'readonly': ['|',('provenance','!=','treasury'),('state','not in',['draft'])]}"/>
+						<field name='reception_date' on_change="onchange_check_reception_date(emission_date, reception_date,context)" attrs="{'readonly': [('state','not in',['draft', 'open', 'pending'])]}"/>
+						<field name='bank_account_id' required="1" string="Bank account" context="{'companies':True}" domain="{('partner_id','=', partner_company_id),('close_account','=',False),('currency','=',pay_ord_currency)}" attrs="{'readonly': ['|',('state','not in',['draft','open']),('payment_request_type_id','=',False)]}" />
+						<field name='provenance' on_change="onchange_provenance(provenance,context)" />
+						<field name='payment_request_id' string="Reference request" widget="many2one" domain="{('id','!=',id),('state','not in',('draft','discarded','rejected')),('payment_request_id','=',None),('payment_request_type_currency','!=',pay_ord_currency),('is_debit','=',is_debit)}"/>
+                    </group>
+                    <separator orientation="horizontal" string="Supplier information" colspan="6" />
+                    <group col="4" colspan="4">
+                        <field name='partner_id' string="Name" required="1" context="{'supplier':context.get('supplier', False)}" on_change="onchange_partner_id(partner_id,payment_request_type_id,context)" attrs="{'readonly': ['|',('provenance','not in', ['treasury', 'payroll']),('state','not in',['draft', 'open'])]}"/>
+                        <field name='partner_bank_account_id' string="Bank account" context="{'supplier':context.get('supplier', False), 'customer':context.get('customer', False)}" domain="{('partner_id','=',partner_id),('close_account','=',False)}" attrs="{'required': [('provenance','=','purchase')], 'readonly': ['|',('provenance','not in', ['treasury', 'payroll', 'cash']),('state','not in',['draft', 'open'])]}" />
+                    </group>
+					<separator orientation="horizontal" string="Amount" colspan="6" />
+					<group col="2" colspan="2">
+						<field name='amount' />
+						<field name='payed_amount' invisible="1"/>
+ 					    <field name='pending_amount' invisible="1"/>
+ 					    <field name='pending' invisible="1"/>
+                    <newline />
+   				        <field name='letter_amount' widget="char"/>
+					</group>
+					<notebook colspan="4">
+						<page string="Detail Lines">
+							<field name='detail_lines_ids' nolabel="1" colspan="4" 
+							widget="one2many"
+							on_change="onchange_lines_ids(detail_lines_ids,context)" 
+							options='{"list_view_options":{"view_id":"df_payment_request.df_payment_request_line_tree_view"}}'   
+							context="{'nature':context.get('nature', False)}"
+							attrs="{'readonly': ['|',('provenance','!=','treasury'),('state','not in',['draft'])]}"/>
+						</page>
+						<page string="Payment Orders">
+							<field name='payment_order_ids' nolabel="1" colspan="4" 
+									mode="tree" readonly="1" context="{'is_debit': True}">
+								<tree string="Payment Orders" options='{"isClarkGable": false}'>
+									<field name="company_id" groups="base.group_multi_company" />
+									<field name='payment_request_type_id' string="Type"/>
+								    <field name='payment_order_number' string="Number"/>
+								    <field name='emission_date' />
+								    <field name='reception_date' />
+								    <field name='partner_id' />
+								    <field name='provenance' />
+			                        <field name='payment_order_id' string="Reference order"/>
+								    <field name='amount' sum="Total Amount" />
+								    <field name='state' />
+									<field name='is_debit' invisible="1"/>
+								</tree>
+							</field>
+						</page>
+						<page string="State History">
+							<field name="state_historic_ids" colspan="4" nolabel="1"
+									mode="tree" attrs="{'readonly': True}" context="{'payment_request': True}">
+								<tree string="States history">
+									<field name="state" string="Request State" />
+									<field name="state_date" string="State date" />
+									<field name="user_name" string="User" />
+								</tree>
+							</field>
+						</page>
+						<page string="Observation">
+							<field name='observations' nolabel="1"/>
+						</page>
+					</notebook>
+					<separator orientation="horizontal" string="Status" colspan="6" />
+					<group col="8">
+						<field name="state" invisible="1" />
+						<field name="status_bar" widget="statusbar"/>
+						<button name="payment_request_open" icon="gtk-open" type="object" string="Request" states="draft" groups="df_payment_order.group_po_admin"/>
+						<button name="payment_request_pending" icon="gtk-find-and-replace" type="object" string="Pending" states="open" groups="df_payment_request.group_po_admin"/>
+					</group>
+					<group col="8">
+						<button name="generate_payment_order" string="Generate payment order" icon="gtk-go-forward" type="object" attrs="{'invisible': [('pending','=',True)]}"/>
+					</group>
+				</form>
+			</field>
+		</record>
+		
+		<record id="df_payment_request_tree_view" model="ir.ui.view">
+			<field name="name">df.payment.request.tree</field>
+			<field name="model">df.payment.request</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Payment requests" >
+						<field name="company_id" groups="base.group_multi_company" />
+                        <field name='payment_request_type_id' string="Type"/>
+					    <field name='payment_request_number' string="Number"/>
+					    <field name='emission_date' />
+					    <field name='reception_date' />
+					    <field name='partner_id' />
+					    <field name='provenance' />
+                        <field name='payment_request_id' string="Reference request"/>
+					    <field name='amount' sum="Total Amount" />
+					    <field name='payed_amount' sum="Total Payed Amount" />
+ 					    <field name='pending_amount' sum="Total Pending Amount" />
+ 					    <field name='pending' invisible="1"/>
+					    <field name='state' />
+						<field name='is_debit' invisible="1"/>
+						<button name="payment_request_open" icon="gtk-open" type="object" string="Request" states="draft" groups="df_payment_order.group_po_admin"/>
+						<button name="payment_request_pending" icon="gtk-find-and-replace" type="object" string="Pending" states="open" groups="df_payment_request.group_po_admin"/>
+						<button name="generate_payment_order" string="Generate payment order" icon="gtk-go-forward" type="object" attrs="{'invisible': [('pending','=',True)]}"/>
+				</tree>				
+			</field>
+		</record>
+
+		<record id="df_payment_request_search_view" model="ir.ui.view">
+			<field name="name">df.payment.request.search</field>
+			<field name="model">df.payment.request</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Search: Payment requests">
+					<filter string="Draft" name="state_draft" domain="[('state','in',['draft'])]" icon="terp-document-new"/>
+					<filter string="Pending" name="state_request" domain="[('state','in',['open','pending','approved'])]" icon="terp-document-new"/>
+					<filter string="Paid" name="state_paid" domain="[('state','in',['paid'])]" icon="terp-document-new"/>
+					<field name='payment_request_type_id' string="Type"/>
+				    <field name='payment_request_number' string="Number"/>
+				    <field name='state' />
+				    <field name='emission_date' />
+				    <field name='reception_date' />
+				    <field name='partner_id' />
+				    <field name='provenance' />
+				</search>
+			</field>
+		</record>
+		
+        <record model="ir.actions.act_window" id="df_payment_request_tree_view_action">
+                <field name="type">ir.actions.act_window</field>
+                <field name="res_model">df.payment.request</field>
+                <field name="view_type">form</field>
+                <field name="view_mode">tree,form</field>
+                <field name="view_id" ref="df_payment_request_tree_view"/>
+                <field name="context" eval="{'nature':'debit','supplier':True}"/>
+				<field name="domain">[('is_debit','=',True)]</field>
+        </record>
+        
+		<menuitem id="df_payment_request_general_menu" 
+		 			name="Request" 
+		  			parent="df_base.df_finance_top_menu"
+		  			groups="df_payment_request.group_po_admin" 
+		  			action=""
+		  			sequence="1"/>
+		  			
+		<menuitem id="df_payment_request_menu" 
+		 			name="Payment request" 
+		  			parent="df_payment_request_general_menu" 
+		  			action="df_payment_request_tree_view_action"
+		  			groups="df_payment_request.group_po_admin"
+		  			sequence="1"/>
+				
+	</data>
+</openerp>

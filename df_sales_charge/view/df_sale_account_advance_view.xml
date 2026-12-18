@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    
+        <record id="sale_order_account_advance_form" model="ir.ui.view">
+            <field name="name">sale.order.account.advance.form</field>
+            <field name="model">sale.order</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <field name="shipped" position="after">
+                
+                	<field name="account_advance_id" invisible="1"/>
+                	<field name="account_advance_check" attrs="{'invisible':[('account_advance_id','=','')]}"/>
+                	
+                	<group attrs="{'invisible':[('account_advance_id','!=','')]}">
+                    	<button name="convert_account_advance" states="manual" type="object" string="Account Advance" icon="gtk-convert"/>
+                	</group>
+            	</field>
+            	
+                <xpath expr="/form/notebook/page[@string='Other Information']/group[last()]" position="after">
+                    <group colspan="2" col="2" attrs="{'invisible':[('account_advance_id','=','')]}" name="Account Advance">
+	            		<separator string="Account Advance" colspan="2" />
+	            		<field name="number_account_advance" />
+	                    <field name="amount_account_advance" />
+	                </group>
+                </xpath>
+            </field>
+        </record>
+        
+        
+    </data>
+</openerp>

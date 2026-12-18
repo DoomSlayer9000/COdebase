@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+        <data>
+                <!--Search-->
+                <record id="df_coutervalue_search_view" model="ir.ui.view">
+                        <field name="name">df.cuntervalue.search</field>
+                        <field name="model">df.distribution</field>
+                        <field name="type">search</field>
+                        <field name="arch" type="xml">
+                                <search string="Search: distribution/Distribution">
+                                        <group col='6' colspan='4' string="Filter by">
+                                                <filter name="draft" string="Draft" domain="[('state','=','draft')]" icon="gtk-new"/>
+                                                <filter name="valid" string="Valid" domain="[('state','=','valid')]" icon="terp-camera_test"/>
+                                                <filter name="closed" string="Closed" domain="[('state','=','closed')]" icon="gtk-cancel"/>
+                                                <newline/>
+                                                <field name="company_bank_account_id"/>
+                                        </group>
+                                        <group col='6' colspan='4' string="Group by">
+                                                <filter icon="" string="Company bank account" help="By Creators" context="{'group_by':'company_bank_account_id'}"/>
+                                                <separator orientation="vertical"/>
+                                                <filter icon="" string="Document" help="By Creators" context="{'group_by':'finance_document_id'}"/>
+                                        </group>
+                                </search>
+                        </field>
+                </record>
+                <!--End search-->
+
+                <!-- distribution Line Tree -->
+                <record id="df_distribution_line_tree_view" model="ir.ui.view">
+                        <field name="name">df.distribution.line.tree</field>
+                        <field name="model">df.distribution.line</field>
+                        <field name="type">tree</field>
+                        <field name="arch" type="xml">
+                                <tree string="Data" editable="bottom">
+                                        <field name="real_currency" invisible="True" />
+                                        <field name="real_nature" invisible="True" />
+                                        <field name="company_partner_id" invisible="True" />
+                                        <field name="company_id" invisible="True" />
+                                        <field name="contervalue_document_partner_id" invisible="True" />
+                                        <field name="line_date" options='{}' on_change="dateline_onchange(parent.date,line_date,context)" attrs="{'readonly': ['|', ('state','=','ordered'), ('state','=','paid')]}"/>
+                                        <field name="reference" options='{}' attrs="{'readonly': ['|', ('state','=','ordered'), ('state','=','paid')]}"/>
+                                        <field name="partner_id" domain="[('parent_id','=',company_partner_id),('id','!=',contervalue_document_partner_id)]" options='{"nocreate": true}' context="{'finance_document_id': parent.finance_document_id}"  attrs="{'readonly': ['|', ('state','=','ordered'), ('state','=','paid')]}"/>
+                                        <field name="partner_bank_account_id" domain="[('partner_id','=',partner_id),('currency','=',real_currency),('close_account','=',False)]" options='{"nocreate": true}' attrs="{'readonly': ['|', ('state','=','ordered'), ('state','=','paid')]}"/>
+                                        <field name="indicator_id" context="{'indicator_data': True, 'finance_document_id': parent.finance_document_id,'counter':True,'distribution':parent.distribution}" attrs="{'readonly': ['|', ('state','=','ordered'), ('state','=','paid')]}"/>
+                                        <field name="analytic_id" groups="analytic.group_analytic_accounting" attrs="{'readonly': ['|', ('state','=','ordered'), ('state','=','paid')]}"/>
+                                        <field name="state"/>
+                                        <field name="amount" attrs="{'readonly': ['|', ('state','=','ordered'), ('state','=','paid')]}" sum="Total"/>
+                                        <field name="id" invisible="1" attrs="{'readonly': ['|', ('state','=','ordered'), ('state','=','paid')]}"/>
+                                        <button name="prepare_to_order" string="Order" icon="gtk-go-forward" type="object" attrs="{'invisible': [('state','!=','draft')]}"/>
+                                </tree>
+                        </field>
+                </record>
+                <!--End distribution Line Tree -->
+
+                <!-- Tree -->
+                <record id="df_distribution_tree_view" model="ir.ui.view">
+                        <field name="name">df.distribution.tree</field>
+                        <field name="model">df.distribution</field>
+                        <field name="type">tree</field>
+                        <field name="arch" type="xml">
+                                <tree string="Distributions">
+                                        <field name="company_bank_account_id"/>
+                                        <field name="finance_document_id"/><!-- domain="[('state','in',['processed'])]" -->
+                                        <field name="currency"/>
+                                        <field name="date"/>
+                                        <field name="state"/>
+                                        <field name="distribution"/>
+                                        <field name="cv_amount" sum = "Total"/>
+                                        <button name="distribution_closed" type="object" string="Close" attrs="{'invisible': [('state','!=','valid')]}" icon="gtk-cancel"/><!-- ('distribution', '=', False), -->
+                                </tree>
+                        </field>
+                </record>
+                <!-- End Tree -->
+
+                <!-- Form -->
+                <record id="df_distribution_form_view" model="ir.ui.view">
+                        <field name="name">df.distribution.form</field>
+                        <field name="model">df.distribution</field>
+                        <field name="type">form</field>
+                        <field name="arch" type="xml">
+                                <form string="Distribution">
+                                        <field name="company_id" on_change="onchange_company_data(company_id,distribution,company_bank_account_id,date,context)" />
+                                        <field name="company_bank_account_id" options='{"nocreate": true,"rosend": "1"}'
+                                                attrs="{'readonly': ['|',('distribution_line_ids', '!=', False),'|',('state','=','valid'),('state','=','closed')]}"
+                                                on_change="onchange_account(company_bank_account_id,date,finance_document_id,company_id,distribution,context)"/>
+                                        <field name="finance_document_id"
+                                                on_change="onchange_data(finance_document_id,company_bank_account_id,date,distribution,context)"
+                                                attrs="{'readonly': ['|',('distribution_line_ids', '!=', False),'|',('state','=','valid'),('state','=','closed')]}"
+                                                options='{"nocreate": true,"rosend": "1"}'
+                                                context="{'distribution':True}"/>
+                                        <field name="date" on_change="date_onchange(date_ghost,distribution_line_ids,date,finance_document_id,company_id,distribution,company_bank_account_id,context) "  options='{"rosend": "1"}'
+                                                attrs="{'readonly': ['|',('state','=','closed')]}"/>
+                                        <field name="date_ghost" invisible="True"/>
+                                        <field name="distributioned_amount" 
+                                                attrs="{'invisible': [('finance_document_id', '=', False)]}"
+                                                options='{"rosend": "1"}'/>
+                                        <field name="distribution" on_change="dist_onchange(date,company_id,distribution,company_bank_account_id,finance_document_id,context)" options='{"rosend": "1"}'
+                                                attrs="{'readonly': ['|','|',('state','=','closed'),('distribution_line_ids', '!=', False),('has_cv', '=', True)]}"/>
+                                        <label string="" colspan="2"/>
+                                        <field name="cv_amount"
+                                                attrs="{'invisible': [('finance_document_id', '=', False)]}"/>
+                                        <field name="has_cv" invisible="True"/>
+                                        <label string="" colspan="2"/>
+                                        <field name="amount_to_be_cv"
+                                                attrs="{'invisible': [('finance_document_id', '=', False)]}"
+                                                options='{"rosend": "1"}'/>
+                                        <label string="" colspan="2"/>
+                                        <field name="amount_doc" 
+                                                attrs="{'invisible': [('finance_document_id', '=', False)]}" options='{"rosend": "1"}'/>
+                                        <field name="nature" invisible="1"/>
+                                        <notebook colspan="4" >
+                                                <page string="Detail lines">
+                                                        <field name="distribution_line_ids" on_change="lines_onchange(distribution_line_ids,amount_doc,distributioned_amount,context)" colspan="4" nolabel="1" mode="tree" attrs="{'invisible': [('finance_document_id', '=', False)],'readonly': [('state','=','closed')]}" context='context'/>
+                                                </page>
+                                                <page string="Related orders" attrs="{'invisible': [('nature', '!=', 'debit')]}">
+                                                        <field name="order_ids" colspan="4" nolabel="1"
+                                                                 mode="tree" attrs="{'invisible': [('finance_document_id', '=', False)],'readonly': True}" options='{"addable": false,"deletable": false,"selectable": false}'>
+                                                                 <tree string="Order" editable="bottom">
+                                                                        <field name="payment_request_type_id"/>
+                                                                        <field name="payment_order_number"/>
+                                                                        <field name="emission_date"/>
+                                                                        <field name="reception_date"/>
+                                                                        <field name="bank_account_id"/>
+                                                                        <field name="partner_id"/>
+                                                                        <field name="partner_bank_account_id"/>
+                                                                        <field name="amount"/>
+                                                                        <field name="state"/>  
+                                                                </tree>
+                                                         </field>
+                                                </page>
+                                                
+                                                <page string="Solicitude" attrs="{'invisible': [('nature', '!=', 'credit')]}">
+                                                        <field name="request_ids" colspan="4" nolabel="1"
+                                                                 mode="tree" attrs="{'invisible': [('finance_document_id', '=', False)],'readonly': True}" options='{"addable": false,"deletable": false,"selectable": false}'>
+                                                                 <tree string="Solicitude" editable="bottom">
+                                                                        <field name="payment_request_type_id"/>
+                                                                        <field name="payment_request_number"/>
+                                                                        <field name="emission_date"/>
+                                                                        <field name="reception_date"/>
+                                                                        <field name="bank_account_id"/>
+                                                                        <field name="partner_id"/>
+                                                                        <field name="partner_bank_account_id"/>
+                                                                        <field name="amount"/>
+                                                                        <field name="state"/>  
+                                                                </tree>
+                                                         </field>
+                                                </page>
+                                                
+                                        </notebook>
+                                        <group colspan="4" col="6">
+                                                <field name="state" widget="statusbar" statusbar_visible="draft,valid,closed"/>
+                                                <button name="distribution_to_invoice"
+                                                        string="Invoice all"
+                                                        type="object"
+                                                        icon="gtk-go-forward"
+                                                        invisible="True"/>
+                                                <group attrs="{'invisible': [('state','!=','valid')]}">
+                                                        <button name="distribution_closed"
+                                                                string="Close"
+                                                                type="object"
+                                                                icon="gtk-cancel"/>
+                                                </group>
+                                         </group>
+                                </form>
+                        </field>
+                </record>
+                <!-- End Form -->
+
+                <!-- distribution Action Supplier-->
+                <record model="ir.actions.act_window" id="df_action_distribution_tree_supplier">
+                        <field name="type">ir.actions.act_window</field>
+                        <field name="res_model">df.distribution</field>
+                        <field name="view_type">form</field>
+                        <field name="view_id" ref="df_distribution_tree_view"/>
+                        <field name="view_mode">tree,form</field>
+                        <field name="context">{'nature':'debit','distribution':True}</field>
+                        <field name="domain">[('nature','=','debit')]</field>
+                </record>
+                <!-- End distribution Action Supplier-->
+
+                <!-- distribution Action Costumer-->
+                <record model="ir.actions.act_window" id="df_action_distribution_tree_costumer">
+                        <field name="type">ir.actions.act_window</field>
+                        <field name="res_model">df.distribution</field>
+                        <field name="view_type">form</field>
+                        <field name="view_id" ref="df_distribution_tree_view"/>
+                        <field name="view_mode">tree,form</field>
+                        <field name="context">{'nature':'credit','distribution':True}</field>
+                        <field name="domain">[('nature','=','credit')]</field>
+                </record>
+                <!-- End distribution Action Costumer-->
+
+        </data>
+</openerp>
+

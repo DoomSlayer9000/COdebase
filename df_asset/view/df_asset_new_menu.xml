@@ -1,0 +1,113 @@
+<openerp>
+    <data>
+        <menuitem id="menu_assets" name="Assets" action="open_board_asset" 
+            web_icon="images/assets.png"
+            web_icon_hover="images/assets-hover.png"
+        />
+
+        <menuitem id="menu_assets_journal_entries" sequence="1" name="Asset Operations" parent="menu_assets"/>
+        <menuitem id="menu_assets_reports" sequence="4" name="Reports" parent="menu_assets"/>
+        <menuitem id="account_asset.menu_finance_assets" sequence="2" name="Assets " parent="menu_assets"/>
+        <menuitem id="menu_assets_configuration" sequence="6" name="Configuration" parent="menu_assets"/>
+        <menuitem id="menu_accounting_processing_asset" sequence="3" name="Accounting Processing" parent="menu_assets"/>
+
+        <menuitem id="menu_assets_legal_reports" name="Legal Reports" parent="menu_assets_reports"/>
+        <menuitem id="menu_assets_statistic_reports" name="Statistic Reports" parent="menu_assets_reports"/>
+        <menuitem id="df_menu_asset_future" name="Assets Future" parent="menu_assets_reports" action="df_action_account_asset_asset_form"/>
+
+        <!--<menuitem id="menu_assets_hierarchy_reports" name="Hierarchy" parent="menu_assets_reports"/>-->
+
+
+       <!--<menuitem id="account_asset.menu_finance_config_assets" name="Assets " parent="account.menu_finance_accounting"/>este es el menu de activos fijos que sale en configuracion creo que se va del parque-->
+
+        <menuitem id="account_asset.menu_action_account_asset_asset_form" name="Assets " parent="account_asset.menu_finance_assets"/><!--este es el menu de activos fijos que sale en activos fijos-->
+
+        <menuitem id="df_menu_initial_load_asset" name="Assets Initial Loading" parent="menu_assets_journal_entries" action="action_view_df_initial_load_asset"/>
+
+        <menuitem id="df_menu_asset_module" name="Assets module" parent="account_asset.menu_finance_assets" action="action_asset_module_form"/>
+
+        <!--<menuitem id="df_menu_finance_assets_category_hierarchy" name="Assets category hierarchy"-->
+                  <!--parent="menu_assets_hierarchy_reports" action="action_asset_category_asset_tree"/>&lt;!&ndash;este yaaa&ndash;&gt;-->
+
+        <menuitem id="df_menu_finance_area" name="Area of responsibility"
+                  parent="menu_assets_configuration" action="df_action_area_form" /><!--este yaaa-->
+
+        <menuitem id="df_menu_finance_assets_moves" name="Assets entries" parent="menu_assets_journal_entries" action="df_action_asset_move"/><!--este yaaa-->
+
+        <menuitem id="df_menu_finance_asset_asset_depreciation_line" name="Depreciation entries"
+                  parent="menu_assets_statistic_reports" action="df_account_asset_depreciation_line_tree"/><!--este yaaa-->
+
+        <!--<menuitem id="df_menu_finance_assets_sub_ledgers" name="Asset sub-ledger"
+                  parent="menu_assets_statistic_reports"/>este yaaa-->
+
+        <menuitem action="df_action_df_asset_asset_sub_ledger" id="df_menu_finance_assets_sub_ledger"
+                  parent="menu_assets_statistic_reports" name="Sub-ledger Analysis"/>
+
+        <!-- <menuitem action="df_action_sub_ledger_building_construct"
+                  id="df_menu_sub_ledger_building_construct"
+                  parent="df_menu_finance_assets_sub_ledgers" name="Sub-ledger building and construction"/>
+
+        <menuitem action="df_action_sub_ledger_furniture_others"
+                  id="df_menu_sub_ledger_furniture_others"
+                  parent="df_menu_finance_assets_sub_ledgers" name="Sub-ledger furniture and other objects"/>
+
+        <menuitem action="df_action_perm_plant_action" name="Sub-ledger Permanent Plant"
+                  id="df_menu_action_asset_perm_plant" parent="df_menu_finance_assets_sub_ledgers"/>
+
+        <menuitem action="df_action_asset_equip_report"
+                  id="df_menu_sub_ledger_equip_report"
+                  parent="df_menu_finance_assets_sub_ledgers" name="Sub-ledger Equip Analysis"/>
+
+        <menuitem action="df_df_action_sub_ledger_animal_report"
+                  id="df_menu_sub_ledger_animal_report"
+                  parent="df_menu_finance_assets_sub_ledgers" name="Sub-ledger Animals Analysis" /> -->
+
+        <menuitem action="df_action_asset_furniture_type"
+                  id="df_menu_asset_furniture_type"
+                  parent="menu_assets_configuration" name="Type of furniture" />
+
+        <menuitem action="df_action_asset_machinery_type"
+                  id="df_menu_asset_machinery_type"
+                  parent="menu_assets_configuration" name="Type of machinery" />
+
+        <menuitem
+                parent="account.menu_finance_legal_statement"
+                id="menu_assets_report"
+                groups="account.group_account_user,account.group_account_manager"
+                name="Assets "/>
+
+        <!--<menuitem icon="STOCK_PRINT" name="Responsibility Act"-->
+                  <!--parent="menu_assets_legal_reports" action="action_df_asset_responsibility_act"-->
+                  <!--id="menu_responsibility_act" />-->
+
+        <!--<menuitem icon="STOCK_PRINT" name="Asset General Reports"
+                  parent="df_asset.menu_assets_report" action="action_df_asset_general_reports_act"
+                  id="menu_general_reports" /> -->
+        <record model="ir.actions.act_window" id="account_asset.action_asset_asset_report">
+            <field name="name">Assets Analysis </field>
+        </record>
+
+        <!--<menuitem action="account_asset.action_asset_asset_report"-->
+                  <!--id="account_asset.menu_action_asset_asset_report"-->
+                  <!--parent="menu_assets_statistic_reports" name="Assets Analysis "/>-->
+
+        <record model="ir.actions.act_window" id="account_asset.action_account_asset_asset_list_normal">
+            <field name="name">Asset Categories </field>
+        </record>
+
+        <menuitem parent="menu_assets_configuration" id="account_asset.menu_action_account_asset_asset_list_normal" action="account_asset.action_account_asset_asset_list_normal" name="Asset Categories "/><!--esteee ya-->
+
+        <menuitem action="action_automatic_depreciation_asset" id="menu_automatic_depreciation_asset" parent="menu_accounting_processing_asset" sequence="2" name="Automatic Depreciation"/>
+
+        <menuitem parent="menu_assets_reports" id="account_asset.menu_action_account_asset_asset_tree"
+                  groups="base.group_extended"
+                  sequence="100"
+                  action="account_asset.action_account_asset_asset_tree" name="Asset Hierarchy "/>
+
+        <menuitem action="action_close_initial_loading_asset" id="menu_asset_accounting_processing_close_initial_loading" parent="menu_accounting_processing_asset" sequence="1" name="Close Initial Loading"/>
+        <menuitem action="action_automatic_depreciation_asset" id="menu_automatic_depreciation_asset" parent="menu_accounting_processing_asset" sequence="2" name="Automatic Depreciation"/>
+        <!--<menuitem name="Initial Load"-->
+                  <!--parent="account_asset.menu_finance_assets" action="action_df_asset_initial_load"-->
+                  <!--id="menu_df_asset_initial_load" />-->
+    </data>
+</openerp>

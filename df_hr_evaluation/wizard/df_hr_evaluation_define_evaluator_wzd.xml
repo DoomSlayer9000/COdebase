@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		#==============================================================================
+		# fidel@hlg.desoft.cu
+		# sept 24, 2013
+		#==============================================================================
+	<!-- Employee ADD-->
+	<record id="df_hr_evaluation_define_evaluator_wzd_view_form" model="ir.ui.view">
+         <field name="name">df_hr_evaluation.evaluator_wzd.form</field>
+         <field name="model">df_hr_evaluation.evaluator_wzd</field>
+         <field name="type">form</field>
+         <field name="arch" type="xml">
+             <form string="Evaluator">
+                 <group  col="4" colspan="4"> 
+                  	<separator colspan="4" string="Evaluator"/>        
+                    <field  colspan="4" name="employee_id" on_change="onchange_employee(employee_id)" nolabel="1" options='{"nocreate": true}'/>
+                    <separator colspan="4" string="Employees to evaluate"/>       
+                    <field  colspan="4" name="evaluated_wzd_ids" nolabel="1" domain="[('id','!=',employee_id),('evaluator_id','=',False)]" options='{"nocreate": true}'> 
+	                    <tree string="Employees" options='{"custom_actions": [
+	                    											{"model": "df_hr_evaluation.evaluator_wzd", "method": "change_evaluator_wzd", "args": [], "label": "Change Evaluator"}	                    										
+	                    								  ] }'> 
+	                          <field name="code"/>
+	                          <field name="full_name"/>
+	                          <field name="position_id"/>
+	                          <field name="department_id"/>
+	                          <field name="company_id"/>
+	                    </tree>
+	                </field>             
+                 </group> 
+                <separator colspan="4" string=""/>               
+	            <group col="4" colspan="4">
+                	<button name="save_definition"  string="Save" type="object"  icon="gtk-save"/>	
+	                <button name="%(df_hr_evaluation_evaluators_action)d" type="action"  string="Close" icon="gtk-close"/>             
+                 </group>                   
+             </form>
+         </field>
+      </record>
+      
+		<!-- Redefine evaluator to many Employees at the same time-->
+		
+		<record id="df_hr_evaluation_redefine_evaluator_wzd_view_form" model="ir.ui.view">
+          <field name="name">df_hr_evaluation.redefine_evaluator_wzd.form</field>
+          <field name="model">df_hr_evaluation.evaluator_wzd</field>
+          <field name="type">form</field>
+          <field name="arch" type="xml">
+             <form string="New Evaluator"> 
+                <field name="employee_id" domain="[('id','not in',default_evaluated_wzd_ids)]" options='{"nocreate": true}'/>
+                <separator colspan="4" string="Employees to evaluate"/>        
+                <field  colspan="4" name="evaluated_wzd_ids" nolabel="1" readonly="True" options='{"nocreate": true}'> 
+                	<tree string="Employees" >
+	                     <field name="code"/>
+	                     <field name="full_name"/>
+	                     <field name="position_id"/>
+	                     <field name="department_id"/>
+	                     <field name="company_id"/>
+	                </tree> 
+	            </field>
+	            <group col="4" colspan="4">
+                	<button name="save_definition2"  string="Save" type="object"  icon="gtk-save"/>	
+	                <button name="%(df_hr_evaluation_evaluators_action)d" type="action"  string="Close" icon="gtk-close"/>             
+                 </group>              
+             </form>
+          </field>
+        </record>
+      
+	   <record id="df_hr_evaluation_define_evaluators_action" model="ir.actions.act_window">  
+	 		<field name="name">Define Evaluator and Evaluated</field>
+			<field name="res_model">df_hr_evaluation.evaluator_wzd</field>
+			<field name="view_type">form</field>           
+            <field name="domain">[]</field>
+          	<field name="context">{'default_employee_id':active_id}</field>
+			<field name="view_id" ref="df_hr_evaluation_define_evaluator_wzd_view_form"/>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="target">new</field>			
+		</record>
+		
+		<!-- ESTA ES LA CONEXION CLIC - WIZARD -->
+       <record id="hr_employee_evaluator_open" model="ir.values">
+            <field eval="'tree_but_open'" name="key2"/>
+            <field eval="'hr.employee'" name="model"/>
+           <!-- <field name="context">{'active_id':active_id}</field> -->
+            <field name="name">Evaluator and Evaluated</field>
+            <field eval="'ir.actions.act_window,%d'%df_hr_evaluation_define_evaluators_action" name="value"/>
+        </record>
+	 
+	</data>
+</openerp>
+	

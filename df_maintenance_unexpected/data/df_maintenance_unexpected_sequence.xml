@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data noupdate="1">
+		<!-- Work Request -->
+		<record model="ir.sequence.type" id="seq_type_df_maintenance_request">
+			<field name="name">Request number</field>
+			<field name="code">df.maintenance.request</field>
+		</record>
+		<record model="ir.sequence" id="seq_df_maintenance_request">
+			<field name="name">Maintenance Work Request</field>
+			<field name="code">df.maintenance.request</field>
+			<field name="padding" eval="5" />
+			<field name="prefix">%(year)s/</field>
+		</record>
+	</data>
+</openerp>

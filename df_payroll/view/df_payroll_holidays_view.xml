@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+       <data>      
+      
+        <!-- ==================== Holidays Subsidiary Ledger Wizard==================== -->
+		<record id="df_hr_holidays_subsidiary_ledger_wzd_view_form_inherit" model="ir.ui.view">
+			<field name="name">df.hr.holidays.subsidiary.ledger.wzd.view.form.inherit</field>
+			<field name="model">df.hr.holidays.subsidiary.ledger.wzd</field>
+			<field name="inherit_id" ref="df_hr_holidays.df_hr_holidays_subsidiary_ledger_wzd_view_form"/>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+			  <form string="Adjust Values" position="replace">
+			    <form string="Adjust Values">
+				   	<field name="crosstab_ids" nolabel="1" select="1" colspan="4" on_change="onchange_crosstab(crosstab_ids)">
+				   		<tree string="Adjust" editable="bottom">
+				   		    <field name="employee_id" options='{"nocreate": true}' on_change="onchange_employee(employee_id,contract_id,context)"/>
+							<field name="contract_id" options='{"nocreate": true}' on_change="onchange_employee(employee_id,contract_id,context)"/>
+							<field name="days_months" on_change = "onchange_days_months(days_months,employee_id,context)" sum="Accumulated Days"/>
+							<field name="amounts_months" sum="Accumulated Amount"/>
+							<field name="create_by" domain="[('id','in',eval(create_by_function))]" options='{"nocreate": true}' required="1"/>
+							<field name="create_by_function" invisible = "1"/>							
+				   		</tree>
+		  		    </field>
+		            <newline/>
+		            <group colspan="4" col="8">
+		                <label colspan="2"/>
+		            	<field name="total_not_selected" readonly="1"/>
+		                <field name="new_balance" readonly="1"/>
+		                <field name="account_balance" readonly="1"/>
+		            </group>
+		            <newline/>
+		            <button special="cancel" string="Cancel" icon="gtk-cancel" />
+		            <button name="adjust_values" string="Accept" type="object"
+		                icon="gtk-apply"/>    
+			    </form>
+			   </form> 
+			</field>
+		</record>
+       
+       <!--  ==================== Call for subsidiary ledger employee Tree View  ==================== -->   		
+   		
+		<record  id="df_hr_holidays_subsidiary_ledger_employee_view_tree_inherit" model="ir.ui.view">
+        	<field name="name">df.hr.holidays.subsidiary.ledger.employee.view.tree.inherit</field>
+            <field name="model">df.hr.holidays.subsidiary.ledger.employee</field>
+            <field name="inherit_id" ref="df_hr_holidays.df_hr_holidays_subsidiary_ledger_employee_view_tree"/>
+			<field name="type">tree</field>	            
+            <field name="arch" type="xml">
+                <xpath expr="//tree[@string='Subsidiary ledger']" position="replace">
+				    <tree string="Subsidiary ledger" colors="green: show_btn1 == True; red: show_btn2 == True" options='{"deletable":false,"addable":false,"isClarkGable":false,"editable":false}'>
+	                	<field name="employee_id"/>
+	                	<field name="contract_id"/>
+	                	<field name="total_days_months"/>
+	        	        <field name="total_amounts_months"/>
+	        	        <field name="payed_done" invisible="1" />    
+	        	        <field name="show_btn1" invisible="1" />        	        
+	        	        <field name="show_btn2" invisible="1" />        	        
+	        	        <button string="Pay vacations in the period" name="pay_vacations" type="object" icon="terp-check" attrs="{'invisible':[('show_btn1','=',False)]}"/>
+						<button string="Not pay vacations in the period" name="not_pay_vacations" type="object" icon="gtk-cancel" attrs="{'invisible':[('show_btn2','=',False)]}"/>
+					</tree>
+				</xpath>
+            </field>
+        </record>
+        
+        <!--  ==================== Call for subsidiary ledger employee Form View  ==================== --> 
+        
+        <record id="df_hr_holidays_subsidiary_ledger_employee_view_form_inherit" model="ir.ui.view">
+			<field name="name">df.hr.holidays.subsidiary.ledger.employee.view.form.inherit</field>
+			<field name="model">df.hr.holidays.subsidiary.ledger.employee</field>
+			<field name="inherit_id" ref="df_hr_holidays.df_hr_holidays_subsidiary_ledger_employee_view_form"/>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+			    <xpath expr="//field[@name='total_amounts_months']" position="replace">
+				      <field name="total_amounts_months"/>
+				</xpath>
+				<xpath expr="//field[@name='subsidiary_ledger']" position="replace">
+				    <field name="subsidiary_ledger"  nolabel="1" readonly = "1" colspan="4">
+				   		<tree string="Operations">
+		                    <field name="annotation_date"/>
+		                    <field name="operation"/>
+		                    <field name="days_months"/>
+		                    <field name="amounts_months"/>
+		                    <field name="days_accrued" invisible="1"/>
+		                    <field name="amounts_accrued" invisible="1"/>
+				   		</tree>
+				   	</field>  
+				</xpath> 
+			</field>
+		</record>
+		      
+        <!--  ==================== Call for subsidiary ledger consultation Tree View  ==================== -->   		
+   		<record model="ir.ui.view" id="df_hr_holidays_subsidiary_ledger_consultation_view_tree_inherit">
+        	<field name="name">df.hr.holidays.subsidiary.ledger.view.tree.inherit</field>
+            <field name="model">df.hr.holidays.subsidiary.ledger</field>
+            <field name="inherit_id" ref="df_hr_holidays.df_hr_holidays_subsidiary_ledger_consultation_view_tree"/>
+			<field name="type">tree</field>	            
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='amounts_months']" position="replace">
+				      <field name="amounts_months" readonly="1"/>
+				</xpath>
+				<xpath expr="//field[@name='amounts_accrued']" position="replace">
+				      <field name="amounts_accrued"/>
+				</xpath>
+		    </field>
+        </record>
+        
+         <!--  ==================== Call for subsidiary ledger consultation Form View  ==================== -->   		
+   		
+		<record model="ir.ui.view" id="df_hr_holidays_subsidiary_ledger_consultation_view_form_inherit">
+        	<field name="name">df.hr.holidays.subsidiary.ledger.view.form.inherit</field>
+            <field name="model">df.hr.holidays.subsidiary.ledger</field>
+            <field name="inherit_id" ref="df_hr_holidays.df_hr_holidays_subsidiary_ledger_consultation_view_form"/>
+			<field name="type">form</field>	            
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='amounts_months']" position="replace">
+				      <field name="amounts_months" readonly="1"/>
+				</xpath>
+				<xpath expr="//field[@name='amounts_accrued']" position="replace">
+				      <field name="amounts_accrued" />
+				</xpath>				      	                           
+            </field>
+        </record>  
+        
+        <!--  ==================== Call for subsidiary ledger initial charge Tree View ==================== -->
+    	
+    	<record model="ir.ui.view" id="df_hr_holidays_subsidiary_ledger_initial_charge_view_tree_inherit">
+	        	<field name="name">df.hr.holidays.subsidiary.ledger.show.initial.charge.view.tree.inherit</field>
+	            <field name="model">df.hr.holidays.subsidiary.ledger</field>
+	            <field name="inherit_id" ref="df_hr_holidays.df_hr_holidays_subsidiary_ledger_initial_charge_view_tree"/>
+			    <field name="type">tree</field>	            
+	            <field name="arch" type="xml">
+	                <tree string="Initial charge" position="replace">
+		             	<tree string="Initial charge" editable="bottom" options='{"deletable":false,"addable":false, "custom_actions": [{"model": "df.hr.holidays.subsidiary.ledger", "method": "close_initial_charge", "args": [], "label": "Close initial charge"}]}' colors = "blue: state == 'created'; green: state == 'approved'">
+		                	<field name="name" readonly="True"/>
+		                	<field name="contract_name"/>	 
+		                    <field name="days_months" default_focus="1" on_change="onchange_days_months(days_months,operation,employee_id,context)" sum="Total"/>
+		                    <field name="amounts_months"  sum="Total"/>
+		                    <field name="payroll_number" invisible="1"/>    
+		                    <field name="operation" invisible="1"/>
+		                    <field name="state" select="1" invisible="1" readonly = "True"/>
+		                    <field name="show_register" invisible = "1"/>
+		                    <field name="subsidiary_ledger_employee_id" invisible="1" />
+	                        <button name="subsidiary_ledger_close" string="Approve"
+								type="object" icon="gtk-apply" groups="base.group_hr_user" attrs="{'invisible':[('state','=','approved')]}"/>
+		                </tree>
+	                </tree>	                           
+	            </field>
+        </record>
+        
+	    <!-- RES.COMPANY -->
+	    <record id="df_hr_holidays_company_view_form_inherit" model="ir.ui.view">
+			<field name="name">Company</field>
+			<field name="model">res.company</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="df_hr_holidays.df_hr_holidays_company_view_form"/>
+			<field name="arch" type="xml">
+				<xpath expr="//field[@name='max_days_accum_holi']" position="before">
+				    <field name="holidays_account_id" required="1" colspan="4"/>
+				</xpath>
+			</field>
+		</record>	
+		   
+       </data>
+</openerp> 

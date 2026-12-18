@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>        
+        
+       <record id="df_cash_flow_wizard" model="ir.ui.view">
+            <field name="name">Cash Flow</field>
+            <field name="model">df.cash.flow.wizard</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Report Options">
+                   <field name="currency_id" />
+                   <field name="period" />
+                   <field name="start_date_journal" attrs="{'invisible':[ ('period','!=','journal')],'required': [('period', '=', 'journal')]}"/>
+                    <separator colspan="4"/>
+                    <group col="4" colspan="4">
+                        <button icon="gtk-cancel" special="cancel" string="Cancel" colspan="2"/>
+                        <button icon="gtk-print" name="print_report" string="Print" type="object" colspan="2" default_focus="1" />
+                    </group>
+                </form>
+            </field>
+       </record>
+       
+       <!-- Cash Flow Action -->
+        <record id="df_action_cash_flow_form" model="ir.actions.act_window">
+            <field name="name">Cash Flow</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.cash.flow.wizard</field>
+            <field name="view_type">form</field>
+            <field name="view_id" ref="df_cash_flow_wizard" />
+            <field name="target">new</field>
+        </record>
+        <!-- End Cash Flow Action -->
+        
+        <!-- Cash Flow Menu-->
+        <menuitem id="df_cash_flow_item_menu" 
+            name="Cash Flow"
+            parent="df_treasury.df_treasury_group_menu" 
+            action="df_action_cash_flow_form" 
+            sequence="9" />
+        <!-- End Cash Flow Menu -->
+        
+    </data>
+</openerp>

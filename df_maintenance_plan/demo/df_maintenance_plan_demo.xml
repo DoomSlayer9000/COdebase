@@ -1,0 +1,662 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>    
+    <data noupdate="0">   
+        
+        <!-- df.maintenance.plan.type -->
+        <record id="df_maintenance_plan_type_1" model="df.maintenance.plan.type">
+			<field name="name">Transporte</field>
+		</record>
+		
+		<record id="df_maintenance_plan_type_2" model="df.maintenance.plan.type">
+			<field name="name">Desarrollo</field>
+		</record>
+		
+		<!-- df.resource.category -->
+		<record id="df_maintenance.df_resource_category_340000002" model="df.resource.category">
+			<field name="plan_type_id" ref="df_maintenance_plan_type_1"/>
+		</record>
+		
+		<record id="df_maintenance.df_resource_category_340000019" model="df.resource.category">
+			<field name="plan_type_id" ref="df_maintenance_plan_type_1"/>
+		</record>
+		
+		<record id="df_maintenance.df_resource_category_340000020" model="df.resource.category">
+			<field name="plan_type_id" ref="df_maintenance_plan_type_1"/>
+		</record>
+		
+		<record id="df_maintenance.df_resource_category_340000001" model="df.resource.category">
+			<field name="plan_type_id" ref="df_maintenance_plan_type_2"/>
+		</record>
+		
+		<record id="df_maintenance.df_resource_category_340000004" model="df.resource.category">
+			<field name="plan_type_id" ref="df_maintenance_plan_type_2"/>
+		</record>
+		
+		<!-- df.maintenance.plan -->
+		<record id="df_maintenance_plan_340000001" model="df.maintenance.plan">
+			<field name="name">Plan Anual_Transporte</field>
+			<field name="period">annual</field>
+			<field eval="2013" name="year"/>
+			<field name="plan_type_id" ref="df_maintenance_plan_type_1"/>
+		</record>
+		
+		<record id="df_maintenance_plan_340000002" model="df.maintenance.plan">
+			<field name="name">Plan Mayo</field>
+			<field name="period">monthly</field>
+			<field eval="2013" name="year"/>
+			<field name="plan_type_id" ref="df_maintenance_plan_type_1"/>
+			<field name="month">05</field>
+		</record>
+		
+		<record id="df_maintenance_plan_340000003" model="df.maintenance.plan">
+			<field name="name">Plan_Desarrollo</field>
+			<field name="period">annual</field>
+			<field eval="2013" name="year"/>
+			<field name="plan_type_id" ref="df_maintenance_plan_type_2"/>
+		</record>
+		
+		<record id="df_maintenance_plan_340000004" model="df.maintenance.plan">
+			<field name="name">Plan_Octubre</field>
+			<field name="period">monthly</field>
+			<field eval="2013" name="year"/>
+			<field name="plan_type_id" ref="df_maintenance_plan_type_2"/>
+			<field name="month">10</field>
+		</record>
+		
+		<!-- df.maintenance.plan.calendar -->
+		<record id="df_maintenance_plan_calendar_340000001" model="df.maintenance.plan.calendar">
+			<field name="date">2013-05-26</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000001"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000002"/>
+		</record>		
+		
+		<record id="df_maintenance_plan_calendar_340000003" model="df.maintenance.plan.calendar">
+			<field name="date">2013-06-05</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000002"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000002"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000004" model="df.maintenance.plan.calendar">
+			<field name="date">2013-06-15</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000001"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000002"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000006" model="df.maintenance.plan.calendar">
+			<field name="date">2013-06-25</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000002"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000002"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000007" model="df.maintenance.plan.calendar">
+			<field name="date">2013-07-05</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000001"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000002"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000009" model="df.maintenance.plan.calendar">
+			<field name="date">2013-07-15</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000002"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000002"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000010" model="df.maintenance.plan.calendar">
+			<field name="date">2013-07-25</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000001"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000002"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000012" model="df.maintenance.plan.calendar">
+			<field name="date">2013-08-04</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000002"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000002"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000013" model="df.maintenance.plan.calendar">
+			<field name="date">2013-08-14</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000001"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000002"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000015" model="df.maintenance.plan.calendar">
+			<field name="date">2013-08-24</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000002"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000002"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000016" model="df.maintenance.plan.calendar">
+			<field name="date">2013-09-03</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000001"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000002"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000018" model="df.maintenance.plan.calendar">
+			<field name="date">2013-09-13</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000002"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000002"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000019" model="df.maintenance.plan.calendar">
+			<field name="date">2013-09-23</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000001"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000002"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000021" model="df.maintenance.plan.calendar">
+			<field name="date">2013-10-03</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000002"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000002"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000022" model="df.maintenance.plan.calendar">
+			<field name="date">2013-10-13</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000001"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000002"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000024" model="df.maintenance.plan.calendar">
+			<field name="date">2013-10-23</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000002"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000002"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000025" model="df.maintenance.plan.calendar">
+			<field name="date">2013-11-02</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000001"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000002"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000027" model="df.maintenance.plan.calendar">
+			<field name="date">2013-11-12</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000002"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000002"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000028" model="df.maintenance.plan.calendar">
+			<field name="date">2013-11-22</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000001"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000002"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000030" model="df.maintenance.plan.calendar">
+			<field name="date">2013-12-02</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000002"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000002"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000031" model="df.maintenance.plan.calendar">
+			<field name="date">2013-12-12</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000001"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000002"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000033" model="df.maintenance.plan.calendar">
+			<field name="date">2013-12-22</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000002"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000002"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000034" model="df.maintenance.plan.calendar">
+			<field name="date">2013-05-23</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000001"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000003"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000035" model="df.maintenance.plan.calendar">
+			<field name="date">2013-11-19</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000001"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000003"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000036" model="df.maintenance.plan.calendar">
+			<field name="date">2013-05-26</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000001"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000002"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000002"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000037" model="df.maintenance.plan.calendar">
+			<field name="date">2013-05-23</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000001"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000002"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000003"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000038" model="df.maintenance.plan.calendar">
+			<field name="date">2013-07-11</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000003"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000001"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000039" model="df.maintenance.plan.calendar">
+			<field name="date">2013-08-30</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000004"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000001"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000040" model="df.maintenance.plan.calendar">
+			<field name="date">2013-10-19</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000003"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000001"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000042" model="df.maintenance.plan.calendar">
+			<field name="date">2013-12-08</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000004"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000001"/>
+		</record>	
+
+		<record id="df_maintenance_plan_calendar_340000070" model="df.maintenance.plan.calendar">
+			<field name="date">2013-05-24</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000001"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000004"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000071" model="df.maintenance.plan.calendar">
+			<field name="date">2013-11-20</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000001"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000004"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000072" model="df.maintenance.plan.calendar">
+			<field name="date">2013-06-02</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000003"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000005"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000074" model="df.maintenance.plan.calendar">
+			<field name="date">2013-06-12</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000004"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000005"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000075" model="df.maintenance.plan.calendar">
+			<field name="date">2013-06-22</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000003"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000005"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000077" model="df.maintenance.plan.calendar">
+			<field name="date">2013-07-02</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000004"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000005"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000078" model="df.maintenance.plan.calendar">
+			<field name="date">2013-07-12</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000003"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000005"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000080" model="df.maintenance.plan.calendar">
+			<field name="date">2013-07-22</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000004"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000005"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000081" model="df.maintenance.plan.calendar">
+			<field name="date">2013-08-01</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000003"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000005"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000083" model="df.maintenance.plan.calendar">
+			<field name="date">2013-08-11</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000004"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000005"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000084" model="df.maintenance.plan.calendar">
+			<field name="date">2013-08-21</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000003"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000005"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000086" model="df.maintenance.plan.calendar">
+			<field name="date">2013-08-31</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000004"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000005"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000087" model="df.maintenance.plan.calendar">
+			<field name="date">2013-09-10</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000003"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000005"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000089" model="df.maintenance.plan.calendar">
+			<field name="date">2013-09-20</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000004"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000005"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000090" model="df.maintenance.plan.calendar">
+			<field name="date">2013-09-30</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000003"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000005"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000092" model="df.maintenance.plan.calendar">
+			<field name="date">2013-10-10</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000004"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000005"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000093" model="df.maintenance.plan.calendar">
+			<field name="date">2013-10-20</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000003"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000005"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000095" model="df.maintenance.plan.calendar">
+			<field name="date">2013-10-30</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000004"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000005"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000096" model="df.maintenance.plan.calendar">
+			<field name="date">2013-11-09</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000003"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000005"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000098" model="df.maintenance.plan.calendar">
+			<field name="date">2013-11-19</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000004"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000005"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000099" model="df.maintenance.plan.calendar">
+			<field name="date">2013-11-29</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000003"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000005"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000101" model="df.maintenance.plan.calendar">
+			<field name="date">2013-12-09</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000004"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000005"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000102" model="df.maintenance.plan.calendar">
+			<field name="date">2013-12-19</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000003"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000005"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000104" model="df.maintenance.plan.calendar">
+			<field name="date">2013-12-29</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000004"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000005"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000105" model="df.maintenance.plan.calendar">
+			<field name="date">2013-10-19</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000003"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000004"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000001"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000111" model="df.maintenance.plan.calendar">
+			<field name="date">2013-10-10</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000004"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000004"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000005"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000110" model="df.maintenance.plan.calendar">
+			<field name="date">2013-10-20</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000003"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000004"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000005"/>
+		</record>
+		
+		<record id="df_maintenance_plan_calendar_340000111" model="df.maintenance.plan.calendar">
+			<field name="date">2013-10-30</field>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000004"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000004"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000005"/>
+		</record>
+		
+		<!-- df.maintenance.plan.employee -->
+		<record id="df_maintenance_plan_employee_340000001" model="df.maintenance.plan.employee">
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000001"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="job_id" ref="hr.job_developer"/>
+			<field eval="8.0" name="time"/>
+		</record>
+		
+		<record id="df_maintenance_plan_employee_340000002" model="df.maintenance.plan.employee">
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000002"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="job_id" ref="hr.job_hrm"/>
+			<field eval="6.0" name="time"/>
+		</record>
+		
+		<record id="df_maintenance_plan_employee_340000003" model="df.maintenance.plan.employee">
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000002"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="job_id" ref="hr.job_developer"/>
+			<field eval="8.0" name="time"/>
+		</record>
+		
+		<record id="df_maintenance_plan_employee_340000004" model="df.maintenance.plan.employee">
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000001"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000002"/>
+			<field name="job_id" ref="hr.job_developer"/>
+			<field eval="8.0" name="time"/>
+		</record>
+		
+		<record id="df_maintenance_plan_employee_340000005" model="df.maintenance.plan.employee">
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000001"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="job_id" ref="hr.job_developer"/>
+			<field eval="8.0" name="time"/>
+		</record>
+		
+		<record id="df_maintenance_plan_employee_340000006" model="df.maintenance.plan.employee">
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000003"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="job_id" ref="df_hr_base.job_esp_sup"/>
+			<field eval="5.0" name="time"/>
+		</record>
+		
+		<record id="df_maintenance_plan_employee_340000007" model="df.maintenance.plan.employee">
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000003"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="job_id" ref="hr.job_developer"/>
+			<field eval="8.0" name="time"/>
+		</record>
+		
+		<record id="df_maintenance_plan_employee_340000008" model="df.maintenance.plan.employee">
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000003"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="job_id" ref="hr.job_hrm"/>
+			<field eval="6.0" name="time"/>
+		</record>
+		
+		<record id="df_maintenance_plan_employee_340000009" model="df.maintenance.plan.employee">
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000004"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="job_id" ref="df_hr_base.job_esp_sup"/>
+			<field eval="3.0" name="time"/>
+		</record>
+		
+		
+		
+		<record id="df_maintenance_plan_employee_340000007" model="df.maintenance.plan.employee">
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000003"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000004"/>
+			<field name="job_id" ref="df_hr_base.job_esp_sup"/>
+			<field eval="5.0" name="time"/>
+		</record>
+		
+		<record id="df_maintenance_plan_employee_340000008" model="df.maintenance.plan.employee">
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000004"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000004"/>
+			<field name="job_id" ref="df_hr_base.job_esp_sup"/>
+			<field eval="3.0" name="time"/>
+		</record>
+		
+		<!-- df.maintenance.plan.product -->
+		<record id="df_maintenance_plan_product_340000001" model="df.maintenance.plan.product">
+			<field name="uom_id" ref="product.product_uom_unit"/>
+			<field eval="10.0" name="amount"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="product_id" ref="product.product_product_span100"/>
+			<field eval="10.0" name="product_qty"/>
+			<field eval="1.0" name="price_unit"/>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000001"/>
+		</record>
+		
+		<record id="df_maintenance_plan_product_340000002" model="df.maintenance.plan.product">
+			<field name="uom_id" ref="product.product_uom_unit"/>
+			<field eval="5.0" name="amount"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="product_id" ref="product.product_product_span100"/>
+			<field eval="5.0" name="product_qty"/>
+			<field eval="1.0" name="price_unit"/>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000002"/>
+		</record>
+		
+		<record id="df_maintenance_plan_product_340000003" model="df.maintenance.plan.product">
+			<field name="uom_id" ref="product.product_uom_unit"/>
+			<field eval="10.0" name="amount"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000001"/>
+			<field name="product_id" ref="product.product_product_span100"/>
+			<field eval="10.0" name="product_qty"/>
+			<field eval="1.0" name="price_unit"/>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000002"/>
+		</record>
+		
+		<record id="df_maintenance_plan_product_340000004" model="df.maintenance.plan.product">
+			<field name="uom_id" ref="product.product_uom_unit"/>
+			<field eval="10.0" name="amount"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000002"/>
+			<field name="product_id" ref="product.product_product_span100"/>
+			<field eval="10.0" name="product_qty"/>
+			<field eval="1.0" name="price_unit"/>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000001"/>
+		</record>
+		
+		<record id="df_maintenance_plan_product_340000005" model="df.maintenance.plan.product">
+			<field name="uom_id" ref="product.product_uom_unit"/>
+			<field eval="10.0" name="amount"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="product_id" ref="product.product_product_span100"/>
+			<field eval="10.0" name="product_qty"/>
+			<field eval="1.0" name="price_unit"/>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000001"/>
+		</record>
+		
+		<record id="df_maintenance_plan_product_340000006" model="df.maintenance.plan.product">
+			<field name="uom_id" ref="product.product_uom_unit"/>
+			<field eval="40.0" name="amount"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="product_id" ref="product.product_product_ram"/>
+			<field eval="1.0" name="product_qty"/>
+			<field eval="40.0" name="price_unit"/>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000003"/>
+		</record>
+		
+		<record id="df_maintenance_plan_product_340000007" model="df.maintenance.plan.product">
+			<field name="uom_id" ref="product.product_uom_unit"/>
+			<field eval="40.0" name="amount"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="product_id" ref="product.product_product_span100"/>
+			<field eval="1.0" name="product_qty"/>
+			<field eval="40.0" name="price_unit"/>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000002"/>
+		</record>
+		
+		<record id="df_maintenance_plan_product_340000008" model="df.maintenance.plan.product">
+			<field name="uom_id" ref="product.product_uom_unit"/>
+			<field eval="1.0" name="amount"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000003"/>
+			<field name="product_id" ref="product.product_product_hdd1"/>
+			<field eval="1.0" name="product_qty"/>
+			<field eval="1.0" name="price_unit"/>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000004"/>
+		</record>
+		
+		
+		
+		<record id="df_maintenance_plan_product_340000009" model="df.maintenance.plan.product">
+			<field name="uom_id" ref="product.product_uom_unit"/>
+			<field eval="40.0" name="amount"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000004"/>
+			<field name="product_id" ref="product.product_product_ram"/>
+			<field eval="1.0" name="product_qty"/>
+			<field eval="40.0" name="price_unit"/>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000003"/>
+		</record>
+		
+		<record id="df_maintenance_plan_product_340000010" model="df.maintenance.plan.product">
+			<field name="uom_id" ref="product.product_uom_unit"/>
+			<field eval="1.0" name="amount"/>
+			<field name="plan_id" ref="df_maintenance_plan_340000004"/>
+			<field name="product_id" ref="product.product_product_hdd1"/>
+			<field eval="1.0" name="product_qty"/>
+			<field eval="1.0" name="price_unit"/>
+			<field name="intervention_id" ref="df_maintenance_preventive.df_maintenance_intervention_340000004"/>
+		</record>
+		
+		<workflow action="button_approve_pending" model="df.maintenance.plan" ref="df_maintenance_plan_340000001"/>
+		<workflow action="button_approve_pending" model="df.maintenance.plan" ref="df_maintenance_plan_340000003"/>
+		<workflow action="button_approve_pending" model="df.maintenance.plan" ref="df_maintenance_plan_340000004"/>
+		<workflow action="button_approve" model="df.maintenance.plan" ref="df_maintenance_plan_340000001"/>
+		
+	</data>
+</openerp>

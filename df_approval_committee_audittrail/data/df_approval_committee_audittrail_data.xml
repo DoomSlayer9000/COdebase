@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+		<record model="audittrail.rule" id="approval_committee_notify_crud_trail_rule">
+			<field name="name">Approval Committee Notify CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.approval.committee.notify')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+        <record model="audittrail.rule" id="approval_committee_approve_crud_trail_rule">
+			<field name="name">Approval Committee CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.approval.committee.approve')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		<record model="audittrail.rule" id="approval_committee_act_crud_trail_rule">
+			<field name="name">Approval Committee Act CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.approval.committee.act')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		<record model="audittrail.rule" id="approval_committee_act_notify_crud_trail_rule">
+			<field name="name">Approval Committee Act Notify CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.approval.committee.act.notify')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		<record model="audittrail.rule" id="approval_committee_act_approve_crud_trail_rule">
+			<field name="name">Approval Committee Act Approve CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.approval.committee.act.approve')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		<record model="audittrail.rule" id="approval_committee_agreement_crud_trail_rule">
+			<field name="name">Approval Committee Agreement CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.approval.committee.agreement')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		<record model="audittrail.rule" id="approval_committee_agreement_approve_crud_trail_rule">
+			<field name="name">Approval Committee Agreement Approve CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.approval.committee.agreement.approve')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		<record model="audittrail.rule" id="approval_committee_document_crud_trail_rule">
+			<field name="name">Approval Committee Document CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.approval.committee.document')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		<record model="audittrail.rule" id="approval_committee_document_crud_trail_rule">
+			<field name="name">Approval Committee Document CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.approval.committee.document')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+	</data>
+</openerp>

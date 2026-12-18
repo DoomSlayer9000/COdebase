@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+		<record id="view_partner_bank_form_inherit_inherit" model="ir.ui.view">
+	        <field name="name">Partner Bank Accounts - Journal_inherit</field>
+	        <field name="model">res.partner.bank</field>
+	        <field name="type">form</field>
+	        <field name="inherit_id" ref="account.view_partner_bank_form_inherit"/>
+	        <field name="arch" type="xml">
+	        	<xpath expr="//group[@name='accounting']" position="replace">
+                    <group name="accounting" col="2" colspan="2" invisible="not context.get('companies',False)"><!--  groups="base.group_extended" -->
+	                    <separator string="Accounting Information" colspan="2"/>
+	                    <field name="journal_id" on_change="onchange_journal_id(journal_id,context)" required="context.get('companies',False)"/>
+	                    <field name="currency_id"/>
+	                </group>
+                </xpath>
+	        </field>
+	     </record>
+	 </data>
+</openerp>

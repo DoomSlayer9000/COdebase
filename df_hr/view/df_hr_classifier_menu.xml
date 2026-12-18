@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+            		 
+   		<!-- 
+   		========================
+   		Classifiers Menus  
+   		========================
+   		--> 		
+        <menuitem name="Contract" id="df_hr_classifier_contract_group_menu" parent="df_hr_base.df_hr_classifier_top_menu" sequence="4" />
+        
+        <menuitem name="Academic category" id="df_hr_classifier_academic_category_item_menu" parent="df_hr_base.df_hr_classifier_general_group_menu" action="df_action_hr_classifier_academic_category" sequence="3" groups="base.group_hr_manager,base.group_hr_user"/>
+        
+        <menuitem name="Payroll Movements" id="df_hr_classifier_payroll_movement_group_menu" sequence="4" parent="df_hr_base.df_hr_classifier_general_group_menu" groups="base.group_hr_manager,base.group_hr_user"/>
+        <menuitem name="Payroll Movement Types" id="df_hr_classifier_payroll_movement_type_item_menu" parent="df_hr_classifier_payroll_movement_group_menu" action="df_action_hr_classifier_payroll_movement_type" sequence="1" groups="base.group_hr_manager,base.group_hr_user"/>
+        <menuitem name="Payroll Movement Motives" id="df_hr_classifier_payroll_movement_motive_item_menu" parent="df_hr_classifier_payroll_movement_group_menu" action="df_action_hr_classifier_payroll_movement_motive" sequence="2" groups="base.group_hr_manager,base.group_hr_user"/>
+        
+        <menuitem name="Awards" id="df_hr_classifier_award_item_menu" action="df_action_hr_classifier_award" parent="df_hr_base.df_hr_classifier_general_group_menu"  sequence="6" groups="base.group_hr_manager,base.group_hr_user"/>
+        <menuitem name="Political Affiliations" id="df_hr_classifier_political_affiliation_item_menu" action="df_action_hr_classifier_political_affiliation" parent="df_hr_base.df_hr_classifier_general_group_menu"  sequence="7" groups="base.group_hr_manager,base.group_hr_user"/>
+        <menuitem name="Employee's Relatives" id="df_hr_classifier_relatives_item_menu" action="df_action_hr_classifier_employee_relative" parent="df_hr_base.df_hr_classifier_general_group_menu"  sequence="8" groups="base.group_hr_manager,base.group_hr_user"/>
+        <menuitem name="Clothing Items" id="df_hr_classifier_clothing_item_menu" action="df_hr_classifier_clothing_item" parent="df_hr_base.df_hr_classifier_general_group_menu"  sequence="9" groups="base.group_hr_manager,base.group_hr_user"/>
+        
+        <menuitem name="Ranks of" id="df_hr_classifier_rank_group_menu" parent="df_hr_base.df_hr_classifier_general_group_menu"  sequence="10" groups="base.group_hr_manager,base.group_hr_user"/>
+        <menuitem name="Antiquity" id="df_hr_classifier_antiquity_rank_item_menu" action="df_action_hr_classifier_antiquity_rank" parent="df_hr_classifier_rank_group_menu"  sequence="0" groups="base.group_hr_manager,base.group_hr_user"/>
+        <menuitem name="Age" id="df_hr_classifier_age_rank_item_menu" action="df_action_hr_classifier_age_rank" parent="df_hr_classifier_rank_group_menu"  sequence="2" groups="base.group_hr_manager,base.group_hr_user"/>
+        
+        <menuitem name="Driving License Types" id="df_hr_classifier_driving_license_type_item_menu" action="df_action_hr_classifier_driving_license_type" parent="df_hr_base.df_hr_classifier_general_group_menu"  sequence="11" groups="base.group_hr_manager,base.group_hr_user"/>
+        <menuitem name="Penalizations" id="df_hr_classifier_penalization_item_menu" parent="df_hr_base.df_hr_classifier_general_group_menu" action="df_action_hr_classifier_penalization" sequence="12" groups="base.group_hr_manager,base.group_hr_user"/>
+        <menuitem name="Military Locations" id="df_hr_classifier_military_location_item_menu" parent="df_hr_base.df_hr_classifier_general_group_menu" action="df_action_hr_classifier_military_location" sequence="13" groups="base.group_hr_manager,base.group_hr_user"/> 
+        <!--  
+        <menuitem name="Leave Causes" id="df_hr_classifier_leave_cause_item_menu" action="df_action_hr_classifier_leave_cause" parent="df_hr_base.df_hr_classifier_general_group_menu"  sequence="5" groups="base.group_hr_manager,base.group_hr_user"/>
+        <menuitem name="Resoluteness and articles" id="df_hr_classifier_article_item_menu" action="df_hr_classifier_article_action" parent="df_hr_base.df_hr_classifier_general_group_menu"  sequence="17" groups="base.group_hr_manager,base.group_hr_user"/>
+        -->
+        
+
+   		
+        
+    </data>
+</openerp>

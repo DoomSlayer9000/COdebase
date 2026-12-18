@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+  <data>
+    <!-- Model Class -->
+    <record model="ir.actions.act_window" id="df_action_issue_change_deployment_tree">
+      <field name="res_model">df.issue.change.deployment</field>
+      <field name="domain">[]</field>
+    </record>
+  
+    <!-- Issue Change Deployment Form -->
+    <record id="df_issue_change_deployment_form_view" model="ir.ui.view">
+      <field name="name">Change Deployment</field>
+      <field name="model">df.issue.change.deployment</field>
+      <field name="type">form</field>
+      <field name="arch" type="xml">
+        <form string="Change Deployment">
+            <group col="2" colspan="2">
+            	<field name="start_date" />
+            	<field name="version_id" />            	
+            </group>
+            <group col="2" colspan="2">
+            	<field name="end_date" />            	
+            </group>
+            <group colspan="4" col="1">
+            	<separator colspan="4" string="Description" />
+            	<field name="description"  nolabel="1" />
+            </group>
+            
+            <group colspan="8" col="8">
+              <separator colspan="8" string="" />
+              <field name="state" widget="statusbar" statusbar_visible="open,reverted,closed" statusbar_colors='{"active":"blue"}' />
+              <button name="case_revert" string="Revert" states="open" type="object" icon="gtk-undo" colspan="2" />
+              <button name="case_close" string="Close" states="open" type="object" icon="gtk-apply" colspan="2" />
+            </group>
+        </form>
+      </field>
+    </record>
+
+    <!-- Issue Change Deployment Tree -->
+    <record id="df_issue_change_deployment_tree_view" model="ir.ui.view">
+      <field name="name">Change Deployments</field>
+      <field name="model">df.issue.change.deployment</field>
+      <field name="type">tree</field>
+      <field name="arch" type="xml">
+        <tree string="Change Deployments">
+          <field name="description" />
+          <field name="version_id" />
+          <field name="start_date" />
+          <field name="end_date" />
+          <field name="state" />
+        </tree>
+      </field>
+    </record>
+    
+    <!-- Issue Change Deployment Search -->
+    <record id="df_issue_change_deployment_search_view" model="ir.ui.view">
+      <field name="name">Change Deployments</field>
+      <field name="model">df.issue.change.deployment</field>
+      <field name="type">search</field>
+      <field name="arch" type="xml">
+        <search string="Change Deployments">
+          <filter icon="terp-go-today" string="Today"
+                  domain="[('start_date','&gt;=',current_date), ('start_date','&lt;=',current_date)]"
+                  help="Todays's Changes" />
+          <filter icon="terp-go-week" string="7 Days" 
+                  domain="[('start_date','&lt;',current_date), ('start_date','&gt;=',(datetime.date.today()-datetime.timedelta(days=7)).strftime('%%Y-%%m-%%d'))]" 
+                  help="Helpdesk requests during last 7 days" />
+        
+          <separator orientation="vertical" />
+          
+          <field name="description" />
+          <field name="start_date" />
+          <field name="end_date" />
+          <field name="state" />
+          
+          <newline />
+          
+          <group expand="0" string="Group By...">
+            <filter string="State" icon="terp-stock_effects-object-colorize" domain="[]" help="Group By State"
+                    context="{'group_by':'state'}" />
+                    
+            <separator orientation="vertical" />
+            
+            <filter string="Date" icon="terp-go-month"
+                    domain="[]" help="Group By Start Date"
+                    context="{'group_by':'start_date'}" />
+          </group>
+        </search>
+      </field>
+    </record>
+    
+    <menuitem name="Issue Change Deployment" id="df_issue_change_deployment_item_menu"
+              parent="df_version_item_menu" action="df_action_issue_change_deployment_tree" sequence="1" />
+  </data>
+</openerp>

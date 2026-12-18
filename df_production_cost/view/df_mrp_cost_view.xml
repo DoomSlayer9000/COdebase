@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        
+        <record id="mrp_bom_tree_view_cost" model="ir.ui.view">
+            <field name="name">mrp.bom.tree</field>
+            <field name="model">mrp.bom</field>
+            <field name="type">tree</field>
+            <field name="inherit_id" ref="df_production_base.mrp_bom_component_tree_view"/>
+            <field name="arch" type="xml">
+                <field name="type" position="after">
+                    <field name="cost"/>
+                </field>
+            </field>
+        </record>
+        
+        <record id="mrp_bom_form_view_cost" model="ir.ui.view">
+            <field name="name">mrp.bom.form</field>
+            <field name="model">mrp.bom</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="df_production_base.mrp_bom_form_view"/>
+            <field name="arch" type="xml">
+            	<data>
+	                <field name="company_id" position="after">
+	                    <field name="cost"/>
+	                </field>
+	                <field name="routing_id" position="replace">
+	                	<field name="routing_id"/>
+	                </field>
+                </data>
+            </field>
+        </record>
+        
+        <record id="mrp_production_tree_view_cost" model="ir.ui.view">
+            <field name="name">mrp.production.tree</field>
+            <field name="model">mrp.production</field>
+            <field name="type">tree</field>
+            <field name="inherit_id" ref="mrp.mrp_production_tree_view"/>
+            <field name="arch" type="xml">
+                <field name="product_uom" position="after">
+                    <field name="cost"/>
+                </field>
+            </field>
+        </record>
+        
+        <record id="mrp_production_workcenter_line_tree_view_cost" model="ir.ui.view">
+            <field name="name">mrp.production.workcenter.line.tree</field>
+            <field name="model">mrp.production.workcenter.line</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+            	<tree string="Production Work Centers">
+			        <field name="sequence"/>
+			        <field name="name"/>
+			        <field name="workcenter_id" widget="selection"/>
+			        <field name="cycle"/>
+			        <field name="hour"/>
+			    </tree>
+		    </field>
+	    </record>
+	    
+	    <record id="df_mrp_work_order_tree_view_cost" model="ir.ui.view">
+            <field name="name">df.work.order.tree</field>
+            <field name="model">df.work.order</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+            	<tree string="Work Order" editable="bottom">
+			        <field name="responsible_employee_id"/>
+			        <field name="date_start"/>
+			        <field name="date_end" options='{"greaterThan": "date_start"}'/>
+			    </tree>
+		    </field>
+	    </record>
+        
+        <record id="mrp_production_workcenter_line_form_view_cost" model="ir.ui.view">
+            <field name="name">mrp.production.workcenter.line.form</field>
+            <field name="model">mrp.production.workcenter.line</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">    
+		        <form string="Production Work Centers">
+		            <field colspan="4" name="name"/>
+		            <field name="workcenter_id"/>
+		            <field name="sequence"/>
+		            <field name="cycle"/>
+		            <field name="hour"/>
+		            <field name="workorders" widget="one2many" colspan="4"/>
+		        </form>
+	        </field>
+        </record>
+	    
+        
+        <record id="mrp_production_form_view_cost" model="ir.ui.view">
+            <field name="name">mrp.production.form</field>
+            <field name="model">mrp.production</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="df_production_base.mrp_production_form_view"/>
+            <field name="arch" type="xml">
+            	<data>
+            		<field name="routing_id" position="replace">
+            			<field name="routing_id" select="1"/>
+            		</field>
+	           		<page string="Work Orders" position="replace">
+	            		<page string="Work Orders">
+	                           <button name="compute_work_order" states="draft"
+	                               string="Compute Data" type="object"
+	                               icon="terp-stock_format-scientific"
+	                               colspan="2" />
+	                           <field colspan="4" name="workcenter_lines" nolabel="1"/>
+	                    </page>
+	                </page>
+                </data>                            
+            </field>
+        </record>
+        
+        <record id="mrp_workcenter_view_cost" model="ir.ui.view">
+            <field name="name">mrp.workcenter.form</field>
+            <field name="model">mrp.workcenter</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="df_production_base.df_mrp_workcenter_view"/>
+            <field name="arch" type="xml">
+                <page string="General Information" position="replace">
+	                <page string="Capacity Information">
+					    <field name="time_efficiency" options='{"regex":"^((0\\.[0-9]+)|(1)$)"}'/>
+					    <field name="capacity_per_cycle" options='{"regex":"^[1-9]+"}'/>
+					    <field name="time_cycle" widget="float_time"/>
+					    <field name="time_start" widget="float_time" /> 
+					    <field name="time_stop" widget="float_time"/> 
+					    <separator colspan="4" string="Description"/>
+					    <field colspan="4" name="note" nolabel="1"/>
+					</page>
+				</page>
+            </field>
+        </record>
+        
+        <record id="mrp_routing_workcenter_form_view_cost" model="ir.ui.view">
+            <field name="name">mrp.routing.workcenter.form</field>
+            <field name="model">mrp.routing.workcenter</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="df_production_assets.mrp_routing_workcenter_form_view_assets"/>
+            <field name="arch" type="xml">
+            	<form string="Routing Work Centers" position="replace">
+	                <form string="Routing Work Centers">
+	            		<notebook colspan="4" >
+							<page string="General Information">
+			                    <field colspan="4" name="name" select="1"/>
+			                    <field name="sequence" select="1" options='{"regex":"^\\d+$"}' />
+			                    <field name="workcenter_id"/>
+			                    <field name="cycle_nbr" options='{"regex":"^\\d+$"}' />
+			                    <field name="hour_nbr" widget="float_time"/>
+			                    <field name="company_id" widget="selection" groups="base.group_multi_company"/>
+			                    <separator colspan="4" string="Costing Information" groups="analytic.group_analytic_accounting"/>
+								<field name="costs_hour_account_id" groups="analytic.group_analytic_accounting"/>
+								<field name="costs_journal_id" attrs="{'required':['|',('costs_hour_account_id', '=', True)]}" groups="analytic.group_analytic_accounting"/>
+								<field name="costs_general_account_id" attrs="{ 'required':['|',('costs_hour_account_id', '=', True)]}" groups="analytic.group_analytic_accounting"/>
+			                    <separator colspan="4" string="Description"/>
+			                    <field colspan="4" name="note" nolabel="1"/>
+			                </page>
+			                <page string="Employees">
+			                	<field name="employee_ids" nolabel="1">
+			                	  <tree string="Employees" editable="bottom">
+			                	     <field name="full_name"/>
+			                	     <field name="department_id"/>
+			                	     <field name="job_id"/>
+			                	  </tree>
+			                	</field>  		                	
+			                </page>
+			                <page string="Assets">
+			                	<field name="asset_ids" nolabel="1"/>
+			                </page>
+			             </notebook>
+	                </form>
+                </form>
+            </field>
+        </record>
+       		
+    </data>
+</openerp>

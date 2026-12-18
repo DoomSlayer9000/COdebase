@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data noupdate="1">
+		<!--
+			Resource: product.category
+		-->
+		<record id="product_category_arroz" model="product.category">
+			<field name="name">Arroz</field>
+        </record>
+		<record id="product_category_frijol_negro" model="product.category">
+			<field name="name">Frijol negro</field>
+        </record>
+		<record id="product_category_carnicos" model="product.category">
+			<field name="name">Cárnicos</field>
+        </record>
+		<record id="product_category_aceite" model="product.category">
+			<field name="name">Aceite</field>
+        </record>
+		<record id="product_category_sal" model="product.category">
+			<field name="name">Sal</field>
+        </record>		
+		<!--
+			Resource: product.product
+		-->
+		<record id="product_product_congris_oriental" model="product.product">
+			<field name="default_code">5001</field>
+			<field name="type">product</field>
+            <field name="name">Congris Oriental</field>
+            <field name="supply_method">produce</field>
+            <field name="procure_method">make_to_order</field>
+            <field name="categ_id" ref="product_category_arroz"/>
+            <field name="list_price">1.00</field>
+            <field name="standard_price">1.00</field>
+            <field name="uom_id" ref="product.product_uom_gram"/>
+            <field name="uom_po_id" ref="product.product_uom_gram"/>                       
+        </record>        
+		<record id="product_product_arroz_tipo1" model="product.product">
+			<field name="default_code">0001</field>
+			<field name="type">product</field>
+            <field name="name">Arroz tipo 1</field>
+            <field name="supply_method">buy</field>
+            <field name="procure_method">make_to_order</field>
+            <field name="categ_id" ref="product_category_arroz"/>
+            <field name="list_price">1.00</field>
+            <field name="standard_price">1.00</field>
+            <field name="uom_id" ref="product.product_uom_gram"/>
+            <field name="uom_po_id" ref="product.product_uom_gram"/>                       
+        </record>
+		<record id="product_product_frijo_negro_importado" model="product.product">
+			<field name="default_code">1001</field>
+			<field name="type">product</field>
+            <field name="name">Frijol negro importado</field>
+            <field name="supply_method">buy</field>
+            <field name="procure_method">make_to_order</field>
+            <field name="categ_id" ref="product_category_frijol_negro"/>
+            <field name="list_price">1.00</field>
+            <field name="standard_price">1.00</field>
+            <field name="uom_id" ref="product.product_uom_gram"/>
+            <field name="uom_po_id" ref="product.product_uom_gram"/>                       
+        </record>
+		<record id="product_product_tocino" model="product.product">
+			<field name="default_code">2001</field>
+			<field name="type">product</field>
+            <field name="name">Tocino</field>
+            <field name="supply_method">buy</field>
+            <field name="procure_method">make_to_order</field>
+            <field name="categ_id" ref="product_category_carnicos"/>
+            <field name="list_price">1.00</field>
+            <field name="standard_price">1.00</field>
+            <field name="uom_id" ref="product.product_uom_gram"/>
+            <field name="uom_po_id" ref="product.product_uom_gram"/>                       
+        </record>
+		<record id="product_product_aceite_girasol" model="product.product">
+			<field name="default_code">3001</field>
+			<field name="type">product</field>
+            <field name="name">Aceite de girasol</field>
+            <field name="supply_method">buy</field>
+            <field name="procure_method">make_to_order</field>
+            <field name="categ_id" ref="product_category_aceite"/>
+            <field name="list_price">1.00</field>
+            <field name="standard_price">1.00</field>
+            <field name="uom_id" ref="product.product_uom_gram"/>
+            <field name="uom_po_id" ref="product.product_uom_gram"/>                       
+        </record>
+		<record id="product_product_sal_importada" model="product.product">
+			<field name="default_code">4001</field>
+			<field name="type">product</field>
+            <field name="name">Sal importada</field>
+            <field name="supply_method">buy</field>
+            <field name="procure_method">make_to_order</field>
+            <field name="categ_id" ref="product_category_sal"/>
+            <field name="list_price">1.00</field>
+            <field name="standard_price">1.00</field>
+            <field name="uom_id" ref="product.product_uom_gram"/>
+            <field name="uom_po_id" ref="product.product_uom_gram"/>                       
+        </record>		
+        <!--
+			Resource: mrp.bom
+		-->
+		<!-- ONLY WITH PRODUCTS -->		
+		<record id="mrp_bom_congris_oriental" model="mrp.bom">
+            <field name="name">Congris Oriental</field>
+            <field name="sequence">1</field>
+            <field name="product_uom" ref="product.product_uom_gram"/>
+            <field name="product_qty">200.0</field>
+            <field name="type">normal</field>
+            <field model="product.product" name="product_id" ref="product_product_congris_oriental"/>
+        </record>
+        <record id="mrp_bom_line_congris_oriental_arroz_tipo1" model="df.production.bom.product.line">
+            <field name="name">Arroz tipo 1</field>
+            <field model="mrp.bom" name="bom_id" ref="mrp_bom_congris_oriental"/>
+            <field name="product_uom" ref="product.product_uom_gram"/>
+            <field name="product_qty">64.0</field>
+            <field name="type">normal</field>
+            <field model="product.product" name="product_id" ref="product_product_arroz_tipo1"/>
+        </record>        
+        <record id="mrp_bom_line_frijo_negro_importado" model="df.production.bom.product.line">
+            <field name="name">Frijol negro importado</field>
+            <field model="mrp.bom" name="bom_id" ref="mrp_bom_congris_oriental"/>
+            <field name="product_uom" ref="product.product_uom_gram"/>
+            <field name="product_qty">15.0</field>
+            <field name="type">normal</field>
+            <field model="product.product" name="product_id" ref="product_product_frijo_negro_importado"/>
+        </record>        
+        <record id="mrp_bom_line_tocino" model="df.production.bom.product.line">
+            <field name="name">Tocino</field>
+            <field model="mrp.bom" name="bom_id" ref="mrp_bom_congris_oriental"/>
+            <field name="product_uom" ref="product.product_uom_gram"/>
+            <field name="product_qty">4.5</field>
+            <field name="type">normal</field>
+            <field model="product.product" name="product_id" ref="product_product_tocino"/>
+        </record>        
+        <record id="mrp_bom_line_aceite_girasol" model="df.production.bom.product.line">
+            <field name="name">Aceite de girasol</field>
+            <field model="mrp.bom" name="bom_id" ref="mrp_bom_congris_oriental"/>
+            <field name="product_uom" ref="product.product_uom_gram"/>
+            <field name="product_qty">4.5</field>
+            <field name="type">normal</field>
+            <field model="product.product" name="product_id" ref="product_product_aceite_girasol"/>
+        </record>        
+        <record id="mrp_bom_line_sal_importada" model="df.production.bom.product.line">
+            <field name="name">Sal importada</field>
+            <field model="mrp.bom" name="bom_id" ref="mrp_bom_congris_oriental"/>
+            <field name="product_uom" ref="product.product_uom_gram"/>
+            <field name="product_qty">1.5</field>
+            <field name="type">normal</field>
+            <field model="product.product" name="product_id" ref="product_product_sal_importada"/>
+        </record>
+        <!-- ONLY WITH CATEGORY -->
+        <record id="mrp_bom_congris_oriental_categ" model="mrp.bom">
+            <field name="name">Congris Oriental Categoria</field>
+            <field name="sequence">2</field>
+            <field name="product_uom" ref="product.product_uom_gram"/>
+            <field name="product_qty">200.0</field>
+            <field name="type">normal</field>
+            <field model="product.product" name="product_id" ref="product_product_congris_oriental"/>
+        </record>
+        <record id="mrp_bom_line_arroz_categ" model="df.production.bom.category.line">
+            <field name="name">Arroz Categoria</field>
+            <field model="mrp.bom" name="bom_id" ref="mrp_bom_congris_oriental_categ"/>
+            <field name="product_uom" ref="product.product_uom_gram"/>
+            <field name="product_qty">64.0</field>
+            <field name="type">normal</field>
+            <field model="product.category" name="categ_id" ref="product_category_arroz"/>
+        </record>
+        <record id="mrp_bom_line_frijo_negro_categ" model="df.production.bom.category.line">
+            <field name="name">Frijol negro Categoria</field>
+            <field model="mrp.bom" name="bom_id" ref="mrp_bom_congris_oriental_categ"/>
+            <field name="product_uom" ref="product.product_uom_gram"/>
+            <field name="product_qty">15.0</field>
+            <field name="type">normal</field>
+            <field model="product.category" name="categ_id" ref="product_category_frijol_negro"/>
+        </record>
+        <record id="mrp_bom_line_carnicos_categ" model="df.production.bom.category.line">
+            <field name="name">Tocino Categoria</field>
+            <field model="mrp.bom" name="bom_id" ref="mrp_bom_congris_oriental_categ"/>
+            <field name="product_uom" ref="product.product_uom_gram"/>
+            <field name="product_qty">4.5</field>
+            <field name="type">normal</field>
+            <field model="product.category" name="categ_id" ref="product_category_carnicos"/>
+        </record>      
+        <record id="mrp_bom_line_aceite_categ" model="df.production.bom.category.line">
+            <field name="name">Aceite Categoria</field>
+            <field model="mrp.bom" name="bom_id" ref="mrp_bom_congris_oriental_categ"/>
+            <field name="product_uom" ref="product.product_uom_gram"/>
+            <field name="product_qty">4.5</field>
+            <field name="type">normal</field>
+            <field model="product.category" name="categ_id" ref="product_category_aceite"/>
+        </record>
+        <record id="mrp_bom_line_sal_categ" model="df.production.bom.category.line">
+            <field name="name">Sal Categoria</field>
+            <field model="mrp.bom" name="bom_id" ref="mrp_bom_congris_oriental_categ"/>
+            <field name="product_uom" ref="product.product_uom_gram"/>
+            <field name="product_qty">1.5</field>
+            <field name="type">normal</field>
+            <field model="product.category" name="categ_id" ref="product_category_sal"/>
+        </record>
+        <!--
+			Resource: mrp.production
+		-->
+		<!-- BOM PRODUCT LINE -->
+		<record id="mrp_production_congris_oriental" model="mrp.production">
+			<field model="product.product" name="product_id" ref="product_product_congris_oriental"/>
+			<field name="product_qty">200.0</field>
+			<field model="product.uom" name="product_uom" ref="product.product_uom_gram"/>
+			<field model="mrp.bom" name="bom_id" ref="mrp_bom_congris_oriental"/>
+			<field name="location_src_id" ref="stock.stock_location_stock"/>
+			<field name="location_dest_id" ref="stock.stock_location_output"/>
+		</record>
+		<!-- BOM CATEGORY LINE -->                
+		<record id="mrp_production_congris_oriental_categ" model="mrp.production">
+			<field model="product.product" name="product_id" ref="product_product_congris_oriental"/>
+			<field name="product_qty">200.0</field>
+			<field model="product.uom" name="product_uom" ref="product.product_uom_gram"/>
+			<field model="mrp.bom" name="bom_id" ref="mrp_bom_congris_oriental_categ"/>
+			<field name="location_src_id" ref="stock.stock_location_stock"/>
+			<field name="location_dest_id" ref="stock.stock_location_output"/>
+		</record>                
+    </data>
+</openerp>

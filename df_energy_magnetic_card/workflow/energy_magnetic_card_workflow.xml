@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<openerp>
+    <data>
+        <record model="workflow" id="wkf_energy">
+			<field name="name">energy.wkf</field>
+			<field name="osv">df.energy.magnetic.card</field>
+			<field name="on_create">True</field>
+		</record>
+
+		<record model="workflow.activity" id="act_new">
+			<field name="wkf_id" ref="wkf_energy" />
+			<field name="flow_start">True</field>
+			<field name="name">new</field>
+			<field name="kind">function</field>
+			<field name="action">magnetic_card_new()</field>
+		</record>
+
+		<record model="workflow.activity" id="act_assigned">
+			<field name="wkf_id" ref="wkf_energy" />
+			<field name="name">assigned</field>
+			<field name="kind">function</field>
+			<field name="action">magnetic_card_assigned()</field>
+		</record>
+				
+		<record model="workflow.transition" id="t1">
+			<field name="act_from" ref="act_new" />
+			<field name="act_to" ref="act_assigned" />
+			<field name="signal">magnetic_card_assigned</field>
+		</record>
+		
+    </data>
+</openerp>

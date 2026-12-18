@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	      
+	   	<!-- ===================== Salary Group View Inherit===================== -->
+		<record id="df_hr_salarial_group_view_form_inherit" model="ir.ui.view">
+			<field name="name">df.hr.salarial.group.form.inherit</field>
+			<field name="model">df.hr.salarial.group</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="df_hr_base.df_hr_salarial_group_view_form" />
+			<field name="arch" type="xml">
+			    <xpath expr="//form[@string='Salarial Group']" position="attributes">
+				      <attribute name="options">{"save_action": {"model": "df.hr.salarial.group", "method": "save_group", "args": []}}</attribute>
+				</xpath>
+			</field>
+		</record>
+
+		<!-- =================== Positions =================== -->
+		
+		<record id="df_hr_position_view_form_inherit" model="ir.ui.view">
+			<field name="name">df.hr.position.form.inherit</field>
+			<field name="model">df.hr.position</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="df_hr_base.df_hr_position_view_form" />
+			<field name="arch" type="xml">
+				<xpath expr="//form[@string='Position']" position="attributes">
+				      <attribute name="options">{"save_action": {"model": "df.hr.position", "method": "save_position", "args": []}}</attribute>
+				</xpath>
+			</field>
+		</record>
+
+		<!-- ================= Jobs ================= -->		
+		<record id="df_hr_job_view_form" model="ir.ui.view">
+			<field name="name">df.hr.job.form</field>
+			<field name="model">hr.job</field>
+			<field name="type">form</field>			 
+			<field name="inherit_id" ref="df_hr_base.df_hr_base_job_view_form" />
+			<field name="arch" type="xml">
+			    <xpath expr="//form[@string='Company Job']" position="attributes">
+				    <attribute name="options">{"save_action": {"model": "hr.job", "method": "save_job", "args": []}}</attribute>
+				</xpath>
+			 	<xpath expr="//page[@string='Employees']" position="replace">
+					<page string="Employees">
+						<separator string="Employees occupying the jobs" colspan="4" />
+						<newline />
+						<field name="employee_ids" colspan="4" nolabel="1" readonly="1">
+							<tree>
+		                        <field name="code"/> 
+		                        <field name="full_name"/>
+                   			</tree>
+						</field>
+					</page>
+				  </xpath>				
+			</field>
+		</record>
+
+		<!-- DEPARTMENT FORM INHERIT -->				
+		<record id="view_department_form_df_inherit" model="ir.ui.view">
+			<field name="name">Edit department</field>
+			<field name="model">hr.department</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="df_hr_base.view_department_form_df" />
+			<field name="arch" type="xml">
+			    <xpath expr="//form[@string='Department']" position="attributes">
+				    <attribute name="options">{"save_action": {"model": "hr.department", "method": "save_department", "args": []}}</attribute>
+				</xpath>
+				<xpath expr="//field[@name='manager_id']" position="attributes">
+					<attribute name="domain">[('status','not in',['not_hired','in_hiring'])]</attribute>
+					<attribute name="widget">selection</attribute>
+				</xpath> 
+			</field>
+		</record>
+		
+        <!-- ===================== Payroll movement wizard===================== -->
+		<record id="df_hr_payroll_movement_emp_wzd_form" model="ir.ui.view">
+			<field name="name">df.hr.payroll.movement.emp.wzd.form</field>
+			<field name="model">df.hr.payroll.movement.emp.wzd</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Payroll movement">
+					<group colspan="6" col="6">
+						<field name="type_id" required="1" domain="[('code','not in',('1','2'))]" />
+						<field name="motive_id" required="1"/>
+						<field name="date" required="1" />
+						<newline />
+						<field name="employee_ids" nolabel="1" colspan="6">
+							<tree>
+		                        <field name="code"/> 
+		                        <field name="full_name"/>
+		                        <field name="position_id"/>
+		                        <field name="department_id"/>
+                   			</tree>
+						</field>
+					</group>
+					<group colspan="4" col="8">
+						<button icon="terp-camera_test" string="Save"
+							name="save_payroll_movement" type="object" context="{'emp_ids':employee_ids}"
+							groups="base.group_hr_manager" />
+					</group>
+				</form>
+			</field>
+		</record>
+
+	</data>
+</openerp>

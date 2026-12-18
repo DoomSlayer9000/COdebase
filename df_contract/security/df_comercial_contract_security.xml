@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		
+		<record model="ir.module.category" id="module_category_contract_sale_management">
+			<field name="name">Contract Sale Management</field>
+			<field name="sequence">70</field>
+		</record>
+		
+		<record model="ir.module.category" id="module_category_contract_purchase_management">
+			<field name="name">Contract Purchase Management</field>
+			<field name="sequence">75</field>
+		</record>
+	
+		<!-- Roles Definition -->
+		<record model="res.groups" id="contract_sales_specialist">
+			<field name="name">Specialist</field>
+			<field name="category_id" ref="module_category_contract_sale_management"/>
+		</record>
+		<record model="res.groups" id="contract_purchase_specialist">
+			<field name="name">Specialist</field>
+			<field name="category_id" ref="module_category_contract_purchase_management"/>
+		</record>
+		
+		<record model="res.groups" id="contract_sales_manager">
+			<field name="name">Manager</field>
+			<field name="category_id" ref="module_category_contract_sale_management"/>
+			<field name="implied_ids" eval="[(4, ref('contract_sales_specialist'))]" />
+		</record>
+		<record model="res.groups" id="contract_purchase_manager">
+			<field name="name">Manager</field>
+			<field name="category_id" ref="module_category_contract_purchase_management"/>
+			<field name="implied_ids" eval="[(4, ref('contract_purchase_specialist'))]" />
+		</record>
+		
+		<!-- Menu Access Rights for Sale-->
+		<record model="ir.ui.menu" id="base.menu_base_partner">
+			<field name="groups_id" eval="[(4, ref('contract_sales_specialist'))]" />
+		</record>
+		
+		<record model="ir.ui.menu" id="df_contract_sales_item_menu">
+			<field name="groups_id"
+				eval="[(4, ref('contract_sales_specialist'))]" />
+		</record>
+		
+		<record model="ir.ui.menu" id="menu_contract_frame_sales_contract">
+			<field name="groups_id" eval="[(4, ref('contract_sales_specialist'))]" />
+		</record>
+		
+		<record model="ir.ui.menu" id="menu_contract_sales_contract">
+			<field name="groups_id" eval="[(4, ref('contract_sales_specialist'))]" />
+		</record>
+		
+		<record model="ir.ui.menu" id="menu_contract_supplement_sales_contract">
+			<field name="groups_id"
+				eval="[(4, ref('contract_sales_specialist'))]" />
+		</record>
+		
+		<record model="ir.ui.menu" id="df_contract_sales_config_item_menu">
+			<field name="groups_id" eval="[(4, ref('contract_sales_manager'))]" />
+		</record>
+		
+		<record model="ir.ui.menu" id="menu_df_contract_sales_categ">
+			<field name="groups_id" eval="[(4, ref('contract_sales_manager'))]" />
+		</record>
+		
+		<record model="ir.ui.menu" id="menu_df_contract_sales_categ">
+			<field name="groups_id" eval="[(4, ref('contract_sales_manager'))]" />
+		</record>
+		
+		<record model="ir.ui.menu" id="df_contract_sales_config_contract_type_item_menu">
+			<field name="groups_id" eval="[(4, ref('contract_sales_manager'))]" />
+		</record>
+		
+		<record model="ir.ui.menu" id="df_contract_sales_config_item_menu">
+			<field name="groups_id" eval="[(4, ref('contract_sales_manager'))]" />
+		</record>
+		
+		<!-- Menu Access Rights for Purchase-->
+		<record model="ir.ui.menu" id="base.menu_purchase_root">
+			<field name="groups_id"
+				eval="[(4, ref('contract_purchase_specialist'))]" />
+		</record>
+		
+		<record model="ir.ui.menu" id="df_contract_purchase_item_menu">
+			<field name="groups_id"
+				eval="[(4, ref('contract_purchase_specialist'))]" />
+		</record>
+		
+		<record model="ir.ui.menu" id="menu_contract_frame_purchase_contract">
+			<field name="groups_id"
+				eval="[(4, ref('contract_purchase_specialist'))]" />
+		</record>
+
+		<record model="ir.ui.menu" id="menu_contract_purchase_contract">
+			<field name="groups_id"
+				eval="[(4, ref('contract_purchase_specialist'))]" />
+		</record>
+
+		<record model="ir.ui.menu" id="menu_contract_supplement_purchase_contract">
+			<field name="groups_id"
+				eval="[(4, ref('contract_purchase_specialist'))]" />
+		</record>
+
+		<record model="ir.ui.menu" id="df_contract_purchase_config_item_menu">
+			<field name="groups_id" eval="[(4, ref('contract_purchase_manager'))]" />
+		</record>
+
+		<record model="ir.ui.menu" id="menu_df_contract_purchases_categ">
+			<field name="groups_id" eval="[(4, ref('contract_purchase_manager'))]" />
+		</record>
+
+		<record model="ir.ui.menu"
+			id="df_contract_purchases_config_contract_type_item_menu">
+			<field name="groups_id" eval="[(4, ref('contract_purchase_manager'))]" />
+		</record>
+
+		<record model="ir.ui.menu" id="df_contract_purchase_config_item_menu">
+			<field name="groups_id" eval="[(4, ref('contract_purchase_manager'))]" />
+		</record>
+
+	</data>
+</openerp>

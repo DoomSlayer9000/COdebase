@@ -1,0 +1,120 @@
+<?xml version="1.0"?>
+<openerp>
+    <data>
+	    
+	    <!-- Desoft Report Style Search View -->
+
+	    <record model="ir.ui.view" id="df_report_style_search_view">
+		    <field name="name">df.report.style.search</field>
+		    <field name="model">df.report.style</field>
+		    <field name="type">search</field>
+		    <field name="arch" type="xml">
+		        <search string="Styles for reports">
+		            <group>
+		                <field name="name"/>
+		                <!--                                                                              
+						<field name="header_table_id" string="Header table style"/>
+		      	        <field name="detail_table_id" string="Detail table style"/>
+		      	         -->
+		            </group>  
+		            
+		            <newline/>
+				    <group expand="0" string="Group by" colspan="4">
+							
+					<filter string="Header" 
+					        icon="STOCK_INDEX" 
+							domain="[]" context="{'group_by':'header_table_id'}" help="This button allow group by header table. " />
+							
+                    <filter string="Detail" 
+					        icon="STOCK_PREFERENCES" 
+							domain="[]" context="{'group_by':'detail_table_id'}" help="This button allow group by details table." />
+												
+						
+				    </group>              
+		        </search>
+		    </field>
+	  	</record>
+	  	
+	  	<!-- Desoft Report Style Form View -->
+	  	
+		<record model="ir.ui.view" id="df_report_style_form_view">
+		    <field name="name">df.report.style.form</field>
+		    	<field name="model">df.report.style</field>        		            
+		        <field name="type">form</field>
+		        <field name="arch" type="xml">
+	            <form string="Style for reports">
+	            	<group col="10" colspan="10">				     			 					  
+			        	<field name="name" select="1" colspan="9"/>				        
+	   	            </group>
+                    <notebook colspan="10">                                                                        
+                    	<page string="Style Configuration Report">												
+                            <group col="10" colspan="10">                                							   
+                            	<separator string="Title Header Style" colspan="10"/>
+                                <field name="title_font_name" select="1" colspan="3"/>                                                             
+                                <field name="title_font_size" select="1" colspan="2"/>
+                                <field name="title_color" select="1" colspan="3"/>
+                                <field name="title_alignment" select="1" colspan="2"/>
+                               
+                               <!--   
+                                <separator string="Tables Style" colspan="10"/>
+                                <field name="header_table_id" select="1" colspan="5"/>                                                             
+                                <field name="detail_table_id" select="1" colspan="5"/>
+                                -->
+                                
+                               
+                                <separator string="Tables Style" colspan="10"/>
+                                <field name="header_table_id" string="For Header"  select="1" colspan="10"/>                                                             
+                                <field name="detail_table_id" string="For Details" select="1" colspan="10"/>
+                                                               
+                               <!--  
+                                <separator string="Group Style" colspan="10"/>
+                                <field name="group_id" select="1" colspan="10"/>
+                                -->
+                                
+                                                                                            
+                            </group>
+                      	</page> 
+                      <page string="RML Style Generated">                                              
+	                      <group col="10" colspan="10">                                                                                                
+	                          <field name="rml_style_sheet" select="1" colspan="4" nolabel="1"/>                    
+	                      </group>
+                      </page>                                                                              
+                    </notebook>
+	            </form>                				
+		    </field>                       
+		</record>  
+		  
+		<!-- Desoft Report Style Tree View -->
+		        
+	    <record model="ir.ui.view" id="df_report_style_tree_view">
+	        <field name="name" >df.report.style.tree</field>
+	        <field name="model">df.report.style</field>       		            
+	        <field name="type" >tree</field>            
+	        <field name="arch" type="xml">
+	            <tree string="Styles for reports">
+	                <field name="name"/>                   
+		            <field name="header_table_id" string="Header table style"/>
+		      	    <field name="detail_table_id" string="Detail table style"/>
+		      	    <!-- 
+		      		<field name="group_id"/>
+		      		-->
+	            </tree>
+	        </field>
+	    </record>
+		  
+		<!-- Action for Desoft Report Style Form -->
+		  
+		<record model="ir.actions.act_window" id="df_action_report_style_form">
+		    <field name="res_model">df.report.style</field>
+		    <field name="view_type">form</field>
+		    <field name="view_mode">tree,form</field>
+		    <field name="search_view_id" ref="df_report_style_search_view"/>
+		</record>
+		  
+		<!-- Menu Item for Desoft Report Style -->
+	    
+	    <menuitem id="df_report_style_menu" name="For Reports" parent="df_report_style_main_menu" 
+	    	sequence="5" action="df_action_report_style_form"/>
+	      
+    </data>
+</openerp>

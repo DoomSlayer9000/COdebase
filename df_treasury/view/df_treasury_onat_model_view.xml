@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+		<!-- ONAT model Supplier Action -->
+		<record id="df_action_onat_model_supplier_tree" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.finance.document</field>
+			<field name="context" eval="{'type':'onat_model','nature':'debit','pad_r':True,'dom_t':['onat_model'],'dom_t_c':['onat_model'],'supplier':True,'dd_r':True,'op_r':False,'not_adv':True}"/>
+			<field name="domain">[('type','=','onat_model'),('nature','=','debit')]</field>
+		</record>
+        <record model="ir.actions.act_window.view" id="df_action_onat_model_sup_tree">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_finance.df_finance_document_tree_view"/>
+            <field name="act_window_id" ref="df_action_onat_model_supplier_tree"/>
+        </record>
+        <record model="ir.actions.act_window.view" id="df_action_onat_model_sup_form">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="df_finance.df_finance_document_form_view"/>
+            <field name="act_window_id" ref="df_action_onat_model_supplier_tree"/>
+		</record>
+		<!-- End ONAT model Supplier Action -->
+
+		<!-- ONAT model Supplier Menu -->
+		<menuitem id="df_onat_model_supplier_item_menu" name="ONAT model"
+			parent="df_suppliers_payments_group_menu" action="df_action_onat_model_supplier_tree"
+			sequence="3" />
+		<!-- End ONAT model Supplier Menu -->
+	</data>
+</openerp>

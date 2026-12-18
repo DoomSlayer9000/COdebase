@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+		<record model="audittrail.rule" id="finance_document_crud_trail_rule">
+			<field name="name">Finance Document CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.finance.document')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		<record model="audittrail.rule" id="finance_document_category_crud_trail_rule">
+			<field name="name">Finance Document Category CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.finance.document.category')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		<record model="audittrail.rule" id="finance_document_line_crud_trail_rule">
+			<field name="name">Finance Document Line CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.finance.document.line')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		<record model="audittrail.rule" id="finance_document_type_crud_trail_rule">
+			<field name="name">Finance Document Type CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.finance.document.type')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		<record model="audittrail.rule" id="operation_crud_trail_rule">
+			<field name="name">Operation CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.concept')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		<record model="audittrail.rule" id="finance_state_historic_crud_trail_rule">
+			<field name="name">Finance State Historic CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.finance.state.historic')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		<record model="audittrail.rule" id="finance_talonary_crud_trail_rule">
+			<field name="name">Finance Talonary CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.finance.talonary')]"/>
+			<field name="user_id" search="[]"/>
+		</record>																	
+	</data>
+</openerp>

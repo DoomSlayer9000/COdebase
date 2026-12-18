@@ -1,0 +1,97 @@
+# -*- coding: utf-8 -*-
+##############################################################################
+#
+#    OpenERP, Open Source Management Solution
+#    Copyright (C) 2004-2010 Tiny SPRL (<http://tiny.be>).
+#
+#    This program is free software: you can redistribute it and/or modify
+#    it under the terms of the GNU Affero General Public License as
+#    published by the Free Software Foundation, either version 3 of the
+#    License, or (at your option) any later version.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU Affero General Public License for more details.
+#
+#    You should have received a copy of the GNU Affero General Public License
+#    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+##############################################################################
+import tools
+from osv import fields,osv
+from tools.translate import _
+import time
+from report import report_sxw
+import calendar
+import datetime
+
+class df_energy_stock_consumption(report_sxw.rml_parse):
+    def __init__(self, cr, uid, name, context=None):
+        super(df_energy_stock_consumption, self).__init__(cr, uid, name, context=context)
+        self.localcontext.update({
+            'time': time,           
+            'get_data': self.get_data,
+            'get_lines': self.get_lines,
+            'get_lines2': self.get_lines2,
+          
+        })
+        
+    def get_data(self,form):
+        data = {}
+                
+        sql = """ SELECT  distinct df_energy_stock_consume.energy_source_id,  df_energy_source.name
+                       FROM df_energy_stock_consume
+                       JOIN df_energy_source ON df_energy_stock_consume.energy_source_id = df_energy_source.id
+                       WHERE df_energy_stock_consume.date >= '""" + form['date_start'] + "' and df_energy_stock_consume.date < '"  + form['date_end'] + "'"
+        
+        self.cr.execute(sql)
+        
+        data = self.cr.dictfetchall()
+        if len(data) == 0:
+           raise osv.except_osv(_("Warning !"), _("No data to display."))  
+        
+        return data
+    
+    def get_lines(self,form,esource_id):
+        data = {}
+                
+        sql = """ SELECT df_energy_stock_consume.number, df_energy_stock_consume.date, 
+                        case when df_energy_stock_consume.consume_type = 'D' then 'Directo'
+                             when df_energy_stock_consume.consume_type = 'I' then 'Indirecto'
+                             when df_energy_stock_consume.consume_type = 'O' then 'Otras salidas'
+                        end as consume_type, 
+                        df_energy_stock_consume.stock_move_id, df_energy_stock_consume.energy_source_id,  df_energy_source.name,
+                        df_energy_stock_consume_lines.amount
+                       FROM df_energy_stock_consume
+                       JOIN df_energy_source ON df_energy_stock_consume.energy_source_id = df_energy_source.id
+                       JOIN df_energy_stock_consume_lines ON df_energy_stock_consume_lines.consume_id = df_energy_stock_consume.id 
+                       WHERE df_energy_stock_consume.date >= '""" + form['date_start'] + "' and df_energy_stock_consume.date < '"  + form['date_end'] + "' and df_energy_stock_consume.energy_source_id = " + str(esource_id)
+        
+        self.cr.execute(sql)
+        
+        data = self.cr.dictfetchall()
+        return data
+    
+    def get_lines2(self,form,esource_id):
+        data = {}
+                
+        sql = """ SELECT  df_energy_stock_consume.energy_source_id,  sum(df_energy_stock_consume_lines.amount) as amount
+                       FROM df_energy_stock_consume
+                       JOIN df_energy_stock_consume_lines ON df_energy_stock_consume_lines.consume_id = df_energy_stock_consume.id 
+                       WHERE df_energy_stock_consume.date >= '""" + form['date_start'] + """"
+                       ' and df_energy_stock_consume.date < '"""  + form['date_end'] + "' and df_energy_stock_consume.energy_source_id = " + str(esource_id) + """
+                        group by df_energy_stock_consume.energy_source_id """
+        
+        self.cr.execute(sql)
+        
+        data = self.cr.dictfetchall()
+        return data
+    
+     
+                    
+
+report_sxw.report_sxw('report.df.energy.stock.consumption', 'df.energy.stock.consume', 'df_energy_stock/report/energy_stock_consumption.rml', parser=df_energy_stock_consumption, header="external")
+
+# vim:expandtab:smartindent:tabstop=4:softtabstop=4:shiftwidth=4:
+

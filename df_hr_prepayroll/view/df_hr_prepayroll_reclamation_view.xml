@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		 
+		<record id="df_hr_prepayroll_reclamation_tree" model="ir.ui.view">
+			<field name="name">df.hr.prepayroll.reclamation.tree</field>
+			<field name="model">df.hr.prepayroll.reclamation</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Reclamations">
+					<field name="employee_id" />
+					<field name="date" />
+					<field name="type" />
+				</tree>
+			</field>
+		</record>
+		
+		<record id="df_hr_prepayroll_reclamation_form" model="ir.ui.view">
+			<field name="name">df.hr.prepayroll.reclamation.form</field>
+			<field name="model">df.hr.prepayroll.reclamation</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Reclamation">
+					<field name="employee_id" options='{"nocreate": true}'/>
+					<field name="date" />
+					<field name="type" />
+					<field name="cause" />	
+				</form>
+			</field>
+		</record>
+		
+		 
+        <record id="df_hr_prepayroll_reclamation_search" model="ir.ui.view">
+			<field name="name">df.hr.prepayroll.reclamation.search</field>
+			<field name="model">df.hr.prepayroll.reclamation</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Reclamations">
+					<field name="employee_id" />
+					<field name="date" />
+					<field name="type" />			
+				</search>
+			</field>
+		</record>	
+		
+		
+		<!--  Employee's Time Reclamations
+			  ============================ -->
+			  		
+		<record id="df_hr_prepayroll_reclamation_time_tree" model="ir.ui.view">
+			<field name="name">df.hr.prepayroll.reclamation.time.tree</field>
+			<field name="model">df.hr.prepayroll.reclamation.time</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Time Reclamations">
+					<field name="employee_id" />
+					<field name="date" />
+					<field name="type" />
+					<field name="hours" />
+				</tree>
+			</field>
+		</record>
+		
+		<record id="df_hr_prepayroll_reclamation_time_form" model="ir.ui.view">
+			<field name="name">df.hr.prepayroll.reclamation.time.form</field>
+			<field name="model">df.hr.prepayroll.reclamation.time</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Time Reclamation">
+					<field name="employee_id" options='{"nocreate": true}'/>
+					<field name="date" options='{"lessThan": "0", "le": "1"}'/>
+					<field name="type" />
+					<field name="hours" widget="float_time" />
+					<field name="cause" colspan="4"/>	
+				</form>
+			</field>
+		</record>
+		 		
+		<!--  Call for Time Reclamations Action 
+			  ========================================== -->
+		<record id="df_hr_prepayroll_reclamation_time_action" model="ir.actions.act_window">
+			<field name="name">Time Reclamations</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.prepayroll.reclamation.time</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="domain">[('employee_id.active','=',True)]</field>
+            <field name="view_id" ref="df_hr_prepayroll_reclamation_time_tree"/>
+			<field name="search_view_id" ref="df_hr_prepayroll_reclamation_search"/>
+		</record>
+        
+        <!-- Employee's Amount Reclamations
+        	 ============================== -->
+
+		<record id="df_hr_prepayroll_reclamation_amount_tree" model="ir.ui.view">
+			<field name="name">df.hr.prepayroll.reclamation.amount.tree</field>
+			<field name="model">df.hr.prepayroll.reclamation.amount</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Amount Reclamations">
+					<field name="employee_id" />
+					<field name="date" />
+					<field name="type" />
+					<field name="amount" />					 		
+				</tree>
+			</field>
+		</record>
+		
+		<record id="df_hr_prepayroll_reclamation_amount_form" model="ir.ui.view">
+			<field name="name">df.hr.prepayroll.reclamation.amount.form</field>
+			<field name="model">df.hr.prepayroll.reclamation.amount</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Amount Reclamation">
+					<field name="employee_id" options='{"nocreate": true}'/>
+					<field name="date" options='{"lessThan": "0", "le": "1"}'/>
+					<field name="type" />
+					<field name="amount" />
+					<field name="cause" colspan="4"/>		
+				</form>
+			</field>
+		</record>
+	
+		<!--  Call for Amount Reclamations Action 
+			  ================================= -->
+		<record id="df_hr_prepayroll_reclamation_amount_action" model="ir.actions.act_window">
+			<field name="name">Amount Reclamations</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.prepayroll.reclamation.amount</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="domain">[('employee_id.active','=',True)]</field>
+        	<field name="view_id" ref="df_hr_prepayroll_reclamation_amount_tree"/>
+			<field name="search_view_id" ref="df_hr_prepayroll_reclamation_search"/>
+		</record>
+		
+		<!-- Employee's Repayments
+			 ===================== -->
+
+		<record id="df_hr_prepayroll_repayment_view_tree" model="ir.ui.view">
+			<field name="name">df.hr.prepayroll.repayment.view.tree</field>
+			<field name="model">hr.payslip.input</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Repayments">
+					<field name="employee_id" select="1"/>
+					<field name="date" select="1"/>
+					<field name="pay_period_id" select="1"/>					
+                    <field name="amount" />						 			 		
+				</tree>
+			</field>
+		</record>
+		
+		<record id="df_hr_prepayroll_repayment_view_search" model="ir.ui.view">
+			<field name="name">df.hr.prepayroll.repayment.view.search</field>
+			<field name="model">hr.payslip.input</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Repayments">
+					<field name="employee_id"/>
+					<field name="date"/>
+					<field name="pay_period_id"/>					
+                </search>
+			</field>
+		</record>
+		
+		<record id="df_hr_prepayroll_repayment_view_form" model="ir.ui.view">
+			<field name="name">df.hr.prepayroll.repayment.view.form</field>
+			<field name="model">hr.payslip.input</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Repayments">
+					<field name="employee_id" options='{"nocreate": true}'/>
+					<field name="date" options='{"lessThan": "0", "le": "1"}'/>
+					<newline/>
+					<field name="pay_period_id"/>
+				    <newline/>
+					<field name="amount" options='{"mask": "##.##0,00","mask_options": "{negative: false}"}'/>
+					<newline/>
+					<field name="name" colspan="4"/>					 		
+				</form>
+			</field>
+		</record>
+	
+		<!--  Call for Repayments Action 
+			  ================================= -->
+		<record id="df_hr_prepayroll_repayment_action" model="ir.actions.act_window">
+			<field name="name">Repayments</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">hr.payslip.input</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="domain">[('employee_id.active','=',True)]</field>
+        	<field name="view_id" ref="df_hr_prepayroll_repayment_view_tree"/>
+	   		<field name="search_view_id" ref="df_hr_prepayroll_repayment_view_search"/>
+		</record>
+	
+	</data>
+</openerp>

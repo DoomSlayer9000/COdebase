@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+		<record model="audittrail.rule" id="payment_order_payable_document_crud_trail_rule">
+			<field name="name">Payment Order Payable Document CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.payment.order.payable.document')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+        <record model="audittrail.rule" id="payment_order_payable_document_line_crud_trail_rule">
+			<field name="name">Payment Order Payable Document Line CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.payment.order.payable.document.line')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		<record model="audittrail.rule" id="purchase_payment_order_crud_trail_rule">
+			<field name="name">Purchase Payment Order CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.purchase.payment.order')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		<record model="audittrail.rule" id="purchase_payment_order_line_crud_trail_rule">
+			<field name="name">Purchase Payment Order Line CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.purchase.payment.order.line')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		<record model="audittrail.rule" id="purchase_request_order_crud_trail_rule">
+			<field name="name">Purchase Request Order CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.purchase.request.order')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		<record model="audittrail.rule" id="purchase_payment_request_line_crud_trail_rule">
+			<field name="name">Purchase Payment Request Line CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.purchase.payment.request.line')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+	</data>
+</openerp>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+		<record model="audittrail.rule" id="extra_hour_crud_trail_rule">
+			<field name="name">Extra hours CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.hr.extra.hour')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		<record model="audittrail.rule" id="nocturnal_report_crud_trail_rule">
+			<field name="name">Nocturnal report CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.hr.nocturnal.report')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="nocturnal_rank_crud_trail_rule">
+			<field name="name">Nocturnal rank CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.hr.classifier.nocturnal.rank')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="calendar_change_crud_trail_rule">
+			<field name="name">Resource Calendar Change CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.hr.resource.calendar.change')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="cost_center_crud_trail_rule">
+			<field name="name">Cost center Change CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.hr.timesheet.employee.account')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="hr_action_reason_trail_rule">
+			<field name="name">Attendance Reason CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','hr.action.reason')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="watch_trail_rule">
+			<field name="name">Watch CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.hr.watch')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		
+	</data>
+</openerp>

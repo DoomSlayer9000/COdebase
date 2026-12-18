@@ -1,0 +1,189 @@
+<?xml version="1.0"?>
+<openerp>
+	<data>
+		<record model="workflow" id="df_effect_workflow">
+			<field name="name">effect.wkf</field>
+			<field name="osv">df.treasury.effect</field>
+			<field name="on_create">True</field>
+		</record>
+
+		<!-- **********     BEGIN ACTIVITY   ********* -->
+		<record model="workflow.activity" id="act_effect_draft">			<!--	DRAFT - Default	  -->
+			<field name="wkf_id" ref="df_effect_workflow" />		<!--	FLOW START	  -->
+			<field name="name">effect_draft</field>
+			<field name="kind">function</field>
+			<field name="action">effect_draft()</field>
+			<field name="flow_start">True</field>
+		</record>
+		<record model="workflow.activity" id="act_effect_pend_signature">	<!--	Pending of Signature	--> 
+			<field name="wkf_id" ref="df_effect_workflow" />
+			<field name="name">effect_pend_signature</field>
+			<field name="kind">function</field>
+			<field name="action">effect_pend_signature()</field>
+		</record>
+		<record model="workflow.activity" id="act_effect_pending">		<!--	Pending	-->
+			<field name="wkf_id" ref="df_effect_workflow" />
+			<field name="name">effect_pending</field>
+			<field name="kind">function</field>
+			<field name="action">effect_pending()</field>
+		</record>
+		<record model="workflow.activity" id="act_effect_processed">		<!--	Processed	-->
+			<field name="wkf_id" ref="df_effect_workflow" />		<!--	FLOW STOP	  -->
+			<field name="name">effect_processed</field>
+			<field name="kind">function</field>
+			<field name="action">effect_processed()</field>
+			<field name="flow_stop">True</field>
+		</record>
+		<record model="workflow.activity" id="act_effect_annulled">		<!--	Annulled	-->
+			<field name="wkf_id" ref="df_effect_workflow" />
+			<field name="name">effect_annulled</field>
+			<field name="kind">function</field>
+			<field name="action">effect_annulled()</field>
+		</record>
+		<record model="workflow.activity" id="act_effect_expired">		<!--	Expired	-->
+			<field name="wkf_id" ref="df_effect_workflow" />
+			<field name="name">effect_expired</field>
+			<field name="kind">function</field>
+			<field name="action">effect_expired()</field>
+		</record>
+		<record model="workflow.activity" id="act_effect_cancelled">		<!--	Cancelled	-->
+			<field name="wkf_id" ref="df_effect_workflow" />
+			<field name="name">effect_cancelled</field>
+			<field name="kind">function</field>
+			<field name="action">effect_cancelled()</field>
+		</record>
+		<record model="workflow.activity" id="act_effect_confirmed">		<!--	Confirmed	-->
+			<field name="wkf_id" ref="df_effect_workflow" />
+			<field name="name">effect_confirmed</field>
+			<field name="kind">function</field>
+			<field name="action">effect_confirmed()</field>
+		</record>
+		<record model="workflow.activity" id="act_effect_bank_statement">		<!--	Bank_Statement	-->
+			<field name="wkf_id" ref="df_effect_workflow" />
+			<field name="name">effect_bank_statement</field>
+			<field name="kind">function</field>
+			<field name="action">effect_bank_statement()</field>
+		</record>
+		<!-- *********  END ACTIVITY  ********* -->
+
+
+		<!-- **********  BEGIN TRANSITIONS  ********* -->
+
+		<!-- BEGIN DRAFT   -->
+		<record model="workflow.transition" id="t1draft">					<!--	DRAFT - Default	  					-->
+			<field name="act_from" ref="act_effect_draft" />				<!--			to	  						-->
+			<field name="act_to" ref="act_effect_pend_signature" />		<!--				Pending of Signature	-->
+			<field name="signal">effect_pend_signature</field>
+		</record>
+		<record model="workflow.transition" id="t3draft">					<!--	DRAFT - Default	  					-->
+			<field name="act_from" ref="act_effect_draft" />				<!--			to	  						-->
+			<field name="act_to" ref="act_effect_confirmed" />			<!--				Confirmed				-->
+			<field name="signal">effect_confirmed</field>
+		</record>
+		<!--  END DRAFT  -->
+
+		<!--  BEGIN PEND_SIGNATURE  -->
+		<record model="workflow.transition" id="t2pend_signature">			<!--	Pending of Signature				-->
+			<field name="act_from" ref="act_effect_pend_signature" />		<!--			to	  						-->
+			<field name="act_to" ref="act_effect_annulled" />				<!--				Annulled				-->
+			<field name="signal">effect_annulled</field>
+		</record>
+		<record model="workflow.transition" id="t3pend_signature">			<!--	Pending of Signature				-->
+			<field name="act_from" ref="act_effect_pend_signature" />		<!--			to	  						-->
+			<field name="act_to" ref="act_effect_draft" />				<!--				DRAFT - Default			-->
+			<field name="signal">effect_draft</field>
+		</record>
+		<record model="workflow.transition" id="t4pend_signature">			<!--	Pending of Signature				-->
+			<field name="act_from" ref="act_effect_pend_signature" />		<!--			to	  						-->
+			<field name="act_to" ref="act_effect_pending" />				<!--				Pending					-->
+			<field name="signal">effect_pending</field>
+		</record>
+		<!--  END PEND_SIGNATURE  -->
+
+		<!--  BEGIN ANNULLED -->
+		<record model="workflow.transition" id="t1annulled">				<!--	Annulled							-->
+			<field name="act_from" ref="act_effect_annulled" />			<!--			to	  						-->
+			<field name="act_to" ref="act_effect_pend_signature" />		<!--				Pending of Signature	-->
+			<field name="signal">effect_pend_signature</field>
+		</record>
+		<!--  END ANNULLED  -->
+
+		<!-- BEGIN EXPIRED -->
+		<record model="workflow.transition" id="t3expired">					<!--	Expired								-->
+			<field name="act_from" ref="act_effect_expired" />			<!--			to	  						-->
+			<field name="act_to" ref="act_effect_pending" />				<!--				Pending					-->
+			<field name="signal">effect_pending</field>
+		</record>
+		<!--  END EXPIRED  -->
+
+		<!--  BEGIN CANCELLED  -->
+		<record model="workflow.transition" id="t2cancelled">				<!--	Cancelled							-->
+			<field name="act_from" ref="act_effect_cancelled" />			<!--			to	  						-->
+			<field name="act_to" ref="act_effect_confirmed" />			<!--				Confirmed				-->
+			<field name="signal">effect_confirmed</field>
+		</record>
+		<record model="workflow.transition" id="t3cancelled">				<!--	Cancelled							-->
+			<field name="act_from" ref="act_effect_cancelled" />			<!--			to	  						-->
+			<field name="act_to" ref="act_effect_pending" />				<!--				Pending					-->
+			<field name="signal">effect_pending</field>
+		</record>
+		<!-- END CANCELLED  -->
+		
+		<!--  BEGIN CONFIRMED -->
+		<record model="workflow.transition" id="t1confirmed">				<!--	Confirmed							-->
+			<field name="act_from" ref="act_effect_confirmed" />			<!--			to	  						-->
+			<field name="act_to" ref="act_effect_draft" />				<!--				DRAFT - Default			-->
+			<field name="signal">effect_draft</field>
+		</record>
+		<record model="workflow.transition" id="t2confirmed">				<!--	Confirmed							-->
+			<field name="act_from" ref="act_effect_confirmed" />			<!--			to	  						-->
+			<field name="act_to" ref="act_effect_cancelled" />			<!--				Cancelled				-->
+			<field name="signal">effect_cancelled</field>
+		</record>
+		<record model="workflow.transition" id="t3confirmed">				<!--	Confirmed							-->
+			<field name="act_from" ref="act_effect_confirmed" />			<!--			to	  						-->
+			<field name="act_to" ref="act_effect_processed" />			<!--				Processed				-->
+			<field name="signal">effect_processed</field>
+		</record>
+		<record model="workflow.transition" id="t4confirmed">				<!--	Confirmed							-->
+			<field name="act_from" ref="act_effect_confirmed" />			<!--			to	  						-->
+			<field name="act_to" ref="act_effect_bank_statement" />		<!--				Bank_Statement			-->
+			<field name="signal">effect_bank_statement</field>
+		</record>
+		<!--  END CONFIRMED  -->
+		
+		<!--  BEGIN PENDING -->
+		<record model="workflow.transition" id="t1pending">					<!--	Pending								-->
+			<field name="act_from" ref="act_effect_pending" />			<!--			to	  						-->
+			<field name="act_to" ref="act_effect_expired" />				<!--				Expired					-->
+			<field name="signal">effect_expired</field>
+		</record>
+		<record model="workflow.transition" id="t2pending">					<!--	Pending								-->
+			<field name="act_from" ref="act_effect_pending" />			<!--			to	  						-->
+			<field name="act_to" ref="act_effect_cancelled" />			<!--				Cancelled				-->
+			<field name="signal">effect_cancelled</field>
+		</record>
+		<record model="workflow.transition" id="t3pending">					<!--	Pending								-->
+			<field name="act_from" ref="act_effect_pending" />			<!--			to	  						-->
+			<field name="act_to" ref="act_effect_processed" />			<!--				Processed				-->
+			<field name="signal">effect_processed</field>
+		</record>
+		<record model="workflow.transition" id="t4pending">					<!--	Pending								-->
+			<field name="act_from" ref="act_effect_pending" />			<!--			to	  						-->
+			<field name="act_to" ref="act_effect_bank_statement" />		<!--				Bank_Statement			-->
+			<field name="signal">effect_bank_statement</field>
+		</record>
+		<!--  END PENDING  -->
+		
+		<!--  BEGIN BANK_STATEMENT -->
+		<record model="workflow.transition" id="t1bank_statement">			<!--	Bank_Statement							-->
+			<field name="act_from" ref="act_effect_bank_statement" />		<!--			to	  						-->
+			<field name="act_to" ref="act_effect_processed" />			<!--				Processed				-->
+			<field name="signal">effect_processed</field>
+		</record>
+		<!--  END BANK_STATEMENT  -->
+
+		<!-- ********** END TRANSITIONS ********* -->
+
+	</data>
+</openerp>

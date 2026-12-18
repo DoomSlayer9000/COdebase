@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<openerp>
+	<data>
+		# ---------------------------------------------------------------------
+		# Manage Report Menu
+		# ---------------------------------------------------------------------
+		<menuitem name="Manage reports" id="manage_report_menu" 
+			parent="desoft_report_admin_main_menu"/>
+		
+			# -----------------------------------------------------------------
+			# Reports Menu
+			# -----------------------------------------------------------------
+			<menuitem id="report_menu" parent="manage_report_menu" 
+				action="report_admin_action" sequence="10" 
+				name="Reports" />
+		
+		# ---------------------------------------------------------------------
+		# Configuration Menu
+		# ---------------------------------------------------------------------
+		<menuitem name="Configuration" id="configuration_menu" 
+			parent="desoft_report_admin_main_menu"/>
+		
+			# -----------------------------------------------------------------
+			# Scheduler Settings Menu
+			# -----------------------------------------------------------------
+			<menuitem id="scheduler_menu" parent="configuration_menu" 
+				action="scheduled_reports_sending_action" sequence="10" 
+				name="Scheduled reports sending" />
+			
+			# -----------------------------------------------------------------
+			# Mail Settings Menu
+			# -----------------------------------------------------------------
+			<menuitem id="mail_menu" parent="configuration_menu" 
+				action="outgoing_server_config_action" sequence="15" 
+				name="Outgoing mail server" />				
+	</data>
+</openerp>

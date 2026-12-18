@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+
+	    <delete model="ir.ui.view" search="[('name','=','hr.hr.employee.view.form2')]"/>
+	    <delete model="ir.ui.view" search="[('name','=','hr.contract.view.form.inherit')]"/>
+
+
+	    <!-- Pay period 
+	    	 ===========-->
+	    <record id="df_hr_pay_period_view_search" model="ir.ui.view">
+			<field name="name">df.hr.pay.period.view.search</field>
+			<field name="model">df.hr.pay.period</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Pay periods">
+				   	<filter string="Opened" icon="gtk-new"
+								domain="[('state','=','opened')]"
+								help="Opened period" />
+					<filter string="Calculated" icon="terp-check"
+								domain="[('state','=','calculated')]"
+								help="Calculated period" />
+					<filter string="Closed" icon="gtk-cancel"
+								domain="[('state','=','closed')]"
+								help="Closed period" />
+					<field name="start_date" />
+				   	<field name="end_date" />
+					<field name="state" />
+					<newline/>
+					<group expand="1" string="Group By...">
+						<filter string="State" icon="terp-stock_effects-object-colorize" context="{'group_by':'state'}" />
+					</group>
+				</search>
+			</field>
+		</record>
+
+	   <record id="df_hr_pay_period_view_tree" model="ir.ui.view">
+			<field name="name">df.hr.pay.period.view.tree</field>
+			<field name="model">df.hr.pay.period</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Pay periods">
+					<field name="start_date"/>
+				   	<field name="end_date"/>
+					<field name="state"/>
+					<button string="Close pay period" name="close" states="opened,calculated" type="workflow" icon="gtk-cancel" groups="base.group_hr_user"/>
+	            </tree>
+			</field>
+		</record>
+
+		<record id="df_hr_pay_period_view_form" model="ir.ui.view">
+			<field name="name">df.hr.pay.period.form</field>
+			<field name="model">df.hr.pay.period</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Pay period">
+					<group col="4" colspan="4" string="Period">
+						<field name="id" invisible="1"/>
+						<field name="start_date" colspan="2" attrs="{'readonly':[('state','!=','opened')]}" options='{"lessThan": "end_date", "le": "1"}'/>
+					   	<field name="end_date" colspan="2" attrs="{'readonly':[('state','!=','opened')]}"/>
+				   	</group>
+				   	<field name="state" widget="statusbar" colspan="2"
+						statusbar_visible="opened,calculated,closed"
+						statusbar_colors='{"opened":"blue","calculated":"green","closed":"red"}'/>
+					<group attrs="{'invisible':[('id','=',False)]}">
+					   	<button string="Close pay period" name="close" help="Close pay period and generate the next one"
+							states="opened,calculated" type="workflow" icon="gtk-cancel" groups="base.group_hr_user"/>
+					</group>
+				</form>
+			</field>
+		</record>
+
+		<!-- Call for Pay periods Action 
+	    	 =========================== -->
+		<record id="df_hr_pay_period_action" model="ir.actions.act_window">
+			<field name="name">Pay periods</field>
+			<field name="res_model">df.hr.pay.period</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="limit">10</field>
+			<field name="view_id" eval="df_hr_pay_period_view_tree"/>
+		</record>
+
+	    <!-- Prepayroll 
+	    	=========== -->
+	   <record id="df_hr_prepayroll_view_search" model="ir.ui.view">
+			<field name="name">df.hr.prepayroll.view.search</field>
+			<field name="model">df.hr.prepayroll</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Prepayrolls">
+				   	<filter string="Created" icon="gtk-new"
+								domain="[('state','=','created')]"
+								help="Created prepayroll" />
+					<filter string="Approved" icon="terp-check"
+								domain="[('state','=','approved')]"
+								help="Approved" />
+					<filter string="Canceled" icon="gtk-no"
+								domain="[('state','=','canceled')]"
+								help="Canceled prepayroll" />
+					<filter string="Closed" icon="gtk-cancel"
+								domain="[('state','=','closed')]"
+								help="Closed prepayroll" />
+					<field name="name"/>
+					<field name="pay_period_id"/>
+					<field name="state" />
+					<field name="department_ids" widget="selection"/>
+					<newline/>
+					<group expand="1" string="Group By...">
+						<filter string="State" icon="terp-stock_effects-object-colorize" context="{'group_by':'state'}" />
+					</group>
+				</search>
+			</field>
+		</record>
+
+	   <record id="df_hr_prepayroll_view_tree" model="ir.ui.view">
+			<field name="name">df.hr.prepayroll.view.tree</field>
+			<field name="model">df.hr.prepayroll</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Prepayrolls" options='{"deletable":true,"addable":false,"isClarkGable":false}'
+					  colors="blue: state == 'created';brown: state == 'canceled'; green: state == 'approved'; red: state == 'closed'">
+					<field name="name"/>
+					<field name="pay_period_id" />
+					<field name="state"/>
+					<button string="Approve" name="approve" type="workflow" icon="terp-check" states="created" groups="base.group_hr_user"/>
+					<button string="Cancel" name="cancel" type="workflow" icon="gtk-cancel" states="approved" groups="base.group_hr_user"/>
+					<button string="Rewrite" name="calculate" type="object" icon="gtk-redo" states="created" groups="base.group_hr_user"/>
+					<button string="Print" name="prepayroll_print" type="object" icon="gtk-print" groups="base.group_hr_user"/>
+	            </tree>
+			</field>
+		</record>
+
+		<record id="df_hr_prepayroll_view_form" model="ir.ui.view">
+			<field name="name">df.hr.prepayroll.form</field>
+			<field name="model">df.hr.prepayroll</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Prepayroll" options='{"addable":false,"editable":false}'>
+					<group colspan="2" col="6" string="Code">
+						<field name="name" colspan="2" nolabel="1" readonly = "1"/>
+				   	</group>
+					<group colspan="2" col="6" string="Pay period">
+						<field name="pay_period_id" colspan="2" nolabel="1" readonly = "1"/>
+				   	</group>
+				   	<separator string="Departments" colspan="4"/>
+				   	<field name="department_ids"  nolabel="1" readonly = "1" colspan="4">
+				   		<tree string="Departments">
+				   			<field name="name"/>
+				   		</tree>
+				   	</field>
+				   	<separator string="Employees in prepayroll" colspan="4"/>
+				   	<field name="employee_payslip_worked_days_ids"  nolabel="1" readonly = "1" colspan="4">
+				   		<tree string="Employee in prepayroll">
+				   			<field name="employee_code_id"/>
+				   			<field name="employee_ci_id"/>
+				   			<field name="employee_id" options='{"nocreate": true}'/>
+				   			<field name="number_of_days" string="worked days"/>
+				   			<field name="number_of_hours" string="worked hours"/>
+							<field name="not_worked_hours" string="not worked hours"/>
+							<field name="unpunctualitys_hours" string="unpuct."/>
+							<field name="saturday_70" string="sat.70"/>
+							<field name="holiday_days" string="holid." invisible="not context.get('show_holidays',True)"/>
+							<field name="medical_certificate" string="medic. cert." invisible="not context.get('show_subsidy',True)"/>
+							<field name="license" string="lic. time" invisible="not context.get('show_subsidy',True)"/>
+							<field name="resolution" string="mat. resol." invisible="not context.get('show_subsidy',True)"/>
+							<field name="extra_hours" string="extra hours" invisible="not context.get('pay_extra_hours',True)"/>
+				   			<field name="interruptions" string="interrupt."/>
+							<field name="other_time_to_pay" string="other time to pay"/>
+						</tree>
+				   		<form string="Employee in prepayroll">
+				   			<field name="employee_id" readonly = "1" colspan="4" options='{"nocreate": true}'/>
+				   			<newline/>
+				   			<field name="payslip_worked_days_ids" readonly = "1" nolabel="1" colspan="4"/>
+				   		</form>
+				   	</field>
+				   	<newline/>
+				   	<field name="state" widget="statusbar"
+						statusbar_visible="created,approved,canceled,closed"
+						statusbar_colors='{"created":"blue","approved":"green","canceled":"brown","closed":"red"}'/>
+					<newline/>
+                    <separator string="Action to perform" colspan="4"/>
+                    <newline/>
+                    <group colspan="4" col="8">
+						<button string="Approve" colspan="2" name="approve" type="workflow" icon="terp-check" states="created" groups="base.group_hr_user"/>
+						<button string="Cancel" colspan="2" name="cancel" type="workflow" icon="gtk-cancel" states="approved" groups="base.group_hr_user"/>
+						<button string="Rewrite" colspan="2" name="calculate" type="object" icon="gtk-redo" states="created" groups="base.group_hr_user"/>
+						<button string="Print" colspan="2" name="prepayroll_print" type="object" icon="gtk-print" groups="base.group_hr_user"/>
+					</group>
+				</form>
+			</field>
+		</record>
+
+		<!-- Call for Prepayroll Action 
+	    	 =========================== -->
+		<record id="df_hr_prepayroll_action" model="ir.actions.act_window">
+			<field name="res_model">df.hr.prepayroll</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="limit">10</field>
+			<field name="view_id" eval="df_hr_prepayroll_view_tree"/>
+			<field name="search_view_id" eval="df_hr_prepayroll_view_search" />
+		</record>
+
+		<!-- Worked days 
+			============= -->
+		<record id="df_hr_payslip_worked_days_view_search" model="ir.ui.view">
+			<field name="name">df.hr.payslip.worked_days.view.search</field>
+			<field name="model">hr.payslip.worked_days</field>
+			<field name="priority" eval="0"/>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Employee worked time">
+				   	<field name="cost_center_id" />
+				   	<field name="department_id" />
+					<newline/>
+					<group expand="1" string="Group By...">
+							<filter string="Employee" icon="terp-personal" context="{'group_by':'employee_id'}" />
+							<filter string="Cost Center" icon="terp-dolar" context="{'group_by':'cost_center_id'}" />
+							<filter string="Departments" icon="terp-dolar" context="{'group_by':'department_id'}" />
+					</group>
+				</search>
+			</field>
+		</record>
+
+		<record id="df_hr_payslip_worked_days_view_tree" model="ir.ui.view">
+			<field name="name">df.hr.payslip.worked_days.view.tree</field>
+			<field name="model">hr.payslip.worked_days</field>
+			<field name="priority" eval="0"/>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Employee worked time" options='{"deletable":false,"addable":null,"isClarkGable":false}'>
+					<field name="occupational_cat_name" string="Ocup. Categ" invisible="1"/>
+					<field name="contract_id"/>
+					<field name="payroll_mov_id"/>
+					<field name="cost_center_id"/>
+					<field name="department_id"/>
+				    <field name="number_of_days" string="worked days"/>
+					<field name="number_of_hours" string="worked hours"/>
+					<field name="not_worked_hours" string="not worked hours"/>
+					<field name="unpunctualitys_hours" string="unpuct."/>
+					<field name="saturday_70" string="sat.70"/>
+					<field name="holiday_days" string="holid." invisible="not context.get('show_holidays',True)"/>
+					<field name="medical_certificate" string="medic. cert." invisible="not context.get('show_subsidy',True)"/>
+					<field name="license" string="lic. time" invisible="not context.get('show_subsidy',True)"/>
+					<field name="resolution" string="mat. resol." invisible="not context.get('show_subsidy',True)"/>
+					<field name="extra_hours" string="extra hours" invisible="not context.get('pay_extra_hours',True)"/>
+	                <field name="interruptions" string="interrupt." />
+					<field name="other_time_to_pay" string="other time to pay"/>
+			    </tree>
+			</field>
+		</record>
+
+		<record id="df_hr_payslip_worked_days_view_form" model="ir.ui.view">
+			<field name="name">df.hr.payslip.worked_days.view.form</field>
+			<field name="model">hr.payslip.worked_days</field>
+			<field name="priority" eval="0"/>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Employee worked time">
+					<group colspan="4" col="8">
+						<group colspan="8" col="4">
+						    <field name="payroll_mov_id" readonly = "1" colspan="2"/>
+							<field name="cost_center_id" readonly = "1" colspan="2"/>
+						</group>
+					    <newline/>
+					    <separator colspan="8" string="Details"/>
+					    <group colspan="8" col="6">
+					        <field name="number_of_days" readonly="1"/>
+						    <field name="number_of_hours" readonly="1"/>
+						    <field name="not_worked_hours" readonly="1"/>
+							<newline/>
+							<field name="holiday_days" readonly = "1" invisible="not context.get('show_holidays',True)"/>
+							<field name="license" readonly = "1" invisible="not context.get('show_subsidy',True)"/>
+							<field name="resolution" readonly = "1" invisible="not context.get('show_subsidy',True)"/>
+							<newline/>
+							<field name="medical_certificate" readonly = "1" invisible="not context.get('show_subsidy',True)"/>
+							<field name="saturday_70" readonly = "1"/>
+							<field name="unpunctualitys_hours" readonly = "1"/>
+							<newline/>
+							<field name="extra_hours" readonly = "1" invisible="not context.get('pay_extra_hours',True)"/>
+							<field name="interruptions" readonly = "1"/>
+							<field name="other_time_to_pay" readonly = "1"/>
+							<newline/>
+						    <field name="other_time_to_discount" readonly = "1"/>
+						    <!--
+							<field name="other_amount_to_pay" readonly = "1"/>
+							<field name="other_amount_to_discount" readonly = "1"/>
+							-->
+						</group>
+						<newline/>
+						<separator colspan="8" string="Others incidences to be pay"/>
+						<newline/>
+						<field name="other_reason_to_pay_ids" readonly = "1" nolabel="1" colspan="8">
+						    <tree>
+						      <field name="reason_id"/>
+						      <field name="hours"/>
+						    </tree>
+						    <form>
+						      <field name="reason_id"/>
+						      <field name="hours"/>
+						    </form>
+						</field>
+					</group>
+				</form>
+			</field>
+		</record>
+
+		<!-- INHERITS VIEWS FROM DF_HR
+	    	 ========================= -->
+		<record id="df_hr_contract_view_form_inherit2" model="ir.ui.view">
+			<field name="name">df.hr.contract.view.form.inherit2</field>
+			<field name="model">hr.contract</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="df_hr.df_hr_contract_view_form" />
+			<field name="arch" type="xml">
+				<xpath expr="//field[@name='method_pay']" position="replace">
+				   <field name="method_pay"  attrs="{'readonly':[('state','!=','draft')]}" invisible="1"/>
+				   <field name="struct_id" attrs="{'readonly':[('state','!=','draft')]}" on_change="onchange_struct_id(struct_id)" required="1"/>
+				   <field name="payment_method" readonly="1" invisible="1"/>
+				</xpath>
+			</field>
+        </record>
+
+        <!-- INHERITS VIEWS FROM HR_PAYROLL_STRUCTURE 
+        	 ======================================== -->
+        <record id="view_hr_employee_grade_form_inherit" model="ir.ui.view">
+            <field name="name">hr.payroll.structure.form.inherit</field>
+            <field name="model">hr.payroll.structure</field>
+            <field name="inherit_id" ref="hr_payroll.view_hr_employee_grade_form" />
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+            	<xpath expr="//field[@name='code']" position="after">
+                   <field name="payment_method" required = "1"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_hr_payroll_structure_list_view_inherit" model="ir.ui.view">
+            <field name="name">hr.payroll.structure.tree.inherit</field>
+            <field name="model">hr.payroll.structure</field>
+            <field name="inherit_id" ref="hr_payroll.view_hr_payroll_structure_list_view" />
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+            	<xpath expr="//field[@name='code']" position="after">
+                   <field name="payment_method" />
+                </xpath>
+            </field>
+        </record>
+	
+		<!-- Incidences 
+		 	 =========== -->
+		<record id="df_hr_timesheet.df_hr_timesheet_incidence_action" model="ir.actions.act_window">
+        	<field name="domain">[('reason_code', '!=', 'NC'),('date', '&lt;=', (datetime.date.today()).strftime('%Y-%m-%d')),'|',('employee_id.active', '=', False),('employee_id.active', '=', True)]</field>
+        </record>
+        <!-- Attendances 
+             ============ -->
+        <record id="df_hr_timesheet.df_hr_timesheet_attendance_report_action" model="ir.actions.act_window">
+            <field name="domain">['|',('incidence_ids', '=', False),('incidence_ids.reason_code', '!=', 'NC'),('date', '&lt;=', (datetime.date.today()).strftime('%Y-%m-%d')),'|',('employee_id.active', '=', False),('employee_id.active', '=', True)]</field>
+        </record>
+
+	</data>
+</openerp>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data noupdate="1">
+		<!-- Work Order -->
+		<record model="ir.sequence.type" id="seq_type_df_project">
+			<field name="name">Project Code</field>
+			<field name="code">project.project</field>
+		</record>
+		<record model="ir.sequence" id="seq_df_project">
+			<field name="name">Project Code</field>
+			<field name="code">project.project</field>
+			<field name="padding" eval="7" />
+			<field name="prefix">PRO</field>
+		</record>
+		
+		
+	<delete model="ir.ui.menu" search="[('name','=','Issues'),('parent_id','=','Project')]" />
+	</data>
+</openerp>

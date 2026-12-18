@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<!-- Menus Structure of Indicators -->
+		<!-- <menuitem id="df_indicator_top_menu" name="Indicators" 
+			web_icon="images/indicator.png" 
+			web_icon_hover="images/indicator-hover.png" 
+			groups="df_group_indicator_user,df_group_indicator_manager"/> -->
+			
+		<menuitem id="df_financial_indicators_group_menu" 
+			name="Indicators" 
+			parent="base.menu_res_company_global" 
+			groups="df_group_indicator_user,df_group_indicator_manager"
+			sequence="30" />
+		<menuitem id="df_financial_indicator_list_item_menu"
+			name="Indicators" action="df_action_indicator_tree"
+			parent="df_financial_indicators_group_menu" sequence="1" />
+		<menuitem id="df_financial_indicator_tree_tree_item_menu"
+			name="Tree Indicators" action="df_action_indicator_tree_tree"
+			parent="df_financial_indicators_group_menu" sequence="2" />
+	</data>
+</openerp> 

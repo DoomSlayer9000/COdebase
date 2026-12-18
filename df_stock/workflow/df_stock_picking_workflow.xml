@@ -1,0 +1,102 @@
+<?xml version="1.0"?>
+<openerp>
+    <data>    
+    	<!-- Workflow de la salida -->
+<!--    
+   <record model="workflow" id="df_stock_picking_wkf">
+		<field name="name">df.stock.picking.wkf</field>
+		<field name="osv">stock.picking</field>
+		<field name="on_create">True</field>
+	</record>
+
+	<record model="workflow.activity" id="df_stock_picking_act_draft">
+		<field name="wkf_id" ref="df_stock_picking_wkf"/>
+		<field name="flow_start">True</field>
+		<field name="name">draft</field>
+		<field name="kind">function</field>
+		<field name="action">picking_new()</field>
+	</record>
+-->				       
+	
+    <record model="workflow.activity" id="df_stock_picking_act_ready">
+		<field name="wkf_id" ref="stock.wkf_picking" />
+		<field name="name">ready</field>
+		<field name="kind">function</field>
+		<field name="action">picking_process()</field>
+	</record>
+	
+	<record model="workflow.activity" id="df_stock_picking_act_done">
+		<field name="wkf_id" ref="stock.wkf_picking" />
+		<field name="flow_stop">True</field>
+		<field name="name">done</field>
+		<field name="kind">function</field>
+		<field name="action">picking_done()</field>
+	</record>
+	
+	<record model="workflow.activity" id="df_stock_picking_act_cancel">
+		<field name="wkf_id" ref="stock.wkf_picking" />
+		<field name="flow_stop">True</field>
+		<field name="name">cancel</field>
+		<field name="kind">function</field>
+		<field name="action">picking_cancel()</field>
+	</record>
+
+	<record model="workflow.activity" id="df_stock_picking_act_assigned">
+		<field name="wkf_id" ref="stock.wkf_picking" />
+		<field name="flow_stop">False</field>
+		<field name="name">assigned</field>
+		<field name="kind">function</field>
+		<field name="action">action_assign()</field>
+	</record>
+<!--
+	<record model="workflow.activity" id="df_stock_picking_act_confirmed">
+		<field name="wkf_id" ref="df_stock_picking_wkf" />
+		<field name="flow_stop">False</field>
+		<field name="name">confirmed</field>
+		<field name="kind">function</field>
+		<field name="action">action_confirm()</field>
+	</record>
+-->
+	<!-- Workflow transitions -->
+	<record model="workflow.transition" id="df_stock_picking_t1">
+		<field name="act_from" ref="stock.act_draft" />
+		<field name="act_to" ref="df_stock_picking_act_done" />
+		<field name="signal">df_stock_picking_btn_confirm</field>
+	</record>
+	<record model="workflow.transition" id="df_stock_picking_t8">
+		<field name="act_from" ref="stock.act_draft" />
+		<field name="act_to" ref="df_stock_picking_act_ready" />
+		<field name="signal">df_stock_picking_btn_process</field>
+	</record>
+    <record model="workflow.transition" id="df_stock_picking_t7">
+		<field name="act_from" ref="df_stock_picking_act_ready" />
+		<field name="act_to" ref="stock.act_draft" />
+		<field name="signal">df_stock_picking_btn_draft</field>
+	</record>
+	<record model="workflow.transition" id="df_stock_picking_t2">
+		<field name="act_from" ref="df_stock_picking_act_ready" />
+		<field name="act_to" ref="df_stock_picking_act_done" />
+		<field name="signal">df_stock_picking_btn_confirm</field>
+	</record>
+	<record model="workflow.transition" id="df_stock_picking_t3">
+		<field name="act_from" ref="stock.act_draft" />
+		<field name="act_to" ref="df_stock_picking_act_cancel" />
+		<field name="signal">df_stock_picking_btn_cancel</field>
+	</record>
+	<record model="workflow.transition" id="df_stock_picking_t4">
+		<field name="act_from" ref="df_stock_picking_act_ready" />
+		<field name="act_to" ref="df_stock_picking_act_cancel" />
+		<field name="signal">df_stock_picking_btn_cancel</field>
+	</record>
+	<record model="workflow.transition" id="df_stock_picking_t5">
+		<field name="act_from" ref="df_stock_picking_act_assigned" />
+		<field name="act_to" ref="df_stock_picking_act_done" />
+		<field name="signal">df_stock_picking_btn_confirm</field>
+	</record>
+	<record model="workflow.transition" id="df_stock_picking_t6">
+		<field name="act_from" ref="stock.act_confirmed" />
+		<field name="act_to" ref="df_stock_picking_act_done" />
+		<field name="signal">df_stock_picking_btn_confirm</field>
+	</record>
+    </data>
+</openerp>

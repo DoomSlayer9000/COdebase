@@ -1,0 +1,148 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_production_cost
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2013-02-05 20:04+0000\n"
+"PO-Revision-Date: 2013-02-05 20:04+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: df_production_cost
+#: view:mrp.production:0
+msgid "Work Orders"
+msgstr "Órdenes de Trabajo"
+
+#. module: df_production_cost
+#: view:mrp.routing.workcenter:0
+msgid "Routing Work Centers"
+msgstr "Ruta de centros de producción"
+
+#. module: df_production_cost
+#: model:ir.model,name:df_production_cost.model_mrp_production
+msgid "Manufacturing Order"
+msgstr "Órden de producción"
+
+#. module: df_production_cost
+#: constraint:mrp.bom:0
+msgid "BoM line product should not be same as BoM product."
+msgstr " La LdM del producto no debe ser del mismo producto."
+
+#. module: df_production_cost
+#: view:df.work.order:0
+#: model:ir.model,name:df_production_cost.model_df_work_order
+#: model:ir.model,name:df_production_cost.model_mrp_production_workcenter_line
+#: field:mrp.production.workcenter.line,workorders:0
+msgid "Work Order"
+msgstr "Orden de Trabajo"
+
+#. module: df_production_cost
+#: view:mrp.routing.workcenter:0
+msgid "Description"
+msgstr "Descripción"
+
+#. module: df_production_cost
+#: field:df.work.order,line:0
+msgid "Production Line"
+msgstr "Línea de producción"
+
+#. module: df_production_cost
+#: field:mrp.production.workcenter.line,asset_ids:0
+#: field:mrp.routing.workcenter,asset_ids:0
+msgid "Work Center assets"
+msgstr "Activos del centro de Trabajo"
+
+#. module: df_production_cost
+#: constraint:mrp.production:0
+msgid "Order quantity cannot be negative or zero!"
+msgstr "¡La cantidad de la orden no puede ser negativa o cero!"
+
+#. module: df_production_cost
+#: constraint:mrp.bom:0
+msgid "Error ! You cannot create recursive BoM."
+msgstr "¡Error! No puede crear una LdM recursiva"
+
+#. module: df_production_cost
+#: constraint:mrp.bom:0
+msgid "Supply method product should be produce."
+msgstr "El método de suministro de productos debe ser producir."
+
+#. module: df_production_cost
+#: model:ir.model,name:df_production_cost.model_mrp_routing_workcenter
+msgid "Work Center Usage"
+msgstr "Utilización del centro de producción"
+
+#. module: df_production_cost
+#: sql_constraint:mrp.bom:0
+msgid "All product quantities must be greater than 0.\n"
+"You should install the mrp_subproduct module if you want to manage extra products on BoMs !"
+msgstr "Todas las cantidades de producto deben de ser superiores a cero.\n"
+"¡Debe instalar el módulo mrp_subproduct si quiere gestionar productos extra en las LdM!"
+
+#. module: df_production_cost
+#: view:mrp.routing.workcenter:0
+msgid "Assets"
+msgstr "Activos"
+
+#. module: df_production_cost
+#: view:mrp.routing.workcenter:0
+msgid "Employees"
+msgstr "Empleados"
+
+#. module: df_production_cost
+#: view:mrp.production:0
+msgid "Compute Data"
+msgstr "Calcular datos"
+
+#. module: df_production_cost
+#: field:mrp.routing.workcenter,employee_ids:0
+msgid "Work Center workers"
+msgstr "Trabajadores del centro de Trabajo"
+
+#. module: df_production_cost
+#: model:ir.model,name:df_production_cost.model_mrp_bom
+msgid "Bill of Material"
+msgstr "Lista de material"
+
+#. module: df_production_cost
+#: sql_constraint:mrp.production:0
+msgid "Reference must be unique per Company!"
+msgstr "Referencia debe ser única por compañía!"
+
+#. module: df_production_cost
+#: help:mrp.production,cost:0
+msgid "Production cost, based on the bill of materials, the wages of workers in the work center and the depreciation of assets."
+msgstr "El costo para la producción de un producto, en base a los materiales empleados, los salarios de los trabajadores del centro de Trabajo y la depreciación de los activos."
+
+#. module: df_production_cost
+#: field:mrp.bom,cost:0
+msgid "Estimated cost"
+msgstr "Costo estimado"
+
+#. module: df_production_cost
+#: view:mrp.production.workcenter.line:0
+msgid "Production Work Centers"
+msgstr "Centros de Trabajo"
+
+#. module: df_production_cost
+#: help:mrp.bom,cost:0
+msgid "Estimated cost for the production of a product, based on the materials used, the wages of workers in the work center and the depreciation of assets."
+msgstr "Costo estimado para la producción de un producto, en base a los materiales empleados, los salarios de los trabajadores del centro de Trabajo y la depreciación de los activos."
+
+#. module: df_production_cost
+#: view:mrp.routing.workcenter:0
+msgid "General Information"
+msgstr "Información general"
+
+#. module: df_production_cost
+#: field:mrp.production,cost:0
+msgid "Cost"
+msgstr "Costo"
+

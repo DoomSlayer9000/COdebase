@@ -1,0 +1,582 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<openerp>
+    <data>
+#===============================================================================
+#
+# Created on 6/12/2012
+#
+# @author: fidel@hlg.desoft.cu
+#
+#===============================================================================
+
+        <!-- Selection techniques -->
+   		<!-- Selection techniques Tree View -->
+		<record model="ir.ui.view" id="df_hr_selection_technique_tree_view">
+	        	<field name="name">df.hr.selection.technique.tree</field>
+	        	<field name="model">df.hr.selection.technique</field>
+	        	<field name="type">tree</field>
+	        	<field name="arch" type="xml" >
+	            	<tree string="Selection Techniques">
+                		<field name="name" groups="base.group_df_hr_attendant"/>
+						<field name="mode" />
+						<field name="clasification"/>
+	            	</tree>
+	        	</field>
+	    	</record>
+ 	<!-- Selection techniques Form View -->
+		<record model="ir.ui.view" id="df_hr_selection_technique_form_view">
+	        	<field name="name">df.hr.selection.technique.form</field>
+	        	<field name="model">df.hr.selection.technique</field>
+	        	<field name="type">form</field>
+	        	<field name="arch" type="xml">
+	            	<form string="Selection Technique">
+	                	<field name="name"/>
+						<field name="mode"/>
+						<field name="clasification" />
+			       	 	<field name="note" colspan="4"/>
+	            	</form>
+	        	</field>
+    		</record>
+
+    	<record model="ir.ui.view" id="df_hr_selection_technique_search_view">
+        	<field name="name">df.hr.selection.technique.search</field>
+        	<field name="model">df.hr.selection.technique</field>
+        	<field name="type">search</field>
+        	<field name="arch" type="xml">
+            	<search string="Selection Techniques">
+            	<filter icon="terp-personal" string="Individual" name="filter_new"
+                  domain="[('mode','=','individual')]" help="All Individual Selection Techniques."/>
+                <filter icon="terp-personal+" string="Collective" name="filter_new"
+                  domain="[('mode','=','collective')]" help="All Individual Selection Techniques."/>
+                <field name="name"/>
+				<field name="clasification" />
+				<newline/>
+				<group expand="0" string="Group By...">
+					<filter string="Clasification" icon="terp-stock_symbol-selection" domain="[]" context="{'group_by':'mode'}"
+            			help="Group by Mode."/>
+            	</group>
+            	</search>
+        	</field>
+    	</record>
+
+    <!-- Selection techniques Action <field name="name">Selection techniques</field> -->
+	<record id="df_action_hr_selection_technique_tree" model="ir.actions.act_window">
+
+       	 	<field name="res_model">df.hr.selection.technique</field>
+        	<field name="view_type">form</field>
+        	<field name="view_id" ref="df_hr_selection_technique_tree_view"/>
+        	<field name="help">Sets the selection techniques to be used.</field>
+    	</record>
+    # ------------------------------------------------------
+    #	SELECTION PROCESS
+    # ------------------------------------------------------
+
+   <!--   Selection process  		 -->
+	<!-- Selection process Tree View -->
+		<record model="ir.ui.view" id="df_hr_selection_process_tree_view">
+	        	<field name="name">df.hr.selection.process.tree</field>
+	        	<field name="model">df.hr.selection.process</field>
+	        	<field name="type">tree</field>
+	        	<field name="arch" type="xml">
+	            	<tree string="Selection Processes">
+                		<field name="name"/>
+				        <field name="start_date"/>
+				        <field name="end_date"/>
+				        <field name="job_id"/>
+				        <field name="call_id" invisible="1"/>
+				        <field name="candidate_qty"/>
+				        <field name="state" />
+				        <field name="progress"  widget="progressbar"/>
+	            	</tree>
+	        	</field>
+	    	</record>
+
+ 	<!-- Selection process Form View -->
+		<record model="ir.ui.view" id="df_hr_selection_process_form_view">
+	        	<field name="name">df.hr.selection.process.form</field>
+	        	<field name="model">df.hr.selection.process</field>
+	        	<field name="type">form</field>
+	        	<field name="arch" type="xml">
+	            	<form string="Selection Process">
+	                	<field name="name" colspan='4'/>
+	                	<newline/>
+			            <!-- <field name="state" /> -->
+			            <field name="start_date"/>
+			        	<field name="end_date" options='{"greaterThan": "start_date", "ge": "1"}'/>
+			            <field name="call_id" domain="[('state','=','done')]" on_change="onchange_call(call_id)"/>
+			            <field name="job_id" domain="[('state','=','vacancy'),('position_id.is_training','=',False)]"/>
+			            <notebook colspan='4'>
+                            <page string="Candidates">
+                            	<field name="candidate_ids" nolabel="1" widget="many2many" domain="[('job_id','=',job_id),('state','=','open'),('process_id','=',False)]" attrs="{'readonly': [('job_id','=',False)]}" options='{"nocreate": 1}'>
+                               		<tree>
+                               			<field name="partner_name"/>
+                               			<field name="last_name"/>
+                               			<field name="score"/>
+                               			<field name="state"/>
+                               			<button string="Hire Candidate"
+                            				name="hire_candidate" confirm="Do you want to hire this candidate?"
+                            				icon="terp-personal+" type="object"
+                            				help="Hire this candidate."
+                            				attrs="{'invisible':[('state','=','done')]}"/>
+                               		</tree>
+                            	</field>
+                            	<newline/>
+                            	<!--button string="Create Candidates" states= "draft"
+                            		name="add_candidate_by_call" confirm="Load candidates according to accepted applications. Only be done if there are no candidates."
+                            		icon="gtk-index" type="object"
+                            		help="Load candidates according to accepted applications."
+                            		attrs="{'invisible':[('candidate_ids','!=',False)]}"/-->
+
+		                    </page>
+		                    <page string="Process Schedule" name="schedule">
+			                <field name="test_ids" nolabel="1" on_change="onchange_schedule(test_ids,end_date)">
+			                	<form string="Selection Test">
+                            		<field name="technique_id"/>
+                            		<field name="start_date"/>
+                            		<field name="place"/>
+                            		<field name="attendant_user_list" invisible="1" />
+                            		<field name="user_id" domain="[('id','in',eval(attendant_user_list))]"/>
+                            		<field name="weight"/>
+                            	</form>
+                            	<tree string="Selection Test">
+                            		<field name="technique_id"/>
+									<field name="place"/>
+                            		<field name="user_id"/>
+                            		<field name="start_date"/>
+                            		<field name="state"/>
+                            	</tree>
+                            </field>
+		                    </page>
+		                    <page string="Communication &amp; History" groups="base.group_extended">
+		                       <group colspan="4">
+<!-- 		                           <field colspan="4" name="email_cc" string="Global CC" widget="char"/> -->
+		                       </group>
+		                       <field name="message_ids" colspan="4" nolabel="1" mode="tree" readonly="1">
+		                            <tree string="History">
+		                                <field name="display_text" string="History Information"/>
+		                                <field name="email_from" invisible="1"/>
+		                                <button
+		                                    string="Reply" attrs="{'invisible': [('email_from', '=', False)]}"
+		                                    name="%(mail.action_email_compose_message_wizard)d"
+		                                    context="{'mail.compose.message.mode':'reply', 'message_id':active_id}"
+		                                    icon="terp-mail-replied" type="action" />
+		                            </tree>
+		                        </field>
+
+		                        <button string="Send New Email"
+		                            name="%(mail.action_email_compose_message_wizard)d"
+		                            icon="terp-mail-message-new" type="action"/>
+                 			</page>
+                        </notebook>
+                        <group col="8" colspan="4">
+					<field name="state" widget="statusbar" statusbar_visible="draft,progress,completed" statusbar_colors='{"progress":"blue","completed":"green"}' colspan="2"/>
+					<!-- <button string="Make it public by Email" name="%(mail.action_email_compose_message_wizard)d" states="draft" icon="terp-mail-message-new" type="action" colspan="1" />
+
+                   	<button name="case_in_progress" string="In Progress" states="draft" type="object" icon="gtk-go-forward"/>
+                    -->
+                    <button name="process_cancel" string="Cancel" states="draft" type="object" icon="gtk-cancel"
+                    		confirm="Want to cancel the process."
+                    		help="Cancel the process." />
+                    <button name="process_completed" string="Completed"
+                    	states="progress" type="object" icon="terp-camera_test"
+                    	confirm="Want to close the process, the rest of the candidates are Pending."
+                    	help="Complete the process."/>
+
+        			 </group>
+	            	</form>
+	        	</field>
+	    	</record>
+	    	<!-- Selection PROCESS SEARCH View -->
+	    <record model="ir.ui.view" id="df_hr_selection_process_search_view">
+        	<field name="name">df.hr.selection.process.search</field>
+        	<field name="model">df.hr.selection.process</field>
+        	<field name="type">search</field>
+        	<field name="arch" type="xml">
+            	<search string="Selection Processes">
+            	<filter icon="terp-document-new" string="New" name="filter_new"
+                   domain="[('state','=','draft')]"
+                   help="All New processes."/>
+               	<filter icon="gtk-go-forward" string="In progress" name="filter_progress"
+                   domain="[('state','=','progress')]"
+                   help="All In Progress processes."/>
+                <filter icon="gtk-cancel" string="Canceled" name="filter_closed"
+                   domain="[('state','=','cancel')]"
+                   help="All Closed processes."/>
+               	<filter icon="terp-camera_test" string="Completed" name="filter_completed"
+                   domain="[('state','=','completed')]"
+                   help="All Completed processes."/>
+
+               	<separator orientation="vertical"/>
+               	<field name="call_id" widget="selection"/>
+            	<field name="job_id" widget="selection"/>
+
+            	<newline/>
+            		<group expand="0" string="Group By...">
+            		<filter string="Call" icon="STOCK_CONNECT" domain="[]" context="{'group_by':'call_id'}"
+            			help="Group by Call."/>
+ 					<filter string="Jobs" icon="terp-gtk-select-all" domain="[]" context="{'group_by':'job_id'}"
+ 						help="Group by Jobs."/>
+
+                    </group>
+            	</search>
+        	</field>
+    	</record>
+   	<!-- Selection process Action <field name="name">Selection process</field>-->
+		<record id="df_action_hr_selection_process_tree" model="ir.actions.act_window">
+        	<field name="res_model">df.hr.selection.process</field>
+        	<field name="view_type">form</field>
+        	<field name="view_id" ref="df_hr_selection_process_tree_view"/>
+        	<field name="help">Selection process to find the best candidate.</field>
+    	</record>
+
+   	<!-- Selection test -->
+
+    <!-- Selection test form view-->
+	<record model="ir.ui.view" id="df_hr_selection_test_form_view">
+        	<field name="name">df.hr.selection.test.form</field>
+        	<field name="model">df.hr.selection.test</field>
+        	<field name="type">form</field>
+        	<field name="arch" type="xml">
+            	<form string="Selection Test">
+            		<field name="process_id" readonly="1"/>
+                	<field name="technique_id" readonly="1"/>
+			       	<field name="weight"/>
+			        <field name="start_date"/>
+			        <field name="place"/>
+			        <field name="attendant_user_list" invisible="1" />
+			       	<field name="user_id" domain="[('id','in',eval(attendant_user_list))]"/>
+			        <notebook colspan='4'>
+			        <page string="Results" >
+			        <field name="result_ids" nolabel="1" colspan='4' >
+			        	<form string="Results" >
+			        		<field name="name" readonly="1"/>
+			        		<field name="eval"/>
+			        	</form>
+			        	<tree string="Results" editable="bottom" options='{"addable":null}'>
+			        		<field name="name" readonly="1"/>
+			        		<field name="eval"/>
+			        	</tree>
+			        </field>
+			        <separator colspan="4" string="State"/>
+                    <group col="8" colspan="4">
+						<field name="state" widget="statusbar" statusbar_visible="draft,done" statusbar_colors='{"draft":"blue","done":"green"}' colspan="4"/>
+                    	<button string="Add Candidates" states="draft" name="add_candidate"
+                    		confirm="Load candidates present of this test. Only once."
+                    		help="Load candidates present of this test."
+                    		icon="gtk-index" type="object"
+                    		attrs="{'readonly':[('result_ids','!=',False)]}"/>
+                    	<button string="Done" states="draft" name="case_done" confirm="Check the information before confirmation." type="object" icon="gtk-go-forward"
+                    		attrs="{'readonly':[('result_ids','=',False)]}"
+                    		help="Confirm the information/evaluations of this test." />
+			       	</group>
+			       	</page>
+			       	 <page string="Description">
+			       	 	<field name="note_id" nolabel="1" readonly="1"/>
+			       	 </page>
+			       	</notebook>
+            	</form>
+        	</field>
+	</record>
+
+<!-- Selection test tree view-->
+    	<record model="ir.ui.view" id="df_hr_selection_test_tree_view">
+	        	<field name="name">df.hr.selection.test.tree</field>
+	        	<field name="model">df.hr.selection.test</field>
+	        	<field name="type">tree</field>
+	        	<field name="arch" type="xml">
+	            	<tree string="Selection Tests" options='{"addable":null}'>
+	            		<field name="process_id"/>
+                		<field name="technique_id"/>
+				       	<field name="weight"/>
+				        <field name="start_date"/>
+				        <field name="place"/>
+				        <field name="user_id"/>
+				        <field name="state"/>
+	            	</tree>
+	        	</field>
+	    	</record>
+
+
+	<!-- Selection test SEARCH View -->
+	    <record model="ir.ui.view" id="df_hr_selection_test_search_view">
+        	<field name="name">df.hr.selection.test.search</field>
+        	<field name="model">df.hr.selection.test</field>
+        	<field name="type">search</field>
+        	<field name="arch" type="xml">
+            	<search string="Tests">
+            	<filter icon="terp-document-new" string="Draft" name="filter_new"
+                   domain="[('state','=','draft')]"
+                    help="All New Tests."/>
+              	<filter icon="gtk-go-forward" string="Done" name="filter_done"
+                   domain="[('state','=','done')]"
+                   help="All Done Tests."/>
+
+              	<filter icon="terp-go-today" string="Today"
+						domain="[('start_date','&lt;', time.strftime('%%Y-%%m-%%d 23:59:59')), ('start_date','&gt;=', time.strftime('%%Y-%%m-%%d 00:00:00'))]"
+						help="Todays' Tests."/>
+                <filter icon="terp-go-week" string="Next 7 Days"
+              			domain="[('start_date','&gt;=', time.strftime('%%Y-%%m-%%d 23:59:59')),
+								('start_date','&lt;=',(datetime.date.today()+datetime.timedelta(days=+7)).strftime('%%Y-%%m-%%d 00:00:00'))]"
+                   	help="Tests of next 7 days."/>
+                <!-- 	domain="[('start_date','&gt;=',(datetime.date.today()-relativedelta(day=7)).strftime('%%Y-%%m-%%d')),
+              				('start_date','&lt;=',(datetime.date.today()+relativedelta(day=1)).strftime('%%Y-%%m-%%d'))
+							]"('create_date','&gt;=',(datetime.date.today()-datetime.timedelta(days=7)).strftime('%%Y-%%m-%%d 00:00:00'))
+					 -->
+               	 <separator orientation="vertical"/>
+               	<field name="process_id" widget="selection"/>
+            	<field name="start_date"/>
+            	<field name="place"/>
+
+            	<newline/>
+            		<group expand="0" string="Group By...">
+            		<filter string="Process" icon="terp-rating-rated" domain="[]" context="{'group_by':'process_id'}"
+            			help="Group By Process."/>
+ 					<filter string="Technique" icon="STOCK_EDIT" domain="[]" context="{'group_by':'technique_id'}"
+ 						help="Group By Technique."/>
+ 					<filter string="Attendant" icon="terp-personal" domain="[]" context="{'group_by':'user_id'}"
+ 						help="Group By Attendant."/>
+ 					</group>
+            	</search>
+        	</field>
+    	</record>
+	 <!-- Selection test  Calendar View -->
+
+    <record model="ir.ui.view" id="df_hr_selection_test_calendar_view">
+        <field name="name">Test Calendar</field>
+        <field name="model">df.hr.selection.test</field>
+        <field name="type">calendar</field>
+        <field name="priority" eval="2"/>
+        <field name="arch" type="xml">
+            <calendar string="Tests Calendar" date_start="start_date" color="user_id">
+                <field name="technique_id"/>
+                <field name="user_id"/>
+                <field name="place"/>
+            </calendar>
+        </field>
+    </record>
+  <!-- Selection test Action-->
+		<record id="df_action_hr_selection_test_tree" model="ir.actions.act_window">
+        	<field name="res_model">df.hr.selection.test</field>
+        	<field name="view_type">form</field>
+        	<field name="view_mode">tree,form,calendar</field>
+        	<field name="view_id" ref="df_hr_selection_test_tree_view"/>
+        	<field name="help">Selection test to find the best candidate.</field>
+    	</record>
+
+
+  	<!-- RESULT TEST form view-->
+	<record model="ir.ui.view" id="df_hr_selection_result_form_view">
+        	<field name="name">df.hr.selection.result.form</field>
+        	<field name="model">df.hr.selection.result</field>
+        	<field name="type">form</field>
+        	<field name="arch" type="xml">
+            	<form string="Result Test">
+                	<field name="test_id"/>
+			       	<field name="name"/>
+			        <field name="eval"/>
+			        <field name="result"/>
+            	</form>
+        	</field>
+	</record>
+   <!-- RESULT TEST tree view-->
+   	<record model="ir.ui.view" id="df_hr_selection_result_tree_view">
+        	<field name="name">df.hr.selection.result.tree</field>
+        	<field name="model">df.hr.selection.result</field>
+        	<field name="type">tree</field>
+        	<field name="arch" type="xml">
+            	<tree string="Result Tests">
+               		<field name="test_id"/>
+			       	<field name="name"/>
+			        <field name="eval"/>
+			        <field name="result"/>
+            	</tree>
+        	</field>
+    	</record>
+      <!-- RESULT TEST Action-->
+		<record id="df_action_hr_selection_result_tree" model="ir.actions.act_window">
+        	<field name="res_model">df.hr.selection.result</field>
+        	<field name="view_type">form</field>
+        	<field name="view_mode">tree,form</field>
+        	<field name="view_id" ref="df_hr_selection_result_tree_view"/>
+        	<field name="help"></field>
+    	</record>
+
+   <!-- HR APLICANT FORM VIEW -->
+    	<record model="ir.ui.view" id="df_hr_selection_applicant_form_view">
+		    <field name="name">hr.applicant.form.inherit</field>
+		    <field name="model">hr.applicant</field>
+		    <field name="inherit_id" ref="hr_recruitment.crm_case_form_view_job"/>
+		    <field name="arch" type="xml">
+		    <data>
+		    	<page string="Notes" position="before">
+		    		<page string="Selection" >
+		    			<field name="process_id"/>
+			       		<field name="score"/>
+			       		<field name="results_ids" colspan='4' nolabel="1" readonly="1">
+			       			<tree >
+			       				<field name="test_id"/>
+			       				<field name="eval"/>
+			       				<field name="result"/>
+			       			</tree>
+			       		</field>
+		    		</page>
+		    	</page>
+		    </data>
+		    </field>
+	    </record>
+
+	    <!--record model="ir.ui.view" id="df_hr_selection_applicant_form_view2">
+		    <field name="name">hr.applicant.form.inherit</field>
+		    <field name="model">hr.applicant</field>
+		    <field name="inherit_id" ref="df_hr_selection_applicant_form_view"/>
+		    <field name="arch" type="xml">
+		    <data>
+				<field name="job_id" position="replace">
+					<field name="job_id" on_change="onchange_job(job_id)" attrs="{'readonly': [('job_id','!=',False)]}" options='{"rosend": "1"}'/>
+				</field>
+		    </data>
+		    </field>
+	    </record-->
+
+    <!-- HR APLICANT TREE VIEW -->
+    	<record model="ir.ui.view" id="df_hr_selection_applicant_tree_view">
+		    <field name="name">hr.applicant.tree.inherit</field>
+		    <field name="model">hr.applicant</field>
+		    <field name="inherit_id" ref="hr_recruitment.crm_case_tree_view_job"/>
+		    <field name="arch" type="xml">
+		    <data>
+		    	<field name="priority" position="after">
+		    		<field name="score"/>
+		    	</field>
+		    </data>
+		    </field>
+	    </record>
+
+	    <!--form view crm.add.note-->
+	    <record model="ir.ui.view" id="crm_add_new_note_view">
+            <field name="name">crm.new.add.note.form</field>
+            <field name="model">crm.add.note</field>
+		    <field name="inherit_id" ref="crm.crm_add_new_note_view"/>
+            <field name="arch" type="xml">
+				<data>
+					<button string="_Cancel" position="attributes">
+						<attribute name="icon">gtk-cancel</attribute>
+					</button>
+				</data>
+            </field>
+        </record>
+
+<!-- RESULT TEST =========================================================================-->
+<!-- VERIFICATION form view-->
+	<!-- <record model="ir.ui.view" id="df_hr_selection_result_verification_form_view">
+        	<field name="name">df.hr.selection.result.verification.form</field>
+        	<field name="model">df.hr.selection.result.verification</field>
+        	<field name="type">form</field>
+        	<field name="arch" type="xml">
+            	<form string="First Interview Result">
+                	<field name="test_id"/>
+			       	<field name="name"/>
+			        <field name="eval"/>
+			        <field name="result"/>
+			        <notebook colspan="8">
+			        <page string ="Documents">
+			        <field name="doc_candidate_ids" nolabel="1" colspan='4'>
+			        	<form string="Results">
+			        		<field name="name"/>
+			        		<field name="verified"/>
+			        	</form>
+			        	<tree string="Results" editable="bottom">
+			        		<field name="name"/>
+			        		<field name="verified"/>
+			        	</tree>
+			        </field>
+			        <button string="Load Required Docs" name="load_requirements_doc"  type="object" icon="gtk-go-forward"
+                    		help="Load Required Docs From Call."/>
+			        </page>
+			         <page string ="Requirements">
+			         <separator string ="Knowledges Requirements"/>
+			         	<field name="knowledge_ids" nolabel="1" colspan='4'>
+			        	<form string="Knowledges">
+			        		<field name="name"/>
+			        		<field name="verified"/>
+			        	</form>
+			        	<tree string="Knowledges" editable="bottom">
+			        		<field name="name"/>
+			        		<field name="verified"/>
+			        	</tree>
+			        </field>
+			         <separator string ="Physical Requirements"/>
+			         	<field name="physical_ids" nolabel="1" colspan='4'>
+			        	<form string="Physical">
+			        		<field name="name"/>
+			        		<field name="verified"/>
+			        	</form>
+			        	<tree string="Physical" editable="bottom">
+			        		<field name="name"/>
+			        		<field name="verified"/>
+			        	</tree>
+			        </field>
+			        <button string="Load Job Requirements" name="load_job_requirements"  type="object" icon="gtk-go-forward"
+                    		help="Load Knowledges and Physical Requirements of the Job."/>
+			         </page>
+			        </notebook>
+            	</form>
+        	</field>
+	</record> -->
+   <!-- VERIFICATION tree view-->
+   <!-- 	<record model="ir.ui.view" id="df_hr_selection_result_verification_tree_view">
+        	<field name="name">df.hr.selection.result.verification.tree</field>
+        	<field name="model">df.hr.selection.result.verification</field>
+        	<field name="type">tree</field>
+        	<field name="arch" type="xml">
+            	<tree string="First Interview Results" >
+            		<field name="process_id"/>
+					<field name="test_id"/>
+			       	<field name="name"/>
+			        <field name="eval"/>
+			        <field name="result"/>
+            	</tree>
+        	</field>
+    	</record>
+
+    	 <record model="ir.ui.view" id="df_hr_selection_verification_search_view">
+        	<field name="name">df.hr.selection.result.verification.search</field>
+        	<field name="model">df.hr.selection.result.verification</field>
+        	<field name="type">search</field>
+        	<field name="arch" type="xml">
+            	<search string="First Interview Results">
+            	<filter icon="terp-document-new" string="Draft" name="filter_new"
+                   domain="[('eval','=',0)]" help="All Draft First interview."/>
+                <filter icon="gtk-go-forward" string="Done" name="filter_done"
+                   domain="[('eval','!=',0)]"  help="All Done First interview."/>
+
+            	<field name="process_id" widget="selection"/>
+            	<field name="name" widget="selection"/>
+                <separator orientation="vertical"/>
+
+
+                <newline/>
+                <group expand="0" string="Group By...">
+            		<filter string="Process" icon="terp-rating-rated" domain="[]" context="{'group_by':'process_id'}"
+            		help="Group By Processes."/>
+ 					<filter string="Test" icon="STOCK_EDIT" domain="[]" context="{'group_by':'test_id'}"
+ 					help="Group By Tests."/>
+ 					<filter string="Candidate" icon="terp-personal" domain="[]" context="{'group_by':'name'}"
+ 					help="Group By Candidates."/>
+                </group>
+
+            	</search>
+        	</field>
+    	</record> -->
+    	 <!-- RESULT TEST Action-->
+		<!-- <record id="df_action_hr_selection_result_verification_tree" model="ir.actions.act_window">
+        	<field name="res_model">df.hr.selection.result.verification</field>
+        	<field name="view_type">form</field>
+        	<field name="view_mode">tree,form</field>
+        	<field name="view_id" ref="df_hr_selection_result_verification_tree_view"/>
+        	<field name="help"></field>
+    	</record> -->
+
+    </data>
+</openerp>

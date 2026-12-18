@@ -1,0 +1,1092 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_payment_order
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2014-07-23 17:56+0000\n"
+"PO-Revision-Date: 2014-07-23 17:56+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: df_payment_order
+#: field:df.payment.order,pending_amount:0
+#: field:df.payment.order.line,pending_amount:0
+msgid "Pending amount"
+msgstr "Importe pendiente"
+
+#. module: df_payment_order
+#: field:df.payment.order,solicited_amount:0
+#: field:df.payment.order.line,solicited_amount:0
+msgid "Amount solicited"
+msgstr "Importe solicitado"
+
+#. module: df_payment_order
+#: view:df.payment.order:0
+#: view:df.payment.order.line:0
+msgid "This action will delete the detail line. Do you want to continue?"
+msgstr "Esta acción eliminará la línea de detalle ¿Desea continuar?"
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:173
+#: code:addons\df_payment_order\df_payment_order.py:184
+#: code:addons\df_payment_order\df_payment_order.py:340
+#: code:addons\df_payment_order\df_payment_order.py:982
+#: code:addons\df_payment_order\df_payment_order.py:1056
+#: code:addons\df_payment_order\df_payment_order.py:1071
+#: code:addons\df_payment_order\df_payment_order.py:1109
+#: code:addons\df_payment_order\df_payment_order.py:1243
+#: code:addons\df_payment_order\df_payment_order.py:1614
+#, python-format
+msgid "Error"
+msgstr "Error"
+
+#. module: df_payment_order
+#: view:df.payment.order.line:0
+#: view:df.update.payment.order.line:0
+msgid "Reconciled ..."
+msgstr "Reconciliar ..."
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:184
+#, python-format
+msgid "The reception date can't less than the emission date."
+msgstr "La fecha de recepción no puede ser anterior a la fecha de emisión."
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\wizard\df_reconciled_payment_order_line.py:147
+#: code:addons\df_payment_order\wizard\df_reconciled_payment_order_line.py:150
+#, python-format
+msgid "There are not a period defined."
+msgstr "No hay un periodo definido."
+
+#. module: df_payment_order
+#: model:ir.model,name:df_payment_order.model_df_payment_order
+msgid "df.payment.order"
+msgstr "Orden de Pago"
+
+#. module: df_payment_order
+#: field:df.payment.order.line,financial_id:0
+#: field:df.update.payment.order.line,financial_id:0
+msgid "Financial indicator"
+msgstr "Indicador financiero"
+
+#. module: df_payment_order
+#: view:df.payment.order:0
+#: help:df.payment.order,payment_order_id:0
+msgid "Reference order"
+msgstr "Orden referencia"
+
+#. module: df_payment_order
+#: model:res.groups,name:df_payment_order.group_po_admin
+msgid "Payment Order's Specialist"
+msgstr "Especialista de orden de pago"
+
+#. module: df_payment_order
+#: field:df.payment.order,reception_date:0
+msgid "Reception date"
+msgstr "Fecha planificada"
+
+#. module: df_payment_order
+#: field:df.payment.order,partner_company_id:0
+msgid "partner_company_id"
+msgstr "Partner de la compañía"
+
+#. module: df_payment_order
+#: help:df.payment.order,emission_date:0
+msgid "Date it was issued the order."
+msgstr "Fecha en la que se emitió la orden."
+
+#. module: df_payment_order
+#: field:df.payment.order,company_id:0
+msgid "Company"
+msgstr "Compañía"
+
+#. module: df_payment_order
+#: view:df.payment.order:0
+msgid "Modify"
+msgstr "Modificar"
+
+#. module: df_payment_order
+#: field:df.payment.order.line,residual:0
+msgid "Residual"
+msgstr "Pendiente"
+
+#. module: df_payment_order
+#: constraint:df.payment.order:0
+msgid "Error: The provider is not correct. Verify that the selected vendor is provider type if the selected provenance is Purchase, otherwise the provider must be of type employee."
+msgstr "Error: El proveedor seleccionado no es correcto. Verifique dependiendo de la naturaleza de la orden si debe seleccionar un cliente, un proveedor o un empleado."
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\wizard\df_update_payment_order_line.py:151
+#, python-format
+msgid "Update payment order detail line"
+msgstr "Actualizar línea de detalle"
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:42
+#: code:addons\df_payment_order\df_payment_order.py:373
+#: code:addons\df_payment_order\df_payment_order.py:381
+#: code:addons\df_payment_order\df_payment_order.py:930
+#: code:addons\df_payment_order\df_payment_order.py:939
+#: code:addons\df_payment_order\df_payment_order.py:1263
+#: code:addons\df_payment_order\df_payment_order.py:1272
+#: code:addons\df_payment_order\wizard\df_update_payment_order_line.py:24
+#: code:addons\df_payment_order\wizard\df_update_payment_order_line.py:31
+#: view:df.payment.order:0
+#: selection:df.payment.order,state:0
+#: selection:df.payment.order.line,state:0
+#, python-format
+msgid "Approved"
+msgstr "Aprobada"
+
+#. module: df_payment_order
+#: selection:df.payment.order,provenance:0
+msgid "Purchase"
+msgstr "Compra"
+
+#. module: df_payment_order
+#: help:df.payment.order,pending_amount:0
+#: help:df.payment.order.line,pending_amount:0
+msgid "Total pending amount due."
+msgstr "Monto que queda pendiente por pagar de la solicitud."
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:1600
+#: view:df.payment.order:0
+#, python-format
+msgid "Recovery Order"
+msgstr "Orden de cobro"
+
+#. module: df_payment_order
+#: field:df.payment.order,pay_ord_currency:0
+msgid "pay_ord_currency"
+msgstr "Moneda del tipo de solicitud"
+
+#. module: df_payment_order
+#: field:df.update.payment.order.line,hide_btn_received:0
+msgid "Receive Button"
+msgstr "Receive Button"
+
+#. module: df_payment_order
+#: model:ir.model,name:df_payment_order.model_df_finance_state_historic
+msgid "df.finance.state.historic"
+msgstr "Histórico de estados"
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:97
+#, python-format
+msgid "This order are in draft"
+msgstr "Esta orden está en estado borrador"
+
+#. module: df_payment_order
+#: constraint:df.update.payment.order.line:0
+msgid "Error: The amount of the detail line must be less or equal to the solicited amount value and bigger than zero."
+msgstr "Error: El importe de la línea de detalle debe ser menor o igual que el importe solicitado y mayor que cero."
+
+#. module: df_payment_order
+#: model:ir.actions.act_window,name:df_payment_order.df_payment_order_line_tree_view_action
+#: model:ir.model,name:df_payment_order.model_df_payment_order_line
+msgid "df.payment.order.line"
+msgstr "Línea de detalle de la orden"
+
+#. module: df_payment_order
+#: selection:df.payment.order,provenance:0
+msgid "Sale"
+msgstr "Venta"
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:45
+#: code:addons\df_payment_order\df_payment_order.py:374
+#: code:addons\df_payment_order\df_payment_order.py:383
+#: code:addons\df_payment_order\df_payment_order.py:931
+#: code:addons\df_payment_order\df_payment_order.py:941
+#: code:addons\df_payment_order\df_payment_order.py:1265
+#: code:addons\df_payment_order\df_payment_order.py:1275
+#: code:addons\df_payment_order\wizard\df_update_payment_order_line.py:26
+#: code:addons\df_payment_order\wizard\df_update_payment_order_line.py:34
+#: selection:df.payment.order,state:0
+#: view:df.payment.order.line:0
+#: selection:df.payment.order.line,state:0
+#: view:df.update.payment.order.line:0
+#, python-format
+msgid "Discarded"
+msgstr "Descartada"
+
+#. module: df_payment_order
+#: view:df.payment.order:0
+#: field:df.payment.order,amount:0
+#: field:df.payment.order.line,amount:0
+#: field:df.reconciled.payment.order.line,amount:0
+#: field:df.update.payment.order.line,amount:0
+msgid "Amount"
+msgstr "Importe"
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:1057
+#, python-format
+msgid "You have to complete required fields."
+msgstr "Usted debe completar todos los campos requeridos para continuar."
+
+#. module: df_payment_order
+#: help:df.payment.order,provenance:0
+msgid "Module that comes the order."
+msgstr "Módulo del cual proviene la orden."
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:1696
+#, python-format
+msgid "Amount receivable"
+msgstr "Importe a cobrar"
+
+#. module: df_payment_order
+#: field:df.payment.order,hide_btn_received:0
+#: field:df.payment.order.line,hide_btn_received:0
+msgid "Hide button received"
+msgstr "Hide button received"
+
+#. module: df_payment_order
+#: field:df.payment.order.line,reference:0
+#: field:df.update.payment.order.line,reference:0
+msgid "Reference"
+msgstr "Referencia"
+
+#. module: df_payment_order
+#: field:df.payment.order,emission_date:0
+msgid "Emission date"
+msgstr "Fecha emisión"
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\wizard\df_reconciled_payment_order_line.py:152
+#, python-format
+msgid "with nature "
+msgstr "con naturaleza "
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\wizard\df_reconciled_payment_order_line.py:154
+#, python-format
+msgid "and date "
+msgstr "y fecha "
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\wizard\df_reconciled_payment_order_line.py:111
+#: code:addons\df_payment_order\wizard\df_reconciled_payment_order_line.py:122
+#, python-format
+msgid "Order reconciled account move line "
+msgstr "Línea de movimiento 1 de conciliación de la orden. "
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:1694
+#, python-format
+msgid "Recovery order line"
+msgstr "Línea de detalle"
+
+#. module: df_payment_order
+#: field:df.payment.order,bank_account_id:0
+msgid "Company bank account"
+msgstr "Cuenta bancaria de la compañía"
+
+#. module: df_payment_order
+#: field:df.reconciled.payment.order.line,move_line1_account_id:0
+msgid "Account 1"
+msgstr "Cuenta de activo circulante"
+
+#. module: df_payment_order
+#: field:df.reconciled.payment.order.line,company_account_id:0
+msgid "Account 2"
+msgstr "Cuenta de ganancia/pérdida no realizada"
+
+#. module: df_payment_order
+#: field:df.payment.order,partner_id:0
+msgid "Partner"
+msgstr "Empresa"
+
+#. module: df_payment_order
+#: help:df.payment.order,payment_request_type_id:0
+msgid "Type of request associated with the order."
+msgstr "Tipo de la solicitud asociado con la orden."
+
+#. module: df_payment_order
+#: field:df.payment.order,is_debit:0
+#: field:df.payment.order.line,is_debit:0
+msgid "Is debit"
+msgstr "Es débito"
+
+#. module: df_payment_order
+#: field:df.payment.order.line,reconciled_move_id:0
+msgid "Reconciled Account Move"
+msgstr "Reconciled Account Move"
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\wizard\df_update_payment_order_line.py:147
+#, python-format
+msgid "Update detail line"
+msgstr "Actualizar línea de detalle"
+
+#. module: df_payment_order
+#: help:df.update.payment.order.line,nature:0
+msgid "Nature of the detail line."
+msgstr "Naturaleza de la línea de detalle."
+
+#. module: df_payment_order
+#: field:df.payment.order,payment_request_type_id:0
+msgid "Payment request type"
+msgstr "Tipo de solicitud de pago"
+
+#. module: df_payment_order
+#: constraint:res.company:0
+msgid "Error! You can not create recursive companies."
+msgstr "¡Error! No se pueden crear compañías recursivas."
+
+#. module: df_payment_order
+#: field:df.payment.order.line,account_analytic_id:0
+#: field:df.update.payment.order.line,account_analytic_id:0
+msgid "Analytic account"
+msgstr "Cuenta analítica"
+
+#. module: df_payment_order
+#: field:df.payment.order,state:0
+#: field:df.payment.order.line,state:0
+#: field:df.update.payment.order.line,state:0
+msgid "State"
+msgstr "Estado"
+
+#. module: df_payment_order
+#: view:df.payment.order:0
+msgid "Partner information"
+msgstr "Información del proveedor"
+
+#. module: df_payment_order
+#: constraint:df.payment.order.line:0
+msgid "Error: The detail line amount has to be bigger than cero and less than solicited amount."
+msgstr "Error: El importe de la línea de detalle tiene que ser mayor que cero y menor que el importe solicitado."
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:1110
+#, python-format
+msgid "You can not change an order with reception date lower than today."
+msgstr "No puede aprobar una orden con fecha de recepción anterior a la fecha en curso."
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:525
+#: selection:df.payment.order,provenance:0
+#, python-format
+msgid "Treasury"
+msgstr "Tesorería"
+
+#. module: df_payment_order
+#: help:df.payment.order.line,account_analytic_id:0
+#: help:df.update.payment.order.line,account_analytic_id:0
+msgid "Analytical account associated with the order detail line."
+msgstr "Cuenta analítica asociada con la línea de detalle."
+
+#. module: df_payment_order
+#: field:df.payment.order,type_doc:0
+msgid "Document type"
+msgstr "Tipo de documento"
+
+#. module: df_payment_order
+#: field:df.payment.order,payment_order_number:0
+msgid "Payment order number"
+msgstr "Número de la orden"
+
+#. module: df_payment_order
+#: help:df.payment.order,name:0
+msgid "Name of the payment order compose by type short description, code and partner."
+msgstr "Nombre de la orden compuesto por el tipo, la descripción corta, el código y el cliente/proveedor."
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\wizard\df_reconciled_payment_order_line.py:134
+#: code:addons\df_payment_order\wizard\df_reconciled_payment_order_line.py:146
+#: code:addons\df_payment_order\wizard\df_reconciled_payment_order_line.py:149
+#, python-format
+msgid "Error !"
+msgstr "¡Error!"
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:44
+#: code:addons\df_payment_order\df_payment_order.py:376
+#: code:addons\df_payment_order\df_payment_order.py:932
+#: code:addons\df_payment_order\df_payment_order.py:1267
+#: selection:df.payment.order,state:0
+#: selection:df.payment.order.line,state:0
+#, python-format
+msgid "Pending reconciled"
+msgstr "Pendiente a reconciliar"
+
+#. module: df_payment_order
+#: constraint:df.payment.order:0
+msgid "Error: The reception date can't less than the emission date."
+msgstr "Error: La fecha de recepción no puede ser anterior a la fecha de emisión."
+
+#. module: df_payment_order
+#: help:df.payment.order,letter_amount:0
+msgid "Total amount due in letter."
+msgstr "Importe de la orden escrito en letras."
+
+#. module: df_payment_order
+#: field:df.payment.order,state_historic_ids:0
+msgid "State historic"
+msgstr "Histórico de estados"
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:43
+#: code:addons\df_payment_order\df_payment_order.py:382
+#: code:addons\df_payment_order\df_payment_order.py:940
+#: code:addons\df_payment_order\df_payment_order.py:1273
+#: code:addons\df_payment_order\wizard\df_update_payment_order_line.py:32
+#: view:df.payment.order:0
+#: selection:df.payment.order,state:0
+#: selection:df.payment.order.line,state:0
+#, python-format
+msgid "Rejected"
+msgstr "Rechazada"
+
+#. module: df_payment_order
+#: view:df.payment.order:0
+msgid "Receive"
+msgstr "Cobrada"
+
+#. module: df_payment_order
+#: view:df.payment.order:0
+msgid "Detail Lines"
+msgstr "Líneas de detalle"
+
+#. module: df_payment_order
+#: sql_constraint:res.company:0
+msgid "The code must be unique!"
+msgstr "El código debe ser único."
+
+#. module: df_payment_order
+#: help:df.update.payment.order.line,amount:0
+msgid "Total amount of the order detail line."
+msgstr "Importe total de la línea de detalle."
+
+#. module: df_payment_order
+#: sql_constraint:res.company:0
+msgid "The code must be unique per company!"
+msgstr "El código debe ser único por compañía."
+
+#. module: df_payment_order
+#: field:df.payment.order,is_employee:0
+msgid "Is employee"
+msgstr "Es empleado"
+
+#. module: df_payment_order
+#: view:df.payment.order:0
+msgid "Observation"
+msgstr "Observaciones"
+
+#. module: df_payment_order
+#: field:res.company,income_currency_exchange_account_id:0
+msgid "Income Currency Rate"
+msgstr "Ganacia no realizada"
+
+#. module: df_payment_order
+#: field:df.payment.order,signature:0
+#: field:df.payment.order.line,signature:0
+msgid "Row security signature"
+msgstr "Columna de seguridad"
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:982
+#, python-format
+msgid "There is not an active sequence by payment order type."
+msgstr "No hay una secuencia activa para el tipo de orden."
+
+#. module: df_payment_order
+#: field:df.payment.order.line,move_line1_id:0
+msgid "Account Move Line 1"
+msgstr "Línea de movimiento 1"
+
+#. module: df_payment_order
+#: field:df.payment.order.line,move_line2_id:0
+msgid "Account Move Line 2"
+msgstr "Línea de movimiento 2"
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:1692
+#, python-format
+msgid "Amount payable"
+msgstr "Importe a pagar"
+
+#. module: df_payment_order
+#: field:df.payment.order,detail_lines_ids:0
+msgid "Detail lines"
+msgstr "Líneas de detalle"
+
+#. module: df_payment_order
+#: field:df.payment.order,status_bar:0
+#: field:df.payment.order.line,status_bar:0
+msgid "Status Bar"
+msgstr "Barra de estados"
+
+#. module: df_payment_order
+#: view:df.payment.order:0
+#: view:df.payment.order.line:0
+msgid "Delete"
+msgstr "Borrar"
+
+#. module: df_payment_order
+#: constraint:df.payment.order:0
+msgid "Error: The partner bank account selected don´t below to the partner selected."
+msgstr "Error: La cuenta bancaria del cliente/proveedor seleccionada no está dentro de las cuentas bancarias del cliente/proveedor seleccionado."
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:1071
+#, python-format
+msgid "The order cant be pass to this state because the date has not arrived yet."
+msgstr "La orden no puede pasar a este estado porque aún no ha llegado la fecha."
+
+#. module: df_payment_order
+#: view:df.payment.order:0
+msgid "States history"
+msgstr "Histórico de estados"
+
+#. module: df_payment_order
+#: constraint:df.payment.order:0
+msgid "Error: -The company bank account has to be in the currency below to the payment order type. \n"
+"-The company bank account cant be closed."
+msgstr "Error: -La cuenta bancaria de la compañía tiene que estar en la moneda del tipo de orden de pago. \n"
+"-La cuenta bancaria no puede estar cerrada."
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:1264
+#: code:addons\df_payment_order\df_payment_order.py:1274
+#: code:addons\df_payment_order\wizard\df_update_payment_order_line.py:25
+#: code:addons\df_payment_order\wizard\df_update_payment_order_line.py:33
+#: view:df.payment.order.line:0
+#: selection:df.payment.order.line,state:0
+#: view:df.update.payment.order.line:0
+#, python-format
+msgid "Canceled"
+msgstr "Cancelada"
+
+#. module: df_payment_order
+#: view:df.payment.order:0
+msgid "State date"
+msgstr "Fecha del estado"
+
+#. module: df_payment_order
+#: field:df.payment.order.line,reconciled:0
+#: view:df.reconciled.payment.order.line:0
+msgid "Reconciled"
+msgstr "Reconciliado"
+
+#. module: df_payment_order
+#: constraint:res.company:0
+msgid "Value incorrect for the field: Code Length"
+msgstr "Valor incorrecto del campo: Longitud del código."
+
+#. module: df_payment_order
+#: view:df.payment.order:0
+msgid "Order State"
+msgstr "Estado"
+
+#. module: df_payment_order
+#: model:ir.model,name:df_payment_order.model_df_update_payment_order_line
+msgid "df.update.payment.order.line"
+msgstr "Actualizar importe de la línea de detalle."
+
+#. module: df_payment_order
+#: view:df.payment.order:0
+msgid "Number request"
+msgstr "Número solicitud"
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\wizard\df_update_payment_order_line.py:154
+#, python-format
+msgid "Update recovery order detail line"
+msgstr "Actualizar línea de detalle de orden de cobro"
+
+#. module: df_payment_order
+#: view:df.update.payment.order.line:0
+msgid "Update"
+msgstr "Actualizar"
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\wizard\df_update_payment_order_line.py:22
+#, python-format
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: df_payment_order
+#: field:df.payment.order,partner_bank_account_id:0
+msgid "Partner bank account"
+msgstr "Cuenta bancaria"
+
+#. module: df_payment_order
+#: help:df.reconciled.payment.order.line,amount:0
+msgid "Total amount to be reconciled."
+msgstr "Importe total a ser reconciliado."
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:41
+#: code:addons\df_payment_order\df_payment_order.py:380
+#: code:addons\df_payment_order\df_payment_order.py:938
+#: code:addons\df_payment_order\df_payment_order.py:1271
+#: code:addons\df_payment_order\wizard\df_update_payment_order_line.py:30
+#: view:df.payment.order:0
+#: selection:df.payment.order,state:0
+#: selection:df.payment.order.line,state:0
+#, python-format
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: df_payment_order
+#: view:df.payment.order:0
+#: view:df.payment.order.line:0
+#: view:df.update.payment.order.line:0
+msgid "Status"
+msgstr "Estado"
+
+#. module: df_payment_order
+#: view:df.reconciled.payment.order.line:0
+msgid "Reconciled order line"
+msgstr "Reconciliar línea de la orden"
+
+#. module: df_payment_order
+#: field:df.payment.order.line,nature:0
+#: field:df.update.payment.order.line,nature:0
+msgid "Nature"
+msgstr "Naturaleza"
+
+#. module: df_payment_order
+#: field:df.payment.order,read_time_stamp:0
+#: field:df.payment.order.line,read_time_stamp:0
+msgid "unknown"
+msgstr "Desconocido"
+
+#. module: df_payment_order
+#: view:df.payment.order:0
+msgid "Total Amount"
+msgstr "Importe total"
+
+#. module: df_payment_order
+#: field:df.payment.order.line,provenance:0
+msgid "provenance"
+msgstr "Procedencia"
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:47
+#: code:addons\df_payment_order\df_payment_order.py:384
+#: code:addons\df_payment_order\df_payment_order.py:942
+#: code:addons\df_payment_order\df_payment_order.py:1276
+#: code:addons\df_payment_order\wizard\df_update_payment_order_line.py:35
+#: view:df.payment.order:0
+#: selection:df.payment.order,state:0
+#: view:df.payment.order.line:0
+#: selection:df.payment.order.line,state:0
+#: view:df.update.payment.order.line:0
+#, python-format
+msgid "Paid"
+msgstr "Pagada"
+
+#. module: df_payment_order
+#: view:df.payment.order:0
+msgid "User"
+msgstr "Usuario"
+
+#. module: df_payment_order
+#: field:df.payment.order,hide_btn_paid:0
+#: field:df.payment.order.line,hide_btn_paid:0
+msgid "Hide button paid"
+msgstr "Hide button paid"
+
+#. module: df_payment_order
+#: field:df.payment.order,provenance:0
+msgid "Provenance"
+msgstr "Procedencia"
+
+#. module: df_payment_order
+#: help:df.payment.order,payment_order_number:0
+msgid "Identification number of the order."
+msgstr "Número que identifica a la orden."
+
+#. module: df_payment_order
+#: constraint:df.payment.order:0
+msgid "Error: Have to exist at least one valid detail line in the payment order."
+msgstr "Error: Tiene que existir al menos una lí­nea de detalle válida en la orden."
+
+#. module: df_payment_order
+#: model:ir.model,name:df_payment_order.model_res_company
+msgid "Companies"
+msgstr "Compañías"
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:753
+#: code:addons\df_payment_order\df_payment_order.py:763
+#, python-format
+msgid "Invalid action!"
+msgstr "Acción no válida!"
+
+#. module: df_payment_order
+#: field:df.payment.order,hide_btn_pending:0
+msgid "Hide button pending"
+msgstr "Hide button pending"
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\wizard\df_reconciled_payment_order_line.py:135
+#, python-format
+msgid "Please, you must define a journal in the company bank account of the order."
+msgstr "Por favor, debe definir un diario para la cuenta bancaria de la compañía definida en la orden."
+
+#. module: df_payment_order
+#: field:df.payment.order,payed_amount:0
+msgid "Payed amount"
+msgstr "Importe pagado"
+
+#. module: df_payment_order
+#: field:df.payment.order.line,used_in_paid:0
+msgid "Used in some paid"
+msgstr "Usado en algún pago"
+
+#. module: df_payment_order
+#: field:res.company,expense_currency_exchange_account_id:0
+msgid "Expense Currency Rate"
+msgstr "Pérdida no realizada"
+
+#. module: df_payment_order
+#: view:df.payment.order:0
+msgid "Type"
+msgstr "Tipo"
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:922
+#: model:ir.ui.menu,name:df_payment_order.df_recovery_order_menu
+#, python-format
+msgid "Recovery order"
+msgstr "Orden de cobro"
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:1690
+#: view:df.payment.order.line:0
+#: view:df.update.payment.order.line:0
+#, python-format
+msgid "Payment order line"
+msgstr "Línea de detalle"
+
+#. module: df_payment_order
+#: view:df.payment.order:0
+#: view:df.payment.order.line:0
+#: view:df.reconciled.payment.order.line:0
+#: view:df.update.payment.order.line:0
+msgid "General information"
+msgstr "Información general"
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:917
+#: field:df.finance.state.historic,payment_ord_id:0
+#: field:df.payment.order.line,payment_order_id:0
+#: model:ir.ui.menu,name:df_payment_order.df_payment_order_menu
+#, python-format
+msgid "Payment order"
+msgstr "Orden de pago"
+
+#. module: df_payment_order
+#: view:df.payment.order:0
+msgid "Number"
+msgstr "Número"
+
+#. module: df_payment_order
+#: constraint:res.company:0
+msgid "Value incorrect for the field: Id Card Length"
+msgstr "Valor incorrecto del campo: Cantidad de dígitos del solapín."
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:754
+#: code:addons\df_payment_order\df_payment_order.py:764
+#, python-format
+msgid "You can not delete the payment order in this state."
+msgstr "No puede eliminar una orden en este estado."
+
+#. module: df_payment_order
+#: view:df.reconciled.payment.order.line:0
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:40
+#: code:addons\df_payment_order\df_payment_order.py:372
+#: code:addons\df_payment_order\df_payment_order.py:379
+#: code:addons\df_payment_order\df_payment_order.py:929
+#: code:addons\df_payment_order\df_payment_order.py:937
+#: code:addons\df_payment_order\df_payment_order.py:1262
+#: code:addons\df_payment_order\df_payment_order.py:1270
+#: code:addons\df_payment_order\wizard\df_update_payment_order_line.py:23
+#: code:addons\df_payment_order\wizard\df_update_payment_order_line.py:29
+#: view:df.payment.order:0
+#: selection:df.payment.order,state:0
+#: selection:df.payment.order.line,state:0
+#, python-format
+msgid "Open"
+msgstr "Abierta"
+
+#. module: df_payment_order
+#: help:df.payment.order,reception_date:0
+msgid "Date it was received the order."
+msgstr "Fecha en la cual fue recibida la orden."
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\wizard\df_reconciled_payment_order_line.py:62
+#, python-format
+msgid "Reconciled detail line"
+msgstr "Reconciliar línea de detalle"
+
+#. module: df_payment_order
+#: model:ir.model,name:df_payment_order.model_df_reconciled_payment_order_line
+msgid "df.reconciled.payment.order.line"
+msgstr "df.reconciled.payment.order.line"
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:46
+#: code:addons\df_payment_order\df_payment_order.py:377
+#: code:addons\df_payment_order\df_payment_order.py:933
+#: code:addons\df_payment_order\df_payment_order.py:1268
+#: code:addons\df_payment_order\wizard\df_update_payment_order_line.py:27
+#: selection:df.payment.order,state:0
+#: view:df.payment.order.line:0
+#: selection:df.payment.order.line,state:0
+#: view:df.update.payment.order.line:0
+#, python-format
+msgid "Received"
+msgstr "Cobrada"
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:1598
+#: view:df.payment.order:0
+#, python-format
+msgid "Payment Order"
+msgstr "Orden de pago"
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:173
+#, python-format
+msgid "The emission date can't bigger than today."
+msgstr "La fecha de emisión no puede ser posterior a la fecha en curso."
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:341
+#: code:addons\df_payment_order\df_payment_order.py:1243
+#, python-format
+msgid "The detail line amount has to be bigger than cero."
+msgstr "El importe de la línea de detalle tiene que ser mayor que cero."
+
+#. module: df_payment_order
+#: help:df.payment.order,partner_bank_account_id:0
+msgid "Bank account associated with the partner."
+msgstr "Cuenta bancaria asociada al cliente/proveedor según sea el caso."
+
+#. module: df_payment_order
+#: constraint:df.payment.order.line:0
+msgid "The indicator must be unique by order, analytic account and reference!"
+msgstr "El indicador debe ser único por orden, cuenta analítica y referencia."
+
+#. module: df_payment_order
+#: help:df.payment.order,bank_account_id:0
+msgid "Prognosis Bank account."
+msgstr "Cuenta bancaria pronóstico."
+
+#. module: df_payment_order
+#: field:df.payment.order,observations:0
+msgid "Observations"
+msgstr "Observaciones"
+
+#. module: df_payment_order
+#: field:df.payment.order,payment_request_number:0
+msgid "Payment request number"
+msgstr "Número de la solicitud de pago"
+
+#. module: df_payment_order
+#: help:df.payment.order,payed_amount:0
+msgid "Total amount due."
+msgstr "Importe total de la orden. Es el resultado de la suma de los importes de cada una de las líneas de detalle."
+
+#. module: df_payment_order
+#: constraint:df.payment.order:0
+msgid "Error: The reference payment order has to be in different currency that the current payment order"
+msgstr "Error: La orden de referencia tiene que estar en una moneda distinta a la de la orden."
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:1614
+#, python-format
+msgid "Have to exist at least one valid detail line in the payment order."
+msgstr "Tiene que existir al menos una línea de detalle válida en la orden."
+
+#. module: df_payment_order
+#: help:df.payment.order,payment_request_number:0
+msgid "Identification number of the request."
+msgstr "Número de identificación de la solicitud."
+
+#. module: df_payment_order
+#: help:df.payment.order,amount:0
+msgid "Total amount."
+msgstr "Importe total"
+
+#. module: df_payment_order
+#: field:df.payment.order,letter_amount:0
+msgid "Letter amount"
+msgstr "Importe en letras"
+
+#. module: df_payment_order
+#: view:df.payment.order:0
+msgid "Bank account"
+msgstr "Cuenta bancaria"
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:1483
+#: code:addons\df_payment_order\df_payment_order.py:1496
+#, python-format
+msgid "Revert reconciled account move line "
+msgstr "Revertir línea del asiento reconciliada "
+
+#. module: df_payment_order
+#: help:df.payment.order,partner_id:0
+msgid "Partner who is making the request."
+msgstr "Cliente/proveedor al que se paga o cobra según sea el caso."
+
+#. module: df_payment_order
+#: help:df.payment.order.line,reference:0
+#: help:df.update.payment.order.line,reference:0
+msgid "Character string that references the detail line of the bill."
+msgstr "Cadena de caracteres que hace referencia a la línea de detalle de la factura."
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\wizard\df_reconciled_payment_order_line.py:153
+#, python-format
+msgid "in the state "
+msgstr "en el estado "
+
+#. module: df_payment_order
+#: view:df.payment.order:0
+msgid "Client information"
+msgstr "Información del cliente"
+
+#. module: df_payment_order
+#: view:df.payment.order:0
+msgid "Search: Recovery orders"
+msgstr "Buscar: Órdenes de cobro"
+
+#. module: df_payment_order
+#: field:df.payment.order,payment_request_id:0
+#: field:df.payment.order.line,payment_request_line_id:0
+msgid "Payment request"
+msgstr "Solicitud de pago"
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:579
+#: code:addons\df_payment_order\df_payment_order.py:1035
+#, python-format
+msgid "No code"
+msgstr "Sin código"
+
+#. module: df_payment_order
+#: sql_constraint:res.company:0
+msgid "The company name must be unique !"
+msgstr "¡El nombre de la compañía debe ser único!"
+
+#. module: df_payment_order
+#: field:df.payment.order,name:0
+msgid "Name"
+msgstr "Nombre"
+
+#. module: df_payment_order
+#: view:df.payment.order:0
+msgid "Search: Payment orders"
+msgstr "Buscar: Órdenes de pago"
+
+#. module: df_payment_order
+#: help:df.payment.order.line,financial_id:0
+msgid "Financial indicator associated with the order detail line."
+msgstr "Indicador financiero asociado con la línea de detalle."
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:39
+#: code:addons\df_payment_order\df_payment_order.py:371
+#: code:addons\df_payment_order\df_payment_order.py:928
+#: code:addons\df_payment_order\df_payment_order.py:1261
+#: selection:df.payment.order,state:0
+#: selection:df.payment.order.line,state:0
+#, python-format
+msgid "Request"
+msgstr "Solicitud"
+
+#. module: df_payment_order
+#: constraint:res.company:0
+msgid "Value incorrect for the field: Start Date"
+msgstr "Valor incorrecto del campo: Fecha de comienzo."
+
+#. module: df_payment_order
+#: field:df.payment.order,payment_order_id:0
+msgid "Reference payment order"
+msgstr "Orden de referencia"
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:915
+#: view:df.payment.order:0
+#, python-format
+msgid "Payment orders"
+msgstr "Órdenes de pago"
+
+#. module: df_payment_order
+#: field:df.payment.order,payment_order_type_currency:0
+msgid "Payment order type currency"
+msgstr "Moneda del tipo de orden"
+
+#. module: df_payment_order
+#: view:df.payment.order:0
+msgid "State History"
+msgstr "Histórico de estados"
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:1595
+#: code:addons\df_payment_order\wizard\df_reconciled_payment_order_line.py:151
+#: code:addons\df_payment_order\wizard\df_reconciled_payment_order_line.py:156
+#: code:addons\df_payment_order\wizard\df_reconciled_payment_order_line.py:158
+#, python-format
+msgid "Order"
+msgstr "Ordenar"
+
+#. module: df_payment_order
+#: field:df.payment.order,dummy:0
+msgid "dummy"
+msgstr "Ficticio"
+
+#. module: df_payment_order
+#: help:df.payment.order.line,amount:0
+msgid "Total amount of order detail line."
+msgstr "Importe total de la línea de detalle."
+
+#. module: df_payment_order
+#: field:df.update.payment.order.line,hide_btn_paid:0
+msgid "Paid Button"
+msgstr "Paid Button"
+
+#. module: df_payment_order
+#: help:df.update.payment.order.line,financial_id:0
+msgid "Financial indicator associated with the order detail line"
+msgstr "Indicador financiero asociado con la línea de detalle de la orden"
+
+#. module: df_payment_order
+#: code:addons\df_payment_order\df_payment_order.py:920
+#: view:df.payment.order:0
+#, python-format
+msgid "Recovery orders"
+msgstr "Órdenes de cobro"
+
+#. module: df_payment_order
+#: field:df.payment.order.line,type_doc:0
+msgid "Document Type"
+msgstr "Tipo de documento"
+
+#. module: df_payment_order
+#: field:df.payment.order,hide_btn_approved:0
+msgid "Hide button approved"
+msgstr "Hide button approved"
+

@@ -1,0 +1,203 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_payment_order_document_base
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2014-02-03 19:43+0000\n"
+"PO-Revision-Date: 2014-02-03 19:43+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: df_payment_order_document_base
+#: view:df.payment.order.document.base.wzd:0
+msgid "Documents to Pay/Revovery"
+msgstr "Documentos a Pagar o Cobrar"
+
+#. module: df_payment_order_document_base
+#: code:addons/df_payment_order_document_base/wizard/df_payment_order_document_base_wzd.py:202
+#, python-format
+msgid "At least one document is required"
+msgstr "Se requiere al menos un documento."
+
+#. module: df_payment_order_document_base
+#: code:addons/df_payment_order_document_base/wizard/df_payment_order_document_base_wzd.py:78
+#, python-format
+msgid "The selected documents has different partner bank accounts"
+msgstr "Los documentos seleccionados tienen asociadas distintas cuentas bancarias."
+
+#. module: df_payment_order_document_base
+#: field:df.payment.order.document.base.wzd,partner_id:0
+#: field:df.payment.order.payable.document,partner_id:0
+#: model:ir.model.fields,field_description:df_payment_order_document_base.field_df_payment_order_document_base_wzd_partner_id
+#: model:ir.model.fields,field_description:df_payment_order_document_base.field_df_payment_order_payable_document_partner_id
+msgid "Supplier"
+msgstr "Proveedor"
+
+#. module: df_payment_order_document_base
+#: code:addons/df_payment_order_document_base/wizard/df_payment_order_document_base_wzd.py:22
+#: field:df.payment.order.document.base.line.wzd,partner_bank_id:0
+#: field:df.payment.order.payable.document,partner_bank_id:0
+#: model:ir.model.fields,field_description:df_payment_order_document_base.field_df_payment_order_document_base_line_wzd_partner_bank_id
+#: model:ir.model.fields,field_description:df_payment_order_document_base.field_df_payment_order_payable_document_partner_bank_id
+#, python-format
+msgid "Partner Bank Account"
+msgstr "Cuenta Bancaria del Proveedor"
+
+#. module: df_payment_order_document_base
+#: model:res.groups,name:df_payment_order_document_base.group_payment_order_doc_base
+msgid "Payment Order Document Base Manager"
+msgstr "Administrador de Orden de pago/cobro"
+
+#. module: df_payment_order_document_base
+#: field:df.payment.order.payable.document,residual_amount:0
+#: model:ir.model.fields,field_description:df_payment_order_document_base.field_df_payment_order_payable_document_residual_amount
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: df_payment_order_document_base
+#: code:addons/df_payment_order_document_base/wizard/df_payment_order_document_base_wzd.py:17
+#: field:df.payment.order.document.base.line.wzd,name:0
+#: field:df.payment.order.payable.document.line,name:0
+#: model:ir.model.fields,field_description:df_payment_order_document_base.field_df_payment_order_document_base_line_wzd_name
+#: model:ir.model.fields,field_description:df_payment_order_document_base.field_df_payment_order_payable_document_line_name
+#, python-format
+msgid "Description"
+msgstr "Número"
+
+#. module: df_payment_order_document_base
+#: code:addons/df_payment_order_document_base/wizard/df_payment_order_document_base_wzd.py:20
+#: field:df.payment.order.document.base.line.wzd,date:0
+#: field:df.payment.order.payable.document,date_field:0
+#: model:ir.model.fields,field_description:df_payment_order_document_base.field_df_payment_order_document_base_line_wzd_date
+#: model:ir.model.fields,field_description:df_payment_order_document_base.field_df_payment_order_payable_document_date_field
+#, python-format
+msgid "Date"
+msgstr "Fecha"
+
+#. module: df_payment_order_document_base
+#: code:addons/df_payment_order_document_base/wizard/df_payment_order_document_base_wzd.py:95
+#, python-format
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: df_payment_order_document_base
+#: model:ir.actions.act_window,name:df_payment_order_document_base.purchase_recovery_order_tree_view_action
+msgid "Recovery Order"
+msgstr "Orden de Cobro"
+
+#. module: df_payment_order_document_base
+#: field:df.payment.order.document.base.wzd,supplier_bank_account_id:0
+#: field:df.payment.order.payable.document,company_id:0
+#: model:ir.model.fields,field_description:df_payment_order_document_base.field_df_payment_order_document_base_wzd_supplier_bank_account_id
+#: model:ir.model.fields,field_description:df_payment_order_document_base.field_df_payment_order_payable_document_company_id
+msgid "Bank Account"
+msgstr "Cuenta Bancaria Cliente/Proveedor"
+
+#. module: df_payment_order_document_base
+#: code:addons/df_payment_order_document_base/wizard/df_payment_order_document_base_wzd.py:228
+#, python-format
+msgid "The product %s does not have a financial indicator related. Please go to Product Menu and select one."
+msgstr "El producto %s no tiene indicador financiero asociado. Por favor selecciónele uno en el menu Productos."
+
+#. module: df_payment_order_document_base
+#: code:addons/df_payment_order_document_base/wizard/df_payment_order_document_base_wzd.py:60
+#: code:addons/df_payment_order_document_base/wizard/df_payment_order_document_base_wzd.py:66
+#, python-format
+msgid "You can not process documents with different customers."
+msgstr "No puede procesar documentos con diferentes clientes."
+
+#. module: df_payment_order_document_base
+#: code:addons/df_payment_order_document_base/wizard/df_payment_order_document_base_wzd.py:0
+#, python-format
+msgid "The document %s has been steeped in the order %s."
+msgstr "El documento %s ya ha sido tramitado en la orden %s."
+
+#. module: df_payment_order_document_base
+#: code:addons/df_payment_order_document_base/wizard/df_payment_order_document_base_wzd.py:0
+#, python-format
+msgid "The account invoice %s proceed from purchase order %s that has been payed in a payment request."
+msgstr "La factura %s ha sido generada de la oferta de compra %s pagada en una solicitud de pago."
+
+#. module: df_payment_order_document_base
+#: code:addons/df_payment_order_document_base/wizard/df_payment_order_document_base_wzd.py:0
+#, python-format
+msgid "The account invoice %s proceed from sale order %s that has been payed in a recovery order."
+msgstr "La factura %s ha sido generada del pedido de venta %s pagada en una orden de cobro."
+
+#. module: df_payment_order_document_base
+#: code:addons/df_payment_order_document_base/wizard/df_payment_order_document_base_wzd.py:0
+#, python-format
+msgid "The order policy in selected orders must be 'Pay before delivery'."
+msgstr "La política de facturación de las órdenes seleccionadas debe ser 'Pagar antes de entrega'."
+
+#. module: df_payment_order_document_base
+#: view:df.payment.order.document.base.wzd:0
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: df_payment_order_document_base
+#: view:df.payment.order.document.base.wzd:0
+msgid "Create"
+msgstr "Crear"
+
+#. module: df_payment_order_document_base
+#: code:addons/df_payment_order_document_base/wizard/df_payment_order_document_base_wzd.py:52
+#, python-format
+msgid "You can not process documents with different suppliers."
+msgstr "No puede procesar documentos con diferentes proveedores."
+
+#. module: df_payment_order_document_base
+#: code:addons/df_payment_order_document_base/wizard/df_payment_order_document_base_wzd.py:20
+#: field:df.payment.order.document.base.line.wzd,total:0
+#: field:df.payment.order.payable.document,total:0
+#: model:ir.model.fields,field_description:df_payment_order_document_base.field_df_payment_order_document_base_line_wzd_total
+#: model:ir.model.fields,field_description:df_payment_order_document_base.field_df_payment_order_payable_document_total
+#, python-format
+msgid "Amount Total"
+msgstr "Total a Pagar"
+
+#. module: df_payment_order_invoice
+#: model:ir.ui.menu,name:df_payment_order_invoice.menu_procurement_management_recovery_order
+msgid "Sale Recovery Order"
+msgstr "Orden de Cobro"
+
+#. module: df_payment_order_sale
+#: model:ir.actions.act_window,name:df_payment_order_sale.action_view_finance_sale
+msgid "Create Recovery Order"
+msgstr "Orden de Cobro"
+
+#. module: df_payment_order_purchase
+#: model:ir.actions.act_window,name:df_payment_order_purchase.action_view_finance_purchase
+msgid "Payment Request"
+msgstr "Solicitud de Pago"
+
+#. module: df_payment_order_sale
+#: model:ir.actions.act_window,name:df_payment_order_sale.action_view_finance_sale
+msgid "Recovery Order"
+msgstr "Orden de Cobro"
+
+#. module: df_payment_order_document_base
+#: code:addons/df_payment_order_document_base/wizard/df_payment_order_document_base_wzd.py:67
+#, python-format
+msgid "Purchase Offer must be in 'approved' or 'confirmed' state"
+msgstr "Las ofertas de compra seleccionadas deben estar en estado 'aprobado' o 'confirmado'."
+
+#. module: df_payment_order_document_base
+#: code:addons/df_payment_order_document_base/wizard/df_payment_order_document_base_wzd.py:69
+#, python-format
+msgid "The selected accounts invoices must be in 'open' state"
+msgstr "Las facturas seleccionadas deben estar en estado abierto."
+
+#. module: df_payment_order_document_base
+#: code:addons/df_payment_order_document_base/wizard/df_payment_order_document_base_wzd.py:71
+#, python-format
+msgid "The selected sale orders must be in 'to invoice' state"
+msgstr "Los pedidos seleccionados deben estar en estado 'a facturar'."
+

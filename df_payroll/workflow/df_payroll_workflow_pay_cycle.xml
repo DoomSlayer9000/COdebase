@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="wkf_paycycle" model="workflow">
+            <field name="name">hr.payslip.run.basic</field>
+            <field name="osv">hr.payslip.run</field>
+            <field name="on_create">True</field>
+        </record>
+        
+        <record id="act_draft" model="workflow.activity">
+            <field name="wkf_id" ref="wkf_paycycle"/>
+            <field name="name">draft</field>
+            <field name="flow_start">True</field>
+            <field name="kind">function</field>
+            <field name="action">draft_payslip_run()</field>
+        </record>
+        
+        <record id="act_compute" model="workflow.activity">
+            <field name="wkf_id" ref="wkf_paycycle"/>
+            <field name="name">computed</field>
+            <field name="action">compute_payslips()</field>
+            <field name="kind">function</field>
+        </record>
+        
+        
+        
+        <record id="act_compute2" model="workflow.activity">
+            <field name="wkf_id" ref="wkf_paycycle"/>
+            <field name="name">waiting_canceled</field>
+            <field name="action">set_to_computed()</field>
+            <field name="kind">function</field>
+        </record>
+        
+        <record id="act_approve" model="workflow.activity">
+            <field name="wkf_id" ref="wkf_paycycle"/>
+            <field name="name">approve</field>
+            <field name="action">approve_payslip_run()</field>
+            <field name="kind">function</field>
+        </record>
+        
+        <record id="act_wait" model="workflow.activity">
+            <field name="wkf_id" ref="wkf_paycycle"/>
+            <field name="name">waiting</field>
+            <field name="action">write({'state':'waiting'})</field>
+            <field name="kind">function</field>
+        </record>
+        
+        <record id="act_close" model="workflow.activity">
+            <field name="wkf_id" ref="wkf_paycycle"/>
+            <field name="name">close</field>
+            <field name="action">close_payslip_run()</field>
+            <field name="kind">function</field>
+        </record>
+        
+        <record id="act_payed" model="workflow.activity">
+            <field name="wkf_id" ref="wkf_paycycle"/>
+            <field name="name">paid</field>
+            <field name="action">paid_payslip_run()</field>
+            <field name="kind">function</field>
+            <field name="flow_stop">True</field>
+        </record>
+        
+        
+        <!-- Transiciones -->
+        
+        <record id="t1" model="workflow.transition">
+            <field name="act_from" ref="act_draft"/>
+            <field name="act_to" ref="act_compute"/>
+            <field name="signal">compute</field>
+        </record>
+        
+        <record id="t2" model="workflow.transition">
+            <field name="signal">approve_payslip_run</field>
+            <field name="act_from" ref="act_compute"/>
+            <field name="act_to" ref="act_approve"/>
+        </record>
+        <record id="t2b" model="workflow.transition">
+            <field name="signal">approve_payslip_run</field>
+            <field name="act_from" ref="act_compute2"/>
+            <field name="act_to" ref="act_approve"/>
+        </record>
+        
+        <record id="t4" model="workflow.transition">
+            <field name="act_from" ref="act_approve"/>
+            <field name="act_to" ref="act_close"/>
+            <field name="signal">close_payslip_run</field>
+        </record>
+        
+        <record id="t4a" model="workflow.transition">
+            <field name="act_from" ref="act_approve"/>
+            <field name="act_to" ref="act_wait"/>
+            <field name="condition">check_to_wait()</field>
+        </record>
+        <record id="t4b" model="workflow.transition">
+            <!-- field name="signal">close_payslip_run</field-->
+            <field name="act_from" ref="act_wait"/>
+            <field name="act_to" ref="act_close"/>
+            <field name="condition">check_list_for_close()</field>
+        </record>
+        <record id="t4c" model="workflow.transition">
+            <field name="act_from" ref="act_wait"/>
+            <field name="act_to" ref="act_compute2"/>
+            <field name="condition">check_canceled()</field>
+        </record>
+        
+        <record id="t5" model="workflow.transition">
+            <field name="act_from" ref="act_compute"/>
+            <field name="act_to" ref="act_compute"/>
+            <field name="signal">compute</field>
+        </record>
+        <record id="t5b" model="workflow.transition">
+            <field name="act_from" ref="act_compute2"/>
+            <field name="act_to" ref="act_compute"/>
+            <field name="signal">compute</field>
+        </record>
+                
+    </data>
+</openerp>

@@ -1,0 +1,67 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_stock_incoterms_all,stock.incoterms all,stock.model_stock_incoterms,,0,0,0,0
+access_stock_move_type_user,df.stock.move.type all,df_stock.model_df_stock_move_type,,1,0,0,0
+access_stock_move_type_manager,df.stock.move.type manager,df_stock.model_df_stock_move_type,stock.group_stock_manager,1,1,1,1
+access_stock_move_manager,stock.move manager,stock.model_stock_move,stock.group_stock_manager,1,1,1,1
+access_stock_move_user,stock.move user,stock.model_stock_move,stock.group_stock_user,1,1,1,1
+access_stock_picking_manager,stock.picking manager,stock.model_stock_picking,stock.group_stock_manager,1,1,1,1
+access_stock_picking_user,stock.picking user,stock.model_stock_picking,stock.group_stock_user,1,1,1,1
+access_df_location_type_user,df.location.type user,df_stock.model_df_location_type,stock.group_stock_user,1,0,0,0
+access_df_location_type_manager,df.location.type manager,df_stock.model_df_location_type,stock.group_stock_manager,1,1,1,1
+access_report_stock_move_manager,report.stock.move manager,stock.model_report_stock_move,stock.group_stock_manager,1,1,1,1
+access_report_stock_inventory_user,report.stock.inventory user,stock.model_report_stock_inventory,stock.group_stock_user,1,1,1,1
+access_stock_warehouse_manager,stock.warehouse.manager,stock.model_stock_warehouse,stock.group_stock_manager,1,1,1,1
+access_stock_warehouse_base_user,stock.warehouse.baseuser,stock.model_stock_warehouse,base.group_user,1,0,0,0
+access_stock_warehouse_user,stock.warehouse.user,stock.model_stock_warehouse,stock.group_stock_user,1,1,0,0
+access_stock_location_manager,stock.location.manager,stock.model_stock_location,stock.group_stock_manager,1,1,1,1
+access_stock_location_baseuser,stock.location.baseuser,stock.model_stock_location,base.group_user,1,0,0,0
+access_stock_location_user,stock.location.user,stock.model_stock_location,stock.group_stock_user,1,1,0,0
+access_stock_production_lot_manager,stock.production.lot manager,stock.model_stock_production_lot,stock.group_stock_manager,1,1,1,1
+access_stock_production_lot_user,stock.production.lot user,stock.model_stock_production_lot,stock.group_stock_user,1,1,1,1
+access_stock_production_lot_revision_user,stock.production.lot.revision user,stock.model_stock_production_lot_revision,stock.group_stock_user,1,1,1,1
+access_stock_production_lot_revision_manager,stock.production.lot.revision manager,stock.model_stock_production_lot_revision,stock.group_stock_manager,1,1,1,1
+access_stock_inventory_user,stock.inventory user,stock.model_stock_inventory,stock.group_stock_user,1,1,1,1
+access_stock_inventory_manager,stock.inventory manager,stock.model_stock_inventory,stock.group_stock_manager,1,1,1,1
+access_stock_inventory_line_user,stock.inventory.line user,stock.model_stock_inventory_line,stock.group_stock_user,1,1,1,1
+access_stock_inventory_line_manager,stock.inventory.line manager,stock.model_stock_inventory_line,stock.group_stock_manager,1,1,1,1
+access_stock_location__partner_manager,stock.location.partner.manager,stock.model_stock_location,base.group_partner_manager,1,1,1,1
+access_stock_tracking_user,stock.tracking user,stock.model_stock_tracking,stock.group_stock_user,1,1,1,1
+access_stock_tracking_manager,stock.tracking manager,stock.model_stock_tracking,stock.group_stock_manager,1,1,1,1
+access_stock_tracking_sales_user,stock.tracking sales.user,stock.model_stock_tracking,base.group_sale_salesman,1,1,1,0
+access_df_indicator_user,df.indicator user,df_indicator.model_df_indicator,stock.group_stock_user,1,0,0,0
+access_df_indicator_manager,df.indicator manager,df_indicator.model_df_indicator,stock.group_stock_manager,1,1,1,1
+access_account_account_stock_manager,account.account stock manager,account.model_account_account,stock.group_stock_manager,1,0,0,0
+access_account_account_stock_user,account.account stock user,account.model_account_account,stock.group_stock_user,1,0,0,0
+access_stock_report_prodlots user,stock.report.prodlots user,stock.model_stock_report_prodlots,stock.group_stock_user,1,0,0,0
+access_stock_report_prodlots manager,stock.report.prodlots manager,stock.model_stock_report_prodlots,stock.group_stock_manager,1,0,0,0
+access_stock_location_sale_manager,stock.location sale manager,stock.model_stock_location,base.group_sale_manager,1,0,0,0
+access_stock_lines_date_user,report.stock.lines.date user,stock.model_report_stock_lines_date,stock.group_stock_user,1,1,1,1
+access_stock_lines_date_manager,report.stock.lines.date manager,stock.model_report_stock_lines_date,stock.group_stock_manager,1,1,1,1
+access_stock_report_tracklots user,stock.report.tracklots user,stock.model_stock_report_tracklots,stock.group_stock_user,1,1,1,1
+access_stock_report_tracklots manager,stock.report.tracklots manager,stock.model_stock_report_tracklots,stock.group_stock_manager,1,1,1,1
+access_report_stock_move_user,report.stock.move user,stock.model_report_stock_move,stock.group_stock_user,1,0,0,0
+access_report_stock_move_manager,report.stock.move manager,stock.model_report_stock_move,stock.group_stock_manager,1,1,1,1
+access_product_product_stock_user,product_product_stock_user,product.model_product_product,stock.group_stock_user,1,1,1,1
+access_product_template_stock_user,product.template stock user,product.model_product_template,stock.group_stock_user,1,1,1,1
+access_product_product_stock_manager,product_product_stock_manager,product.model_product_product,stock.group_stock_manager,1,1,1,1
+access_product_template_stock_manager,product.template stock manager,product.model_product_template,stock.group_stock_manager,1,1,1,1
+access_company_stock_user,res.company stock user,base.model_res_company,stock.group_stock_user,1,1,0,0
+access_company_stock_manager,res.company stock manager,base.model_res_company,stock.group_stock_manager,1,1,0,0
+access_product_family_manager,product.family manager,df_stock.model_df_stock_product_family,stock.group_stock_manager,1,1,1,1
+access_product_family_user,product.family user,df_stock.model_df_stock_product_family,stock.group_stock_user,1,1,0,0
+access_employee_user,hr.emplyee user,hr.model_hr_employee,stock.group_stock_user,1,0,0,0
+access_employee_manager,hr.emplyee manager,hr.model_hr_employee,stock.group_stock_manager,1,0,0,0
+access_account_move_user,account.move user,account.model_account_move,stock.group_stock_user,1,1,1,1
+access_account_move_manager,account.move manager,account.model_account_move,stock.group_stock_manager,1,1,1,1
+access_account_move_line_user,account.move.line user,account.model_account_move_line,stock.group_stock_user,1,1,1,1
+access_account_move_line_manager,account.move.line manager,account.model_account_move_line,stock.group_stock_manager,1,1,1,1
+access_account_tax_user,account.tax user,account.model_account_tax,stock.group_stock_user,1,1,1,1
+access_account_tax_manager,account.tax manager,account.model_account_tax,stock.group_stock_manager,1,1,1,1
+access_account_analytic_account_stock_manager,account.analytic.account stock manager,analytic.model_account_analytic_account,stock.group_stock_manager,1,0,0,0
+access_account_analytic_account_stock_user,account.analytic.account stock user,analytic.model_account_analytic_account,stock.group_stock_user,1,0,0,0
+access_account_sequence_fiscalyear_stock_manager,account.sequence.fiscalyear manager,account.model_account_sequence_fiscalyear,stock.group_stock_manager,1,0,0,0
+access_account_sequence_fiscalyear_stock_user,account.sequence.fiscalyear user,account.model_account_sequence_fiscalyear,stock.group_stock_user,1,0,0,0
+access_slow_moves_report_config_user,slow.moves.report.config user,df_stock.model_df_stock_slow_move_report_config,stock.group_stock_user,1,0,0,0
+access_slow_moves_report_config_manager,slow.moves.report.config manager,df_stock.model_df_stock_slow_move_report_config,stock.group_stock_manager,1,1,1,1
+access_product_historical_cost_manager,product.historic.cost manager,df_stock.model_product_historic_cost,stock.group_stock_manager,1,1,1,1
+access_product_historical_cost_user,product.historic.cost user,df_stock.model_product_historic_cost,stock.group_stock_user,1,1,1,1

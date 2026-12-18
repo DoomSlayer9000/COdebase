@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+           <record id="view_stock_fill_inventory" model="ir.ui.view">
+            <field name="name">Fill Inventory</field>
+            <field name="model">stock.fill.inventory</field>
+            <field name="type">form</field>
+            <field name="priority">2</field>
+            <field name="arch" type="xml">
+              <form string="Fill Inventory">
+                    <separator string="Fill product inventory following these criteria" colspan="4" />
+                    <field name="inventory_id" invisible="1" colspan="4"/>
+                    <field name="warehouse_id" readonly="1" colspan="4"/>
+                    <field name="account_id" colspan="4"
+                    	domain="[('stock_account','=','True')]"
+                    	options='{"rosend": "1","nocreate": "1"}'
+                    />
+                    <field name="percent" colspan="2"/>
+                    <field name="set_stock_zero" colspan="2"/>
+                    <separator string="" colspan="4" />
+                    <button special="cancel" string="_Cancel" icon='gtk-cancel'/>
+                    <button name="fill_inventory" string="Fill Inventory" type="object" icon="gtk-ok"/>
+             </form>
+            </field>
+        </record>
+
+         <act_window name="Fill Inventory"            
+            res_model="stock.fill.inventory"
+            src_model="stock.inventory"
+            view_mode="form"
+            target="new"
+            key2="client_action_multi"    
+            id="stock.action_view_stock_fill_inventory"/>
+    </data>
+</openerp>

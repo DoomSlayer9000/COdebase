@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+	
+		
+		<record id="base.user_att" model="res.users">
+          <field name="name">Responsable</field>
+          <field name="login">res</field>
+          <field name="password">res</field>
+      </record>
+		<record id="tech001" model="df.hr.selection.technique">
+			<field name="name">Primera entrevista</field>
+			<field name="mode">individual</field>
+			<field name="clasification">proficiency</field>
+			<field name="note">En esta entrevista se recogen los documentos presentados por el candidato. También  se registran los requisitos físicos y de conocimientos del entrevistado.</field>
+		</record>
+		<record id="tech002" model="df.hr.selection.technique">
+			<field name="name">Psicométrico</field>
+			<field name="mode">collective</field>
+			<field name="clasification">proficiency</field>
+			<field name="note">En esta prueba se miden las aptitudes del candidato.</field>
+		</record>
+			<record id="tech003" model="df.hr.selection.technique">
+			<field name="name">Prueba X</field>
+			<field name="mode">collective</field>
+			<field name="clasification">knowledge</field>
+			<field name="note">En esta prueba se miden los conocimientos del candidato.</field>
+		</record>
+		<!-- create the process -->
+		<record id="pro001" model="df.hr.selection.process">
+			<field name="name">001 Proceso para Desarrollador</field>
+			<field name="job_id" ref="hr.job_cto" />
+			<field name="call_id" ref="df_hr_recruitment.call001" />
+			<field name="state">progress</field>
+		</record>
+		<!-- Candidates on process -->
+		<record id="df_hr_recruitment.can006" model="hr.applicant">
+			<field name="process_id" ref="pro001"/>
+		</record>
+		<record id="df_hr_recruitment.can005" model="hr.applicant">
+			<field name="process_id" ref="pro001" />
+		</record>
+		<record id="df_hr_recruitment.can004" model="hr.applicant">
+			<field name="process_id" ref="pro001" />
+		</record>
+		<!-- Tests on process -->
+		
+		<record id="test001" model="df.hr.selection.test">
+			<field name="process_id" ref="pro001" />
+			<field name="technique_id" ref="tech001" />
+			<field name="user_id" ref="base.user_att" />
+			<field name="place">Oficina RRHH</field>	
+		</record>
+		<record id="test002" model="df.hr.selection.test">
+			<field name="process_id" ref="pro001" />
+			<field name="technique_id" ref="tech002" />
+			<field name="user_id" ref="base.user_att" />
+			<field name="place">Laboratorio 3er piso</field>	
+		</record>
+		<record id="test003" model="df.hr.selection.test">
+			<field name="process_id" ref="pro001" />
+			<field name="technique_id" ref="tech003" />
+			<field name="user_id" ref="base.user_att" />
+			<field name="place">Salon de conferencias</field>	
+		</record>
+		
+	</data>
+</openerp>

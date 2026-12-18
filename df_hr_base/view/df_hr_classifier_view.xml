@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	
+	    <!-- 
+        ======================
+        Scholarly Level
+        ======================
+        -->
+        <record id="df_hr_classifier_scholarly_level_view_tree" model="ir.ui.view">
+            <field name="name">df.hr.classifier.scholarly.level.tree</field>
+            <field name="model">df.hr.classifier.scholarly.level</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Scholarly Level List">                    
+                    <field name="code" invisible="1"/>
+					<field name="name" selection="1"/>                                                         
+                </tree>
+            </field>
+     	</record>
+     
+        <record id="df_hr_classifier_scholarly_level_view_form" model="ir.ui.view">
+            <field name="name">df.hr.classifier.scholarly.level.form</field>
+            <field name="model">df.hr.classifier.scholarly.level</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Scholary Level">
+                    <group colspan="4" col="4">
+	                     <field name="name" colspan="2"/>	                      
+	                </group>                                                                                         
+                </form>
+            </field>
+     	</record>
+     	
+     	<record id="df_hr_classifier_scholarly_level_view_search" model="ir.ui.view">
+            <field name="name" >df.hr.classifier.scholarly.level.search</field>
+            <field name="model">df.hr.classifier.scholarly.level</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Scholary Levels">    
+                    <field name="name"/>                                                                   
+                </search>
+            </field>
+     	</record>     	
+      
+     	<record id="df_hr_classifier_scholarly_level_action" model="ir.actions.act_window">
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.hr.classifier.scholarly.level</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="df_hr_classifier_scholarly_level_view_tree"/>           
+     	</record>  
+   		 
+   		 <!--   
+        ================================
+        Occupational Categories  
+        ================================
+        -->      
+        <record id="df_hr_occup_cat_view_tree" model="ir.ui.view">
+            <field name="name">df.hr.classifier.occupational.category.tree</field>
+            <field name="model">df.hr.classifier.occupational.category</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Occupational Category List" options='{"addable":false,"isClarkGable": false,"editable": false,"deletable":false}'>
+                    <field name="name" selection="1"/>                                                                                                           
+                </tree>
+            </field>
+     	</record>
+     
+     	<record id="df_hr_occup_cat_view_form" model="ir.ui.view">
+            <field name="name">df.hr.classifier.occupational.category.form</field>
+            <field name="model">df.hr.classifier.occupational.category</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Occupational Category">
+                    <group colspan="4" col="4">
+	                     <field name="name" colspan="2"/>	                      
+	                </group>                                                                                         
+                </form>
+            </field>
+     	</record>
+     	
+     	<record id="df_hr_occup_cat_view_search" model="ir.ui.view">
+            <field name="name" >df.hr.classifier.occupational.category.search</field>
+            <field name="model">df.hr.classifier.occupational.category</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Occupational Categories">    
+                    <field name="name"/>                                                                                                           
+                </search>
+            </field>
+     	</record>
+     	
+     	<record id="df_hr_occup_cat_action" model="ir.actions.act_window">
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.hr.classifier.occupational.category</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="df_hr_occup_cat_view_tree"/>           
+     	</record>  
+     	
+     	<!-- ============= -->
+     	<record model="ir.ui.view" id="df_hr_general_job_function_view_tree">
+			<field name="name">df.hr.general.job.function.form</field>
+			<field name="model">df.hr.general.job.function.degree</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="General Job Functions">
+					<field name="name" />
+				</tree>
+			</field>
+		</record>
+
+		<record model="ir.ui.view" id="df_hr_general_job_function_view_form">
+			<field name="name">df.hr.general.job.function.form</field>
+			<field name="model">df.hr.general.job.function</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="General Job Function">
+					<field name="name"/>
+				</form>
+			</field>
+		</record>
+
+		<record id="df_hr_general_job_function_action" model="ir.actions.act_window">			
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.general.job.function</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_hr_general_job_function_view_tree" />
+		</record>
+		
+		<!-- ============= -->
+     	<record model="ir.ui.view" id="df_hr_specific_job_function_view_tree">
+			<field name="name">df.hr.specific.job.function.form</field>
+			<field name="model">df.hr.specific.job.function</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Specific Job Functions">
+					<field name="name" />
+				</tree>
+			</field>
+		</record>
+
+		<record model="ir.ui.view" id="df_hr_specific_job_function_view_form">
+			<field name="name">df.hr.specific.job.function.form</field>
+			<field name="model">df.hr.specific.job.function</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Specific Job Function">
+					<field name="name"/>
+				</form>
+			</field>
+		</record>
+
+		<record id="df_hr_specific_job_function_action" model="ir.actions.act_window">			
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.specific.job.function</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_hr_specific_job_function_view_tree" />
+		</record>
+		
+		<!-- ======================== Academic Degree ======================== -->
+		<record model="ir.ui.view" id="df_hr_classifier_academic_degree_view_tree">
+			<field name="name">df.hr.classifier.academic.degree.tree</field>
+			<field name="model">df.hr.classifier.academic.degree</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Academic Degree List" editable="bottom">
+					<field name="name" />
+				</tree>
+			</field>
+		</record>
+
+		<record model="ir.ui.view" id="df_hr_classifier_academic_degree_view_tree_select">
+			<field name="name">df.hr.classifier.academic.degree.tree.select</field>
+			<field name="model">df.hr.classifier.academic.degree</field>
+			<field name="type">tree</field>
+			<field name="priority">-1</field>
+			<field name="arch" type="xml">
+				<tree string="Academic Degree List">
+					<field name="name" />
+				</tree>
+			</field>
+		</record>
+
+		<record model="ir.ui.view" id="df_hr_classifier_academic_degree_view_form">
+			<field name="name">df.hr.classifier.academic.degree.form</field>
+			<field name="model">df.hr.classifier.academic.degree</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Academic Degree">
+					<field name="name"/>
+				</form>
+			</field>
+		</record>
+
+		<record id="df_hr_academic_degree_action" model="ir.actions.act_window">			
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.classifier.academic.degree</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_hr_classifier_academic_degree_view_tree" />
+		</record>
+
+		<!-- ======================== Academic Title ======================== -->
+		<record id="df_hr_classifier_academic_title_view_tree" model="ir.ui.view">
+			<field name="name">df.hr.classifier.academic.title.tree</field>
+			<field name="model">df.hr.classifier.academic.title</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Academic Titles List" editable="bottom">
+					<field name="name" selection="1" />
+					<field name="description" selection="1" />
+					<field name="academic_degree_id" selection="1" required="1"/>
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_academic_title_view_tree_select" model="ir.ui.view">
+			<field name="name">df.hr.classifier.academic.title.tree.select</field>
+			<field name="model">df.hr.classifier.academic.title</field>
+			<field name="type">tree</field>
+			<field name="priority">-1</field>
+			<field name="arch" type="xml">
+				<tree string="Academic Titles List">
+					<field name="name" selection="1" />
+					<field name="description" selection="1" />
+					<field name="academic_degree_id" selection="1" required="1"/>
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_academic_title_view_form" model="ir.ui.view">
+			<field name="name">df.hr.classifier.academic.title.form</field>
+			<field name="model">df.hr.classifier.academic.title</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Academic Title">
+					<field name="academic_degree_id" colspan="4" required="1"/>
+					<field name="name" colspan="4" />
+					<field name="description" colspan="4"/>
+				</form>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_academic_title_view_search" model="ir.ui.view">
+			<field name="name">df.hr.classifier.academic.title.search
+			</field>
+			<field name="model">df.hr.classifier.academic.title</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Academic Title">
+					<field name="name" />
+				</search>
+			</field>
+		</record>
+
+		<record id="df_action_hr_classifier_academic_title" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.classifier.academic.title</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_hr_classifier_academic_title_view_tree" />
+		</record>
+		
+		<!-- =============== Workforce type ==================== -->
+		<record id="df_hr_classifier_workforce_type_view_tree" model="ir.ui.view">
+			<field name="name">df.hr.classifier.workforce.type.tree</field>
+			<field name="model">df.hr.classifier.workforce.type</field>
+			<field name="type">tree</field>
+			<field name="priority" eval="1" />
+			<field name="arch" type="xml">
+				<tree string="Workforce Types" options='{"addable":false,"isClarkGable": false,"editable": false,"deletable":false}'>
+					<field name="name" selection="1" />
+				</tree>
+			</field>
+		</record>
+	
+		<record id="df_hr_classifier_workforce_type_view_form" model="ir.ui.view">
+			<field name="name">df.hr.classifier.workforce.type.form</field>
+			<field name="model">df.hr.classifier.workforce.type</field>
+			<field name="type">form</field>
+			<field name="priority" eval="1" />
+			<field name="arch" type="xml">
+				<form string="Workforce Type" options='{"addable":false,"isClarkGable": false,"editable": false,"deletable":false}'>
+					<field name="name" />
+					<field name="company_id" />
+				</form>
+			</field>
+		</record>
+	
+		<record id="df_classifier_workforce_type_action" model="ir.actions.act_window">
+		 	<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.classifier.workforce.type</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_hr_classifier_workforce_type_view_tree" />
+		</record>	
+	
+	</data>
+	
+</openerp>

@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<openerp>
+    <data noupdate="1">
+    	<function model="res.currency" name="_init_config"/>
+    	<record model="res.currency" id="res_currency_CUP">
+			<field name="name">CUP</field>
+			<field name="symbol">CUP</field>
+			<field name="active">True</field>
+			<field name="rounding">0.01</field>
+            <field name="accuracy">4</field>
+		</record>
+		<record id="rateCUP" model="res.currency.rate">
+            <field name="rate">1.20</field>
+            <field name="currency_id" ref="res_currency_CUP"/>
+            <field eval="time.strftime('%Y-01-01')" name="name"/>
+        </record>
+		<record model="res.currency" id="res_currency_CUC">
+			<field name="name">CUC</field>
+			<field name="symbol">CUC</field>
+			<field name="active">True</field>
+			<field name="rounding">0.01</field>
+            <field name="accuracy">4</field>
+		</record>
+		<record id="rateCUC" model="res.currency.rate">
+            <field name="rate">1.20</field>
+            <field name="currency_id" ref="res_currency_CUC"/>
+            <field eval="time.strftime('%Y-01-01')" name="name"/>
+        </record>
+    </data>
+</openerp>

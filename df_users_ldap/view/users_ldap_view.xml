@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<openerp>
+    <data>
+        <record model="ir.ui.view" id="company_form_view">
+            <field name="name">res.company.form.inherit.users_ldap</field>
+            <field name="model">res.company</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="base.view_company_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="/form/notebook/page[@string='Configuration']" position="inside">                    
+                    <field name="ldaps" nolabel="1" colspan="4">
+                        <form string="LDAP Configuration">
+                            <field name="ldap_server"/>
+                            <field name="ldap_server_port"/>
+                            <field name="ldap_binddn"/>
+                            <field name="ldap_password"/>
+                            <field name="ldap_base"/>
+                            <field name="ldap_filter"/>
+                            <field name="create_user"/>
+                            <field name="user"/>
+                            <newline/>
+                            <field name="sequence"/>
+                            <field name="ldap_tls"/>
+                        </form>
+                        <tree string="LDAP Configuration">
+                            <field name="sequence"/>
+                            <field name="ldap_server"/>
+                            <field name="ldap_server_port"/>
+                            <field name="ldap_base"/>
+                        </tree>
+                    </field>
+                </xpath>
+            </field>
+        </record>
+        
+        <record id="view_usersI_form" model="ir.ui.view">
+            <field name="name">res.users.form</field>
+            <field name="model">res.users</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="base.view_users_form"/>
+            <field name="arch" type="xml">
+            	<field name="name" position="after">
+                    <field name="is_ldap" />
+                </field>
+                <field name="new_password" position="attributes">
+                    <attribute name="attrs">{'required': [('id','=',False)], 'invisible': [('id','!=',False), ('is_ldap','=',True)]}</attribute>
+                </field>
+                
+                <field name="login" position="attributes">
+                    <attribute name="attrs">{  'readonly': [  ('is_ldap','=',True)]}</attribute>
+                </field>
+                
+            </field>
+        </record>
+        
+    </data>
+</openerp>

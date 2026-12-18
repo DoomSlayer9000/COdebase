@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="action_df_payroll_report_deduction_view" model="ir.ui.view">
+            <field name="name">df.payroll.report.deduction.wizard.form</field>
+            <field name="model">df.payroll.report.deduction.wizard</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form>
+                	<group colspan="3">
+                		<field name="payslip_run_id" widget="selection" domain="[('state','in',['close',])]"/>
+                		<field name="deduction_id" widget="selection"/>
+                	</group>
+                    <separator string="Are you sure you want to print the report?"
+                        colspan="4" />
+                    <button special="cancel" string="Cancel" icon="gtk-cancel" />
+                    <button name="print_report_ded" string="Yes" type="object"
+                        icon="terp-gtk-go-back-rtl" />
+                </form>
+            </field>
+        </record>
+        <record id="action_view_df_payroll_report_deduction"
+			model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.payroll.report.deduction.wizard</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="target">new</field>
+		</record>
+		<menuitem id="menu_wzd_deductions" parent="df_payroll_config.desoft_payroll_report" 
+		name="List of applied and not applied deductions" sequence="0" action="action_view_df_payroll_report_deduction"/>
+    </data>
+</openerp>

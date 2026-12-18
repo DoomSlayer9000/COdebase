@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data noupdate="1">
+    	<function model="df.hr.subsidy.installer" name="_create_functions_for_subsidy" /> 
+     
+        <!--  
+        =================================
+        Types License 
+        =================================
+        -->
+        
+        <record id="Prenatal" model="df.hr.classifier.subsidy.type.license">
+            <field name="code">pr</field>
+            <field name="name">Prenatal</field>
+        </record>
+        
+        <record id="Postnatal" model="df.hr.classifier.subsidy.type.license">
+            <field name="code">po</field>
+            <field name="name">Postnatal</field>
+        </record>
+
+        <record id="Resolution" model="df.hr.classifier.subsidy.type.license">
+            <field name="code">rm</field>
+            <field name="name">Resolution of maternity</field>
+        </record>
+        
+        <record id="LicSinSueldo" model="df.hr.classifier.subsidy.type.license">
+            <field name="code">ss</field>
+            <field name="name">Licencia sin sueldo</field>
+        </record>        
+    </data>
+</openerp>

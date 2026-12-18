@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	    
+	    <!--Deleting unnecessary menus -->
+        <delete model="ir.ui.menu" search="[('name','=','Categories structure'),('parent_id','=','Employees')]" />
+        <delete model="ir.ui.menu" search="[('name','=','Categories of Employee'),('parent_id','=','Employees')]" />
+        <delete model="ir.ui.menu" search="[('name','=','Job Positions'),('parent_id','=','Employees')]" />
+        <delete model="ir.ui.menu" search="[('name','=','Departments'),('parent_id','=','Human Resources')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Employees'),('parent_id','=','Human Resources')]"/>
+		<delete model="ir.ui.view_sc" search="[('name','=','Products'),('resource','=','ir.ui.menu')]"/>
+		<delete model="ir.ui.view_sc" search="[('name','=','Customers'),('resource','=','ir.ui.menu')]"/>
+		<delete model="ir.ui.view_sc" search="[('name','=','Employees'),('resource','=','ir.ui.menu')]"/>
+		   
+        <menuitem id="hr.menu_hr_root" icon="terp-hr" name="Human Resources" sequence="35"
+            groups="base.group_hr_manager,base.group_hr_user,base.group_user,group_hr_my_user"/>
+        
+        <!-- Change menu sequence order -->            		
+        <menuitem id="hr.menu_hr_main" parent="hr.menu_hr_root" name="Personal" sequence="20"
+        	groups="base.group_hr_manager,base.group_hr_user,base.group_user,group_hr_my_user"/>
+		<menuitem id="hr.menu_hr_reporting" name="Reporting" parent="hr.menu_hr_root" sequence="130" />
+		<menuitem id="hr.menu_hr_configuration" name="Configuration" parent="hr.menu_hr_root" groups="base.group_hr_manager" sequence="150"/>
+		
+	    <!-- Setting company's organization menu -->
+		<menuitem name="Company" id="df_hr_base_top_menu" parent="hr.menu_hr_configuration" sequence="0" groups="base.group_hr_manager,base.group_hr_user"/>
+		<menuitem name="Employees" id="df_hr_base_employee_item_menu" action="df_hr_base_employee_action"  sequence="1" parent="hr.menu_hr_main" groups="base.group_hr_manager,base.group_hr_user,base.group_user,group_hr_my_user"/>
+		
+	    <!-- Setting departments menu -->
+		<menuitem name="Departments" id="menu_left_df_department_list" sequence="2" parent="base.menu_administration" />
+		<menuitem name="Departments" id="menu_left_df_department" sequence="1" parent="menu_left_df_department_list" action="normal_action_df_department_list"/>
+	   
+	</data>
+</openerp>

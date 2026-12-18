@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+
+		<!-- ==================== Driving License ==================== -->
+		<record id="df_hr_driving_license_view_form" model="ir.ui.view">
+			<field name="name">df.hr.driving.license.view.form</field>
+			<field name="model">df.hr.driving.license</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Driving License">
+					<field name="license_number" options='{"regex":"^[a-zA-Z0-9]+$","invalidMsg":"Wrong license number."}'/>
+					<newline/>
+					<field name="expedite_date" colspan="2"/>
+					<field name="expire_date" colspan="2"/>
+					<newline />
+					<separator colspan="4" string="License Types"/>
+					<newline/>
+					<field name="type_ids" nolabel="1" colspan="4"/>					
+				</form>
+			</field>
+		</record>
+
+		<record id="df_hr_driving_license_view_tree" model="ir.ui.view">
+			<field name="name">df.hr.driving.license.view.tree</field>
+			<field name="model">df.hr.driving.license</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Driving Licenses">
+				    <field name="employee_id"/>
+					<field name="license_number"/>
+					<field name="expedite_date"/>
+					<field name="expire_date"/>
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_driving_license_view_search" model="ir.ui.view">
+			<field name="name">df.hr.driving.license.view.search</field>
+			<field name="model">df.hr.driving.license</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Driving Licenses">				    
+					<field name="employee_id" />
+					<field name="license_number" />
+					<field name="expedite_date"/>
+					<field name="expire_date"/>					 
+				</search>
+			</field>
+		</record>
+		
+		<!-- ==================== Driving License Type==================== -->
+		<record id="df_hr_driving_license_type_view_form" model="ir.ui.view">
+			<field name="name">df.hr.driving.license.type.view.form</field>
+			<field name="model">df.hr.driving.license.type</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Driving License Type">
+				    <field name="type_id"/>
+					<field name="expedite_date"/>
+				</form>
+			</field>
+		</record>
+
+		<record id="df_hr_driving_license_type_view_tree" model="ir.ui.view">
+			<field name="name">df.hr.driving.license.type.view.tree</field>
+			<field name="model">df.hr.driving.license.type</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree editable="bottom" string="Driving License Types">
+				    <field name="type_id"/>
+					<field name="expedite_date" options='{"lessThan": "0", "le": "1"}'/>
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_driving_license_type_view_tree_select" model="ir.ui.view">
+			<field name="name">df.hr.driving.license.type.view.tree.select</field>
+			<field name="model">df.hr.driving.license.type</field>
+			<field name="type">tree</field>
+			<field name="priority">-1</field>
+			<field name="arch" type="xml">
+				<tree string="Driving License Types">
+				    <field name="type_id"/>
+					<field name="expedite_date"/>
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_driving_license_type_view_search" model="ir.ui.view">
+			<field name="name">df.hr.driving.license.type.view.search</field>
+			<field name="model">df.hr.driving.license.type</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Driving License Types">				    
+					<field name="type_id"/>
+					<field name="expedite_date"/>				 
+				</search>
+			</field>
+		</record>
+    	
+    </data>
+</openerp>

@@ -1,0 +1,22 @@
+<templates>
+<t t-name="import_data">
+<form name="import_data" id="import_data" action="" method="post" enctype="multipart/form-data"
+        class="oe-import oe-import-no-result">
+    <input type="hidden" name="session_id" t-att-value="widget.session.session_id"/>
+    <p id="result">Select a .CSV file to import. If you need a sample of file to import, you should export a backup first.
+    </p>
+    <p>
+        <label for="csvfile">CSV File:</label>
+        <input type="file" id="csvfile" size="50" name="csvfile" class="oe-import oe-import-file"/>
+    </p>
+    <!-- <div type="hidde"><h4 class="separator horizontal">Select a  folder to import the .CSV file.</h4>
+        <label for="import_compat">Folder to import:</label>
+        <select id="import_compat" name="import_compat">
+            <option value="yes">Folder 1</option>
+            <option value="">Folder 2</option>
+        </select>
+    </div>
+     -->
+   </form>
+</t>
+</templates>

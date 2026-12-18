@@ -1,0 +1,1866 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+    <data>
+        <record id="estado_situacion" model="account.financial.report">
+            <field name="name">Estado Situación</field>
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="activo_df" model="account.financial.report">
+            <field name="name">ACTIVO</field>
+            <field name="parent_id" ref="estado_situacion"/>
+            <field name="sequence" eval="1" />
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="1" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="activo_circulante" model="account.financial.report">
+            <field name="name">Activos Circulantes</field>
+            <field name="parent_id" ref="activo_df"/>
+            <field name="sequence" eval="1" />
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="2" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="efectivo_caja" model="account.financial.report">
+            <field name="name">Efectivo en Caja</field>
+            <field name="parent_id" ref="activo_circulante"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="1" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1'),ref('PPC-UPTE-S_2'),ref('PPC-UPTE-S_3'),ref('PPC-UPTE-S_4'),ref('PPC-UPTE-S_5'),ref('PPC-UPTE-S_6'),ref('PPC-UPTE-S_7'),ref('PPC-UPTE-S_8')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+                      
+        <record id="efectivo_banco_y_otras_instituciones" model="account.financial.report">
+            <field name="name">Efectivo en Banco y Otras Instituciones</field>
+            <field name="parent_id" ref="activo_circulante"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="2" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_9'),ref('PPC-UPTE-S_10'),ref('PPC-UPTE-S_11'),ref('PPC-UPTE-S_12'),ref('PPC-UPTE-S_13'),ref('PPC-UPTE-S_14'),ref('PPC-UPTE-S_15'),ref('PPC-UPTE-S_16'),ref('PPC-UPTE-S_17'),ref('PPC-UPTE-S_18'),ref('PPC-UPTE-S_19')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="inversiones_corto_plazo_temporales" model="account.financial.report">
+            <field name="name">Inversiones a Corto Plazo o Temporales</field>
+            <field name="parent_id" ref="activo_circulante"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="3" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_20'),ref('PPC-UPTE-S_21'),ref('PPC-UPTE-S_22'),ref('PPC-UPTE-S_23'),ref('PPC-UPTE-S_24'),ref('PPC-UPTE-S_25'),ref('PPC-UPTE-S_26'),ref('PPC-UPTE-S_27'),ref('PPC-UPTE-S_28'),ref('PPC-UPTE-S_29')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="efectos_por_cobrar_corto_plazo" model="account.financial.report">
+            <field name="name">Efectos por Cobrar a Corto Plazo</field>
+            <field name="parent_id" ref="activo_circulante"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="4" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_30'),ref('PPC-UPTE-S_38'),ref('PPC-UPTE-S_46'),ref('PPC-UPTE-S_54')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="efectos_por_cobrar_descontados" model="account.financial.report">
+            <field name="name">Efectos por Cobrar Descontados</field>
+            <field name="parent_id" ref="activo_circulante"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="5" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_828'),ref('PPC-UPTE-S_829'),ref('PPC-UPTE-S_830'),ref('PPC-UPTE-S_831')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="cuenta_en_participacion" model="account.financial.report">
+            <field name="name">Cuenta en Participación</field>
+            <field name="parent_id" ref="activo_circulante"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="6" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_62')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="cuenta_por_cobrar_corto_plazo" model="account.financial.report">
+            <field name="name">Cuenta por Cobrar Corto Plazo</field>
+            <field name="parent_id" ref="activo_circulante"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="7" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_63'),ref('PPC-UPTE-S_71'),ref('PPC-UPTE-S_79'),ref('PPC-UPTE-S_87'),ref('PPC-UPTE-S_95')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="provision_cuentas_incobrables" model="account.financial.report">
+            <field name="name">Provisión para Cuentas Incobrables</field>
+            <field name="parent_id" ref="activo_circulante"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="8" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_832')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="pagos_cuenta_terceros" model="account.financial.report">
+            <field name="name">Pagos por Cuentas de Terceros</field>
+            <field name="parent_id" ref="activo_circulante"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="9" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_103')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="participacion_reaseguradores_sp" model="account.financial.report">
+            <field name="name">Participación de Reaseguradores por Siniestros Pendientes</field>
+            <field name="parent_id" ref="activo_circulante"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="10" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_104')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="cresditos_otras_operaciones_cccp" model="account.financial.report">
+            <field name="name">Préstamos y Otras Operaciones Crediticias a Cobrar a Corto Plazo</field>
+            <field name="parent_id" ref="activo_circulante"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="11" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_105')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="suscriptores_de_bonos" model="account.financial.report">
+            <field name="name">Suscriptores de Bonos</field>
+            <field name="parent_id" ref="activo_circulante"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="12" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_106')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="pagos_anticipados_a_suministradores" model="account.financial.report">
+            <field name="name">Pagos Anticipados a Suministradores</field>
+            <field name="parent_id" ref="activo_circulante"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="13" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_107'),ref('PPC-UPTE-S_115'),ref('PPC-UPTE-S_123'),ref('PPC-UPTE-S_131')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="pagos_anticipados_proceso_inversionista" model="account.financial.report">
+            <field name="name">Pagos Anticipados del Proceso Inversionista</field>
+            <field name="parent_id" ref="activo_circulante"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="14" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_139'),ref('PPC-UPTE-S_147'),ref('PPC-UPTE-S_155'),ref('PPC-UPTE-S_163')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="adeudos_con_cobros_diferidos" model="account.financial.report">
+            <field name="name">Adeudos con Cobros Diferidos</field>
+            <field name="parent_id" ref="activo_circulante"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="15" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_EXT_154')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="inmuebles_para_comercializar" model="account.financial.report">
+            <field name="name">Inmuebles para Comercializar</field>
+            <field name="parent_id" ref="activo_circulante"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="16" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_171')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="derecho_superficie_para_comercializar" model="account.financial.report">
+            <field name="name">Derecho de Superficie para Comercializar</field>
+            <field name="parent_id" ref="activo_circulante"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="17" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_172')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        
+        <record id="terrenos_para_comercializar" model="account.financial.report">
+            <field name="name">Terrenos Para Comercializar</field>
+            <field name="parent_id" ref="activo_circulante"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="18" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_173')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="anticipos_a_justificar" model="account.financial.report">
+            <field name="name">Anticipos a Justificar</field>
+            <field name="parent_id" ref="activo_circulante"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="19" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_174'),ref('PPC-UPTE-S_175'),ref('PPC-UPTE-S_176')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="adeudos_presupuesto_estado" model="account.financial.report">
+            <field name="name">Adeudos del Presupuesto del Estado</field>
+            <field name="parent_id" ref="activo_circulante"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="20" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_177'),ref('PPC-UPTE-S_199'),ref('PPC-UPTE-S_221')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="adeudos_del_organo_u_organismo" model="account.financial.report">
+            <field name="name">Adeudos del Órgano y Organismo</field>
+            <field name="parent_id" ref="activo_circulante"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="21" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_243'),ref('PPC-UPTE-S_244'),ref('PPC-UPTE-S_245'),ref('PPC-UPTE-S_246')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="adeudos_con_fondo_presupuestario" model="account.financial.report">
+            <field name="name">Adeudos con el Fondo Presupuestario</field>
+            <field name="parent_id" ref="activo_circulante"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="22" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_247')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="reparaciones_generales_proceso" model="account.financial.report">
+            <field name="name">Reparaciones Generales en Proceso</field>
+            <field name="parent_id" ref="activo_circulante"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="23" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_248')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="ingresos_acumulados_por_cobrar" model="account.financial.report">
+            <field name="name">Ingresos Acumulados por Cobrar</field>
+            <field name="parent_id" ref="activo_circulante"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="24" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_249'),ref('PPC-UPTE-S_250'),ref('PPC-UPTE-S_251'),ref('PPC-UPTE-S_252'),ref('PPC-UPTE-S_253'),ref('PPC-UPTE-S_254'),ref('PPC-UPTE-S_255'),ref('PPC-UPTE-S_256')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="dividendos_y_participaciones_por_cobrar" model="account.financial.report">
+            <field name="name">Dividendos y Participaciones por Cobrar</field>
+            <field name="parent_id" ref="activo_circulante"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="25" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_257')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="ingresos_acumulados_por_cobrar_ra" model="account.financial.report">
+            <field name="name">Ingresos Acumulados por Cobrar – Reaseguros Aceptados</field>
+            <field name="parent_id" ref="activo_circulante"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="26" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_258')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="total_inventario" model="account.financial.report">
+            <field name="name">Total de Inventarios</field>
+            <field name="parent_id" ref="activo_df"/>
+            <field name="sequence" eval="2" />
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="2" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="materias_primas_y_materiales" model="account.financial.report">
+            <field name="name">Materias Primas y Materiales</field>
+            <field name="parent_id" ref="total_inventario"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="1" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_259')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="combustibles_y_lubricantes" model="account.financial.report">
+            <field name="name">Combustibles y Lubricantes</field>
+            <field name="parent_id" ref="total_inventario"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="2" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_260')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="partes_piezas_repuesto" model="account.financial.report">
+            <field name="name">Partes y Piezas de Repuesto</field>
+            <field name="parent_id" ref="total_inventario"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="3" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_261')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="envases_y_embalajes" model="account.financial.report">
+            <field name="name">Envases y Embalajes</field>
+            <field name="parent_id" ref="total_inventario"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="4" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_262')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utiles_herramientas_otros" model="account.financial.report">
+            <field name="name">Útiles, Herramientas y Otros</field>
+            <field name="parent_id" ref="total_inventario"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="5" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_263')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="desgaste_utiles_herramientas" model="account.financial.report">
+            <field name="name">Desgaste de Útiles y Herramientas</field>
+            <field name="parent_id" ref="total_inventario"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="6" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_836')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="produccion_terminada" model="account.financial.report">
+            <field name="name">Producción Terminada</field>
+            <field name="parent_id" ref="total_inventario"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="7" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_264')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="mercancia_para_venta" model="account.financial.report">
+            <field name="name">Mercancías para la Venta</field>
+            <field name="parent_id" ref="total_inventario"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="8" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_265')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="descuento_comercial_e_impuesto" model="account.financial.report">
+            <field name="name">Descuento Comercial e Impuesto</field>
+            <field name="parent_id" ref="total_inventario"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="9" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_833'),ref('PPC-UPTE-S_834'),ref('PPC-UPTE-S_835')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="medicamentos" model="account.financial.report">
+            <field name="name">Medicamentos</field>
+            <field name="parent_id" ref="total_inventario"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="10" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_266')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="base_material_estudio" model="account.financial.report">
+            <field name="name">Base Material de Estudio</field>
+            <field name="parent_id" ref="total_inventario"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="11" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_267')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="vestuario_y_lenceria" model="account.financial.report">
+            <field name="name">Vestuario y Lencería</field>
+            <field name="parent_id" ref="total_inventario"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="12" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_268')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="alimentos" model="account.financial.report">
+            <field name="name">Alimentos</field>
+            <field name="parent_id" ref="total_inventario"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="13" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_269')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="inventarios_mercancia_importacion" model="account.financial.report">
+            <field name="name">Inventarios de Mercancías de Importación</field>
+            <field name="parent_id" ref="total_inventario"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="14" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_270')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="inventarios_mercancia_exportacion" model="account.financial.report">
+            <field name="name">Inventarios de Mercancías de Exportación</field>
+            <field name="parent_id" ref="total_inventario"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="15" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_271')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="produccion_auxiliar_terminada" model="account.financial.report">
+            <field name="name">Producción Auxiliar Terminada</field>
+            <field name="parent_id" ref="total_inventario"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="16" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_272')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="otros_inventarios" model="account.financial.report">
+            <field name="name">Otros Inventarios</field>
+            <field name="parent_id" ref="total_inventario"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="17" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_273'),ref('PPC-UPTE-S_274'),ref('PPC-UPTE-S_275')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="inventarios_ociosos" model="account.financial.report">
+            <field name="name">Inventarios Ociosos</field>
+            <field name="parent_id" ref="total_inventario"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="18" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_276')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="inventarios_lento_movimiento" model="account.financial.report">
+            <field name="name">Inventarios de Lento Movimiento</field>
+            <field name="parent_id" ref="total_inventario"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="19" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_277')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="produccion_en_proceso" model="account.financial.report">
+            <field name="name">Producción en Proceso</field>
+            <field name="parent_id" ref="total_inventario"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="20" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1642'),ref('PPC-UPTE-S_1643'),ref('PPC-UPTE-S_1644'),ref('PPC-UPTE-S_1645'),ref('PPC-UPTE-S_1646'),ref('PPC-UPTE-S_1647'),ref('PPC-UPTE-S_1648'),ref('PPC-UPTE-S_1649'),ref('PPC-UPTE-S_1650'),ref('PPC-UPTE-S_1651'),ref('PPC-UPTE-S_1652'),ref('PPC-UPTE-S_1653'),ref('PPC-UPTE-S_1654'),ref('PPC-UPTE-S_1655'),ref('PPC-UPTE-S_1656'),ref('PPC-UPTE-S_1657'),ref('PPC-UPTE-S_1658'),ref('PPC-UPTE-S_1659'),ref('PPC-UPTE-S_1660'),ref('PPC-UPTE-S_1661'),ref('PPC-UPTE-S_1662'),ref('PPC-UPTE-S_1663'),ref('PPC-UPTE-S_1664'),ref('PPC-UPTE-S_1665'),ref('PPC-UPTE-S_1666'),ref('PPC-UPTE-S_1667'),ref('PPC-UPTE-S_1668'),ref('PPC-UPTE-S_1669'),ref('PPC-UPTE-S_1670'),ref('PPC-UPTE-S_1671'),ref('PPC-UPTE-S_1672')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="creditos_documentarios" model="account.financial.report">
+            <field name="name">Créditos Documentarios</field>
+            <field name="parent_id" ref="total_inventario"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="21" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_278')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="activos_largo_plazo" model="account.financial.report">
+            <field name="name">Activos a Largo Plazo</field>
+            <field name="parent_id" ref="activo_df"/>
+            <field name="sequence" eval="3" />
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="2" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="efectos_por_cobrar_largo_plazo" model="account.financial.report">
+            <field name="name">Efectos por Cobrar a Largo Plazo</field>
+            <field name="parent_id" ref="activos_largo_plazo"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="1" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_279'),ref('PPC-UPTE-S_287'),ref('PPC-UPTE-S_295')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="cuentas_por_cobrar_largo_plazo" model="account.financial.report">
+            <field name="name">Cuentas por Cobrar a Largo Plazo</field>
+            <field name="parent_id" ref="activos_largo_plazo"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="2" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_303'),ref('PPC-UPTE-S_311'),ref('PPC-UPTE-S_319')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="prestamos_concedidos_a_cobrar_largo_plazo" model="account.financial.report">
+            <field name="name">Préstamos Concedidos a Cobrar a Largo Plazo</field>
+            <field name="parent_id" ref="activos_largo_plazo"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="3" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_327'),ref('PPC-UPTE-S_333'),ref('PPC-UPTE-S_339'),ref('PPC-UPTE-S_345')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="inversiones_largo_plazo_o_permanentes" model="account.financial.report">
+            <field name="name">Inversiones a Largo Plazo o Permanentes</field>
+            <field name="parent_id" ref="activos_largo_plazo"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="4" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_351'),ref('PPC-UPTE-S_352'),ref('PPC-UPTE-S_353'),ref('PPC-UPTE-S_354'),ref('PPC-UPTE-S_355'),ref('PPC-UPTE-S_356'),ref('PPC-UPTE-S_357'),ref('PPC-UPTE-S_358'),ref('PPC-UPTE-S_359'),ref('PPC-UPTE-S_360')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="inmuebles_para_comercializar_largo_plazo" model="account.financial.report">
+            <field name="name">Inmuebles para Comercializar a Largo Plazo</field>
+            <field name="parent_id" ref="activos_largo_plazo"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="5" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_361')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="derecho_superficie_para_comercializar_largo_plazo" model="account.financial.report">
+            <field name="name">Derecho de Superficie para Comercializar a Largo Plazo</field>
+            <field name="parent_id" ref="activos_largo_plazo"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="6" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_362')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="terrenos_para_comercializar_largo_plazo" model="account.financial.report">
+            <field name="name">Terrenos para Comercializar a Largo Plazo</field>
+            <field name="parent_id" ref="activos_largo_plazo"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="7" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_363')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="activos_fijos" model="account.financial.report">
+            <field name="name">Activos Fijos</field>
+            <field name="parent_id" ref="activo_df"/>
+            <field name="sequence" eval="4" />
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="2" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="activos_fijos_tangibles" model="account.financial.report">
+            <field name="name">Activos Fijos Tangibles</field>
+            <field name="parent_id" ref="activos_fijos"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="1" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_364'),ref('PPC-UPTE-S_365'),ref('PPC-UPTE-S_366'),ref('PPC-UPTE-S_367'),ref('PPC-UPTE-S_368'),ref('PPC-UPTE-S_369'),ref('PPC-UPTE-S_370'),ref('PPC-UPTE-S_371'),ref('PPC-UPTE-S_372'),ref('PPC-UPTE-S_373'),ref('PPC-UPTE-S_374'),ref('PPC-UPTE-S_375')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="depreciacion_activos_fijos_tangibles" model="account.financial.report">
+            <field name="name">Depreciación de Activos Fijos Tangibles</field>
+            <field name="parent_id" ref="activos_fijos"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="2" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_838'),ref('PPC-UPTE-S_839'),ref('PPC-UPTE-S_840'),ref('PPC-UPTE-S_841'),ref('PPC-UPTE-S_842'),ref('PPC-UPTE-S_843'),ref('PPC-UPTE-S_844'),ref('PPC-UPTE-S_845'),ref('PPC-UPTE-S_846'),ref('PPC-UPTE-S_847'),ref('PPC-UPTE-S_848'),ref('PPC-UPTE-S_849'),ref('PPC-UPTE-S_850'),ref('PPC-UPTE-S_851'),ref('PPC-UPTE-S_852')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="fondos_bibliotecarios" model="account.financial.report">
+            <field name="name">Fondos Bibliotecarios</field>
+            <field name="parent_id" ref="activos_fijos"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="3" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_376')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="monumentos_y_obras_de_arte" model="account.financial.report">
+            <field name="name">Monumentos y Obras de Arte</field>
+            <field name="parent_id" ref="activos_fijos"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="4" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_377')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="activos_fijos_intangibles" model="account.financial.report">
+            <field name="name">Activos Fijos Intangibles</field>
+            <field name="parent_id" ref="activos_fijos"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="5" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_378'),ref('PPC-UPTE-S_379'),ref('PPC-UPTE-S_380'),ref('PPC-UPTE-S_381'),ref('PPC-UPTE-S_382'),ref('PPC-UPTE-S_383'),ref('PPC-UPTE-S_384'),ref('PPC-UPTE-S_385'),ref('PPC-UPTE-S_386'),ref('PPC-UPTE-S_387')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="amortizacion_activos_fijos_intangibles" model="account.financial.report">
+            <field name="name">Amortización de Activos Fijos Intangibles</field>
+            <field name="parent_id" ref="activos_fijos"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="6" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_853'),ref('PPC-UPTE-S_854'),ref('PPC-UPTE-S_855'),ref('PPC-UPTE-S_856'),ref('PPC-UPTE-S_857'),ref('PPC-UPTE-S_858'),ref('PPC-UPTE-S_859'),ref('PPC-UPTE-S_860'),ref('PPC-UPTE-S_861'),ref('PPC-UPTE-S_862')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="inversiones_en_proceso" model="account.financial.report">
+            <field name="name">Inversiones en Proceso</field>
+            <field name="parent_id" ref="activos_fijos"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="7" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_388'),ref('PPC-UPTE-S_403'),ref('PPC-UPTE-S_418'),ref('PPC-UPTE-S_433'),ref('PPC-UPTE-S_448'),ref('PPC-UPTE-S_463'),ref('PPC-UPTE-S_478'),ref('PPC-UPTE-S_493'),ref('PPC-UPTE-S_508'),ref('PPC-UPTE-S_523'),ref('PPC-UPTE-S_538'),ref('PPC-UPTE-S_553'),ref('PPC-UPTE-S_568'),ref('PPC-UPTE-S_583'),ref('PPC-UPTE-S_598')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="equipos_por_instalar_y_materiales_pi" model="account.financial.report">
+            <field name="name">Equipos por Instalar y Materiales para el Proceso Inversionista</field>
+            <field name="parent_id" ref="activos_fijos"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="8" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_613'),ref('PPC-UPTE-S_614'),ref('PPC-UPTE-S_615'),ref('PPC-UPTE-S_616'),ref('PPC-UPTE-S_617'),ref('PPC-UPTE-S_618'),ref('PPC-UPTE-S_619'),ref('PPC-UPTE-S_620'),ref('PPC-UPTE-S_621'),ref('PPC-UPTE-S_622')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="activos_diferidos" model="account.financial.report">
+            <field name="name">Activos Diferidos</field>
+            <field name="parent_id" ref="activo_df"/>
+            <field name="sequence" eval="5" />
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="2" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="gastos_diferidos_corto_plazo" model="account.financial.report">
+            <field name="name">Gastos Diferidos a Corto Plazo</field>
+            <field name="parent_id" ref="activos_diferidos"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="1" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_631'),ref('PPC-UPTE-S_632'),ref('PPC-UPTE-S_633'),ref('PPC-UPTE-S_634'),ref('PPC-UPTE-S_635'),ref('PPC-UPTE-S_636'),ref('PPC-UPTE-S_637'),ref('PPC-UPTE-S_638'),ref('PPC-UPTE-S_639'),ref('PPC-UPTE-S_640')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="gastos_diferidos_largo_plazo" model="account.financial.report">
+            <field name="name">Gastos Diferidos a Largo Plazo</field>
+            <field name="parent_id" ref="activos_diferidos"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="2" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_642'),ref('PPC-UPTE-S_643'),ref('PPC-UPTE-S_644'),ref('PPC-UPTE-S_645'),ref('PPC-UPTE-S_646'),ref('PPC-UPTE-S_647'),ref('PPC-UPTE-S_648'),ref('PPC-UPTE-S_649'),ref('PPC-UPTE-S_650'),ref('PPC-UPTE-S_651')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="otros_activos" model="account.financial.report">
+            <field name="name">Otros Activos</field>
+            <field name="parent_id" ref="activo_df"/>
+            <field name="sequence" eval="6" />
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="2" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="perididas_en_investigacion" model="account.financial.report">
+            <field name="name">Perdidas en Investigación</field>
+            <field name="parent_id" ref="otros_activos"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="1" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_651'),ref('PPC-UPTE-S_658')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+       
+        <record id="faltantes_bienes_en_investigacion" model="account.financial.report">
+            <field name="name">Faltantes de Bienes en Investigación</field>
+            <field name="parent_id" ref="otros_activos"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="2" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_665'),ref('PPC-UPTE-S_672')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="cuentas_por_cobrar_diversas_oc" model="account.financial.report">
+            <field name="name">Cuentas por Cobrar Diversas - Operaciones Corrientes</field>
+            <field name="parent_id" ref="otros_activos"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="3" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_679'),ref('PPC-UPTE-S_680'),ref('PPC-UPTE-S_689'),ref('PPC-UPTE-S_698'),ref('PPC-UPTE-S_707'),ref('PPC-UPTE-S_716'),ref('PPC-UPTE-S_725'),ref('PPC-UPTE-S_734'),ref('PPC-UPTE-S_743')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="cuentas_por_cobrar_diversas_pi" model="account.financial.report">
+            <field name="name">Cuentas por Cobrar Diversas del Proceso Inversionista</field>
+            <field name="parent_id" ref="otros_activos"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="4" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_760'),ref('PPC-UPTE-S_768'),ref('PPC-UPTE-S_776')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="efectos_por_cobrar_en_litigio" model="account.financial.report">
+            <field name="name">Efectos por Cobrar en Litigio</field>
+            <field name="parent_id" ref="otros_activos"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="5" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_784')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="cuentas_por_cobrar_en_litigio" model="account.financial.report">
+            <field name="name">Cuentas por Cobrar en Litigio</field>
+            <field name="parent_id" ref="otros_activos"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="6" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_792')])]"/>
+            <field name="editable" eval="False" />
+        </record> 
+        
+        <record id="efectos_por_cobrar_protestados" model="account.financial.report">
+            <field name="name">Efectos por Cobrar Protestados</field>
+            <field name="parent_id" ref="otros_activos"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="7" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_800')])]"/>
+            <field name="editable" eval="False" />
+        </record> 
+        
+        <record id="cuentas_por_cobrar_proceso_judicial" model="account.financial.report">
+            <field name="name">Cuentas por Cobrar en Proceso Judicial</field>
+            <field name="parent_id" ref="otros_activos"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="8" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_808')])]"/>
+            <field name="editable" eval="False" />
+        </record> 
+        
+        <record id="depositos_y_fianzas" model="account.financial.report">
+            <field name="name">Depósitos y Fianzas</field>
+            <field name="parent_id" ref="otros_activos"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="9" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_820'),ref('PPC-UPTE-S_821')])]"/>
+            <field name="editable" eval="False" />
+        </record> 
+        
+        <record id="fondo_de_amortizacion_de_bonos_ev" model="account.financial.report">
+            <field name="name">Fondo de Amortización de Bonos – Efectivo y Valores</field>
+            <field name="parent_id" ref="otros_activos"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="10" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_827')])]"/>
+            <field name="editable" eval="False" />
+        </record> 
+        
+        <record id="otras_provisiones_reguladoras_activos" model="account.financial.report">
+            <field name="name">Otras Provisiones Reguladoras de Activos</field>
+            <field name="parent_id" ref="otros_activos"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="11" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_837')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="total_activo" model="account.financial.report">
+            <field name="name">TOTAL DEL ACTIVO</field>
+            <field name="parent_id" ref="estado_situacion"/>
+            <field name="sequence" eval="2" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="1" />
+            <field name="change_sign" eval="False" />
+            <field name="account_report_id" ref="activo_df"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="pasivo_df" model="account.financial.report">
+            <field name="name">PASIVO</field>
+            <field name="parent_id" ref="estado_situacion"/>
+            <field name="sequence" eval="3" />
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="1" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="pasivos_circulantes" model="account.financial.report">
+            <field name="name">Pasivos Circulantes</field>
+            <field name="parent_id" ref="pasivo_df"/>
+            <field name="sequence" eval="1" />
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="2" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="sobregiro_bancario" model="account.financial.report">
+            <field name="name">Sobregiro Bancario</field>
+            <field name="parent_id" ref="pasivos_circulantes"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="1" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_863')])]"/>
+            <field name="editable" eval="False" />
+        </record> 
+        
+        <record id="efectos_por_pagar_corto_plazo" model="account.financial.report">
+            <field name="name">Efectos por Pagar a Corto Plazo</field>
+            <field name="parent_id" ref="pasivos_circulantes"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="2" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_864'),ref('PPC-UPTE-S_872'),ref('PPC-UPTE-S_880')])]"/>
+            <field name="editable" eval="False" />
+        </record> 
+        
+        <record id="cuentas_por_pagar_corto_plazo" model="account.financial.report">
+            <field name="name">Cuentas por Pagar a Corto Plazo</field>
+            <field name="parent_id" ref="pasivos_circulantes"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="3" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_896'),ref('PPC-UPTE-S_904'),ref('PPC-UPTE-S_912'),ref('PPC-UPTE-S_920'),ref('PPC-UPTE-S_928'),ref('PPC-UPTE-S_936'),ref('PPC-UPTE-S_944'),ref('PPC-UPTE-S_952'),ref('PPC-UPTE-S_960'),ref('PPC-UPTE-S_968'),ref('PPC-UPTE-S_976')])]"/>
+            <field name="editable" eval="False" />
+        </record> 
+        
+        <record id="cobros_por_cuentas_de_terceros" model="account.financial.report">
+            <field name="name">Cobros por Cuenta de Terceros</field>
+            <field name="parent_id" ref="pasivos_circulantes"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="4" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_984')])]"/>
+            <field name="editable" eval="False" />
+        </record> 
+        
+        <record id="dividendos_y_participaciones_por_pagar" model="account.financial.report">
+            <field name="name">Dividendos y Participaciones por Pagar</field>
+            <field name="parent_id" ref="pasivos_circulantes"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="5" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_985')])]"/>
+            <field name="editable" eval="False" />
+        </record> 
+        
+        <record id="cuentas_en_participacion" model="account.financial.report">
+            <field name="name">Cuentas en Participación</field>
+            <field name="parent_id" ref="pasivos_circulantes"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="6" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_986'),ref('PPC-UPTE-S_987'),ref('PPC-UPTE-S_988')])]"/>
+            <field name="editable" eval="False" />
+        </record> 
+        
+        <record id="cuentas_por_pagar_activos_ft" model="account.financial.report">
+            <field name="name">Cuentas por Pagar - Activos Fijos Tangibles</field>
+            <field name="parent_id" ref="pasivos_circulantes"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="7" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_989'),ref('PPC-UPTE-S_997'),ref('PPC-UPTE-S_1005'),ref('PPC-UPTE-S_1013')])]"/>
+            <field name="editable" eval="False" />
+        </record>  
+        
+        <record id="cuentas_por_pagar_del_pi" model="account.financial.report">
+            <field name="name">Cuentas por Pagar del Proceso Inversionista</field>
+            <field name="parent_id" ref="pasivos_circulantes"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="8" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1021'),ref('PPC-UPTE-S_1029'),ref('PPC-UPTE-S_1037'),ref('PPC-UPTE-S_1045'),ref('PPC-UPTE-S_1053')])]"/>
+            <field name="editable" eval="False" />
+        </record>  
+        
+        <record id="cobros_anticipados" model="account.financial.report">
+            <field name="name">Cobros Anticipados</field>
+            <field name="parent_id" ref="pasivos_circulantes"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="9" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1061'),ref('PPC-UPTE-S_1062'),ref('PPC-UPTE-S_1063'),ref('PPC-UPTE-S_1064'),ref('PPC-UPTE-S_1065')])]"/>
+            <field name="editable" eval="False" />
+        </record>  
+        
+        <record id="depositos_recibidos" model="account.financial.report">
+            <field name="name">Depósitos Recibidos</field>
+            <field name="parent_id" ref="pasivos_circulantes"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="10" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1066'),ref('PPC-UPTE-S_1067'),ref('PPC-UPTE-S_1068'),ref('PPC-UPTE-S_1069'),ref('PPC-UPTE-S_1070')])]"/>
+            <field name="editable" eval="False" />
+        </record>  
+        
+        <record id="obligaciones_con_presupuesto_estado" model="account.financial.report">
+            <field name="name">Obligaciones con el Presupuesto del Estado</field>
+            <field name="parent_id" ref="pasivos_circulantes"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="11" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1071'),ref('PPC-UPTE-S_1089'),ref('PPC-UPTE-S_1107'),ref('PPC-UPTE-S_1125'),ref('PPC-UPTE-S_1143'),ref('PPC-UPTE-S_1161'),ref('PPC-UPTE-S_1179'),ref('PPC-UPTE-S_1197'),ref('PPC-UPTE-S_1215'),ref('PPC-UPTE-S_1233')])]"/>
+            <field name="editable" eval="False" />
+        </record>   
+        
+        <record id="obligaciones_con_el_organo_u_organismo" model="account.financial.report">
+            <field name="name">Obligaciones con el Órgano u Organismo</field>
+            <field name="parent_id" ref="pasivos_circulantes"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="12" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1251'),ref('PPC-UPTE-S_1252'),ref('PPC-UPTE-S_1253'),ref('PPC-UPTE-S_1254')])]"/>
+            <field name="editable" eval="False" />
+        </record>  
+        
+        <record id="obligaciones_con_fondo_presupuestario" model="account.financial.report">
+            <field name="name">Obligaciones con el Fondo Presupuestario</field>
+            <field name="parent_id" ref="pasivos_circulantes"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="13" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1255')])]"/>
+            <field name="editable" eval="False" />
+        </record>  
+        
+        <record id="nominas_por_pagar" model="account.financial.report">
+            <field name="name">Nóminas por Pagar</field>
+            <field name="parent_id" ref="pasivos_circulantes"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="14" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1256'),ref('PPC-UPTE-S_1257'),ref('PPC-UPTE-S_1258'),ref('PPC-UPTE-S_1259'),ref('PPC-UPTE-S_1260')])]"/>
+            <field name="editable" eval="False" />
+        </record> 
+        
+        <record id="retenciones_por_pagar" model="account.financial.report">
+            <field name="name">Retenciones por Pagar</field>
+            <field name="parent_id" ref="pasivos_circulantes"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="15" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1261'),ref('PPC-UPTE-S_1262'),ref('PPC-UPTE-S_1263'),ref('PPC-UPTE-S_1264'),ref('PPC-UPTE-S_1265'),ref('PPC-UPTE-S_1266'),ref('PPC-UPTE-S_1267'),ref('PPC-UPTE-S_1268'),ref('PPC-UPTE-S_1269'),ref('PPC-UPTE-S_1270')])]"/>
+            <field name="editable" eval="False" />
+        </record> 
+        
+        <record id="prestamos_recividos_oocpp" model="account.financial.report">
+            <field name="name">Préstamos Recibidos y Otras Operaciones Crediticias por Pagar</field>
+            <field name="parent_id" ref="pasivos_circulantes"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="16" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1271'),ref('PPC-UPTE-S_1272'),ref('PPC-UPTE-S_1273'),ref('PPC-UPTE-S_1274'),ref('PPC-UPTE-S_1275'),ref('PPC-UPTE-S_1276'),ref('PPC-UPTE-S_1277'),ref('PPC-UPTE-S_1278'),ref('PPC-UPTE-S_1279'),ref('PPC-UPTE-S_1280')])]"/>
+            <field name="editable" eval="False" />
+        </record> 
+        
+        <record id="gastos_acumulados_por_pagar" model="account.financial.report">
+            <field name="name">Gastos Acumulados por Pagar</field>
+            <field name="parent_id" ref="pasivos_circulantes"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="17" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1281'),ref('PPC-UPTE-S_1282'),ref('PPC-UPTE-S_1283'),ref('PPC-UPTE-S_1284'),ref('PPC-UPTE-S_1285'),ref('PPC-UPTE-S_1286'),ref('PPC-UPTE-S_1287'),ref('PPC-UPTE-S_1288'),ref('PPC-UPTE-S_1289'),ref('PPC-UPTE-S_1290')])]"/>
+            <field name="editable" eval="False" />
+        </record> 
+        
+        <record id="provision_para_reparaciones_generales" model="account.financial.report">
+            <field name="name">Provisión para Reparaciones Generales</field>
+            <field name="parent_id" ref="pasivos_circulantes"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="18" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1291')])]"/>
+            <field name="editable" eval="False" />
+        </record> 
+        
+        <record id="provision_para_vacaciones" model="account.financial.report">
+            <field name="name">Provisión para Vacaciones</field>
+            <field name="parent_id" ref="pasivos_circulantes"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="19" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1292')])]"/>
+            <field name="editable" eval="False" />
+        </record> 
+        
+        <record id="provision_para_inversiones" model="account.financial.report">
+            <field name="name">Provisión para Inversiones</field>
+            <field name="parent_id" ref="pasivos_circulantes"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="20" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1293')])]"/>
+            <field name="editable" eval="False" />
+        </record> 
+        
+        <record id="otras_provisiones_generales" model="account.financial.report">
+            <field name="name">Otras Provisiones Operacionales</field>
+            <field name="parent_id" ref="pasivos_circulantes"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="21" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1294'),ref('PPC-UPTE-S_1295'),ref('PPC-UPTE-S_1296'),ref('PPC-UPTE-S_1297'),ref('PPC-UPTE-S_1298'),ref('PPC-UPTE-S_1299')])]"/>
+            <field name="editable" eval="False" />
+        </record> 
+        
+        <record id="provision_pagos_subsidios_ss_cp" model="account.financial.report">
+            <field name="name">Provisión para Pagos de los Subsidios de Seguridad Social a Corto Plazo</field>
+            <field name="parent_id" ref="pasivos_circulantes"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="22" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1300')])]"/>
+            <field name="editable" eval="False" />
+        </record> 
+        
+        <record id="fondo_compensacion_desbalances_financieros" model="account.financial.report">
+            <field name="name">Fondo de Compensación para Desbalances Financieros</field>
+            <field name="parent_id" ref="pasivos_circulantes"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="23" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1301')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="pasivos_largo_plazo" model="account.financial.report">
+            <field name="name">Pasivos a Largo Plazo</field>
+            <field name="parent_id" ref="pasivo_df"/>
+            <field name="sequence" eval="2" />
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="2" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="efectos_por_pagar_lp" model="account.financial.report">
+            <field name="name">Efectos por Pagar a Largo Plazo</field>
+            <field name="parent_id" ref="pasivos_largo_plazo"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="1" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1302'),ref('PPC-UPTE-S_1310'),ref('PPC-UPTE-S_1318'),ref('PPC-UPTE-S_1326'),ref('PPC-UPTE-S_1334')])]"/>
+            <field name="editable" eval="False" />
+        </record> 
+        
+        <record id="cuentas_por_pagar_lp" model="account.financial.report">
+            <field name="name">Cuentas por Pagar a Largo Plazo</field>
+            <field name="parent_id" ref="pasivos_largo_plazo"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="2" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1342'),ref('PPC-UPTE-S_1350'),ref('PPC-UPTE-S_1358'),ref('PPC-UPTE-S_1366'),ref('PPC-UPTE-S_1374')])]"/>
+            <field name="editable" eval="False" />
+        </record> 
+        
+        <record id="prestamos_recibidos_por_pagar_lp" model="account.financial.report">
+            <field name="name">Préstamos Recibidos por Pagar a Largo Plazo</field>
+            <field name="parent_id" ref="pasivos_largo_plazo"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="3" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1382'),ref('PPC-UPTE-S_1390'),ref('PPC-UPTE-S_1398'),ref('PPC-UPTE-S_1406'),ref('PPC-UPTE-S_1414')])]"/>
+            <field name="editable" eval="False" />
+        </record> 
+        
+        <record id="obligaciones_a_lp" model="account.financial.report">
+            <field name="name">Obligaciones a Largo Plazo</field>
+            <field name="parent_id" ref="pasivos_largo_plazo"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="4" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1422'),ref('PPC-UPTE-S_1430'),ref('PPC-UPTE-S_1438'),ref('PPC-UPTE-S_1446'),ref('PPC-UPTE-S_1454'),ref('PPC-UPTE-S_1462'),ref('PPC-UPTE-S_1470'),ref('PPC-UPTE-S_1478')])]"/>
+            <field name="editable" eval="False" />
+        </record> 
+        
+        <record id="otras_provisiones_a_lp" model="account.financial.report">
+            <field name="name">Otras Provisiones a Largo Plazo</field>
+            <field name="parent_id" ref="pasivos_largo_plazo"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="5" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1486'),ref('PPC-UPTE-S_1487'),ref('PPC-UPTE-S_1488'),ref('PPC-UPTE-S_1489'),ref('PPC-UPTE-S_1490'),ref('PPC-UPTE-S_1491'),ref('PPC-UPTE-S_1492')])]"/>
+            <field name="editable" eval="False" />
+        </record> 
+        
+        <record id="bonos_por_pagar" model="account.financial.report">
+            <field name="name">Bonos por Pagar</field>
+            <field name="parent_id" ref="pasivos_largo_plazo"/>
+            <field name="sequence" eval="6" />
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="bonos_por_pagar_uno" model="account.financial.report">
+            <field name="name">Bonos por Pagar</field>
+            <field name="parent_id" ref="bonos_por_pagar"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="1" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1493')])]"/>
+            <field name="show_in_document" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="bonos_por_pagar_dos" model="account.financial.report">
+            <field name="name">Bonos</field>
+            <field name="parent_id" ref="bonos_por_pagar"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="2" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_EXT_144'),ref('PPC-UPTE-S_EXT_363')])]"/>
+            <field name="show_in_document" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="bonos_suscritos" model="account.financial.report">
+            <field name="name">Bonos Suscritos</field>
+            <field name="parent_id" ref="pasivos_largo_plazo"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="7" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1494')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="pasivos_diferidos" model="account.financial.report">
+            <field name="name">Pasivos Diferidos</field>
+            <field name="parent_id" ref="pasivo_df"/>
+            <field name="sequence" eval="3" />
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="2" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="ingresos_diferidos" model="account.financial.report">
+            <field name="name">Ingresos Diferidos</field>
+            <field name="parent_id" ref="pasivos_diferidos"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="1" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1497'),ref('PPC-UPTE-S_1498'),ref('PPC-UPTE-S_1499'),ref('PPC-UPTE-S_1500')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="ingresos_diferidos_por_donaciones_recibidas" model="account.financial.report">
+            <field name="name">Ingresos Diferidos por Donaciones Recibidas</field>
+            <field name="parent_id" ref="pasivos_diferidos"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="2" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1501')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="otros_pasivos" model="account.financial.report">
+            <field name="name">Otros Pasivos</field>
+            <field name="parent_id" ref="pasivo_df"/>
+            <field name="sequence" eval="4" />
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="2" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record> 
+        
+        <record id="sobrantes_en_investigacion" model="account.financial.report">
+            <field name="name">Sobrantes en Investigación</field>
+            <field name="parent_id" ref="otros_pasivos"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="1" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1502'),ref('PPC-UPTE-S_1503'),ref('PPC-UPTE-S_1504'),ref('PPC-UPTE-S_1505'),ref('PPC-UPTE-S_1506'),ref('PPC-UPTE-S_1507'),ref('PPC-UPTE-S_1508'),ref('PPC-UPTE-S_1509'),ref('PPC-UPTE-S_1510'),ref('PPC-UPTE-S_1511')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="cuentas_por_pagar_diversas" model="account.financial.report">
+            <field name="name">Cuentas por Pagar Diversas</field>
+            <field name="parent_id" ref="otros_pasivos"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="2" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1512'),ref('PPC-UPTE-S_1520'),ref('PPC-UPTE-S_1528'),ref('PPC-UPTE-S_1536'),ref('PPC-UPTE-S_1544')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="ingresos_de_periodos_futuros" model="account.financial.report">
+            <field name="name">Ingresos de Períodos Futuros</field>
+            <field name="parent_id" ref="otros_pasivos"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="3" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1552'),ref('PPC-UPTE-S_1553'),ref('PPC-UPTE-S_1554'),ref('PPC-UPTE-S_1555'),ref('PPC-UPTE-S_1556')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="total_pasivo" model="account.financial.report">
+            <field name="name">TOTAL DEL PASIVO</field>
+            <field name="parent_id" ref="estado_situacion"/>
+            <field name="sequence" eval="4" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="1" />
+            <field name="change_sign" eval="False" />
+            <field name="account_report_id" ref="pasivo_df"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="patrimonio_neto" model="account.financial.report">
+            <field name="name">PATRIMONIO NETO</field>
+            <field name="parent_id" ref="estado_situacion"/>
+            <field name="sequence" eval="5" />
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="1" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="inversion_estatal_sector_publico" model="account.financial.report">
+            <field name="name">Inversión Estatal</field>
+            <field name="parent_id" ref="patrimonio_neto"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="1" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1573'),ref('PPC-UPTE-S_1574'),ref('PPC-UPTE-S_1575'),ref('PPC-UPTE-S_1576'),ref('PPC-UPTE-S_1577'),ref('PPC-UPTE-S_1578'),ref('PPC-UPTE-S_1579'),ref('PPC-UPTE-S_1580'),ref('PPC-UPTE-S_1581'),ref('PPC-UPTE-S_1582'),ref('PPC-UPTE-S_1583'),ref('PPC-UPTE-S_1584'),ref('PPC-UPTE-S_1585')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="capital_social_suscrito_y_pagado" model="account.financial.report">
+            <field name="name">Capital Social Suscrito y Pagado</field>
+            <field name="parent_id" ref="patrimonio_neto"/>
+            <field name="sequence" eval="2" />
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="capital_social_suscrito_y_pagado_uno" model="account.financial.report">
+            <field name="name">Capital Social Autorizado</field>
+            <field name="parent_id" ref="capital_social_suscrito_y_pagado"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="1" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1574'),ref('PPC-UPTE-S_1575'),ref('PPC-UPTE-S_1576')])]"/>
+            <field name="show_in_document" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="capital_social_suscrito_y_pagado_dos" model="account.financial.report">
+            <field name="name">Acciones Suscritas</field>
+            <field name="parent_id" ref="capital_social_suscrito_y_pagado"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="2" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1580'),ref('PPC-UPTE-S_1581'),ref('PPC-UPTE-S_1582')])]"/>
+            <field name="show_in_document" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="capital_social_suscrito_y_pagado_tres" model="account.financial.report">
+            <field name="name">Acciones por Emitir</field>
+            <field name="parent_id" ref="capital_social_suscrito_y_pagado"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="3" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1577'),ref('PPC-UPTE-S_1578'),ref('PPC-UPTE-S_1579')])]"/>
+            <field name="show_in_document" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="capital_social_suscrito_y_pagado_cuatro" model="account.financial.report">
+            <field name="name">Subscriptores de Acciones</field>
+            <field name="parent_id" ref="capital_social_suscrito_y_pagado"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="4" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1583')])]"/>
+            <field name="show_in_document" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="capital_social_suscrito_y_pagado_cinco" model="account.financial.report">
+            <field name="name">Acciones en Tesoreria</field>
+            <field name="parent_id" ref="capital_social_suscrito_y_pagado"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="5" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1584'),ref('PPC-UPTE-S_1585')])]"/>
+            <field name="show_in_document" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="recursos_recibidos" model="account.financial.report">
+            <field name="name">Recursos Recibidos</field>
+            <field name="parent_id" ref="patrimonio_neto"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="3" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1589'),ref('PPC-UPTE-S_1590')])]"/>
+            <field name="editable" eval="False" />
+        </record>       
+                
+        <record id="donaciones_recibidas_nacionales" model="account.financial.report">
+            <field name="name">Donaciones Recibidas-Nacionales</field>
+            <field name="parent_id" ref="patrimonio_neto"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="4" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1592')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="donaciones_recibidas_exterior" model="account.financial.report">
+            <field name="name">Donaciones Recibidas-Exterior</field>
+            <field name="parent_id" ref="patrimonio_neto"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="5" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1593')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidades_retenidas" model="account.financial.report">
+            <field name="name">Utilidades Retenidas</field>
+            <field name="parent_id" ref="patrimonio_neto"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="6" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1614'),ref('PPC-UPTE-S_1615'),ref('PPC-UPTE-S_1616'),ref('PPC-UPTE-S_1617'),ref('PPC-UPTE-S_1618')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="subvencion_por_perdida" model="account.financial.report">
+            <field name="name">Subvención por Pérdida</field>
+            <field name="parent_id" ref="patrimonio_neto"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="7" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1619'),ref('PPC-UPTE-S_1620'),ref('PPC-UPTE-S_1621'),ref('PPC-UPTE-S_1622'),ref('PPC-UPTE-S_1623')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="reservas_para_contingencias" model="account.financial.report">
+            <field name="name">Reservas para Contingencias</field>
+            <field name="parent_id" ref="patrimonio_neto"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="8" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1629')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="otras_reservas_patrimoniales" model="account.financial.report">
+            <field name="name">Otras Reservas Patrimoniales</field>
+            <field name="parent_id" ref="patrimonio_neto"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="9" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1630'),ref('PPC-UPTE-S_1631'),ref('PPC-UPTE-S_1632'),ref('PPC-UPTE-S_1633'),ref('PPC-UPTE-S_1634'),ref('PPC-UPTE-S_1635'),ref('PPC-UPTE-S_1636'),ref('PPC-UPTE-S_1637'),ref('PPC-UPTE-S_1638')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="recursos_entregados" model="account.financial.report">
+            <field name="name">Recursos Entregados</field>
+            <field name="parent_id" ref="patrimonio_neto"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="10" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1591')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="donaciones_entregadas_nacionales" model="account.financial.report">
+            <field name="name">Donaciones Entregadas-Nacionales</field>
+            <field name="parent_id" ref="patrimonio_neto"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="11" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1600')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="donaciones_entregadas_exterior" model="account.financial.report">
+            <field name="name">Donaciones Entregadas-Exterior</field>
+            <field name="parent_id" ref="patrimonio_neto"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="12" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1607')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="pago_a_cuenta_de_las_utilidades" model="account.financial.report">
+            <field name="name">Pago a Cuenta de las Utilidades</field>
+            <field name="parent_id" ref="patrimonio_neto"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="13" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_EXT_690')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="pago_a_cuenta_de_los_dividendos" model="account.financial.report">
+            <field name="name">Pago a Cuenta de los Dividendos</field>
+            <field name="parent_id" ref="patrimonio_neto"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="14" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_EXT_691')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="perdida" model="account.financial.report">
+            <field name="name">Pérdida</field>
+            <field name="parent_id" ref="patrimonio_neto"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="15" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1624'),ref('PPC-UPTE-S_1625'),ref('PPC-UPTE-S_1626'),ref('PPC-UPTE-S_1627'),ref('PPC-UPTE-S_1628')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="revalorizacion_activos_fijos_tangibles" model="account.financial.report">
+            <field name="name">Revalorización de Activos Fijos Tangibles</field>
+            <field name="parent_id" ref="patrimonio_neto"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="16" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1586'),ref('PPC-UPTE-S_1587'),ref('PPC-UPTE-S_1588')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="revaluacion_de_inventarios" model="account.financial.report">
+            <field name="name">Revaluación de Inventarios</field>
+            <field name="parent_id" ref="patrimonio_neto"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="17" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1639')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="ganancia_o_perdida_no_realizada" model="account.financial.report">
+            <field name="name">Ganancia o Pérdida no Realizada</field>
+            <field name="parent_id" ref="patrimonio_neto"/>
+            <field name="type">accounts</field>
+            <field name="sequence" eval="18" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE-S_1640')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="resultado_periodo" model="account.financial.report">
+            <field name="name">Resultado del Período</field>
+            <field name="parent_id" ref="patrimonio_neto"/>
+            <field name="sequence" eval="19" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_report_id" ref="utilidad_perdida_despues_del_impuesto_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="total_patrimonio_neto" model="account.financial.report">
+            <field name="name">TOTAL DEL PATRIMONIO NETO</field>
+            <field name="parent_id" ref="estado_situacion"/>
+            <field name="sequence" eval="6" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="1" />
+            <field name="change_sign" eval="False" />
+            <field name="account_report_id" ref="patrimonio_neto"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="total_pasivo_patrimonio_neto" model="account.financial.report">
+            <field name="name">TOTAL DEL PASIVO Y PATRIMONIO NETO</field>
+            <field name="parent_id" ref="estado_situacion"/>
+            <field name="sequence" eval="7" />
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="1" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="total_pasivo_children" model="account.financial.report">
+            <field name="name">TOTAL PASIVO</field>
+            <field name="parent_id" ref="total_pasivo_patrimonio_neto"/>
+            <field name="sequence" eval="1" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="2" />
+            <field name="change_sign" eval="False" />            
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="pasivo_df"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="total_patrimonio_neto_children" model="account.financial.report">
+            <field name="name">TOTAL DEL PATRIMONIO NETO</field>
+            <field name="parent_id" ref="total_pasivo_patrimonio_neto"/>
+            <field name="sequence" eval="2" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="2" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="patrimonio_neto"/>
+            <field name="editable" eval="False" />
+        </record>
+    </data>
+</openerp>

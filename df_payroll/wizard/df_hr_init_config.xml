@@ -1,0 +1,20 @@
+<openerp>
+	<data>
+	
+         
+		<record id="df_wizard_init_config_view_inherit_holidays_inherit" model="ir.ui.view">
+			<field name="name">df.hr.init.config.form.inherit.holidays.inherit</field>
+			<field name="model">df.hr.init.config</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="df_hr_holidays.df_wizard_init_config_view_inherit_holidays" />
+			<field name="arch" type="xml">
+				<data>
+					<xpath expr='//field[@name="max_days_accum_holi"]' position='before'>
+						<field name="holidays_account_id" colspan="4" required="1" />
+				    </xpath>
+				</data>
+			</field>
+		</record> 
+		
+	</data>
+</openerp>

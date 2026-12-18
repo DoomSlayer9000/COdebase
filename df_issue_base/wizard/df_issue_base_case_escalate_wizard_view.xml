@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+       <record id="df_issue_base_case_escalate_wizard" model="ir.ui.view">
+            <field name="name">Case Escalate Wizard</field>
+            <field name="model">df.issue.base.case.escalate.wizard</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Escalate"  >
+                   <group col="2" colspan="2">
+                    	<field name="section_id"  /> 
+                    	<field name="create_service_order"  /> 
+                    	<separator string="" colspan="2"/>
+                        <group colspan="2" col="2">
+                            <button icon='gtk-cancel' special="cancel" string="Cancel" />
+                            <button name="do_escalate" string="Escalate" colspan="1" type="object" icon="gtk-go-up" context="{'selected_dept': section_id ,'create_so':create_service_order}" />
+                        </group>
+                     </group>
+                 </form>
+            </field>
+        </record>
+        
+        <record id="df_action_issue_base_case_escalate_wizard" model="ir.actions.act_window">
+            <field name="name">Escalate Issue</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.issue.base.case.escalate.wizard</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="view_id" ref="df_issue_base_case_escalate_wizard"/>
+        </record>
+	</data>
+</openerp>

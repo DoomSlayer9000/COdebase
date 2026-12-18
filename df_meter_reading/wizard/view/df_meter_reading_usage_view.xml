@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    
+    <!-- 
+        ========== 
+        Meter Readings Wizard View
+        ========== 
+    -->
+        <record id="df_reading_record_usage_form_view" model="ir.ui.view">
+            <field name="name">reading.record.usage.wizard</field>
+            <field name="model">df.reading.record.usage</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Meter Reading Record"> 
+                    <field name="reading_id" invisible="1" readonly="True"/>
+                    <field name="id" invisible="1" readonly="True"/>
+	                    <group col="20" colspan="20" string="Time Interval to Consider" > 
+	                            <group col="1" colspan="6">
+                                </group>
+	                            <group col="2" colspan="6">
+	                               <field name="from_date" options='{"nocreate": true}' completion= "0" on_change="onchange_date(reading_id, from_date, until_date)"/>
+	                            </group> 
+	                            <group col="1" colspan="2">
+	                            </group>
+	                           <group col="2" colspan="6">
+	                               <field name="until_date" options='{"nocreate": true}' on_change="onchange_date(reading_id, from_date, until_date)"/>  
+	                            </group>
+	                    </group>
+	                    <group col="20" colspan="20" string="Daily Average Usage Values" > 
+	                            <group col="1" colspan="6">
+                                </group>
+	                            <group col="2" colspan="6">
+	                               <field name="average_value_old" readonly="True"/>
+	                            </group> 
+	                            <group col="1" colspan="2">
+	                            </group>
+	                           <group col="2" colspan="6">
+	                               <field name="average_value" widget="char"/>  
+	                            </group>
+	                     </group>
+                  <!--  <separator string="" colspan="6" />
+                   <group col="20" colspan="20">
+	                   <group col="1" colspan="4">
+	                      <button icon="stock_execute" name="calculate_usage" string="_Calculate Usage" type="object" align="0.0"/>  
+	                   </group>
+	                   <group col="1" colspan="1">
+                       </group>
+	                   <group col="20" colspan="15" string="Daily Average Usage">
+	                       <group col="1" colspan="6">
+	                       </group>
+	                       <group col="2" colspan="6">
+	                          <field name="average_value_old" readonly="True"/>
+	                       </group> 
+	                       <group col="1" colspan="2">
+	                       </group>
+	                      <group col="2" colspan="6">
+	                          <field name="average_value" readonly="True" widget="char"/> 
+	                      </group>
+	                  </group>
+                  </group>-->
+                  <separator string="" colspan="6"/>
+                  <group colspan="6" col="5"> 
+                      <group colspan="2" col="2"> 
+                      </group>
+                      <button icon="terp-check" name="set_usage" string="Calculate" type="object" /> 
+                      <button icon="gtk-cancel" special="cancel" string="Cancel"/> 
+                 </group>
+                </form>
+            </field>
+        </record>
+        
+         <record id="df_action_reading_record_usage_form" model="ir.actions.act_window">
+            <field name="name">Calculate Daily Average Usage</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.reading.record.usage</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="df_reading_record_usage_form_view" />
+            <field name="target">new</field>
+         </record>
+      
+    </data>
+</openerp>

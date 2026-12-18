@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>   
+    
+        <record id="df_hr_employee_view_filter_inhetir_new" model="ir.ui.view">
+			<field name="name">Employees</field>
+			<field name="model">hr.employee</field>
+			<field name="type">search</field>
+			<field name="priority">20</field>
+			<field name="inherit_id" ref="df_hr_holidays.df_hr_employee_view_filter_inhetir" />
+			<field name="arch" type="xml">
+				 <xpath expr='//filter[@string="On Holidays"]' position="replace"/>
+			</field>
+		</record> 
+		
+		<record id="df_hr_employee_view_filter_inhetir_1_new" model="ir.ui.view">
+			<field name="name">Employees</field>
+			<field name="model">hr.employee</field>
+			<field name="type">search</field>
+			<field name="priority">20</field>
+			<field name="inherit_id" ref="df_hr_subsidy.df_hr_employee_view_filter_inhetir_1" />
+			<field name="arch" type="xml">
+				<xpath expr='//filter[@string="Maternity Licence"]' position="replace"/>
+				<xpath expr='//filter[@string="Medical Certificate"]' position="replace"/>
+			</field>
+		</record>      
+        
+         <record id="df_hr_employee_view_filter_inhetir_2" model="ir.ui.view">
+			<field name="name">Employees</field>
+			<field name="model">hr.employee</field>
+			<field name="type">search</field>
+			<field name="priority">20</field>
+			<field name="inherit_id" ref="df_hr.df_hr_employee_view_filter" />
+			<field name="arch" type="xml">
+			    <xpath expr='//filter[@string="Trained Employees"]' position="after">
+					<separator orientation="vertical"/>
+					<filter string="On Holidays" icon="stock_person"
+			  				domain="[('status','=','on_holidays')]" help="Show employees currently on holidays" />
+					<filter string="Maternity Licence" icon="STOCK_SELECT_COLOR"
+							domain="[('status','=','license')]" help="Show employees currently on maternity licence" />
+					<filter string="Medical Certificate" icon="STOCK_INDEX"
+							domain="[('status','=','med_certificate')]" help="Show employees currently on medical certificate" />
+				</xpath>
+			</field>
+		</record>
+        	
+    </data>
+</openerp>

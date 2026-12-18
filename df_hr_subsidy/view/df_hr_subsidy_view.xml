@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>           
+        <!-- 
+   		==================
+   		Types of license 
+   		==================
+   		-->
+        <record id="df_hr_classifier_subsidy_type_license_view_tree" model="ir.ui.view">
+            <field name="name">df.hr.classifier.subsidy.type.license.tree</field>
+            <field name="model">df.hr.classifier.subsidy.type.license</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Types of license" editable="bottom">
+                    <field name="name" selection="1"/>                                          
+                </tree>
+            </field>
+     	</record>
+     	
+     	<record id="df_hr_classifier_subsidy_type_license_view_form" model="ir.ui.view">
+            <field name="name">df.hr.classifier.subsidy.type.license.form</field>
+            <field name="model">df.hr.classifier.subsidy.type.license</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Types of license">
+                    <field name="name"/>                                          
+                </form>
+            </field>
+     	</record>
+     	
+     	<record id="df_hr_classifier_subsidy_type_license_view_search" model="ir.ui.view">
+            <field name="name">df.hr.classifier.subsidy.type.license.search</field>
+            <field name="model">df.hr.classifier.subsidy.type.license</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Types of license">
+                    <field name="name"/>                                          
+                </search>
+            </field>
+     	</record>  
+      
+     	<record id="df_action_hr_classifier_subsidy_type_license" model="ir.actions.act_window">
+            <field name="name">Types of license</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.hr.classifier.subsidy.type.license</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="df_hr_classifier_subsidy_type_license_view_tree"/>           
+     	</record> 
+     	
+     	 <!-- 
+   		==================
+   		Diagnostic 
+   		==================
+   		-->
+        <record id="df_hr_classifier_subsidy_diagnostic_view_tree" model="ir.ui.view">
+            <field name="name">Diagnostic</field>
+            <field name="model">df.hr.classifier.subsidy.diagnostic</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Diagnostic" editable="bottom">
+                    <field name="name" selection="1"/>                                          
+                </tree>
+            </field>
+     	</record>
+     	
+     	<record id="df_hr_classifier_subsidy_diagnostic_view_form" model="ir.ui.view">
+            <field name="name">Diagnostic</field>
+            <field name="model">df.hr.classifier.subsidy.diagnostic</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Diagnostic">
+                    <field name="name" colspan="2"/>                                          
+                </form>
+            </field>
+     	</record>
+     	
+     	<record id="df_hr_classifier_subsidy_diagnostic_view_search" model="ir.ui.view">
+            <field name="name">Diagnostic</field>
+            <field name="model">df.hr.classifier.subsidy.diagnostic</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Diagnostic">
+                    <field name="name"/>                                          
+                </search>
+            </field>
+     	</record>  
+      
+     	<record id="df_action_hr_classifier_subsidy_diagnostic" model="ir.actions.act_window">
+            <field name="name">Diagnostic</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.hr.classifier.subsidy.diagnostic</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="df_hr_classifier_subsidy_diagnostic_view_tree"/>           
+     	</record> 
+     	
+     	 <!-- 
+   		==================
+   		Maternity license 
+   		==================
+   		--> 	
+        
+        <record id="df_hr_subsidy_maternity_license_view_form" model="ir.ui.view">
+            <field name="name">df.hr.subsidy.maternity.license.form</field>
+            <field name="model">df.hr.subsidy.maternity.license</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Maternity license">                	
+                		<separator string="Employee" colspan="4"/>
+                		<newline/>
+                		<field name="emp_ids" invisible="1"/>
+                		<field name="id" invisible="1"/>
+                		<field name="employee_id" nolabel="1" colspan="2" options='{"nocreate":true}' domain="[('id','in',eval(emp_ids))]" attrs="{'readonly':[('id','!=',False)]}"/>
+                		<separator string="License data" colspan="4"/>
+                		<newline/>
+                		<field name="type_license" colspan="2" on_change="onchange_value_week_day(type_license,weeks,days,employee_id,start_date)"/>  
+                		<newline/>
+                    	<field name="start_date" colspan="2" on_change="onchange_date(start_date,weeks,days,type_license_id,emission_date,report_date)" attrs="{'invisible':[('type_license','=',False)]}" options='{"lessThan": "0", "le": "1"}'/> 
+	                	<field name="end_date" colspan="2" attrs="{'invisible':[('type_license','=',False)]}"/>
+	                	<field colspan="2" name="emission_date" attrs="{'invisible':[('type_license','=',False)]}" options='{"greaterThan": "start_date","ge": "1","lessThan": "0", "le": "1"}'/> 
+                		<field colspan="2" name="report_date" attrs="{'invisible':[('type_license','=',False)]}"/> 
+	                	<field name="weeks" colspan="2" attrs="{'invisible':[('type_license_id','!=','pr'),('type_license_id','!=','po')]}" on_change="onchange_date(start_date,weeks,days,type_license_id,emission_date,report_date)" options='{"regex":"^[1-9]+[0-9]*$"}'/> 	
+	               		<field name="days" colspan="2" options='{"regex":"^[1-9]+[0-9]*$"}' on_change="onchange_date(start_date,weeks,days,type_license_id,emission_date,report_date)" attrs="{'invisible':[('type_license_id','!=','rm')]}"/> 
+	                	<field name="paid" colspan="2" readonly = "True" attrs="{'invisible':[('type_license','=',False)]}"/>
+	                	<field name="amount" colspan="2" readonly = "True" attrs="{'invisible':[('paid','=',False)]}"/>	                	
+	                	<field name="type_license_id" colspan="2" invisible="True"/>
+                </form>
+            </field>
+     	</record>
+     	
+     	<record id="df_hr_subsidy_maternity_license_view_tree" model="ir.ui.view">
+            <field name="name">df.hr.subsidy.maternity.license.tree</field>
+            <field name="model">df.hr.subsidy.maternity.license</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Maternity licenses">
+                    <field name="employee_id" selection="1"/>   
+                    <field name="type_license"/>                     
+                    <field name="start_date" selection="1"/>   
+                    <field name="weeks" selection="1"/>             
+                    <field name="emission_date" selection="1"/>
+	                <field name="report_date" selection="1"/> 
+	                <field name="paid" selection="1"/>                                                             
+                </tree>
+            </field>
+     	</record>
+     	
+     	<record id="df_hr_subsidy_maternity_license_view_search" model="ir.ui.view">
+            <field name="name">df.hr.subsidy.maternity.license.search</field>
+            <field name="model">df.hr.subsidy.maternity.license</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Maternity licenses">	                   
+	                <group string="License type">
+	                    <filter  string="Prenatal" icon="gtk-go-back" domain="[('type_license.code','=','pr')]"  help="Show in list view only maternity prenatal type"/>
+                    	<filter	 string="Postnatal" icon="gtk-go-forward"  domain="[('type_license.code','=','po')]" help="Show in list view only maternity postnatal type"/>
+                    	<filter  string="Resolution of maternity" icon="gtk-paste" domain="[('type_license.code','=','rm')]"  help="Show in list view only type licenses maternity resolution"/>
+                    	<!-- <filter  string="Without pay" icon="kanban-stop" domain="[('type_license.code','=','wp')]"  help="Show in list view type only the unpaid licensing"/> -->
+                    </group>      
+	                    <newline /> 
+	                    <separator string="" colspan="4"/>
+	                    <field name="employee_id" widget="selection"/> 
+	                    <field name="emission_date"/> 
+	                    <field name="report_date"/>
+	                    <newline />
+                    <group expand="1" string="Group by...">
+	                    <filter string="Employee" icon="terp-personal" domain="[]" context="{'group_by':'employee_id'}" help='Groups the fields in the list view for each employee with maternity license.'/>
+                        <filter string="License type" icon="STOCK_INDEX" domain="[]" context="{'group_by':'type_license'}" help='Groups the fields in the list view for license type.'/>
+	                    <filter string="Paid" icon="terp-camera_test" domain="[]" context="{'group_by':'paid'}" help='Groups the fields in the list view in paid and unpaid licenses.'/>
+	                </group>           
+	            </search>
+            </field>
+     	</record>
+     	
+     	<record id="df_hr_subsidy_maternity_license_action" model="ir.actions.act_window">            
+            <field name="res_model">df.hr.subsidy.maternity.license</field>
+            <field name="view_type">form</field> 
+            <field name="view_mode">tree,form</field> 
+            <field name="search_view_id" ref="df_hr_subsidy_maternity_license_view_search"/>
+        </record>
+
+        <!-- 
+        ======================
+        Medical Certificate
+        ======================
+        -->
+        
+        <record id="df_hr_subsidy_medical_certificate_view_tree" model="ir.ui.view">
+            <field name="name">Medical Certificates</field>
+            <field name="model">df.hr.subsidy.medical.certificate</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Medical Certificates">                
+                    <field name="employee_id"/>  
+                    <field name="start_date_certificate"/>
+                    <field name="certificate_days"/>
+                    <field name="hospitalized"/>   
+                    <field name="paid"/>                                                                                                                                   
+                </tree>
+            </field>
+     	</record>
+     
+     	<record id="df_hr_subsidy_medical_certificate_view_form" model="ir.ui.view">
+            <field name="name">Medical Certificate</field>
+            <field name="model">df.hr.subsidy.medical.certificate</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Medical certificate">
+                    <field name="id" invisible="1"/>
+                	<field name="employee_id" options='{"nocreate":true}' attrs="{'readonly':[('id','!=',False)]}" on_change="on_change_days_pay(employee_id,certificate_days,start_date_certificate,common,hospitalized,disease,continued)"/>                 	               	
+                	<field name="start_date_certificate" colspan="2" options='{"regex":"^\\d{1,2}\/\\d{1,2}\/\\d{4}$","lessThan": "0", "le": "1"}' on_change="on_change_dates(employee_id,certificate_days,start_date_certificate,issued,record_date,disease,common,hospitalized,continued)"/>
+                	<field name="certificate_days" colspan="2" options='{"regex":"^[1-9]+[0-9]*$"}' on_change="on_change_days_pay(employee_id,certificate_days,start_date_certificate,common,hospitalized,disease,continued)"/>                	
+                	<field name="end_date_certificate" colspan="2"/>                	
+                	<newline/>                	
+                	<group colspan="2" col="4" string="Cause">
+		            	<field name="disease" on_change="on_change_value_disease(employee_id,certificate_days,disease,start_date_certificate,common,hospitalized,continued)" colspan="2"/>
+			            <field name="accident" on_change="on_change_value_accident(accident)" colspan="2"/>
+		            </group>
+		            <group colspan="2" col="6" string="Type">
+			            <field name="common" on_change="on_change_value_common(employee_id,certificate_days,common,hospitalized,percent_pay,disease,start_date_certificate,continued)" colspan="2"/>
+		                <field name="professional" attrs="{'invisible':[('disease','=',False)]}" on_change="on_change_value_professional(professional,hospitalized,percent_pay)" colspan="2"/>	                      
+		                <field name="work_accident" attrs="{'invisible':[('accident','=',False)]}" on_change="on_change_value_work_accident(work_accident,hospitalized,percent_pay)" colspan="2"/>
+	                </group>
+	                <newline/>
+	                <separator colspan="4" string="General information"/>
+	                <group colspan="2" col="6">
+	                	<field name="doctor" colspan="2" options='{"regex":"^[^ ][a-zA-Zá-úÁ-ÚñÑ ]*$"}'/>
+	                	<newline/>
+	                	<field name="medical_center" colspan="2" options='{"regex":"^[^ ][a-zA-Z0-9á-úÁ-ÚñÑ ]*$"}'/>
+	                	<newline/> 
+	                	<field name="diagnostic_id" colspan="2"/>
+	                	<newline/>
+	                	<field name="issued" colspan="2"/> 	                	
+	                </group>
+	                <group colspan="2" col="6">
+	                	<group colspan="4" col="6">
+			                <field name="hospitalized" colspan="2" on_change="on_change_percent_pay(employee_id,certificate_days,common,hospitalized,percent_pay,disease, start_date_certificate, continued)"/> 
+			                <field name="start_date_hospitalized" colspan="2" attrs="{'invisible':[('hospitalized','=',False)],'required':[('hospitalized','=',True)]}"/>
+			                <field name="end_date_hospitalized" colspan="2" attrs="{'invisible':[('hospitalized','=',False)],'required':[('hospitalized','=',True)]}"/>
+			                <newline/>
+		                	<field name="continued" colspan="2" on_change="on_change_pay_from(employee_id,certificate_days,common,hospitalized,disease, start_date_certificate,continued)"/>
+		                </group>
+	                </group>
+	                <newline/>
+                	<separator string="Payments" colspan="4"/>
+                	<field name="percent_pay" colspan="2" readonly="True"/>
+	                <field name="days_pay" colspan="2" on_change="on_change_days_pay(employee_id,certificate_days,start_date_certificate,common,hospitalized,disease,continued)" readonly="True"/>
+	                <field name="pay_from" colspan="2" on_change="on_change_days_pay(employee_id,certificate_days,start_date_certificate,common,hospitalized,disease,continued)" readonly="True"/>
+	                <field name="record_date" colspan="2"/>	  
+	                <field name="paid" colspan="2" readonly="True"/>
+	                <field name="amount" colspan="2" attrs="{'invisible':[('paid','=',False)]}" readonly="True"/>	                 	                                                                                                     
+                </form>
+            </field>
+     	</record>
+     	
+     	<record id="df_hr_subsidy_medical_certificate_view_search" model="ir.ui.view">
+            <field name="name" >Medical certificates search</field>
+            <field name="model">df.hr.subsidy.medical.certificate</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Medical certificates">                
+                    <group string="Filter by cause:">  
+		                <filter string="Disease" icon="kanban-stop" domain="[('disease','=',True)]" help='Are displayed in list view only certificates issued by disease.'/>
+			            <filter string="Accident" icon="STOCK_DIALOG_WARNING" domain="[('accident','=',True)]" help='Are displayed in list view only certificates issued by accident.'/>			            
+			        </group>
+			        <group string="Filter by type:"> 
+			            <filter string="Common" icon= "STOCK_INDEX" domain="[('common','=',True)]" help='Are displayed in list view only certificates issued by disease or accident common type.'/>
+			            <filter string="Work Accident" icon= "STOCK_STOP" domain="[('work_accident','=',True)]" help='Are displayed in list view only certificates issued by work accident.'/>
+			            <filter string="Professional" icon= "STOCK_NO" domain="[('professional','=',True)]" help='Are displayed in list view only certificates issued by professional type disease.'/>
+			        </group>
+			        <newline/>
+                	<group colspan="6" col="8">
+	                    <field name="employee_id" widget="selection"/> 
+	                    <!-- <field name="diagnostic_id" widget="selection"/>  -->
+	                    <field name="start_date_certificate" colspan="4"/>
+	                    <field name="record_date" colspan="2"/>	                    
+                    </group> 
+                    <newline/>
+                    <group expand="1" string="Group by...">
+	                     <filter string="Employee" icon="terp-personal" context="{'group_by':'employee_id'}" help='Groups the fields in the list view for each employee with medical certificate.'/>
+	                     <filter string="Paid" icon="STOCK_APPLY" context="{'group_by':'paid'}" help='Groups the fields in the list view in paid and unpaid certificates.'/>
+	                     <filter string="Hospitalized" icon="STOCK_DND" context="{'group_by':'hospitalized'}" help='Groups the fields in the list view hospitalized and not hospitalized.'/>
+	                </group>	                	                	                	                		            		                        
+	            </search>
+            </field>
+     	</record> 
+     	
+     	<!-- 
+        ======================
+        Action
+        ======================
+        -->  
+        <record id="df_hr_subsidy_medical_certificate_action" model="ir.actions.act_window">           
+            <field name="res_model">df.hr.subsidy.medical.certificate</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>         
+            <field name="search_view_id" ref="df_hr_subsidy_medical_certificate_view_search"/>
+        </record>
+        
+        <!-- 
+        ======================
+        Inherit Views
+        ======================
+        -->    
+        
+         <record id="df_hr_employee_view_filter_inhetir_1" model="ir.ui.view">
+			<field name="name">Employees</field>
+			<field name="model">hr.employee</field>
+			<field name="type">search</field>
+			<field name="priority">20</field>
+			<field name="inherit_id" ref="df_hr.df_hr_employee_view_filter" />
+			<field name="arch" type="xml">
+				<xpath expr='//filter[@string="Trained Employees"]' position="after">
+					<separator orientation="vertical"/>
+					<filter string="Maternity Licence" icon="STOCK_SELECT_COLOR"
+							domain="[('status','=','license')]" help="Show employees currently on maternity licence" />
+					<filter string="Medical Certificate" icon="STOCK_INDEX"
+							domain="[('status','=','med_certificate')]" help="Show employees currently on medical certificate" />
+			
+				</xpath>
+			</field>
+		</record>
+		
+		<!-- 
+        ======================
+        Inherit View of Jobs
+        ======================
+        --> 
+        <record id="df_hr_job_view_tree_inherit_subsidy" model="ir.ui.view">
+			<field name="name">df.hr.job.tree.inherit.subsidy</field>
+			<field name="model">hr.job</field>
+			<field name="type">tree</field>
+			<field name="inherit_id" ref="df_hr_base.df_hr_base_job_view_tree" />
+			<field name="arch" type="xml">
+			    <xpath expr="//field[@name='no_vacancy_job']" position="after">
+				 	 <field name="no_tmp_vacancy" sum="Total"/>
+				</xpath>
+			</field>
+		</record>
+        
+        <record id="df_hr_job_view_form_inherit_subsidy" model="ir.ui.view">
+			<field name="name">df.hr.job.form.inherit.subsidy</field>
+			<field name="model">hr.job</field>
+			<field name="type">form</field>			 
+			<field name="inherit_id" ref="df_hr.df_hr_job_view_form" />
+			<field name="arch" type="xml">
+			    <xpath expr="//field[@name='no_vacancy_job']" position="after">
+				    <field name="no_tmp_vacancy" attrs="{'invisible':[('is_training','=',True)]}"/>					 
+				</xpath>				
+				<xpath expr="//page[@string='Employees']" position="replace">
+					<page string="Employees">
+						<separator string="Employees occupying the jobs" colspan="2" />
+						<separator string="Employees occupying the temporal vacancies" colspan="2" />
+						<newline />
+						<field name="employee_ids" colspan="2" nolabel="1" readonly="1">
+							<tree>
+		                        <field name="code"/> 
+		                        <field name="full_name"/>
+                   			</tree>
+						</field>
+						<field name="tmp_employee_ids" colspan="2" nolabel="1" readonly="1">
+							<tree>
+								<field name="code"/> 
+								<field name="full_name" />
+							</tree>
+						</field>
+					</page>
+				 </xpath>				
+			</field>
+		</record>        
+		
+		<!-- 
+        ======================
+        Inherit View of Contract
+        ======================
+        --> 
+		<record id="df_hr_contract_view_form_inherit_subsidy" model="ir.ui.view">
+			<field name="name">df.hr.contract.view.form.inherit.subsidy</field>
+			<field name="model">hr.contract</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="df_hr.df_hr_contract_view_form" />
+			<field name="arch" type="xml">
+			     <xpath expr="//field[@name='type_id']" position="replace">
+				 	  <field name="type_id" options='{"nocreate": true}' required="1" colspan="3" attrs="{'readonly':[('state','!=','draft')]}" on_change="onchange_contract_type(type_id,occupied_tmp_vacancy)"/>
+				 </xpath>
+				 <xpath expr="//field[@name='type_id']" position="after">
+			        <field name="occupied_tmp_vacancy"  on_change="onchange_contract_type(type_id,occupied_tmp_vacancy)" attrs="{'invisible':[('contract_code','=','1')],'readonly':[('state','!=','draft')]}"/>
+				    <field name="emp_ids" invisible="1" />
+				    <field name="employee_vacancy_id" options='{"nocreate": true}' on_change="on_change_employee_vacancy_id(employee_vacancy_id)"  colspan="3" attrs="{'invisible':[('occupied_tmp_vacancy','=',False)],'required':[('occupied_tmp_vacancy','=',True)],'readonly':[('state','!=','draft')]}" domain="[('id','in',eval(emp_ids))]"/>
+				 </xpath>
+				 <xpath expr="//field[@name='date_start']" position="attributes">
+				      <attribute name="attrs">{'readonly':['|',('occupied_tmp_vacancy','=',True),('state','!=','draft')]}</attribute>
+				      <attribute name="options">{"rosend":"1"}</attribute>
+				 </xpath>
+				 <xpath expr="//field[@name='date_end']" position="attributes">
+				      <attribute name="attrs">{'readonly':['|',('occupied_tmp_vacancy','=',True),('state','!=','draft')],'invisible':[('contract_code','=','1')],'required':[('contract_code','!=','1')]}</attribute>
+				      <attribute name="options">{"rosend":"1","greaterThan": "date_start"}</attribute>
+				 </xpath> 
+			</field>
+		</record>
+        	
+    </data>
+</openerp>

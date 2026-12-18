@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+
+
+	<!--Calls for candidates-->
+		<record id="call001" model="df.hr.recruitment.call">
+			<field name="name">Convocatoria para desarrollador</field>
+			<field name="job_id" ref="hr.job_cto" />
+			<field name="department_id" ref="hr.dep_rd" />
+			<field name="state">open</field>
+		</record>
+		<record id="call002" model="df.hr.recruitment.call">
+			<field name="name">Convocatoria para Subdirector desarrollo</field>
+			<field name="job_id" ref="df_hr_base.job_esp_sup" />
+			<field name="department_id" ref="hr.dep_rd" />
+			<field name="number">2</field>
+			<field name="state">open</field>
+		</record>
+		<record id="call003" model="df.hr.recruitment.call">
+			<field name="name">Convocatoria para Subdirector de recursos humanos</field>
+			<field name="job_id" ref="hr.job_ceo" />
+			<field name="department_id" ref="hr.dep_administration" />
+		</record>
+
+	<!-- Deleting created candidates from hr_recruitment-->
+	<delete model="hr.applicant" search="[('name','=','Advertisement')]"/>
+	<delete model="hr.applicant" search="[('name','=','Programmer')]"/>
+	<delete model="hr.applicant" search="[('name','=','Trainee - MCA')]"/>
+	<delete model="hr.applicant" search="[('name','=','Finance Job')]"/>
+	<delete model="hr.applicant" search="[('name','=','Marketing Job')]"/>
+	<delete model="hr.applicant" search="[('name','=','More than 5 yrs Experience in PHP')]"/>
+	<delete model="hr.applicant" search="[('name','=','Fresher')]"/>
+	<delete model="hr.applicant" search="[('name','=','Salesman')]"/>
+	<delete model="hr.applicant" search="[('name','=','Trainee - MCA')]"/>
+
+	<!--Candidates-->
+		<record id="can001" model="hr.applicant">
+			<field name="name">Solicito plaza desarrollador</field>
+			<field name="id_number">84121245880</field>
+			<field name="last_name">Perez</field>
+			<field name="last_name2">Cruz</field>
+			<field name="sex">m</field>
+			<field name="partner_name">Jose</field>
+			<field name="call_id" ref="call001" />
+			<field name="job_id" ref="hr.job_cto" />
+			<field name="department_id" ref="hr.dep_rd" />
+		</record>
+		<record id="can002" model="hr.applicant">
+			<field name="name">busco empleo</field>
+			<field name="id_number">84121245861</field>
+			<field name="last_name">Lopez</field>
+			<field name="last_name2">Perez</field>
+			<field name="sex">m</field>
+			<field name="partner_name">Julio</field>
+			<field name="call_id" ref="call001" />
+			<field name="job_id" ref="hr.job_cto" />
+			<field name="department_id" ref="hr.dep_rd" />
+		</record>
+		<record id="can003" model="hr.applicant">
+			<field name="name">empleo</field>
+			<field name="id_number">84121245822</field>
+			<field name="last_name">Yukosqui</field>
+			<field name="last_name2">Rodriguez</field>
+			<field name="sex">m</field>
+			<field name="partner_name">Alan</field>
+			<field name="call_id" ref="call002" />
+			<field name="department_id" ref="hr.dep_rd" />
+		</record>
+		<record id="can004" model="hr.applicant">
+			<field name="name">trabajo</field>
+			<field name="id_number">84121245893</field>
+			<field name="last_name">Casa</field>
+			<field name="last_name2">Parra</field>
+			<field name="sex">f</field>
+			<field name="partner_name">Rosa Elena</field>
+			<field name="call_id" ref="call001" />
+			<field name="job_id" ref="hr.job_cto" />
+			<field name="department_id" ref="hr.dep_rd" />
+			<field name="state">open</field>
+		</record>
+		<record id="can005" model="hr.applicant">
+			<field name="name">trabajo</field>
+			<field name="id_number">84121245894</field>
+			<field name="last_name">Gomez</field>
+			<field name="last_name2">Martinez</field>
+			<field name="sex">f</field>
+			<field name="partner_name">Ana Elena</field>
+			<field name="call_id" ref="call001" />
+			<field name="job_id" ref="hr.job_cto" />
+			<field name="department_id" ref="hr.dep_rd" />
+			<field name="state">open</field>
+		</record>
+		<record id="can006" model="hr.applicant">
+			<field name="name">trabajo rapido</field>
+			<field name="id_number">84121245845</field>
+			<field name="partner_name">Francisco</field>
+			<field name="last_name">Lopez</field>
+			<field name="last_name2">Borrero</field>
+			<field name="sex">m</field>
+			<field name="call_id" ref="call001" />
+			<field name="job_id" ref="hr.job_cto" />
+			<field name="department_id" ref="hr.dep_rd" />
+			<field name="state">open</field>
+		</record>
+	</data>
+</openerp>

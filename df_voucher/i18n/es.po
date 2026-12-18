@@ -1,0 +1,194 @@
+﻿#. module: account_voucher
+#: view:account.voucher:0
+msgid "Are you sure to unreconcile and cancel this record ?"
+msgstr "¿ Está seguro que desea romper la conciliación y cancelar este elemento ?"
+
+#. module: account_voucher
+#: view:account.voucher:0
+msgid "Allocation"
+msgstr "A pagar"
+
+#. module: account_voucher
+#: field:account.voucher.line,reconcile:0
+msgid "Full Reconcile"
+msgstr "Reconciliar todo"
+
+#. module: account_voucher
+#: field:account.voucher,writeoff_amount:0
+msgid "Difference Amount"
+msgstr "Diferencia de Importe"
+
+#. module: account_voucher
+#: help:account.voucher,writeoff_amount:0
+msgid "Computed as the difference between the amount stated in the voucher and the sum of allocation on the voucher lines."
+msgstr "Es la diferencia entre el importe pagado y la suma del valor a pagar de todas las líneas del comprobante de pago."
+
+
+#. module: account_voucher
+#: help:account.voucher,payment_option:0
+msgid "This field helps you to choose what you want to do with the eventual difference between the paid amount and the sum of allocated amounts. You can either choose to keep open this difference on the partner's account, or reconcile it with the payment(s)"
+msgstr "Este campo le ayuda a seleccionar que hacer con la diferencia entre el Importe pagado y la suma de líneas del pago. Puede mantener abierta la diferencia para la cuenta del cliente or reconciliarla con los pagos"
+
+#. module: account_voucher
+#: help:account.voucher,audit:0
+msgid "Check this box if you are unsure of that journal entry and if you want to note it as 'to be reviewed' by an accounting expert."
+msgstr "Marque si no está seguro de una entrada del diario y desea marcarla como 'A revisar' por un especialista contable."
+
+#. module: account_voucher
+#: field:account.voucher,currency_id:0
+#: field:account.voucher.line,currency_id:0
+#: field:sale.receipt.report,currency_id:0
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: df_invoice
+#: view:account.advance:0
+msgid "Internal Notes"
+msgstr "Notas internas"
+
+#. module: df_invoice
+#: view:account.advance:0
+msgid "Account Advance Lines"
+msgstr "Líneas de anticipo"
+
+#. module: df_invoice
+#: view:account.advance:0
+msgid "Lines"
+msgstr "Lineas"
+
+#. module: df_voucher
+#: view:account.advance:0
+#: field:account.advance,state:0
+msgid "State"
+msgstr "Estado"
+
+#. module: df_voucher
+#: help:account.advance,writeoff_amount:0
+msgid "Computed as the difference between account advance amount and the sum invoices discount."
+msgstr "Computa la diferencia entre el Importe Total del Anticipo y la suma de los importes de las facturas descontadas de el."
+
+#. module: df_voucher
+#: help:account.advance,date:0
+msgid "Effective date for accounting entries."
+msgstr "Fecha de creación del anticipo."
+
+#. module: df_voucher
+#: field:account.advance,audit:0
+#: view:account.advance:0
+msgid "To Review"
+msgstr "Revisar"
+
+#. module: df_voucher
+#: field:account.advance,name:0
+msgid "Memo"
+msgstr "Descripción"
+
+#. module: df_voucher
+#: code:addons/df_invoice/df_account_advance.py:794
+#, python-format
+msgid "Cannot delete Account Advance(s) which are already opened or paid !"
+msgstr "No se puede eliminar un anticipo(s) que ha sido abierto o pagado !"
+
+#. module: df_voucher
+#: code:addons/df_invoice/df_account_advance.py:1194
+#, python-format
+msgid "Can not validate an Account advance without lines !"
+msgstr "No puede validar un Anticipo sin líneas !"
+
+#. module: df_voucher
+#: view:account.advance:0
+msgid "Payments"
+msgstr "Pagos"
+
+#. module: df_voucher
+#: field:account.advance,audit:0
+#: view:account.advance:0
+msgid "Journal Items"
+msgstr "Diarios"
+
+#. module: df_voucher
+#: help:account.advance,audit:0
+msgid "Check this box if you are unsure of that journal entry and if you want to note it as \'to be reviewed\' by an accounting expert."
+msgstr "Selecciona este checkbox si no esta seguro de que este sea el diario correcto, y usted quiera que lo revise un experto en contabilidad."
+
+#. module: df_voucher
+#: help:account.advance,reference:0
+msgid "Transaction reference number."
+msgstr "Número de referencia de la transacción."
+
+#. module: df_voucher
+#: view:account.voucher:0
+#: code:addons/df_voucher/df_voucher.py:208
+#: model:ir.ui.menu,name:account_voucher.menu_action_vendor_receipt
+msgid "Customer Charges"
+msgstr "Cobros al cliente"
+
+#. module: df_voucher
+#: view:account.voucher:0
+#: model:ir.actions.act_window,name:action_vendor_receipt_inherit
+#: model:ir.actions.act_window,name:account_voucher.act_pay_voucher
+msgid "Customer Payment"
+msgstr "Cobro al cliente"
+
+#. module: df_voucher
+#: view:account.voucher:0
+#: code:addons/df_voucher/df_voucher.py:210
+#: model:ir.ui.menu,name:account_voucher.menu_action_vendor_payment
+msgid "Supplier Payments"
+msgstr "Pagos al proveedor"
+
+#. module: df_voucher
+#: model:ir.actions.act_window,name:account_voucher.action_vendor_payment
+msgid "Supplier Payment"
+msgstr "Pago al proveedor"
+
+#. module: df_voucher
+#: view:account.voucher:0
+#: model:ir.actions.act_window,name:account_voucher.act_pay_bills
+msgid "Bill Payment"
+msgstr "Pago al proveedor"
+
+#. module: df_voucher
+#: view:account.advance:0
+#: model:ir.ui.menu,name:df_voucher.df_sale_account_advance_charge_menu
+#: model:ir.actions.act_window,name:df_account_advance_charge
+msgid "Account Advance Charges"
+msgstr "Cobros anticipados"
+
+#. module: df_voucher
+#: view:account.advance:0
+msgid "Account Advance Charge"
+msgstr "Cobro anticipado"
+
+#. module: df_voucher
+#: view:account.advance:0
+#: model:ir.ui.menu,name:df_voucher.df_purchase_account_advance_payment_menu
+#: model:ir.actions.act_window,name:df_account_advance_payment
+msgid "Account Advance Payments"
+msgstr "Pagos anticipados"
+
+#. module: df_voucher
+#: view:account.advance:0
+msgid "Account Advance Payment"
+msgstr "Pago anticipado"
+
+#. module: df_voucher
+#: field:account.advance,date:0
+msgid "Date"
+msgstr "Fecha"
+
+#. module: df_voucher
+#: field:account.advance,number:0
+msgid "Number"
+msgstr "Número"
+
+#. module: df_voucher
+#: field:account.advance,journal_id:0
+msgid "Journal"
+msgstr "Diario"
+
+#. module: df_voucher
+#: code:addons/df_voucher/df_voucher.py:460
+#, python-format
+msgid "Please define default credit/debit accounts on the journal "%s" !"
+msgstr "Defina las cuentas de crédito/débito del diario "%s" !"

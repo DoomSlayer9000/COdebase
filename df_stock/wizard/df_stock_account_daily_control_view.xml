@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+
+    <!--   Account Daily Control -->
+
+		<record id="view_account_daily_control" model="ir.ui.view">
+		      <field name="name">Account Daily Control</field>
+		      <field name="model">df_stock_account_daily_control</field>
+		      <field name="type">form</field>
+		      <field name="arch" type="xml">
+				<form string="Account Daily Control">
+                    <separator colspan="4" string="Select date and company"/>
+				    <field name="date" required="1" />
+				    <field name="company_id" groups="base.group_multi_company"
+                    	widget="selection"/>
+					<separator colspan="4"/>
+                    <group col="2" colspan="4">
+                         <button icon="gtk-cancel" special="cancel" string="Close"/>
+                         <button name="print_report" string="Print"  type="object"  icon="gtk-print"/>
+                    </group>
+				</form>
+		      </field>
+    	</record>
+
+        <act_window id="action_account_daily_control"
+    		key2="client_print_multi"
+            name="Account Daily Control"
+    		res_model="df_stock_account_daily_control"
+            src_model="account.account"
+    		view_mode="form" target="new" view_type="form" 
+    	/>
+		<menuitem action="action_account_daily_control" id="menu_action_account_daily_control_report" parent="stock.next_id_61" sequence="6" name="Account Daily Control"/>
+</data>
+</openerp>

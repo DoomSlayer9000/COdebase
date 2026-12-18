@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<!-- Payroll Definitions -->
+		<record id="view_df_payroll_payroll_list_view" model="ir.ui.view">
+			<field name="name">hr.payroll.tree</field>
+			<field name="model">hr.payroll</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Payroll definitions">
+					<field name="name" />
+					<field name="code" />
+					<!--field name="rule_ids" / -->
+				</tree>
+			</field>
+		</record>
+
+		<record id="view_df_payroll_payroll_filter" model="ir.ui.view">
+			<field name="name">hr.payroll.select</field>
+			<field name="model">hr.payroll</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Payroll definitions">
+					<group col="8" colspan="4">
+						<field name="name" />
+						<field name="code" />
+					</group>
+					<newline />
+				</search>
+			</field>
+		</record>
+
+		<record id="view_df_payroll_form" model="ir.ui.view">
+			<field name="name">hr.payroll.form</field>
+			<field name="model">hr.payroll</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Payroll definition">
+					<group col="6" colspan="6">
+						<field name="name" select="1" />
+						<field name="code" select="1" />
+						<field name="company_id" groups="base.group_multi_company"
+							widget="selection" />
+						<field name="currency_id" />
+					</group>
+					<notebook colspan="4">
+						<page string="Salary rules">
+							<field colspan="4" name="rule_ids" nolabel="1"
+								domain="[('parent_rule_id','=',False)]">
+								<tree string="Salary rules">
+									<field name="name" />
+									<field name="code" />
+									<field name="category_id" />
+									<field name="sequence" groups="base.group_extended"
+										invisible="1" />
+								</tree>
+							</field>
+						</page>
+					</notebook>
+				</form>
+			</field>
+		</record>
+
+		<record id="action_view_df_payroll_payroll_list_form" model="ir.actions.act_window">
+			<field name="res_model">hr.payroll</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+		</record>
+		<menuitem id="menu_df_payroll_payroll_view" action="action_view_df_payroll_payroll_list_form"
+			parent="hr_payroll.payroll_configure" sequence="3" name="Payrolls definitions" />
+
+		<!-- End Payroll Definitions -->
+
+		<!-- Validation Definitions -->
+		<record id="view_df_payroll_validation_list_view" model="ir.ui.view">
+			<field name="name">hr.payroll.validation.tree</field>
+			<field name="model">hr.payroll.validation</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Compute validations">
+					<field name="name" />
+					<field name="code" />
+					<field name="payroll_id" />
+					<field name="rule_one" />
+					<field name="operator" />
+					<field name="rule_two" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="view_df_payroll_validation_filer_view" model="ir.ui.view">
+			<field name="name">hr.payroll.validation.select</field>
+			<field name="model">hr.payroll.validation</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Compute validations">
+					<field name="name" />
+					<field name="code" />
+					<field name="payroll_id" />
+					<field name="rule_one" />
+					<field name="rule_two" />
+				</search>
+			</field>
+		</record>
+
+		<record id="view_df_payroll_validation_form" model="ir.ui.view">
+			<field name="name">hr.payroll.validation.form</field>
+			<field name="model">hr.payroll.validation</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Compute validation">
+					<group col="2" colspan="2">
+						<separator string="Information" colspan="2" />
+						<field name="name" select="1" />
+						<field name="code" select="1" />
+						<field name="payroll_id" select="1" on_change="onchange_payroll(payroll_id)"/>
+						<field name="rules_id" invisible="1" nolabel="1"/>
+					</group>
+					<group col="2" colspan="2">
+						<separator string="Definition" colspan="2" />
+						<field name="rule_one" select="1" widget="many2one" options='{"nocreate": true}'
+							context="{'payroll_id':payroll_id}"/>
+						<field name="operator" select="0" />
+						<field name="rule_two" select="1" widget="many2one" options='{"nocreate": true}'
+							context="{'payroll_id':payroll_id}"/>
+					</group>
+				</form>
+			</field>
+		</record>
+
+		<record id="action_view_df_payroll_validation_list_form" model="ir.actions.act_window">
+			<field name="res_model">hr.payroll.validation</field>
+			<field name="view_type">form</field>
+			<field name="view_id" ref="view_df_payroll_validation_list_view" />
+		</record>
+
+		<menuitem id="menu_df_payroll_validation_view" action="action_view_df_payroll_validation_list_form"
+			parent="hr_payroll.payroll_configure" name="Compute validations" />
+
+		<!-- END Validation Definitions -->
+
+		<!-- Payroll Configuration Compile START -->
+
+		<record id="action_df_payroll_compile_view" model="ir.ui.view">
+			<field name="name">df.payroll.config.form</field>
+			<field name="model">df.payroll.config</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Compile payroll configuration">
+					<separator colspan="4"
+						string="Do you really want to compile payroll's configuration?" />
+					<newline />
+					<button special="cancel" string="Cancel" icon="gtk-cancel" />
+					<button name="process_payroll_config" string="Yes" type="object"
+						icon="terp-gtk-go-back-rtl" />
+				</form>
+			</field>
+		</record>
+
+		<act_window name="Compile payroll configuration" res_model="df.payroll.config"
+			src_model="df.payroll.config" view_mode="form" view_type="form"
+			target="new" multi="True" id="action_view_payroll_compile" />
+
+		<menuitem name="Compile payroll configuration" action="action_view_payroll_compile"
+			id="menu_df_payroll_compile" parent="hr_payroll.payroll_configure"
+			sequence="88" groups="base.group_hr_manager"/>
+
+		<!-- Compile Payroll Configuration END -->
+
+		<!-- Updating Salary Rules -->
+		<record id="hr_salary_rule_list" model="ir.ui.view">
+			<field name="name">hr.salary.rule.list.inherit</field>
+			<field name="model">hr.salary.rule</field>
+			<field name="inherit_id" ref="hr_payroll.hr_salary_rule_list" />
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<xpath expr="/tree/field[@name='register_id']" position="replace" />
+			</field>
+		</record>
+
+		<record id="hr_salary_rule_form" model="ir.ui.view">
+			<field name="name">hr.salary.rule.form.inherit</field>
+			<field name="model">hr.salary.rule</field>
+			<field name="inherit_id" ref="hr_payroll.hr_salary_rule_form" />
+			<field name="type">form</field>
+			<field name="arch" type="xml">		
+				<xpath expr="/form[@string='Salary Rules']" position="attributes">
+                   <attribute name="string">Salary Rule</attribute>
+                </xpath>
+				
+				<xpath expr="/form/notebook/page/group/separator[@string='Conditions']"
+					position="replace" />
+				<xpath expr="/form/notebook/page/group/field[@name='condition_select']"
+					position="replace" />
+				<xpath expr="/form/notebook/page/group/field[@name='condition_python']"
+					position="replace" />
+				<xpath expr="/form/notebook/page/group/field[@name='condition_range']"
+					position="replace" />
+				<xpath
+					expr="/form/notebook/page/group/field[@name='condition_range_min']"
+					position="replace" />
+				<xpath
+					expr="/form/notebook/page/group/field[@name='condition_range_max']"
+					position="replace" />
+				<!-- xpath expr="/form/notebook/page/group/separator[@string='Company 
+					contribution']" position="replace"/> <xpath expr="/form/notebook/page/group/field[@name='register_id']" 
+					position="replace"/ -->
+				<xpath expr="/form/notebook/page[@string='Child Rules']"
+					position="replace" />
+				<xpath expr="/form/notebook/page[@string='Inputs']" position="replace" />
+				<xpath expr="/form/notebook/page[@string='Description']"
+					position="replace" />
+				
+				<xpath expr="//separator[@string='Company contribution']" position="replace"/>
+				<xpath expr="//field[@name='register_id']" position="replace"/>
+
+				<!-- attrs="{'invisible':[('has_trial_period','=',False)]}"> -->
+
+			</field>
+		</record>
+
+		<record id="view_hr_rule_filter" model="ir.ui.view">
+            <field name="name">hr.salary.rule.select.inherit</field>
+            <field name="model">hr.salary.rule</field>
+            <field name="inherit_id" ref="hr_payroll.view_hr_rule_filter" />
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+            	<xpath expr="/search/group/field[@name='name']"
+					position="before">
+					<filter string="Not active" icon="terp-check" domain="[('active','=',False)]" help="Salary Rules not active"/>
+				</xpath>
+				<xpath expr="/search/group/field[@name='condition_range_min']"
+					position="replace"/>
+            </field>
+        </record>
+		
+		<record id="action_salary_rule_form_new" model="ir.actions.act_window">
+            <field name="res_model">hr.salary.rule</field>
+            <field name="view_type">form</field>
+            <field name="view_id" ref="hr_payroll.hr_salary_rule_list"/>
+            <field name="domain">[('parent_rule_id','=',False)]</field>
+            <field name="search_view_id" ref="view_hr_rule_filter"/>
+        </record>
+		
+		<menuitem id="menu_action_hr_salary_rule_form_df" action="action_salary_rule_form_new"
+			parent="hr_payroll.payroll_configure" sequence="12" name="Salary Rules"/>
+		<!-- END Updating Salary Rules -->
+		
+		<!-- Updating Salary Structure -->
+		<record id="view_hr_employee_grade_form_inherit_ebb" model="ir.ui.view">
+            <field name="name">hr.payroll.structure.form</field>
+            <field name="model">hr.payroll.structure</field>
+            <field name="inherit_id" ref="hr_payroll.view_hr_employee_grade_form" />
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+            	<xpath expr="/form[@string='Employee Function']" position="attributes">
+                   <attribute name="string">Salary Structure</attribute>
+                </xpath>
+                <xpath expr="/form/notebook/page[@string='Salary Rules']" position="attributes">
+                   <attribute name="string">Salary rules</attribute>
+                </xpath>
+                <xpath expr="/form/notebook/page/field/tree" position="attributes">
+                   <attribute name="string">Salary rules</attribute>
+                </xpath>
+                <xpath expr="/form/group/field[@name='parent_id']" position="after">
+                   <field name="id" invisible="1"  nolabel="1"/>
+                </xpath>
+                
+                <xpath expr="/form/group/field[@name='parent_id']" position="attributes">
+                   <attribute name="domain">[('id','!=', id)]</attribute>
+                </xpath>
+            </field>
+        </record>
+        
+        <record id="view_hr_payroll_structure_list_view_inherit_ebb" model="ir.ui.view">
+            <field name="name">hr.payroll.structure.tree</field>
+            <field name="model">hr.payroll.structure</field>
+            <field name="inherit_id" ref="hr_payroll.view_hr_payroll_structure_list_view" />
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+            	<xpath expr="/tree[@string='Employee Function']" position="attributes">
+                   <attribute name="string">Salary Structures</attribute>
+                </xpath>
+                <xpath expr="//field[@name='rule_ids']" position="replace">
+                	<field name="rule_ids_names"/>
+                </xpath>
+            </field>
+        </record>
+        
+        <record id="action_view_hr_payroll_structure_list_form_inherit_ebb" model="ir.actions.act_window">
+            <field name="res_model">hr.payroll.structure</field>
+            <field name="view_type">form</field>
+            <field name="view_id" ref="hr_payroll.view_hr_payroll_structure_list_view"/>
+            <field name="search_view_id" ref="hr_payroll.view_hr_payroll_structure_filter"/>
+        </record>
+        
+        <menuitem id="menu_hr_payroll_structure_view_df"
+			action="action_view_hr_payroll_structure_list_form_inherit_ebb"
+			parent="hr_payroll.payroll_configure" sequence="1" name="Salary Structures"/>
+        <!-- Updating Salary Structure -->
+		
+		<!-- Updating Salary Rules Categories-->
+		<record id="hr_salary_rule_category_form_inherit_ebb" model="ir.ui.view">
+            <field name="name">hr.salary.rule.category.form.inherit.ebb</field>
+            <field name="model">hr.salary.rule.category</field>
+            <field name="inherit_id" ref="hr_payroll.hr_salary_rule_category_form" />
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+            	<xpath expr="/form[@string='Salary Categories']" position="attributes">
+                   <attribute name="string">Salary Category</attribute>
+                </xpath>
+            	<xpath expr="//field[@name='parent_id']" position="attributes">
+                   <attribute name="domain">[('id', '!=', id)]</attribute>
+                </xpath>
+            </field>
+        </record>
+        
+        <record id="action_hr_salary_rule_category_inherit_ebb" model="ir.actions.act_window">
+            <field name="res_model">hr.salary.rule.category</field>
+            <field name="view_type">form</field>
+            <field name="view_id" ref="hr_payroll.hr_salary_rule_category_tree"/>
+           <field name="search_view_id" ref="hr_payroll.view_hr_salary_rule_category_filter"/>
+        </record>
+        
+        <menuitem id="menu_hr_salary_rule_category_df" action="action_hr_salary_rule_category_inherit_ebb"
+			parent="hr_payroll.payroll_configure" sequence="11" name="Salary Rule Categories"/>
+        
+		<!-- END Updating Salary Rules Categories-->
+		
+		<!-- Updating Contribution Registers-->
+		
+	<!-- 
+		<record id="action_contribution_register_form_inherit_ebb" model="ir.actions.act_window">
+            <field name="res_model">hr.contribution.register</field>
+            <field name="view_type">form</field>
+            <field name="help">A contribution register is a third party involved in the salary payment of the employees. It can be the social security, the estate or anyone that collect or inject money on payslips.</field>
+            <field name="view_id" ref="hr_payroll.hr_contribution_register_tree"/>
+        </record>
+        <menuitem id="menu_action_hr_contribution_register_form_df"
+			action="action_contribution_register_form_inherit_ebb" parent="hr_payroll.payroll_configure"
+			sequence="14" name="Contribution Registers"/> -->
+		<!-- END Updating Contribution Registers-->
+
+	</data>
+</openerp>

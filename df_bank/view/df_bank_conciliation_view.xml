@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+	<!--15 noviembre 5:00pm  -->
+	<!--30 enero  vivian -->
+		<record id="df_bank_conciliation_form_view" model="ir.ui.view">
+			<field name="name">df.bank.conciliation.form</field>
+			<field name="model">df.bank.conciliation</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<group colspan = "8" col = "8">
+					<field name="partner_id" invisible = "1"/>
+					<field name="date_emission" on_change="onchange_date_emission(date_emission)"/>
+					<field name="account_bank_id" colspan = "6" attrs="{'readonly': [('period_id','=',False)]}" options='{"nocreate": true}' on_change="onchange_account_bank_id(account_bank_id, date_emission)" domain="[('partner_id.id','=',partner_id)]"/> <!--'|',('date_emission','=',False),-->
+					<field name="period_id" attrs="{'readonly': [('date_emission','=',False)]}"/>
+	                <field name="number_statement" readonly="1"/>
+	                <field name="close_conciliation_period" attrs="{'readonly': ['|',('account_bank_id','=',False)]}" on_change="onchange_close_conciliation_period(difference_confirm_conciliation,difference_with_balance_book_CC)"/>
+	                <field name="date_emission_statement" invisible="1"/>
+				</group>
+				<group colspan = "8" col = "8">
+					<separator orientation="horizontal" string="Bank confirmation" colspan = "8" col = "8"/>
+					<newline/>
+	                <field name="initial_bank_balance" readonly="1"/>
+	                <field name="total_debits" readonly="1"/>
+	                <field name="total_credits" readonly="1"/>
+	                <field name="finish_bank_balance_comfirm" readonly="1"/>
+                </group>
+                <group colspan = "8" col = "8">
+	                <group col = "4">
+	                	<separator orientation="horizontal" string="Bank conciliation" colspan = "3" col = "4"/>
+	                	<newline/>
+	                	<field name="opening_balance_book" readonly="1" string="Finish book balance"/>
+	                	<separator orientation="horizontal" string="" colspan = "3" col = "4"/>
+	                	<newline/>
+		                <field name="expenses_in_transit" readonly="1"/>
+		                <button name="see_expenses_in_transit" string="See" type="object" icon="terp-stock_zoom" context="{'date': date_emission, 'account_id': account_bank_id, 'type':'expenses_in_transit'}" />
+		                <field name="transit_revenue" readonly="1"/>
+		                <button name="see_transit_revenue" string="See" type="object" icon="terp-stock_zoom" context="{'date': date_emission, 'account_id': account_bank_id, 'type':'transit_revenue'}"/>
+		                <field name="canceled_expenses" readonly="1" invisible="1"/>
+		                <button name="see_canceled_expenses" string="See" invisible="1" type="object" icon="terp-stock_zoom" context="{'date': date_emission, 'account_id': account_bank_id, 'type':'canceled_expenses'}"/>
+		                <field name="revenue_canceled" readonly="1" invisible="1"/>
+		                <button name="see_revenue_canceled" string="See" invisible="1" type="object" icon="terp-stock_zoom" context="{'date': date_emission, 'account_id': account_bank_id, 'type':'revenue_canceled'}"/>
+		                <field name="credits_indebit" readonly="1" string="Credits indebit"/>
+		                <button name="function_see_credits_indebit" string="See" type="object" icon="terp-stock_zoom" context="{'date': date_emission_statement}"/>
+		                <field name="dedits_indebit" readonly="1" string="Dedits indebit"/>
+		                <button name="function_see_dedits_indebit" string="See" type="object" icon="terp-stock_zoom" context="{'date': date_emission_statement}"/>
+		                <separator orientation="horizontal" string="" colspan = "3" col = "4"/>
+	                	<newline/>
+	                	<field name="finish_book_balance_bank_conciliation" readonly="1"/>
+	                </group>
+	                <group col = "4">
+	                	<separator orientation="horizontal" string="Book confirmation" colspan = "3" col = "4"/>
+	                	<newline/>
+	                	<field name="finish_bank_balance" readonly="1"/>
+	                	<separator orientation="horizontal" string="" colspan = "3" col = "4"/>
+	                	<field name="expenses_cast" readonly="1" string="Less expenses in transit"/>
+		                <button name="see_expenses_in_transit" string="See" type="object" icon="terp-stock_zoom" context="{'date': date_emission, 'account_id': account_bank_id, 'type':'expenses_in_transit'}" />
+		                <field name="issued_income" readonly="1" string="More transit revenue"/>
+		                <button name="see_transit_revenue" string="See" type="object" icon="terp-stock_zoom" context="{'date': date_emission, 'account_id': account_bank_id, 'type':'transit_revenue'}"/>
+		               <!-- <field name="expenses_cast" readonly="1" invisible="1"/>-->
+		                <button name="see_expenses_cast" string="See" invisible="1" type="object" icon="terp-stock_zoom" context="{'date': date_emission, 'account_id': account_bank_id, 'type':'expenses_cast'}"/>
+		               <!-- <field name="issued_income" readonly="1" invisible="1"/>-->
+		                <button name="see_issued_income" string="See" invisible="1" type="object" icon="terp-stock_zoom" context="{'date': date_emission, 'account_id': account_bank_id, 'type':'issued_income'}"/>
+		                <field name="canceled_expenses_confirm" readonly="1" string="Credits indebit"/>
+		                <button name="function_see_credits_indebit" string="See" type="object" icon="terp-stock_zoom" context="{'date': date_emission_statement}"/>
+		                <button name="see_canceled_expenses" string="See" invisible="1" type="object" icon="terp-stock_zoom" context="{'date': date_emission, 'account_id': account_bank_id, 'type':'canceled_expenses'}"/>
+		                <field name="revenue_canceled_confirm" readonly="1" string="Dedits indebit"/>
+		                <button name="function_see_dedits_indebit" string="See" type="object" icon="terp-stock_zoom" context="{'date': date_emission_statement}"/>
+		                <button name="see_revenue_canceled" string="See" invisible="1" type="object" icon="terp-stock_zoom" context="{'date': date_emission, 'account_id': account_bank_id, 'type':'revenue_canceled'}"/>
+		                <separator orientation="horizontal" string="" colspan = "3" col = "4"/>
+	                	<field name="finish_book_balance_confirmation_books" readonly="1"/>
+	                </group>
+	                <group colspan = "8" col = "6">
+						<separator orientation="horizontal" string="Differences" colspan = "8" col = "6"/>
+						<newline/>
+		                <field name="difference_confirm_conciliation" readonly="1"/>
+		                <field name="difference_with_balance_book_CC" readonly="1" invisible="1"/>
+		                <field name="balance_book_CC" readonly="1"/>
+                	</group>
+	                <group colspan = "8" col = "6">
+		                <field name="state" widget="statusbar" statusbar_visible="draft,closed" colspan="2"/>
+		                <label string="" colspan="4"/>
+		                <button name="reconcile" string="Reconcile" type="object" icon="STOCK_REFRESH" context="{'date': date_emission, 'account_id': account_bank_id}" attrs="{'invisible': ['|',('account_bank_id','=',False)]}"/>
+	                </group>
+                </group>
+			</field>
+		</record>
+		<!-- Bank Conciliation Statement Tree-->
+		<record id="df_bank_conciliation_tree_view" model="ir.ui.view">
+			<field name="name">df.bank.conciliation.tree</field>
+			<field name="model">df.bank.conciliation</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree options='{"isClarkGable": false, "deletable": false}'>
+					<field name="partner_id"/>
+					<field name="account_bank_id"/> 
+					<field name="date_emission"/>
+	                <field name="number_statement"/>
+	                <field name="finish_bank_balance"/>
+	                <field name="expenses_in_transit"/>
+					<field name="transit_revenue"/> 
+					<field name="canceled_expenses"/>
+	                <field name="revenue_canceled"/>
+	                <field name="finish_book_balance_bank_conciliation"/>
+	                <field name="close_conciliation_period"/>
+	                <field name="state"/>
+	            </tree>    
+			</field>
+		</record>
+		
+		<!-- Search view -->
+		 <record id="df_bank_conciliation_search_view" model="ir.ui.view">
+			<field name="name">df.bank.conciliation.search</field>
+			<field name="model">df.bank.conciliation</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search>
+					<group>
+						<!--<field name="partner_id" invisible = "1"/>domain="[('partner_id.id','=',partner_id)]"-->
+						<field name="account_bank_id" widget='selection' />
+		                <field name="date_emission"/>
+		                <field name="number_statement"/>
+	             	</group>
+	             	<newline/>
+	             	<group expand="0" string="Group By...">
+	             		
+	             	</group>
+             	</search>
+			</field>
+		 </record> 
+			
+		<!--  Statements Action -->
+		<record id="df_action_bank_conciliation_form" model="ir.actions.act_window">
+			<field name="name">Bank Conciliation</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.bank.conciliation</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_bank_conciliation_tree_view"/> 
+		</record>
+		
+		<!-- <record model="ir.actions.act_window.view" id="action_bank_conciliationt_tree">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_bank_conciliation_tree_view"/>
+            <field name="act_window_id" ref="df_action_bank_conciliation_form"/>
+        </record>
+        <record model="ir.actions.act_window.view" id="action_bank_conciliation_form">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="df_bank_conciliation_form_view"/>
+            <field name="act_window_id" ref="df_action_bank_conciliation_form"/>
+        </record>-->
+		<!-- Statements Action -->
+		<!--Statements Menu Item -->
+		<menuitem id="df_conciliation_item_menu" 
+					name="Bank conciliation" 
+					parent="df_bank_group_menu"
+					action="df_action_bank_conciliation_form" 
+					sequence="5"/>	
+		<!-- End Statements Menu Item -->
+	</data>
+</openerp>
+

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<delete model="ir.ui.menu" search="[('name','=','Supplier Payment')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Customer Charges')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Account Advance Charges')]" />
+		
+		<record id="df_view_invoice_customer" model="ir.ui.view">
+           <field name="name">df.account.invoice.customer.pay</field>
+           <field name="model">account.invoice</field>
+           <field name="type">form</field>
+           <field name="inherit_id" ref="account_voucher.view_invoice_customer"/>
+           <field name="arch" type="xml">
+           <button name="invoice_pay_customer" position="attributes">
+           		<attribute name="invisible">1</attribute>
+           </button>
+           </field>
+        </record>
+        
+        <record id="df_view_invoice_supplier" model="ir.ui.view">
+            <field name="name">df.account.invoice.supplier.pay</field>
+            <field name="model">account.invoice</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="account_voucher.view_invoice_supplier"/>
+            <field name="arch" type="xml">
+                <button name="invoice_pay_customer" position="attributes">
+           			<attribute name="invisible">1</attribute>
+           		</button>
+            </field>
+        </record>
+	</data>
+</openerp>

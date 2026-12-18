@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		
+		<!-- Parent menus -->	
+		<menuitem id="menu_top_desoft_erp" name="Energy" sequence="20" web_icon="images/icon.png" web_icon_hover="images/icon_hover.png" parent="df_base.menu_extra_global"/>
+		<menuitem id="menu_left_desoft_energy_periodical_processing" name="Periodical Processing" parent="menu_top_desoft_erp" sequence="30" />
+		<menuitem id="menu_left_desoft_energy_report" name="Energy" parent="df_base.menu_left_df_reporting_extras" sequence="20"/>
+    	
+    	<!-- Sub menus configuration -->
+    	<menuitem id="menu_left_desoft_energy_configuration_energy_source" name="Energy Source" parent="df_base.menu_left_df_configuration_extras" sequence="20" />
+    	<menuitem id="menu_left_desoft_energy_configuration_card" name="Magnetic Card" parent="df_base.menu_left_df_configuration_extras" sequence="20" />
+    	<menuitem id="menu_left_desoft_energy_configuration_vehicles" name="Fleet" parent="df_base.menu_left_df_configuration_extras" sequence="20"/>
+    	<menuitem id="menu_left_desoft_energy_configuration_electricity" name="Electricity" parent="df_base.menu_left_df_configuration_extras" sequence="20"/>
+    	
+    	
+		<!-- Tool menu -->
+		<menuitem name="Generic energy sources" action="df_action_energy_generic_form" id="menu_left_energy_generic_list" sequence="1" parent="menu_left_desoft_energy_configuration_energy_source" />
+	 	<menuitem name="Type energy sources" action="df_action_energy_type_form" id="menu_left_energy_types_list" sequence="2" parent="menu_left_desoft_energy_configuration_energy_source" />
+	 	<menuitem name="Energy sources" action="df_action_energy_source_form" id="menu_left_energy_source_list" sequence="3" parent="menu_left_desoft_energy_configuration_energy_source" />
+		<menuitem name="Activities" action="df_action_energy_activities_company_form" id="menu_left_energy_activities_company_list" sequence="6" parent="menu_left_desoft_energy_configuration_energy_source" />
+		
+		
+		<menuitem name="Closing period" action="df_action_magnetic_card_done_form" id="menu_left_energy_done" sequence="100" parent="menu_left_desoft_energy_periodical_processing"/>
+	</data>
+</openerp>
+

@@ -1,0 +1,117 @@
+<?xml version="1.0"?>
+<openerp>
+	<data>
+			
+		<!--Dashboards and menus of pending support documents -->
+		<!-- ************************************************************************ -->
+		<!-- Form Dashboard of Pending Support Documents-->
+		<record model="ir.ui.view" id="board_pending_documents_form">
+			<field name="name">board.documents.form.pending</field>
+			<field name="model">board.board</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Pending Documents Board">
+					<separator string="Board Support Documents Pending" colspan="1"/>
+					<newline/>
+					<board style="1">
+						<column>
+							<action string="Graphic of Pending Support Documents"
+								name="%(action_view_support_document_graph)d"
+								view_mode="graph"/>      
+							<action string="Table of Pending Support Documents"
+								name="%(action_view_support_document_tree)d"
+								view_mode="tree"/>    
+						</column>
+					</board>
+				</form>
+			</field>
+		</record>
+         
+		<!-- Actions Dashboard of Pending Support Documents-->
+		<record model="ir.actions.act_window" id="open_board_pending_documents">
+			<field name="name">Statistics of Pending Documents</field>
+			<field name="res_model">board.board</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="view_id" ref="board_pending_documents_form"/>
+		</record>
+        
+  
+		<!--Dashboards and menus of documents by month-->
+		<!-- ******************************************************************************************* -->         
+            
+		<!-- Form Dashboard of Statistics of Documents by month-->
+		<record model="ir.ui.view" id="board_statistics_documents_month_form">
+			<field name="name">board.documents.form.month</field>
+			<field name="model">board.board</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Statistics Board of Documents by Month">
+					<separator string="Statistics Board of Documents by Month" colspan="1"/>
+					<newline/>
+					<board style="1">
+						<column>
+							<action string="Statistics Graphic of Documents by Month"
+								name="%(action_view_statistics_docs_graph)d"
+								view_mode="graph"/> 
+							<action string="Statistics Table of Documents by Month"
+								name="%(action_view_statistics_docs)d"
+								view_mode="tree"/>
+						</column>
+					</board>
+				</form>
+			</field>
+		</record>
+         
+		<!-- Actions Dashboard of Documents by month-->
+		<record model="ir.actions.act_window" id="open_board_statistics_documents_month">
+			<field name="name">Statistics of Documents by month</field>
+			<field name="res_model">board.board</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="view_id" ref="board_statistics_documents_month_form"/>
+		</record>
+        
+		<!-- Menu's Dashboard of Statistics of Documents by month-->
+		
+            
+		<!--Dashboards and menus of documents by user-->
+		<!-- ******************************************************************************************* --> 
+	  
+		<!-- Form Dashboard of Statistics of Documents by User-->
+		<record model="ir.ui.view" id="board_statistics_documents_user_form">
+			<field name="name">board.documents.form.muser</field>
+			<field name="model">board.board</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Statistics Board of Documents by User">
+					<separator string="Statistics Board of Documents by User" colspan="1"/>
+					<newline/>
+					<board style="1">
+						<column>
+							<action string="Statistics Graphic of Documents by User"
+								name="%(document.action_view_user_graph)d"
+								view_mode="graph"/> 
+							<action string="Statistics Table of Documents by User"
+								name="%(action_view_statistics_docs1)d"
+								view_mode="tree"/>
+						</column>
+					</board>
+				</form>
+			</field>
+		</record>
+         
+		<!-- Actions Dashboard of Documents by User-->
+		<record model="ir.actions.act_window" id="open_board_statistics_documents_user">
+			<field name="name">Statistics of Documents by User</field>
+			<field name="res_model">board.board</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="view_id" ref="board_statistics_documents_user_form"/>
+		</record>
+		
+		<!--Eliminando menus -->
+
+
+	</data>
+</openerp>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+		<record id="df_account_view_partner_property_form_inherit" model="ir.ui.view">
+            <field name="name">df.account.res.partner.property.form.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="type">form</field>
+            <field name="priority">3</field>
+            <field name="inherit_id" ref="account.view_partner_property_form"/>
+            <field name="arch" type="xml">
+            	<page string="Accounting" position="attributes">
+            		<attribute name="attrs">{'invisible': [('customer', '=', False),('supplier', '=', False),('employee', '=', False)]}</attribute>
+            	</page>
+                <xpath expr="//field[@name='property_account_receivable']" position="after">
+                	<field name="property_account_long_term_receivable" attrs="{'invisible': [('customer', '=', False)]}"/>
+                	<field name="property_account_receivable_effects" attrs="{'invisible': [('customer', '=', False)]}"/>
+                	<field name="property_account_long_term_receivable_effects" attrs="{'invisible': [('customer', '=', False)]}"/>
+                	<field name="property_account_anticipate_receivable" attrs="{'invisible': [('customer', '=', False)]}"/>
+                	<field name="property_account_third_party_receivable" attrs="{'invisible': [('customer', '=', False)]}"/>
+                </xpath>
+                <xpath expr="//field[@name='property_account_payable']"  position="after">
+                	<field name="property_account_long_term_payable" attrs="{'invisible': [('supplier', '=', False)]}"/>
+                	<field name="property_account_payable_effects" attrs="{'invisible': [('supplier', '=', False)]}"/>
+                	<field name="property_account_long_term_payable_effects" attrs="{'invisible': [('supplier', '=', False)]}"/>
+                	<field name="property_account_anticipate_payable" attrs="{'invisible': [('supplier', '=', False)]}"/>
+                	<field name="property_account_third_party_payable" attrs="{'invisible': [('supplier', '=', False)]}"/>
+                </xpath>
+                 <field name="property_account_receivable" position="attributes">
+                	<attribute name="attrs">{'invisible': [('customer', '=', False)],'required': [('customer', '=', True)]}</attribute>
+                </field>
+                 <field name="property_account_position" position="attributes">
+                	<attribute name="attrs">{'invisible': [('customer', '=', False)]}</attribute>
+                </field>
+                 <field name="property_payment_term" position="attributes">
+                	<attribute name="attrs">{'invisible': [('customer', '=', False)]}</attribute>
+                </field>
+                <separator string="Customer Accounting Properties" position="attributes">
+                	<attribute name="attrs">{'invisible': [('customer', '=', False)]}</attribute>
+                </separator>
+                <separator string="Supplier Accounting Properties" position="attributes">
+                	<attribute name="attrs">{'invisible': [('supplier', '=', False)]}</attribute>
+                </separator>
+                 <field name="property_account_payable" position="attributes">
+                	<attribute name="attrs">{'invisible': [('supplier', '=', False)],'required': [('supplier', '=', True)]}</attribute>
+                </field>
+                <separator string="Customer Credit" position="attributes">
+                	<attribute name="attrs">{'invisible': [('customer', '=', False)]}</attribute>
+                </separator>
+                <field name="credit" position="attributes">
+                	<attribute name="attrs">{'invisible': [('customer', '=', False)]}</attribute>
+                </field>
+                <field name="credit_limit" position="attributes">
+                	<attribute name="attrs">{'invisible': [('customer', '=', False)]}</attribute>
+                </field>
+                <separator string="Supplier Debit" position="attributes">
+                	<attribute name="attrs">{'invisible': [('supplier', '=', False)]}</attribute>
+                </separator>
+                <field name="debit" position="attributes">
+                	<attribute name="attrs">{'invisible': [('supplier', '=', False)]}</attribute>
+                </field>
+            </field>
+        </record>
+		<record id="df_account_view_res_partner_reconcile_inherit" model="ir.ui.view">
+            <field name="name">df.account.view.res.partner.reconcile.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="type">form</field>
+            <field name="priority">3</field>
+            <field name="inherit_id" ref="account.view_res_partner_reconcile"/>
+            <field name="arch" type="xml">
+                <field name="last_reconciliation_date" position="attributes">
+                	<attribute name="attrs">{'invisible': [('customer', '=', False)]}</attribute>
+                </field>
+            </field>
+        </record>
+        <record id="df_bank_account_form_view_inherit" model="ir.ui.view">
+			<field name="name">df_account_bank_account_form_view</field>
+			<field name="model">res.partner.bank</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="base.view_partner_bank_form" />
+			<field name="priority">19</field>
+			<field name="arch" type="xml">
+				<group name="accounting" position="attributes">
+					 <attribute name="invisible">not context.get('companies',False)</attribute>
+				</group>
+			</field>
+		</record> 
+    </data>
+</openerp>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data noupdate="1">
+
+        <record id="seq_type_asset_inventory" model="ir.sequence.type">
+            <field name="name">Asset Inventory</field>
+            <field name="code">asset_inventory_sequence</field>
+        </record>
+
+        <record forcecreate="1" id="seq_asset_inventory_id" model="ir.sequence">
+            <field name="name">Asset Inventory</field>
+            <field name="code">asset_inventory_sequence</field>
+            <field name="type" ref="df_asset.seq_asset_sequence_id"/>
+            <field name="padding" eval="1"/>
+            <field name="prefix">INVAFT%(year)s</field>
+        </record>
+
+    </data>
+</openerp>

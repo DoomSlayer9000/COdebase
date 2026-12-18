@@ -1,0 +1,877 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>	
+	
+		<!-- Generals nominative-->	
+		<record id="df_hr_generals_reports_view_search" model="ir.ui.view">
+			<field name="name">Nominative reports</field>
+			<field name="model">df.hr.generals.report</field>						
+			<field name="type">search</field>	
+			<field name="arch" type="xml">			
+                <search string="Nominative reports">
+                	<field name="emp_name"/>
+                    <field name="scholarly_level"/>  
+                    <field name="academic_title_id"/>
+                    <field name="occupational_category"/> 
+                    <field name="defense_location"/> 
+                    <field name="blood_type"/>                                                                                                                                    
+                    <newline/>
+                    <group expand="1" string="Group by...">
+	                    <filter string="Employee Name" icon="terp-personal" context="{'group_by':'emp_name'}"/>
+	                    <filter string="Department" context="{'group_by':'department'}"/>
+	                    <filter string="Scholarly Level" icon="terp-stock_format-scientific" context="{'group_by':'scholarly_level'}"/>  
+	                    <filter string="Academic Title" icon="STOCK_NEW" context="{'group_by':'academic_title_id'}"/> 
+	                    <filter string="Occupational category" icon="STOCK_PASTE" context="{'group_by':'occupational_category'}"/>
+	                    <filter string="Defense Location" icon="star-on" context="{'group_by':'defense_location'}"/>
+	                    <filter string="Blood type" icon="STOCK_COLOR_PICKER" context="{'group_by':'blood_type'}"/>	                    	                    	                    	                                           
+	                </group>                                             
+                </search>
+            </field>
+		</record>
+		
+		<record id="df_hr_generals_reports_view_tree" model="ir.ui.view">
+            <field name="name">df.hr.generals.report.tree</field>
+            <field name="model">df.hr.generals.report</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Nominative reports" options='{"deletable":false,"addable":null,"isClarkGable":false}'>
+                    <field name="code"/> 
+                    <field name="identification_id"/> 
+                    <field name="emp_name" /> 
+                    <field name="department" />
+                    <field name="scholarly_level" invisible="1"/>
+                    <field name="academic_title_id" invisible="1"/> 
+                    <field name="occupational_category" invisible="1"/> 
+                    <field name="defense_location" invisible="1"/>  
+                    <field name="blood_type" invisible ="1"/>                                                                                                                      
+                </tree>
+            </field>
+     	</record>     	
+		
+		<record id="df_hr_generals_reports_action" model="ir.actions.act_window">			
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.generals.report</field>
+			<field name="view_type">form</field>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_hr_generals_reports_view_tree"/>
+            <field name="search_view_id" ref="df_hr_generals_reports_view_search"/>
+		</record>
+		
+		<!-- Professions nominative-->	
+		<record id="df_hr_professions_trades_reports_view_search" model="ir.ui.view">
+			<field name="name">Professions</field>
+			<field name="model">df.hr.professions.trades.report</field>						
+			<field name="type">search</field>	
+			<field name="arch" type="xml">			
+                <search string="Professions"> 
+                	<field name="emp_name"/> 
+                	<field name="profession"/>
+                	<newline/>
+                    <group expand="1" string="Group by...">
+                    	<filter string="Employee Name" icon="terp-personal" context="{'group_by':'emp_name'}"/>
+	                    <filter string="Department" context="{'group_by':'department'}"/>
+	                    <filter string="Academic Title" icon="STOCK_NEW" context="{'group_by':'profession'}"/>	                   	                    	                    	                                           
+	                </group>                	                                  
+                </search>
+            </field>
+		</record>
+		
+		<record id="df_hr_professions_trades_reports_view_tree" model="ir.ui.view">
+            <field name="name">Professions</field>
+            <field name="model">df.hr.professions.trades.report</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Professions" options='{"deletable":false,"addable":null,"isClarkGable":false}'>
+                	<field name="code"/>                     
+                    <field name="emp_name" /> 
+                    <field name="department"/> 
+                    <field name="profession"/>                                                                                                                                         
+                </tree>
+            </field>
+     	</record>     	
+		
+		<record id="df_hr_professions_trades_reports_action" model="ir.actions.act_window">			
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.professions.trades.report</field>
+			<field name="view_type">form</field>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_hr_professions_trades_reports_view_tree"/>
+            <field name="search_view_id" ref="df_hr_professions_trades_reports_view_search"/>
+		</record> 
+		
+		
+		
+		<!--Clothing and footwear nominative--> 	
+		<record id="df_hr_sizes_clothing_footwear_reports_view_search" model="ir.ui.view">
+			<field name="name">Clothing and footwear</field>
+			<field name="model">df.hr.sizes.clothing.footwear.report</field>						
+			<field name="type">search</field>	
+			<field name="arch" type="xml">			
+                <search string="Clothing and footwear">                	
+                	<field name="emp_name"/>
+                	<field name="clothing_item"/>
+                	<field name="size"/>
+                	<newline/>
+                    <group expand="1" string="Group by...">
+	                    <filter string="Employee Name" icon="terp-personal" context="{'group_by':'emp_name'}"/>	                    
+	                    <filter string="Clothing item" icon="terp-stock_symbol-selection" context="{'group_by':'clothing_item'}"/>
+	                    <filter string="Size" icon="terp-stock_format-default" context="{'group_by':'size'}"/>	                   	                    	                    	                                           
+	                </group>                	                                  
+                </search>
+            </field>
+		</record>
+		
+		<record id="df_hr_sizes_clothing_footwear_reports_view_tree" model="ir.ui.view">
+            <field name="name">Clothing and footwear</field>
+            <field name="model">df.hr.sizes.clothing.footwear.report</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Clothing and footwear" options='{"deletable":false,"addable":null,"isClarkGable":false}'>
+                	<field name="code"/>
+                	<field name="emp_name"/>
+                	<field name="clothing_item"/>
+                	<field name="size"/>                                                                                                                                          
+                </tree>
+            </field>
+     	</record>     	
+		
+		<record id="df_hr_sizes_clothing_footwear_reports_action" model="ir.actions.act_window">			
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.sizes.clothing.footwear.report</field>
+			<field name="view_type">form</field>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_hr_sizes_clothing_footwear_reports_view_tree"/>
+            <field name="search_view_id" ref="df_hr_sizes_clothing_footwear_reports_view_search"/>
+		</record>
+		
+		<!-- Diseases nominative--> 	
+		<record id="df_hr_diseases_reports_view_search" model="ir.ui.view">
+			<field name="name">Diseases</field>
+			<field name="model">df.hr.diseases.report</field>						
+			<field name="type">search</field>	
+			<field name="arch" type="xml">			
+                <search string="Diseases">
+                    <field name="emp_name"/>
+                    <field name="chronic_disease"/>  
+                    <field name="allergic"/>
+                    <newline/>
+                    <group expand="1" string="Group by...">	                    
+	                    <filter string="Employee Name" icon="terp-personal" context="{'group_by':'emp_name'}"/>	                    
+	                    <filter string="Diseases" icon="kanban-stop" context="{'group_by':'chronic_disease'}"/>
+	                    <filter string="Allergic" icon="gtk-no" context="{'group_by':'allergic'}"/>	                   	                    	                    	                                           
+	                </group>                                   
+                </search>
+            </field>
+		</record>
+		
+		<record id="df_hr_diseases_reports_view_tree" model="ir.ui.view">
+            <field name="name">Diseases</field>
+            <field name="model">df.hr.diseases.report</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Diseases" options='{"deletable":false,"addable":null,"isClarkGable":false}'>
+                 	<field name="code"/> 
+                    <field name="emp_name"/> 
+                    <field name="chronic_disease"/>   
+                    <field name="allergic"/>                                                                                                                                                        
+                </tree>
+            </field>
+     	</record>     	
+		
+		<record id="df_hr_diseases_reports_action" model="ir.actions.act_window">			
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.diseases.report</field>
+			<field name="view_type">form</field>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_hr_diseases_reports_view_tree"/>
+            <field name="search_view_id" ref="df_hr_diseases_reports_view_search"/>
+		</record> 
+		
+		<!-- Political integration nominative--> 	
+		<record id="df_hr_political_integration_reports_view_search" model="ir.ui.view">
+			<field name="name">Political integration</field>
+			<field name="model">df.hr.political.integration.report</field>						
+			<field name="type">search</field>	
+			<field name="arch" type="xml">			
+                <search string="Political integration">
+                    <field name="emp_name"/> 
+                    <field name="political_affiliation"/>
+                    <newline/>
+                    <group expand="1" string="Group by...">	                    
+	                    <filter string="Employee Name" icon="terp-personal" context="{'group_by':'emp_name'}"/>
+	                    <filter string="Department" context="{'group_by':'department_name'}"/>
+	                    <filter string="Political affiliation" icon="terp-gtk-jump-to-ltr" context="{'group_by':'political_affiliation'}"/>	                    	                   	                    	                    	                                           
+	                </group>                                   
+                </search>
+            </field>
+		</record>
+		
+		<record id="df_hr_political_integration_reports_view_tree" model="ir.ui.view">
+            <field name="name">Political integration</field>
+            <field name="model">df.hr.political.integration.report</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Political integration" options='{"deletable":false,"addable":null,"isClarkGable":false}'>
+                    <field name="code"/> 
+                    <field name="emp_name"/>
+                    <field name="department_name"/>
+                    <field name="political_affiliation"/>                                                                                                                            
+                </tree>
+            </field>
+     	</record>     	
+		
+		<record id="df_hr_political_integration_reports_action" model="ir.actions.act_window">			
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.political.integration.report</field>
+			<field name="view_type">form</field>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_hr_political_integration_reports_view_tree"/>
+            <field name="search_view_id" ref="df_hr_political_integration_reports_view_search"/>
+		</record>
+		
+		<!-- Rango de edad nominative--> 	
+		<record id="df_hr_age_rank_reports_view_search" model="ir.ui.view">
+			<field name="name">Age rank</field>
+			<field name="model">df.hr.age.rank.report</field>						
+			<field name="type">search</field>	
+			<field name="arch" type="xml">			
+                <search string="Age rank">
+                    <field name="emp_name"/> 
+                    <field name="age_rank"/>
+                    <newline/>
+                    <group expand="1" string="Group by...">	                    
+	                    <filter string="Employee Name" icon="terp-personal" context="{'group_by':'emp_name'}"/>
+	                    <filter string="Department" context="{'group_by':'department_name'}"/>
+	                    <filter string="Age rank" icon="terp-go-week" context="{'group_by':'age_rank'}"/>	                    	                   	                    	                    	                                           
+	                </group>                                   
+                </search>
+            </field>
+		</record>
+		
+		<record id="df_hr_age_rank_reports_view_tree" model="ir.ui.view">
+            <field name="name">Age rank</field>
+            <field name="model">df.hr.age.rank.report</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Age rank" options='{"deletable":false,"addable":null,"isClarkGable":false}'>
+                    <field name="code"/> 
+                    <field name="emp_name"/>
+                    <field name="department_name"/>
+                    <field name="age_rank" invisible="1"/>                                                                                                                            
+                </tree>
+            </field>
+     	</record>     	
+		
+		<record id="df_hr_age_rank_reports_action" model="ir.actions.act_window">			
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.age.rank.report</field>
+			<field name="view_type">form</field>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_hr_age_rank_reports_view_tree"/>
+            <field name="search_view_id" ref="df_hr_age_rank_reports_view_search"/>
+		</record>
+		
+		<!-- Rango de antiguedad nominative--> 	
+		<record id="df_hr_antiquity_rank_reports_view_search" model="ir.ui.view">
+			<field name="name">Antiquity rank</field>
+			<field name="model">df.hr.antiquity.rank.report</field>						
+			<field name="type">search</field>	
+			<field name="arch" type="xml">			
+                <search string="Antiquity rank">
+                    <field name="emp_name"/> 
+                    <field name="antiquity_rank"/>
+                    <newline/>
+                    <group expand="1" string="Group by...">	                    
+	                    <filter string="Employee Name" icon="terp-personal" context="{'group_by':'emp_name'}"/>
+	                    <filter string="Department" context="{'group_by':'department_name'}"/>
+	                    <filter string="Antiquity rank" icon="terp-go-week" context="{'group_by':'antiquity_rank'}"/>	                    	                   	                    	                    	                                           
+	                </group>                                   
+                </search>
+            </field>
+		</record>
+		
+		<record id="df_hr_antiquity_rank_reports_view_tree" model="ir.ui.view">
+            <field name="name">Antiquity rank</field>
+            <field name="model">df.hr.antiquity.rank.report</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Antiquity rank" options='{"deletable":false,"addable":null,"isClarkGable":false}'>
+                    <field name="code"/> 
+                    <field name="emp_name"/>
+                    <field name="department_name"/>
+                    <field name="antiquity_rank" invisible="1"/>                                                                                                                            
+                </tree>
+            </field>
+     	</record>     	
+		
+		<record id="df_hr_antiquity_rank_reports_action" model="ir.actions.act_window">			
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.antiquity.rank.report</field>
+			<field name="view_type">form</field>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_hr_antiquity_rank_reports_view_tree"/>
+            <field name="search_view_id" ref="df_hr_antiquity_rank_reports_view_search"/>
+		</record>
+		
+		<!-- Employee in position by article nominative--> 	
+		<record id="df_hr_employee_article_position_report_view_search" model="ir.ui.view">
+			<field name="name">Employee in position by article</field>
+			<field name="model">df.hr.employee.article.position.report</field>						
+			<field name="type">search</field>	
+			<field name="arch" type="xml">			
+                <search string="Employee in position by article">
+                    <field name="emp_name"/> 
+                    <field name="department_name"/>
+                    <newline/>
+                    <group expand="1" string="Group by...">	                    
+	                    <filter string="Employee Name" icon="terp-personal" context="{'group_by':'emp_name'}"/>
+	                    <filter string="Department" context="{'group_by':'department_name'}"/>
+	                    <filter string="Article" icon="gtk-file" context="{'group_by':'article_name'}"/>
+	                    <filter string="Position" icon="terp-personal+" context="{'group_by':'position_name'}"/>	                    	                   	                    	                    	                                           
+	                </group>                                   
+                </search>
+            </field>
+		</record>
+		
+		<record id="df_hr_employee_article_position_report_view_tree" model="ir.ui.view">
+            <field name="name">Employee in position by article</field>
+            <field name="model">df.hr.employee.article.position.report</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Employee in position by article" options='{"deletable":false,"addable":null,"isClarkGable":false}'>
+                    <field name="code"/> 
+                    <field name="emp_name"/>
+                    <field name="department_name"/>
+                    <field name="article_name"/>
+                    <field name="position_name"/>
+                    <field name="date_start"/>
+                    <field name="date_end"/>                   
+                    <field name="observations" invisible="1"/>                                                                                                                                                
+                </tree>
+            </field>
+     	</record>     	
+		
+		<record id="df_hr_employee_article_position_report_action" model="ir.actions.act_window">			
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.employee.article.position.report</field>
+			<field name="view_type">form</field>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_hr_employee_article_position_report_view_tree"/>
+            <field name="search_view_id" ref="df_hr_employee_article_position_report_view_search"/>
+		</record>		
+		
+		<!-- Generals statistical-->	
+		<record id="df_hr_statistical_report_view_search" model="ir.ui.view">
+			<field name="name">Statistical Report</field>
+			<field name="model">df.hr.statistical.report</field>						
+			<field name="type">search</field>	
+			<field name="arch" type="xml">			
+                <search string="Statistical Reports">
+                	<group expand="1" string="Extended Filters...">
+						<field name="department_id" widget="selection"/>
+					</group>
+					<newline/>
+	                <group expand="1" string="Group by...">
+	                    <filter string="Department" name="department" icon="terp-go-home" domain="[]" context="{'group_by':'department_id'}"/>
+	                    <separator orientation="vertical"/>
+	                    <filter string="Skin Color" icon="terp-partner" context="{'group_by':'skin_color'}"/>
+	                    <filter string="Blood type" name="blood" icon="terp-gdu-smart-failing" context="{'group_by':'blood_type'}"/>
+	                    <newline/>	                      
+	                	<filter string="Scholarly Level" icon="terp-stock_format-scientific" context="{'group_by':'scholarly_level_id'}"/>
+	                	<filter string="Occupational Category" icon="STOCK_PASTE" context="{'group_by':'occupational_category'}"/>
+	               		<filter string="Salarial Group" icon="terp-dolar" context="{'group_by':'salarial_group'}"/>
+	               		<filter string="Defense Location" icon="STOCK_GOTO_TOP" context="{'group_by':'defense_location'}"/>	                	
+	                </group>
+                </search>
+            </field>
+		</record>
+		
+		<record id="df_hr_statistical_report_view_tree" model="ir.ui.view">
+            <field name="name">df.hr.statistical.report.tree</field>
+            <field name="model">df.hr.statistical.report</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Statistical Report">
+                	<field name="department_id" invisible="1"/>
+                	<field name="scholarly_level_id" invisible="1"/>
+                	<field name="occupational_category" invisible="1"/>
+                	<field name="salarial_group" invisible="1"/>
+                	<field name="skin_color" invisible="1"/>               	
+                	<field name="blood_type" invisible ="1"/>
+                	<field name="defense_location" invisible ="1"/>
+                	<field name="male" sum="Male Total"/>
+                	<field name="female" sum="Female Total"/>
+                	<field name="undefined" sum="Undefined Total"/>
+                	<field name="total" sum="Total"/>
+                </tree>
+            </field>
+     	</record>     	
+		
+		<record id="df_hr_statistical_report_action" model="ir.actions.act_window">			
+			<field name="type">ir.actions.act_window</field>
+			<field name="name">Statistical Report</field>
+			<field name="res_model">df.hr.statistical.report</field>
+			<field name="view_type">form</field>
+            <field name="view_mode">tree</field>
+            <field name="context">{'search_default_department':1,'group_by_no_leaf':1,'group_by':[]}</field>
+            <field name="view_id" ref="df_hr_statistical_report_view_tree"/>
+            <field name="search_view_id" ref="df_hr_statistical_report_view_search"/>
+		</record>
+		
+		<!-- Contract type statistical--> 	
+		<record id="df_hr_contract_statistical_report_view_search" model="ir.ui.view">
+			<field name="name">Contract type</field>
+			<field name="model">df.hr.contract.statistical.report</field>						
+			<field name="type">search</field>	
+			<field name="arch" type="xml">			
+                <search string="Contract type">
+                    <field name="contract_type"/>
+					<field name="department_id" widget="selection"/>
+					<newline/>
+                    <group expand="1" string="Group by...">	                    
+	                    <filter string="Department" name="department" icon="terp-go-home" domain="[]" context="{'group_by':'department_id'}"/>
+	                    <separator orientation="vertical"/>
+	                    <filter string="Contract Type" name="contract" icon="gtk-index" context="{'group_by':'contract_type'}"/>	                    	                   	                    	                    	                                           
+	                </group>                                   
+                </search>
+            </field>
+		</record>
+		
+		<record id="df_hr_contract_statistical_report_view_tree" model="ir.ui.view">
+            <field name="name">Contract type</field>
+            <field name="model">df.hr.contract.statistical.report</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Contract type">
+                	<field name="department_id" invisible="1"/>
+                    <field name="contract_type" invisible ="1"/>
+                    <field name="male" sum="Male Total"/>
+                	<field name="female" sum="Female Total"/>
+                	<field name="undefined" sum="Undefined Total"/>
+                	<field name="total" sum="Total"/>                                                                                                                            
+                </tree>
+            </field>
+     	</record>     	
+		
+		<record id="df_hr_contract_statistical_report_action" model="ir.actions.act_window">			
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.contract.statistical.report</field>
+			<field name="view_type">form</field>
+            <field name="view_mode">tree</field>
+            <field name="context">{'search_default_contract':1,'group_by_no_leaf':1,'group_by':[]}</field>
+            <field name="view_id" ref="df_hr_contract_statistical_report_view_tree"/>
+            <field name="search_view_id" ref="df_hr_contract_statistical_report_view_search"/>
+		</record>
+		
+		<!-- Age Rank statistical--> 	
+		<record id="df_hr_age_rank_statistical_report_view_search" model="ir.ui.view">
+			<field name="name">Age rank</field>
+			<field name="model">df.hr.age.rank.statistical.report</field>						
+			<field name="type">search</field>	
+			<field name="arch" type="xml">			
+                <search string="Age rank">
+                    <field name="age_rank" widget="selection"/>
+					<field name="department_id" widget="selection"/>
+					<newline/>
+                    <group expand="1" string="Group by...">	                    
+	                    <filter string="Department" name="department" icon="terp-go-home" domain="[]" context="{'group_by':'department_id'}"/>
+	                    <separator orientation="vertical"/>
+	                    <filter string="Age rank" name="rank" icon="terp-go-today" context="{'group_by':'age_rank'}"/>
+	                    <filter string="Occupational Category" icon="STOCK_PASTE" context="{'group_by':'occupational_category'}"/>	                   	                    	                    	                                           
+	                </group>                                   
+                </search>
+            </field>
+		</record>
+		
+		<record id="df_hr_age_rank_statistical_report_view_tree" model="ir.ui.view">
+            <field name="name">Age rank</field>
+            <field name="model">df.hr.age.rank.statistical.report</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Age rank">
+                	<field name="department_id" invisible="1"/>
+                    <field name="age_rank" invisible ="1"/>
+                    <field name="occupational_category" invisible="1"/>
+                    <field name="male" sum="Male Total"/>
+                	<field name="female" sum="Female Total"/>
+                	<field name="undefined" sum="Undefined Total"/>
+                	<field name="total" sum="Total"/>                                                                                                                            
+                </tree>
+            </field>
+     	</record>     	
+		
+		<record id="df_hr_age_rank_statistical_report_action" model="ir.actions.act_window">			
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.age.rank.statistical.report</field>
+			<field name="view_type">form</field>
+            <field name="view_mode">tree</field>
+            <field name="context">{'search_default_rank':1,'group_by_no_leaf':1,'group_by':[]}</field>
+            <field name="view_id" ref="df_hr_age_rank_statistical_report_view_tree"/>
+            <field name="search_view_id" ref="df_hr_age_rank_statistical_report_view_search"/>
+		</record>
+		
+		<!-- Antiquity Rank statistical--> 	
+		<record id="df_hr_antiquity_rank_statistical_report_view_search" model="ir.ui.view">
+			<field name="name">Antiquity rank</field>
+			<field name="model">df.hr.antiquity.rank.statistical.report</field>						
+			<field name="type">search</field>	
+			<field name="arch" type="xml">			
+                <search string="Antiquity rank">
+                    <field name="antiquity_rank" widget="selection"/>
+					<field name="department_id" widget="selection"/>
+					<newline/>
+                    <group expand="1" string="Group by...">	                    
+	                    <filter string="Department" name="department" icon="terp-go-home" domain="[]" context="{'group_by':'department_id'}"/>
+	                    <separator orientation="vertical"/>
+	                    <filter string="Antiquity Rank" name="rank" icon="terp-go-today" context="{'group_by':'antiquity_rank'}"/>
+	                    <filter string="Occupational Category" icon="STOCK_PASTE" context="{'group_by':'occupational_category'}"/>
+	                </group>                                   
+                </search>
+            </field>
+		</record>
+		
+		<record id="df_hr_antiquity_rank_statistical_report_view_tree" model="ir.ui.view">
+            <field name="name">Antiquity rank</field>
+            <field name="model">df.hr.antiquity.rank.statistical.report</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Antiquity rank">
+                	<field name="department_id" invisible="1"/>
+                    <field name="antiquity_rank" invisible ="1"/>
+                    <field name="occupational_category" invisible="1"/>
+                    <field name="male" sum="Male Total"/>
+                	<field name="female" sum="Female Total"/>
+                	<field name="undefined" sum="Undefined Total"/>
+                	<field name="total" sum="Total"/>                                                                                                                            
+                </tree>
+            </field>
+     	</record>     	
+		
+		<record id="df_hr_antiquity_rank_statistical_report_action" model="ir.actions.act_window">			
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.antiquity.rank.statistical.report</field>
+			<field name="view_type">form</field>
+            <field name="view_mode">tree</field>
+            <field name="context">{'search_default_rank':1,'group_by_no_leaf':1,'group_by':[]}</field>
+            <field name="view_id" ref="df_hr_antiquity_rank_statistical_report_view_tree"/>
+            <field name="search_view_id" ref="df_hr_antiquity_rank_statistical_report_view_search"/>
+		</record>
+		
+		<!-- Profession statistical--> 	
+		<record id="df_hr_professions_statistical_report_view_search" model="ir.ui.view">
+			<field name="name">Professions</field>
+			<field name="model">df.hr.professions.statistical.report</field>						
+			<field name="type">search</field>	
+			<field name="arch" type="xml">			
+                <search string="Professions">
+                    <field name="academic_title_id" widget="selection"/>
+					<field name="department_id" widget="selection"/>
+					<newline/>
+                    <group expand="1" string="Group by...">	                    
+	                    <filter string="Department" name="department" icon="terp-go-home" domain="[]" context="{'group_by':'department_id'}"/>
+	                    <separator orientation="vertical"/>
+	                    <filter string="Academic Title" name="profession" icon="STOCK_NEW" context="{'group_by':'academic_title_id'}"/>	                    	                    	                   	                    	                    	                                           
+	                </group>                                   
+                </search>
+            </field>
+		</record>
+		
+		<record id="df_hr_professions_statistical_report_view_tree" model="ir.ui.view">
+            <field name="name">Professions</field>
+            <field name="model">df.hr.professions.statistical.report</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Professions">
+                	<field name="department_id" invisible="1"/>
+                    <field name="academic_title_id" invisible ="1"/>
+                    <field name="male" sum="Male Total"/>
+                	<field name="female" sum="Female Total"/>
+                	<field name="undefined" sum="Undefined Total"/>
+                	<field name="total" sum="Total"/>                                                                                                                            
+                </tree>
+            </field>
+     	</record>     	
+		
+		<record id="df_hr_professions_statistical_report_action" model="ir.actions.act_window">			
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.professions.statistical.report</field>
+			<field name="view_type">form</field>
+            <field name="view_mode">tree</field>
+            <field name="context">{'search_default_profession':1,'group_by_no_leaf':1,'group_by':[]}</field>
+            <field name="view_id" ref="df_hr_professions_statistical_report_view_tree"/>
+            <field name="search_view_id" ref="df_hr_professions_statistical_report_view_search"/>
+		</record>
+		
+		<!-- Disease statistical--> 	
+		<record id="df_hr_disease_statistical_report_view_search" model="ir.ui.view">
+			<field name="name">Diseases</field>
+			<field name="model">df.hr.disease.statistical.report</field>						
+			<field name="type">search</field>	
+			<field name="arch" type="xml">			
+                <search string="Diseases">                
+                	<field name="chronic_disease" widget="selection"/>
+					<field name="department_id" widget="selection"/>
+                    <newline/>
+                    <group expand="1" string="Group by...">	                    
+	                    <filter string="Department" name="department" icon="terp-go-home" domain="[]" context="{'group_by':'department_id'}"/>
+	                    <separator orientation="vertical"/>	                    
+	                    <filter string="Disease" name="disease" icon="terp-personal-" context="{'group_by':'chronic_disease'}"/>	                            	                                           
+	                </group>                                   
+                </search>
+            </field>
+		</record>
+		
+		<record id="df_hr_disease_statistical_report_view_tree" model="ir.ui.view">
+            <field name="name">Diseases</field>
+            <field name="model">df.hr.disease.statistical.report</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Diseases">
+                	<field name="department_id" invisible="1"/>
+                    <field name="chronic_disease" invisible ="1"/>
+                    <field name="male" sum="Male Total"/>
+                	<field name="female" sum="Female Total"/>
+                	<field name="undefined" sum="Undefined Total"/>
+                	<field name="total" sum="Total"/>                                                                                                                            
+                </tree>
+            </field>
+     	</record>     	
+		
+		<record id="df_hr_disease_statistical_report_action" model="ir.actions.act_window">			
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.disease.statistical.report</field>
+			<field name="view_type">form</field>
+            <field name="view_mode">tree</field>
+            <field name="context">{'search_default_disease':1,'group_by_no_leaf':1,'group_by':[]}</field>
+            <field name="view_id" ref="df_hr_disease_statistical_report_view_tree"/>
+            <field name="search_view_id" ref="df_hr_disease_statistical_report_view_search"/>
+		</record>
+		
+		<!-- Allergic statistical--> 	
+		<record id="df_hr_allergic_statistical_report_view_search" model="ir.ui.view">
+			<field name="name">Allergies</field>
+			<field name="model">df.hr.allergic.statistical.report</field>						
+			<field name="type">search</field>	
+			<field name="arch" type="xml">			
+                <search string="Allergies">
+                    <field name="allergic" widget="selection"/>                
+					<field name="department_id" widget="selection"/>
+                    <newline/>
+                    <group expand="1" string="Group by...">	                    
+	                    <filter string="Department" name="department" icon="terp-go-home" domain="[]" context="{'group_by':'department_id'}"/>
+	                    <separator orientation="vertical"/>	                    
+	                    <filter string="Allergie" name="allergic" icon="terp-personal-" context="{'group_by':'allergic'}"/>	                    	                    	                   	                    	                    	                                           
+	                </group>                                   
+                </search>
+            </field>
+		</record>
+		
+		<record id="df_hr_allergic_statistical_report_view_tree" model="ir.ui.view">
+            <field name="name">Allergic</field>
+            <field name="model">df.hr.allergic.statistical.report</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Allergies">
+                	<field name="department_id" invisible="1"/>
+                    <field name="allergic" invisible ="1"/>
+                    <field name="male" sum="Male Total"/>
+                	<field name="female" sum="Female Total"/>
+                	<field name="undefined" sum="Undefined Total"/>
+                	<field name="total" sum="Total"/>                                                                                                                            
+                </tree>
+            </field>
+     	</record>     	
+		
+		<record id="df_hr_allergic_statistical_report_action" model="ir.actions.act_window">			
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.allergic.statistical.report</field>
+			<field name="view_type">form</field>
+            <field name="view_mode">tree</field>
+            <field name="context">{'search_default_allergic':1,'group_by_no_leaf':1,'group_by':[]}</field>
+            <field name="view_id" ref="df_hr_allergic_statistical_report_view_tree"/>
+            <field name="search_view_id" ref="df_hr_allergic_statistical_report_view_search"/>
+		</record>
+		
+		<!-- Political affiliation statistical--> 	
+		<record id="df_hr_political_affiliation_statistical_report_view_search" model="ir.ui.view">
+			<field name="name">Political affiliation</field>
+			<field name="model">df.hr.political.affiliation.statistical.report</field>						
+			<field name="type">search</field>	
+			<field name="arch" type="xml">			
+                <search string="Political affiliation">                    
+                    <field name="political_affiliation" widget="selection"/>
+                    <field name="department_id" widget="selection"/>
+                    <newline/>
+                    <group expand="1" string="Group by...">	                    
+	                    <filter string="Department" name="department" icon="terp-go-home" domain="[]" context="{'group_by':'department_id'}"/>
+	                    <separator orientation="vertical"/>
+	                    <filter string="Political affiliation" name="affiliation" icon="terp-personal" context="{'group_by':'political_affiliation'}"/>	                    	                   	                    	                    	                                           
+	                </group>                                   
+                </search>
+            </field>
+		</record>
+		
+		<record id="df_hr_political_affiliation_statistical_report_view_tree" model="ir.ui.view">
+            <field name="name">Political integration</field>
+            <field name="model">df.hr.political.affiliation.statistical.report</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Political affiliation">
+                    <field name="department_id" invisible="1"/>
+                    <field name="political_affiliation" invisible="1"/>   
+                    <field name="male" sum="Male Total"/>
+                	<field name="female" sum="Female Total"/>
+                	<field name="undefined" sum="Undefined Total"/>
+                	<field name="total" sum="Total"/>                                                                                                                         
+                </tree>
+            </field>
+     	</record>     	
+		
+		<record id="df_hr_political_affiliation_statistical_report_action" model="ir.actions.act_window">			
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.political.affiliation.statistical.report</field>
+			<field name="view_type">form</field>
+            <field name="view_mode">tree</field>
+            <field name="context">{'search_default_affiliation':1,'group_by_no_leaf':1,'group_by':[]}</field>
+            <field name="view_id" ref="df_hr_political_affiliation_statistical_report_view_tree"/>
+            <field name="search_view_id" ref="df_hr_political_affiliation_statistical_report_view_search"/>
+		</record>
+		
+		<!-- Clothing and shoe sizes statistical--> 	
+		<record id="df_hr_clothing_statistical_report_view_search" model="ir.ui.view">
+			<field name="name">Clothing and footwear</field>
+			<field name="model">df.hr.clothing.statistical.report</field>						
+			<field name="type">search</field>	
+			<field name="arch" type="xml">			
+                <search string="Clothing and footwear">                    
+                    <field name="clothing_item" widget="selection"/>
+                    <field name="size"/>
+                    <field name="department_id" widget="selection"/>
+                    <newline/>
+                    <group expand="1" string="Group by...">	                    
+	                    <filter string="Department" name="department" icon="terp-go-home" domain="[]" context="{'group_by':'department_id'}"/>
+	                    <separator orientation="vertical"/>
+	                    <filter string="Clothing item" name="cloth" icon="terp-personal" context="{'group_by':'clothing_item'}"/>	                    	                   	                    	                    	                                           
+	               		<filter string="Size" name="size" icon="STOCK_CUT" context="{'group_by':'size'}"/>	
+	                </group>                                   
+                </search>
+            </field>
+		</record>
+		
+		<record id="df_hr_clothing_statistical_report_view_tree" model="ir.ui.view">
+            <field name="name">Clothing and footwear</field>
+            <field name="model">df.hr.clothing.statistical.report</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Clothing and footwear">
+                    <field name="department_id" invisible="1"/>
+                    <field name="clothing_item" invisible="1"/>
+                    <field name="size" invisible="1"/>   
+                    <field name="male" sum="Male Total"/>
+                	<field name="female" sum="Female Total"/>
+                	<field name="undefined" sum="Undefined Total"/>
+                	<field name="total" sum="Total"/>                                                                                                                         
+                </tree>
+            </field>
+     	</record>     	
+		
+		<record id="df_hr_clothing_statistical_report_action" model="ir.actions.act_window">			
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.clothing.statistical.report</field>
+			<field name="view_type">form</field>
+            <field name="view_mode">tree</field>
+            <field name="context">{'search_default_cloth':1,'group_by_no_leaf':1,'group_by':[]}</field>
+            <field name="view_id" ref="df_hr_clothing_statistical_report_view_tree"/>
+            <field name="search_view_id" ref="df_hr_clothing_statistical_report_view_search"/>
+		</record>
+		
+		<!-- Salary fund approved and executed--> 	
+		<record id="df_hr_salary_report_view_search" model="ir.ui.view">
+			<field name="name">Salary fund approved and executed</field>
+			<field name="model">df.hr.salary.report</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+                <search string="Salary fund approved and executed">
+                	<field name="category_id" widget="selection"/>
+                	<field name="salary_group_id" widget="selection"/>
+                    <field name="salary"/>
+                    <newline/>
+                    <group expand="1" string="Group by...">
+	                	<filter string="Occupational category" name="category" icon="terp-go-home" domain="[]" context="{'group_by':'category_id'}"/>
+	                	<filter string="Salary group" name="group" icon="terp-personal" domain="[]" context="{'group_by':'salary_group_id'}"/>
+	                </group>                       
+                </search>
+            </field>
+		</record>
+		
+		<record id="df_hr_salary_report_view_tree" model="ir.ui.view">
+            <field name="name">Salary fund approved and executed</field>
+            <field name="model">df.hr.salary.report</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Salary fund approved and executed"  options='{"deletable": false, "addable": null}'>
+                    <field name="category_id"/>
+                    <field name="salary_group_id"/>
+                    <field name="salary" sum="Basic salary total"/>   
+                    <field name="approved" sum="Approved total"/>
+                	<field name="total_approved" sum="Salary approved total"/>
+                	<field name="executed" sum="Executed total"/>
+                	<field name="total_executed" sum="Salary executed total"/>
+                	<field name="not_executed" sum="Salary not executed total"/>                                                                                                                  
+                </tree>
+            </field>
+     	</record>     	
+		
+		<record id="df_hr_salary_report_action" model="ir.actions.act_window">			
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.salary.report</field>
+			<field name="view_type">form</field>
+            <field name="view_mode">tree</field>
+            <field name="context">{'search_default_category':1,'group_by':[]}</field>
+            <field name="view_id" ref="df_hr_salary_report_view_tree"/>
+            <field name="search_view_id" ref="df_hr_salary_report_view_search"/>
+		</record>
+		
+		<!-- Salary fund approved and executed--> 	
+		<record id="df_hr_qualified_workforce_report_view_search" model="ir.ui.view">
+			<field name="name">Qualified workforce</field>
+			<field name="model">df.hr.qualified.workforce.report</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+                <search string="Qualified workforce">
+                	<field name="category_id" widget="selection"/>           
+                </search>
+            </field>
+		</record>
+		
+		<record id="df_hr_qualified_workforce_report_view_tree" model="ir.ui.view">
+            <field name="name">Qualified workforce</field>
+            <field name="model">df.hr.qualified.workforce.report</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Qualified workforce"  options='{"deletable": false, "addable": null}'>
+                    <field name="category_id"/>
+                    <field name="approved" sum="Approved total"/>
+                	<field name="cover" sum="Cover total"/>
+                	<field name="sixth" sum="Sixth total"/>
+                	<field name="ninth" sum="Ninth total"/>
+                	<field name="twelfth" sum="Twelfth total"/>
+                	<field name="technician" sum="Technician total"/>
+                	<field name="university" sum="University total"/>
+                	<field name="others" sum="Others total"/>
+                	<field name="percent_cover"/>                                                                                                       
+                </tree>
+            </field>
+     	</record>     	
+		
+		<record id="df_hr_qualified_workforce_report_action" model="ir.actions.act_window">			
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.qualified.workforce.report</field>
+			<field name="view_type">form</field>
+            <field name="view_mode">tree</field>
+            <field name="context">{}</field>
+            <field name="view_id" ref="df_hr_qualified_workforce_report_view_tree"/>
+            <field name="search_view_id" ref="df_hr_qualified_workforce_report_view_search"/>
+		</record>
+	</data>
+</openerp>

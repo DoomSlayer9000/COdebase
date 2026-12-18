@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data noupdate="1">
+
+        <record id="sequence_asset_sale_journal" model="ir.sequence">
+            <field name="name">Asset Sale Journal</field>
+            <field eval="1" name="padding"/>
+            <field name="prefix">AASS/%(year)s/</field>
+        </record>
+
+        <record id="account_asset_journal" model="account.journal">
+            <field name="name">Asset Sale Journal</field>
+            <field name="code">ACASS</field>
+            <field name="type">asset_sale</field>
+            <field name="analytic_journal_id" ref="df_asset.account_asset_analytic_journal"/>
+            <field name="view_id" ref="df_asset.view_account_asset_category_view"/>
+            <field name="sequence_id" ref="df_asset_invoice.sequence_asset_sale_journal"/>
+        </record>
+
+        <record id="sequence_asset_sale_refund_journal" model="ir.sequence">
+            <field name="name">Asset Sale Refund Journal</field>
+            <field eval="1" name="padding"/>
+            <field name="prefix">AASSR/%(year)s/</field>
+        </record>
+
+        <record id="account_asset_refund_journal" model="account.journal">
+            <field name="name">Asset Sale Refund Journal</field>
+            <field name="code">ACASR</field>
+            <field name="type">asset_sale_refund</field>
+            <field name="analytic_journal_id" ref="df_asset.account_asset_analytic_journal"/>
+            <field name="view_id" ref="df_asset.view_account_asset_category_view"/>
+            <field name="sequence_id" ref="df_asset_invoice.sequence_asset_sale_refund_journal"/>
+        </record>
+    </data>
+</openerp>

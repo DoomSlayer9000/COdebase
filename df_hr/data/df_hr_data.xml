@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+	    <function model="df.hr.init.config" name="_update_installer" />
+	    <function model="df.hr.init.config" name="_update_employee_job" />
+	   
+	    <!--Deleting unnecessary actions-->
+        <delete model="ir.actions.act_window" search="[('name','=','Resources Leaves'),('res_model','=','resource.calendar.leaves'),('src_model','=','resource.calendar')]"/>
+	    <delete model="ir.actions.act_window" search="[('name','=','Closing Days'),('res_model','=','resource.calendar.leaves'),('src_model','=','resource.calendar')]"/>
+	    
+	    <record id="hr.employee" model="hr.employee">
+			<field name="active">True</field>
+		</record>
+		
+	</data>
+</openerp>

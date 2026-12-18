@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+
+        <menuitem icon="terp-hr" id="df_maintenance_group_menu" name="Maintenance"
+            web_icon="images/maintenance-icon.png"
+            web_icon_hover="images/maintenance-icon-hover.png"
+            action="df_action_maintenance_form" 
+            parent="df_base.menu_extra_global"
+            sequence="15" />
+            
+	        <menuitem id="df_maintenance_object_group_menu" name="Maintenance Objects"
+	            parent="df_maintenance_group_menu"/>
+	            
+		        <menuitem id="df_maintenance_technical_record_item_menu" name="Technical Records"            
+		            action="df_action_maintenance_object_tree"
+		            parent="df_maintenance_object_group_menu" groups="group_maintenance_user"/>    
+        
+	        <menuitem id="df_maintenance_work_group_menu" name="Maintenance Work"
+	            parent="df_maintenance_group_menu"/> 
+	                       
+		        <menuitem id="df_maintenance_work_order_item_menu" sequence="1" name="Work Orders"            
+		            action="df_action_maintenance_work_order_tree" groups="group_maintenance_user"
+		            parent="df_maintenance_work_group_menu" />
+                        
+            <menuitem id="df_maintenance_report_group_menu" name="Maintenance"
+            sequence="15"
+            parent="df_base.menu_left_df_reporting_extras" groups="group_maintenance_user"/>
+            	
+            	<menuitem id="df_maintenance_dashboard_item_menu" name="Maintenance Board"
+		            parent="df_maintenance_report_group_menu"
+		            action="df_action_maintenance_form"
+		            icon="terp-graph" sequence="4"/>
+		        <menuitem id="df_failure_analysis_item_menu"
+		            parent="df_maintenance_report_group_menu" name="Failure Analysis"
+		            action="df_action_failure_report_tree"/>
+		        <menuitem id="df_failure_cause_analysis_item_menu"
+		            parent="df_maintenance_report_group_menu" name="Failure Causes Analysis"
+		            action="df_action_failure_cause_report_tree"/>
+		        <menuitem id="df_maintenance_expenses_analysis_item_menu"
+		            parent="df_maintenance_report_group_menu" name="Maintenance Expenses Analysis"
+		            action="df_action_maintenance_expenses_report_tree"/>
+		        <menuitem id="df_maintenance_jobs_analysis_item_menu"
+		            parent="df_maintenance_report_group_menu" name="Maintenance Jobs Analysis"
+		            action="df_action_maintenance_jobs_report_tree"/>
+		        <menuitem id="df_downtime_analysis_menu"
+		            parent="df_maintenance_report_group_menu" name="Downtime Analysis"
+		            action="df_action_downtime_report_tree"/>
+		        <menuitem id="df_work_time_analysis_menu"
+		            parent="df_maintenance_report_group_menu" name="Worked Time Analysis"
+		            action="df_action_working_time_report_tree"/>
+		        <menuitem id="df_materials_usage_analysis_menu" name="Materials Usage Analysis"
+		            parent="df_maintenance_report_group_menu"  
+		            action="df_action_materials_usage_report_tree"/>        
+                
+	        <menuitem id="df_maintenance_configuration_group_menu" name="Maintenance"
+	            sequence="15"
+	            parent="df_base.menu_left_df_configuration_extras"
+	            groups="group_maintenance_planner"/>
+	            
+		        <menuitem id="df_maintenance_configuration_object_group_menu"
+		            parent="df_maintenance_configuration_group_menu" name="Maintenance Objects"
+		            sequence="1" groups="group_maintenance_user"/>
+		                    			
+        			<menuitem id="df_maintenance_object_category_item_menu" name="Resource Categories"            
+            			action="df_action_maintenance_object_category_tree"  
+                        parent="df_maintenance_configuration_object_group_menu" sequence="6"/>
+        
+		        <menuitem id="df_maintenance_failure_cause_item_menu" name="Failure Causes"            
+		            action="df_action_maintenance_failure_cause_tree"  
+		            parent="df_maintenance_configuration_group_menu"/>
+                
+        
+        
+    </data>
+</openerp>

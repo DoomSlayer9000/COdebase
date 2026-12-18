@@ -1,0 +1,32 @@
+<openerp>
+	<data>
+		 
+		<menuitem id="df_document_file_config_group_menu" name="Support Documents"
+			parent="df_base.menu_left_df_configuration_tools" sequence="0"
+			groups="base.group_system"/>
+			
+		<!--<menuitem id="df_document_channel_item_menu" action="df_action_document_channel_form"
+			parent="df_document_file_config_group_menu" sequence="4" name="Means of Distribution"/>-->
+		<menuitem id="df_document_support_item_menu" action="df_action_document_support_form"
+			parent="df_document_file_config_group_menu" sequence="0" name="Supports"
+			groups="base.group_system"/>
+		
+		<menuitem id="df_document_tprocedence_item_menu" action="df_action_document_tprocedence_form"
+			parent="df_document_file_config_group_menu" sequence="0" name="Procedences Types"
+			groups="base.group_system"/>
+		<menuitem id="df_document_procedence_item_menu" action="df_action_document_procedence_form"
+			parent="df_document_file_config_group_menu" sequence="0" name="Procedences"
+			groups="base.group_system"/>
+		<menuitem name="File Store" action="df_action_document_storage_form"
+			id="df_document_file_store_item_menu" parent="df_document_file_config_group_menu" sequence="3"
+			groups="base.group_system"/>
+			
+		<record id="df_manage_templates_menu" model="ir.ui.menu">
+			<field name="name">Documentary</field>
+			<field name="parent_id" ref="df_document_file_config_group_menu" />
+			<field name="action" ref="df_document_manager_temp_action" />
+		</record>
+
+	</data>
+</openerp>
+

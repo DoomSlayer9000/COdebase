@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp><data>
+	<record id="df_account.account_base_group" model="res.groups" >
+        <field name="implied_ids" eval="[(4, ref('df_payment_order_document_base.group_payment_order_doc_base'))]"/>	        
+    </record>
+
+    <record model="ir.ui.menu" id="menu_procurement_management_payment_order_invoice">
+		<field name="groups_id" eval="[(4, ref('df_invoice.invoice_purchase_user'))]"/>
+	</record>
+
+    <record model="ir.ui.menu" id="menu_procurement_management_recovery_order_invoice">
+		<field name="groups_id" eval="[(4, ref('df_invoice.invoice_sales_user'))]"/>
+	</record>
+
+</data></openerp>

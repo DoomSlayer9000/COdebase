@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+
+        <record id="wkf_df_ir_attachment" model="workflow">
+            <field name="name">df.document.file</field>
+            <field name="osv">ir.attachment</field>
+            <field name="on_create">True</field>
+        </record>
+        <record id="act_created" model="workflow.activity">
+            <field name="wkf_id" ref="wkf_df_ir_attachment"/>
+            <field name="flow_start">True</field>
+            <field name="name">created</field>
+            <field name="action">action_process(action="created")</field>
+        </record>
+        <record id="act_inprocess" model="workflow.activity">
+            <field name="wkf_id" ref="wkf_df_ir_attachment"/>
+            <field name="name">inprocess</field>
+            <field name="kind">function</field>
+            <field name="action">action_process(action="inprocess")</field>
+        </record>
+        <record id="act_processed" model="workflow.activity">
+            <field name="wkf_id" ref="wkf_df_ir_attachment"/>
+            <field name="name">processed</field>
+            <field name="kind">function</field>
+            <field name="action">action_process(action="processed")</field>            
+        </record>
+        <record id="act_supervised" model="workflow.activity">
+            <field name="wkf_id" ref="wkf_df_ir_attachment"/>
+            <field name="name">supervised</field>
+            <field name="kind">function</field>
+            <field name="action">action_process(action="supervised")</field>
+        </record>
+        <record id="trans_created_intramite" model="workflow.transition">
+            <field name="act_from" ref="act_created"/>
+            <field name="act_to" ref="act_inprocess"/>
+            <field name="signal">button_inprocess</field>
+        </record>
+        <record id="trans_intramite_tramited" model="workflow.transition">
+            <field name="act_from" ref="act_inprocess"/>
+            <field name="act_to" ref="act_processed"/>
+            <field name="signal">button_processed</field>
+        </record>
+        <record id="trans_tramited_supervised" model="workflow.transition">
+            <field name="act_from" ref="act_processed"/>
+            <field name="act_to" ref="act_supervised"/>
+            <field name="signal">button_supervised</field>
+        </record>
+        <record id="trans_tramited_inprocess" model="workflow.transition">
+            <field name="act_from" ref="act_processed"/>
+            <field name="act_to" ref="act_inprocess"/>
+            <field name="signal">button_denied</field>
+        </record>
+    </data>
+</openerp>

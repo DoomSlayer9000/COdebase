@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    	
+    <!--
+    ==========================
+     Maintenance Intervention
+    ==========================
+    -->
+
+      <record id="df_maintenance_preventive_intervention_form_view" model="ir.ui.view">
+	        <field name="name">df.maintenance.preventive.intervention.form</field>
+	        <field name="model">df.maintenance.intervention</field>
+	        <field name="type">form</field>
+	        <field name="arch" type="xml">
+	            <form string="Maintenance Intervention">	               	                                 
+	               <field name="name"/>		                       
+	               <field name="abbreviation"/>
+	               <field name="duration" widget="float_time"/>
+	               <field name="downtime" widget="float_time"/>
+	               <field name="inclusion_id" colspan="4" domain="[('id', 'not in', eval(domain_includes))]"/>
+	               <field name="domain_includes" invisible="True"/>	                
+	               <notebook colspan="4">	                       
+	                     <page string="Activities">
+	                         <field colspan="4" name="activity_ids" nolabel="1"> 
+	                            <tree string="Activities" editable="bottom">
+		                            <field name="sequence"/>
+		                            <field name="name"/>
+	                            </tree> 
+	                         </field>                                           
+	                     </page>
+	                     <page string="Jobs">
+	                         <field colspan="4" name="job_ids" nolabel="1"> 
+	                            <tree string="Jobs" editable="bottom">
+		                            <field name="job_id" />
+		                            <field name="time" widget="float_time"/> 
+	                            </tree> 
+	                          </field>                                           
+	                     </page>
+	                     <page string="Products">
+	                         <field colspan="4" name="product_ids" nolabel="1" > 
+	                            <tree string="Products" editable="bottom">
+		                             <field name="product_id" on_change="onchange_product_id(product_id)"/>
+		                             <field name="uom_id"/> 
+		                             <field name="quantity" options='{"regex": "^[0-9]+[0-9.]*$"}'/>	                              
+	                            </tree>                                
+	                         </field>                                           
+	                     </page>                                                         
+	               </notebook>
+	            </form>
+	        </field>
+      </record>            
+
+      <record id="df_maintenance_preventive_intervention_tree_view" model="ir.ui.view">
+          <field name="name">df.maintenance.preventive.intervention.tree</field>
+          <field name="model">df.maintenance.intervention</field>
+          <field name="type">tree</field>
+          <field name="arch" type="xml">
+              <tree string="Maintenance Interventions">
+                  <field name="name"/>
+                  <field name="abbreviation"/>
+              </tree>
+          </field>
+      </record>
+      
+      <record id="df_maintenance_preventive_intervention_search_view" model="ir.ui.view">
+          <field name="name">df.maintenance.preventive.intervention.search</field>
+          <field name="model">df.maintenance.intervention</field>
+          <field name="type">search</field>
+          <field name="arch" type="xml">
+              <search string="Search Maintenance Interventions">
+                  <field name="name"/>
+                  <field name="abbreviation"/>                  
+             </search>
+          </field>
+      </record>
+      
+      <record id="df_action_maintenance_preventive_intervention_tree" model="ir.actions.act_window">
+	        <field name="res_model">df.maintenance.intervention</field>
+	        <field name="view_type">form</field>
+	        <field name="view_mode">tree,form</field>
+	        <field name="search_view_id" ref="df_maintenance_preventive_intervention_search_view"/>              
+	  </record>
+	    
+      
+       <!-- 
+       ============== 
+        Template 
+       ============== 
+       -->
+       
+      <record id="df_maintenance_preventive_template_form_view" model="ir.ui.view">
+	        <field name="name">df.maintenance.preventive.template.form</field>
+	        <field name="model">df.maintenance.template</field>
+	        <field name="type">form</field>
+	        <field name="arch" type="xml">
+	            <form string="Maintenance Template">	               	                                 
+	               <field name="name" colspan="2" attrs="{'readonly':[('state','=','confirmed')]}"/>
+	               <field name="regimen" colspan="2" attrs="{'readonly':[('state','=','confirmed')]}" />
+	               <group colspan="2" col="2" attrs="{'invisible':[('regimen','!=','calendar'),('regimen','!=','both')]}">
+						<separator colspan="2" string="Calendar Intervals"  />
+						<field name="frequency_schedule" 
+							   attrs="{'required':[('regimen','!=','reading')], 'readonly':[('state','=','confirmed')]}" 
+							   options='{"regex": "^[0-9]{1,6}$"}'/>
+						<field name="uom_calendar" attrs="{'required':[('regimen','!=','reading')], 'readonly':[('state','=','confirmed')]}" />						
+					</group>
+				    <group colspan="2" col="2" attrs="{'invisible':[('regimen','!=','reading'),('regimen','!=','both')]}">						
+						<separator colspan="2" string="Meter Intervals" />
+						<field name="reading_frequency" 
+							   attrs="{'required':[('regimen','!=','calendar')], 'readonly':[('state','=','confirmed')]}" 
+							   options='{"regex": "^[0-9]{1,6}$"}'/>
+						<field name="uom_id" attrs="{'required':[('regimen','!=','calendar')], 'readonly':[('state','=','confirmed')]}" />		
+					</group>      
+	                <notebook colspan="4" >	                       
+	                     <page string="Interventions" >
+	                         <field colspan="4" name="intervention_ids" nolabel="1" attrs="{'readonly':[('state','=','confirmed')]}"> 
+	                            <tree string="Interventions" editable="bottom">	                            	                            
+		                            <field name="intervention_id"/>
+		                            <field name="number_interval" 
+		                                   options='{"regex": "^[0-9]{1,6}$"}'/>	                            
+	                            </tree> 
+	                         </field>                                           
+	                     </page>
+	                     <page string="Description">
+                             <field colspan="4" nolabel="1" name="description" attrs="{'readonly':[('state','=','confirmed')]}"/>
+                        </page>	                                                                                      
+	                </notebook>
+	                <separator colspan="4"/>
+					<group col="9" colspan="8">
+						<field name="state" widget="statusbar" statusbar_visible="draft,confirmed,expired" readonly="1"/>						
+						<button name="action_draft" string="Draft" type="object" states="confirmed,expired" icon="terp-document-new" help="This allow change the status of the draft template"/>
+                        <button name="action_confirmed" string="Confirmed" type="object" states="draft" icon="gtk-apply" help="This allow change the status of the confirmed template" attrs="{'readonly': [('intervention_ids', '=', False)]}"/>
+                        <button name="action_expired" string="Expired" type="object" states="draft,confirmed" icon="gtk-cancel" help="This allow change the status of the expired template"/>                        
+					</group>
+	            </form>
+	        </field>
+      </record>
+       
+      <record id="df_maintenance_preventive_template_tree_view" model="ir.ui.view">
+          <field name="name">df.maintenance.preventive.template.tree</field>
+          <field name="model">df.maintenance.template</field>
+          <field name="type">tree</field>
+          <field name="arch" type="xml">
+              <tree string="Maintenance Templates">
+                  <field name="name"/>
+                  <field name="regimen"/>
+                  <field name="description"/>
+                  <field name="state"/>
+                  <button name="action_draft" string="Draft" type="object" states="confirmed,expired" icon="terp-document-new"/>
+                  <button name="action_confirmed" string="Confirmed" type="object" states="draft" icon="gtk-apply" />
+                  <button name="action_expired" string="Expired" type="object" states="draft,confirmed" icon="gtk-cancel"/>
+              </tree>
+          </field>
+      </record>
+
+	  <record id="df_maintenance_preventive_template_search_view" model="ir.ui.view">
+          <field name="name">df.maintenance.preventive.template.search</field>
+          <field name="model">df.maintenance.template</field>
+          <field name="type">search</field>
+          <field name="arch" type="xml">
+              <search string="Search Maintenance Templates">
+                  <filter name="draft" icon="terp-document-new" string="Draft" domain="[('state','=','draft')]" help="Draft Maintenance Templates"/>
+                  <filter name="confirmed" icon="gtk-apply" string="Confirmed" domain="[('state','=','confirmed')]" help="Confirmed Maintenance Templates"/>
+                  <separator orientation="vertical" />
+                  <field name="name"/>
+                  <field name="regimen"/>
+                  <newline/>
+                  <group expand="0" string="Group By..." groups="base.group_extended">
+                      <filter string="Regimen" icon="terp-stock_symbol-selection" domain="[]" context="{'group_by':'regimen'}" help="This allow to group by Regimen"/>
+                      <separator orientation="vertical"/>
+                      <filter string="State" icon="terp-stock_effects-object-colorize" domain="[]" context="{'group_by':'state'}" help="This allow to group by State of the Template"/>
+                 </group>
+             </search>
+          </field>
+      </record>
+          
+      <record id="df_action_maintenance_preventive_template_tree" model="ir.actions.act_window">
+	        <field name="res_model">df.maintenance.template</field>
+	        <field name="view_type">form</field>
+	        <field name="view_mode">tree,form</field> 
+	        <field name="search_view_id" ref="df_maintenance_preventive_template_search_view"/>           
+	  </record>
+      
+    </data>
+</openerp>

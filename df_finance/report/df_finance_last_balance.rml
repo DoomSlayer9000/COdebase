@@ -1,0 +1,433 @@
+<?xml version="1.0"?>
+<document filename="saldos_registrados.pdf">
+  <template title="Last Balances Registered According Books" author="DESOFT LA HABANA" allowSplitting="20"  topMargin="1.5in" pageSize="(11.0in,8.5in)">
+    <pageTemplate id="first">
+        <frame id="main" x1="28" y1="28" width="772" height="525"/>
+       	<header>
+			<pageGraphics>
+                <image x="1.3cm" y="19.0cm" width="100" height="100" >[[company.logo or removeParentNode('image')]]</image>
+				<setFont name="Helvetica-Bold" size="9"/>
+				<drawString x="6.0cm" y="20.8cm">[[(company.reup_code and company.company_registry) and company.reup_code + '-' + company.company_registry or company.reup_code or company.company_registry or removeParentNode('drawString')]]</drawString>
+				<drawString x="6.0cm" y="20.3cm">[[company.name]]</drawString>
+				<drawString x="6.0cm" y="19.8cm">[[address_company() or removeParentNode('drawString')]]</drawString> 
+				<drawString x="6.0cm" y="19.3cm">Teléfonos: [[ ', '.join( [ x for x in [company.phone, company.phone2, company.phone3] if x ] ) ]]  Fax: [[company.fax ]]  </drawString> 
+				<setFont name="Helvetica-Bold" size="12"/>
+				<drawCentredString x="15.0cm" y="18cm">Last Balances Registered According Books</drawCentredString>
+				
+				<setFont name="Helvetica-Bold" size="9"/>
+				<drawString x="1.4cm" y="17cm">Currency:</drawString>						
+				<drawString x="2.8cm" y="17cm" style="A1"> [[ data['form']['currency_id'][1] ]] </drawString>
+				<drawString x="10cm" y="17cm"> From:</drawString>
+				<drawString x="11.2cm" y="17cm"> [[ data['form']['emission_date_min'] and formatLang(data['form']['emission_date_min'],date=True) or '---']]</drawString>
+				<drawString x="14cm" y="17cm"> To:</drawString>
+				<drawString x="15.2cm" y="17cm"> [[ data['form']['emission_date_max'] and formatLang(data['form']['emission_date_max'],date=True) or '---' ]]</drawString>
+			    <drawString x="21cm" y="17cm"> Date:</drawString>
+			    <drawString x="22.2cm" y="17cm"> [[ formatLang(time.strftime('%Y-%m-%d'),date=True) ]]</drawString>
+				<drawString x="25.5cm" y="17cm"> Page: <pageNumber/></drawString>
+				<lineMode width="1"/>
+				<stroke color="black"/>
+				<lines>1.5cm 16.8cm 27.5cm 16.8cm</lines>
+							
+			
+			</pageGraphics>
+		</header>   
+    </pageTemplate>
+  </template>
+  <stylesheet>
+  
+    <blockTableStyle id="Standard_Outline">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+
+    <blockTableStyle id="Standard_line">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+      <lineStyle kind="GRID" colorName="black"/>
+    </blockTableStyle>  
+
+    <blockTableStyle id="Table1">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+      <blockBackground colorName="#cccccc" start="0,0" stop="1,0"/>
+      <lineStyle kind="LINEBEFORE" colorName="black" start="0,0" stop="0,0"/>
+ 	  <lineStyle kind="LINEAFTER"  colorName="black" start="1,0" stop="1,0"/>
+	  <lineStyle kind="LINEABOVE"  colorName="black" start="0,0" stop="1,0"/> 	       
+    </blockTableStyle>
+
+    <blockTableStyle id="Table2">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+      <lineStyle kind="GRID" colorName="black"/>
+      <blockBackground colorName="#cccccc" start="0,0" stop="0,0"/>
+      <blockBackground colorName="#cccccc" start="1,0" stop="1,0"/>
+      <blockBackground colorName="#cccccc" start="2,0" stop="2,0"/>
+      <blockBackground colorName="#cccccc" start="3,0" stop="3,0"/>
+      <blockBackground colorName="#cccccc" start="4,0" stop="4,0"/>
+      <blockBackground colorName="#cccccc" start="5,0" stop="5,0"/>
+    </blockTableStyle>
+
+
+    <blockTableStyle id="Table3">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+      <lineStyle kind="LINEBEFORE" colorName="black" start="0,0" stop="0,0"/>
+ 	  <lineStyle kind="LINEBEFORE" colorName="black" start="3,0" stop="6,0"/>
+ 	  <lineStyle kind="LINEAFTER"  colorName="black" start="6,0" stop="6,0"/>
+	  <lineStyle kind="LINEABOVE"  colorName="black" start="0,0" stop="6,0"/>
+	  <lineStyle kind="LINEBELOW"  colorName="black" start="0,0" stop="6,0"/>  	       
+    </blockTableStyle>
+
+
+    <blockTableStyle id="Table4">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+      <lineStyle kind="GRID" colorName="black"/>
+      
+      <blockSpan start="0,0" stop="1,0"/>
+      <blockSpan start="2,0" stop="3,0"/>
+      
+      <blockSpan start="0,1" stop="1,1"/>
+      <blockSpan start="2,1" stop="3,1"/>
+      
+      <blockSpan start="0,2" stop="1,2"/>
+      <blockSpan start="2,2" stop="3,2"/>
+      
+      <blockSpan start="0,4" stop="1,4"/>
+      <blockSpan start="2,4" stop="3,4"/>
+      
+      <blockSpan start="0,5" stop="1,5"/>
+      <blockSpan start="2,5" stop="3,5"/>      
+
+      <blockSpan start="0,6" stop="1,6"/>
+      <blockSpan start="2,6" stop="3,6"/>
+      
+      <blockSpan start="0,7" stop="1,7"/>
+      <blockSpan start="2,7" stop="3,7"/> 
+      
+      <blockSpan start="0,1" stop="1,3"/>
+
+      <blockBackground colorName="#cccccc" start="0,0" stop="0,0"/>
+      <blockBackground colorName="#cccccc" start="1,0" stop="1,0"/>
+      <blockBackground colorName="#cccccc" start="2,0" stop="2,0"/>
+      <blockBackground colorName="#cccccc" start="3,0" stop="3,0"/>      
+            
+      <blockBackground colorName="#cccccc" start="0,4" stop="0,4"/>
+      <blockBackground colorName="#cccccc" start="1,4" stop="1,4"/> 
+      <blockBackground colorName="#cccccc" start="2,4" stop="2,4"/>      
+      <blockBackground colorName="#cccccc" start="3,4" stop="3,4"/>      
+    </blockTableStyle> 
+
+    <initialize>
+      <paraStyle name="all" alignment="justify"/> 
+    </initialize>
+   
+    <paraStyle name="A1" fontName="Times-Roman" fontSize="11.0"/>
+    <paraStyle name="A1_Bold" fontName="Times-Bold" fontSize="11.0"/>   
+    
+    <paraStyle name="A2" fontName="Times-Roman" fontSize="7.0"/>
+
+    <paraStyle name="A3" fontName="Times-Roman" fontSize="8.0"/>
+    <paraStyle name="A3_Bold" fontName="Times-Bold" fontSize="8.0"/> 
+    <paraStyle name="A3_RIGHT" fontName="Times-Roman" fontSize="8.0" alignment="RIGHT"/>
+    <paraStyle name="A3_RIGHT_BOLD" fontName="Times-Bold" fontSize="8.0" alignment="RIGHT"/>
+    
+    <paraStyle name="A4" fontName="Times-Roman" fontSize="10.0" alignment="LEFT"/>
+    <paraStyle name="A4_RIGHT" fontName="Times-Roman" fontSize="10.0" alignment="RIGHT"/>
+    <paraStyle name="A4_Bold" fontName="Times-Bold" fontSize="10.0"/> 
+    
+    
+    <paraStyle name="A5_Bold" fontName="Times-Bold" fontSize="10.0" alignment="LEFT"/>   
+    <paraStyle name="A5_Bold_RIGHT" fontName="Times-Bold" fontSize="10.0" alignment="RIGHT"/>   
+   	<paraStyle name="A6" fontName="Times-Roman" fontSize="10.0" alignment="RIGHT"/>
+    <paraStyle name="terp_default_2" rightIndent="0.0" leftIndent="0.0" fontName="Helvetica" fontSize="2.0" leading="3" alignment="LEFT" spaceBefore="0.0" spaceAfter="0.0"/>
+    
+  </stylesheet>
+  <story>
+       <spacer length="1.2in" width="5in"/>
+	    <pto> 
+	      <pto_header>
+	         <spacer length="1.2in" width="5in"/>
+	      </pto_header>
+
+		  <para style="terp_default_2">[[setLang(lang)]]</para>
+
+			<blockTable style="Table2" colWidths="3.61cm,8cm,3.61cm,3.61cm,3.61cm,3.61cm">
+			  [[ data['form']['group_by'] and removeParentNode('blockTable') ]]
+			  <tr>
+			  	<td>
+					<para style="A4_Bold">Account Code</para>	  	
+			  	</td>
+			  	<td>
+					<para style="A4_Bold">Bank Account Holder</para>	  	
+			  	</td>
+			  	<td>
+					<para style="A4_Bold">Books Initial Balance</para>	  	
+			  	</td>
+			  	<td>
+					<para style="A4_Bold">Debits</para>	  	
+			  	</td>
+			  	<td>
+					<para style="A4_Bold">Credits</para>	  	
+			  	</td>
+			  	<td>
+					<para style="A4_Bold">Books Last Balance</para>	  	
+			  	</td>	  				  				  	
+			  </tr>
+			</blockTable>
+
+
+		<section>
+		   [[ data['form']['group_by'] and removeParentNode('section') ]]
+		   <para style="terp_default_2">[[repeatIn(get_accounts(data['form']), 'result') ]] </para>
+
+			<blockTable style="Standard_line" colWidths="3.61cm,8cm,3.61cm,3.61cm,3.61cm,3.61cm">
+			    [[ form['no_show_balance_zero'] and result['balance_initial_book'] == 0.0 and
+			      result['debit'] == 0.0 and result['credit'] == 0.0 and result['balance_final_book'] == 0.0 and
+			      removeParentNode('blockTable') ]]			  
+			  <tr>
+			  	<td>
+					<para style="A4">[[ result['acc_number'] ]]</para>	  	
+			  	</td>
+			  	
+			  	<td>
+					<para style="A4">[[ result['holder'] ]]</para>	  	
+			  	</td>
+			  	<td>
+					<para style="A4_RIGHT">[[ (result['balance_initial_book'] != 0.0 and formatLang(result['balance_initial_book'])) or "" ]] </para>	  	
+			  	</td>
+			  	<td>
+					<para style="A4_RIGHT">[[ (result['debit'] != 0.0 and formatLang(result['debit'])) or "" ]]</para>	  	
+			  	</td>
+			  	<td>
+					<para style="A4_RIGHT">[[ (result['credit'] != 0.0 and formatLang(result['credit'])) or ""  ]]</para>	  	
+			  	</td>
+			  	<td>
+	          		<para style="A4_RIGHT"> 
+	          		   [[ result['balance_final_book'] > 0 and removeParentNode('para')]]
+	          		   <font color="red"> [[ (result['balance_final_book'] != 0.0 and formatLang(result['balance_final_book'])) or "" ]]</font> </para> 
+	          		   
+	          		<para style="A4_RIGHT">   
+	          		 [[ result['balance_final_book'] &lt; 0 and removeParentNode('para')]]
+	          		 [[ (result['balance_final_book'] != 0.0 and formatLang(result['balance_final_book'])) or "" ]]</para> 
+          		</td>			  					  				  	
+			  </tr>
+			</blockTable>	
+		</section>  
+		  
+		<section>
+			[[ not data['form']['group_by'] and removeParentNode('section') ]]
+			<para style="terp_default_2">[[repeatIn(get_accounts(data['form']), 'result') ]] </para>
+			 
+			<blockTable style="Table1" colWidths="3.55cm,22.5cm">
+			 
+			  <tr>
+			  	<td>
+					<para style="A4_Bold">[[ title_group ]]</para>	  	
+			  	</td>
+			  	<td>
+					<para style="A4_Bold">[[ result[1]['code'] + ' ' + result[1]['name']  ]] </para>	  	
+			  	</td>		  				  				  	
+			  </tr>
+			</blockTable>
+			<blockTable style="Table2" colWidths="3.61cm,8cm,3.61cm,3.61cm,3.61cm,3.61cm">
+			  <tr>
+			  	<td>
+					<para style="A4_Bold">Account Code</para>	  	
+			  	</td>
+			  	<td>
+					<para style="A4_Bold">Bank Account Holder</para>	  	
+			  	</td>
+			  	<td>
+					<para style="A4_Bold">Books Initial Balance</para>	  	
+			  	</td>
+			  	<td>
+					<para style="A4_Bold">Debits</para>	  	
+			  	</td>
+			  	<td>
+					<para style="A4_Bold">Credits</para>	  	
+			  	</td>
+			  	<td>
+					<para style="A4_Bold">Books Last Balance</para>	  	
+			  	</td>	  				  				  	
+			  </tr>
+			</blockTable>
+			
+			<section>
+			 	<para style="terp_default_2">[[ repeatIn(result[1]['accounts'], 'account') ]] </para>
+
+				<blockTable style="Standard_line" colWidths="3.61cm,8cm,3.61cm,3.61cm,3.61cm,3.61cm">
+			    [[ form['no_show_balance_zero'] and account['balance_initial_book'] == 0.0 and
+			      account['debit'] == 0.0 and account['credit'] == 0.0 and account['balance_final_book'] == 0.0 and
+			      removeParentNode('blockTable') ]]
+			  <tr>
+			  	<td>
+					<para style="A4">[[ account['acc_number'] ]]</para>	  	
+			  	</td>
+			  	
+			  	<td>
+					<para style="A4">[[ account['holder'] ]]</para>	  	
+			  	</td>
+			  	<td>
+					<para style="A4_RIGHT">[[ (account['balance_initial_book'] != 0.0 and formatLang(account['balance_initial_book'])) or "" ]] </para>	  	
+			  	</td>
+			  	<td>
+					<para style="A4_RIGHT">[[ (account['debit'] != 0.0 and formatLang(account['debit'])) or ""  ]]</para>	  	
+			  	</td>
+			  	<td>
+					<para style="A4_RIGHT">[[ (account['credit'] != 0.0 and formatLang(account['credit'])) or "" ]]</para>	  	
+			  	</td>
+			  	<td>
+	          		<para style="A4_RIGHT"> 
+	          		   [[ account['balance_final_book'] > 0 and removeParentNode('para')]]
+	          		   <font color="red"> [[ (account['balance_final_book'] != 0.0 and formatLang(account['balance_final_book'])) or "" ]]</font> </para> 
+	          		   
+	          		<para style="A4_RIGHT">   
+	          		 [[ account['balance_final_book'] &lt; 0 and removeParentNode('para')]]
+	          		 [[ (account['balance_final_book'] != 0.0 and formatLang(account['balance_final_book'])) or "" ]]</para> 
+          		</td>			  					  				  	
+			  </tr> 			  
+			</blockTable>	
+			</section>		
+			
+ 			<blockTable style="Table3" colWidths="1.85cm,7.11cm,2.65cm,3.61cm,3.61cm,3.61cm,3.61cm">
+			  
+			  <tr>
+			  	<td>
+					<para style="A4_Bold">Total by</para>	  	
+			  	</td>
+			  	<td>
+					<para style="A4">[[ result[1]['name'] ]]</para>	  	
+			  	</td>
+			  	<td>
+					<para style="A4_Bold">Last Balances</para>	  	
+			  	</td>
+			  	<td>
+					<para style="A4_RIGHT">[[ formatLang(result[1]['balance_initial_book']) ]]</para>	  	
+			  	</td>
+			  	<td>
+					<para style="A4_RIGHT">[[ formatLang(result[1]['debit']) ]]</para>	  	
+			  	</td>
+			  	<td>
+					<para style="A4_RIGHT">[[ formatLang(result[1]['credit']) ]]</para>	  	
+			  	</td>	  				  				  	
+          		<td> 
+          		<para style="A4_RIGHT"> 
+          		   [[ result[1]['balance_final_book'] > 0 and removeParentNode('para')]]
+          		   <font color="red"> [[ formatLang(result[1]['balance_final_book']) ]]</font> </para> 
+          		   
+          		<para style="A4_RIGHT">   
+          		 [[ result[1]['balance_final_book'] &lt; 0 and removeParentNode('para')]]
+          		 [[ formatLang(result[1]['balance_final_book']) ]]</para> 
+          		</td>			  
+			  </tr>
+			</blockTable>
+			    <para style="Standard">
+			      <font color="white"> </font>
+			    </para>			
+          </section>
+          
+           <spacer length="0.1in" width="5in"/>
+  			<blockTable  style="Standard_line" colWidths="11.61cm,3.61cm,3.61cm,3.61cm,3.61cm">
+			  <tr>
+			  	<td>
+					<para style="A4_RIGHT"> <b>Last Balances </b></para>	  	
+			  	</td>
+			  	<td>
+					<para style="A4_RIGHT">[[ formatLang(general_total['balance_initial_book']) ]]</para>	  	
+			  	</td>
+			  	<td>
+					<para style="A4_RIGHT">[[ formatLang(general_total['debit']) ]]</para>	  	
+			  	</td>
+			  	<td>
+					<para style="A4_RIGHT">[[ formatLang(general_total['credit']) ]]</para>	  	
+			  	</td>
+          		<td> 
+          		<para style="A4_RIGHT"> 
+          		   [[ general_total['balance_final_book'] > 0 and removeParentNode('para')]]
+          		   <font color="red"> [[ formatLang(general_total['balance_final_book']) ]]</font> </para> 
+          		   
+          		<para style="A4_RIGHT">   
+          		 [[ general_total['balance_final_book'] &lt; 0 and removeParentNode('para')]]
+          		 [[ formatLang(general_total['balance_final_book']) ]]</para> 
+          		</td>			  
+			  </tr>
+			</blockTable>
+			
+	    <para style="Standard">
+	      <font color="white"> </font>
+	    </para>        
+        
+        <blockTable colWidths="6.5125cm,6.5125cm,6.5125cm,6.5125cm" style="Table4" >
+			<tr>       
+    			<td>            
+           			<para style="A3_Bold">NOTES</para>
+    			</td>
+    			<td> </td>  
+    			<td>            
+           			<para style="A3_Bold">MADE BY </para>
+    			</td>        			
+    			<td> </td>   				
+			</tr> 
+			<tr>
+				  <td> <para style="A3"> [[ data['form']['notes'] ]] </para>  </td>
+				  <td> </td>
+				  <td> <para style="A3">NAME: [[user.name]]</para></td>
+				  <td> </td>	
+			</tr>	   				
+			<tr>
+				  <td> </td>
+				  <td> </td>
+				  <td> <para style="A3">POSITION: [[get_employee_position()]]</para></td>
+				   <td> </td>	
+			</tr> 
+			<tr>
+				  <td> </td>
+				  <td> </td>
+				  <td> <para style="A3">SIGN:</para></td>
+				  <td> <para style="A3">DATE: [[ formatLang(time.strftime('%Y-%m-%d'),date=True) ]]</para></td>
+			</tr>    				
+			<tr>
+    			<td>            
+           			<para style="A3_Bold">CHECKED BY</para>
+    			</td>
+    			<td> </td>  
+    			<td>            
+           			<para style="A3_Bold">APPROVED BY</para>
+    			</td> 
+
+    			<td> </td>   	        							  
+			</tr>
+			<tr>
+    			<td>            
+           			<para style="A3"> NAME: </para>
+    			</td>
+    			<td> </td>  
+    			<td>            
+           			<para style="A3"> NAME: </para>
+    			</td> 	
+
+    			<td> </td>   	        						  
+			</tr>
+			<tr>
+    			<td>            
+           			<para style="A3"> POSITION: </para>
+    			</td>
+    			<td> </td> 
+    			<td>            
+           			<para style="A3"> POSITION: </para>
+    			</td>      
+    			<td> </td>   	        			    							  
+			</tr>					
+		   <tr>
+						  <td> <para style="A3">SIGN: </para> </td>
+					      <td> <para style="A3">DATE: </para> </td> 
+					      <td> <para style="A3">SIGN: </para> </td>
+					      <td> <para style="A3">DATE: </para> </td> 
+  
+			   </tr>
+        </blockTable>			
+        </pto>
+	</story>
+</document>  
+

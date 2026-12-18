@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	    <!-- Menus borrados del modulo hr_holidays -->
+       	
+       	<delete model="ir.ui.menu" search="[('name','=','My Timesheet'),('parent_id','=','Time Tracking')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Timesheets'),('parent_id','=','Time Tracking')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Timesheet Lines'),('parent_id','=','Time Tracking')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Time Tracking'),('parent_id','=','Human Resources')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Sign in / Sign out'),('parent_id','=','Attendances')]" />
+		
+		<delete model="ir.ui.menu" search="[('name','=','Employee Timesheet'),('parent_id','=','Timesheet')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Employees Timesheet'),('parent_id','=','Timesheet')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Timesheet Profit'),('parent_id','=','Timesheet')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Timesheet Analysis'),('parent_id','=','Timesheet')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Timesheet Sheet Analysis'),('parent_id','=','Timesheet')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Timesheet'),('parent_id','=','Reporting')]" />
+		
+		<!--Deleting unnecessary menus and actions-->
+		<delete model="ir.ui.menu" search="[('name','=','Attendance Reasons'),('parent_id','=','Attendance')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Attendance'),('parent_id','=','Configuration')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Attendances'),('parent_id','=','Attendances')]" />
+	 	<delete model="ir.actions.act_window" search="[('name','=','Timesheets'),('res_model','=','hr_timesheet_sheet.sheet'),('src_model','=','hr.employee')]"/>
+	 	<delete model="ir.actions.act_window" search="[('name','=','Attendances By Month'),('res_model','=','hr.attendance.month')]"/>
+	 	<delete model="ir.actions.act_window" search="[('name','=','Attendances By Week'),('res_model','=','hr.attendance.week')]"/>
+	 	<delete model="ir.actions.act_window" search="[('name','=','Attendance Error Report'),('res_model','=','hr.attendance.error')]"/>
+	 	
+	    <!-- Menu Items  -->
+        <menuitem id="df_hr_timesheet_top_menu" parent="hr.menu_hr_root" name="Attendance" sequence="60" groups="base.group_user,base.group_hr_manager,df_hr_base.group_hr_my_user"/>
+        
+        <!-- Change menu sequence order -->            		
+		<menuitem id="hr.menu_hr_reporting" name="Reporting" parent="hr.menu_hr_root" sequence="130" />
+        <menuitem id="df_hr_timesheet_group_menu" parent="hr.menu_hr_reporting" name="Attendance" sequence="5" groups="base.group_user,base.group_hr_manager"/>
+        <!--  
+        <menuitem id="df_hr_timesheet_attendance_item_menu" parent="df_hr_timesheet_group_menu" name="Attendances" action="df_hr_timesheet_attendance_report_action" sequence="0" groups="base.group_user"/>
+        -->
+        <menuitem id="df_hr_timesheet_incidence_item_menu" parent="df_hr_timesheet_group_menu" name="Incidences" action="df_hr_timesheet_incidence_action" sequence="1" groups="base.group_user"/>
+        <menuitem id="df_hr_timesheet_extra_hour_item_menu" parent="df_hr_timesheet_group_menu" name="Extra hours" action="df_hr_timesheet_extra_hour_action" sequence="2" groups="base.group_user"/>
+        <menuitem id="df_hr_timesheet_nocturnal_report_item_menu" parent="df_hr_timesheet_group_menu" name="Nocturnal reports" action="df_hr_timesheet_nocturnal_report_action" sequence="3" groups="base.group_user"/>
+       
+        <!-- MENU HIDER -->
+        <record id="menu_import_file_hide" model="ir.ui.menu.hider">
+		   	<field name="hidden_items"	eval="[(6, 0, [ref('df_hr_timesheet_extra_hour_item_menu'),ref('df_hr_timesheet_nocturnal_report_item_menu'),ref('df_hr_classifier_nocturnal_rank_item_menu')])]" />
+		</record> 
+       
+        <function model="df.hr.init.config" name="_update_timesheet_menus" />
+        
+        <menuitem name="Attendance" id="df_hr_classifier_attendance_group_menu" parent="df_hr_base.df_hr_classifier_top_menu" sequence="7"/>
+        <menuitem name="Attendance Causes" id="df_hr_classifier_attendance_cause_item_menu" action="df_hr_classifier_attendance_reason_action" parent="df_hr_classifier_attendance_group_menu"  sequence="1" groups="base.group_user"/>
+         
+	
+	</data>
+</openerp> 

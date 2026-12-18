@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<!-- Analysis of indicators 
+			======================= -->
+		<record id="df_hr_analysis_indicators_view_search" model="ir.ui.view">
+			<field name="name">df.hr.analysis.indicators.view.search</field>
+			<field name="model">df.hr.analysis.indicators</field>
+			<field name="priority" eval="0"/>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Analysis of indicators">
+				   	<field name="months" />
+				   	<field name="company_name"/>
+				</search>
+			</field>
+		</record>	
+		
+		<record id="df_hr_analysis_indicators_view_tree" model="ir.ui.view">
+			<field name="name">df.hr.analysis.indicators.view.tree</field>
+			<field name="model">df.hr.analysis.indicators</field>
+			<field name="priority" eval="0"/>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Analysis of indicators" options='{"deletable":false,"addable":null,"isClarkGable":false}'>
+					<field name="company_name"/>
+					<field name="months"/>
+					<field name="total_employees_beginning" string="teb"/>
+					<field name="additions_period" string="ap"/>					
+					<field name="disposals_period" string="dp"/>										
+					<field name="total_fixed_workers" string="tfw"/>
+					<field name="total_employees_end" string="tee"/>
+					<field name="direct_production_employees" string="dpe"/>
+					<field name="average_workers" string="aw"/>
+					<field name="rate_fluctuation" string="rf"/>					
+					<field name="time_canledario_fund" string="tcf"/>
+					<field name="fund_nonworking_time" string="fnt"/>	
+					<field name="fund_usable_maximum_time" string="fumt"/>
+					<field name="fund_unused_total_time" string="futt"/>
+					<field name="fund_unused_time_absences" string="futa"/>
+					<field name="total_other_remunerated_absences" string="tora"/>
+					<field name="fund_used_time" string="fut"/>	
+					<field name="performace_index_workday" string="piw"/>
+					<field name="index_pure_absteeism" string="ipa"/>
+					<field name="general_index_absenteeism" string="gia"/>
+					<field name="modifications_working_schedule" string="Modifications"/>					
+					<field name="state"/>
+					<button string="Approve" name="validate" type="workflow" icon="terp-check" states="draft" groups="base.group_hr_manager"/>
+	                <button string="Refuse" name="refuse" type="workflow" icon="gtk-no" states="draft" groups="base.group_hr_manager"/>                                                   
+	                <button string="Set to Draft" name="set_to_draft" states="refuse" type="object" icon="gtk-convert" groups="base.group_hr_manager" />						
+				</tree>
+			</field>
+		</record>
+	
+		<record id="df_hr_analysis_indicators_view_form" model="ir.ui.view">
+			<field name="name">df.hr.analysis.indicators.view.form</field>
+			<field name="model">df.hr.analysis.indicators</field>
+			<field name="priority" eval="0"/>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Analysis of indicators" options='{"deletable":false,"addable":false}'>
+					<field name="company_name" readonly="1" colspan="2"/>
+					<field name="months" readonly="1" string="Month" colspan="2"/>
+					<notebook colspan="6">
+						<page string="General Information">
+							<field name="total_fixed_workers" readonly = "1" colspan="2"/>
+							<field name="direct_production_employees" colspan="2" readonly = "1"/>
+							<field name="average_workers" colspan="2" readonly = "1"/>
+							<field name="rate_fluctuation" colspan="2" readonly = "1"/>
+							<!-- <field name="approve_by" attrs="{'readonly':[('cant_employee_approved','&lt;=','1')]}" options='{"rosend":"1"}' domain="[('id','in',eval(approved_by_function))]"/> 
+		                    <field name="cant_employee_approved" invisible="1"/>-->                    
+		                    <field name="approved_by_function" attrs="{'invisible':True}"/> 
+		                    <field name="approve_by" options='{"nocreate":true,"rosend":"1"}' domain="[('id','in',eval(approved_by_function))]"/>
+		                    <newline/>
+							<group colspan="2" col="4">
+			                    <separator string="State" colspan="4"/>                                                                             
+			                    <field name="state" widget="statusbar" statusbar_visible="draft,validate" statusbar_colors='{"draft":"blue","validate":"green","refuse":"red"}' colspan="2"/> 
+		                    </group>
+		                    <group colspan="2" col="6">
+			                    <separator string="Action to perform" colspan="2"/> 
+			                    <newline/>
+			                    <group colspan="2" col="6">
+			                    	<button string="Approve" name="validate" type="workflow" icon="terp-check" states="draft"/>
+			                        <button string="Refuse" name="refuse" type="workflow" icon="gtk-no" states="draft"/>                                                   
+			                        <button string="Set to Draft" name="set_to_draft" states="refuse" type="object" icon="gtk-convert" groups="base.group_hr_manager" />
+			                    </group>
+			                </group> 
+						</page>
+						<page string="Employees at the beginning">
+							<group colspan="2" string="Total employees at the beginning">
+								<field name="total_employees_beginning" colspan="2" readonly = "1" nolabel="1"/>
+							</group>
+							<group colspan="2" string="Of these:" attrs="{'invisible':[('total_employees_beginning','=',0)]}">
+								<field name="cont_ind_beginning" readonly = "1" colspan="2"/>
+								<field name="cont_certain_time_beginning" readonly = "1" colspan="2"/>
+							</group>	
+						</page>
+						<page string="Additions">
+							<group colspan="2" string="Additions in the period">
+								<field name="additions_period" colspan="2" readonly = "1" nolabel="1"/>
+							</group>
+							<group colspan="2" string="Of these:" attrs="{'invisible':[('additions_period','=',0)]}">
+								<field name="cont_ind_additions" readonly = "1" colspan="2" />
+								<field name="cont_certain_time_additions" readonly = "2" colspan="2" />
+							</group>
+						</page>
+						<page string="Disposals">
+							<field name="disposals_period" colspan="2" readonly = "1"/>
+							<newline/>
+							<group colspan="2" string="Not affect the fluctuation" attrs="{'invisible':[('disposals_period','=',0)]}">
+								<field name="not_affect_fluctuation" readonly = "1" colspan="1" />									
+							</group>
+							<group colspan="1" string="Of these:" attrs="{'invisible':[('not_affect_fluctuation','=',0)]}">
+								<field name="retirement" readonly = "1" colspan="2"/>
+								<field name="out_of_the_country" readonly = "1" colspan="2"/>
+								<field name="decease" readonly = "1" colspan="2"/>
+								<field name="contract_closing" readonly = "1" colspan="2"/>
+								<field name="need_prod_serv" readonly = "1" colspan="2"/>
+								<field name="transfer" readonly = "1" colspan="2"/>
+								<field name="release_charge" readonly = "1" colspan="2"/>							
+								<field name="others_not_affect" readonly = "1" colspan="2"/>
+									
+							</group>
+							<newline/>
+							<group colspan="2" string="Affect the fluctuation" attrs="{'invisible':[('disposals_period','=',0)]}">
+								<field name="affect_fluctuation" readonly = "1" colspan="1" />									
+							</group>
+							<group colspan="1" string="Of these:" attrs="{'invisible':[('affect_fluctuation','=',0)]}">
+								<field name="freelance" readonly = "1" colspan="2"/>
+								<field name="distance_center" readonly = "1" colspan="2"/>
+								<field name="transfer_province_municipality" readonly = "1" colspan="2"/>
+								<field name="personal_problems" readonly = "1" colspan="2"/>
+								<field name="better_job_offers" readonly = "1" colspan="2"/>
+								<field name="health_problems" readonly = "1" colspan="2"/>
+								<field name="disciplinary_action" readonly = "1" colspan="2"/>
+								<field name="others_affect" readonly = "1" colspan="2"/>
+							</group>	
+						</page>
+						<page string="Employees at the end">
+							<group colspan="1" string="Total of employees at the end">
+								<field name="total_employees_end" colspan="1" readonly = "1" nolabel="1"/>
+							</group>
+							<group colspan="1" string="Of these:" attrs="{'invisible':[('total_employees_end','=',0)]}">
+								<field name="moonlighting" readonly = "1" colspan="1"/>
+								<field name="females" readonly = "1" colspan="1"/>
+								<field name="trained" readonly = "1" colspan="1"/>
+							</group>	
+						</page>
+						<page string="Employees by department">
+							<group colspan="1" string="Total employees by department">
+								<field name="employees_by_department" colspan="1" readonly = "1" nolabel="1"/>
+							</group>
+							<group colspan="1" string="Details" attrs="{'invisible':[('employees_by_department','=',0)]}">
+								<field name="emp_dep_ids" readonly = "1" colspan="1"  nolabel="1">
+									<tree string="Departments">
+			                          <field name="department_id"/>
+			                          <field name="number_employees"/>				                          		                          
+			                        </tree>
+		                        </field>
+							</group>	
+						</page>
+						<page string="Funds">
+							<field name="time_canledario_fund" colspan="2" readonly = "1"/>
+							<field name="fund_usable_maximum_time" colspan="2" readonly = "1"/>
+							<field name="fund_used_time" colspan="2" readonly = "1"/>
+							<newline/>
+							<group colspan="2" string="Fund of nonworking time">
+								<field name="fund_nonworking_time" colspan="1" readonly = "1" nolabel="1"/>
+							</group>
+							<group colspan="2" string="Of these:" attrs="{'invisible':[('fund_nonworking_time','=',0)]}">
+								<field name="festive_holiday_restbreaks" readonly = "1" colspan="1"/>
+								<field name="vacation" readonly = "1" colspan="1"/>
+							</group>
+							<group colspan="2" string="Fund of unused total time">
+								<field name="fund_unused_total_time" colspan="1" readonly = "1" nolabel="1"/>
+							</group>
+							<newline/>
+							<group colspan="2" string="Fund of unused time by absences">
+								<field name="fund_unused_time_absences" readonly = "1" colspan="2"/>								
+							</group>
+							<group colspan="2" string="Details" attrs="{'invisible':[('fund_unused_time_absences','=',0)]}">
+								<field name="reason_pure_absenteeism" readonly = "1" colspan="2"  nolabel="1">
+									<tree string="Reasons">
+			                          <field name="reason_code"/>
+						      		  <field name="time"/>				                          		                          
+			                        </tree>
+		                        </field>
+							</group>
+							<group colspan="2" string="Total of other remunerated absences">
+								<field name="total_other_remunerated_absences" readonly = "1" colspan="2"/>								
+							</group>
+							<group colspan="2" string="Details" attrs="{'invisible':[('total_other_remunerated_absences','=',0)]}">
+								<field name="other_remunerated_absences" readonly = "1" colspan="2"  nolabel="1">
+									<tree string="Reasons">
+			                          <field name="reason_code"/>
+						      		  <field name="time"/>				                          		                          
+			                        </tree>
+		                        </field>
+							</group>	
+						</page>	
+						<page string="Indexs">
+							<field name="performace_index_workday" colspan="2" readonly = "1"/>
+							<field name="index_pure_absteeism" colspan="2" readonly = "1"/>
+							<field name="general_index_absenteeism" colspan="2" readonly = "1"/>
+						</page>	
+					</notebook>	
+				</form>
+			</field>							
+		</record>
+
+		<!--  Call for Analysis of indicators Action 
+	       	======================================== -->
+		<record id="df_hr_analysis_indicators_action" model="ir.actions.act_window">
+			<field name="name">Analysis of indicators</field>
+			<field name="res_model">df.hr.analysis.indicators</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" eval="df_hr_analysis_indicators_view_tree"/>
+		</record> 
+	</data>
+</openerp> 

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+
+            <record model="ir.ui.view" id="df_update_payment_order_line_view">
+                <field name="name">df.update.payment.order.line.view.form</field>
+                <field name="model">df.update.payment.order.line</field>
+                <field name="type">form</field>
+                <field name="arch" type="xml">
+				<form string="Payment order line">
+					<separator orientation="horizontal" string="General information" colspan="6" />
+					<group col="4" colspan="4">
+						<field name='id' invisible="1"/>
+						<field name="hide_btn_paid" invisible="1"/>
+						<field name="hide_btn_received" invisible="1"/> 
+						<field name='reference' />
+						<field name='nature' />
+						<field name='financial_id' />
+						<field name='account_analytic_id' groups="analytic.group_analytic_accounting" />
+						<field name='amount' attrs="{'readonly':[('nature','in',['credit','income'])]}"/>
+					</group>
+					<separator orientation="horizontal" string="Status" colspan="6" />
+					<group col="4" colspan="4">
+						<newline />
+						<group col="3">
+							<field name='state' widget="statusbar" />
+							<button name="update_payment_order_line" icon="gtk-ok" string="Update" states="open,pending,approved" type="object"/>
+						</group>
+						<newline />
+						<group col="5">
+							<button name="payment_order_line_received" icon="gtk-apply" string="Received" type="object" groups="df_payment_order.group_po_admin,df_payment_order.group_po_treasurer" attrs="{'invisible':[('hide_btn_received', '=', True)]}"/>
+							<button name="payment_order_line_paid" icon="gtk-apply" string="Paid" type="object" groups="df_payment_order.group_po_admin,df_payment_order.group_po_treasurer" attrs="{'invisible':[('hide_btn_paid', '=', True)]}"/>
+							<button name="payment_order_line_cancel" icon="gtk-cancel" string="Canceled" states="approved" type="object" groups="df_payment_order.group_po_admin,df_payment_order.group_po_treasurer"/>
+							<button name="payment_order_line_discarded" icon="gtk-disconnect" string="Discarded" states="approved" type="object" groups="df_payment_order.group_po_admin,df_payment_order.group_po_treasurer"/>
+						</group>
+						<group col="4">
+							<button name="show_reconciled_detail_line_wizard" icon="gtk-convert" string="Reconciled ..." type="object" groups="df_payment_order.group_po_admin" attrs="{'invisible':[('state','not in',['pend_reconciled']),]}"/>
+						</group>
+					</group>
+				</form>
+                </field>
+            </record>
+
+	</data>
+</openerp>

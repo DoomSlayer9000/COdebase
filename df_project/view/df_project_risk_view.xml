@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+	
+	    <!-- Search View-->
+	    <record model="ir.ui.view" id="df_risk_search_form_view">
+	        <field name="name">df.risk.search</field>
+	        <field name="model">df.project.risk</field>
+	        <field name="type">search</field>
+	        <field name="arch" type="xml">
+	            <search string="Risk">
+	            	<group>
+                        <filter name="enabled" string="Enabled" domain="[('state','=','enabled')]" help="Risk enabled" icon="terp-check"/>
+                        <filter string="Disabled" domain="[('state','=','disabled')]" help="Disabled Risk" icon="terp-gtk-media-pause"/>
+                        <separator orientation="vertical"/>
+                        <field name="name"/>
+                        <field name="project_id" context="{'project_id':self}" >
+                             <filter domain="[('project_id.user_id','=',uid)]" help="My Projects" icon="terp-personal"/>
+                        </field>
+                        <field name="owner_id">
+                            <filter domain="[('owner_id','=',uid)]"  help="My Risk" icon="terp-personal" />
+                        </field>
+                    </group>
+					<newline/>						
+					<group expand="0" string="Group By...">
+						<filter string="Project" domain="[]" context="{'group_by':'project_id'}"
+							help="Group by project" />										
+						<filter string="Owner" domain="[]" context="{'group_by':'owner_id'}"
+							help="Group by owner" />
+					</group>                    
+	            </search>
+	        </field>
+    	</record>
+    	
+    	<!-- Form View -->
+		<record model="ir.ui.view" id="df_risk_form_view">
+			<field name="name">df.risk.form</field>
+			<field name="model">df.project.risk</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Risk">
+					<group colspan="6" col="4">
+						<field name="name" select="1" required="True" on_change="onchange_risk(name)"/>
+                        <field name="project_id" select="1" required="True"  options='{"rosend": "1"}' />
+                        <field name="owner_id" select="1" context="{'default_project_id': project_id}"/>
+                        <field name="action_id" select="1" domain="[('project_id', '=', project_id)]" context="{'default_project_id': project_id}" attrs="{'readonly':[('project_id','=', False)]}"/>
+                        <field colspan="2" name="progress" widget="progressbar"/>
+                        <button colspan="2" name="case_escalate" string="Escalate" type="object" icon="gtk-go-up"/>
+					</group>
+					<notebook colspan="4">
+                        <page string="Information">
+                        	<group col="2" colspan="2">
+                                <field name="description" colspan="2"/>
+                                <field name="cause" colspan="2"/>
+                            </group>
+                        </page>
+                        <page groups="base.group_extended" string="Quantitative and Qualitative Analysis">
+                        	<group col="2" colspan="2" >
+                                <field name="category" select="1"/>
+                                <field name="importance_id" select="1"/>
+                                <field name="urgency_id" select="1"/>
+                            </group>
+                            <group col="3" colspan="2">
+                                <field name="probability_id" colspan="2"/>
+                                <field name="probability_quantified" colspan="2"/>
+                                <field name="impact_id" colspan="2"/>
+                                <field name="impact_quantified" colspan="2"/>
+                            </group>
+                        </page>
+                        <page groups="base.group_extended" string="Response">
+                        	<group col="2" colspan="2" >
+                        		<separator string="Response" colspan="2"/>
+                        		<field name="responsible_id" colspan="2"/>
+                                <field name="maybe_reply" colspan="2"/>
+                            </group>
+                            <group col="2" colspan="2" >
+                            	<separator string="Strategy" colspan="2"/>
+                                <field name="response_strategy_id" colspan="2"/>
+                                <field name="strategy_actions" colspan="2"/>
+                            </group>
+                            <separator string="Miscellany" colspan="4"/>
+                            <field name="contingency" colspan="2"/>
+                            <field name="reserve" colspan="2"/>
+                        </page>
+                    </notebook>
+                    <separator colspan="4"/>
+					<field name="state" select="1" widget="statusbar" statusbar_visible="disabled,enabled" statusbar_colors='{"active":"blue"}'/>
+                    <button name="btn_disable" string="Disable" icon="gtk-no"
+								help="Disable this risk" type="object" states="enabled"/>
+                    <button name="btn_enable" string="Enable" icon="gtk-yes"
+								help="Enable this risk" type="object" states="disabled"/>
+				</form>
+			</field>
+		</record>
+		
+		<!-- Tree View -->
+		<record model="ir.ui.view" id="df_risk_tree_view">
+			<field name="name">df.risk.tree</field>
+			<field name="model">df.project.risk</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree colors="blue:state in ('enabled');grey:state == 'disabled'" string="Risks">
+                    <field name="name"/>
+                    <field name="project_id" icon="gtk-indent" invisible="context.get('owner_invisible', False)"/>
+                    <field name="owner_id" invisible="context.get('owner_invisible', False)"/>
+                    <field name="state" />
+                    
+                    <button name="btn_disable" string="Disable" icon="gtk-no"
+								help="Disable this risk" type="object" states="enabled"/>
+                    <button name="btn_enable" string="Enable" icon="gtk-yes"
+								help="Enable this risk" type="object" states="disabled"/>
+					
+                </tree>
+			</field>
+		</record>
+		
+		<!-- Action -->
+		<record model="ir.actions.act_window" id="df_action_risk_view">
+			<field name="res_model">df.project.risk</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="help">The Management of Project Risk includes processes related to the identification and analysis of risks, risk responses, and monitoring and controlling project risks, and the majority of these processes are updated during project. The objectives of the Risk Management Project are to increase the probability and impact of positive events and decrease the probability and impact of adverse events for the project.</field>
+		</record>	
+		
+	</data>
+</openerp>

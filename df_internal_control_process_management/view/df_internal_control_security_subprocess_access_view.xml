@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+    <data>
+     <!-- Tree view-->       
+            <record model="ir.ui.view" id="df_internal_control_security_subprocess_access_tree_view">
+                <field name="name">df.internal.control.security.subprocess.access.tree</field>
+                <field name="model">df.internal.control.security.subprocess.access</field>
+                <field name="type">tree</field>
+                <field name="arch" type="xml">
+                    <tree string="Subprocesses Access">
+                        <field name="user_id"/>
+                        <field name="organizational_unit_id"/>
+                        <field name="subprocess_names"/>
+                    </tree>
+                </field>
+            </record>
+
+ <!-- Form View-->
+            <record model="ir.ui.view" id="df_internal_control_security_subprocess_access_form_view">
+                <field name="name">df.internal.control.security.subprocess.access.form</field>
+                <field name="model">df.internal.control.security.subprocess.access</field>
+                <field name="type">form</field>
+                <field name="arch" type="xml">
+                    <form string="Subprocess Access">
+                        <group colspan="4" col="6">
+                            <field name="user_id" widget="selection"/>
+                            <field name="organizational_unit_id" widget ="selection"
+                                    on_change="onchange_subprocess_domain(organizational_unit_id)"/>
+                        </group>
+                        <group colspan="4">
+                            <separator string="Subprocesses" colspan="4"/>
+                            <field name="subprocess_ids" colspan="4" nolabel="1" 
+                                widget="many2many" 
+                                options='{"nocreate": true}'
+                                attrs="{'readonly': [('organizational_unit_id', '=', 0)]}"/>
+                        </group>
+                    </form>
+                </field>
+            </record>
+            
+ <!-- Search View-->
+            <record model="ir.ui.view" id="df_internal_control_security_subprocess_access_serach_view">
+                <field name="name">df.internal.control.security.subprocess.access.search</field>
+                <field name="model">df.internal.control.security.subprocess.access</field>
+                <field name="type">search</field>
+                <field name="arch" type="xml">
+                    <search>
+                        <group>
+                            <field name="user_id"/>
+                            <field name="subprocess_ids"/>
+                        </group>
+                        <newline/>
+                        <group string="Group by ...">                               
+                            <filter string="Organizational Unit" icon="terp-personal" 
+                                    domain="[]" context="{'group_by':'organizational_unit_id'}" 
+                                    help="Group by organizational unit"/>
+                        </group>
+                    </search>
+                </field>
+            </record>
+            
+ <!-- The Action-->
+            <record model="ir.actions.act_window" id="df_action_internal_control_security_subprocess_access_tree_view">
+                <field name="res_model">df.internal.control.security.subprocess.access</field>
+                <field name="view_type">form</field>
+                <field name="view_mode">tree,form</field>
+                <field name="view_id" ref="df_internal_control_security_subprocess_access_tree_view"/>
+            </record>
+
+			<menuitem id="df_internal_control_security_subprocess_access_item_menu" 
+                    name="Subprocess Access" 
+                    parent="df_internal_control_base.df_internal_control_configuration_top_menu" 
+                    action="df_action_internal_control_security_subprocess_access_tree_view"/>
+    
+    </data>
+</openerp>

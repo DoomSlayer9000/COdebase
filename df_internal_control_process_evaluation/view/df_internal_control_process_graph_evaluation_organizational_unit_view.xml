@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+    <data>
+        <!-- Evaluation Graph View -->
+            <record model="ir.ui.view" id="df_internal_control_graph_evaluation_organizational_unit_graph">
+                <field name="name">df.internal.control.graph.evaluation.organizational.unit.graph</field>
+                <field name="model">df.internal.control.graph.evaluation.organizational.unit</field>
+                <field name="type">graph</field>
+                <field name="arch" type="xml">
+                    <graph string="Trend Assessments By Organizational Unit" type="line" orientation="vertical">
+                        <field name="date"/>
+                        <field name="type_evaluation_scale" operator="max"/>
+                    </graph>
+                </field>
+            </record>  
+            
+            <record model="ir.ui.view" id="df_internal_control_graph_evaluation_organizational_unit_tree">
+                <field name="name">df.internal.control.graph.evaluation.organizationalunit.graph</field>
+                <field name="model">df.internal.control.graph.evaluation.organizational.unit</field>
+                <field name="type">tree</field>
+                <field name="arch" type="xml">
+                    <tree string="Trend Assessments By Organizational Unit" 
+                        options='{"deletable": false, "addable": false, "selectable": true, "isClarkGable": false}'
+                         colors="black:type_evaluation_index == 1;
+                            blue:type_evaluation_index == 2;
+                            green:type_evaluation_index == 3;
+                            red:type_evaluation_index == 4;">
+                        <field name="organizational_unit_id"/>
+                        <field name="evaluation_plan_id"/>
+                        <field name="date"/>
+                        <field name="type_evaluation_id"/>
+                        <field name="type_evaluation_index" invisible="1"/>
+                    </tree>
+                </field>
+         </record>      
+         
+         <record model="ir.ui.view" id="df_internal_control_graph_evaluation_organizational_unit_search">
+            <field name="name">df.internal.control.graph.evaluation.organizational.unit.search</field>
+            <field name="model">df.internal.control.graph.evaluation.organizational.unit</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="evaluation_plan_id" select="1"/>
+                    <field name="date" select="1"/>
+                    <field name="type_evaluation_id" select="1"/>
+                </search>
+            </field>
+         </record> 
+    </data>
+</openerp>

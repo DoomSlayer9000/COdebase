@@ -1,0 +1,4 @@
+id,name,model_id/id,domain_force,perm_create,perm_unlink,perm_read,perm_write,groups/id
+__export__.ir_rule_19,Approve Ctte Act Approv Member Agr Approve,df_approval_committee.model_df_approval_committee_agreement_approve,"[('member_id.user_id', '=', user.id)]",False,False,True,True,approval_reviewers
+__export__.ir_rule_18,Approve Ctte Act Approv Member Act Approve,df_approval_committee.model_df_approval_committee_act_approve,"[('member_id.user_id', '=', user.id)]",False,False,True,True,approval_reviewers
+__export__.ir_rule_17,Approve Ctte Act Approv All Read,df_approval_committee.model_df_approval_committee_act_approve,"[(1,'=',1)]",True,True,True,True,"approval_managers,approval_reviewers"

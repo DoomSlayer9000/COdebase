@@ -1,0 +1,300 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_production_stock
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2013-04-05 16:06+0000\n"
+"PO-Revision-Date: 2013-04-05 16:06+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: df_production_stock
+#: field:stock.picking,location_config:0
+msgid "Location Config"
+msgstr "Configuración de ubicación"
+
+#. module: df_production_stock
+#: view:df.production.move.type:0
+msgid "Confirm"
+msgstr "Confirmar"
+
+#. module: df_production_stock
+#: model:ir.model,name:df_production_stock.model_mrp_production
+msgid "Manufacturing Order"
+msgstr "Orden de producción"
+
+#. module: df_production_stock
+#: constraint:mrp.production:0
+msgid "Manufacturing Moves Types must be defined."
+msgstr "Los tipos de movimientos para la producción deben estar definidos."
+
+#. module: df_production_stock
+#: selection:df.production.move,state:0
+msgid "Waiting Another Move"
+msgstr "Esperando otro movimiento"
+
+#. module: df_production_stock
+#: help:df.production.move,date:0
+msgid "Move date: scheduled date until move is done, then date of actual move processing"
+msgstr "Fecha del movimiento: Fecha planificada para procesar el movimiento, Cuando se procesa, fecha de realización del movimiento"
+
+#. module: df_production_stock
+#: help:df.production.move,date_expected:0
+msgid "Scheduled date for the processing of this move"
+msgstr "Fecha planificada para procesar el movimiento"
+
+#. module: df_production_stock
+#: field:df.production.move,state:0
+msgid "State"
+msgstr "Estado"
+
+#. module: df_production_stock
+#: field:df.production.move,production_id:0
+msgid "Production"
+msgstr "Producción"
+
+#. module: df_production_stock
+#: model:ir.model,name:df_production_stock.model_stock_picking
+msgid "Picking List"
+msgstr "Albarán"
+
+#. module: df_production_stock
+#: view:mrp.production:0
+msgid "Destination Loc."
+msgstr "Ubicación destino"
+
+#. module: df_production_stock
+#: selection:df.production.move,state:0
+msgid "New"
+msgstr "Nuevo"
+
+#. module: df_production_stock
+#: field:df.production.move,product_uos_qty:0
+msgid "Quantity (UOS)"
+msgstr "Cantidad (UMV)"
+
+#. module: df_production_stock
+#: model:ir.ui.menu,name:df_production_stock.menu_mrp_move_type
+msgid "Stock Moves Types"
+msgstr "Tipos de movimientos del Almacén"
+
+#. module: df_production_stock
+#: selection:df.production.move,state:0
+msgid "Available"
+msgstr "Disponible"
+
+#. module: df_production_stock
+#: field:df.production.move,date_expected:0
+msgid "Scheduled Date"
+msgstr "Fecha planificada"
+
+#. module: df_production_stock
+#: field:df.production.move,product_id:0
+msgid "Product"
+msgstr "Producto"
+
+#. module: df_production_stock
+#: field:df.production.move,company_id:0
+msgid "Company"
+msgstr "Empresa"
+
+#. module: df_production_stock
+#: help:df.production.move,location_id:0
+msgid "Sets a location if you produce at a fixed location. This can be a partner location if you subcontract the manufacturing operations."
+msgstr "Configure la ubicación si la producción se realiza en una ubicación fija. La ubicación puede ser la de un proveedor si se subcontrata la producción."
+
+#. module: df_production_stock
+#: view:mrp.production:0
+msgid "UOM"
+msgstr "UM Categoría"
+
+#. module: df_production_stock
+#: field:df.production.move,product_uom:0
+msgid "Unit of Measure"
+msgstr "Unidad de Medida"
+
+#. module: df_production_stock
+#: field:df.production.move,date:0
+msgid "Date"
+msgstr "Fecha"
+
+#. module: df_production_stock
+#: constraint:mrp.production:0
+msgid "Order quantity cannot be negative or zero!"
+msgstr "¡La cantidad de la orden no puede ser negativa o cero!"
+
+#. module: df_production_stock
+#: view:mrp.production:0
+msgid "Scrap Products"
+msgstr "Productos de desecho"
+
+#. module: df_production_stock
+#: view:mrp.production:0
+msgid "Products to Finish"
+msgstr "Productos a terminar"
+
+#. module: df_production_stock
+#: field:df.production.move.type,move_in:0
+msgid "Move In"
+msgstr "Entrada"
+
+#. module: df_production_stock
+#: field:df.production.move,name:0
+msgid "Name"
+msgstr "Nombre"
+
+#. module: df_production_stock
+#: model:ir.model,name:df_production_stock.model_df_production_move_type
+msgid "Production move type"
+msgstr "Tipo de movimiento de producción"
+
+#. module: df_production_stock
+#: field:df.production.move,prodlot_id:0
+msgid "Production Lot"
+msgstr "Lote de producción"
+
+#. module: df_production_stock
+#: selection:df.production.move,state:0
+msgid "Waiting Availability"
+msgstr "Esperando disponibilidad"
+
+#. module: df_production_stock
+#: model:ir.model,name:df_production_stock.model_df_production_move
+msgid "Production move"
+msgstr "Movimiento de producción"
+
+#. module: df_production_stock
+#: sql_constraint:mrp.production:0
+#: sql_constraint:stock.picking:0
+msgid "Reference must be unique per Company!"
+msgstr "La referencia debe ser única por empresa!"
+
+#. module: df_production_stock
+#: selection:df.production.move,state:0
+msgid "Cancelled"
+msgstr "Cancelado"
+
+#. module: df_production_stock
+#: help:df.production.move,state:0
+msgid "When the stock move is created it is in the 'Draft' state.\n"
+" After that, it is set to 'Not Available' state if the scheduler did not find the products.\n"
+" When products are reserved it is set to 'Available'.\n"
+" When the picking is done the state is 'Done'.              \n"
+"The state is 'Waiting' if the move is waiting for another one."
+msgstr "El movimiento de inventario se crea en estado 'Draft'.\n"
+" Luego pasa al estado 'No Disponible' si el planificador no encuentra los productos.\n"
+" Cuando los productos son reservados pasa al estado 'Disponible'.\n"
+" Cuando el albarán es ejecutado pasa al estado 'Realizado'.              \n"
+"El estado es 'Esperando' si el movimiento está esperando a que se realice otro movimiento."
+
+#. module: df_production_stock
+#: selection:stock.picking,location_config:0
+msgid "Fixed"
+msgstr "Fijado"
+
+#. module: df_production_stock
+#: field:df.production.move,scrapped:0
+msgid "Scrapped"
+msgstr "Desecho"
+
+#. module: df_production_stock
+#: help:df.production.move,location_dest_id:0
+msgid "Location where the system will stock the finished products."
+msgstr "Ubicación de almacenamiento del producto final."
+
+#. module: df_production_stock
+#: field:df.production.move,product_qty:0
+msgid "Quantity"
+msgstr "Cantidad"
+
+#. module: df_production_stock
+#: view:df.production.move.type:0
+#: model:ir.actions.act_window,name:df_production_stock.mrp_move_type_form_action
+#: model:ir.ui.menu,name:df_production_stock.menu_mrp_move_type_form_action
+msgid "Manufacturing Moves Types"
+msgstr "Tipos de movimientos para producción"
+
+#. module: df_production_stock
+#: help:df.production.move,prodlot_id:0
+msgid "Production lot is used to put a serial number on the production"
+msgstr "El lote de producción es utilizado para poner un número de serie a la producción."
+
+#. module: df_production_stock
+#: view:mrp.production:0
+msgid "Partial"
+msgstr "Parcial"
+
+#. module: df_production_stock
+#: field:df.production.move,picking_id:0
+msgid "Reference"
+msgstr "Referencia"
+
+#. module: df_production_stock
+#: field:df.production.move,location_id:0
+msgid "Source Location"
+msgstr "Ubicación origen"
+
+#. module: df_production_stock
+#: field:df.production.move,location_dest_id:0
+msgid "Destination Location"
+msgstr "Ubicación destino"
+
+#. module: df_production_stock
+#: view:mrp.production:0
+msgid "Finished Products"
+msgstr "Productos finalizados"
+
+#. module: df_production_stock
+#: view:mrp.production:0
+msgid "Qty"
+msgstr "Cant."
+
+#. module: df_production_stock
+#: selection:df.production.move,state:0
+msgid "Done"
+msgstr "Realizado"
+
+#. module: df_production_stock
+#: view:df.production.move.type:0
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: df_production_stock
+#: field:df.production.move.type,move_out:0
+msgid "Move Out"
+msgstr "Salida"
+
+#. module: df_production_stock
+#: selection:stock.picking,location_config:0
+msgid "Open"
+msgstr "Abrir"
+
+#. module: df_production_stock
+#: selection:stock.picking,location_config:0
+msgid "Children"
+msgstr "Hijos"
+
+#. module: df_production_stock
+#: view:mrp.production:0
+msgid "Split in production lots"
+msgstr "Dividir en lotes de producción"
+
+#. module: df_production_stock
+#: code:addons/mrp/mrp.py:381
+#, python-format
+msgid "Manufacturing order '%s' is scheduled for the %s."
+msgstr "Órden de producción '%s' planificada para el '%s'"
+
+#. module: df_production_stock
+#: code:addons/mrp/mrp.py:498
+#, python-format
+msgid "Product '%s' is consumed with '%s' quantity."
+msgstr "Producto '%s' ha sido consumido con '%s' cantidades"
+

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+
+		<!-- Hide History Sales tabs to res.partner form -->
+		<record id="df_sale_res_partner_form_view" model="ir.ui.view">
+	    	<field name="name">df_sale_res_partner_form_view</field>
+		    <field name="model">res.partner</field>
+		    <field name="type">form</field>
+		    <field name="inherit_id" ref="df_base.view_partner_form_inherit"/>
+		    <field name="arch" type="xml">               
+	        	<page string="Contacts" position="after">
+	            	<page string="Sales">
+                    	<field name="sales_ids" colspan="4" nolabel="1" >
+							<tree string="Offers and Orders" >
+								<field name="name" string="Reference"/>
+								<field name="state" string="State" />
+								<field name="date_order" string="Date" />
+								<field name="amount_total" sum="Amount Total" />
+								<field name="partner_id" />
+		                    </tree>
+	                	</field>	                	
+<!--                 		<field name="invoice_ids" colspan="4" nolabel="1" > -->
+<!-- 							<tree string="Invoices" > -->
+<!-- 								<field name="name" /> -->
+<!-- 								<field name="state" /> -->
+<!-- 								<field name="date_invoice" /> -->
+<!-- 								<field name="amount_total" sum="Amount Total" /> -->
+<!-- 								<field name="partner_id" /> -->
+<!-- 		                    </tree> -->
+<!-- 	                	</field> -->
+		           	</page>
+				</page>               
+		    </field>
+		</record>
+		
+		<!-- Hide History Invoices tabs to res.partner form -->
+        <record id="df_invoice_res_partner_form_view" model="ir.ui.view">
+            <field name="name">df_invoice_res_partner_form_view</field>
+            <field name="model">res.partner</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="df_sale.df_sale_res_partner_form_view"/>
+            <field name="arch" type="xml">               
+                
+                <field name="sales_ids" position="after" >
+                    <field name="invoice_ids" colspan="4" nolabel="1" >
+	                    <tree string="Invoices" >
+	                        <field name="name" />
+	                        <field name="state" />
+	                        <field name="date_invoice" />
+	                        <field name="amount_total" sum="Amount Total" />
+	                        <field name="partner_id" />
+	                    </tree>
+                    </field>
+                </field>                        
+                                     
+            </field>
+        </record>
+          	
+    </data>
+</openerp>

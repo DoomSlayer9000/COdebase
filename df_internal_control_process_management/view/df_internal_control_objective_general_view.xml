@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <!-- General Objective Form -->      
+         <record model="ir.ui.view" id="df_internal_control_objectivegeneral_form_view">
+                <field name="name">df.internal.control.objectivegeneral.form</field>
+                <field name="model">df.internal.control.objectivegeneral</field>                
+                <field name="type">form</field>                
+                <field name="arch" type="xml">    
+                    <form string="Annual Objective" options='{"duplicate": {"dont_create": 1, 
+                    "exceptions": ["name", "objectivespecific_ids", "compliance_date", "description"]}}'>
+                        <group colspan="4" col="7">
+                            <field name="name" colspan="7"/>
+                            <field name="objectivestrategic_id" required="not context.get('form',False)" 
+                           invisible="context.get('form',False)" colspan="5"/>
+                            <field name="compliance_date" options='{"greaterThan": "0", "ge": 1}' colspan="2"/>
+                        </group>
+                        <notebook colspan="4">
+                            <page string="Tasks Objectives">
+                                <field name="objectivespecific_ids" colspan="4" 
+                                nolabel="1" context="{'form':'general'}">
+                                    <tree>
+                                        <field name="order_number"/>
+                                        <field name="name"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Description">
+                                <field name="description" nolabel="1" widget="text_wiki" colspan="4"/>
+                            </page> 
+                        </notebook>
+                    </form>                                                           
+                </field>                        
+         </record>                     
+        
+        <!-- General Objective View -->
+            <record model="ir.ui.view" id="df_internal_control_objectivegeneral_tree_view">
+                <field name="name">df.internal.control.objectivegeneral.tree</field>
+                <field name="model">df.internal.control.objectivegeneral</field>
+                <field name="type">tree</field>
+                <field name="arch" type="xml">                   
+                    <tree string="Annuals Objectives">
+                        <field name="name"/>
+                        <field name="objectivestrategic_id"/>
+                        <field name="compliance_date"/>
+                    </tree>                    
+                </field>
+            </record>       
+            
+            <!-- -General Objetive Search -->
+             <record model="ir.ui.view" id="df_internal_control_objectivegeneral_search_view">
+                <field name="name">df.internal.control.objectivegeneral.search</field>
+                <field name="model">df.internal.control.objectivegeneral</field>
+                <field name="type">search</field>
+                <field name="arch" type="xml">
+                    <search>                        
+                       <field name="name"/>
+                       <separator orientation="vertical"/>
+                       <field name="objectivestrategic_id"/>
+                       <newline/>
+                       <group string="Group by ...">
+                            <filter string="Strategic Objective" icon="gtk-dnd" 
+                                domain="[]"
+                                context="{'group_by':'objectivestrategic_id'}" 
+                                help="Group to the annual objective according the strategic objective"/>
+                       </group> 
+                    </search>
+                </field>
+            </record>
+            
+        <!-- Actions -->                    
+            <record model="ir.actions.act_window" id="df_action_internal_control_objectivegeneral_form">                             
+                <field name="res_model">df.internal.control.objectivegeneral</field>           
+                <field name="view_type">form</field>
+                <field name="view_mode">tree,form</field>
+                <field name="view_id" ref="df_internal_control_objectivegeneral_tree_view"/>
+                <field name="limit">20</field>       
+                <field name="domain">[('historical', '=', False)]</field>                                  
+            </record>
+
+        <!-- Menus -->
+        <menuitem id="df_internal_control_process_management_process_specific_objective_objectivegeneral_item_menu" 
+        name="Annual Objective" 
+        parent="df_internal_control_base.df_internal_control_process_management_top_menu" 
+        action="df_action_internal_control_objectivegeneral_form" 
+        sequence="7"/>        
+    
+    </data>
+</openerp>
+ 

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>   
+        
+        <delete model="ir.ui.menu" search="[('name','=','Contract Types'),('parent_id','=','Contract')]"/>
+        <delete model="ir.ui.menu" search="[('name','=','Human Resources'),('parent_id','=','Configuration')]" />
+        
+        <menuitem name="Contracts" id="df_hr_contract_item_menu" parent="hr.menu_hr_main" action="df_hr_contract_action" sequence="0" groups="base.group_user,df_hr_base.group_hr_my_user,group_hr_approve_contract"/>
+	    
+	    <menuitem name="Contract Types" id="df_hr_contract_type_item_menu" parent="df_hr_classifier_contract_group_menu" action="df_hr_contract_contract_type_action" sequence="0" groups="base.group_hr_manager,base.group_hr_user"/>
+	    <menuitem name="Pay Concepts" id="df_hr_classifier_pay_concept_item_menu" parent="df_hr_classifier_contract_group_menu" action="df_hr_classifier_pay_concept_action" sequence="1" groups="base.group_hr_manager,base.group_hr_user"/>
+	    <menuitem name="Other Payments" id="df_hr_other_payment_item_menu" parent="df_hr_classifier_contract_group_menu"  action="df_hr_contract_other_payment_action" sequence="2" groups="base.group_hr_manager,base.group_hr_user"/>
+
+	    <!-- 
+   		========================
+   		Added to Contract Menus  
+   		========================
+   		
+		<menuitem name="Employees Hierarchy" id="df_hr_managers_item_menu" action="df_hr_employees_hierarchy_action" parent="df_hr.df_hr_classifier_contract_group_menu" sequence="3" />
+		-->
+   
+    </data>
+</openerp>

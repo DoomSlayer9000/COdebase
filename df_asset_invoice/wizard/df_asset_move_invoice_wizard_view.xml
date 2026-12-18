@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="view_df_asset_move_invoice_wizard" model="ir.ui.view">
+            <field name="name">df.asset.move.invoice.wizard.form</field>
+            <field name="model">df.asset.move.invoice.wizard</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Link Assets to a Module">
+                    <field name="case" invisible="1" />
+                    <group colspan="4" attrs="{'invisible': [('case','!=', 1)]}">
+                        <label string="Los movimientos de ventas de activos deben estar confirmados."
+                           colspan="4"/>
+                        <separator colspan="4"/>
+                    </group>
+                    <group colspan="4" attrs="{'invisible': [('case','!=', 2)]}">
+                        <label string="Solo debe seleccionar para generar factura los movimientos de venta de activos."
+                           colspan="4"/>
+                        <separator colspan="4"/>
+                    </group>
+                    <group colspan="4" attrs="{'invisible': [('case','!=', 3)]}">
+                        <label string="Los movimientos no deben haberse facturado."
+                           colspan="4"/>
+                        <separator colspan="4"/>
+                    </group>
+                    <group colspan="4" attrs="{'invisible': [('case','!=', 4)]}">
+                        <label string="You must configure the accounts Provision for investments, revenues from sales and sales expenses in the categories of assets involved."
+                           colspan="4"/>
+                        <separator colspan="4"/>
+                    </group>
+                    <group colspan="4" attrs="{'invisible': [('case','!=', 5)]}">
+                        <label string="You must configure the entry and exit indicators for sale in the categories of assets Involved."
+                           colspan="4"/>
+                        <separator colspan="4"/>
+                    </group>
+                    <group colspan="4" attrs="{'invisible': [('case','!=', 0)]}">
+                        <label string="En este asistente se brinda la posibilidad de generar una factura de venta de activos fijos a un proveedor." colspan="4"/>
+                        <newline/>
+                        <separator colspan="4"/>
+                        <label string="Data required for the invoice:" colspan="4"/>
+                        <newline/>
+                        <field name="partner_id" required="True" on_change="onchange_partner_id(partner_id,context)"/>
+                        <field name="partner_address_id" required="True" />
+                        <field name="journal_id" required="True"/>
+                        <field name="payment_term" required="True"/>
+                        <field name="date_invoice"/>
+                        <newline/>
+                        <separator colspan="4"/>
+                        <label string="If some of the assets sold at a different price than the current price, you must specify in the sales price of each active field, but will be sold automatically by the current value of the asset." colspan="4"/>
+                        <newline/>
+                    </group>
+                    <group colspan="4">
+                        <field name="df_asset_move_invoice_line_ids" nolabel="1" colspan="4">
+                            <tree string="Sale Asset" editable="bottom"
+                                options='{"addable": null, "deletable": null}'>
+                                <field name="df_asset_move_id" readonly="1"/>
+                                <field name="account_asset_asset_id" readonly="1"/>
+                                <field name="value_residual" readonly="1"/>
+                                <field name="sale_value"/>
+                            </tree>
+                        </field>
+
+                        <separator string="" colspan="4"/>
+                        <group colspan="4" col="6" attrs="{'invisible': [('case','!=', 0)]}">
+                            <button icon="gtk-cancel" special="cancel" string="Cancel"/>
+                            <button icon="terp-gtk-go-back-rtl" string="Accept" name="create_assets_module" type="object"/>
+                        </group>
+                        <group colspan="2" attrs="{'invisible': [('case','==', 0)]}">
+                            <button icon="terp-dialog-close" special="cancel" string="Close"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_view_df_asset_move_invoice_wizard" model="ir.actions.act_window">
+            <field name="name">Asset sale generate invoice</field>
+            <field name="res_model">df.asset.move.invoice.wizard</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_df_asset_move_invoice_wizard"/>
+            <field name="target">new</field>
+            <field name="help"></field>
+        </record>
+
+        <act_window name="Asset sale generate invoice"
+            context="{'df_asset_move_id': context.get('active_id', False)}"
+            res_model="df.asset.move.invoice.wizard"
+            src_model="df.asset.move"
+            id="action_view_df_asset_move_invoice_wizard"
+            view_mode="form" target="new" view_type="form" groups="account.group_account_manager,df_asset.group_asset_create_confirm_move"/>
+
+    </data>
+</openerp>

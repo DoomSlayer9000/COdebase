@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <!-- Process Form -->		 
+		 <record model="ir.ui.view" id="df_internal_control_process_form_view">
+                <field name="name">df.internal.control.process.form</field>
+                <field name="model">df.internal.control.process</field>                
+                <field name="type">form</field>                
+                <field name="arch" type="xml">    
+                    <form string="Process" options='{"duplicate": false}'>
+                            <field name="name" colspan="4"/>  
+                            <notebook colspan="4">
+                               <page string="Process Responsibles per Organizationals Units" 
+                               		invisible="context.get('org_unit', False)"
+                               		attrs="{'invisible': [('subprocess_state', '=', False)]}">
+                                    <field name="unit_process_responsible_ids" 
+                                       nolabel="1" colspan="4" 
+                                       context="{'active': active_id, 'subprocess_ids': subprocess_ids}"/>
+                               </page>
+                               <page string="Subprocesses">
+                                   <field name="subprocess_ids" nolabel="1" 
+                                    colspan="4" context="{'process':'process'}">
+                                        <tree>
+                                            <field name="name"/>
+                                        </tree>
+                                   </field>
+                               </page>
+                               <page string="Description">
+                                   <field name="description" widget="text_wiki" nolabel="1" colspan="4"/>
+                               </page>
+                            </notebook>
+                            <field name="subprocess_state" invisible="1"/>
+                    </form>                                                           
+                </field>                        
+         </record>                     
+        
+        <!-- Process View -->
+            <record model="ir.ui.view" id="df_internal_control_process_tree_view">
+                <field name="name">df.internal.control.process.tree</field>
+                <field name="model">df.internal.control.process</field>
+                <field name="type">tree</field>
+                <field name="arch" type="xml">                   
+                    <tree string="Processes">
+                        <field name="name" select="1"/>
+                    </tree>                    
+                </field>
+            </record>		
+         
+        <!-- Actions -->                    
+            <record model="ir.actions.act_window" id="df_action_internal_control_process_form">                  
+                <field name="res_model">df.internal.control.process</field>		   
+                <field name="view_type">form</field>
+                <field name="view_mode">tree,form</field>
+                <field name="limit">20</field>      
+            </record>
+
+        <!-- Menus -->
+		<menuitem id="df_internal_control_process_management_process_specific_objective_process_item_menu" 
+                  name="Process" 
+                  parent="df_internal_control_base.df_internal_control_process_management_top_menu" 
+                  action="df_action_internal_control_process_form"
+                  groups="df_internal_control_base.group_internal_control_manager,df_internal_control_base.group_internal_control_user"
+                  sequence="2"/>        
+    
+    </data>
+</openerp>
+ 

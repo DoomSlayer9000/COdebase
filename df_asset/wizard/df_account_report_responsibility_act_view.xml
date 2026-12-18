@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<openerp>
+	<data>
+		<record id="df_asset_responsibility_act" model="ir.ui.view">
+			<field name="name">Asset Responsibility Act</field>
+			<field name="model">df_account.report.responsibility.act</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Report Options">
+					<field name="reception_area" on_change="onchange_reception_area(reception_area)" attrs="{'required':True}" />
+					<field name="receiver_name" attrs="{'required':True, 'readonly':[('reception_area','=',False)]}" />
+					<separator colspan="4" />
+					<group col="4" colspan="4">
+                        <!--<field name="config_logo" widget="image" width="220" height="130" nolabel="1" colspan="1"/>-->
+						<button icon="gtk-cancel" special="cancel" string="Cancel"
+							colspan="2" />
+						<button icon="gtk-print" name="print_report" string="Print"
+							type="object" colspan="2" default_focus="1" />
+					</group>
+				</form>
+			</field>
+		</record>
+		<record id="action_df_asset_responsibility_act" model="ir.actions.act_window">
+			<field name="name">Responsibility Act</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df_account.report.responsibility.act</field>
+			<field name="view_type">form</field>
+			<field name="view_id" ref="df_asset_responsibility_act" />
+			<field name="target">new</field>
+		</record>
+
+
+	</data>
+</openerp>

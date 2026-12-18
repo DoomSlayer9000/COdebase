@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<!-- Menu that groups the claims 
+			============================== -->
+		<menuitem id="df_hr_prepayroll_reclamation_group_menu" parent="df_hr_prepayroll_top_menu" name="Reclamations" sequence="30" groups="base.group_hr_user"/>
+        
+        <!-- Menu that groups the claims in time
+			==================================== -->
+        <menuitem name="Time Reclamations" id="df_hr_prepayroll_reclamation_time_item_menu" parent="df_hr_prepayroll_reclamation_group_menu" action="df_hr_prepayroll_reclamation_time_action" sequence="1" groups="base.group_hr_user"/>
+	    
+	    <!--  
+	    <menuitem name="Amounts Reclamations" id="df_hr_prepayroll_reclamation_amount_item_menu" parent="df_hr_prepayroll_reclamation_group_menu" action="df_hr_prepayroll_reclamation_amount_action" sequence="2" groups="base.group_hr_user"/>
+	    <menuitem id="df_hr_prepayroll_repayment_item_menu" parent="df_hr_prepayroll_top_menu" name="Repayments" sequence="40" groups="base.group_hr_user" action="df_hr_prepayroll_repayment_action"/>
+        --> 
+
+	</data>
+</openerp>

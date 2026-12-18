@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<!-- Finance Document Line Tree -->
+		<record id="df_finance_doc_line_tree_view" model="ir.ui.view">
+			<field name="name">finance.document.line.tree</field>
+			<field name="model">df.finance.document.line</field>
+			<field name="type">tree</field>
+			<field name="priority">1</field>
+			<field name="arch" type="xml">
+				<tree string="Finance Document Lines">
+					<field name="have_operation" invisible="1"/>
+					<field name="have_advanced" invisible="1"/>
+					<field name="indicator_id"/>
+					<field name="analytic_id" groups="analytic.group_analytic_accounting"/>
+					<field name="amount" />
+					<field name="equivalent_amount" />
+					<field name="advanced" invisible="1"/><!-- invisible="context.get('not_adv',False)" -->
+					<field name="concept_id" invisible="1"/><!-- invisible="context.get('op_r',True)" -->
+					<field name="note" />
+				</tree>
+			</field>
+		</record>
+		<!-- End Finance Document Line Tree -->
+
+		<!-- Finance Document Line Form -->
+		<record id="df_finance_doc_line_form_view" model="ir.ui.view">
+			<field name="name">finance.document.line.form</field>
+			<field name="model">df.finance.document.line</field>
+			<field name="type">form</field>
+			<field name="priority" eval="1" />
+			<field name="arch" type="xml">
+				<form string="Finance Document Line">
+					<group col="8" colspan="6">
+						<field name="have_operation" invisible="1"/>
+						<field name="have_advanced" invisible="1"/>
+						<field name="indicator_id" on_change="onchange_indicator_operation(indicator_id,concept_id,context)" colspan="4"/>
+						<field name="analytic_id" groups="analytic.group_analytic_accounting" colspan="2"/>
+						<field name="amount" options='{"regex": "^[\\d\\.\\,]+$"}' colspan="2"/>
+						<field name="equivalent_amount" options='{"regex": "^[\\d\\.\\,]+$"}' colspan="2"/>
+						<field name="advanced" colspan="4"/>
+						<field name="concept_id" on_change="onchange_indicator_operation(indicator_id,concept_id,context)" context="{'type_id':context.get('type_id',' '),'nature':context.get('nature',' '),'indicator_id':indicator_id}" colspan="2"/>
+					</group>
+					<group col="8">
+						<field name="note" colspan="8" />
+					</group>
+				</form>
+			</field>
+		</record>
+		<!-- End Finance Document Line Form -->
+	</data>
+</openerp>

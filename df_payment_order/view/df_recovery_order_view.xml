@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+	<openerp>
+	<data>
+
+		<record id="df_recovery_order_form_view" model="ir.ui.view">
+			<field name="name">df.payment.order.form</field>
+			<field name="model">df.payment.order</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Recovery Order">
+					<separator orientation="horizontal" string="General information" colspan="6" />
+					<group col="8" colspan="4">
+						<field name='id' invisible="1" />
+						<field name="hide_btn_pending" invisible="True" />
+						<field name="hide_btn_approved" invisible="True" />
+						<field name="hide_btn_paid" invisible="True" />
+						<field name="hide_btn_received" invisible="True" />
+						<field name='company_id' on_change="onchange_company_id(company_id,context)" context="{'companies':True}" invisible="True"/>
+						<field name='is_debit' invisible="1" />
+						<field name='payment_request_type_id' string="Type" required="1" on_change="onchange_payment_request_type_id(partner_company_id,payment_request_type_id,partner_id,context)" domain="{('nature','=',context.get('nature', False))}" attrs="{'readonly': ['|',('state','not in',['draft','open']),('provenance','=','distribution')]}" context="{'is_debit':is_debit,'travel':True}"/>
+						<field name='payment_order_type_currency' invisible="1" />
+						<field name='is_employee' invisible="1" />
+						<field name='pay_ord_currency' invisible="1" />
+						<field name='partner_company_id' invisible="1" />
+						<field name='payment_order_number' string="Number"/>
+						<field name='emission_date' on_change="onchange_check_emission_date(emission_date,context)" attrs="{'readonly': ['|',('provenance','!=','treasury'),('state','not in',['draft'])]}"/>
+						<field name='reception_date' on_change="onchange_check_reception_date(emission_date, reception_date,context)" attrs="{'readonly': [('state','not in',['draft','open'])]}"/>
+						<field name='bank_account_id' required="1" string="Bank account" context="{'companies':True}" domain="{('partner_id','=', partner_company_id),('close_account','=',False),('currency','=',pay_ord_currency)}" attrs="{'readonly': ['|',('state','not in',['draft','open']),('payment_request_type_id','=',False)]}" />
+						<field name='provenance' on_change="onchange_provenance(provenance,context)" />
+						<field name='payment_order_id' string="Reference order" widget="many2one" domain="{('id','!=',id),('state','not in',('draft','discarded','rejected')),('payment_order_id','=',None),('payment_order_type_currency','!=',pay_ord_currency),('is_debit','=',is_debit)}"/>
+                    </group>
+                    <separator orientation="horizontal" string="Client information" colspan="6" />
+                    <group col="4" colspan="4">
+                        <field name='partner_id' required="1" context="{'supplier':context.get('supplier', False), 'customer':context.get('customer', False)}" on_change="onchange_partner_id(partner_id,payment_request_type_id,context)" attrs="{'readonly': ['|',('provenance','not in', ['treasury']),('state','not in',['draft'])]}"/>
+                        <field name='partner_bank_account_id' string="Bank account" context="{'supplier':context.get('supplier', False), 'customer':context.get('customer', False)}" domain="{('partner_id','=',partner_id),('close_account','=',False)}" attrs="{'required': [('provenance','=','purchase')], 'readonly': ['|',('provenance','not in', ['treasury']),('state','not in',['draft'])]}" />
+                    </group>
+					<separator orientation="horizontal" string="Amount" colspan="6" />
+					<group col="2" colspan="2">
+						<field name='amount' />
+                    <newline />
+   				        <field name='letter_amount' widget="char"/>
+					</group>
+					<notebook colspan="4">
+						<page string="Detail Lines">
+							<field name='detail_lines_ids' nolabel="1" colspan="4" 
+							widget="one2many"
+							on_change="onchange_lines_ids(detail_lines_ids,context)" 
+							options='{"list_view_options":{"view_id":"df_payment_order.df_payment_order_line_tree_view"}}'   
+							context="{'nature':context.get('nature', False)}"
+							attrs="{'readonly': ['|',('provenance','!=','treasury'),('state','not in',['draft'])]}"/>
+						</page>
+						<page string="State History">
+							<field name="state_historic_ids" colspan="4" nolabel="1" mode="tree" attrs="{'readonly': True}" context="{'payment_order': True}">
+								<tree string="States history">
+									<field name="state" string="Order State" />
+									<field name="state_date" string="State date" />
+									<field name="user_name" string="User" />
+								</tree>
+							</field>
+						</page>
+						<page string="Observation">
+							<field name='observations' nolabel="1"/>
+						</page>
+					</notebook>
+					<separator orientation="horizontal" string="Status" colspan="6" />
+					<group col="8">
+						<field name="state" invisible="1" />
+						<field name="status_bar" widget="statusbar"/>
+						<button name="payment_order_open" icon="gtk-open" type="object" string="Open" states="draft,pending" groups="df_payment_order.group_po_admin"/>
+						<button name="payment_order_pending" icon="gtk-find-and-replace" type="object" string="Pending" groups="df_payment_order.group_po_admin" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_pending', '=', True)]}"/>
+						<button name="payment_order_approved" icon="gtk-jump-to" type="object" string="Approved" groups="df_payment_order.group_po_admin" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_approved', '=', True)]}"/>
+						<button name="payment_order_paid" icon="gtk-apply" type="object" string="Paid" groups="df_payment_order.group_po_admin" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_paid', '=', True)]}"/>
+						<button name="payment_order_rejected" icon="gtk-cancel" type="object" string="Rejected" states="pending" groups="df_payment_order.group_po_admin"/>
+						<button name="payment_order_received" icon="gtk-apply" type="object" string="Receive" groups="df_payment_order.group_po_admin" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_received', '=', True)]}"/>
+					</group>
+				</form>
+			</field>
+		</record>
+		
+		<record id="df_payment_recovery_tree_view" model="ir.ui.view">
+			<field name="name">df.payment.order.tree</field>
+			<field name="model">df.payment.order</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Recovery orders">
+						<field name="company_id" groups="base.group_multi_company" />
+						<field name="hide_btn_pending" invisible="True" />
+						<field name="hide_btn_approved" invisible="True" />
+						<field name="hide_btn_paid" invisible="True" />
+						<field name="hide_btn_received" invisible="True" />
+                        <field name='payment_request_type_id' string="Type"/>
+					    <field name='payment_order_number' string="Number"/>
+					    <field name='emission_date' />
+					    <field name='reception_date' />
+					    <field name='partner_id' />
+					    <field name='provenance' />
+                        <field name='payment_order_id' string="Reference order"/>
+					    <field name='amount' sum="Total Amount" />
+					    <field name='state' />
+						<field name='is_debit' invisible="1"/>
+						<button name="payment_order_open" icon="gtk-open" type="object" string="Open" states="draft,pending" groups="df_payment_order.group_po_admin"/>
+						<button name="payment_order_pending" icon="gtk-find-and-replace" type="object" string="Pending" groups="df_payment_order.group_po_admin" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_pending', '=', True)]}"/>
+						<button name="payment_order_approved" icon="gtk-jump-to" type="object" string="Approved" groups="df_payment_order.group_po_admin" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_approved', '=', True)]}"/>
+						<button name="payment_order_paid" icon="gtk-apply" type="object" string="Paid" groups="df_payment_order.group_po_admin" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_paid', '=', True)]}"/>
+						<button name="payment_order_rejected" icon="gtk-cancel" type="object" string="Rejected" states="pending" groups="df_payment_order.group_po_admin"/>
+						<button name="payment_order_received" icon="gtk-apply" type="object" string="Receive" groups="df_payment_order.group_po_admin" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_received', '=', True)]}"/>
+				</tree>				
+			</field>
+		</record>
+
+		<record id="df_payment_recovery_search_view" model="ir.ui.view">
+			<field name="name">df.payment.order.search</field>
+			<field name="model">df.payment.order</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Search: Recovery orders">
+						<field name='payment_request_type_id' string="Type"/>
+					    <field name='payment_order_number' string="Number"/>
+					    <field name='state' domain="{('state','in',['open','draft','approved','discarded','pend_reconciled','received'])}"/>
+					    <field name='emission_date' />
+					    <field name='reception_date' />
+					    <field name='partner_id' />
+					    <field name='provenance' />
+				</search>
+			</field>
+		</record>
+        
+        <record id="df_recovery_order_tree_view_action" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.payment.order</field>
+            <field name="context" eval="{'nature':'credit','customer':True}"/>
+			<field name="domain">[('is_debit','=',False)]</field>
+		</record>
+		
+        <record model="ir.actions.act_window.view" id="action_df_payment_recovery_tree_view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_payment_recovery_tree_view"/>
+            <field name="act_window_id" ref="df_recovery_order_tree_view_action"/>
+        </record>
+        
+        <record model="ir.actions.act_window.view" id="action_df_recovery_order_form_view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="df_recovery_order_form_view"/>
+            <field name="act_window_id" ref="df_recovery_order_tree_view_action"/>
+        </record>
+		
+		<!-- 	This menu entry is showed in Finance > Request > Recovery order-->
+		<menuitem id="df_recovery_order_menu" 
+		 			name="Recovery order" 
+		  			parent="df_payment_request.df_payment_request_general_menu" 
+		  			action="df_recovery_order_tree_view_action"
+		  			groups="df_payment_order.group_po_admin"
+		  			sequence="2"/>
+	</data>
+</openerp>

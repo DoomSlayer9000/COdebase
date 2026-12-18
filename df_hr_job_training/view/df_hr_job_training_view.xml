@@ -1,0 +1,485 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    
+    <!-- 
+        ======================
+        Training Stages
+        ======================
+    -->        
+        <record id="df_hr_training_stage_view_form" model="ir.ui.view">
+            <field name="name">df.hr.training.stage.form</field>
+            <field name="model">df.hr.classifier.training.stage</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Training stage">
+                	<field name="name"/>                		                                                                                                     
+                </form>
+            </field>
+     	</record>  
+     	
+     	<record id="df_hr_training_stage_view_tree" model="ir.ui.view">
+            <field name="name">df.hr.training.stage.tree</field>
+            <field name="model">df.hr.classifier.training.stage</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Training stages">                
+                    <field name="name"/>                                                                                                                                                       
+                </tree>
+            </field>
+     	</record>  
+     	
+     	<record id="df_hr_training_stage_view_search" model="ir.ui.view">
+            <field name="name">df.hr.training.stage.search</field>
+            <field name="model">df.hr.classifier.training.stage</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Training stages search">
+                    <field name="name"/>
+                </search>
+            </field>
+     	</record>
+     	
+    <!-- 
+        ======================
+        Domain training evaluation
+        ======================
+    -->        
+        <record id="df_hr_trained_evaluation_domain_view_form" model="ir.ui.view">
+            <field name="name">df.hr.trained.evaluation.domain.form</field>
+            <field name="model">df.hr.trained.evaluation.domain</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Domain training evaluation">
+                	<field name="name"/>             		                                                                                                     
+                </form>
+            </field>
+     	</record>  
+     	
+     	<record id="df_hr_trained_evaluation_domain_view_tree" model="ir.ui.view">
+            <field name="name">df.hr.trained.evaluation.domain.tree</field>
+            <field name="model">df.hr.trained.evaluation.domain</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Domain training evaluation list" editable="bottom">
+                    <field name="name" selection="1"/>                                                                                                                                                       
+                </tree>
+            </field>
+     	</record>  
+     	
+     	<record id="df_hr_trained_evaluation_domain_view_search" model="ir.ui.view">
+            <field name="name">df.hr.trained.evaluation.domain.search</field>
+            <field name="model">df.hr.trained.evaluation.domain</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Domains training evaluation search">
+                    <field name="name"/> 
+                </search>
+            </field>
+     	</record>
+     	
+      <!-- 
+        ======================
+        Trained objective
+        ======================
+    -->        
+        <record id="df_hr_trained_objective_view_form" model="ir.ui.view">
+            <field name="name">df.hr.trained.objective.form</field>
+            <field name="model">df.hr.trained.objective</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Training objective">
+                	<field name="name"/>             		                                                                                                     
+                </form>
+            </field>
+     	</record>  
+     	
+     	<record id="df_hr_trained_objective_view_tree" model="ir.ui.view">
+            <field name="name">df.hr.trained.objective.tree</field>
+            <field name="model">df.hr.trained.objective</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Training objective list">
+                    <field name="name"/>                                                                                                                                                       
+                </tree>
+            </field>
+     	</record>  
+     	
+     	<record id="df_hr_trained_objective_view_search" model="ir.ui.view">
+            <field name="name">df.hr.trained.objective.search</field>
+            <field name="model">df.hr.trained.objective</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Training objective search">
+                    <field name="name"/> 
+                </search>
+            </field>
+     	</record>
+     	
+    <!-- 
+        ======================
+        Job training plan
+        ======================
+    -->           	
+     	<record id="df_hr_job_training_plan_view_tree" model="ir.ui.view">
+            <field name="name">df.hr.job.training.plan.tree</field>
+            <field name="model">df.hr.job.training.plan</field>
+            <field name="type">tree</field>                  
+            <field name="arch" type="xml">
+	            	<tree string="Job training plans" colors = "blue: states == 'created';brown: states == 'modified'; green: states == 'approved'">	                
+		                <field name="employee_id" select="1"/>
+		                <field name="tutor_id" select="1"/>
+						<field name="department_id"/>
+						<field name="start_date"/>                   
+						<field name="end_date"/>
+		                <field name="states" select="1"/>
+			            <button name="approve_plan" string="Approve plan"
+	                            					 type="object" colspan="2"
+	                            					 invisible="not context.get('show_button',False)"
+	                            					 attrs="{'invisible':[('states','in',('approved'))]}"
+	                           						 icon="terp-check"/>
+	                    <button name="modify_plan" string="Modify plan"
+	                            					 type="object" colspan="2"
+	                            					 invisible="not context.get('show_button',False)"
+	                            					 attrs="{'invisible':[('states','in',('created','modified'))]}"
+	                           						 icon="gtk-edit"/>
+	                    <button name="plan_print" string="Print Job Training Plan" 
+					  								 type="object" colspan="2" 
+					  								 invisible="not context.get('show_button',False)"
+					  								 attrs="{'invisible':[('states','in',('created','modified'))]}"
+					  								 icon="gtk-print"/>
+	                </tree>
+            </field>
+     	</record>
+     	
+     	<record id="df_hr_job_training_plan_view_search" model="ir.ui.view">
+            <field name="name">df.hr.job.training.plan.search</field>
+            <field name="model">df.hr.job.training.plan</field>
+            <field name="type">search</field> 
+            <field name="arch" type="xml">
+	            	<search string="Job training plan">
+		                <field name="employee_id"/>
+		                <field name="tutor_id"/>
+						<field name="department_id"/>
+		                <field name="states"/>
+		                 <newline/>
+		                 <group expand="1" string="Group by...">
+	                     	<filter string="Employee" icon="terp-personal+" context="{'group_by':'employee_id'}"/>
+		                   	<filter string="Tutor" icon="terp-personal-" context="{'group_by':'tutor_id'}"/>
+		                   	<filter string="Work area" icon="terp-go-home" context="{'group_by':'department_id'}"/>
+		                   	<filter string="State" icon="terp-stock_effects-object-colorize" context="{'group_by':'states'}"/>
+	               		</group>             	
+	                </search>
+            </field>
+     	</record> 
+     	        
+        <record id="df_hr_job_training_plan_view_form" model="ir.ui.view">
+            <field name="name">df.hr.job.training.plan.form</field>
+            <field name="model">df.hr.job.training.plan</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+            	<form string="Job training plan">
+            		<group colspan="4" col="8">
+	            		<separator string="Employee" colspan="4"/>
+	            		<separator string="Tutor" colspan="4"/>
+	            		<field name="employee_id" colspan="4" nolabel="1"
+	            				on_change="onchange_employee(employee_id)"
+	            				domain="[('id','not in',eval(employee_function))]"
+	            				options='{"nocreate":true,"noopen":true}'
+	            				attrs="{'readonly':[('states','in',('approved'))]}"/>		
+		                <field name="tutor_id" options='{"rosend":"1"}' readonly="1" colspan="4" nolabel="1"/>
+		                <field name="employee_function" invisible="1"/>
+		                <field name="id" invisible="1"/>
+	                </group>
+					<group colspan="4" col="8" string="General information">
+						<field name="position_id" colspan="8" attrs="{'readonly':[('states','in',('approved'))]}"/>
+						<field name="department_id" colspan="8" readonly="1" options='{"rosend":"1"}'/>
+						<field name="specialty_id" options='{"rosend":"1"}' colspan="8" readonly="1"/>
+					</group>
+				    <group colspan="4" col="8">				    	 
+						<field name="start_date" colspan="4" on_change="onchange_date(start_date)" attrs="{'readonly':[('states','in',('approved'))]}"/>                   
+						<field name="end_date" colspan="4" attrs="{'readonly':[('states','in',('approved'))]}"/>
+				    </group>
+                    <notebook colspan="4">
+                        <page string="Stage objectives and tasks">
+							<field name="stage_objective_task_ids" nolabel="1" attrs="{'readonly':[('states','in',('approved'))]}">
+	                			   <tree string="Stage objectives and tasks">
+	                			       <field name="stage_id"/>              
+	                			    </tree>
+	                			    <form string="Stage objectives and tasks">
+	                			        <separator string="Stage" colspan="4"/>
+	                					<field name="stage_id" options='{"nocreate":true}' nolabel="1" colspan="2"/>
+	                					<newline/>          	
+	                					<separator string="Objectives" colspan="2"/>      
+	                					<separator string="Tasks" colspan="2"/>     
+	                        			<field name="objective_ids" colspan="2" nolabel="1" options='{"pager":false}'/>  
+	                        			<field name="task_ids" colspan="2" nolabel="1">
+	                        				<tree string="Task">
+					                        	<field name="name"/>
+					                        	<field name="start_date"/>             		           
+		                						<field name="end_date"/>
+					                        </tree>
+					                        <form string="Task">
+					                          <group colspan="4" col="6">					                        	
+					                        	<separator string="Date range" colspan="6"/> 
+	                							<field name="start_date" colspan="2" options='{"lessThan": "end_date", "le": "1"}'/>             		           
+		                						<field name="end_date" colspan="2"/>
+		                						<newline/>
+		                						<separator string="Task" colspan="6"/> 
+		                						<field name="name" nolabel="1" colspan="6"/>
+		                					  </group>   
+					                        </form>
+	                        			</field>      
+		                			</form>                			
+	                		</field>  	
+						</page>		                
+                    </notebook>         
+                    <separator string="Responsible for  plan compliance" colspan="4"/>                    
+	                <field name="responsible_id" colspan="2" options='{"nocreate":true}' domain="[('id','in',eval(responsible_function))]" attrs="{'readonly':[('states','in',('approved'))]}"/>
+	                <field name="responsible_function" invisible="1"/>
+	                <newline/>
+	                <separator string="Responsible for plan approval" colspan="4"/>
+					<group colspan="4" col="8">
+	                	<field name="approved_by" options='{"rosend":"1"}' readonly="1" colspan="2" required="1"/>
+	                	<button name="approve_plan" string="Approve plan"
+	                            type="object" colspan="2" invisible="not context.get('show_button',False)" attrs="{'invisible':[('states','in',('approved'))],'readonly':[('flag_button','=',True)]}"
+	                           	icon="terp-check"/>
+	               		<button name="modify_plan" string="Modify plan"
+	                            type="object" colspan="2" invisible="not context.get('show_button',False)" attrs="{'invisible':[('states','in',('created','modified'))]}"
+	                           	icon="gtk-edit"/>
+	                	<button name="plan_print" string="Print Job Training Plan"
+								type="object" colspan="2" invisible="not context.get('show_button',False)" attrs="{'invisible':[('states','in',('created','modified'))]}"
+								icon="gtk-print"/>
+					</group>
+			        <separator string="State" colspan="4"/>
+			        <field name="states" colspan="1" widget="statusbar" statusbar_visible="created,modified,approved" statusbar_colors='{"created":"blue","modified":"brown","approved":"green"}'/>			        		        
+				    <field name="flag_button" invisible="1"/>
+                </form>    
+            </field>
+     	</record>
+     	
+     	<!--
+        ======================
+        Job training evaluation
+        ======================
+   		 -->
+     	 <record id="df_hr_trained_evaluation_view_form" model="ir.ui.view">
+            <field name="name">df.hr.trained.evaluation.form</field>
+            <field name="model">df.hr.trained.evaluation</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Job training evaluation">
+                	<separator string="Employee" colspan="2"/>
+                	<separator string="Evaluation" colspan="2"/>
+	            	<field name="employee_id" colspan="2" nolabel="1"
+	            				on_change="onchange_employee(employee_id)"
+	            				domain="[('id','not in',eval(employee_function))]"
+	            				options='{"nocreate":true,"noopen":true}'
+	            				attrs="{'readonly':['|',('states','in',('approved')),('trained_function','=',True)]}"/>	            	
+	            	<field name="evaluation_domain_id" colspan="2" nolabel="1" options='{"nocreate":true}' attrs="{'readonly':['|',('states','in',('approved')),('trained_function','=',True)]}"/>
+	            	<field name="employee_function" invisible="1"/>
+		            <field name="id" invisible="1"/>
+                	<group colspan="4" col="4" string="Trained information">
+						<field name="position_id" options='{"rosend":"1"}' readonly="1" colspan="4"/>
+						<field name="department_id" options='{"rosend":"1"}' readonly="1" colspan="4"/>
+						<field name="specialty_id" options='{"rosend":"1"}' colspan="4" readonly="1"/>
+                	</group>
+			        <group colspan="2" col="4" string="Evaluation period">
+					     <field name="since_date" colspan="2" options='{"rosend":"1"}' on_change="onchange_date(since_date,employee_id,evaluation_stage_id)" attrs="{'readonly':['|','|','|',('evaluation_stage_code','=','4'),('employee_id','=',False),('states','in',('approved')),('trained_function','=',True)]}"/>
+						 <field name="until_date" colspan="2" readonly="1" options='{"rosend":"1"}'/>
+					</group>
+			        <group colspan="1" col="4" string="Stage of evaluation">
+			       		<field nolabel="1" colspan="4" name="evaluation_stage_id" domain="[('id','in',eval(stage_function))]" options='{"nocreate":true,"noopen":true}' on_change="onchange_stage(evaluation_stage_id, stage_ids, ended_stage_id, employee_id, since_date)" required="1" attrs="{'readonly':['|','|',('employee_id','=',False),('states','in',('approved')),('trained_function','=',True)]}"/>
+			        	<field name="evaluation_stage_code" invisible="1" options='{"rosend":"0"}' readonly="1"/>
+			        </group>
+					<group colspan="1" col="4" string="Evaluation date">
+			       		<field name="evaluation_date" colspan="4" nolabel="1" required="1" attrs="{'readonly':['|',('states','in',('approved')),('trained_function','=',True)]}"/>
+			        </group>
+                	<separator string="Stages in the period" colspan="4"/>
+			        <field name="stage_ids"
+			        		on_change="onchange_stages(employee_id,stage_ids,objective_ids,context)"
+			        		nolabel="1" colspan="4"
+			        		options='{"nocreate":true}'
+			        		domain="[('id','in',eval(stage_function))]"
+			        		attrs="{'readonly':['|',('states','in',('approved')),('trained_function','=',True)]}"/>
+			        <field name="stage_function" invisible="1"/>	
+			        <newline/>
+			        <group string="End of stage" colspan="4" col="24">
+			       		<field name="end_stage" on_change="onchange_end_stage(end_stage)" colspan="2" attrs="{'readonly':['|','|',('employee_id','=',False),('states','in',('approved')),('trained_function','=',True)]}"/>
+			        	<field name="ended_stage_id" colspan="8" domain="[('id','in',eval(stage_function))]" options='{"nocreate":true,"noopen":true}' attrs="{'invisible':[('end_stage','!=',True)],'required':[('end_stage','=',True)],'readonly':['|',('states','in',('approved')),('trained_function','=',True)]}"/>
+			        	<label colspan="14" string=""/>
+			        </group>
+				    <notebook colspan="4">
+				      <page string="Objectives to obtain in the period and results obtained">
+				          <field name="objective_ids" on_change="onchange_objective(objective_ids,context)" colspan="4" nolabel="1" attrs="{'readonly':['|',('states','in',('approved')),('trained_function','=',True)]}">
+				               <tree string="Objective results" editable="bottom" options='{"isClarkGable":true, "addable":false, "selectable": true}'>
+					               <field name="objective"/>
+					               <field name="stage"/>
+					               <field name="result"/>
+					               <field name="evaluation_domain_id" options='{"nocreate":true}'/>
+					           </tree>
+					           <form>					                        	
+					                <separator string="Objective" colspan="4"/>
+		                			<field name="objective" nolabel="1" colspan="4"/>
+		                			<separator string="Stage" colspan="4"/>
+		                			<field name="stage" nolabel="1" colspan="4"/>
+		                			<separator string="Results" colspan="4"/> 
+		                			<field name="result" nolabel="1" colspan="4"/>
+		                			<field name="evaluation_domain_id" colspan="4" options='{"nocreate":true}'/> 
+					           </form>
+				           </field>
+				      </page>
+				      <page string="Attitude to work and responsibility tasks">
+				           <field name="attitude" nolabel="1" required="1" attrs="{'readonly':['|',('states','in',('approved')),('trained_function','=',True)]}"/> 
+				      </page>
+					  <page string="Results in labor discipline">
+				           <field name="discipline" nolabel="1" required="1" attrs="{'readonly':['|',('states','in',('approved')),('trained_function','=',True)]}"/> 
+				      </page>
+					  <page string="Relations with the working collective">
+				           <field name="relation" nolabel="1" required="1" attrs="{'readonly':['|',('states','in',('approved')),('trained_function','=',True)]}"/>
+				      </page>
+				      <page string="Stage results" attrs="{'invisible':[('end_stage','=',False)]}">
+				           <field name="stage_result" nolabel="1" attrs="{'required':[('end_stage','=',True)],'readonly':['|',('states','in',('approved')),('trained_function','=',True)]}"/>
+				      </page>		
+				      <page string="Trained opinion" attrs="{'invisible':[('states','not in',('approved'))]}">
+				           <field name="trained_opinion" nolabel="1" attrs="{'readonly':[('trained_function','=',False)]}"/>
+				           <field name="trained_function" invisible="1"/>
+				      </page>
+				    </notebook>
+				    <newline/>
+                    <separator string="Responsible for evaluation approval" colspan="4"/>
+                    <group colspan="4" col="8">
+		                <field name="approved_by" options='{"rosend":"1"}' readonly="1" colspan="2" required="1"/>
+		                <button name="approve_evaluation" string="Approve evaluation"
+		                            type="object" colspan="2" invisible="not context.get('show_button',False)" attrs="{'invisible':[('states','in',('approved'))],'readonly':[('flag_button','=',True)]}"
+		                           	icon="terp-check"/>
+		                <button name="modify_evaluation" string="Modify evaluation"
+		                            type="object" colspan="2" invisible="not context.get('show_button',False)" attrs="{'invisible':[('states','in',('created','modified'))]}"
+		                           	icon="gtk-edit"/>
+		                <button name="evaluation_print" string="Print Trained Evaluation" 
+						  			type="object" colspan="2" invisible="not context.get('show_button',False)" attrs="{'invisible':[('states','in',('created','modified'))]}"
+						  			icon="gtk-print"/>
+					</group>
+			        <separator string="State" colspan="4"/>
+			        <field name="states" colspan="1" widget="statusbar" statusbar_visible="created,modified,approved" statusbar_colors='{"created":"blue","modified":"brown","approved":"green"}'/>			        		        
+				    <field name="flag_button" invisible="1"/>        		                                                                                                     
+                </form>
+            </field>
+     	</record>  
+     	
+     	<record id="df_hr_trained_evaluation_view_tree" model="ir.ui.view">
+            <field name="name">df.hr.trained.evaluation.tree</field>
+            <field name="model">df.hr.trained.evaluation</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                 <tree string="Job training evaluations" colors = "blue: states == 'created';brown: states == 'modified'; green: states == 'approved'">
+                 	  <field name="employee_id"/>
+					  <field name="department_id"/>
+					  <field name="evaluation_stage_id"/>
+				      <field name="evaluation_date"/>
+				      <field name="stage_names"/>                  
+				      <field name="since_date"/> 
+				      <field name="until_date"/>
+				      <field name="states" select="1"/>
+				      <field name="objective_ids" invisible="1" selection="1"/>
+				      <field name="stage_ids" invisible="1" selection="1"/>
+		              <button name="approve_evaluation" string="Approve evaluation"
+	                            				  		type="object" colspan="2"
+	                            				  		invisible="not context.get('show_button',False)"
+	                            				  		attrs="{'invisible':[('states','in',('approved'))]}"
+	                           				     		icon="terp-check"/>
+                      <button name="modify_evaluation" string="Modify evaluation"
+                            					 	   type="object" colspan="2"
+                            					 	   invisible="not context.get('show_button',False)"
+                            					 	   attrs="{'invisible':[('states','in',('created','modified'))]}"
+                           						 	   icon="gtk-edit"/>
+					  <button name="evaluation_print" string="Print Trained Evaluation" 
+					  								  type="object" colspan="2" 
+					  								  invisible="not context.get('show_button',False)"
+					  								  attrs="{'invisible':[('states','in',('created','modified'))]}"
+					  								  icon="gtk-print"/>	
+				 </tree>
+            </field>
+     	</record>  
+     	
+     	<record id="df_hr_trained_evaluation_view_search" model="ir.ui.view">
+            <field name="name">df.hr.trained.evaluation.search</field>
+            <field name="model">df.hr.trained.evaluation</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Evaluation">
+                	<field name="employee_id"/>
+                	<field name="department_id"/>
+                	<field name="states"/>
+                	<newline/>
+				  	<field name="evaluation_stage_id"/>				  			  	
+				  	<field name="stage_ids" widget="selection" filter_domain="[('stage_ids','=',self)]"/>
+				  	<field name="evaluation_date"/>				  				  	
+				  	<newline/>			
+				  	<group expand="1" string="Extended filters...">
+						<filter string="Ended stage" icon="terp-camera_test" domain="[('end_stage','=',True)]" help="Show evaluations with ended stage"/>
+						<filter string="Final evaluation" icon="STOCK_NEW" domain="[('evaluation_stage_id.code','=','4')]" help="Show final evaluations"/>
+					</group>		
+					<newline/>
+				  	<!--cut from here--><group expand="0" string="Evaluation..."><!--put here--></group><!--to here-->
+				  	<group expand="0" string="Evaluation per objective...">
+				  		<field name="objective_id" widget="selection" filter_domain="[('objective_ids.objective_id','=',self)]"/>
+				  		<field name="evaluation_domain_id" widget="selection" filter_domain="[('objective_ids.evaluation_domain_id','=',self)]"/>
+				  	</group>
+				  	<newline/>
+				  	<group name="group_by" expand="1" string="Group by...">
+		                <filter string="Employee" icon="terp-personal+" context="{'group_by':'employee_id'}"/>
+		                <filter string="Work area" icon="terp-go-home" context="{'group_by':'department_id'}"/>
+			        	<filter string="Stage of evaluation" icon="STOCK_INDENT" context="{'group_by':'evaluation_stage_id'}"/>			        	
+			        	<filter string="State" icon="terp-stock_effects-object-colorize" context="{'group_by':'states'}"/>
+			        </group>
+               	</search>
+            </field>
+     	</record>
+     	
+     	<record id="df_hr_training_stage_action" model="ir.actions.act_window">
+            <field name="name">Training stages</field>
+            <field name="res_model">df.hr.classifier.training.stage</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>            
+            <field name="view_id" ref="df_hr_training_stage_view_tree"/>
+        </record>
+        
+        <record id="df_hr_trained_evaluation_action" model="ir.actions.act_window">
+            <field name="res_model">df.hr.trained.evaluation</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('employee_id.active','=',True)]</field>
+            <field name="limit">10</field>    
+            <field name="view_id" ref="df_hr_trained_evaluation_view_tree"/>
+        </record>  	
+        
+        <record id="df_hr_trained_plan_action" model="ir.actions.act_window">
+            <field name="res_model">df.hr.job.training.plan</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('employee_id.active','=',True)]</field>
+            <field name="limit">10</field>
+            <field name="view_id" ref="df_hr_job_training_plan_view_tree"/>            
+        </record>
+        
+        <record id="df_hr_trained_evaluation_domain_action" model="ir.actions.act_window">
+            <field name="name">Domains training evaluation</field>
+            <field name="res_model">df.hr.trained.evaluation.domain</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>            
+            <field name="view_id" ref="df_hr_trained_evaluation_domain_view_tree"/>
+        </record>
+        
+        <record id="df_hr_trained_objective_action" model="ir.actions.act_window">
+            <field name="name">Training objective</field>
+            <field name="res_model">df.hr.trained.objective</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>            
+            <field name="view_id" ref="df_hr_trained_objective_view_tree"/>
+        </record>
+       	
+                
+	</data>
+</openerp> 

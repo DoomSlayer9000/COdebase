@@ -1,0 +1,532 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>  
+<!--*****************************************  Action Client  *****************************************-->			
+		  <record model="ir.actions.client" id="action_dashboard_menu"> 
+				<field name="name">df ERP BI DASHBOARD DESIGNER</field> 
+			    <field name="tag">df.bi.dashboard_interface.ui</field> 
+		  </record>		
+<!--++++++++++++++++++++++++++++++++++++++++++  Category  ++++++++++++++++++++++++++++++++++++++++++-->    	
+		   <record model="ir.ui.view" id="view_df_bi_dashboard_category_category">
+	            <field name="name">Create dashboard category</field>
+	            <field name="model">df.bi.dashboard.category</field>
+	            <field name="type">form</field>	           
+	            <field name="arch" type="xml">
+	                <form string="Create category for dashboard">
+	                	<group colspan="4">
+	              			 <field rowspan="2" colspan="2" name="name"/>
+	                    </group>
+	               </form>
+	            </field>
+	  		</record>
+	  	   <record id="action_df_bi_dashboard_category" model="ir.actions.act_window">
+				<field name="name">Create dashboard category</field>
+	            <field name="res_model">df.bi.dashboard.category</field>
+	            <field name="view_type">form</field>
+	            <field name="view_mode">form</field>
+	            <field name="view_id" ref="view_df_bi_dashboard_category_category"/>
+	  	   </record>
+<!--++++++++++++++++++++++++++++++++++++++++++  Menu Create  ++++++++++++++++++++++++++++++++++++++++++-->		
+			<record model="ir.ui.view" id="view_df_bi_dashboard_menu_form">
+	            <field name="name">Menu Form</field>
+	            <field name="model">df.bi.dashboard.menu</field>
+	            <field name="type">form</field>
+	            <field name="arch" type="xml">
+	                <form string="Create Dashboard Menu">
+	                	<group colspan="4" >                		 
+	              			 <field colspan="4" name="name"/>
+	              			 <field colspan="4" name="menu_parent_id"/>	              			 
+	                    </group>
+	                    <group colspan="4" col="2">
+	                    	<separator colspan="4"/>
+	                    	<button icon="gtk-cancel" special="cancel" string="Cancel" context="{'task':'cancel'}"/>                    	
+	                    	<button icon="gtk-indent" string="Create Menu"
+	                    		name="dashboard_menu_create" type="object" context="{'dashboard_id':dashboard_id, 'task':'create'}"/>
+	                    </group>
+	               </form>
+	            </field>
+	  		</record>
+            <record id="action_df_bi_dashboard_menu_create" model="ir.actions.act_window">
+                <field name="name">Create menu</field>
+                <field name="res_model">df.bi.dashboard.menu</field>
+                <field name="view_type">form</field>
+                <field name="view_mode">form</field>
+                <field name="target">new</field>
+                <field name="context">{'dashboard_id':context.get('active_id'), 'task':'create'}</field>
+                <field name="view_id" ref="view_df_bi_dashboard_menu_form"/>
+            </record>
+
+	  		<record id="view_df_bi_dashboard_menu_search" model="ir.ui.view">
+		        <field name="name">Dashboards search</field>
+		        <field name="model">df.bi.dashboard.menu</field>
+		        <field name="type">search</field>
+		        <field name="arch" type="xml">
+		            <search string="Dashboards search">	
+                    	<filter icon="terp-go-year"
+		                    string="Year"
+		                    name="create_date" help="Created this year"
+		                    domain="[('create_date','&gt;=',time.strftime('%%Y-1-1')),('create_date','&lt;=',time.strftime('%%Y-12-31'))]"/>
+		                <filter icon="terp-go-month"
+		                    string="Month"
+		                    name="create_date" help="Created this month"
+		                    domain="[('create_date','&lt;=',(datetime.date.today()+relativedelta(day=31)).strftime('%%Y-%%m-%%d')),('create_date','&gt;=',(datetime.date.today()-relativedelta(day=1)).strftime('%%Y-%%m-%%d'))]"/>
+		                <filter icon="terp-go-week" string="7 Days"
+		                    help="Created during last 7 days"
+		                    domain="[('create_date','&lt;', time.strftime('%%Y-%%m-%%d 23:59:59')),('create_date','&gt;=',(datetime.date.today()-datetime.timedelta(days=7)).strftime('%%Y-%%m-%%d 00:00:00'))]"/>
+		                <filter icon="terp-go-today" string="Today" 
+		                	name="create_date" 
+		                	help="Created today"
+		                    domain="[('create_date','&lt;', time.strftime('%%Y-%%m-%%d 23:59:59')),('create_date','&gt;=',time.strftime('%%Y-%%m-%%d 00:00:00'))]"/>
+		                <separator/>
+						<field colspan="4" name="name"/>
+          			 	<field colspan="4" name="menu_parent_id" widget="many2one"/>
+						<newline/>
+		                <group expand="1" string="Group By..." colspan="16">
+	                    	<filter string="Menu Parent" icon="terp-stock_symbol-selection" domain="[]" context="{'group_by':'menu_parent_id'}" />
+						</group>
+						
+		            </search>
+		        </field>
+		    </record>		    
+	    	<record model="ir.ui.view" id="view_df_bi_dashboard_menu_tree">
+	            <field name="name">Menu Tree</field>
+	            <field name="model">df.bi.dashboard.menu</field>
+	            <field name="type">tree</field>
+                <field name="arch" type="xml">
+	                <tree string="Dashboard Menu" options='{"isClarkGable":false, "addable": null, "selectable": true, "deletable": true}'>
+	          			 <field colspan="4" name="name"/>
+	          			 <field colspan="4" name="menu_parent_id"/>
+	          			 <separator orientation="vertical"/>
+	          			 <button icon="gtk-indent" string="Go to menu" name="go_to" type="object"/>
+	                </tree>
+	            </field>
+	  		</record>
+<!--+++++++++++++++++++++++++++++++++++++++  DashBoard Designer  +++++++++++++++++++++++++++++++++++++-->  
+			<record model="ir.ui.view" id="view_df_bi_dashboard_form">
+                <field name="name">Olap Dashboard Designer Save Form</field>
+                <field name="model">df.bi.dashboard</field>
+                <field name="type">form</field>
+                <field name="arch" type="xml">                
+                    <form string="Save dashboard">
+	                	<group colspan="4" >
+	              			 <field colspan="4" name="name"/>
+	              			 <field colspan="4" name="category"/>
+	              			 <field colspan="4" name="description"/>
+	              			 <!--field name="state" widget="statusbar" statusbar_visible="saved,opened" statusbar_colors='{"pending":"blue"}'/-->
+	                    </group>
+                        <group colspan="4" col="2">
+                            <separator colspan="4"/>
+                            <button icon="gtk-cancel" special="cancel" string="Cancel" context="{'task':'cancel'}" invisible="context.get('xml',False)"/>
+                            <button icon="gtk-save" string="Save" name="save" type="object" invisible="context.get('xml',False)"
+                                    context="{'description':description, 'category':category, 'name':name, 'dashboard_data':dashboard_data, 'task':task}"/>
+                        </group>
+	               </form>
+                </field>
+            </record>
+
+            <record model="ir.ui.view" id="view_df_bi_dashboard_form_xml">
+                <field name="name">Olap Dashboard Designer Edit Form</field>
+                <field name="model">df.bi.dashboard</field>
+                <field name="type">form</field>
+                <field name="priority">10</field>
+                <field name="arch" type="xml">
+                    <form string="Save dashboard">
+                        <group colspan="4" >
+                            <field colspan="4" name="name"/>
+                            <field colspan="4" name="category"/>
+                            <field colspan="4" name="description"/>
+                        </group>
+                    </form>
+                </field>
+            </record>
+
+            <record model="ir.actions.act_window" id="action_df_bi_dashboard_form">
+                <field name="name">df.bi.dashboard.page</field>
+                <field name="res_model">df.bi.dashboard</field>
+                <field name="view_id" ref="view_df_bi_dashboard_form_xml"></field>
+                <field name="view_type">form</field>
+                <field name="view_mode">form</field>
+            </record>
+            
+            <record model="ir.ui.view" id="view_df_bi_dashboard_kanban">
+	            <field name="name">Dasboard Kanban</field>
+	            <field name="model">df.bi.dashboard</field>
+	            <field name="type">kanban</field>
+	            <field name="arch" type="xml">
+	                <kanban default_group_by="layout_type">
+	                    <field name="color"/>
+	                    <field name="name"/>
+	                    <field name="description"/>
+	                    <field name="create_date"/>
+	                    <field name="write_date"/>
+	                    <field name="layout_type"/>
+                        <field name="type_w_1"/>
+                        <field name="type_w_2"/>
+                        <field name="type_w_3"/>
+                        <field name="type_w_4"/>
+	                    <field name="menu_ids"/>
+	                    <field name="state"/>
+	                    <templates>
+	                        <t t-name="task_details">
+	                            <ul class="oe_kanban_tooltip">  
+	                            	<i t-if="record.description.raw_value">
+	                                   <li><b>Description: </b><t t-esc="kanban_text_ellipsis(record.description.value, 50)"/></li>     		
+	                                </i>  
+	                               <i t-if="!record.description.raw_value">
+	                               		<li><b>No description</b></li>
+	                               </i>
+	                            </ul>
+	                        </t>
+	                        <t t-name="kanban-box">
+	                            <t t-set="pad_url">http://pad.openerp.com/<t t-raw="_.str.underscored(_.str.trim(record.layout_type.raw_value))"/></t>
+	                            <div t-attf-class="#{kanban_color(record.color.raw_value)} #{border || ''}">
+	                                <div class="oe_kanban_box oe_kanban_color_border">
+	                                    <table class="oe_kanban_table oe_kanban_box_header oe_kanban_color_bgdark oe_kanban_color_border oe_kanban_draghandle">
+		                                    <tr>
+		                                        <!--td align="left" valign="middle" width="16">
+		                                            <a t-if="record.color.raw_value == 1" icon="star-on" type="object" name="set_normal_priority"/>
+		                                            <a t-if="record.color.raw_value != 1" icon="star-off" type="object" name="set_high_priority" style="opacity:0.6; filter:alpha(opacity=60);"/>
+		                                        </td-->
+		                                        <td align="left" valign="middle" class="oe_kanban_title" style="color:rgb(117,0,0);" tooltip="task_details">
+		                                            <field name="name"/>
+		                                        </td>
+		                                    </tr>	
+	                                    </table>
+	                                    
+	                                    <div class="oe_kanban_box_content oe_kanban_color_bglight oe_kanban_box_show_onclick_trigger">
+	                                        <div class="oe_kanban_description">
+                                                <table class="oe_kanban_table">
+                                                    <tr>
+                                                        <td id="td_container">
+                                                            <i t-if="record.layout_type.raw_value == 'layout_1'">
+                                                                <div id="layout_container">
+                                                                    <img src="/df_bi_dashboard_designer/static/src/img/layout_1.png"/>
+                                                                    <i t-if="record.type_w_1.raw_value == 'bar'">
+                                                                        <img id="widget_type_img" class="ly-1" src="/df_bi_dashboard_designer/static/src/img/bar.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_1.raw_value == 'pie'">
+                                                                        <img id="widget_type_img" class="ly-1" src="/df_bi_dashboard_designer/static/src/img/pie.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_1.raw_value == 'table'">
+                                                                        <img id="widget_type_img" class="ly-1" src="/df_bi_dashboard_designer/static/src/img/table.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_1.raw_value == 'line'">
+                                                                        <img id="widget_type_img" class="ly-1" src="/df_bi_dashboard_designer/static/src/img/line_chart.png"/>
+                                                                    </i>
+                                                                </div>
+                                                            </i>
+                                                            <i t-if="record.layout_type.raw_value == 'layout_1-1'">
+                                                                <div id="layout_container">
+                                                                    <img src="/df_bi_dashboard_designer/static/src/img/layout_1-1.png"/>
+                                                                    <i t-if="record.type_w_1.raw_value == 'bar'">
+                                                                        <img id="widget_type_img" class="ly-2_1" src="/df_bi_dashboard_designer/static/src/img/bar.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_1.raw_value == 'pie'">
+                                                                        <img id="widget_type_img" class="ly-2_1" src="/df_bi_dashboard_designer/static/src/img/pie.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_1.raw_value == 'table'">
+                                                                        <img id="widget_type_img" class="ly-2_1" src="/df_bi_dashboard_designer/static/src/img/table.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_1.raw_value == 'line'">
+                                                                        <img id="widget_type_img" class="ly-2_1" src="/df_bi_dashboard_designer/static/src/img/line_chart.png"/>
+                                                                    </i>
+                                                                    <!-- Board 2-->
+                                                                    <i t-if="record.type_w_2.raw_value == 'bar'">
+                                                                        <img id="widget_type_img" class="ly-2_2" src="/df_bi_dashboard_designer/static/src/img/bar.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_2.raw_value == 'pie'">
+                                                                        <img id="widget_type_img" class="ly-2_2" src="/df_bi_dashboard_designer/static/src/img/pie.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_2.raw_value == 'table'">
+                                                                        <img id="widget_type_img" class="ly-2_2" src="/df_bi_dashboard_designer/static/src/img/table.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_2.raw_value == 'line'">
+                                                                        <img id="widget_type_img" class="ly-2_2" src="/df_bi_dashboard_designer/static/src/img/line_chart.png"/>
+                                                                    </i>
+                                                                </div>
+                                                            </i>
+                                                            <i t-if="record.layout_type.raw_value == 'layout_1-2'">
+                                                                <div id="layout_container">
+                                                                    <img src="/df_bi_dashboard_designer/static/src/img/layout_1-2.png"/>
+                                                                    <i t-if="record.type_w_1.raw_value == 'bar'">
+                                                                        <img id="widget_type_img" class="ly-3_1" src="/df_bi_dashboard_designer/static/src/img/bar.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_1.raw_value == 'pie'">
+                                                                        <img id="widget_type_img" class="ly-3_1" src="/df_bi_dashboard_designer/static/src/img/pie.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_1.raw_value == 'table'">
+                                                                        <img id="widget_type_img" class="ly-3_1" src="/df_bi_dashboard_designer/static/src/img/table.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_1.raw_value == 'line'">
+                                                                        <img id="widget_type_img" class="ly-3_1" src="/df_bi_dashboard_designer/static/src/img/line_chart.png"/>
+                                                                    </i>
+                                                                    <!-- board 2 -->
+                                                                    <i t-if="record.type_w_2.raw_value == 'bar'">
+                                                                        <img id="widget_type_img" class="ly-3_2" src="/df_bi_dashboard_designer/static/src/img/bar.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_2.raw_value == 'pie'">
+                                                                        <img id="widget_type_img" class="ly-3_2" src="/df_bi_dashboard_designer/static/src/img/pie.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_2.raw_value == 'table'">
+                                                                        <img id="widget_type_img" class="ly-3_2" src="/df_bi_dashboard_designer/static/src/img/table.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_2.raw_value == 'line'">
+                                                                        <img id="widget_type_img" class="ly-3_2" src="/df_bi_dashboard_designer/static/src/img/line_chart.png"/>
+                                                                    </i>
+                                                                    <!-- board 3 -->
+                                                                    <i t-if="record.type_w_3.raw_value == 'bar'">
+                                                                        <img id="widget_type_img" class="ly-3_3" src="/df_bi_dashboard_designer/static/src/img/bar.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_3.raw_value == 'pie'">
+                                                                        <img id="widget_type_img" class="ly-3_3" src="/df_bi_dashboard_designer/static/src/img/pie.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_3.raw_value == 'table'">
+                                                                        <img id="widget_type_img" class="ly-3_3" src="/df_bi_dashboard_designer/static/src/img/table.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_3.raw_value == 'line'">
+                                                                        <img id="widget_type_img" class="ly-3_3" src="/df_bi_dashboard_designer/static/src/img/line_chart.png"/>
+                                                                    </i>
+                                                                </div>
+                                                            </i>
+                                                            <i t-if="record.layout_type.raw_value == 'layout_2-1'">
+                                                                <div id="layout_container">
+                                                                    <img src="/df_bi_dashboard_designer/static/src/img/layout_2-1.png"/>
+                                                                    <i t-if="record.type_w_1.raw_value == 'bar'">
+                                                                        <img id="widget_type_img" class="ly-4_1" src="/df_bi_dashboard_designer/static/src/img/bar.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_1.raw_value == 'pie'">
+                                                                        <img id="widget_type_img" class="ly-4_1" src="/df_bi_dashboard_designer/static/src/img/pie.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_1.raw_value == 'table'">
+                                                                        <img id="widget_type_img" class="ly-4_1" src="/df_bi_dashboard_designer/static/src/img/table.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_1.raw_value == 'line'">
+                                                                        <img id="widget_type_img" class="ly-4_1" src="/df_bi_dashboard_designer/static/src/img/line_chart.png"/>
+                                                                    </i>
+                                                                    <!-- board 2 -->
+                                                                    <i t-if="record.type_w_2.raw_value == 'bar'">
+                                                                        <img id="widget_type_img" class="ly-4_2" src="/df_bi_dashboard_designer/static/src/img/bar.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_2.raw_value == 'pie'">
+                                                                        <img id="widget_type_img" class="ly-4_2" src="/df_bi_dashboard_designer/static/src/img/pie.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_2.raw_value == 'table'">
+                                                                        <img id="widget_type_img" class="ly-4_2" src="/df_bi_dashboard_designer/static/src/img/table.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_2.raw_value == 'line'">
+                                                                        <img id="widget_type_img" class="ly-4_2" src="/df_bi_dashboard_designer/static/src/img/line_chart.png"/>
+                                                                    </i>
+                                                                    <!-- board 3 -->
+                                                                    <i t-if="record.type_w_3.raw_value == 'bar'">
+                                                                        <img id="widget_type_img" class="ly-4_3" src="/df_bi_dashboard_designer/static/src/img/bar.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_3.raw_value == 'pie'">
+                                                                        <img id="widget_type_img" class="ly-4_3" src="/df_bi_dashboard_designer/static/src/img/pie.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_3.raw_value == 'table'">
+                                                                        <img id="widget_type_img" class="ly-4_3" src="/df_bi_dashboard_designer/static/src/img/table.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_3.raw_value == 'line'">
+                                                                        <img id="widget_type_img" class="ly-4_3" src="/df_bi_dashboard_designer/static/src/img/line_chart.png"/>
+                                                                    </i>
+                                                                </div>
+                                                            </i>
+                                                            <i t-if="record.layout_type.raw_value == 'layout_2-2'">
+                                                                <div id="layout_container">
+                                                                    <img src="/df_bi_dashboard_designer/static/src/img/layout_2-2.png"/>
+                                                                    <i t-if="record.type_w_1.raw_value == 'bar'">
+                                                                        <img id="widget_type_img" class="ly-5_1" src="/df_bi_dashboard_designer/static/src/img/bar.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_1.raw_value == 'pie'">
+                                                                        <img id="widget_type_img" class="ly-5_1" src="/df_bi_dashboard_designer/static/src/img/pie.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_1.raw_value == 'table'">
+                                                                        <img id="widget_type_img" class="ly-5_1" src="/df_bi_dashboard_designer/static/src/img/table.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_1.raw_value == 'line'">
+                                                                        <img id="widget_type_img" class="ly-5_1" src="/df_bi_dashboard_designer/static/src/img/line_chart.png"/>
+                                                                    </i>
+                                                                    <!-- board 2 -->
+                                                                    <i t-if="record.type_w_2.raw_value == 'bar'">
+                                                                        <img id="widget_type_img" class="ly-5_2" src="/df_bi_dashboard_designer/static/src/img/bar.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_2.raw_value == 'pie'">
+                                                                        <img id="widget_type_img" class="ly-5_2" src="/df_bi_dashboard_designer/static/src/img/pie.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_2.raw_value == 'table'">
+                                                                        <img id="widget_type_img" class="ly-5_2" src="/df_bi_dashboard_designer/static/src/img/table.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_2.raw_value == 'line'">
+                                                                        <img id="widget_type_img" class="ly-5_2" src="/df_bi_dashboard_designer/static/src/img/line_chart.png"/>
+                                                                    </i>
+                                                                    <!-- board 3 -->
+                                                                    <i t-if="record.type_w_3.raw_value == 'bar'">
+                                                                        <img id="widget_type_img" class="ly-5_3" src="/df_bi_dashboard_designer/static/src/img/bar.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_3.raw_value == 'pie'">
+                                                                        <img id="widget_type_img" class="ly-5_3" src="/df_bi_dashboard_designer/static/src/img/pie.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_3.raw_value == 'table'">
+                                                                        <img id="widget_type_img" class="ly-5_3" src="/df_bi_dashboard_designer/static/src/img/table.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_3.raw_value == 'line'">
+                                                                        <img id="widget_type_img" class="ly-5_3" src="/df_bi_dashboard_designer/static/src/img/line_chart.png"/>
+                                                                    </i>
+                                                                    <!-- board 3 -->
+                                                                    <i t-if="record.type_w_4.raw_value == 'bar'">
+                                                                        <img id="widget_type_img" class="ly-5_4" src="/df_bi_dashboard_designer/static/src/img/bar.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_4.raw_value == 'pie'">
+                                                                        <img id="widget_type_img" class="ly-5_4" src="/df_bi_dashboard_designer/static/src/img/pie.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_4.raw_value == 'table'">
+                                                                        <img id="widget_type_img" class="ly-5_4" src="/df_bi_dashboard_designer/static/src/img/table.png"/>
+                                                                    </i>
+                                                                    <i t-if="record.type_w_4.raw_value == 'line'">
+                                                                        <img id="widget_type_img" class="ly-5_4" src="/df_bi_dashboard_designer/static/src/img/line_chart.png"/>
+                                                                    </i>
+                                                                </div>
+                                                            </i>
+                                                        </td>
+                                                        <td>
+                                                            <i t-if="record.layout_type.raw_value">
+                                                                <b style="font-style: normal; color:rgb(0,0,140);">Layout: </b>
+                                                                <t t-esc="kanban_text_ellipsis(record.layout_type.value, 15)"/><br/>
+                                                                <!--a string="Description" icon="color-picker" name="description" class="oe_kanban_gravatar"/-->
+                                                            </i>
+                                                            <i t-if="record.layout_type.raw_value">
+                                                                <b style="font-style: normal; color:rgb(0,0,140);">Created: </b>
+                                                                <t t-esc="kanban_text_ellipsis(record.create_date.value, 30)"/>
+                                                            </i>
+                                                            <i t-if="record.write_date.raw_value">
+                                                                <br/><b  style="font-style: normal; color:rgb(0,0,140);">Writed: </b>
+                                                                <t t-esc="kanban_text_ellipsis(record.write_date.value, 30)"/>
+                                                            </i>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+	                                        </div>
+	                                        <div class="oe_kanban_clear"/>
+	                                    </div>
+	                                    
+	                                    <div class="oe_kanban_buttons_set oe_kanban_color_border oe_kanban_color_bglight oe_kanban_box_show_onclick">
+	                                        <div class="oe_kanban_left">
+	                                            <a string="Change Color" icon="color-picker" type="color" name="color"/>                                           
+	                                            <a name="edit_update" string="Edit in dashboard designer" type="object" icon="gtk-properties"/>
+                                                <a string="Edit" icon="gtk-edit" type="edit"/>
+                                                <a string="Create Menu" icon="gtk-indent" type="action" name="%(action_df_bi_dashboard_menu_create)d"/>
+                                                <t t-if="record.menu_ids.raw_value[0] > 0">
+	                                            	<a name="show_menu" icon="gtk-find" string="Menu list"  type="object"/>                                            	
+	                                            </t>	                                            
+	                                            <t t-if="!(record.menu_ids.raw_value[0] > 0)">
+	                                            	<a style="opacity: 0.5;" special="cancel" icon="gtk-find" string="No menu" type="action" />
+	                                            </t>
+	                                        </div>
+	                                        <div class="oe_kanban_right">                                        	
+	                                        	<a name="unlink" confirm="Do you want to delete this dashboard" string="Delete" type="object" icon="gtk-delete"/>
+	                                        </div>
+	                                        <div class="oe_kanban_clear"/>
+	                                    </div>
+	                                </div>
+	                            </div>
+	                        </t>
+	                    </templates>
+	                </kanban>
+	            </field>
+        	</record>
+
+            <record model="ir.ui.view" id="view_df_bi_dashboard_open_tree">
+                <field name="name">Dashboards published</field>
+                <field name="model">df.bi.dashboard</field>
+                <field name="type">tree</field>
+                <field name="arch" type="xml">
+                    <tree string="Dashboards" toolbar="1">
+                        <field name="layout_type" invisible="1"/>
+                        <field name="name" colspan="4"/>
+                        <field name="category" colspan="4"/>
+                        <field name="description" colspan="4"/>
+                        <field name="create_date" colspan="4"/>
+                        <field name="create_date" colspan="4" invisible="not context.get('xml',False)"/>
+                        <field name="write_date" colspan="4" invisible="not context.get('xml',False)"/>
+                        <field colspan="8" name="menu_ids" invisible="not context.get('xml',False)"/>
+                        <button icon="gtk-find" string="Show Menu" name="show_menu" type="object" invisible="not context.get('xml',False)"/>
+                        <separator orientation="vertical"/>
+                        <button icon="gtk-properties" string="Edit in dashboard designer" name="edit_update" type="object" invisible="not context.get('xml',False)"/>
+                    </tree>
+                </field>
+            </record>
+
+            <record model="ir.actions.act_window" id="action_df_bi_dashboard_tree">
+	            <field name="res_model">df.bi.dashboard</field>
+	            <field name="view_id" ref="view_df_bi_dashboard_kanban"></field>
+	            <field name="view_type">form</field>
+	            <field name="view_mode">kanban,tree,form</field>
+	            <field name="context">{'xml': True}</field>            
+	        </record>
+           
+	        <record id="view_df_bi_dashboard_search" model="ir.ui.view">
+		        <field name="name">Dashboards search</field>
+		        <field name="model">df.bi.dashboard</field>
+		        <field name="type">search</field>
+		        <field name="arch" type="xml">
+		            <search string="Dashboards search">
+		            	<group expand="1" colspan="16">
+		            		<filter icon="terp-go-year"
+			                    string="Year"
+			                    name="create_date" help="Created this year"
+			                    domain="[('create_date','&gt;=',time.strftime('%%Y-1-1')),('create_date','&lt;=',time.strftime('%%Y-12-31'))]"/>
+			                <filter icon="terp-go-month"
+			                    string="Month"
+			                    name="create_date" help="Created this month"
+			                    domain="[('create_date','&lt;=',(datetime.date.today()+relativedelta(day=31)).strftime('%%Y-%%m-%%d')),('create_date','&gt;=',(datetime.date.today()-relativedelta(day=1)).strftime('%%Y-%%m-%%d'))]"/>
+			                <filter icon="terp-go-week" string="7 Days"
+			                    help="Created during last 7 days"
+			                    domain="[('create_date','&lt;', time.strftime('%%Y-%%m-%%d 23:59:59')),('create_date','&gt;=',(datetime.date.today()-datetime.timedelta(days=7)).strftime('%%Y-%%m-%%d 00:00:00'))]"/>
+			                <filter icon="terp-go-today" string="Today" 
+			                	name="create_date" 
+			                	help="Created today"
+			                    domain="[('create_date','&lt;', time.strftime('%%Y-%%m-%%d 23:59:59')),('create_date','&gt;=',time.strftime('%%Y-%%m-%%d 00:00:00'))]"/>		            		
+	                    	<field name="name"  select="1"/>
+	                    	<field name="description"  select="1"/>
+	                    	<field name="category" select="1" widget="selection"/>
+						</group>
+						<newline/>
+		                <group expand="0" string="Group By..." colspan="16">
+	                    	<filter string="Category" icon="terp-stock_symbol-selection" domain="[]" context="{'group_by':'category'}" />
+	                    	<filter string="Layout type" icon="gtk-preferences" domain="[]" context="{'group_by':'layout_type'}" />
+	                    	<!--separator orientation="vertical"/>
+	                    	<filter string="Creation Date" icon="terp-go-year" domain="[]" context="{'group_by':'create_date'}" />
+	                    	<filter string="Write Date" icon="terp-go-month" domain="[]" context="{'group_by':'write_date'}" /-->
+						</group>	
+		            </search>
+		        </field>
+		    </record>          
+							
+	        <record id="action_dbl_click" model="ir.values">
+	            <field eval=" 'tree_but_open'" name="key2"/>
+	            <field eval="'df.bi.dashboard'" name="model"/>
+	            <field name="name">Prueba</field>
+	            <field eval="'ir.actions.act_window,'+str(action_df_bi_dashboard_form)" name="value"/>
+	        </record>
+		
+			<record model="ir.ui.view" id="view_df_bi_dashboard_properties_form">
+	            <field name="name">Dashboards properties</field>
+	            <field name="model">df.bi.dashboard.properties</field>
+	            <field name="type">form</field>
+	            <field name="arch" type="xml">
+	                 <form string="Save dashboard">
+	                	<group colspan="4" >
+	              			 <field colspan="2" name="width_save_dialog"/>
+	              			 <field colspan="2" name="width_open_dialog"/>
+	              			 <field colspan="2" name="new_default"/>
+	                    </group>              		              		
+	              		<group colspan="4" col="2">	 
+	              			<separator colspan="4"/>	 
+              			 	<button icon="gtk-cancel" special="cancel" string="Cancel" context="{'task':'cancel'}"/>                    	
+                    	 	<button icon="gtk-save" string="Save" name="save" type="object"/>
+	                    </group>
+	               </form>
+	            </field>
+	        </record> 
+	</data>
+</openerp>

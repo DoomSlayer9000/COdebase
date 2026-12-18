@@ -1,0 +1,200 @@
+<?xml version="1.0"?>
+<document filename="Contrato determinado.pdf">
+  <template pageSize="(595.0,842.0)" title="Reporte de Contrato determinado" author="fidel@hlg.desoft.cu" allowSplitting="20">
+    <pageTemplate id="first">
+      <frame id="first" x1="57.0" y1="57.0" width="481" height="728"/>
+    </pageTemplate>
+  </template>
+  <stylesheet>
+    <blockTableStyle id="Standard_Outline">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+   
+    </blockTableStyle>
+    <initialize>
+      <paraStyle name="all" alignment="justify"/>
+    </initialize>
+    <paraStyle name="P1" fontName="Helvetica-Bold" fontSize="11.0" leading="14" alignment="CENTER"/>
+    <paraStyle name="P2" fontName="Helvetica-Bold" fontSize="11.0" leading="14" alignment="JUSTIFY"/>
+    <paraStyle name="P3" fontName="Helvetica" fontSize="11.0" leading="14" alignment="JUSTIFY"/>
+    <paraStyle name="P4" fontName="Helvetica" fontSize="11.0" leading="14" alignment="LEFT"/>
+    <paraStyle name="P5" fontName="Helvetica" fontSize="11.0" leading="11" alignment="JUSTIFY" spaceBefore="3.0" spaceAfter="3.0"/>
+    <paraStyle name="P6" fontName="Helvetica" fontSize="12.0" leading="15" alignment="JUSTIFY"/>
+    <paraStyle name="P7" fontName="Helvetica" fontSize="11.0" leading="14"/>
+   <paraStyle name="P8" rightIndent="0.0" leftIndent="18.0" fontName="Helvetica" fontSize="11.0" leading="14" alignment="JUSTIFY"/>
+    <paraStyle name="P9" fontName="Helvetica" fontSize="11.0" leading="14" alignment="JUSTIFY"/>
+    <paraStyle name="P10" fontName="Helvetica" fontSize="11.0" leading="14" alignment="JUSTIFY"/>
+    <paraStyle name="P11" fontName="Helvetica" fontSize="11.0" leading="14" alignment="JUSTIFY"/>
+    <paraStyle name="P12" fontName="Helvetica" fontSize="11.0" leading="14" alignment="LEFT"/>
+    <paraStyle name="P13" fontName="Helvetica-Bold" fontSize="11.0" leading="14" alignment="CENTER"/>
+    <paraStyle name="P14" fontName="Helvetica-Bold" fontSize="11.0" leading="14" alignment="JUSTIFY"/>
+    <paraStyle name="P15" rightIndent="0.0" leftIndent="37.0" fontName="Helvetica" fontSize="11.0" leading="14" alignment="JUSTIFY"/>
+    <paraStyle name="P16" rightIndent="0.0" leftIndent="18.0" fontName="Helvetica" fontSize="11.0" leading="14" alignment="JUSTIFY"/>
+    <paraStyle name="P17" rightIndent="0.0" leftIndent="18.0" fontName="Helvetica-Bold" fontSize="11.0" leading="14" alignment="CENTER"/>
+    <paraStyle name="P18" rightIndent="0.0" leftIndent="18.0" fontName="Helvetica" fontSize="11.0" leading="14" alignment="JUSTIFY"/>
+    <paraStyle name="P19" rightIndent="0.0" leftIndent="37.0" fontName="Helvetica" fontSize="11.0" leading="14" alignment="JUSTIFY"/>
+    <paraStyle name="P20" rightIndent="0.0" leftIndent="18.0" fontName="Helvetica" fontSize="11.0" leading="14" alignment="JUSTIFY"/>
+    <paraStyle name="P21" fontName="Helvetica" fontSize="11.0" leading="14" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="P22" rightIndent="0.0" leftIndent="0.0" fontName="Helvetica-Bold" fontSize="11.0" leading="14" alignment="LEFT"/>
+    <paraStyle name="Standard" fontName="Helvetica"/>
+    <paraStyle name="Heading" fontName="Helvetica" fontSize="14.0" leading="17" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="Text body" fontName="Helvetica" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="List" fontName="Helvetica" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="Caption" fontName="Helvetica" fontSize="12.0" leading="15" spaceBefore="6.0" spaceAfter="6.0"/>
+    <paraStyle name="Index" fontName="Helvetica"/>
+    <paraStyle name="Heading 1" fontName="Helvetica" fontSize="12.0" leading="15" alignment="CENTER"/>
+    <paraStyle name="Table" fontName="Helvetica" alignment="CENTER"/>
+    <images/>
+  </stylesheet>
+  <story>
+    <para style="Standard">
+      <font color="white"> </font>
+    </para>
+    <para style="P1">CONTRATO DE TRABAJO POR TIEMPO DETERMINADO</para>
+    <para style="P1">[[repeatIn(objects,'contract')]]</para>
+    <para style="P5">
+      <font color="white"> </font>
+    </para>
+    <para style="P3">Al efecto de suscribir al presente contrato de trabajo, el que tiene toda la fuerza legal que en derechos se requiere, comparecen:</para>
+    <para style="P5">
+      <font color="white"> </font>
+    </para>
+    <para style="P4">DE UNA PARTE:</para>
+    <para style="P4"><font face="Helvetica-Bold" > [[contract.approved_by.full_name or '________________________________________________']]</font> que ocupa el cargo de: <font face="Helvetica-Bold" >[[contract.approved_by.position_id.name or '___________________________________________']] </font> a nombre y en representación de la Entidad denominada <font face="Helvetica-Bold" >[[ contract.approved_by.company_id.name or '__________________________________']] </font> que en lo sucesivo, a los efectos del presente Contrato, se denominará la ADMINISTRACIÓN, cuyos datos fundamentales de identificación son:</para>
+    <para style="P4">Organismo al que pertenece: _________________________________________________________ </para>
+    <para style="P4">Dirección: <font face="Helvetica-Bold" >[[get_company_address(cr, uid,contract.approved_by.company_id) or '__________________________________________ ___________________________________________ ______________________________']]</font></para>
+    <para style="P4">Provincia:<font face="Helvetica-Bold" > [[(contract.approved_by.company_id) and contract.approved_by.company_id.state_id.name or '__________________________' ]] </font> Municipio:<font face="Helvetica-Bold">[[(contract.approved_by.company_id) and contract.approved_by.company_id.municipality_id.name or '________________________' ]] </font> Rama: _______________ </para>
+    <para style="P4">Código:_____________________</para>
+    <para style="P5">
+      <font color="white"> </font>
+    </para>
+    <para style="P4">Y DE OTRA PARTE: <font face="Helvetica-Bold" >[[ contract.employee_id.full_name ]]</font></para>
+    <para style="P3">Quién concurre por su propio derecho y cuyos datos personales son:</para>
+    <para style="P3">No Carné de Identidad: <font face="Helvetica-Bold" > [[ contract.employee_id.identification_id ]] </font> Fecha de Nacimiento:<font face="Helvetica-Bold" > [[ contract.employee_id.birthday ]]</font></para>
+    <para style="P3">Profesión u Oficio___________________________________________</para>
+    <para style="P3">Dirección: <font face="Helvetica-Bold" >[[get_address(cr,uid,contract.employee_id.address_home_id) or '________________ __________________________ ___________________________________________ ______________________________']]</font></para>
+    <para style="P3">Provincia: <font face="Helvetica-Bold" >[[contract.employee_id.state_id.name or '___________']] </font> Municipio: <font face="Helvetica-Bold" >[[contract.employee_id.municipality_id.name or '___________']]</font></para>
+    <para style="P5">
+      <font color="white"> </font>
+    </para>
+    <para style="P1">FUENTE DE PROCEDENCIA</para>
+    <para style="P5">
+      <font color="white"> </font>
+    </para>
+    <para style="P3">Contratado por tiempo Indeterminado _______ Determinado _______ Centro de Trabajo principal: _______________________________________________________________________</para>
+    <para style="P3">Interrupto _____ Reserva Laboral ______ Jubilado _____ Sector Campesino_____ </para>
+    <para style="P3">Egresado de la Enseñanza Superior _______ Técnico Profesional _______ </para>
+    <para style="P3">En sucesivo y a los efectos del presente documento se denominará TRABAJADOR.</para>
+    <para style="P3">Ambas partes, libres y voluntariamente:</para>
+    <para style="P5">
+      <font color="white"> </font>
+    </para>
+    <para style="P1">CONVIENEN</para>
+    <para style="P5">
+      <font color="white"> </font>
+    </para>
+    <para style="P3">PRIMERO: Establecer una relación laboral mediante Contrato: Para el periodo de Prueba __[[ (contract.type_id.name=="A Prueba") and "X" ]]__, por tiempo determinado o para la ejecución de un trabajo u obra __[[ (contract.type_id.name=="Ejecución de Trabajo u Obra") and "X" ]]__, por el cumplimiento del Servicio Social __[[ (contract.type_id.name=="Servicio Social") and "X" ]]__.</para>
+    <para style="P5">
+      <font color="white"> </font>
+    </para>
+    <para style="P3">SEGUNDO: El trabajador prestara sus servicios a la Administración bajo la condición siguiente:</para>
+    <para style="P8"><font face="Helvetica-Bold" >a)</font> Desempeñará la ocupación o cargo denominado <font face="Helvetica-Bold">[[ contract.job_id.position_id.name ]] </font></para>
+    <para style="P8">que corresponde al grupo <font face="Helvetica-Bold">[[ contract.salarial_group ]]</font> de la escala salarial y a la categoría ocupacional de: <font face="Helvetica-Bold"> [[ contract.occupational_cat_id.name ]]</font> cuyo contenido de trabajo es el siguiente:</para>
+    <para style="P8"><font face="Helvetica-Bold" >Funciones Generales</font></para>
+ 	<para style="P8">[[get_function_list(cr,uid,contract.job_id.position_id.general_job_function_ids)]]</para> 	
+ 	<para style="P5">
+      <font color="white"> </font>
+    </para>
+
+	<para style="P8"><font face="Helvetica-Bold">Funciones Específicas</font></para>
+	<para style="P8">[[get_function_list(cr,uid,contract.job_id.specific_job_function_ids)]]</para>	
+    <para style="P5">
+      <font color="white"> </font>
+    </para>
+    <para style="P8"><font face="Helvetica-Bold" >b)</font> El trabajo será ejecutado en: <font face="Helvetica-Bold"> [[contract.job_id.department_id.complete_name]] </font></para>
+    
+    <para style="P17">(Consignar lugar o lugares de trabajo)</para>
+    <para style="P8"><font face="Helvetica-Bold" >c)</font> Viene obligado a laborar una jornada de <font face="Helvetica-Bold">[[ contract.work_time_daily or '______']]</font> horas diarias o  <font face="Helvetica-Bold">[[ contract.work_time_month or '_____' ]] </font> mensuales.</para>
+    <para style="P8"><font face="Helvetica-Bold" >d)</font>El puesto de trabajo tiene las condiciones de seguridad e higiene siguientes:</para>
+   <section>
+	 	[[ repeatIn(contract.job_id.position_id.working_condition_ids,'working_condition') ]]
+		<para style="P16"><font face="Helvetica-Bold"> - [[ working_condition.name ]]</font> </para>
+	</section>
+
+    <para style="P3">
+      <font color="white"> </font>
+    </para>
+    <para style="P3">TERCERO: La Administración abonará al trabajador un salario ascendente a la cantidad de <font face="Helvetica-Bold">[[ contract.wage or '____']]</font> pesos, que se ajustará a algunas de las siguientes formas de pagos establecidas en la legislación vigente.</para>
+    <para style="P8"><font face="Helvetica-Bold" >a)</font> FORMA DE PAGO A TIEMPO: En este caso le abonará un salario de <font face="Helvetica-Bold">[[contract.salary_scale_id.salary or '________' ]]</font> pesos.</para>
+    <para style="P8">A sueldo ___[[ (contract.method_pay=="salaried") and "X" ]]___ Por Tarifa horaria ___[[ (contract.method_pay=="hours_tax") and "X" ]]___</para>
+    <para style="P8"><font face="Helvetica-Bold" >b)</font> FORMA DE PAGO POR RESULTADOS: _______</para>
+    <para style="P8">En estos casos le será abonado un salario: _________</para>
+    <para style="P8"><font face="Helvetica-Bold" >c)</font> El trabajador tendrá asignados otros pagos por concepto de: </para>
+    <section>
+	 	[[ repeatIn(contract.other_payment_ids,'other_payment') ]]
+		<para style="P8"><font face="Helvetica-Bold">- [[ other_payment.concept_id.name ]]</font> con un monto de <font face="Helvetica-Bold"> [[ other_payment.amount ]]</font> pesos.</para> 
+	
+ 	</section>
+    <para style="P8"> debidamente autorizados por el MTSS.</para>
+    <para style="P8">(Especificar)</para>
+    <para style="P8"><font face="Helvetica-Bold" >d)</font> Frecuencia de pago:Diario __[[ (contract.schedule_pay=="daily") and "X" ]]__ Semanal __[[ (contract.schedule_pay=="weekly") and "X" ]]__ Quincenal __[[ (contract.schedule_pay=="fortnightly") and "X" ]]___ Mensual __[[ (contract.schedule_pay=="monthly") and "X" ]]__</para>
+    <para style="P8">
+      <font color="white"> </font>
+    </para>
+    <para style="P3">CUARTO:La duración de este contrato es de <font face="Helvetica-Bold" >[[get_duration(cr, uid, contract.date_start, contract.date_end)]]</font> dias a partir de la fecha de confección y firma.</para>
+    <para style="P3">
+      <font color="white"> </font>
+    </para>
+    <para style="P3">QUINTO: El Trabajador, durante el desempeño del cargo, la ejecución del trabajo u obra o en el cumplimiento del Servicio Social, disfrutará de los beneficios de las vacaciones anuales pagadas y de la seguridad social, ajustada su concesión, en ambos casos, a las normas establecidas en las disposiciones vigentes sobre esta materia, y tendrá los demás derechos laborales enmarcados en la legislación vigente.</para>
+    <para style="P3">
+      <font color="white"> </font>
+    </para>
+    <para style="P3">SÉXTO: El trabajador se compromete a cumplir con el contenido de su trabajo que aparece descrito en este Contrato, a obedecer las órdenes que le sean impartidas por los superiores que estén debidamente facultados para ello y a acatar el <font face="Helvetica-Bold">Convenio Colectivo de Trabajo</font> y el <font face="Helvetica-Bold">Reglamento </font>Disciplinario Interno de la Entidad, así como las demás disposiciones vigentes que rigen las materias de organización del trabajo y protección e higiene del trabajo.</para>
+    <para style="P3">
+      <font color="white"> </font>
+    </para>
+    <para style="P3">SEPTIMO:La Administración se compromete a abonar al trabajador su salario o estipendio, según el caso, en la fecha establecida en presente Contrato y a cumplir las normas de protección e higiene, seguridad social, vacaciones anuales pagadas y las demás disposiciones vigente en materia laboral.</para>
+    <para style="P3">
+      <font color="white"> </font>
+    </para>
+    <para style="P3">OCTAVO:El presente Contrato de trabajo se dará por terminado:</para>
+    <para style="P8"><font face="Helvetica-Bold" >a)</font>Para el Periodo de Prueba en el momento que lo determinen cualquiera de las partes.</para>
+    <para style="P8"><font face="Helvetica-Bold" >b)</font>Por tiempo Determinado o para la ejecución de un trabajo u obra que exceda de <font face="Helvetica">6</font> meses, por las causas señaladas en el articulo <font face="Helvetica-Bold">63</font> del <font face="Helvetica-Bold">Reglamento</font> de Relaciones Laborales.</para>
+    <para style="P8"><font face="Helvetica-Bold" >c)</font>Para el Contrato del cumplimiento del Servicio Social quedan sujetas a lo dispuesto en la legislación vigente en esa materia.</para>
+    <para style="P18">
+      <font color="white"> </font>
+    </para>
+    <para style="P3">NOVENO: Ambas partes convienen en lo expresado en el presente documento, comprometiéndose a su más estricto cumplimiento.</para>
+    <para style="P3">
+      <font color="white"> </font>
+    </para>
+    <para style="P3">Y PARA QUE CONSTE se extiende el presente Contrato de trabajo, que suscriben las partes de común acuerdo, en original y dos copias, en el municipio <font face="Helvetica-Bold">[[contract.approved_by.company_id.municipality_id.name or '___________________' ]] </font> a los <font face="Helvetica-Bold">[[time.strftime("%d", time.localtime())]]  </font> días del mes de <font face="Helvetica-Bold">[[time.strftime("%B", time.localtime())]]</font> del <font face="Helvetica-Bold"> [[time.strftime("%Y", time.localtime())]] </font> .</para>
+    <para style="P3"/>
+    <blockTable colWidths="300.0,300.0">
+      <tr>
+        <td>
+           <para style="Table"><font face="Helvetica"> __________________________ </font></para>
+        </td>
+        <td>
+          <para style="Table"><font face="Helvetica"> __________________________ </font></para>
+        </td>
+      </tr>
+	  <tr>
+        <td>
+           <para style="Table"><font face="Helvetica">Por la Administración</font></para>
+        </td>
+        <td>
+          <para style="Table"><font face="Helvetica"> El Trabajador</font></para>
+        </td>
+      </tr>
+	<tr>
+        <td>
+           <para style="Table"><font face="Helvetica-Bold">[[ contract.approved_by.full_name]]</font></para>
+        </td>
+        <td>
+          <para style="Table"><font face="Helvetica-Bold">[[ contract.employee_id.full_name ]]</font></para>
+        </td>
+      </tr>
+    </blockTable>    
+  </story>
+</document>

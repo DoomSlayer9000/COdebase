@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<openerp>
+	<data>
+		<record id="df_asset_general_reports" model="ir.ui.view">
+			<field name="name">Asset General Reports</field>
+			<field name="model">df_asset.general.reports</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Report">
+					<field name="reports" attrs="{'required':True}" colspan="2" on_change="onchange_report(reports, context)"/>
+                    <newline/>
+                    <field name="fiscal_year_id" attrs="{'required':True}" widget="selection" colspan="2"/>
+                    <notebook tabpos="up" colspan="4">
+                        <page string="Filters" name="filters">
+                           <field name="filter_cmp" attrs="{'required':True}" on_change="onchange_filter(filter_cmp, fiscal_year_id, area, category_id)" colspan="2"/>
+                           <field name="area" colspan="4" attrs="{'readonly':[('filter_cmp', 'not in', ('filter_area', 'filter_both'))], 'required':[('filter_cmp', 'in', ('filter_area', 'filter_both'))]}" options='{"nocreate": true}'/>
+                           <field name="category_id" colspan="4" attrs="{'readonly':[('filter_cmp', 'not in', ('filter_category', 'filter_both'))], 'required':[('filter_cmp', 'in', ('filter_category', 'filter_both'))]}" options='{"nocreate": true}'/>
+                           <field name="period_start" colspan="4" attrs="{'readonly':[('filter_cmp', 'not in', ('filter_period', 'filter_both'))], 'required':[('filter_cmp', 'in', ('filter_period', 'filter_both'))]}" options='{"nocreate": true}'/>
+                           <field name="period_end" colspan="4" attrs="{'readonly':[('filter_cmp', 'not in', ('filter_period', 'filter_both'))], 'required':[('filter_cmp', 'in', ('filter_period', 'filter_both'))]}" options='{"nocreate": true}'/>
+                           <field name="asset_report" colspan="4" attrs="{'readonly':[('filter_cmp', 'not in', ('filter_asset', 'filter_both'))]}" options='{"nocreate": true}' domain="[('state','!=','draft'),('asset_module_id','=',False),('asset_category_code', 'not in',('04','05'))]"/>
+                           <field name="asset_module_report" colspan="4" attrs="{'readonly':[('filter_cmp', 'not in', ('filter_asset_module', 'filter_both'))]}" options='{"nocreate": true}' domain="[('state','!=','draft')]"/>
+                        </page>
+                    </notebook>
+					<separator colspan="4" />
+					<group col="4" colspan="4">
+						<button icon="gtk-cancel" special="cancel" string="Cancel" colspan="2" />
+						<button icon="gtk-print" name="print_report" string="Print" type="object" colspan="2" />
+					</group>
+				</form>
+			</field>
+		</record>
+		<record id="action_df_asset_general_reports_act" model="ir.actions.act_window">
+			<field name="name">Asset General Reports</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df_asset.general.reports</field>
+			<field name="view_type">form</field>
+			<field name="view_id" ref="df_asset_general_reports" />
+			<field name="target">new</field>
+		</record>
+
+
+	</data>
+</openerp>

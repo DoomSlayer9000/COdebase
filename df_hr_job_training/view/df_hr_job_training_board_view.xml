@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    
+         
+        <record id="df_hr_job_training_board_action" model="ir.actions.act_window">
+            <field name="name">Current employees under job training</field>
+            <field name="res_model">hr.employee</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>  
+            <field name="domain">[('contract_type_code','=','2')]</field>
+            <field name="view_id" ref="df_hr.view_employee_tree_new"/>
+        </record> 
+        
+               
+        <record id="board_df_hr_job_training_form" model="ir.ui.view">
+	        <field name="name">board.df.hr.form</field>
+	        <field name="model">board.board</field>
+	        <field name="type">form</field>
+	        <field name="arch" type="xml">
+	            <form string="Job Training Board">
+	                <board style="1">
+	                   <column>
+	                    	<action name="%(df_hr_job_training_board_action)d"
+									string="Current employees under job training" />
+					   </column>                        
+	                </board>
+	            </form>
+	        </field>
+        </record> 
+        
+        <record id="board_df_hr_job_training_action" model="ir.actions.act_window">
+			<field name="res_model">board.board</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>			 
+			<field name="view_id" ref="board_df_hr_job_training_form" />
+		</record>
+        
+    </data>
+</openerp>

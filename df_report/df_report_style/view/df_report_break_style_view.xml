@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<openerp>
+    <data>
+    
+		<!-- Desoft Report Break Style Form View -->
+		
+		<record model="ir.ui.view" id="df_break_style_form_view">
+		    <field name="name">df.report.break.style.form</field>
+            <field name="model">df.report.break.style</field>                   		            
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                 <form string="Styles for breaks">
+                    <group col="10" colspan="10" >
+                        <separator string="Properties for break" colspan="10"/>
+                  	    <field name="secuence" colspan="2"/>			     			 					  
+					    <field name="title_font_name" colspan="2"/>
+        			    <field name="title_font_size" colspan="2"/>
+        			    <field name="title_color" colspan="2" />
+				        <field name="left_indent" colspan="2"/>        
+     	            </group>                                                                                                
+                </form>                				
+            </field>                       
+        </record>
+        
+	    <!-- Desoft Report Break Style Tree View -->
+	    
+        <record model="ir.ui.view" id="df_break_style_tree_view">
+            <field name="name">df.report.break.style.tree</field>
+            <field name="model">df.report.break.style</field>       		            
+            <field name="type">tree</field>            
+            <field name="arch" type="xml">
+                <tree >                        
+                    <field name="secuence"/>               
+                    <field name="title_font_name"/>
+        			<field name="title_font_size"/>
+        			<field name="title_color"/>        
+                    <field name="left_indent"/>
+                </tree>
+            </field>
+        </record>
+        
+	    <!-- Action for Desoft Report Break Style Form -->
+	
+        <record model="ir.actions.act_window" id="df_action_break_style_form">
+	        <field name="name">Break Style</field>
+	        <field name="res_model">df.report.break.style</field>
+	        <field name="view_type">form</field>
+	        <field name="view_mode">form,tree</field>        
+        </record>	
+        
+    </data>
+</openerp>

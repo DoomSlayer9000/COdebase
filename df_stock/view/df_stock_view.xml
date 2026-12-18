@@ -1,0 +1,905 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<record id="product_category_search_view" model="ir.ui.view">
+		    <field name="name">product.category.search.inherit</field>
+		    <field name="model">product.category</field>
+            <field name="inherit_id" ref="df_base.product_category_search_inherit_view"/>
+		    <field name="type">search</field>
+		    <field name="priority">1</field>
+		    <field name="arch" type="xml">
+
+                <field name="parent_id" position="after">
+                    <field name="company_id" widget="selection" groups="base.group_multi_company"/>
+                </field>
+
+		    </field>
+		</record>
+		<record id="view_category_property_form" model="ir.ui.view">
+		    <field name="name">product.category.df.stock.property.form.inherit</field>
+		    <field name="model">product.category</field>
+		    <field name="type">form</field>
+		    <field name="inherit_id" ref="stock.view_category_property_form"/>
+		    <field name="priority">2</field>
+		    <field name="arch" type="xml">
+		    <field name="name" position="after">
+			    <field name="company_id" select="1" groups="base.group_multi_company" widget="selection"/>
+		    </field>
+            <field name="property_stock_account_input_categ" position="replace">
+			    <field name="property_stock_account_input_categ" domain="[('type','&lt;&gt;','view'),('type','&lt;&gt;','consolidation'),('company_id', '=', company_id)]" />
+		    </field>
+            <field name="property_stock_account_output_categ" position="replace">
+			    <field name="property_stock_account_output_categ" domain="[('type','&lt;&gt;','view'),('type','&lt;&gt;','consolidation'),('company_id', '=', company_id)]"/>
+		    </field>
+            <field name="property_stock_valuation_account_id" position="replace">
+			    <field name="property_stock_valuation_account_id" domain="[('type','&lt;&gt;','view'), ('type','=','other'),('company_id', '=', company_id)]"/>
+		    </field>
+		    </field>
+		</record>		
+		<record id="product_category_list_view" model="ir.ui.view">
+		    <field name="name">product.category.list.inherit</field>
+		    <field name="model">product.category</field>
+		    <field name="priority">1</field>
+		    <field name="type">tree</field>
+		    <field name="inherit_id" ref="product.product_category_list_view"/>
+		    <field name="arch" type="xml">		        
+		            <field name="complete_name" position="after">
+			            <field name="company_id" groups="base.group_multi_company"/>
+			    </field>
+		    </field>
+		</record>
+
+		
+		<record model="ir.ui.view" id="warehouse_search_view">
+			<field name="name">stock.warehouse.search</field>
+			<field name="model">stock.warehouse</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Search: Warehouses">
+					<field name="code" />
+					<field name="name" />
+                    <!-- <field name="lot_input_id"/>  -->
+                    <field name="lot_stock_id"/>
+                    <!-- <field name="lot_output_id"/>  -->
+                    <field name="employee_id"/>
+                    <field name="partner_address_id"/>
+                    <newline/>
+                    <group expand="0" string="Group By..." groups="base.group_extended">
+                        <!-- <filter string="Input Location" icon="gtk-home" context="{'group_by':'lot_input_id'}" help="Group by input locations"/>
+                        <filter string="Output Location" icon="gtk-home" context="{'group_by':'lot_output_id'}" help="Group by output locations"/>
+                        <separator />  -->
+                        <filter string="Warehouse Chief" icon="terp-personal" context="{'group_by':'employee_id'}" help="Group by warehouse chiefs"/>
+                   	</group>					
+				</search>
+			</field>
+		</record>
+		
+		<record id="view_warehouse_form" model="ir.ui.view">
+            <field name="name">stock.warehouse.form</field>
+            <field name="model">stock.warehouse</field>
+            <field name="type">form</field>
+            <field name="priority">1</field>
+            <field name="arch" type="xml">
+                <form string="Warehouse">
+                	<group colspan="4">
+                		<separator colspan="4" string="General Information"/>
+						<field name="code"/>
+                    	<field name="name" select="1"/>
+                    	<field name="company_id" select="1" groups="base.group_multi_company" widget="selection"/>
+                    </group>
+                    <group colspan="4">
+                    	<separator colspan="4" string="Locations Information"/>
+	                    <!-- <field colspan="4" name="lot_input_id"/>  -->
+	                    <field colspan="4" name="lot_stock_id"/>
+	                    <!--  <field colspan="4" name="lot_output_id"/>  -->
+	                </group>
+	                <group colspan="4">
+	                    <separator colspan="4" string="Additional Information"/>
+	                    <field name="employee_id" options='{"nocreate": true}'/>
+	                    <field name="partner_address_id" context="{'contact_display':'partner'}"/>
+	                    <field name="active" />
+                    </group>
+                </form>
+            </field>
+        </record>
+        <record id="view_warehouse_tree" model="ir.ui.view">
+            <field name="name">stock.warehouse.tree</field>
+            <field name="model">stock.warehouse</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Warehouses">
+                	<field name="code"/>
+                    <field name="name"/>
+                    <!-- <field name="lot_input_id"/>  -->
+                    <field name="lot_stock_id"/>
+                    <!-- <field name="lot_output_id"/>  -->
+                    <field name="employee_id" />
+                    <field name="partner_address_id" context="{'contact_display':'partner'}"/>
+                </tree>
+            </field>
+        </record>
+        <record id="action_warehouse_form" model="ir.actions.act_window">
+            <field name="res_model">stock.warehouse</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="warehouse_search_view"/>
+            <field name="view_id" ref="view_warehouse_tree"/>
+            <field name="help">Create and manage your warehouses and assign them a location from here</field>
+        </record>
+        <menuitem action="action_warehouse_form"
+        	id="stock.menu_action_warehouse_form"
+        	name="Warehouses"
+        	parent="stock.menu_warehouse_config"/>
+		
+		
+		<!-- Objeto product family-->
+		<record model="ir.ui.view" id="product_family_search_view">
+			<field name="name">product.family.search</field>
+			<field name="model">df.stock.product.family</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Search: Product Families">
+					<field name="name" />
+				</search>
+			</field>
+		</record>
+		
+		<record id="view_product_family_form" model="ir.ui.view">
+            <field name="name">product.family.form</field>
+            <field name="model">df.stock.product.family</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Product Family">
+                	<group colspan="4">
+                    	<field name="name" select="1"/>
+                    </group>
+                    <notebook colspan="4">
+                        <page string="Products">
+                            <field colspan="2" name="product_ids" nolabel="1" />
+                        </page>
+                    </notebook>
+                </form>
+            </field>
+        </record>
+        <record id="view_product_family_tree" model="ir.ui.view">
+            <field name="name">product.family.tree</field>
+            <field name="model">df.stock.product.family</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Product Families">
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+        <record id="action_product_family_form" model="ir.actions.act_window">
+            <field name="res_model">df.stock.product.family</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="product_family_search_view"/>
+            <field name="view_id" ref="view_product_family_tree"/>
+            <field name="help">Create and manage your product families</field>
+        </record>
+        <menuitem action="action_product_family_form"
+        	id="menu_action_product_family_form"
+        	name="Product Families"
+        	parent="stock.menu_product_in_config_stock" sequence="2"
+        />
+		
+        
+		<!-- Objeto de move type -->
+		<record model="ir.ui.view" id="df_stock_move_type_search_view">
+			<field name="name">df.stock.move.type.search</field>
+			<field name="model">df.stock.move.type</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Search: Stock Move Types" position="replace">
+					<filter string="Inactive"
+							help="Show inactive move types" 
+                        	icon="terp-dialog-close"
+                        	domain="[('active', '=', False)]" />
+					<field name="name" />
+					<field name="title" />
+					<field name="type" />
+					<field name="location_id" />
+                    <newline/>
+                    <group expand="0" string="Group By..." groups="base.group_extended">
+                        <filter string="Type"
+                        	icon="terp-stock_symbol-selection"
+                        	help="Group by types" 
+                        	context="{'group_by':'type'}"/>
+                        <filter string="Location" 
+                        	icon="terp-product"
+                        	help="Group by locations"
+                        	context="{'group_by':'location_id'}"/>
+                   	</group>					
+				</search>
+			</field>
+		</record>
+		
+		<record model="ir.ui.view" id="df_stock_move_type_form_view">
+			<field name="name">df.stock.move.type.form</field>
+			<field name="model">df.stock.move.type</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Stock Move Type">
+					<group colspan="4">
+						<separator colspan="4" string="General Information"/>
+						<field colspan="4" name="name" />
+						<field colspan="4" name="title" />
+						<field name="type" />
+						<field name="sequence_id" />
+					</group>
+					<group colspan="4">
+						<separator colspan="4" string="Location Information"/>
+						<field name="location_id" />
+						<field name="location_config" />
+					</group>
+             		<group colspan="4">
+						<separator colspan="4" string="Behavior Configuration"/>
+						<field name="invoice_config" colspan="4" />
+						<field name="requires_remote_cost_center" />
+						<field name="requires_remote_warehouse" />
+						<field name="requires_remote_company" />
+						<field name="requires_deliverer" />
+						<field name="requires_receiver" />
+						<field name="requires_external_receiver" />
+						<field name="requires_transporter" />
+						<field name="initial_load" />
+						<field name="zero_quantity" />
+						<field name="auto_price" />
+						<field name="is_adjustment" />
+                        <field name="automatic_process" />
+						<field name="active" />
+					</group>
+					<group colspan="4">
+						<separator colspan="4" string="Reverse Configuration"/>
+						<field name="reversible" on_change="onchange_reversible(reversible)"/>
+						<field name="reverse_move_type_id"
+							domain="[('type','!=',type)]"
+							attrs="{'readonly':[('reversible','=',False)]}"
+                        	options='{"rosend":"1","nocreate": "1"}'
+                        />
+					</group>
+				</form>
+			</field>
+		</record>
+
+		<record model="ir.ui.view" id="df_stock_move_type_tree_view">
+			<field name="name">df.stock.move.type.tree</field>
+			<field name="model">df.stock.move.type</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Stock Move Types" colors="green:type=='in';darkred:type=='out'">
+					<field name="name" />
+					<field name="title" />
+					<field name="type" />
+					<field name="location_id" />
+				</tree>
+			</field>
+		</record>
+		
+		<record model="ir.actions.act_window" id="df_action_stock_move_type_form">
+			<field name="res_model">df.stock.move.type</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="search_view_id" ref="df_stock_move_type_search_view"/>
+		</record>
+		<!-- Fin objeto de move type -->	  
+		
+		<!-- Objeto product template -->
+        <record id="view_template_property_form" model="ir.ui.view">
+            <field name="name">product.normal.stock.property.form.inherit.1</field>
+            <field name="model">product.product</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="stock.view_normal_property_form"/>
+            <field name="arch" type="xml">
+                 <field name="property_stock_inventory" position="after">
+                    <field name="store_warehouse_id"
+                        	attrs="{'readonly':['|',('type','!=','product'),('from_picking','=',True)]}" 
+                        	options='{"rosend":"1","nocreate": "1"}'
+                    />
+                </field>
+            </field>
+        </record>
+
+        <!-- Objeto product -->
+        <record id="df_view_normal_property_form" model="ir.ui.view">
+            <field name="name">product.normal.stock.property.form.inherit.1</field>
+            <field name="model">product.product</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="stock.view_normal_property_acc_form"/>
+            <field name="arch" type="xml">
+            	<field name="name" position="after">
+            			<field name="from_picking" invisible="1"/>
+                </field>
+                <field name="type" position="replace">
+                        <field name="type"
+                        	attrs="{'readonly':[('from_picking','=',True)]}" 
+                        	options='{"rosend":"1","nocreate": "1"}'
+                        	/>
+                </field>
+                
+                <field name="qty_available" position="before">
+                        <field name="initial_qty" /> 
+                </field>
+                
+                <field name="supply_method" position="after">
+                        <field name="initial_date" /> 
+                </field>
+                
+                <field name="cost_method" position="after">
+                        <field name="initial_price" /> 
+                </field>
+                
+                <xpath expr="//notebook/page[@string='Packaging']" position="replace">
+	                <page groups="base.group_extended" string="Packagings">
+	                    <field colspan="4" name="packaging" nolabel="1">
+	                        <form string="Packaging">
+	                            <field name="ean"/>
+	                            <field name="sequence" invisible="1"/>
+	                            <newline/>
+	                            <field name="qty"/>
+	                            <field name="ul"/>
+	                            <field name="weight_ul"/>
+	                            <separator colspan="4" string="Palletization"/>
+	                            <field name="ul_qty"/>
+	                            <field name="rows"/>
+	                            <field name="weight"/>
+	                            <separator colspan="4" string="Pallet Dimension"/>
+	                            <field name="height"/>
+	                            <field name="width"/>
+	                            <field name="length"/>
+	                            <separator colspan="4" string="Description"/>
+	                            <field colspan="4" name="name" nolabel="1" options='{"nocreate": true}'/>
+	                        </form>
+	                    </field>
+	                </page>
+	                <page string="Families">
+                            <field colspan="2" name="family_ids" nolabel="1" />
+	                </page>
+            	</xpath>
+            	<notebook position="inside">
+					<page string="Stock Moves">						
+						<field name="stock_moves_id" nolabel="1" readonly="1">
+							<tree string="Stock Moves" colors="green:type=='in';darkred:type=='out'">
+								<field name="date" string="Date"/>
+								<field name="product_qty" />
+			                    <field name="product_uom"  string="UOM"/>
+			                    <field name="location_id" />
+			                    <field name="location_dest_id" />			                    			                    
+                    			<field name="state"/>
+                    			<field name="type" invisible="1"/>                    			
+							</tree>
+						</field>	
+					</page>
+					<page string="Forbidden Move Types">
+						<field name="forbidden_move_type_ids"  nolabel="1" colspan="4">
+							<tree string="Forbidden Move Types" colors="green:type=='in';darkred:type=='out'">
+								<field name="name" />
+								<field name="type" invisible="1" />
+							</tree>
+						</field>
+					</page>
+                    <page string="Historical Cost Price">
+                        <group colspan="2" col="2">
+                            <separator string="Historical Costs" colspan="2"/>
+                            <field name="cost_historical" colspan="2"/>
+                            <field name="cost_historical_ids" nolabel="1" colspan="2" readonly="1">
+                                <tree string="Historical Cost" options='{"deletable": false, "addable": null}'>
+                                    <field name="name"/>
+                                    <field name="price"/>
+                                </tree>
+                            </field>
+                        </group>
+                    </page>
+				</notebook>
+            </field>
+        </record>
+        <record id="product_product_tree_view" model="ir.ui.view">
+            <field name="name">product.product.tree</field>
+            <field name="model">product.product</field>
+            <field name="type">tree</field>
+            <field name="inherit_id" ref="product.product_product_tree_view"/>
+            <field name="arch" type="xml">
+                <field name="type" position="after">
+                    <field name="categ_id"/>
+                </field>
+            </field>
+        </record>
+        <record id="product_normal_action" model="ir.actions.act_window">
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">product.product</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form,kanban</field>
+            <field name="view_id" ref="product_product_tree_view"/>
+            <field name='context'>{'product_definition': 1}</field>
+            <field name="search_view_id" ref="product.product_search_form_view"/>
+            <field name="help">You must define a Product for everything you buy or sell. Products can be raw materials, stockable products, consumables or services. The Product form contains detailed information about your products related to procurement logistics, sales price, product category, suppliers and so on.</field>
+        </record>
+        <!--<record id="product_normal_action" model="ir.actions.act_window">
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">product.product</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form,kanban</field>
+            <field name="view_id" ref="product_product_tree_view"/>
+            <field name="search_view_id" ref="product_search_form_view"/>
+            <field name="help">You must define a Product for everything you buy or sell. Products can be raw materials, stockable products, consumables or services. The Product form contains detailed information about your products related to procurement logistics, sales price, product category, suppliers and so on.</field>
+        </record>-->
+        <!-- Fin objeto product -->
+		
+		<!-- Objeto unidad de medida -->
+        <record id="df_stock_product_uom_tree_view" model="ir.ui.view">
+            <field name="name">product.uom.tree</field>
+            <field name="model">product.uom</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Units of Measure">
+                    <field name="name"/>
+                    <field name="category_id"/>
+                    <field name="factor"/>
+                </tree>
+            </field>
+        </record>
+        		
+        <record id="df_stock_product_uom_form_view" model="ir.ui.view">
+            <field name="name">product.uom.form</field>
+            <field name="model">product.uom</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Unit of Measure">
+                    <group col="6" colspan="4">
+                        <group col="2"  colspan="2">
+                            <separator string="Unit of Measure Properties" colspan="4"/>
+                            <field name="name" select="1"/>
+                            <field name="category_id" select="1" widget="selection"/>
+                            <field name="active"/>
+                        </group>
+                        <group col="4"  colspan="4">
+                            <separator string="Ratio &amp; Precision" colspan="4"/>
+                            <group colspan="2" col="2">
+                                 <field name="uom_type" />
+                                 <field name="rounding"/>
+                            </group>
+                            <group colspan="2" col="2">
+                                  <group col="2" colspan="2" attrs="{'invisible':[('uom_type','!=','smaller')]}">
+                                        <field name="factor"/>
+                                        <label colspan="2" string="  e.g: 1 * (reference unit) = ratio * (this unit)"/>
+                                   </group>
+                                   <group col="2" colspan="2" attrs="{'invisible':[('uom_type','!=','bigger')]}">
+                                        <field name="factor_inv"/>
+                                        <label colspan="2"  string="  e.g: 1 * (this unit) = ratio * (reference unit)"/>
+                                   </group>
+                            </group>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+		
+        <record id="df_stock_product_uom_search_view" model="ir.ui.view">
+            <field name="name">product.uom.search</field>
+            <field name="model">product.uom</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Search Units of Measure" position="replace">
+					<field name="name" />
+					<field name="category_id" />
+					<newline/>
+	                <group expand="0" string="Group By...">
+	                	<filter string="Category" icon="terp-stock_symbol-selection" context="{'group_by' : 'category_id'}" help="Group by unit of measure categories"/>
+	                </group>
+                </search>
+            </field>
+        </record>
+         
+		<record model="ir.actions.act_window" id="df_action_stock_product_uom_form">
+			<field name="res_model">product.uom</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="search_view_id" ref="df_stock_product_uom_search_view"/>
+			<field name="help">Create and manage the units of measure you want to be used in your system. You can define a conversion rate between several Units of Measure within the same category.</field>			
+		</record>           
+        <!-- Fin objeto unidad de medida --> 
+        
+         
+        
+        <!-- Objeto location -->
+        <record id="view_location_form" model="ir.ui.view">
+            <field name="name">stock.location.form</field>
+            <field name="model">stock.location</field>
+            <field name="type">form</field>
+            <field name="priority">2</field>
+            <field name="arch" type="xml">
+                <form string="Stock Location">
+                    <group col="2" colspan="2">
+                        <separator string="Location" colspan="2"/>
+                        <field name="name"/>
+                        <field name="usage" on_change="onchange_usage(usage, company_id)"/>
+                        <field name="location_id"/>
+                        <field name="account_domain" invisible="1" />
+                    </group>
+                    <group col="4" colspan="2">
+                        <separator string="Additional Information" colspan="4"/>
+                        <field name="address_id" context="{'contact_display':'partner'}" colspan="4"/>
+                        <field name="company_id" groups="base.group_multi_company" widget="selection" colspan="4"/>
+                        <field name="icon" groups="base.group_extended" colspan="4"/>
+                        <field name="scrap_location" groups="base.group_extended"/>
+                        <field name="active" groups="base.group_extended"/>
+                    </group>
+                    <!-- <group col="2" colspan="2" groups="base.group_extended">
+                        <separator string="Chained Locations" colspan="2"/>
+                        <field name="chained_location_type"/>
+                        <field name="chained_location_id"  attrs="{'required':[('chained_location_type','=','fixed')]}"/>
+                        <field name="chained_auto_packing"/>
+                        <field name="chained_delay"/>
+                        <field name="chained_journal_id"/>
+                        <field name="chained_picking_type"/>
+                        <field name="chained_company_id" widget="selection"/>
+                    </group> -->
+                    <group col="2" colspan="2">
+                        <separator string="Localization" colspan="2"/>
+                        <field name="posx"/>
+                        <field name="posy"/>
+                        <field name="posz"/>
+                    </group>
+                    <group col="2" colspan="2">
+                        <separator string="Accounting Information" colspan="2" groups="base.group_extended"/>
+                        <field domain="[('id','in',eval(account_domain))]" name="valuation_in_account_id"  groups="base.group_extended"/>
+                        <field domain="[('company_id', '=', company_id)]" name="valuation_out_account_id" groups="base.group_extended"/>
+                        <separator string="Analytic Accounting Information" colspan="2" groups="base.group_extended"/>
+                        <field domain="[('company_id', '=', company_id)]" name="analytic_account_id"  groups="base.group_extended"/>
+                        <field name="cost_subelement_id"  groups="base.group_extended"/>
+                    </group>
+                    <separator string="Additional Information" colspan="4"/>
+                    <field colspan="2" name="remote_warehouse_id"/>
+                    <field colspan="2" name="remote_company_id"/>
+                    <field colspan="4" name="comment" nolabel="1"/>
+                    
+                </form>
+            </field>
+        </record>
+
+        <record id="view_location_search" model="ir.ui.view">
+            <field name="name">stock.location.search</field>
+            <field name="model">stock.location</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Stock Locations">
+                    <field name="name"/>
+                    <field name="usage" string="Location Type"/>
+                    <newline/>
+                    <group expand="0" string="Group By..." groups="base.group_extended">
+                        <filter string="Location Type"
+                        help="Group by location types"
+                        icon="terp-stock_symbol-selection"
+                        context="{'group_by':'usage'}"/>
+                   	</group>
+                </search>
+            </field>
+        </record>
+
+
+        <record id="view_location_tree2" model="ir.ui.view">
+            <field name="name">stock.location.tree</field>
+            <field name="model">stock.location</field>
+            <field name="type">tree</field>
+            <field name="priority" eval="2"/>
+            <field name="arch" type="xml">
+                <tree string="Stock Locations" colors="blue:usage=='view';darkred:usage=='internal'">
+                    <field name="complete_name"/>
+                    <field name="usage"/>
+                    <field name="stock_real" invisible="'product_id' not in context"/>
+                    <field name="stock_virtual" invisible="'product_id' not in context"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_location_form" model="ir.actions.act_window">
+            <field name="res_model">stock.location</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_id" ref="view_location_tree2"/>
+            <field name="search_view_id" ref="view_location_search"/>
+            <field name="context">{'search_default_in_location':1}</field>
+            <field name="help">Define your locations to reflect your warehouse structure and organization. OpenERP is able to manage physical locations (warehouses, shelves, bin, etc), partner locations (customers, suppliers) and virtual locations which are the counterpart of the stock operations like the manufacturing orders consumptions, inventories, etc. Every stock operation in OpenERP moves the products from one location to another one. For instance, if you receive products from a supplier, OpenERP will move products from the Supplier location to the Stock location. Each report can be performed on physical, partner or virtual locations.</field>
+        </record>
+        <!-- Fin objeto location -->
+        
+		<!--  Objeto Lote de Produccion-->
+		<record id="view_production_lot_form" model="ir.ui.view">
+            <field name="model">stock.production.lot</field>
+            <field name="priority">1</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Production Lot">
+                    <group col="4" colspan="2">
+                        <separator string="Production Lot Identification" colspan="4"/>
+                        <field name="product_id" colspan="4"/>
+                        <field name="prefix" colspan="2"/>
+                        <field name="name" colspan="2"/>
+                        <field name="ref" colspan="4"/>
+                        <field name="date" colspan="4"/>
+                    </group>
+                    <group col="2" colspan="2">
+                        <separator string="Traceability" colspan="2"/>
+                        <field name="stock_available" colspan="2"/>
+                        <button name="action_traceability" string="Upstream Traceability" type="object" context="{'type': 'move_history_ids2', 'field': 'prodlot_id'}" icon="gtk-go-up" colspan="2"/>
+                        <button name="action_traceability" string="Downstream Traceability" type="object" context="{'type': 'move_history_ids', 'field': 'prodlot_id'}" icon="gtk-go-down" colspan="2"/>
+                    </group>
+                    <notebook colspan="4">
+                        <page string="Revisions">
+                            <field colspan="2" name="revisions" nolabel="1"/>
+                        </page>
+                        <page string="Stock Moves">
+                            <field colspan="2" name="move_ids" nolabel="1" widget="one2many_list">
+                                <tree  string="Stock Moves">
+                                    <field name="picking_id" string="Reference"/>
+                                    <field name="origin"/>
+                                    <field name="partner_id"/>
+                                    <field name="product_id"/>
+                                    <field name="product_qty" on_change="onchange_quantity(product_id, product_qty, product_uom, product_uos)"/>
+                                    <field name="product_uom" string="UoM"/>
+                                    <field name="tracking_id"/>
+                                    <field name="date"/>
+                                    <field name="prodlot_id" groups="base.group_extended"/>
+                                    <field name="location_id"/>
+                                    <field name="location_dest_id"/>
+                                    <field name="state"/>
+                                </tree>
+                             </field>
+                        </page>
+                    </notebook>
+                </form>
+            </field>
+        </record>
+        <record id="view_production_lot_tree" model="ir.ui.view">
+            <field name="model">stock.production.lot</field>
+            <field name="type">tree</field>
+            <field name="priority">1</field>
+            <field name="arch" type="xml">
+                <tree string="Production Lots">
+                    <field name="prefix" />
+                    <field name="name"/>
+                    <field name="ref"/>
+                    <field name="product_id"/>
+                    <field name="stock_available"/>
+                    <field name="date"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="search_product_lot_filter">
+            <field name="model">stock.production.lot</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Product Lots Filter">
+                    <group>
+                        <filter icon="terp-check" name="available" string="Available" domain="[('stock_available', '&gt;', 0)]" help="Available Product Lots" />
+                        <separator orientation="vertical"/>
+                        <field name="prefix"/>
+                        <field name="name"/>
+                        <field name="ref"/>
+                        <field name="product_id"/>
+                        <field name="date"/>
+                    </group>
+                    <newline/>
+                    <group expand="0" string="Group By...">
+                        <filter string="Product"
+                        	icon="terp-accessories-archiver"
+                        	help="Group by products"
+                        	domain="[]"
+                        	context="{'group_by':'product_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_production_lot_form" model="ir.actions.act_window">
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">stock.production.lot</field>
+            <field name="view_type">form</field>
+            <field name="view_id" ref="view_production_lot_tree"/>
+            <field name="search_view_id" ref="search_product_lot_filter" />
+            <field name="context">{"search_default_available":1}</field>
+            <field name="help">This is the list of all the production lots (serial numbers) you recorded. When you select a lot, you can get the upstream or downstream traceability of the products contained in lot. By default, the list is filtred on the serial numbers that are available in your warehouse but you can uncheck the 'Available' button to get all the lots you produced, received or delivered to customers.</field>
+        </record>
+        
+            
+		<!-- Fin del Objeto Lote de Produccion -->
+		
+		<!-- Objeto paquete -->
+		 <record id="view_tracking_form" model="ir.ui.view">
+            <field name="model">stock.tracking</field>
+            <field name="type">form</field>
+            <field name="priority">1</field>
+            <field name="arch" type="xml">
+                <form string="Pack">
+                    <group col="2" colspan="2">
+                        <separator string="Pack Identification" colspan="2"/>
+                        <field name="name"/>
+                        <field name="serial"/>
+                        <field name="date"/>
+                        <field name="active" groups="base.group_extended"/>
+                    </group>
+                    <group col="2" colspan="2">
+                        <separator string="Traceability" colspan="4"/>
+                        <button name="action_traceability" icon="gtk-go-up" string="Upstream traceability" type="object"
+                             colspan="2"/>
+                        <button name="action_traceability" icon="gtk-go-down" string="Downstream traceability" type="object"
+                            context="{'type': 'move_history_ids'}" colspan="2"/>
+                    </group>
+                    <notebook colspan="4">
+                        <page string="Stock Moves">
+                            <field colspan="2" name="move_ids" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </form>
+            </field>
+        </record>
+        <record id="view_tracking_tree" model="ir.ui.view">
+            <field name="model">stock.tracking</field>
+            <field name="type">tree</field>
+            <field name="priority">1</field>
+            <field name="arch" type="xml">
+                <tree string="Packs">
+                    <field name="name"/>
+                    <field name="serial"/>
+                    <field name="date"/>
+                </tree>
+            </field>
+        </record>
+        <record id="action_tracking_form" model="ir.actions.act_window">
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">stock.tracking</field>
+            <field name="view_type">form</field>
+            <field name="view_id" ref="view_tracking_tree"/>
+            <field name="help">This is the list of all your packs. When you select a Pack, you can get the upstream or downstream traceability of the products contained in the pack.</field>
+        </record>
+		
+		<!-- Fin del objeto paquete -->
+		
+		<!-- objeto diario de inventario -->
+		<record id="view_stock_journal_filter" model="ir.ui.view">
+            <field name="name">stock.journal.filter</field>
+            <field name="model">stock.journal</field>
+            <field name="type">search</field>
+            <field name="priority">1</field>
+            <field name="arch" type="xml">
+                <search string="Stock Journals">
+                	<group>
+                    	<field name="name"/>
+                    	<field name="user_id" widget="selection"/>
+                    </group>
+                    <newline/>
+                    <group expand="0" string="Group By...">
+                        <filter string="Responsible"
+                        	icon="terp-personal"
+                        	domain="[]"
+                        	help="Group by responsibles"
+                        	context="{'group_by':'user_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        <record model="ir.ui.view" id="view_stock_journal_tree">
+            <field name="model">stock.journal</field>
+            <field name="type">tree</field>
+            <field name="priority">1</field>
+            <field name="arch" type="xml">
+                <tree string="Stock Journals">
+                    <field name="name"/>
+                    <field name="user_id"/>
+                </tree>
+            </field>
+        </record>
+        <record model="ir.ui.view" id="view_stock_journal_form">
+            <field name="model">stock.journal</field>
+            <field name="type">form</field>
+            <field name="priority">1</field>
+            <field name="arch" type="xml">
+                <form string="Stock Journal">
+                    <field name="name"/>
+                    <field name="user_id"/>
+                </form>
+            </field>
+        </record>
+        <record id="action_stock_journal_form" model="ir.actions.act_window">
+            <field name="res_model">stock.journal</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="help">The stock journal system allows you to assign each stock operation to a specific journal according to the type of operation to perform or the worker/team that should perform the operation. Examples of stock journals may be: quality control, pick lists, packing, etc.</field>
+        </record>
+        
+		<!-- Fin del objeto Diario de Inventario -->
+		
+		<!-- Objeto Empaquetado -->
+		<record id="product_ul_search_view" model="ir.ui.view">
+            <field name="model">product.ul</field>
+            <field name="type">search</field>
+            <field name="priority">1</field>
+            <field name="arch" type="xml">
+                <search string="Packagings">
+                    <group>
+                        <field name="name"/>
+                    	<field name="type"/>
+                    </group>
+                    <newline/>
+                    <group expand="0" string="Group By...">
+                        <filter string="Type"
+                        	icon="terp-accessories-archiver"
+                        	domain="[]"
+                        	help="Group by types"
+                        	context="{'group_by':'type'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+		<record id="product_ul_form_view" model="ir.ui.view">
+            <field name="model">product.ul</field>
+            <field name="type">form</field>
+            <field name="priority">1</field>
+            <field name="arch" type="xml">
+                <form string="Packaging">
+                    <field name="name" select="1" />
+                    <field name="type" select="1" />
+                </form>
+            </field>
+        </record>
+        <record id="product_ul_tree" model="ir.ui.view">
+            <field name="model">product.ul</field>
+            <field name="type">tree</field>
+            <field name="priority">1</field>
+            <field name="arch" type="xml">
+                <tree string="Packagings">
+                    <field name="name" select="1"/>
+                    <field name="type" select="1"/>
+                </tree>
+            </field>
+        </record>
+        <record id="product_ul_form_action" model="ir.actions.act_window">
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">product.ul</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help">Create and manage your packaging dimensions and types you want to be maintained in your system.</field>
+        </record>
+       
+		<!-- Fin del Objeto Empaquetado -->
+		
+		<!-- Tool menu -->
+		<menuitem icon="terp-stock" id="stock.menu_stock_root" name="Warehouse" sequence="15"  groups="stock.group_stock_manager"/>
+		
+		<menuitem id="stock.menu_stock_warehouse_mgmt" name="Stock Operations" parent="stock.menu_stock_root" sequence="1"/>
+		<menuitem name="Move Types" action="df_action_stock_move_type_form" id="df_stock_move_type_item_menu" sequence="5" parent="stock.menu_warehouse_config"/>		
+			
+		<menuitem action="action_location_form" id="stock.menu_action_location_form" parent="stock.menu_warehouse_config" name="Stock Locations"/>
+		<menuitem action="product_normal_action" id="stock.menu_stock_products_menu" parent="stock.menu_stock_product" sequence="1" name="Products"/>
+        
+		<menuitem action="action_production_lot_form" id="stock.menu_action_production_lot_form"
+            parent="stock.menu_traceability" groups="base.group_extended"
+            sequence="1" name="Production Lots"/>
+		
+		<menuitem action="action_tracking_form" id="stock.menu_action_tracking_form"
+            groups="base.group_extended"
+            sequence="6"
+            parent="stock.menu_traceability" name="Packs"/>
+        
+        <menuitem action="action_stock_journal_form"
+            id="stock.menu_action_stock_journal_form"
+            groups="base.group_extended"
+            parent="stock.menu_warehouse_config" name="Stock Journals"/>
+         
+         <menuitem action="product_ul_form_action"
+         	groups="base.group_extended"
+         	id="stock.menu_product_packaging_stock_action"
+         	parent="stock.menu_product_in_config_stock" sequence="3"
+         	name="Packagings"/>
+		
+		
+		<menuitem id="menu_stock_accounting_processing" parent="stock.menu_stock_root" sequence="4" name="Accounting Processing"/>
+		  
+       
+	</data>
+</openerp>

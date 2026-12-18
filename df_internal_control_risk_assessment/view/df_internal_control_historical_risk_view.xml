@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <!-- Historical Risk View -->
+            <record model="ir.ui.view" id="df_internal_control_historical_risk_tree_view">
+                <field name="name">df.internal.control.historical.risk.tree</field>
+                <field name="model">df.internal.control.risk</field>
+                <field name="type">tree</field>
+                <field name="priority" eval="15"/>
+                <field name="arch" type="xml">                   
+                    <tree string="Historical Risks" 
+                    options='{"deletable": false, "addable": null, "selectable": true, "editable": false, "isClarkGable": false}'>
+                        <field name="name"/>
+                        <field name="type_risk_id"/>
+                        <field name="organizational_unit_id"/>
+                        <field name="indiscipline"/>  
+                        <field name="historical" invisible="1"/>    
+                    </tree>                    
+                </field>
+            </record>
+            
+        <!-- Historical Risk Actions -->                    
+            <record model="ir.actions.act_window" id="df_action_internal_control_historical_risk_form">
+                <field name="res_model">df.internal.control.risk</field>           
+                <field name="view_type">form</field>               
+                <field name="view_mode">tree</field> 
+                <field name="view_id" ref="df_internal_control_historical_risk_tree_view"/>               
+                <field name="search_view_id" ref="df_internal_control_risk_search_view"/>
+                <field name="domain">[('historical', '=', True)]</field>                              
+            </record>
+            
+        <!-- Historical Risk Menus -->
+        <menuitem id="df_internal_control_risk_assessment_historical_risk_item_menu" 
+                  name="Historical Risk" 
+                  parent="df_internal_control_base.df_internal_control_analysis_group_menu" 
+                  action="df_action_internal_control_historical_risk_form"
+                  groups="df_internal_control_base.group_internal_control_manager,df_internal_control_base.group_internal_control_user"
+                  sequence="10"/>
+    </data>
+</openerp>
+ 

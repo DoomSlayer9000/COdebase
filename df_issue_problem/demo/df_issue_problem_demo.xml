@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<openerp>
+    <data noupdate="1">
+    
+        <record id="error_1" model="df.issue.error">
+            <field name="name">Error en reporte</field>
+            <field name="solutions">Cambiar la fecha</field>
+        </record>
+    
+       <record id="problem_1" model="df.issue.problem">
+            <field name="name">problema en reporte</field>
+            <field name="type">improvement</field>
+            <field name="description">El reporte de vacaciones no sale el día 29 de febrero en año biciesto</field>
+            <field name="solution">Cambiar la fecha en la PC</field>
+            <field name="creation_date" eval="time.strftime('%Y-%m-07 08:05:06')"/>
+            <field name="errors_ids" model="df.issue.error" search="[('name','=', 'Poner algo aqui')]"/>
+            <field name="state">active</field>
+        </record>
+        
+       <record id="error_evaluation_1" model="df.issue.error.evaluate">
+            <field name="error_id" ref="error_1"/>
+            <field name="evaluation">Evaluación del error</field>
+            <field name="cost">1</field>
+            <field name="impact">medium</field>
+        </record>
+        
+        <record id="error_solution_1" model="df.issue.error.optimal.solution">
+            <field name="error_id" ref="error_1"/>
+            <field name="optimal_solution">Cambio en la función del reporte</field>
+        </record>
+        
+        <record id="error_implementation_1" model="df.issue.error.post.implementation.revision">
+            <field name="error_id" ref="error_1"/>
+            <field name="post_implementation_revision">La implementación fue efectuada correctamente</field>
+        </record>
+
+       </data>
+</openerp>

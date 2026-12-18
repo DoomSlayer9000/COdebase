@@ -1,0 +1,960 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_distribution
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2014-06-04 18:11+0000\n"
+"PO-Revision-Date: 2014-06-04 18:11+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: df_distribution
+#: field:df.distribution.line,indicator_id:0
+#: model:ir.model,name:df_distribution.model_df_indicator
+msgid "Indicator"
+msgstr "Indicador"
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:1384
+#, python-format
+msgid "You cannot delete ordered or paid distribution detail lines."
+msgstr "No puede eliminar una línea de detalle de distribución en estado ordenada o liquidada."
+
+#. module: df_distribution
+#: field:df.update.payment.order.line,provenance:0
+msgid "Provenance"
+msgstr "Procedencia"
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:588
+#: code:addons\df_distribution\df_distribution.py:1248
+#: constraint:df.distribution:0
+#: sql_constraint:df.distribution.line:0
+#, python-format
+msgid "The relation of the fields date, client/supplier, indicator and analytic account most be unique."
+msgstr "La combinación de los campos fecha, cliente/proveedor, indicador y cuenta analítica debe ser única."
+
+#. module: df_distribution
+#: view:df.distribution:0
+msgid "Solicitude"
+msgstr "Solicitudes"
+
+#. module: df_distribution
+#: field:df.distribution,cv_amount:0
+msgid "distribution amount"
+msgstr "Importe de distribución"
+
+#. module: df_distribution
+#: view:df.distribution:0
+msgid "Group by"
+msgstr "Agrupar por"
+
+#. module: df_distribution
+#: help:df.distribution,distribution:0
+msgid "Specifies if you are doing a distribution operation"
+msgstr "Especifica si está realizando una operación de distribución"
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:853
+#: code:addons\df_distribution\df_distribution.py:856
+#, python-format
+msgid "There are not a period defined."
+msgstr "No hay un periodo definido."
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:682
+#, python-format
+msgid "Supplier"
+msgstr "Proveedor"
+
+#. module: df_distribution
+#: constraint:account.move:0
+msgid "Can not create the accounting entry!\n"
+" Please check it before approve!"
+msgstr "Can not create the accounting entry!\n"
+" Please check it before approve!"
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:787
+#, python-format
+msgid "Please, you must define a variouspayable account for the partner."
+msgstr "Por favor, debe definir una cuenta por pagar diversa."
+
+#. module: df_distribution
+#: constraint:df.indicator:0
+msgid "The code must be numeric"
+msgstr "El código debe ser numérico."
+
+#. module: df_distribution
+#: constraint:df.finance.document:0
+msgid "Error! The code must be unique."
+msgstr "Error: El código debe ser único."
+
+#. module: df_distribution
+#: field:df.distribution,company_id:0
+#: field:df.distribution.line,company_id:0
+msgid "Company"
+msgstr "Compañía"
+
+#. module: df_distribution
+#: constraint:df.finance.document:0
+msgid "Error: All payment order´s suppliers                     must be equals than financial document´s partner."
+msgstr "Error: Los proveedores de las órdenes y de los documentos financieros deben coincidir."
+
+#. module: df_distribution
+#: constraint:df.finance.document:0
+msgid "Error: Have to exist at least one valid                     payment order detail line in the document."
+msgstr "Error: Debe existir al menos una línea de detalle de orden válida en el documento financiero."
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:734
+#, python-format
+msgid "No distribution detail line for order."
+msgstr "No hay una línea de detalle de distribución para la orden."
+
+#. module: df_distribution
+#: constraint:df.finance.document:0
+msgid "Error! The bank accounts of the document and the cross_references have to be of different currencies."
+msgstr "¡Error! La cuenta bancaria de la compañía del documento y las de los documentos de referencias cruzadas deben tener diferentes monedas."
+
+#. module: df_distribution
+#: constraint:df.payment.order:0
+#: constraint:df.payment.request:0
+msgid "Error: The provider is not correct. Verify that the selected vendor is provider type if the selected provenance is Purchase, otherwise the provider must be of type employee."
+msgstr "Error: El proveedor seleccionado no es correcto. Verifique dependiendo de la naturaleza de la orden si debe seleccionar un cliente, un proveedor o un empleado."
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:1658
+#, python-format
+msgid "Update payment order detail line"
+msgstr "Actualizar línea de detalle"
+
+#. module: df_distribution
+#: constraint:res.partner:0
+msgid "Error ! You cannot create recursive partner."
+msgstr "¡Error! No puede crear un elemento que tenga como padre al propio elemento."
+
+#. module: df_distribution
+#: constraint:res.partner:0
+msgid "Error ! The credit limit is invalid. The top is 1000000000."
+msgstr "¡Error! El límite para el crédito es inválido. El tope es de 1000000000."
+
+#. module: df_distribution
+#: model:ir.model,name:df_distribution.model_df_distribution_order_delegation
+msgid "df.distribution.order.delegation"
+msgstr "df.distribution.order.delegation"
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:585
+#: constraint:df.distribution:0
+#, python-format
+msgid "The distribution should have detail lines."
+msgstr "La distribución debería tener líneas de detalle."
+
+#. module: df_distribution
+#: constraint:df.payment.order.line:0
+msgid "The indicator must be unique by order, analytic account and reference!"
+msgstr "El indicador debe ser único por orden, cuenta analítica y referencia."
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:860
+#, python-format
+msgid "and date "
+msgstr "y fecha "
+
+#. module: df_distribution
+#: constraint:df.finance.document:0
+msgid "Error! The cross-reference document must have the same partner that the base document"
+msgstr "¡Error! El cliente/proveedor del documento referenciado debe ser el mismo que el del documento que lo referencia."
+
+#. module: df_distribution
+#: constraint:df.update.payment.order.line:0
+msgid "Error: The amount of the detail line must be less or equal to the solicited amount value and bigger than zero."
+msgstr "Error: El importe de la línea de detalle debe ser menor o igual que el importe solicitado y mayor que cero."
+
+#. module: df_distribution
+#: model:ir.model,name:df_distribution.model_df_distribution
+msgid "Module distribution"
+msgstr "Módulo distribución"
+
+#. module: df_distribution
+#: field:df.distribution.line,amount:0
+msgid "Amount"
+msgstr "Importe"
+
+#. module: df_distribution
+#: model:ir.model,name:df_distribution.model_df_distribution_request_delegation
+msgid "df.distribution.request.delegation"
+msgstr "df.distribution.request.delegation"
+
+#. module: df_distribution
+#: field:df.finance.document,amount_to_cv:0
+msgid "Amount to distribute"
+msgstr "Importe a distribuir"
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:615
+#: code:addons\df_distribution\df_distribution.py:632
+#, python-format
+msgid "The distributions amount is bigger than the amount of the document."
+msgstr "El importe de distribución es mayor que el importe del documento."
+
+#. module: df_distribution
+#: field:df.distribution.line,reference:0
+msgid "Reference"
+msgstr "Referencia"
+
+#. module: df_distribution
+#: constraint:df.payment.request:0
+msgid "Error: -The company bank account has to be in the currency below to the payment request type. \n"
+"-The company bank account cant be closed."
+msgstr "Error: -La cuenta bancaria de la compañía tiene que estar en la moneda del tipo de solicitud seleccionada. \n"
+"-La cuenta bancaria de la compañía no puede estar cerrada."
+
+#. module: df_distribution
+#: constraint:res.partner:0
+msgid "There is already a record with the same name."
+msgstr "Ya existe un registro con el mismo nombre."
+
+#. module: df_distribution
+#: view:df.distribution:0
+#: field:df.distribution,company_bank_account_id:0
+msgid "Company bank account"
+msgstr "Cuenta bancaria compañía"
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:1813
+#: code:addons\df_distribution\df_distribution.py:2093
+#: code:addons\df_distribution\df_distribution.py:2253
+#, python-format
+msgid "Warning"
+msgstr "Aviso"
+
+#. module: df_distribution
+#: field:df.distribution.order.delegation,distribution_line_order_id:0
+#: field:df.distribution.request.delegation,distribution_line_request_id:0
+msgid "Distribution Line"
+msgstr "Línea de Distribución"
+
+#. module: df_distribution
+#: constraint:df.finance.document:0
+msgid "Error! The receipt date cannot be before the emission date and delivery date and after due date."
+msgstr "¡Error! La fecha de recepción no debe ser menor que la fecha de emisión y la fecha de entrega, ni mayor que la fecha de vencimiento."
+
+#. module: df_distribution
+#: field:df.distribution.line,partner_id:0
+#: model:ir.model,name:df_distribution.model_res_partner
+msgid "Partner"
+msgstr "Cliente/Proveedor"
+
+#. module: df_distribution
+#: constraint:account.analytic.account:0
+msgid "Error! You can not create recursive analytic accounts."
+msgstr "¡Error! No puede crear cuentas analíticas recursivas."
+
+#. module: df_distribution
+#: view:df.distribution:0
+msgid "Filter by"
+msgstr "Filtrar por"
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:1424
+#, python-format
+msgid "The date of the this line cannot be before to the distribution date"
+msgstr "La fecha de esta línea no puede ser anterior a la fecha de la distribución."
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:1661
+#, python-format
+msgid "Update recovery order detail line"
+msgstr "Actualizar línea de detalle de orden de cobro"
+
+#. module: df_distribution
+#: constraint:df.finance.document:0
+msgid "Error! The sum of the amount of detail lines can not be greater than the amount of the financial document."
+msgstr "¡Error! La suma del importe de las líneas de detalle no debe ser mayor al importe del documento financiero."
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:1654
+#, python-format
+msgid "Update detail line"
+msgstr "Actualizar línea de detalle"
+
+#. module: df_distribution
+#: field:df.distribution,distributioned_amount:0
+msgid "Amount in distribution"
+msgstr "Importe en distribución"
+
+#. module: df_distribution
+#: help:df.distribution,date:0
+msgid "Date of the distribution"
+msgstr "Fecha de la distribución"
+
+#. module: df_distribution
+#: field:df.distribution.line,analytic_id:0
+msgid "Analytic account"
+msgstr "Cuenta analítica"
+
+#. module: df_distribution
+#: model:ir.model,name:df_distribution.model_df_payment_order
+msgid "df.payment.order"
+msgstr "Orden de Pago"
+
+#. module: df_distribution
+#: field:df.distribution,state:0
+#: field:df.distribution.line,state:0
+msgid "State"
+msgstr "Estado"
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:535
+#: view:df.distribution:0
+#: selection:df.distribution,state:0
+#, python-format
+msgid "Valid"
+msgstr "En Proceso"
+
+#. module: df_distribution
+#: constraint:df.payment.order.line:0
+msgid "Error: The detail line amount has to be bigger than cero and less than solicited amount."
+msgstr "Error: El importe de la línea de detalle tiene que ser mayor que cero y menor que el importe solicitado."
+
+#. module: df_distribution
+#: model:ir.model,name:df_distribution.model_df_distribution_line
+msgid "df.distribution.line"
+msgstr "df.distribution.line"
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:1521
+#, python-format
+msgid "You can not delete a payment request with provenance from distribution."
+msgstr "No puede eliminar una solicitud de pago proveniente del módulo de distribución."
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:1814
+#, python-format
+msgid "You can not delete this partner because it is associated with a distributions instrument."
+msgstr "No puede eliminar este cliente/proveedor porque está asociado con un instrumento de distribución."
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:857
+#, python-format
+msgid "Distribution document type"
+msgstr "Tipo de documento de distribución"
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:1458
+#, python-format
+msgid "You can not delete a payment order with provenance from distribution."
+msgstr "No puede eliminar una orden de pago proveniente del módulo de distribución."
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:1959
+#: selection:df.finance.document,cv_state:0
+#, python-format
+msgid "Available"
+msgstr "Disponible"
+
+#. module: df_distribution
+#: model:ir.model,name:df_distribution.model_account_analytic_account
+msgid "Analytic Account"
+msgstr "Cuenta analítica"
+
+#. module: df_distribution
+#: view:df.distribution:0
+msgid "Document"
+msgstr "Documento"
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:760
+#: code:addons\df_distribution\df_distribution.py:773
+#: code:addons\df_distribution\df_distribution.py:786
+#: code:addons\df_distribution\df_distribution.py:839
+#: code:addons\df_distribution\df_distribution.py:852
+#: code:addons\df_distribution\df_distribution.py:855
+#: code:addons\df_distribution\df_distribution.py:1279
+#, python-format
+msgid "Error !"
+msgstr "¡Error!"
+
+#. module: df_distribution
+#: constraint:df.payment.order:0
+#: constraint:df.payment.request:0
+msgid "Error: The reception date can't less than the emission date."
+msgstr "Error: La fecha de recepción no puede ser anterior a la fecha de emisión."
+
+#. module: df_distribution
+#: constraint:df.indicator:0
+msgid "The indicator should be income or outcome"
+msgstr "El indicador debe ser de ingreso o egreso."
+
+#. module: df_distribution
+#: help:df.distribution,amount_to_be_cv:0
+msgid "Amount remaining to apply distribution"
+msgstr "Importe por distribuir"
+
+#. module: df_distribution
+#: constraint:df.payment.request:0
+msgid "Error: The reference payment request has to be in different currency that the current payment request."
+msgstr "Error: La solicitud de pago de referencia tiene que estar en una moneda diferente a la moneda de la presente solicitud de pago."
+
+#. module: df_distribution
+#: constraint:df.finance.document:0
+msgid "Error! Must be at least one detail line item in the financial document."
+msgstr "¡Error! Debe haber al menos una línea de detalle en el documento financiero."
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:774
+#, python-format
+msgid "Please, you must define a variousreceivable account for the partner."
+msgstr "Por favor, debe definir una cuenta por cobrar diversa para el cliente/proveedor."
+
+#. module: df_distribution
+#: view:df.distribution:0
+msgid "Search: distribution/Distribution"
+msgstr "Search: Distribuciones"
+
+#. module: df_distribution
+#: field:df.distribution,finance_document_id:0
+msgid "Finance document"
+msgstr "Documento financiero"
+
+#. module: df_distribution
+#: field:df.distribution,request_ids:0
+msgid "Request"
+msgstr "Solicitud"
+
+#. module: df_distribution
+#: field:df.distribution,signature:0
+#: field:df.distribution.line,signature:0
+#: field:df.distribution.order.delegation,signature:0
+#: field:df.distribution.request.delegation,signature:0
+#: field:df.update.payment.order.line,signature:0
+msgid "Row security signature"
+msgstr "Row security signature"
+
+#. module: df_distribution
+#: constraint:df.finance.document:0
+msgid "Error: All payment order´s supplier bank accounts                     must be equals than financial document´s partner                          bank accounts."
+msgstr "Error: Todas las cuentas bancarias de proveedores de las órdenes deben ser iguales a las cuentas bancarias asociadas de documentos financieros."
+
+#. module: df_distribution
+#: field:account.move,conuntervalue_line_id:0
+msgid "Distribution line"
+msgstr "Línea de distribución"
+
+#. module: df_distribution
+#: field:df.finance.document,cv_state:0
+msgid "Distribution state."
+msgstr "Estado distribución de importe"
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:1444
+#: code:addons\df_distribution\df_distribution.py:1506
+#: code:addons\df_distribution\df_distribution.py:1992
+#: view:df.distribution:0
+#: field:df.distribution,distribution:0
+#: field:df.distribution,has_cv:0
+#: field:df.distribution.line,counter_value_id:0
+#: field:df.distribution.order.delegation,distribution_order:0
+#: field:df.distribution.request.delegation,distribution_request:0
+#: field:df.finance.document,is_distribution:0
+#: selection:df.finance.document,is_distribution:0
+#: field:df.indicator,distribution:0
+#: model:ir.ui.menu,name:df_distribution.df_distribution_group_menu_costumer
+#: model:ir.ui.menu,name:df_distribution.df_distribution_group_menu_supplier
+#, python-format
+msgid "Distribution"
+msgstr "Distribución"
+
+#. module: df_distribution
+#: field:df.payment.order.line,concept_id:0
+#: field:df.update.payment.order.line,concept_id:0
+msgid "Operation"
+msgstr "Operación"
+
+#. module: df_distribution
+#: constraint:df.payment.order:0
+#: constraint:df.payment.request:0
+msgid "Error: The partner bank account selected don´t below to the partner selected."
+msgstr "Error: La cuenta bancaria del cliente/proveedor seleccionada no está dentro de las cuentas bancarias del cliente/proveedor seleccionado."
+
+#. module: df_distribution
+#: help:df.payment.order.line,concept_id:0
+#: help:df.update.payment.order.line,concept_id:0
+msgid "It is used for accounting for this document"
+msgstr "Es usada para contabilizar este documento"
+
+#. module: df_distribution
+#: model:ir.model,name:df_distribution.model_df_finance_document
+msgid "Base Document"
+msgstr "Documento base"
+
+#. module: df_distribution
+#: model:ir.model,name:df_distribution.model_df_update_payment_order_line
+msgid "df.update.payment.order.line"
+msgstr "Actualizar importe de la línea de detalle."
+
+#. module: df_distribution
+#: view:df.distribution:0
+msgid "Distributions"
+msgstr "Distribuciones"
+
+#. module: df_distribution
+#: constraint:df.payment.order:0
+msgid "Error: -The company bank account has to be in the currency below to the payment order type. \n"
+"-The company bank account cant be closed."
+msgstr "Error: -La cuenta bancaria de la compañía tiene que estar en la moneda del tipo de orden de pago. \n"
+"-La cuenta bancaria no puede estar cerrada."
+
+#. module: df_distribution
+#: field:df.distribution,currency:0
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:809
+#: code:addons\df_distribution\df_distribution.py:823
+#, python-format
+msgid "Contervalue account move line "
+msgstr " Línea de movimiento de distribución"
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:538
+#: code:addons\df_distribution\df_distribution.py:1202
+#: selection:df.distribution,state:0
+#: selection:df.distribution.line,state:0
+#, python-format
+msgid "Completed"
+msgstr "Liquidada"
+
+#. module: df_distribution
+#: view:df.distribution:0
+msgid "Related orders"
+msgstr "Órdenes"
+
+#. module: df_distribution
+#: field:df.distribution,amount_to_be_cv:0
+msgid "Amount remaining "
+msgstr "Importe faltante"
+
+#. module: df_distribution
+#: constraint:account.move:0
+msgid "You can not create more than one move per period on centralized journal"
+msgstr "No puede crear más de un movimiento por período en un diario centralizado."
+
+#. module: df_distribution
+#: view:df.distribution:0
+msgid "Detail lines"
+msgstr "Líneas de detalle"
+
+#. module: df_distribution
+#: view:df.payment.order.line:0
+msgid "Modify"
+msgstr "Modificar"
+
+#. module: df_distribution
+#: view:df.distribution:0
+msgid "Draft"
+msgstr "Abierta"
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:537
+#: view:df.distribution:0
+#: selection:df.distribution,state:0
+#, python-format
+msgid "Closed"
+msgstr "Cerrada"
+
+#. module: df_distribution
+#: field:df.distribution.line,partner_bank_account_id:0
+msgid "Partner bank account"
+msgstr "Cuenta bancaria"
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:1203
+#: code:addons\df_distribution\df_distribution.py:1204
+#: selection:df.distribution.line,state:0
+#, python-format
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:265
+#, python-format
+msgid "The distribution date can not be before of the document processed date"
+msgstr "The distribution date can not be before of the document processed date"
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:1252
+#: constraint:df.distribution.line:0
+#, python-format
+msgid "The amount of detail lines must be greater than zero."
+msgstr "El importe de las líneas de detalle debe ser mayor que cero."
+
+#. module: df_distribution
+#: field:df.distribution,nature:0
+msgid "Nature"
+msgstr "Naturaleza"
+
+#. module: df_distribution
+#: field:df.distribution,read_time_stamp:0
+#: field:df.distribution.line,read_time_stamp:0
+#: field:df.distribution.order.delegation,inherit_order_id:0
+#: field:df.distribution.order.delegation,read_time_stamp:0
+#: field:df.distribution.request.delegation,inherit_request_id:0
+#: field:df.distribution.request.delegation,read_time_stamp:0
+#: field:df.update.payment.order.line,read_time_stamp:0
+msgid "unknown"
+msgstr "Desconocido"
+
+#. module: df_distribution
+#: constraint:df.payment.request:0
+msgid "Error: Have to exist at least one valid detail line in the payment request."
+msgstr "Error: Debe existir como mínimo una línea de detalle para la solicitud."
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:840
+#, python-format
+msgid "Please, you must define a journal in the company bank account of the financial document"
+msgstr "Por favor, debe definir un diario en la cuenta bancaria de la compañía para el documento financiero."
+
+#. module: df_distribution
+#: field:df.distribution,date:0
+msgid "Date"
+msgstr "Fecha"
+
+#. module: df_distribution
+#: view:df.distribution.line:0
+msgid "Data"
+msgstr "Datos"
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:653
+#, python-format
+msgid "You can not delete the distribution because there is at least a order or a request associated with this distribution."
+msgstr "No puede eliminar la distribución porque hay al menos una orden o una solicitud asociada a la distribución."
+
+#. module: df_distribution
+#: constraint:df.finance.document:0
+msgid "Error! The due date cannot be before the emission date."
+msgstr "¡Error! La fecha de vencimiento no debe ser anterior a la fecha de emisión."
+
+#. module: df_distribution
+#: constraint:df.finance.document:0
+msgid "Error: All reception date´s payment order´s lines                     must be bigger than emmission date´s financial document."
+msgstr "Error: Las fechas de recepción de las órdenes deben ser anteriores a las fechas de emisión del documento financiero."
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:1280
+#, python-format
+msgid "Please, you must define a request type that correspond with the nature and currency of the document's company bank account."
+msgstr "Por favor, debe definir un tipo de solicitud que se corresponda con la naturaleza y la moneda de la cuenta de la compañía perteneciente al documento financiero al que se le aplica la distribución."
+
+#. module: df_distribution
+#: field:df.distribution.line,line_date:0
+msgid "Date to order"
+msgstr "Fecha de la orden"
+
+#. module: df_distribution
+#: constraint:df.payment.order:0
+msgid "Error: Have to exist at least one valid detail line in the payment order."
+msgstr "Error: Tiene que existir al menos una lí­nea de detalle válida en la orden."
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:858
+#, python-format
+msgid "with nature"
+msgstr "con naturaleza"
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:683
+#, python-format
+msgid "Client"
+msgstr "Cliente/Proveedor"
+
+#. module: df_distribution
+#: field:df.distribution.line,order_id:0
+msgid "Associated order line"
+msgstr "Línea de orden asociada"
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:264
+#: code:addons\df_distribution\df_distribution.py:278
+#: code:addons\df_distribution\df_distribution.py:614
+#: code:addons\df_distribution\df_distribution.py:631
+#: code:addons\df_distribution\df_distribution.py:648
+#: code:addons\df_distribution\df_distribution.py:652
+#: code:addons\df_distribution\df_distribution.py:733
+#: code:addons\df_distribution\df_distribution.py:1383
+#: code:addons\df_distribution\df_distribution.py:1423
+#: code:addons\df_distribution\df_distribution.py:1457
+#: code:addons\df_distribution\df_distribution.py:1520
+#, python-format
+msgid "Error"
+msgstr "Error"
+
+#. module: df_distribution
+#: field:df.distribution.line,move_ids:0
+msgid "Account Move"
+msgstr "Movimiento"
+
+#. module: df_distribution
+#: sql_constraint:df.indicator:0
+msgid "The code must be unique"
+msgstr "El código debe ser único."
+
+#. module: df_distribution
+#: help:df.distribution,company_bank_account_id:0
+msgid "Bank account of the document to which will be applied the distribution"
+msgstr "La cuenta bancaria del documento al cual se le aplicará la distribución"
+
+#. module: df_distribution
+#: constraint:df.finance.document:0
+msgid "Error! The bank accounts of the document and their children have to be in the same currency."
+msgstr "¡Error! Las cuentas bancarias de un documento y las subcuentas de estas deben tener la misma moneda."
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:1201
+#: selection:df.distribution.line,state:0
+#, python-format
+msgid "Ordered"
+msgstr "Ordenada"
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:582
+#: constraint:df.distribution:0
+#, python-format
+msgid "This document has an open distribution."
+msgstr "Este documento tiene una distribución abierta."
+
+#. module: df_distribution
+#: constraint:df.finance.document:0
+msgid "Error: All payment order´s company bank accounts                     must be equals than financial document´s company                          bank account."
+msgstr "Error: Las cuentas bancarias de la compañía y las cuentas bancarias de los documentos financieros deben coincidir."
+
+#. module: df_distribution
+#: view:df.distribution:0
+msgid "By Creators"
+msgstr "Por creador"
+
+#. module: df_distribution
+#: view:df.distribution:0
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:861
+#, python-format
+msgid "distribution"
+msgstr "distribución"
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:533
+#: code:addons\df_distribution\df_distribution.py:1957
+#: selection:df.distribution,state:0
+#: selection:df.finance.document,cv_state:0
+#, python-format
+msgid "Open"
+msgstr "Abierta"
+
+#. module: df_distribution
+#: constraint:df.finance.document:0
+msgid "Error! The cross-reference document exists"
+msgstr "¡Error! La referencia cruzada del documento ya ha sido asignada."
+
+#. module: df_distribution
+#: field:df.finance.document,percent:0
+msgid "Percent"
+msgstr "Porcentaje"
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:2254
+#, python-format
+msgid "You can not delete this analytic account because is associated with a distribution instrument."
+msgstr "No puede eliminar esta cuenta analítica porque está asociada con un instrumento de distribución."
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:1961
+#: selection:df.finance.document,cv_state:0
+#, python-format
+msgid "Closed document"
+msgstr "Documento cerrado"
+
+#. module: df_distribution
+#: constraint:df.finance.document:0
+msgid "Error! The delevery date cannot be before the emission date and after due date."
+msgstr "¡Error! La fecha de entrega no debe ser anterior a la fecha de emisión, ni posterior a la fecha de vencimiento."
+
+#. module: df_distribution
+#: help:df.distribution.line,partner_bank_account_id:0
+msgid "Bank account associated with the partner."
+msgstr "Cuenta bancaria asociada al proveedor."
+
+#. module: df_distribution
+#: sql_constraint:res.partner:0
+msgid "The short description must be unique!."
+msgstr "La denominación debe ser única."
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:859
+#, python-format
+msgid "in the state"
+msgstr "en este estado"
+
+#. module: df_distribution
+#: field:df.distribution,amount_doc:0
+msgid "Document amount"
+msgstr "Importe del documento"
+
+#. module: df_distribution
+#: field:df.distribution.line,request_id:0
+msgid "Associated solicitude line"
+msgstr "Línea de solicitud asociada"
+
+#. module: df_distribution
+#: constraint:df.finance.document:0
+msgid "Error! A document cannot be referenced to the same"
+msgstr "¡Error! Un documento no se debe referenciar a sí mismo."
+
+#. module: df_distribution
+#: constraint:df.finance.document:0
+msgid "Error! The emission date cannot be after today and before the open date of company bank account."
+msgstr "¡Error! La fecha de emisión no debe ser posterior a la fecha actual, ni anterior a la fecha de apertura de la cuenta bancaria de su compañía."
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:2094
+#, python-format
+msgid "You can not delete this indicator because it is associated with a distribution instrument"
+msgstr "No puede eliminar este indicador porque está asociado con un instrumento de distribución"
+
+#. module: df_distribution
+#: view:df.finance.document:0
+msgid "Close document"
+msgstr "Documento cerrado"
+
+#. module: df_distribution
+#: view:df.distribution:0
+msgid "Invoice all"
+msgstr "Ordenar todo"
+
+#. module: df_distribution
+#: help:df.distribution,distributioned_amount:0
+msgid "Total amount of the distribution applied to the selected document"
+msgstr "Importe total de la distribución aplicado al documento seleccionado."
+
+#. module: df_distribution
+#: help:df.distribution.line,reference:0
+msgid "Character string that references the detail line of the bill."
+msgstr "Cadena de caracteres que hace referencia a la línea de detalle de la factura."
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:649
+#, python-format
+msgid "You can not delete the distribution in this state."
+msgstr "No puede eliminar una distribución en este estado."
+
+#. module: df_distribution
+#: help:df.distribution.line,analytic_id:0
+msgid "Relation with the  analytic account"
+msgstr "Relacionado con la cuenta analítica"
+
+#. module: df_distribution
+#: help:df.distribution.request.delegation,distribution_line_request_id:0
+msgid "Distribution associated  with the request order."
+msgstr "Distribución asociada con la orden de cobro."
+
+#. module: df_distribution
+#: model:ir.model,name:df_distribution.model_df_payment_order_line
+msgid "df.payment.order.line"
+msgstr "Línea de detalle de la orden"
+
+#. module: df_distribution
+#: constraint:df.payment.order:0
+msgid "Error: The reference payment order has to be in different currency that the current payment order"
+msgstr "Error: La orden de referencia tiene que estar en una moneda distinta a la de la orden."
+
+#. module: df_distribution
+#: model:ir.model,name:df_distribution.model_df_payment_request
+msgid "df.payment.request"
+msgstr "df.payment.request"
+
+#. module: df_distribution
+#: field:df.distribution,distribution_line_ids:0
+msgid "Lines"
+msgstr "Líneas"
+
+#. module: df_distribution
+#: help:df.distribution,company_id:0
+msgid "My company"
+msgstr "Mi compañía"
+
+#. module: df_distribution
+#: view:df.distribution:0
+#: field:df.distribution,order_ids:0
+#: view:df.distribution.line:0
+msgid "Order"
+msgstr "Generar orden/solicitud"
+
+#. module: df_distribution
+#: model:ir.model,name:df_distribution.model_account_move
+msgid "Account Entry"
+msgstr "Asientos contables"
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:761
+#, python-format
+msgid "Please, you must define a concept for the order detail line."
+msgstr "Por favor, debe definir una operación para la línea de detalle de la orden."
+
+#. module: df_distribution
+#: constraint:df.finance.document:0
+msgid "Error! The person who receives the document must be different from the person who deliver."
+msgstr "¡Error! La persona que recibe el documento tiene que ser diferente a la persona que lo entrega."
+
+#. module: df_distribution
+#: help:df.distribution,finance_document_id:0
+msgid "Finance document to which the distribution is apply"
+msgstr "Documento financiero al cual se le aplica la distribución"
+
+#. module: df_distribution
+#: view:df.finance.document:0
+msgid "Do you really want close this document?"
+msgstr "¿Realmente quiere cerrar este documento?"
+
+#. module: df_distribution
+#: code:addons\df_distribution\df_distribution.py:279
+#: code:addons\df_distribution\df_distribution.py:578
+#: constraint:df.distribution:0
+#, python-format
+msgid "There are lines with date before to the distribution date."
+msgstr "Hay lineas de detalle con fecha anterior a la fecha de la distribución."
+
+#. module: df_distribution
+#: constraint:df.indicator:0
+msgid "Recursive relation"
+msgstr "Relación recursiva"
+
+#. module: df_distribution
+#: view:df.distribution:0
+#: view:df.distribution.line:0
+msgid "Total"
+msgstr "Total"
+
+#. module: df_distribution
+#: field:df.distribution.line,order_ids:0
+msgid "Orders"
+msgstr "Órdenes"
+
+#. module: df_distribution
+#: help:df.distribution.order.delegation,distribution_line_order_id:0
+msgid "Distribution associated  with the payment order."
+msgstr "Distribución asociada con la orden de pago."
+

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+	<openerp>
+	<data>
+
+		<record id="df_payment_order_type_form_view" model="ir.ui.view">
+			<field name="name">df.payment.order.type.form</field>
+			<field name="model">df.payment.order.type</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Order type" >
+					<separator orientation="horizontal" string="General information" colspan="6" />
+					<group col="4" colspan="6">
+						<field name='company_id' />
+						<field name='description' />
+						<field name='short_description' />
+						<field name='currency_id' />
+						<field name='nature' readonly="context.get('travel',False)"/>
+					</group>
+				</form>
+			</field>
+		</record>
+		
+		<record id="df_payment_order_type_tree_view" model="ir.ui.view">
+			<field name="name">df.payment.order.type.tree</field>
+			<field name="model">df.payment.order.type</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Order type">
+						<field name='description' />
+						<field name='short_description' />
+						<field name='currency_id' />
+						<field name='nature' />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_payment_order_type_search_view" model="ir.ui.view">
+			<field name="name">df.payment.order.type.search</field>
+			<field name="model">df.payment.order.type</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Order type">
+					<field name='description' />
+					<field name='short_description' />
+					<field name='currency_id' />
+					<field name='nature' />
+				</search>
+			</field>
+		</record>
+		
+        <record model="ir.actions.act_window" id="df_payment_order_type_tree_view_action">
+                <field name="name">Payment/Recovery order type</field>
+                <field name="type">ir.actions.act_window</field>
+                <field name="res_model">df.payment.order.type</field>
+                <field name="view_type">form</field>
+                <field name="view_mode">tree,form</field>
+                <field name="view_id" ref="df_payment_order_type_tree_view"/>
+        </record>
+        
+        <!-- 	This menu entry is showed in Finance > Request. -->
+        <menuitem id="df_payment_order_conf_menu" 
+					name="Recovery/Payment order"
+					parent="df_base.df_finance_conf_group_menu"
+					sequence="7" 
+					groups="df_payment_order.group_po_admin"/>
+
+		<!-- 	This menu entry is showed in Finance > Configuration > Request > Request type. -->
+		<menuitem id="df_payment_order_type_menu" 
+					name="Order type" 
+					parent="df_payment_order_conf_menu"
+					action="df_payment_order_type_tree_view_action"
+				  	sequence="0" 
+				  	groups="df_payment_order.group_po_admin"/>
+
+	</data>
+</openerp>

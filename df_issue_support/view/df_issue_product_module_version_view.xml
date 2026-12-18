@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+
+		<record id="df_issue_product_module_version_form_view" model="ir.ui.view">
+			<field name="name">df.issue.product.module.version.form</field>
+			<field name="model">df.issue.product.module.version</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Product's Modules and Versions">
+				        <group colspan="2" col="2">
+						<field name="product_id" required="True"/>
+						<!--  <field name="module_ids" string="Module"/>-->
+						</group>
+						<group colspan="2" col="2">
+						<field name="supplier_id"></field>
+						<field name="version_ids" string="Version"/>
+						</group>						                     
+				</form>
+			</field>
+		</record>
+		
+		<record id="df_issue_product_module_form_view" model="ir.ui.view">
+			<field name="name">df.issue.product.module.form</field>
+			<field name="model">df.issue.product.module</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Product Module">				        
+						<field name="name" required="True"/>												                     
+				</form>
+			</field>
+		</record>
+		<record id="df_issue_product_module_tree_view" model="ir.ui.view">
+			<field name="name">df.issue.product.module.tree</field>
+			<field name="model">df.issue.product.module</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Product Modules">				        
+						<field name="name" required="True"/>												                     
+				</tree>
+			</field>
+		</record>
+		<record id="df_issue_product_module_search_view" model="ir.ui.view">
+			<field name="name">df.issue.product.module.search</field>
+			<field name="model">df.issue.product.module</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Product Modules">				        
+						<field name="name" required="True"/>												                     
+				</search>
+			</field>
+		</record>
+		
+		<record id="df_issue_product_version_form_view" model="ir.ui.view">
+			<field name="name">df.issue.product.version.form</field>
+			<field name="model">df.issue.product.version</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Product Version">				        
+						<field name="name" required="True"/>												                     
+				</form>
+			</field>
+		</record>
+		<record id="df_issue_product_version_tree_view" model="ir.ui.view">
+			<field name="name">df.issue.product.version.tree</field>
+			<field name="model">df.issue.product.version</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Product Versions">				        
+						<field name="name" required="True"/>												                     
+				</tree>
+			</field>
+		</record>
+		<record id="df_issue_product_version_search_view" model="ir.ui.view">
+			<field name="name">df.issue.product.version.search</field>
+			<field name="model">df.issue.product.version</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Product Versions">				        
+						<field name="name" required="True"/>												                     
+				</search>
+			</field>
+		</record>
+		
+		<record id="df_issue_product_module_version_form_view" model="ir.ui.view">
+			<field name="name">df.issue.product.module.version.form</field>
+			<field name="model">df.issue.product.module.version</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Product's Modules and Versions">
+				        <group colspan="2" col="2">
+						<field name="product_id" required="True"/>
+						<field name="module_ids" string="Module"/>
+						</group>
+						<group colspan="2" col="2">
+						<field name="supplier_id" required="True"/>
+						<field name="version_ids" string="Version"/>
+						</group>						                     
+				</form>
+			</field>
+		</record>
+
+		
+		<record model="ir.ui.view" id="df_issue_product_module_version_search_view">
+			<field name="name">df.issue.product.module.version.search</field>
+			<field name="model">df.issue.product.module.version</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Product's Modules and Versions">
+				  <!--   <filter icon="STOCK_NETWORK" string="Hardware" 
+                        name="hardware"
+                        domain="[('category','=','hardware')]"
+                        help="Hardware Category" />
+                    <filter icon="STOCK_FLOPPY" string="Software" 
+                        name="software"
+                        domain="[('category','=','software')]"
+                        help="Software Category" /> -->
+                                
+                    
+                    <field name="module_ids" widget="selection" />
+					<field name="version_ids" widget="selection" />
+					
+					
+					<newline/>  
+					<group expand="0" string="Group By...">
+                        <filter string="Module" icon="terp-hr"
+                            domain="[]" help="Group by Module"
+                            context="{'group_by':'module_ids'}" />
+                        <filter string="Version" icon="terp-partner"
+                            domain="[]" help="Group by Version"
+                            context="{'group_by':'version_ids'}" />
+                        
+                    </group>
+				</search>
+			</field>
+		</record>
+		
+		
+		<record id="df_action_product_module_version_tree" model="ir.actions.act_window">
+			<field name="res_model">df.issue.product.module.version</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_issue_product_module_version_search_view" />
+		</record>
+
+		
+		<record id="df_issue_product_module_version_tree_view" model="ir.ui.view">
+			<field name="name">df.issue.product.module.version.tree</field>
+			<field name="model">df.issue.product.module.version</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Product's Modules and Versions">
+				    <field name="product_id"/>
+				    <field name="supplier_id"/>					
+				</tree>
+			</field>
+		</record>
+
+		
+        <!-- CMDB Config Item Menu Item -->
+        <menuitem name="Product's Modules and Versions" action="df_action_product_module_version_tree" id="df_product_module_version_item_menu" parent="df_cmdb_configitem_group_menu" sequence="1"/>
+      
+
+	</data>
+</openerp>

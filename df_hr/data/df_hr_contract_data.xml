@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data noupdate="1">
+    
+    	<!-- Deleting contract types previously draft   -->
+        <delete model="ir.ui.view" search="[('name','=','hr.hr.employee.view.form2')]"/>  
+        <!--  
+        =================================
+        Contract  Types  
+        =================================
+        -->
+        <record id="hr_contract.hr_contract_type_emp" model="hr.contract.type">
+            <field name="name">Indeterminado</field>
+            <field name="code">1</field>            
+        </record>
+        
+        <record id="hr_contract.hr_contract_type_wrkr" model="hr.contract.type">
+            <field name="name">Determinado</field>
+            <field name="code">2</field>            
+        </record>
+        
+        <record id="hr_contract.hr_contract_type_sub" model="hr.contract.type">
+            <field name="name">Determinado o ejecución de un trabajo u obra</field>
+            <field name="code">3</field>           
+        </record>
+        
+        <record id="de_aprendizaje" model="hr.contract.type">
+            <field name="name">De Aprendizaje</field>
+            <field name="code">4</field>           
+        </record>        
+        
+        <record id="a_domicilio" model="hr.contract.type">
+            <field name="name">A Domicilio</field>
+            <field name="code">5</field>           
+        </record>        
+        
+        <!--  
+        =================================
+        Pay Concepts  
+        =================================
+        -->
+        <record id="CIES" model="df.hr.classifier.pay.concept">
+            <field name="code">1</field>
+            <field name="name">COEFICIENTE INTERES ECONOMICO-SOCIAL</field>
+        </record>
+        
+        <record id="HI" model="df.hr.classifier.pay.concept">
+            <field name="code">2</field>
+            <field name="name">HORARIO IRREGULAR</field>
+        </record>
+        
+        <record id="TEC" model="df.hr.classifier.pay.concept">
+            <field name="code">3</field>
+            <field name="name">TECNICO</field>
+        </record>
+        
+        <record id="MAS" model="df.hr.classifier.pay.concept">
+            <field name="code">4</field>
+            <field name="name">MAESTRIA</field>
+        </record>
+         
+        <record id="DOC" model="df.hr.classifier.pay.concept">
+            <field name="code">5</field>
+            <field name="name">DOCTORADO</field>
+        </record>
+        
+        <record id="PER" model="df.hr.classifier.pay.concept">
+            <field name="code">6</field>
+            <field name="name">PERFECCIONAMIENTO EMPRESARIAL</field>
+        </record>
+        
+        <record id="CLA" model="df.hr.classifier.pay.concept">
+            <field name="code">7</field>
+            <field name="name">CONDICIONES LABORALES ANORMALES</field>
+        </record>
+        
+        <record id="UP" model="df.hr.classifier.pay.concept">
+            <field name="code">8</field>
+            <field name="name">UNIDAD PRESUPUESTADA</field>
+        </record>
+        
+        <record id="ANT" model="df.hr.classifier.pay.concept">
+            <field name="code">9</field>
+            <field name="name">ANTIGÜEDAD</field>
+        </record>        
+        
+        <!--  
+        =================================
+        Other  Payments  
+        =================================
+        -->
+        
+        <record id="OP_MAS" model="df.hr.contract.other.payment">
+            <field name="code">1</field>
+            <field name="concept_id" ref="MAS"/>
+            <field name="amount">80.0</field>
+            <field name="include_basic" eval="False"/>
+        </record>
+         
+        <record id="OP_DOC" model="df.hr.contract.other.payment">
+            <field name="code">2</field>
+            <field name="concept_id" ref="DOC"/>
+            <field name="amount">150.0</field>
+            <field name="include_basic" eval="False"/>
+        </record>
+        
+        
+    </data>
+</openerp>

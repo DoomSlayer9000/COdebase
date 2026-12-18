@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<openerp>
+    <data noupdate="1">
+    	<record id="base.main_company" model="res.company">
+            <field name="currency_id" ref="res_currency_CUP"/>
+            <field name="country_id" ref="base.cu"/>
+        </record>
+        
+        <record id="base.res_bank_1" model="res.bank">
+        	<field name='code'>9876543219876</field>
+        	<field name="active" eval="False"/>
+    	</record>
+    	
+    	<record id="base.bank_normal" model="res.partner.bank.type">
+            <field name="active" eval="False"/>
+        </record>
+    </data>
+    
+
+</openerp>

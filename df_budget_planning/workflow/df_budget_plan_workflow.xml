@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<openerp>
+	<data>
+		<record model="workflow" id="df_budget_plan_workflow">
+			<field name="name">df.budget.plan.wkf</field>
+			<field name="osv">df.budget.plan</field>
+			<field name="on_create">True</field>
+		</record>
+
+		<record model="workflow.activity" id="act_model">
+			<field name="wkf_id" ref="df_budget_plan_workflow" />
+			<field name="flow_start">True</field>
+			<field name="name">model</field>
+			<field name="kind">function</field>
+			<field name="action">budget_plan_model()</field>
+		</record>
+
+		<record model="workflow.activity" id="act_draft">
+			<field name="wkf_id" ref="df_budget_plan_workflow" />
+			<field name="name">draft</field>
+			<field name="kind">function</field>
+			<field name="action">budget_plan_draft()</field>
+		</record>
+
+		<record model="workflow.activity" id="act_displayed">
+			<field name="wkf_id" ref="df_budget_plan_workflow" />
+			<field name="name">displayed</field>
+			<field name="kind">function</field>
+			<field name="action">budget_plan_displayed()</field>
+		</record>
+
+		<record model="workflow.activity" id="act_rejected">
+			<field name="wkf_id" ref="df_budget_plan_workflow" />
+			<field name="name">rejected</field>
+			<field name="kind">function</field>
+			<field name="join_mode">XOR</field>
+			<field name="action">budget_plan_rejected()</field>
+		</record>
+
+		<record model="workflow.activity" id="act_approved">
+			<field name="wkf_id" ref="df_budget_plan_workflow" />
+			<field name="name">approved</field>
+			<field name="flow_stop">True</field>
+			<field name="kind">function</field>
+			<field name="action">budget_plan_approved()</field>
+		</record>
+		
+
+		<record model="workflow.transition" id="transition_model_to_draft">
+			<field name="act_from" ref="act_model" />
+			<field name="act_to" ref="act_draft" />
+			<field name="signal">budget_plan_draft</field>
+		</record>
+
+		<record model="workflow.transition" id="transition_draft_to_displayed">
+			<field name="act_from" ref="act_draft" />
+			<field name="act_to" ref="act_displayed" />
+			<field name="signal">budget_plan_displayed</field>
+		</record>
+
+		<record model="workflow.transition" id="transition_displayed_to_rejected">
+			<field name="act_from" ref="act_displayed" />
+			<field name="act_to" ref="act_rejected" />
+			<field name="signal">budget_plan_rejected</field>
+		</record>
+
+		<record model="workflow.transition" id="transition_displayed_to_approved">
+			<field name="act_from" ref="act_displayed" />
+			<field name="act_to" ref="act_approved" />			
+			<field name="signal">budget_plan_approved</field>
+		</record>
+
+		<record model="workflow.transition" id="transition_rejected_to_model">
+			<field name="act_from" ref="act_rejected" />
+			<field name="act_to" ref="act_model" />
+			<field name="signal">budget_plan_model</field>
+		</record>
+		
+	</data>
+</openerp>

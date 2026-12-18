@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		
+		<!-- Cash Talonary Action -->
+		<record id="df_action_cash_talonary_tree" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.finance.talonary</field>
+			<field name="context">{'module': 'cash'}</field>
+			<field name="domain">[('document_type_id','in',['cash_income_receipt','check_income_receipt','advanced_traveler_payment','petty_payment_voucher','check_deposit','cash_deposit','advanced_petty_payment','reimbursement'])]</field>
+		</record>
+		<record model="ir.actions.act_window.view" id="df_action_cash_seq_tree">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_finance.df_talonary_tree_view"/>
+            <field name="act_window_id" ref="df_action_cash_talonary_tree"/>
+        </record>
+        <record model="ir.actions.act_window.view" id="df_action_cash_seq_form">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="df_finance.df_talonary_form_view"/>
+            <field name="act_window_id" ref="df_action_cash_talonary_tree"/>
+        </record>
+		<!-- End Cash Talonary Action -->
+
+		<!-- Cash Talonary Menu -->
+		<menuitem id="df_cash_talonary_item_menu" 
+					name="Cash checkbooks"
+		          	parent="df_finance.df_sequence_group_menu" 
+		          	action="df_action_cash_talonary_tree"
+		          	sequence="2"
+					groups="group_cash_user"/>
+		<!-- End Cash Talonary Menu -->
+		
+	</data>
+</openerp>

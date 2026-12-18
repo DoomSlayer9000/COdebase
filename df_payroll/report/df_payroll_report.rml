@@ -1,0 +1,145 @@
+<?xml version="1.0"?>
+<document filename="test.pdf">
+  <template 
+      pageSize="[[pageSize]]"
+      leftMargin="[[leftMargin]]" 
+      rightMargin="[[rightMargin]]" 
+      topMargin="[[topMargin]]" 
+      bottomMargin="[[bottomMargin]]" 
+      showBoundary="0" 
+      allowSplitting="20" 
+      title="Payroll Report" 
+      author="hr_payroll"  
+  >
+    <pageTemplate id="first">      
+      <frame id="body" x1="[[leftMargin]]" y1="[[topMargin]]" width="[[widthFrame]]" height="[[heightFrame]]"/>
+    </pageTemplate>
+  </template>
+  <stylesheet>
+    <blockTableStyle id="Standard_Outline">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="tEmpresa">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="tPeriodoPago">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="tFirmas">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="tDepartamentos">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="tHeader">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+      <lineStyle kind="GRID" colorName="black" thickness="1" start="0,0" stop="-1,-1" />
+    </blockTableStyle>
+    <blockTableStyle id="tDetalle">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="tSubtotales">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+      <lineStyle kind="LINEABOVE" colorName="#000000" start="0,0" stop="0,0"/>
+      [[lineStyles]]
+    </blockTableStyle>
+    <blockTableStyle id="tTotales">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+      <lineStyle kind="LINEABOVE" colorName="#000000" start="0,0" stop="0,0"/>
+      [[lineStyles]]
+    </blockTableStyle>
+    <initialize>
+      <paraStyle name="all" alignment="justify"/>
+    </initialize>
+    <paraStyle name="P1" fontName="Helvetica" fontSize="10.0" leading="13" alignment="CENTER"/>
+    <paraStyle name="P2" fontName="Helvetica" fontSize="10.0" leading="13"/>
+    <paraStyle name="P3" fontName="Helvetica-Bold" fontSize="10.0" leading="13" alignment="JUSTIFY"/>
+    <paraStyle name="P4" fontName="Helvetica-Bold" fontSize="10.0" leading="13" alignment="LEFT"/>
+    <paraStyle name="P5" fontName="Helvetica-BoldOblique" fontSize="10.0" leading="13" alignment="JUSTIFY"/>
+    <paraStyle name="P6" fontName="Helvetica" fontSize="10.0" leading="13" alignment="JUSTIFY"/>
+    <paraStyle name="P7" fontName="Helvetica" fontSize="10.0" leading="13"/>
+    <paraStyle name="P8" fontName="Helvetica" fontSize="10.0" leading="13" alignment="LEFT"/>
+    <paraStyle name="P9" fontName="Helvetica" fontSize="10.0" leading="13" alignment="RIGHT"/>
+    <paraStyle name="HEAD_STYLE" fontName="Helvetica-Bold" fontSize="7.0" leading="13" alignment="CENTER"/>
+    <paraStyle name="P11" fontName="Helvetica-Bold" fontSize="10.0" leading="13" alignment="RIGHT"/>
+    <paraStyle name="SUBTOTAL_STYLE" fontName="Helvetica-Bold" fontSize="7.0" leading="13" alignment="LEFT"/>
+    <paraStyle name="TOTAL_STYLE" fontName="Helvetica-Bold" fontSize="7.0" leading="13" alignment="LEFT"/>
+    <paraStyle name="P13" fontName="Helvetica" fontSize="10.0" leading="13" alignment="JUSTIFY"/>
+    <paraStyle name="DETAIL_STYLE" fontName="Helvetica" fontSize="7.0" leading="10" alignment="LEFT"/>
+    <paraStyle name="P15" fontName="Helvetica-Bold" fontSize="13.0" leading="15" alignment="LEFT"/>
+    <paraStyle name="P16" fontName="Helvetica" fontSize="8.0" leading="10" textColor="#000000"/>
+    <paraStyle name="P17" fontName="Helvetica" fontSize="8.0" leading="10" alignment="CENTER" textColor="#000000"/>
+    <paraStyle name="P18" fontName="Helvetica" fontSize="8.0" leading="10" alignment="LEFT" textColor="#000000"/>
+    <paraStyle name="P19" rightIndent="0.0" leftIndent="0.0" fontName="Helvetica" fontSize="10.0" leading="13" alignment="RIGHT"/>
+    <paraStyle name="P20" fontName="Helvetica-Bold" fontSize="10.0" leading="13" alignment="CENTER"/>
+    <paraStyle name="P21" fontName="Helvetica" fontSize="8.0" leading="10" alignment="LEFT"/>
+    <paraStyle name="Standard" fontName="Helvetica"/>
+    <paraStyle name="Heading" fontName="Helvetica" fontSize="14.0" leading="17" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="Text body" fontName="Helvetica" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="List" fontName="Helvetica" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="Caption" fontName="Helvetica" fontSize="12.0" leading="15" spaceBefore="6.0" spaceAfter="6.0"/>
+    <paraStyle name="Index" fontName="Helvetica"/>
+    <paraStyle name="Table Contents" fontName="Helvetica"/>
+    <paraStyle name="Table Heading" fontName="Helvetica" alignment="CENTER"/>
+    <paraStyle name="Footer" fontName="Helvetica"/>
+    <images/>
+  </stylesheet>
+  <story>
+    <para style="P1">
+      <font color="white"> </font>
+    </para>
+    
+    [[fixHeadTables]]
+    
+    <para style="P1">
+      <font color="white"> </font>
+    </para>    
+    
+    <section>
+      <para style="P6">[[repeatIn(get_departments(objects), 'dep')]]</para>
+      <blockTable colWidths="128.0,428.0" style="tDepartamentos">
+        <tr>
+          <td>
+            <para style="P11">Departamento:</para>
+          </td>
+          <td>
+            <para style="P13">[[ dep['name'] ]]</para>
+          </td>
+        </tr>
+      </blockTable>
+      
+      [[headColumns]]
+      
+      <section>
+        <para style="P2">[[ repeatIn(get_department_lines(dep),'l')]]</para>
+        
+        [[detailColumns]]
+        
+      </section>
+      <para style="P3">
+        <font color="white"> </font>
+      </para>
+      
+      [[subtotalColumns]]
+      
+      <para style="P3">
+        <font color="white"> </font>
+      </para>
+    </section>
+    <para style="P4">
+      <font color="white"> </font>
+    </para>
+    
+    [[totalColumns]]
+    
+  </story>
+</document>

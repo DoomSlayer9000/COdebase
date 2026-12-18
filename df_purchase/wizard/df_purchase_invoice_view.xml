@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+	
+ 	<record id="df_invoice_account_supplier_invoice" model="ir.actions.act_window">
+		 <field name="name">Select Period</field>
+		 <field name="res_model">account.partner.invoice</field>
+		 <field name="type">ir.actions.act_window</field>
+		 <field name="view_type">form</field>
+		 <field name="view_mode">tree,form</field>
+		 <field name="view_id" ref="df_invoice.account_partner_invoice_view"/>
+		 <field name="context">{'type_partner': 'supplier'}</field>
+ 		<field name="target">new</field>
+ 	</record>
+
+	<menuitem icon="STOCK_PRINT"
+ 		name="Supplier Invoices"
+ 		action="df_invoice_account_supplier_invoice"
+ 		id="df_purchase_invoice_menu"
+ 		parent="base.next_id_73" sequence="3"/>
+
+
+</data>
+</openerp>

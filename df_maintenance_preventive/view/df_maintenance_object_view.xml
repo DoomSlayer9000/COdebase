@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data> 
+        <record id="df_maintenance_object_form_view" model="ir.ui.view">
+            <field name="name">df.maintenance.object.form</field>
+            <field name="model">df.maintenance.object</field>
+            <field name="inherit_id" ref="df_maintenance.df_maintenance_object_form_view" />
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <notebook position="inside">                            	    
+					<page string="Maintenance Schedule">
+						<group col="4" colspan="4">	                        
+	                        <field name="maintenance_template_id" readonly="True"/>
+	                        <group>
+		                        <button icon="gtk-media-play" string="Initialize" name="%(df_action_maintenance_preventive_programming_form)d" context="{'object_id' : id}" type="action" attrs="{'invisible':[('maintenance_template_id','!=',False)]}" groups="df_maintenance.group_maintenance_planner"/>
+		                        <button name="action_remove" string="Remove" type="object" attrs="{'invisible':[('maintenance_template_id','=',False)]}" icon="gtk-quit" confirm="This will remove the scheduled associated with the intervention. Please confirm intention to do so." groups="df_maintenance.group_maintenance_planner"/>		                        
+                            </group>
+                        </group>
+                        <field name="regimen" invisible="True"/>
+                        <group col="4" colspan="4" attrs="{'invisible': [('regimen','not in',['both','reading'])]}">
+	                        <group col="2" colspan="2" string="Meter Data">
+	                        	 <field name="uom_id"/> 
+	                             <field name="base_value"/> 
+	                             <field name="accumulated_value"/> 
+	                        </group> 
+	                        <group col="2" colspan="2" string="Reading Data"> 
+	                             <field name="reading_date" /> 
+	                             <field name="reading_value" /> 
+	                             <field name="average_value" /> 
+	                        </group> 	                                                
+                        </group>
+                        <field colspan="4" name="schedule_ids" nolabel="1" readonly="True"> 
+                            <tree options='{"deletable": false, "addable": false, "selectable": false, "isClarkGable": false}'> 
+                            	<field name="object_id" invisible="True"/>                            	 
+	                            <field name="intervention_id"/>
+	                            <field name="frequency"/>
+	                            <field name="last_execution"/>
+	                            <field name="next_execution"/>
+	                            <field name="order_id"/> 
+	                            <button name="action_update" string="Forward/Backward" type="object" icon="gtk-media-forward" attrs="{'invisible': [('order_id','!=',False)]}" groups="df_maintenance.group_maintenance_planner"/>		                        
+		                        <button name="%(df_action_maintenance_preventive_make_do_programming_form)d" string="Make do it" type="action" icon="gtk-redo" attrs="{'invisible': [('order_id','!=',False)]}" groups="df_maintenance.group_maintenance_planner"/>
+		                        <button name="action_generate_order" string="Generate work order" type="object" icon="gtk-execute" confirm="This action will generate a work order associated with the intervention. Please confirm intention to do so." attrs="{'invisible': [('order_id','!=',False)]}" groups="df_maintenance.group_maintenance_planner"/>		                        	                                                        
+                            </tree> 
+				            <form string="Maintenance Schedule"> 
+				                <group col="4" colspan="4">
+					                 <group col="2" colspan="2" string="Schedule Data">
+					                 	  <field name="intervention_id"/> 
+					                      <field name="frequency"/> 
+					                      <field name="last_execution"/> 	                      
+					                 </group>
+					                 <field name="regimen" invisible="True"/> 
+					                 <group col="2" colspan="2" string="Update Data"> 
+					                      <field name="next_execution_schedule" attrs="{'invisible': [('regimen','=','reading')]}" /> 
+				                    	  <field name="next_execution_reading" attrs="{'invisible': [('regimen','=','calendar')]}" /> 
+					                 </group> 	                                                
+				                </group>				
+				            </form>     
+	                    </field> 
+                    </page>            	   
+				</notebook>
+            </field>    
+        </record> 
+        
+        <record id="df_maintenance_schedule_form_view" model="ir.ui.view">
+            <field name="name">df.maintenance.schedule.form</field>
+            <field name="model">df.maintenance.schedule</field>            
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+	            <form string="Forward/Backward Schedule"> 
+	                <group col="4" colspan="4" >
+		                <group col="2" colspan="2" string="Schedule Data">
+		                 	<field name="intervention_id"/> 
+		                    <field name="frequency"/> 
+		                    <field name="last_execution"/> 	                      
+		                </group>
+		                <field name="regimen" invisible="True"/> 
+		                <group col="2" colspan="2" string="Update Data"> 
+		                    <field name="next_execution_schedule" attrs="{'invisible': [('regimen','=','reading')], 'required': [('regimen','!=','reading')]}" /> 
+	                    	<field name="next_execution_reading" attrs="{'invisible': [('regimen','=','calendar')], 'required': [('regimen','!=','calendar')]}" /> 
+		                </group> 	                                                
+	                </group>				
+	                <separator string="" colspan="4"/>
+					<group colspan="6" col="5">
+					    <group colspan="3" col="3"/> 
+		                <button icon="gtk-apply" name="action_close" string="Ok" type="object"/>
+		                <button special="cancel" string="Cancel" icon="gtk-cancel"/> 
+	                </group>
+	            </form>     
+            </field>    
+        </record>
+        
+        <record id="df_maintenance_schedule_calendar_view" model="ir.ui.view">
+            <field name="name">df.maintenance.schedule.calendar</field>
+            <field name="model">df.maintenance.schedule</field>
+            <field name="type">calendar</field>
+            <field name="arch" type="xml">
+                <calendar string="Maintenance Schedules" color="code" date_start="next_execution_schedule" >
+                    <field name="object_id"/>
+                    <field name="code"/>
+                </calendar>
+            </field>
+        </record>
+        
+       <record id="df_maintenance_preventive_schedule_tree_view" model="ir.ui.view">
+          <field name="name">df.maintenance.schedule.tree</field>
+          <field name="model">df.maintenance.schedule</field>
+          <field name="type">tree</field>
+          <field name="arch" type="xml">
+              <tree string="Maintenance Schedules" options='{"deletable": false, "addable": false, "selectable": false, "isClarkGable": false}'> 
+               	<field name="category_tool_id" /> 
+               	<field name="object_id" />                            	 
+                <field name="intervention_id"/>
+                <field name="frequency"/>
+                <field name="last_execution"/>
+                <field name="next_execution"/>                
+                <field name="order_id"/> 
+                <button name="action_update" string="Forward/Backward" type="object" icon="gtk-media-forward" attrs="{'invisible': [('order_id','!=',False)]}" groups="df_maintenance.group_maintenance_planner"/>		                        
+                <button name="%(df_action_maintenance_preventive_make_do_programming_form)d" string="Make do it" type="action" icon="gtk-redo" attrs="{'invisible': [('order_id','!=',False)]}" groups="df_maintenance.group_maintenance_planner"/>
+                <button name="action_generate_order" string="Generate work order" type="object" icon="gtk-execute" confirm="This action will generate a work order associated with the intervention. Please confirm intention to do so." attrs="{'invisible': [('order_id','!=',False)]}" groups="df_maintenance.group_maintenance_planner"/>		                        	                                                        
+            </tree>
+          </field>
+      </record>
+      
+      <record id="df_maintenance_preventive_schedule_search_view" model="ir.ui.view">
+	      <field name="name">maintenance.schedule.search</field>
+	      <field name="model">df.maintenance.schedule</field>
+	      <field name="type">search</field>
+	      <field name="arch" type="xml">
+              <search string="Search Schedules">
+                 <group> 
+	                  <filter icon="terp-go-today" string="Until Today" name="day"	
+	                     domain="['|',('next_reading_date','&lt;=', (datetime.date.today()).strftime('%%Y-%%m-%%d')),('next_execution_schedule','&lt;=', (datetime.date.today()).strftime('%%Y-%%m-%%d'))]"
+	                     help="Scheduled until today"/>
+	                  <filter icon="terp-go-week" string="Until this week" name="week"
+                         domain="['|',('next_reading_date','&lt;', (datetime.date.today() + relativedelta(weekday=0)).strftime('%%Y-%%m-%%d')),('next_execution_schedule','&lt;', (datetime.date.today() + relativedelta(weekday=0)).strftime('%%Y-%%m-%%d'))]"
+                         help="Scheduled until this week"/>  
+	                  <filter icon="terp-go-month" string="Until this month" name="month"                         
+                         domain="['|',('next_reading_date','&lt;', (datetime.date.today() + relativedelta(day=1, months=1)).strftime('%%Y-%%m-%%d')),('next_execution_schedule','&lt;', (datetime.date.today() + relativedelta(day=1, months=1)).strftime('%%Y-%%m-%%d'))]"
+                         help="Scheduled until this month"/> 
+	                  <separator orientation="vertical"/>
+	                  <field name="object_id"/>
+	                  <field name="intervention_id"/>
+	                  <field name="order_id"/>
+                 </group>
+                 <newline/>
+	             <group expand="0" string="Group By...">	             
+	                  <filter icon="terp-stock_symbol-selection" string="Object Category" domain="[]" context="{'group_by':'category_tool_id'}" help="This allow to group by Object Category"/>
+                      <filter icon="terp-stock_symbol-selection" string="Maintenance Object" domain="[]" context="{'group_by':'object_id'}" help="This allow to group by Maintenance Object"/>
+                      <filter icon="terp-stock_symbol-selection" string="Intervention" domain="[]" context="{'group_by':'intervention_id'}" help="This allow to group by Intervention"/>                      		
+	             </group>
+              </search>
+          </field>
+      </record>
+        
+       <record id="df_action_maintenance_schedule_tree" model="ir.actions.act_window">	        
+	        <field name="res_model">df.maintenance.schedule</field>
+	        <field name="view_type">form</field>
+	        <field name="view_mode">tree,calendar</field> 
+	        <field name="context">{'search_default_day':1}</field>           
+	  </record>
+         
+    </data>
+</openerp>

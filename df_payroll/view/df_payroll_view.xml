@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		
+		<!-- Re-creating menuitems previously deleted on df_hr_prepayroll -->
+		
+		<!-- menuitem action="hr_payroll.action_view_hr_payslip_form" id="menu_department_tree" 
+			parent="hr_payroll.menu_hr_root_payroll" name="Employee Payslips"/-->
+			
+		<!-- menuitem action="hr_payroll.action_hr_payslip_run_tree" id="menu_hr_payslip_run" 
+			parent="hr_payroll.menu_hr_root_payroll" name="Payslips Batches" 
+			sequence="1"/-->
+
+		<!-- Change menu sequence order -->            		
+        <menuitem id="hr_payroll.menu_hr_root_payroll" parent="hr.menu_hr_root" name="Payroll" sequence="90"/>
+
+		<!-- Payslip Run (Paycycle) -->
+		
+        <!-- BEGIN wrong form selection correction: give priority to payslip.run base forms -->
+        <record id="hr_payroll.hr_payslip_run_tree" model="ir.ui.view">
+            <field name="priority">1</field>
+        </record>
+        
+        <record id="hr_payroll.hr_payslip_run_form" model="ir.ui.view">
+            <field name="priority">1</field>
+        </record>
+        
+        <record id="hr_payroll.hr_payslip_run_filter" model="ir.ui.view">
+            <field name="priority">1</field>
+        </record>
+        <!-- END wrong form selection correction -->
+        
+		<record id="hr_payslip_run_tree_inherit" model="ir.ui.view">
+            <field name="name">hr.payslip.run.tree.inherit</field>
+            <field name="model">hr.payslip.run</field>
+			<field name="inherit_id" ref="hr_payroll.hr_payslip_run_tree" />
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+            	<xpath expr="/tree/field[@name='credit_note']" position="replace"/>
+            </field>
+         </record>
+
+		<record id="view_hr_payslip_run_form_df_payroll" model="ir.ui.view">
+			<field name="name">hr.payslip.run.form</field>
+			<field name="model">hr.payslip.run</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="hr_payroll.hr_payslip_run_form" />
+			<field name="arch" type="xml">
+				<xpath expr="/form[@string='Payslips Batches']" position="attributes">
+                   <attribute name="string">Payslip Batch</attribute>
+                </xpath>
+                
+				<xpath expr="/form/group/field[@name='name']" position="after">
+					<field name="payroll_id" />
+					<field name="pay_period_id" widget="selection" 
+						attrs="{'readonly':['|',('parent_id','!=', False),('slip_ids','!=', False)]}"
+						domain="[('state','in',['opened','calculated'])]"
+						on_change="onchange_pay_period(pay_period_id)"/>
+				</xpath>
+				
+				<xpath expr="/form/group/field[@name='date_end']" position="after">
+					<field name="parent_id" widget="many2one" options='{"nocreate": true}' 
+						attrs="{'readonly':[('slip_ids','!=', False)]}"
+						on_change="on_change_parent_id(parent_id)"/>
+					<field name="company_id" groups="base.group_multi_company" 
+						widget="selection"/>
+				</xpath>
+
+				<xpath expr="/form/notebook/page/field[@name='slip_ids']"
+					position="replace">
+					<field name="slip_ids" colspan="4" nolabel="1" readonly="True">
+						<tree options='{"limit":10}'>
+                              <field name="employee_id"/>
+                              <field name="name"/>
+                              <field name="amount_to_pay"/>
+                        </tree>
+					</field>
+				</xpath>
+
+				<xpath expr="/form/notebook/page[@string='Payslips']"
+					position="after">
+					<page string="Calc's validation errors" attrs="{'invisible':[('validation_ids','=', False)]}">
+						<field name="validation_ids" colspan="4" nolabel="1">
+							<tree string="Validation errors">
+								<field name="name" />
+								<field name="employee_id" />
+								<field name="log" colspan="2" />
+							</tree>
+						</field>
+					</page>
+				</xpath>
+				<xpath expr="/form/group/button[@string='Generate Payslips']"
+					position="replace">
+					<button name="generate_payslips" string="Generate Payslips" 
+						type="object" icon="gtk-execute"
+						attrs="{'invisible':[('slip_ids','!=',False),]}"/>
+						
+					<button string="Compute payroll" icon="terp-gtk-go-back-rtl"
+						colspan="1" name="compute" type="workflow" states="draft,open,computed,validated"
+						attrs="{'readonly':[('slip_ids','==', False)]}"/>
+						
+					<button string="Approve Pay Cycle" colspan="1"
+						icon="terp-gtk-go-back-rtl" name="approve_payslip_run" type="workflow"
+						attrs="{'invisible':['|','!',('state','in', ['computed']),('validation_ids','!=', False)]}"/>
+						
+					<button string="Close" colspan="1"
+						icon="star-on" name="signal_waiting" type="workflow"
+						states="approved" invisible="True"/>
+				</xpath>
+
+				<xpath expr="/form/group/field[@name='credit_note']" position="replace" />
+				<!-- Removing  unused buttons-->
+				<xpath expr="/form/group/button[@string='Close']" position="replace"/>
+				<xpath expr="/form/group/button[@string='Set to Draft']" position="replace"/>
+				
+				
+				<xpath expr="/form/group/field[@name='state']"  position="attributes">
+					<attribute name="widget">statusbar</attribute>
+					<attribute name="statusbar_visible">draft,computed,approved,waiting,close</attribute>
+					<attribute name="statusbar_colors">{"draft":"blue","computed":"green","approved":"yellow","waiting":"blue","close":"red"}</attribute>
+				</xpath>
+			</field>
+		</record>
+		
+		<record id="action_hr_payslip_run_tree_inherit_ebb" model="ir.actions.act_window">
+            <field name="res_model">hr.payslip.run</field>
+            <field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+            <field name="view_id" ref="hr_payslip_run_tree_inherit"/>
+            <field name="search_view_id" ref="hr_payroll.hr_payslip_run_filter"/>
+        </record>
+        
+        <menuitem action="action_hr_payslip_run_tree_inherit_ebb" id="menu_hr_payslip_run" 
+			parent="hr_payroll.menu_hr_root_payroll" name="Payslips Batches" 
+			sequence="1"/>
+		<!-- payslip -->
+		
+		<record id="view_df_payslip_form_inherit" model="ir.ui.view">
+			<field name="name">hr.payslip.tree</field>
+			<field name="model">hr.payslip</field>
+			<field name="type">tree</field>
+			<field name="inherit_id" ref="hr_payroll.view_hr_payslip_tree" />
+			<field name="arch" type="xml">
+				<xpath expr="/tree/field[@name='state']" position="after">
+					<field name="amount_to_pay"/>
+				</xpath>
+				<!-- Eliminando u ocultando campos que no se utilizan -->
+				<xpath expr="/tree/field[@name='number']" position="replace" />
+				<xpath expr="/tree/field[@name='state']" position="attributes">
+					<attribute name="invisible">1</attribute>
+				</xpath>
+			</field>
+		</record>
+
+		<record id="view_df_payslip_form" model="ir.ui.view">
+			<field name="name">hr.payslip.form</field>
+			<field name="model">hr.payslip</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="hr_payroll.view_hr_payslip_form" />
+			<field name="arch" type="xml">
+
+				<xpath expr="/form/group/field[@name='employee_id']" position="replace">
+					<field name="employee_id"
+						on_change="onchange_employee_id(date_from, date_to, employee_id,payroll_id, contract_id, context)" />
+				</xpath>
+				<xpath expr="/form/group/field[@name='employee_id']" position="after">
+					<field name="payroll_id"
+						on_change="onchange_payroll_id(date_from, date_to, employee_id,payroll_id, contract_id, context)" />
+				</xpath>
+				
+				<xpath expr="/form/group/field[@name='state']" position="replace">
+					<field name="state" invisible="1"/>
+				</xpath>
+
+				<!-- Eliminando campos que no se utilizan -->
+				<xpath expr="/form/group/field[@name='contract_id']" position="replace" />
+				<xpath expr="/form/group/field[@name='struct_id']" position="replace" />
+				<xpath expr="/form/group/field[@name='credit_note']" position="replace" />
+				<xpath expr="/form/group/field[@name='number']" position="replace" />
+				
+				<!-- Eliminando botones que no se utilizan -->
+				<xpath expr="/form/group/button[@string='Cancel']" position="replace" />
+				<xpath expr="/form/group/button[@string='Compute Sheet']" position="replace" />
+				<xpath expr="/form/group/button[@string='Set to Draft']" position="replace" />
+				<xpath expr="/form/group/button[@string='Refund']" position="replace" />
+				<xpath expr="/form/group/button[@string='Confirm']" position="replace" />
+				
+				
+				<xpath expr="/form/notebook/page[@string='Worked Days &amp; Inputs']"
+					position="after">
+						<page string="Details By Salary Rule">
+                            <field name="details_by_salary_rule" nolabel="1">
+                                <tree string="Salary Rules Computation" colors="blue:total_on_payslip == 0">
+                                    <field name="name"/>
+                                    <field name="code"/>
+                                    <field name="category_id"/>
+                                    <field name="total_on_payslip"/>
+                                </tree>
+                            </field>
+                       </page>
+				</xpath>
+
+				<!-- Eliminando pestanas que no se utilizan por ahora -->
+
+				<xpath expr="/form/notebook/page[@string='Salary Computation']"
+					position="replace" />
+				<xpath expr="/form/notebook/page[@string='Other Information']"
+					position="replace" />
+				<xpath expr="/form/notebook/page[@string='Details By Salary Rule Category']"
+					position="replace" />
+
+				<!-- Agregando campos en los detalles del cálculo de las reglas salariales -->
+				<!-- xpath expr="/form/notebook/page/field/tree/field[@name='total']"
+					position="before">
+					<field name="amount" />
+				</xpath-->
+				
+				<xpath expr="/form/notebook/page/field/tree[@string='Worked Days']" 
+					position="attributes">
+                   <attribute name="string">Prepayroll</attribute>
+                </xpath>
+                <xpath expr="/form/notebook/page/field/form[@string='Worked Day']" 
+					position="attributes">
+                   <attribute name="string">Prepayroll</attribute>
+                </xpath>
+                <xpath expr="/form/notebook/page/field/form/group/field[@name='payslip_id']" 
+					position="replace"/>
+			</field>
+		</record>
+
+		<!-- Messages -->
+
+		<record id="view_payroll_validation_message" model="ir.ui.view">
+			<field name="name">Calc's validation error message</field>
+			<field name="model">df.payroll.validation.message</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form>
+					<label
+						string="The computing is finished, but with errors in calc's validation.
+						 You must check the list of errors and then, in the payslip's view, 
+						 compile each payslip having this errors."
+						colspan="3" />
+					<newline />
+					<separator string="" colspan="3" />
+					<group colspan="3">
+						<button special="cancel" string="Close" icon="gtk-cancel" />
+					</group>
+				</form>
+			</field>
+		</record>
+
+		<record id="action_view_df_payroll_validation_message_message"
+			model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.payroll.validation.message</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="target">new</field>
+		</record>
+		
+		<record id="view_df_payroll_report_definition_error_message" model="ir.ui.view">
+			<field name="name">Report's definition error message</field>
+			<field name="model">df.payroll.report.definition.error.message</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form>
+					<label
+						string="There is an error in the report definition.
+						 You must check if it has at least one column."
+						colspan="3" />
+					<newline />
+					<separator string="" colspan="3" />
+					<group colspan="3">
+						<button special="cancel" string="Close" icon="gtk-cancel" />
+					</group>
+				</form>
+			</field>
+		</record>
+
+		<record id="action_view_df_payroll_report_definition_error_message"
+			model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.payroll.report.definition.error.message</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="target">new</field>
+		</record>
+		
+		<record id="view_df_payroll_warning_message" model="ir.ui.view">
+			<field name="name">Warning message</field>
+			<field name="model">df.payroll.warning.message</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form>
+					<!-- field name="name" colspan="3" readonly="True"/-->
+					<label string="There is no approved prepayroll in these pay period."/>
+					<newline />
+					<separator string="" colspan="3"/>
+					<group colspan="3">
+						<button special="cancel" string="Close" icon="gtk-cancel" />
+					</group>
+				</form>
+			</field>
+		</record>
+
+		<record id="action_view_df_payroll_warning_message"
+			model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.payroll.validation.message</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="target">new</field>
+		</record>
+
+	</data>
+</openerp>
+

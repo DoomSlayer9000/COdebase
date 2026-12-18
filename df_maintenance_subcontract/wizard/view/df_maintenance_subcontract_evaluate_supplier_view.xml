@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+		<record id="df_maintenance_eval_partner_form_view" model="ir.ui.view">
+            <field name="name">Evaluate partner</field>
+            <field name="model">df.maintenance.subcontract.evaluate.supplier</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Evaluate partner">                                                         
+                    <field colspan="4" name="partner_id"/> 
+                    <field colspan="4" name="start_date_eval"/>
+					<field colspan="4" name="communication_eval"/>
+					<field colspan="4" name="logistic_eval"/>
+					<field colspan="4" name="dexterity_eval"/>
+					<group colspan="4" col="5"> 
+                        <separator string="" colspan="4"/>  
+                        <group colspan="2" col="2"/>                     
+                        <button icon="STOCK_GO_FORWARD" string="Accept" name="evalPartner" type="object"/>
+                        <button special="cancel" string="Close" icon="gtk-cancel"/> 
+                    </group>                                                  
+                 </form>                 
+            </field>
+        </record>
+        
+        <record id="df_action_maintenance_eval_partner_form" model="ir.actions.act_window">
+            <field name="name">Evaluate partner</field>        
+            <field name="res_model">df.maintenance.subcontract.evaluate.supplier</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>        
+        
+    </data>
+</openerp>

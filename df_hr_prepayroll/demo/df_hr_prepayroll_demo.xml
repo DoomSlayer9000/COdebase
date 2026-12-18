@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+		 
+	    <!-- Deleting contracts previously created   -->
+        <delete model="hr.contract" search="[('name','=','Marketing Executive Contract')]"/>  
+        <delete model="hr.contract" search="[('name','=','Contract For Quentin Paolino')]"/>
+        
+        <!-- Deleting payroll structure previously created   -->
+        <delete model="hr.payroll.structure" search="[('name','=','Marketing Executive')]"/>
+ 	    <delete model="hr.payroll.structure" search="[('name','=','Marketing Executive for Quentin Paolino')]"/>
+ 	
+        <!-- Contracts -->
+		<record id="df_hr.contract_employee_rrcruz" model="hr.contract">
+			<field name="struct_id" ref="structure_base_sueldista"/>
+		</record>
+
+		<record id="df_hr.contract_employee_mmbl" model="hr.contract">
+			<field name="struct_id" ref="structure_base_sueldista"/>
+		</record>
+				 
+		<record id="df_hr.contract_employee_sucel" model="hr.contract">
+	        <field name="struct_id" ref="structure_base_sueldista"/>
+		</record>
+	
+		<record id="df_hr.contract_employee_fp" model="hr.contract">
+			<field name="struct_id" ref="structure_base_tarifa"/>
+		</record>
+		
+		<record id="df_hr.contract_employee_vad" model="hr.contract">
+			<field name="struct_id" ref="structure_base_tarifa"/>
+		</record>
+		
+		<record id="df_hr.contract_employee_al" model="hr.contract">
+			<field name="struct_id" ref="structure_base_sueldista"/>
+		</record>
+		
+		
+		<!-- Employees -->
+		<record id="df_hr_base.employee_rrcruz" model="hr.employee">
+			<field name="struct_id" ref="structure_base_sueldista"/> 
+		</record>
+		
+		<record id="df_hr_base.employee_mmbl" model="hr.employee">
+			<field name="struct_id" ref="structure_base_sueldista"/> 
+		</record>
+		
+		<record id="df_hr_base.employee_sucel" model="hr.employee">
+			<field name="struct_id" ref="structure_base_sueldista"/> 
+		</record>
+				
+		<record id="hr.employee_fp" model="hr.employee">
+			<field name="struct_id" ref="structure_base_tarifa"/> 
+		</record>
+		
+		<record id="hr.employee_vad" model="hr.employee">
+			<field name="struct_id" ref="structure_base_tarifa"/> 
+		</record>
+		
+		<record id="hr.employee_al" model="hr.employee">
+			<field name="struct_id" ref="structure_base_sueldista"/> 
+		</record>
+        		
+		<record id="hr_payroll.hr_employee_bonamy0" model="hr.employee">
+			<field name="name">Bonamy</field>
+			<field name="last_name1">Cruz</field>
+			<field name="last_name2">Pérez</field>
+			<field name="code">016</field>
+			<field name="gender">male</field>
+			<field name="identification_id">85071422358</field>
+			<field name="birthday">1985-07-14</field>
+			<field name="phone">5324468059</field>
+			<field name="mobile_phone">53245687411</field>
+			<field name="email">bonamy@hlg.desoft.cu</field>
+		</record> 
+
+		
+	</data>
+</openerp>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+		<record model="audittrail.rule" id="stock_picking_trail_rule">
+			<field name="name">Procurement Order CRUD Rule</field>
+			<field name="log_read">False</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','procurement.order')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		<record model="audittrail.rule" id="stock_move_trail_rule">
+			<field name="name">Procurement Request CRUD Rule</field>
+			<field name="log_read">False</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.procurement.request')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		<record model="audittrail.rule" id="product_trail_rule">
+ 			<field name="name">Procurement Request Line CRUD Rule</field>
+ 			<field name="log_read">False</field>
+ 			<field name="log_unlink">True</field>
+ 			<field name="log_write">True</field>
+ 			<field name="log_create">True</field>
+ 			<field name="object_id" search="[('model','=','df.procurement.request.line')]"/>
+ 			<field name="user_id" search="[]"/>
+ 		</record>
+	</data>
+</openerp>

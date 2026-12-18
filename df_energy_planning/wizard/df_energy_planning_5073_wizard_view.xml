@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <!--   -->
+
+		<record id="df_energy_planning_5073_form_view" model="ir.ui.view">
+            <field name="name">Model 5073</field>
+            <field name="model">df.energy.planning.5073.wizard</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Report">
+                    <group col="4" colspan="4">
+                        <separator string="Select" colspan="4"/>
+                        <group colspan="4" col="4">
+                        	<field name="select" />
+                        	<field name="year" on_change="onchange_year(year,context)" attrs="{'readonly':[('select','!=','closed')]}"  />
+                        	<field name="month" attrs="{'readonly':[('select','!=','closed')]}"  />
+                       	    <field name="visibility"  invisible="1" nolabel="1"/> 
+                        </group>                        
+                        <separator string="" colspan="4"/>
+                        <label string="" colspan="2"/>
+                        <group colspan="2" col="2">
+                            <button icon='gtk-cancel' special="cancel"
+                                    string="Cancel" />
+                            <button name="print_report" string="Print Report"
+                                    colspan="1" type="object" icon="gtk-print" attrs="{'readonly':[('visibility','=',False)]}" />
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="df_action_energy_planning_5073_form" model="ir.actions.act_window">
+            <field name="name">Model 5073</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.energy.planning.5073.wizard</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+
+	</data>
+</openerp>

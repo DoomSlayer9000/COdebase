@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+
+		<record model="ir.ui.view" id="df_general_budget_plan_form_view">
+			<field name="model">df.budget.plan</field>
+			<field name="name">df.general.budget.plan.form.view.inherit</field>
+			<field name="type">form</field>
+			<field name="inherit_id"
+				ref="df_budget_planning.df_general_budget_plan_form_view" />
+			<field name="arch" type="xml">
+				<field name="company_id" position="after">
+					<separator string="Type" colspan="6" />
+					<field name="consolidated" attrs="{'readonly':[('state','!=','model')]}" />
+				</field>
+				<field name="domain_plans" position="replace">
+					<field name="domain_general_plans_multi_company" invisible="1" />
+				</field>
+				<xpath expr="//field[@name='child_ids']" position="attributes">
+                    <attribute name="domain">[('id','in',eval(domain_general_plans_multi_company))]</attribute>
+                    <attribute name="context">{'form': consolidated == True and 'general' or 'plan'}</attribute>
+                </xpath>
+			</field>
+		</record>
+
+		<record model="ir.ui.view" id="df_general_budget_plan_search_view">
+			<field name="model">df.budget.plan</field>
+			<field name="name">df.general.budget.plan.search.view.inherit</field>
+			<field name="type">search</field>
+			<field name="inherit_id"
+				ref="df_budget_planning.df_general_budget_plan_search_view" />
+			<field name="arch" type="xml">
+				<group position="after">
+					<newline />
+					<group expand="0" string="Extended Filter...">
+						<filter name="consolidated" string="Consolidated"
+							domain="[('consolidated','=',True)]" help="Consolidated Plans"
+							icon="terp-camera_test" />
+					</group>
+				</group>
+			</field>
+		</record>
+
+	</data>
+</openerp> 

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    
+    <record id="df_indicator_form_view" model="ir.ui.view">
+        <field name="name">df.budget.indicator.form.inherit.view</field>
+        <field name="model">df.indicator</field>
+        <field name="type">form</field>
+        <field name="inherit_id" ref="df_budget_planning.df_indicator_form_view" />
+        <field name="arch" type="xml">
+                <field name="controllable_budget" position="after">
+                    <field name="require_budget_planning_indicator"/>
+                </field>
+        </field>
+    </record>
+    
+    <record model="ir.ui.view" id="df_indicator_tree_view">
+        <field name="name">df.budget.indicator.tree.inherit.view</field>
+        <field name="model">df.indicator</field>
+        <field name="type">tree</field>
+        <field name="priority" eval="1"/>
+        <field name="inherit_id" ref="df_budget_planning.df_indicator_tree_view" />
+        <field name="arch" type="xml">
+                <field name="controllable_budget" position="after">
+                    <field name="require_budget_planning_indicator" nolabel="1" string="Budget Control"/>
+                </field>
+        </field>
+    </record>
+    
+    <record id="df_indicator_search_view" model="ir.ui.view">
+        <field name="name">df.budget.indicator.search.inherit.view</field>
+        <field name="model">df.indicator</field>
+        <field name="type">search</field>
+        <field name="inherit_id" ref="df_budget_planning.df_indicator_search_view" />
+        <field name="arch" type="xml">
+                    <filter string="Controllable" position="after">
+                        <filter icon="terp-camera_test" string="Budget Control" help="Analyze the total balance correlated to the indicator and in the event that the analytical account be  selected, in the nature of indicator from the Budget Plan." 
+                                domain="[('require_budget_planning_indicator','=',True)]"/>
+                        <separator orientation="vertical"/>
+                    </filter>
+        </field>
+    </record>
+    
+    </data>
+</openerp> 

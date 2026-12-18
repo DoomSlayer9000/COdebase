@@ -1,0 +1,682 @@
+<?xml version="1.0"?>
+<openerp>
+	<data noupdate="1">
+		<!-- Bank account types -->
+        <record id="bank_ty_oc" model="res.partner.bank.type">
+            <field name="name">Operaciones Corrientes</field>
+            <field name="code">CBOC</field>
+            <field name="denomination">Cuenta de Operaciones Corrientes</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="bank_ty_inv" model="res.partner.bank.type">
+            <field name="name">Inversiones</field>
+            <field name="code">CBINV</field>
+            <field name="denomination">Cuenta de Inversiones</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="bank_ty_cc" model="res.partner.bank.type">
+            <field name="name">Caja Central</field>
+            <field name="code">CBCC</field>
+            <field name="denomination">Cuenta de la Caja Central</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="bank_ty_re" model="res.partner.bank.type">
+        	<field name="name">Reserva Estatal</field>
+            <field name="code">CBRE</field>
+            <field name="denomination">Cuenta de la Reserva Estatal</field>
+            <field name="active">True</field>
+        </record>
+        
+        <!-- Bank -->
+        <record id="bank_bandec" model="res.bank">
+        	<field name="name">BANDEC</field>
+            <field name="code">9011</field>
+            <field name="short_description">Banco de Crédito y Comercio</field>
+        	<field name="active">True</field>
+            <field name="active_date">01/01/2013</field>
+            <field name="bic_code">12345678</field>
+        </record>
+        
+        <record id="bank_bicsa" model="res.bank">
+        	<field name="name">BICSA</field>
+            <field name="code">105</field>
+            <field name="short_description">Banco Internacional de Comercio S.A.</field>
+        	<field name="active">True</field>
+            <field name="active_date">01/01/2013</field>
+            <field name="bic_code">23456789</field>
+        </record>
+        
+        <record id="bank_bna" model="res.bank">
+        	<field name="name">BNA</field>
+            <field name="code">3210</field>
+            <field name="short_description">Banco Nacional de Cuba</field>
+        	<field name="active">True</field>
+            <field name="active_date">01/01/2013</field>
+            <field name="bic_code">34567891</field>
+        </record>
+        
+        <record id="bank_bfi" model="res.bank">
+        	<field name="name">BFI</field>
+            <field name="code">61</field>
+            <field name="short_description">Banco Financiero Internacional</field>
+        	<field name="active">True</field>
+            <field name="active_date">01/01/2013</field>
+            <field name="bic_code">45678912</field>
+        </record>
+        
+        <record id="bank_bcc" model="res.bank">
+        	<field name="name">BCC</field>
+            <field name="code">2570</field>
+            <field name="short_description">Banco Central de Cuba</field>
+        	<field name="active">True</field>
+            <field name="active_date">01/01/2013</field>
+            <field name="bic_code">56789123</field>
+        </record>
+        
+        <record id="bank_bex" model="res.bank">
+        	<field name="name">BEX</field>
+            <field name="code">2590</field>
+            <field name="short_description">Banco Exterior de Cuba</field>
+        	<field name="active">True</field>
+            <field name="active_date">01/01/2013</field>
+            <field name="bic_code">67891234</field>
+        </record>
+        
+        <record id="bank_bm" model="res.bank">
+        	<field name="name">BM</field>
+            <field name="code">3880</field>
+            <field name="short_description">Banco Metropolitano S.A</field>
+        	<field name="active">True</field>
+            <field name="active_date">01/01/2013</field>
+            <field name="bic_code">78912345</field>
+        </record>
+        
+        <record id="bank_binv" model="res.bank">
+        	<field name="name">BINV</field>
+            <field name="code">3850</field>
+            <field name="short_description">Banco de Inversiones</field>
+        	<field name="active">True</field>
+            <field name="active_date">01/01/2013</field>
+            <field name="bic_code">89123456</field>
+        </record>
+        
+        <!-- Journals -->
+        <record id="account_journal_bank" model="account.journal">
+            <field name="name">Diario de banco</field>
+            <field name="code">BNKJR</field>
+            <field name="type">bank</field>
+            <field name="view_id" ref="account.account_journal_bank_view"/>
+            <field name="sequence_id" ref="account.sequence_bank_journal"/>
+        </record>
+        
+        <record id="account_journal_cash" model="account.journal">
+            <field name="name">Diario de caja</field>
+            <field name="code">CSHJR</field>
+            <field name="type">cash</field>
+            <field name="view_id" ref="account.account_journal_bank_view"/>
+            <field name="sequence_id" ref="account.sequence_cash_journal"/>
+    	</record>
+    	
+    	<!-- Indicators & Operations-->
+    	
+    	<!-- <record id="df_indicator.ind_ing_contravalor" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_otros_ingresos"/>
+			<field name="code">010601</field>
+			<field name="name">Ingresos por Contravalor</field>
+			<field name="description">Ingresos por Contravalor</field>
+		</record>
+		
+		<record id="ing_contravalor" model="df.concept">
+    		<field name="description">Ingresos por Contravalor</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_ing_contravalor"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+    	
+    	<record id="df_indicator.ind_ing_otros" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_otros_ingresos"/>
+			<field name="code">010602</field>
+			<field name="name">Otros Ingresos</field>
+			<field name="description">Otros Ingresos</field>
+		</record>
+		
+		<record id="ing_otros" model="df.concept">
+    		<field name="description">Otros Ingresos</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_ing_otros"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+    	
+    	<record id="df_indicator.ind_ing_dct_91" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_otros_ingresos"/>
+			<field name="code">010603</field>
+			<field name="name">Decreto Ley 91</field>
+			<field name="description">Decreto Ley 91</field>
+		</record>
+		
+		<record id="ing_dct_91" model="df.concept">
+    		<field name="description">Decreto Ley 91</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_ing_dct_91"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+
+		<record id="df_indicator.ind_ing_reint_mis" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_otros_ingresos"/>
+			<field name="code">010604</field>
+			<field name="name">Reintegros de Misiones</field>
+			<field name="description">Reintegros de Misiones</field>
+		</record>
+		
+		<record id="ing_reint_mis" model="df.concept">
+    		<field name="description">Reintegros de Misiones</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_ing_reint_mis"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+
+		<record id="df_indicator.ind_ing_ven_eq_comp" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_otros_ingresos"/>
+			<field name="code">010605</field>
+			<field name="name">Ingresos por Venta de Equipos de Computaci�n</field>
+			<field name="description">Ingresos por Venta de Equipos de Computaci�n</field>
+		</record>
+		
+		<record id="ing_ven_eq_comp" model="df.concept">
+    		<field name="description">Ingresos por Venta de Equipos de Computaci�n</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_ing_ven_eq_comp"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+				
+		<record id="df_indicator.ind_gastos_financieros" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="df_indicator.ind_egr_gastos_generales"/>
+			<field name="code">020103</field>
+			<field name="name">Gastos financieros</field>
+			<field name="description">Gastos financieros</field>
+		</record>
+		
+		<record id="df_indicator.ind_recargo_10" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_gastos_financieros"/>
+			<field name="code">02010301</field>
+			<field name="name">Recargo 10%</field>
+			<field name="description">Pago del Recargo 10%</field>
+		</record>
+		
+		<record id="gas_recargo_10" model="df.concept">
+    		<field name="description">Pago del Recargo 10%</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_recargo_10"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+		
+		<record id="df_indicator.ind_recargo_2" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_gastos_financieros"/>
+			<field name="code">02010302</field>
+			<field name="name">Recargo 2%</field>
+			<field name="description">Pago del Recargo 2%</field>
+		</record>
+		
+		<record id="gas_recargo_2" model="df.concept">
+    		<field name="description">Pago del Recargo 2%</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_recargo_2"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+		
+		<record id="df_indicator.ind_comsnes_banc" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_gastos_financieros"/>
+			<field name="code">02010303</field>
+			<field name="name">Comisiones Bancarias</field>
+			<field name="description">Comisiones Bancarias de Operaciones</field>
+		</record>
+		
+		<record id="gas_comsnes_banc" model="df.concept">
+    		<field name="description">Comisiones Bancarias de Operaciones</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_comsnes_banc"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+			
+		<record id="df_indicator.ind_tasa_cm_des" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_gastos_financieros"/>
+			<field name="code">02010304</field>
+			<field name="name">Tasa de Cambio</field>
+			<field name="description">Tasa de Cambio Desfavorable</field>
+		</record>
+		
+		<record id="gas_tasa_cm_des" model="df.concept">
+    		<field name="description">Tasa de Cambio Desfavorable</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_tasa_cm_des"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+		
+		<record id="df_indicator.ind_recargo_comp_usd" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_gastos_financieros"/>
+			<field name="code">02010305</field>
+			<field name="name">Recargo por Compra de USD</field>
+			<field name="description">Recargo por Compra de USD</field>
+		</record>
+		
+		<record id="gas_recargo_comp_usd" model="df.concept">
+    		<field name="description">Recargo por Compra de USD</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_recargo_comp_usd"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+		
+		<record id="df_indicator.ind_cmsnes_banc_cf" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_gastos_financieros"/>
+			<field name="code">02010306</field>
+			<field name="name">Comisiones Bancarias por CF</field>
+			<field name="description">Comisiones Bancarias por CF</field>
+		</record>
+		
+		<record id="gas_cmsnes_banc_cf" model="df.concept">
+    		<field name="description">Comisiones Bancarias por CF</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_cmsnes_banc_cf"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+		
+		<record id="df_indicator.ind_int_moras" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_gastos_financieros"/>
+			<field name="code">02010307</field>
+			<field name="name">Intereses por Moras</field>
+			<field name="description">Intereses por Moras</field>
+		</record>
+		
+		<record id="gas_int_moras" model="df.concept">
+    		<field name="description">Intereses por Moras</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_int_moras"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+		
+		<record id="df_indicator.ind_deb_ind" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_gastos_financieros"/>
+			<field name="code">02010308</field>
+			<field name="name">D�bito Indebido</field>
+			<field name="description">D�bito Indebido</field>
+		</record>
+		
+		<record id="gas_deb_ind" model="df.concept">
+    		<field name="description">D�bito Indebido</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_deb_ind"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+		
+		<record id="df_indicator.ind_otr_gas_fin" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_gastos_financieros"/>
+			<field name="code">02010309</field>
+			<field name="name">Otros Gastos Financieros</field>
+			<field name="description">Otros Gastos Financieros</field>
+		</record>
+		
+		<record id="gas_otr_gas_fin" model="df.concept">
+    		<field name="description">Otros Gastos Financieros</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_gastos_financieros"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+		
+		<record id="df_indicator.ind_ob_presupuesto" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="df_indicator.ind_egr_gastos_generales"/>
+			<field name="code">020109</field>
+			<field name="name">Obligaciones con el Presupuesto</field>
+			<field name="description">Obligaciones con el Presupuesto</field>
+		</record>
+		
+		<record id="df_indicator.ind_imp_circ" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_ob_presupuesto"/>
+			<field name="code">02010901</field>
+			<field name="name">Circulaci�n</field>
+			<field name="description">Impuesto de Circulaci�n</field>
+		</record>
+		
+		<record id="ob_pr_imp_circ" model="df.concept">
+    		<field name="description">Impuesto de Circulaci�n</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_imp_circ"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+		
+		<record id="df_indicator.ind_imp_uti" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_ob_presupuesto"/>
+			<field name="code">02010902</field>
+			<field name="name">Impuesto por Utilidades</field>
+			<field name="description">Impuesto por Utilidades</field>
+		</record>
+		
+		<record id="ob_pr_imp_uti" model="df.concept">
+    		<field name="description">Impuesto por Utilidades</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_imp_uti"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+		
+		<record id="df_indicator.ind_imp_fw_25" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_ob_presupuesto"/>
+			<field name="code">02010903</field>
+			<field name="name">Utilizaci�n de la Fuerza de Trabajo</field>
+			<field name="description">Utilizaci�n de la Fuerza de Trabajo 25%</field>
+		</record>
+		
+		<record id="ob_pr_imp_fw_25" model="df.concept">
+    		<field name="description">Utilizaci�n de la Fuerza de Trabajo 25%</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_imp_fw_25"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+		
+		<record id="df_indicator.ind_imp_apt_ss" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_ob_presupuesto"/>
+			<field name="code">02010904</field>
+			<field name="name">Aporte a la Seguridad Social</field>
+			<field name="description">Aporte a la Seguridad Social 12,5%</field>
+		</record>
+		
+		<record id="ob_pr_imp_apt_ss" model="df.concept">
+    		<field name="description">Aporte a la Seguridad Social 12,5%</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_imp_apt_ss"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+		
+		<record id="df_indicator.ind_imp_cont_esp_ss" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_ob_presupuesto"/>
+			<field name="code">02010905</field>
+			<field name="name">Contribuci�n Especial a la Seguridad Social</field>
+			<field name="description">Contribuci�n Especial a la Seguridad Social 5%</field>
+		</record>
+		
+		<record id="ob_pr_imp_cont_esp_ss" model="df.concept">
+    		<field name="description">Contribuci�n Especial a la Seguridad Social 5%</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_imp_cont_esp_ss"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+		
+		<record id="df_indicator.ind_imp_rie" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_ob_presupuesto"/>
+			<field name="code">02010906</field>
+			<field name="name">Rendimiento de la Inversi�n Estatal</field>
+			<field name="description">Rendimiento de la Inversi�n Estatal</field>
+		</record>
+		
+		<record id="ob_pr_imp_rie" model="df.concept">
+    		<field name="description">Rendimiento de la Inversi�n Estatal</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_imp_rie"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+		
+		<record id="df_indicator.ind_imp_tt" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_ob_presupuesto"/>
+			<field name="code">02010907</field>
+			<field name="name">Transporte Terrestre</field>
+			<field name="description">Impuesto sobre el Transporte Terrestre</field>
+		</record>
+		
+		<record id="ob_pr_imp_tt" model="df.concept">
+    		<field name="description">Impuesto sobre el Transporte Terrestre</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_imp_tt"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+		
+		<record id="df_indicator.ind_imp_ing_brutos" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_ob_presupuesto"/>
+			<field name="code">02010908</field>
+			<field name="name">Ingresos Brutos</field>
+			<field name="description">Impuesto sobre Ingresos Brutos</field>
+		</record>
+		
+		<record id="ob_pr_imp_ing_brutos" model="df.concept">
+    		<field name="description">Impuesto sobre Ingresos Brutos</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_imp_ing_brutos"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+		
+		<record id="df_indicator.ind_imp_div" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_ob_presupuesto"/>
+			<field name="code">02010909</field>
+			<field name="name">Dividendos</field>
+			<field name="description">Dividendos</field>
+		</record>
+		
+		<record id="ob_pr_imp_div" model="df.concept">
+    		<field name="description">Dividendos</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_imp_div"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+		
+		<record id="df_indicator.ind_imp_dif_precio" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_ob_presupuesto"/>
+			<field name="code">02010910</field>
+			<field name="name">Diferencia de Precio</field>
+			<field name="description">Impuesto por Diferencia de Precio</field>
+		</record>
+		
+		<record id="ob_pr_imp_dif_precio" model="df.concept">
+    		<field name="description">Impuesto por Diferencia de Precio</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_imp_dif_precio"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+		
+		<record id="df_indicator.ind_imp_otr" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_ob_presupuesto"/>
+			<field name="code">02010911</field>
+			<field name="name">Otros Impuestos</field>
+			<field name="description">Otros Impuestos</field>
+		</record>
+		
+		<record id="ob_pr_imp_otr" model="df.concept">
+    		<field name="description">Otros Impuestos</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_imp_otr"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+		
+		<record id="df_indicator.ind_imp_otr_tri_sg" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_ob_presupuesto"/>
+			<field name="code">02010912</field>
+			<field name="name">Otros Tributos del Sistema General</field>
+			<field name="description">Otros Tributos del Sistema General</field>
+		</record>
+		
+		<record id="ob_pr_imp_otr_tri_sg" model="df.concept">
+    		<field name="description">Otros Tributos del Sistema General</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_imp_otr_tri_sg"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+
+		<record id="df_indicator.ind_sal_nom" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_salarios"/>
+			<field name="code">02030501</field>
+			<field name="name">N�minas</field>
+			<field name="description">N�minas</field>
+		</record>
+		
+		<record id="sal_nom" model="df.concept">
+    		<field name="description">N�minas</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_sal_nom"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+    	
+    	<record id="df_indicator.ind_sal_est" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_salarios"/>
+			<field name="code">02030502</field>
+			<field name="name">Estimulaci�n</field>
+			<field name="description">Estimulaci�n</field>
+		</record>
+		
+		<record id="sal_est" model="df.concept">
+    		<field name="description">Estimulaci�n</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_sal_est"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+    	
+    	<record id="df_indicator.ind_sal_form_fond" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_salarios"/>
+			<field name="code">02030503</field>
+			<field name="name">Formaci�n de Fondos</field>
+			<field name="description">Formaci�n de Fondos</field>
+		</record>
+		
+		<record id="sal_form_fond" model="df.concept">
+    		<field name="description">Formaci�n de Fondos</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_sal_form_fond"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+    	
+    	<record id="df_indicator.ind_sal_ret" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="df_indicator.ind_salarios"/>
+			<field name="code">02030504</field>
+			<field name="name">Retenciones</field>
+			<field name="description">Retenciones</field>
+		</record>
+		
+		<record id="df_indicator.ind_sal_ret_lgv" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_sal_ret"/>
+			<field name="code">0203050401</field>
+			<field name="name">Ley General de la Vivienda</field>
+			<field name="description">Ley General de la Vivienda</field>
+		</record>
+		
+		<record id="sal_ret_lgv" model="df.concept">
+    		<field name="description">Ley General de la Vivienda</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_sal_ret_lgv"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+    	
+    	<record id="df_indicator.ind_sal_ret_vv" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_sal_ret"/>
+			<field name="code">0203050402</field>
+			<field name="name">Vivienda Vinculada</field>
+			<field name="description">Vivienda Vinculada</field>
+		</record>
+		
+		<record id="sal_ret_vv" model="df.concept">
+    		<field name="description">Vivienda Vinculada</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_sal_ret_vv"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+    	
+    	<record id="df_indicator.ind_sal_ret_cp" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_sal_ret"/>
+			<field name="code">0203050403</field>
+			<field name="name">Cr�ditos Personales</field>
+			<field name="description">Cr�ditos Personales</field>
+		</record>
+		
+		<record id="sal_ret_cp" model="df.concept">
+    		<field name="description">Cr�ditos Personales</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_sal_ret_cp"/>
+    		<field name="account_id" ref=""/>
+    	</record>
+    	
+		<record id="df_indicator.ind_egr_gastos_x_reembolso" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="df_indicator.ind_egr"/>
+			<field name="code">0204</field>
+			<field name="name">Reembolsos</field>
+			<field name="description">Reembolsos</field>
+		</record>
+		
+		<record id="df_indicator.ind_egr_gastos_x_ree_dietas" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_egr_gastos_x_reembolso"/>
+			<field name="code">020401</field>
+			<field name="name">Dietas</field>
+			<field name="description">Dietas</field>
+		</record>
+		
+		<record id="ree_dietas" model="df.concept">
+    		<field name="description">Dietas</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_egr_gastos_x_ree_dietas"/>
+    		<field name="account_id" ref=""/>
+    	</record>  	
+    	
+    	<record id="df_indicator.ind_egr_gastos_x_ree_vales" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="df_indicator.ind_egr_gastos_x_reembolso"/>
+			<field name="code">020402</field>
+			<field name="name">Vales</field>
+			<field name="description">Vales</field>
+		</record>
+		
+		<record id="ree_vales_ponche" model="df.concept">
+    		<field name="description">Ponche</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_egr_gastos_x_ree_vales"/>
+    		<field name="account_id" ref=""/>
+    	</record> 
+    	
+    	<record id="ree_vales_parqueo" model="df.concept">
+    		<field name="description">Parqueo</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_egr_gastos_x_ree_vales"/>
+    		<field name="account_id" ref=""/>
+    	</record> 
+    	
+    	<record id="ree_vales_rep_men" model="df.concept">
+    		<field name="description">Reparaciones Menores</field>
+    		<field name="company_id" ref="base.main_company"/>
+    		<field name="indicator_id" ref="df_indicator.ind_egr_gastos_x_ree_vales"/>
+    		<field name="account_id" ref=""/>
+    	</record>  --> 
+		
+	</data>
+</openerp>

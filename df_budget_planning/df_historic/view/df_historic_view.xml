@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+
+		<record model="ir.ui.view" id="df_budget_plan_historic_change_state_tree_view">
+			<field name="model">df.budget.plan.historic.change.state</field>
+			<field name="name">df.budget.plan.historic.change.state.tree.view</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="State Changes"
+					options='{"deletable": false, "addable": false, "isClarkGable": false}'>
+					<field name="plan_level_dec" />
+					<field name="code" />
+					<field name="entity" />
+					<field name="state" />
+					<field name="datetime" />
+					<field name="user_id" />
+				</tree>
+			</field>
+		</record>
+		
+		<record model="ir.ui.view" id="df_budget_plan_historic_change_state_form_view">
+        	<field name="name">df.budget.plan.historic.change.state.form.view</field>
+           	<field name="model">df.budget.plan.historic.change.state</field>
+           	<field name="type">form</field>
+           	<field name="arch" type="xml">
+           		<form string="State Change">
+           			<field name="plan_level_dec" />
+                	<field name="code" />
+					<field name="entity" />
+					<field name="state" />
+					<field name="datetime" />
+					<field name="user_id" />
+            	</form>
+           	</field>
+        </record>
+		
+		<record model="ir.ui.view" id="df_budget_plan_historic_change_state_search_view">
+			<field name="model">df.budget.plan.historic.change.state</field>
+			<field name="name">df.budget.plan.historic.change.state.search.view</field>
+			<field name="type">search</field>
+			<field name="auto_refresh">1</field>
+			<field name="arch" type="xml">
+				<search string="State Changes">
+					<group col="4" colspan="4">
+						<filter name="level_budget_plan" string="Budget Plan" 
+							domain="[('plan_level','=','budget_plan')]" help="Budget Plans" icon="terp-camera_test" /> 
+						<filter name="level_general_budget_plan" string="General Budget Plan" 
+							domain="[('plan_level','=','general_budget_plan')]" help="General Budget Plans" icon="terp-camera_test" />
+						<separator orientation="vertical" />
+						<filter name="state_model" string="Model" domain="[('state','=','model')]" 
+							help="State: Model" icon="gtk-indent" /> 
+						<filter name="state_draft" string="Draft" domain="[('state','=','draft')]" 
+							help="State: Draft" icon="STOCK_JUSTIFY_FILL" /> 
+						<filter name="state_displayed" string="Displayed" 
+							domain="[('state','=','displayed')]" help="State: Displayed" icon="gtk-yes" /> 
+						<filter name="state_approved" string="Approved" 
+							domain="[('state','=','approved')]" help="State: Approved" icon="gtk-apply" /> 
+						<filter name="state_rejected" string="Rejected" 
+							domain="[('state','=','rejected')]" help="State: Rejected" icon="gtk-dialog-error" /> 
+						<newline /> 
+						<field name="code" /> 
+						<field name="entity" /> 
+						<field name="datetime" /> 
+						<separator orientation="vertical" /> 
+						<field name="user_id"> 
+							<filter domain="[('user_id','=',uid)]" help="My state changes" 
+								icon="terp-personal" /> 
+						</field> 
+					</group> 
+ 
+					<newline /> 
+					<group expand="0" string="Group By..."> 
+						<filter string="Code" name="group_code_id" icon="STOCK_DND_MULTIPLE" 
+							domain="[]" context="{'group_by':'code'}" help="Code of Plan"/> 
+						<separator orientation="vertical" /> 
+						<filter string="User" name="group_user_id" icon="terp-personal" 
+							domain="[]" context="{'group_by':'user_id'}" help="User changes state plan"/> 
+					</group> 
+				</search>
+			</field>
+		</record>
+
+		<record model="ir.actions.act_window" id="df_budget_plan_historic_change_state_form">
+			<field name="res_model">df.budget.plan.historic.change.state</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree</field>
+			<field name="search_view_id" ref="df_budget_plan_historic_change_state_search_view" />
+			<field name="view_id" ref="df_budget_plan_historic_change_state_tree_view" />
+		</record>
+
+		<!-- historic rejected budget plan -->
+
+		<record model="ir.ui.view" id="df_budget_plan_historic_rejected_tree_view">
+			<field name="model">df.budget.plan.historic.rejected</field>
+			<field name="name">df.budget.plan.historic.rejected.tree.view</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Rejected Budget Plans" options='{"addable": false,"isClarkGable": false}'>
+					<field name="level" readonly="1" />
+					<field name="code" />
+					<field name="entity" />
+					<field name="year" />
+					<field name="currency" />
+					<field name ="measuring_unit"/>
+					<field name="period" />
+					<field name="tight" />
+					<field name="datetime" />
+					<field name="user_id" />
+					<button type="action"
+						name="%(df_budget_plan_restore_historic_rejected_wizard)d" string="Restore"
+						icon="gtk-properties" colspan="1" groups="df_budget_planning.df_group_budget_planning_manager"/>
+				</tree>
+			</field>
+		</record>
+
+		<!-- Form Historic Rejected Budget Plan -->
+		<record model="ir.ui.view" id="df_budget_plan_historic_rejected_form_view">
+			<field name="model">df.budget.plan.historic.rejected</field>
+			<field name="name">df.budget.plan.historic.rejected.form.view</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Rejected Budget Plan">
+					<!-- Indicators -->
+					<notebook colspan="6">
+						<page string="General Data">
+							<group colspan="6">
+								<field name="level" readonly="1" />
+								<field name="code" readonly="1" />
+								<field name="year" readonly="1" />
+								<field name="currency" readonly="1" />
+								<field name="measuring_unit" readonly="1" />
+								<field name="period" readonly="1" />
+							</group>
+
+							<separator string="Concept" colspan="6" />
+							<field name="company_id" readonly="1" />
+							<field name="analytic_account_id" readonly="1" attrs="{'invisible':[('level','!=','budget_plan')]}"/>
+							<field name="partner_id" readonly="1" attrs="{'invisible':[('level','!=','budget_plan')]}"/>
+
+							<group col="6" colspan="6" attrs="{'invisible':[('level','!=','budget_plan')]}">
+								<separator colspan="6"/>
+								<field name="tight" readonly="1" />
+								<field name="disaggregate" readonly="1" />
+								<field name="bunched" readonly="1" />
+							</group>
+						</page>
+
+						<page string="Base Currency">
+							<field name="historic_plan_indicator_ids" colspan="6"
+								nolabel="1" readonly="1">
+								<tree string="Indicators" colors="blue:type == 'view';">
+									<field name="indicator_id" />
+									<field name="type" invisible="1"/>
+									<field name="january" />
+									<field name="february" />
+									<field name="march" />
+									<field name="april" />
+									<field name="may" />
+									<field name="june" />
+									<field name="july" />
+									<field name="august" />
+									<field name="september" />
+									<field name="october" />
+									<field name="november" />
+									<field name="december" />
+									<field name="total_annual" />
+								</tree>
+								<form string="Indicator">
+									<field name="indicator_id" readonly="1" />
+									<field name="total_annual" />
+									<field name="january" />
+									<field name="february" />
+									<field name="march" />
+									<field name="april" />
+									<field name="may" />
+									<field name="june" />
+									<field name="july" />
+									<field name="august" />
+									<field name="september" />
+									<field name="october" />
+									<field name="november" />
+									<field name="december" />
+								</form>
+							</field>
+						</page>
+
+						<page string="Notes">
+							<field name="description" nolabel="1" readonly="1" />
+						</page>
+					</notebook>
+
+					<group colspan="6" col="6">
+						<group colspan="5"></group>
+						<button type="action"
+							name="%(df_budget_plan_restore_historic_rejected_wizard)d"
+							string="Restore" icon="gtk-properties" colspan="1" groups="df_budget_planning.df_group_budget_planning_manager"/>
+					</group>
+
+				</form>
+			</field>
+		</record>
+
+		<record model="ir.ui.view" id="df_budget_plan_historic_rejected_search_view">
+			<field name="model">df.budget.plan.historic.rejected</field>
+			<field name="name">df.budget.plan.historic.rejected.search.view</field>
+			<field name="type">search</field>
+			<field name="auto_refresh">1</field>
+			<field name="arch" type="xml">
+				 <search string="Rejected Budget Plans"> 
+					<group col="6" colspan="6">
+						<filter name="level_budget_plan" string="Budget Plan" 
+							domain="[('level','=','budget_plan')]" help="Rejected Budget Plans" icon="terp-camera_test" /> 
+						<filter name="level_general_budget_plan" string="General Budget Plan" 
+							domain="[('level','=','general_budget_plan')]" help="Rejected General Budget Plans" icon="terp-camera_test" />
+						<separator orientation="vertical" /> 
+						<filter name="period_annual" string="Annual"
+							domain="[('period','=','annual')]" help="Budget Plans with period: Annual" icon="terp-go-year" />
+						<filter name="period_monthly" string="Monthly"
+							domain="[('period','=','monthly')]" help="Budget Plans with period: Monthly" icon="terp-go-month" /> 
+						<newline /> 
+						<field name="code" /> 
+						<field name="entity" /> 
+						<field name="year" /> 
+						<field name="currency" /> 
+						<field name="measuring_unit" />
+					</group> 
+					<newline /> 
+					<group expand="0" string="Extended Filter..."> 
+						<filter name="tight" string="Tight" domain="[('tight','=',True)]" 
+							help="Tight Budget Plans" icon="terp-camera_test" /> 
+						<filter name="disaggregate" string="Disaggregated" 
+							domain="[('disaggregate','=',True)]" help="Disaggregated Budget Plans" 
+							icon="terp-camera_test" /> 
+						<filter name="bunched" string="Bunched" domain="[('bunched','=',True)]" 
+							help="Bunched Budget Plans" icon="terp-camera_test" /> 
+						<field name="datetime" /> 
+						<field name="user_id"> 
+							<filter domain="[('user_id','=',uid)]" help="My plans rejected" 
+								icon="terp-personal" /> 
+						</field> 
+					</group> 
+					<newline /> 
+					<group expand="0" string="Group By..."> 
+						<filter string="Year" name="group_year_id" icon="terp-go-year" 
+							domain="[]" context="{'group_by':'year'}" help="Year of budget plan." /> 
+						<filter string="Currency" name="group_state_id" icon="terp-dolar" 
+							domain="[]" context="{'group_by':'currency'}" help="Currency of budget plan." /> 
+						<filter string="Concept" name="group_concept_id" icon="STOCK_DND" 
+							domain="[]" context="{'group_by':'entity'}" help="Budget concept: Company, cost center or client / supplier that owns the budget." /> 
+						<filter string="Code" name="group_code_id" icon="STOCK_DND_MULTIPLE" 
+							domain="[]" context="{'group_by':'code'}" help="Code of budget plan." /> 
+						<filter string="User" name="group_user_id" icon="terp-personal" 
+							domain="[]" context="{'group_by':'user_id'}" help="User rejects the plan" /> 
+					</group> 
+				</search>
+			</field>
+		</record>
+
+		<record model="ir.actions.act_window" id="df_budget_plan_historic_rejected_form">
+			<field name="res_model">df.budget.plan.historic.rejected</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="search_view_id" ref="df_budget_plan_historic_rejected_search_view" />
+			<field name="view_id" ref="df_budget_plan_historic_rejected_tree_view" />
+		</record>
+	</data>
+</openerp> 

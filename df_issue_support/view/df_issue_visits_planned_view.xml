@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+
+		<record id="df_issue_visits_planned_form_view" model="ir.ui.view">
+			<field name="name">df.issue.visits.planned.form</field>
+			<field name="model">df.issue.visits.planned</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Visit Planned">
+					<group col="2" colspan="2">			
+					    <field name="company_id" select="1" required="True"  on_change="onchange_company(company_id)" attrs="{'readonly':[('state','in',['done'])]}"/>								
+						<field name="partner_ids" invisible="True"/>
+						<field name="contract_type_id" invisible="True" />
+						<field name="partner_id" domain="[('id', 'in', eval(partner_ids)),('company_id', '=', company_id)]" string="Client" required="True" options='{"nocreate": true}'/>
+						<field name="contract_id" colspan="2"  domain="[('partner_id','=',partner_id),('contract_type_id','in',eval(contract_type_id)),('active','=',True)]" attrs="{'readonly':[('state','in',['done'])]}"/>
+					 	<field name="product_ids"  domain="[('line_id', '=', contract_id)]" attrs="{'readonly':[('state','in',['done'])]}" 
+                                	widget="many2one" options='{"nocreate": true}' on_change="onchange_write_product(product_ids)"/>		
+                        <field name="product_id" colspan="2" invisible="True" /> 
+					    <field name="duration" />
+					</group>
+					<group colspan="2" col="2">
+						<field name="date_planned" select="1" required="True"/>
+						<field name="responsible_employee_id" select="1" required="True" options='{"nocreate": true}'/>
+						<field name="real_date" select="1"/>
+						<field name="partner_address_id"/>
+					</group> 
+					<separator colspan="4" string="Comments"/>
+                    		<field name="comments" colspan="4" nolabel="1"/>
+                    		<separator colspan="4"/>
+					<separator colspan="4"/>
+					<group col="8" colspan="4">
+					            <field name="state" select="1" widget="statusbar" statusbar_visible="not held,held,cancelled" />
+                                <button name="case_cancel"
+                                    states="not held" string="Cancel"
+                                    type="object" icon="gtk-cancel" 
+                                    help="This action will cancel visit" />
+                                <button name="case_done"
+                                    states="not held"
+                                    string="Done" type="object"
+                                    icon="gtk-jump-to"
+                                    help="This action will done the visit" />
+                                <button name="case_reset"
+                                    states="held,cancelled"
+                                    string="Reset to New" type="object"
+                                    icon="gtk-convert"
+                                    help="This action will reset to new the visit" />    
+                            </group>                         
+				</form>
+			</field>
+		</record>
+
+		
+		<record model="ir.ui.view" id="df_issue_visits_planned_search_view">
+			<field name="name">df.issue.visits.planned.search</field>
+			<field name="model">df.issue.visits.planned</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Visits Planned">
+				    <field name="partner_id" widget="selection" string="Client" />
+					<field name="product_id" widget="selection" />
+					<newline/>  
+					<group expand="0" string="Group By...">
+                        <filter string="Client" icon="terp-partner"
+                            domain="[]" help="Group by Partner"
+                            context="{'group_by':'partner_id'}" />
+                        <filter string="Product" icon="terp-product"
+                            domain="[]" help="Group by Product"
+                            context="{'group_by':'product_id'}" />
+                    </group>
+				</search>
+			</field>
+		</record>
+		
+		<record model="ir.ui.view" id="df_issue_visits_planned_calendar_view">
+        <field name="name">df.issue.visits.planned.calendar</field>
+        <field name="model">df.issue.visits.planned</field>
+        <field name="type">calendar</field>
+        <field name="priority" eval="2"/>
+        <field name="arch" type="xml">
+            <calendar string="Visits"  color="responsible_employee_id" date_start="date_planned" date_delay="duration" >
+                <field name="name"/>
+                <field name="partner_id"/>
+            </calendar>
+        </field>
+    </record> 
+    
+    
+    
+    
+		<record id="df_action_visits_planned" model="ir.actions.act_window">
+			<field name="res_model">df.issue.visits.planned</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,calendar,form</field>
+			<field name="view_id" ref="df_issue_visits_planned_search_view" />
+		</record>
+
+		
+		<record id="df_issue_visits_planned_tree_view" model="ir.ui.view">
+			<field name="name">df.issue.visits.planned.tree</field>
+			<field name="model">df.issue.visits.planned</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Visits Planned" colors="gray:state in ('cancelled','held')">
+					<field name="partner_id" />
+					<field name="product_id" />					
+					<field name="date_planned" />
+					<field name="responsible_employee_id"  />
+					<field name="state"/> 
+					<button name="case_cancel"
+                    states="new" string="Cancel"
+                    type="object" icon="gtk-cancel" 
+                    help="This action will cancel visit" />
+                    <button name="case_done"
+                    states="new"
+                    string="Done" type="object"
+                    icon="gtk-jump-to"
+                    help="This action will done the visit" />
+                    <button name="case_reset"
+                    states="done,cancel"
+                    string="Reset to New" type="object"
+                    icon="gtk-convert"
+                    help="This action will reset to new the visit" />
+				</tree>
+			</field>
+		</record>
+
+		<menuitem name="Scheduled Visits" id="df_issue_visits_planned_group_menu"
+			parent="df_issue_support_group_menu" action="df_action_visits_planned"
+			sequence="5"  />
+      
+
+	</data>
+</openerp>

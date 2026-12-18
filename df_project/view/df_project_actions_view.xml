@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+	
+	    <!-- Search View-->
+	    <record model="ir.ui.view" id="df_actions_search_view">
+	        <field name="name">df.actions.search</field>
+	        <field name="model">df.project.actions</field>
+	        <field name="type">search</field>
+	        <field name="arch" type="xml">
+	            <search string="Actions">
+	            	<field name="name"/>
+	            	<field name="summary"/>
+	            	<field name="action_type"/>
+	            	<field name="state"/>	            	           	
+	            	<field name="project_id"/>
+	            	<field name="generated_by_id"/>	
+					<newline/>						
+					<group expand="0" string="Group By...">
+						<filter string="Type" domain="[]" context="{'group_by':'action_type'}"
+							help="Group by type" />
+						<filter string="Project" domain="[]" context="{'group_by':'project_id'}"
+							help="Group by project" />	
+						<filter string="State" domain="[]" context="{'group_by':'state'}"
+							help="Group by state" />													
+					</group>	            	
+	            </search>
+	        </field>
+    	</record>
+	
+		<!-- Form View -->
+		<record model="ir.ui.view" id="df_actions_form_view">
+			<field name="name">df.actions.form</field>
+			<field name="model">df.project.actions</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Action" col="8">
+					<group colspan="6" col="4">
+						<field name="name"/>
+		            	<field name="action_type"/>
+		            	<field name="project_id" invisible="1"/>
+		            	<field name="task_id" domain="[('project_id', '=', project_id)]" context="{'project_id': project_id}"/>		            	
+		            	<field name="generated_by_id" context="{'default_project_id': project_id}"/>		            	
+		            	<field name="detection_date"/>
+		            	<field colspan="4" name="summary"/>
+		            	<field colspan="4" name="description"/>
+		            </group>
+
+		            <separator colspan="8"/>
+					<field name="state" select="1" widget="statusbar" statusbar_visible="inprocess,approved,postponed,rejected,implemented,closed" statusbar_colors='{"active":"blue"}'/>
+					<button name="btn_approve" string="Approve" icon="gtk-execute"
+								help="Approve this action" type="object" />
+					<button name="btn_postpone" string="Postpone" icon="gtk-stop"
+								help="Postpone this action" type="object" />
+					<button name="btn_reject" string="Reject" icon="gtk-cancel"
+								help="Reject this action" type="object" />
+					<button name="btn_implement" string="Implement" icon="gtk-apply"
+								help="Set state to Implemented for this action" type="object" />
+					<button name="btn_close" string="Closed" icon="gtk-close"
+								help="Close this action" type="object"/>
+				</form>
+			</field>
+		</record>
+		
+		<!-- Tree View -->
+		<record model="ir.ui.view" id="df_actions_tree_view">
+			<field name="name">df.actions.tree</field>
+			<field name="model">df.project.actions</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Actions">
+					<field name="name"/>
+					<field name="summary"/>
+	            	<field name="action_type"/>	            	
+	            	<field name="project_id" select="1"/>
+	            	<field name="generated_by_id" select="1"/>
+	            	<field name="detection_date"/>       	
+	            	<field name="description"/>
+	            	<field name="state" select="1"/>
+	            	
+					<button name="btn_approve" string="Approve" icon="gtk-execute"
+								help="Approve this action" type="object" />
+					<button name="btn_postpone" string="Postpone" icon="gtk-stop"
+								help="Postpone this action" type="object" />
+					<button name="btn_reject" string="Reject" icon="gtk-cancel"
+								help="Reject this action" type="object" />
+					<button name="btn_implement" string="Implement" icon="gtk-apply"
+								help="Set state to Implemented for this action" type="object" />
+					<button name="btn_close" string="Closed" icon="gtk-close"
+								help="Close this action" type="object"/>
+				</tree>
+			</field>
+		</record>
+
+		<!-- Action -->
+<!--
+		<record model="ir.actions.act_window" id="df_action_actions_view">
+			<field name="res_model">df.project.actions</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="help">Leading and managing a project execution require the implementation of preventive and corrective actions.
+				Preventive actions are adopted to reduce the probability of potential negative consequences.
+				Approved corrective actions will cause the expected results of the project comply with the project management plan.</field>
+		</record>-->
+	
+		
+		<!-- Menuitems -->
+<!--		<menuitem id="df_actions_top_menu" name="Actions" action="df_action_actions_view" parent="project.menu_project_management" sequence="4"/-->
+	</data>
+</openerp>
+

@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>    
+    <data noupdate="0">   
+        
+        <record id="df_maintenance_intervention_activity_340000001" model="df.maintenance.intervention.activity">
+			<field name="name">Revisar salideros de aceite y combustible</field>
+			<field eval="1" name="sequence"/>			
+		</record>
+		
+		<record id="df_maintenance_intervention_activity_340000005" model="df.maintenance.intervention.activity">
+			<field name="name">Cambio de aceite al motor</field>
+			<field eval="1" name="sequence"/>
+		</record>
+		
+		<record id="df_maintenance_intervention_activity_340000007" model="df.maintenance.intervention.activity">
+			<field name="name">Limpiar PC</field>
+			<field eval="1" name="sequence"/>
+		</record>
+		
+		<record id="df_maintenance_intervention_activity_340000011" model="df.maintenance.intervention.activity">
+			<field name="name">Revisar Disco duro</field>
+			<field eval="1" name="sequence"/>
+		</record>
+		
+		<!-- df.maintenance.intervention.job -->
+		<record id="df_maintenance_intervention_job_340000001" model="df.maintenance.intervention.job">
+			<field name="job_id" ref="hr.job_developer"/>
+			<field eval="8.0" name="time"/>
+		</record>
+		
+		<record id="df_maintenance_intervention_job_340000002" model="df.maintenance.intervention.job">
+			<field name="job_id" ref="hr.job_hrm"/>
+			<field eval="6.0" name="time"/>
+		</record>
+		
+		<record id="df_maintenance_intervention_job_340000003" model="df.maintenance.intervention.job">
+			<field name="job_id" ref="df_hr_base.job_esp_sup"/>
+			<field eval="5.0" name="time"/>
+		</record>
+		
+		<record id="df_maintenance_intervention_job_340000004" model="df.maintenance.intervention.job">
+			<field name="job_id" ref="df_hr_base.job_esp_sup"/>
+			<field eval="3.0" name="time"/>
+		</record>
+		
+        <!-- df.maintenance.intervention -->
+        <record id="df_maintenance_intervention_340000001" model="df.maintenance.intervention">
+			<field name="name">M1</field>
+			<field name="abbreviation">M1</field>
+			<field eval="2.0" name="duration"/>
+			<field name="activity_ids" eval="[(6, 0, [ref('df_maintenance_intervention_activity_340000001'),])]"/>
+			<field name="job_ids" eval="[(6, 0, [ref('df_maintenance_intervention_job_340000001'),])]"/>
+		</record>
+		
+		<record id="df_maintenance_intervention_340000002" model="df.maintenance.intervention">
+			<field name="name">M2</field>
+			<field name="abbreviation">M2</field>
+			<field eval="7.0" name="duration"/>
+			<field name="inclusion_id" ref="df_maintenance_intervention_340000001"/>
+			<field name="activity_ids" eval="[(6, 0, [ref('df_maintenance_intervention_activity_340000005'),])]"/>
+			<field name="job_ids" eval="[(6, 0, [ref('df_maintenance_intervention_job_340000002'),])]"/>
+		</record>
+		
+		<record id="df_maintenance_intervention_340000003" model="df.maintenance.intervention">
+			<field name="name">M3</field>
+			<field name="abbreviation">M3</field>
+			<field eval="8.0" name="duration"/>
+			<field name="activity_ids" eval="[(6, 0, [ref('df_maintenance_intervention_activity_340000007'),])]"/>
+			<field name="job_ids" eval="[(6, 0, [ref('df_maintenance_intervention_job_340000003'),])]"/>
+		</record>
+		
+		<record id="df_maintenance_intervention_340000004" model="df.maintenance.intervention">
+			<field name="name">M4</field>
+			<field name="abbreviation">M4</field>
+			<field eval="1.0" name="downtime"/>
+			<field eval="10.0" name="duration"/>
+			<field name="inclusion_id" ref="df_maintenance_intervention_340000003"/>
+			<field name="activity_ids" eval="[(6, 0, [ref('df_maintenance_intervention_activity_340000011'),])]"/>
+			<field name="job_ids" eval="[(6, 0, [ref('df_maintenance_intervention_job_340000004'),])]"/>
+		</record>
+		
+		<!-- df.maintenance.intervention.activity -->		
+		<record id="df_maintenance_intervention_activity_340000002" model="df.maintenance.intervention.activity">
+			<field name="intervention_id" ref="df_maintenance_intervention_340000001"/>
+			<field name="name">Daños en mangueras y conexiones electricas</field>
+			<field eval="2" name="sequence"/>
+		</record>
+		
+		<record id="df_maintenance_intervention_activity_340000003" model="df.maintenance.intervention.activity">
+			<field name="intervention_id" ref="df_maintenance_intervention_340000001"/>
+			<field name="name">Existencia de ruidos anormales y vibracion en el motor</field>
+			<field eval="3" name="sequence"/>
+		</record>
+		
+		<record id="df_maintenance_intervention_activity_340000004" model="df.maintenance.intervention.activity">
+			<field name="intervention_id" ref="df_maintenance_intervention_340000001"/>
+			<field name="name">Cambiar filtros de aceite</field>
+			<field eval="4" name="sequence"/>
+		</record>
+		
+		<record id="df_maintenance_intervention_activity_340000006" model="df.maintenance.intervention.activity">
+			<field name="intervention_id" ref="df_maintenance_intervention_340000002"/>
+			<field name="name">Control de baterias</field>
+			<field eval="2" name="sequence"/>
+		</record>
+		
+		<record id="df_maintenance_intervention_activity_340000008" model="df.maintenance.intervention.activity">
+			<field name="intervention_id" ref="df_maintenance_intervention_340000003"/>
+			<field name="name">Revisar ventilador de PC</field>
+			<field eval="2" name="sequence"/>
+		</record>
+		
+		<record id="df_maintenance_intervention_activity_340000009" model="df.maintenance.intervention.activity">
+			<field name="intervention_id" ref="df_maintenance_intervention_340000003"/>
+			<field name="name">Revisar Memoria RAM</field>
+			<field eval="3" name="sequence"/>
+		</record>
+		
+		<record id="df_maintenance_intervention_activity_340000010" model="df.maintenance.intervention.activity">
+			<field name="intervention_id" ref="df_maintenance_intervention_340000003"/>
+			<field name="name">Cambio de Memoria RAM</field>
+			<field eval="4" name="sequence"/>
+		</record>
+		
+		<record id="df_maintenance_intervention_activity_340000012" model="df.maintenance.intervention.activity">
+			<field name="intervention_id" ref="df_maintenance_intervention_340000004"/>
+			<field name="name">Cambiar Disco duro</field>
+			<field eval="2" name="sequence"/>
+		</record>		
+		
+		
+		<!-- df.maintenance.intervention.product -->
+		<record id="df_maintenance_intervention_product_340000001" model="df.maintenance.intervention.product">
+			<field name="uom_id" ref="product.product_uom_unit"/>
+			<field name="intervention_id" ref="df_maintenance_intervention_340000001"/>
+			<field name="product_id" ref="product.product_product_span100"/>
+			<field eval="10.0" name="quantity"/>
+		</record>
+		
+		<record id="df_maintenance_intervention_product_340000002" model="df.maintenance.intervention.product">
+			<field name="uom_id" ref="product.product_uom_unit"/>
+			<field name="intervention_id" ref="df_maintenance_intervention_340000002"/>
+			<field name="product_id" ref="product.product_product_span100"/>
+			<field eval="5.0" name="quantity"/>
+		</record>
+		
+		<record id="df_maintenance_intervention_product_340000003" model="df.maintenance.intervention.product">
+			<field name="uom_id" ref="product.product_uom_unit"/>
+			<field name="intervention_id" ref="df_maintenance_intervention_340000003"/>
+			<field name="product_id" ref="product.product_product_ram"/>
+			<field eval="1.0" name="quantity"/>
+		</record>
+		
+		<record id="df_maintenance_intervention_product_340000004" model="df.maintenance.intervention.product">
+			<field name="uom_id" ref="product.product_uom_unit"/>
+			<field name="intervention_id" ref="df_maintenance_intervention_340000004"/>
+			<field name="product_id" ref="product.product_product_hdd1"/>
+			<field eval="1.0" name="quantity"/>
+		</record>
+		
+		<!-- df.maintenance.template -->
+		<record id="df_maintenance_template_340000001" model="df.maintenance.template">
+			<field name="regimen">calendar</field>
+			<field name="name">Matriz1</field>
+			<field eval="1" name="frequency_schedule"/>
+			<field name="state">confirmed</field>
+			<field name="uom_calendar">day</field>
+		</record>
+		
+		<record id="df_maintenance_template_340000002" model="df.maintenance.template">
+			<field name="regimen">reading</field>
+			<field name="name">Matriz 2</field>
+			<field name="uom_id" ref="product.uom_hour"/>
+			<field name="state">confirmed</field>
+			<field eval="500" name="reading_frequency"/>
+		</record>
+		
+		<record id="df_maintenance_template_340000003" model="df.maintenance.template">
+			<field name="regimen">both</field>
+			<field name="name">Matriz 3</field>
+			<field eval="2" name="frequency_schedule"/>
+			<field name="uom_id" ref="product.product_uom_km"/>
+			<field name="state">confirmed</field>
+			<field name="uom_calendar">month</field>
+			<field eval="1000" name="reading_frequency"/>
+		</record>
+		
+		<!-- df.maintenance.intervention.template -->
+		<record id="df_maintenance_intervention_template_340000001" model="df.maintenance.intervention.template">
+			<field name="intervention_id" ref="df_maintenance_intervention_340000001"/>
+			<field name="template_id" ref="df_maintenance_template_340000001"/>
+			<field eval="180" name="number_interval"/>
+		</record>
+		
+		<record id="df_maintenance_intervention_template_340000002" model="df.maintenance.intervention.template">
+			<field name="intervention_id" ref="df_maintenance_intervention_340000002"/>
+			<field name="template_id" ref="df_maintenance_template_340000001"/>
+			<field eval="365" name="number_interval"/>
+		</record>
+		
+		<record id="df_maintenance_intervention_template_340000003" model="df.maintenance.intervention.template">
+			<field name="intervention_id" ref="df_maintenance_intervention_340000003"/>
+			<field name="template_id" ref="df_maintenance_template_340000002"/>
+			<field eval="1" name="number_interval"/>
+		</record>
+		
+		<record id="df_maintenance_intervention_template_340000004" model="df.maintenance.intervention.template">
+			<field name="intervention_id" ref="df_maintenance_intervention_340000004"/>
+			<field name="template_id" ref="df_maintenance_template_340000002"/>
+			<field eval="2" name="number_interval"/>
+		</record>
+		
+		<record id="df_maintenance_intervention_template_340000005" model="df.maintenance.intervention.template">
+			<field name="intervention_id" ref="df_maintenance_intervention_340000001"/>
+			<field name="template_id" ref="df_maintenance_template_340000003"/>
+			<field eval="1" name="number_interval"/>
+		</record>
+		<record id="df_maintenance_intervention_template_340000006" model="df.maintenance.intervention.template">
+			<field name="intervention_id" ref="df_maintenance_intervention_340000002"/>
+			<field name="template_id" ref="df_maintenance_template_340000003"/>
+			<field eval="2" name="number_interval"/>
+		</record>
+		
+		<!-- df.reading.record -->
+		<record id="df_reading_record_340000001" model="df.reading.record">
+			<field eval="0" name="calc_usage"/>
+			<field name="resource_id" ref="df_maintenance.df_resource_340000001"/>
+			<field eval="10" name="average_value"/>
+			<field name="uom_id" ref="product.uom_hour"/>
+			<field name="reading_date">2013-05-22</field>
+			<field eval="200" name="reading_value"/>
+			<field eval="200" name="accumulated_value"/>
+			<field eval="0" name="base_value"/>
+			<field eval="350" name="next_maintenance_value"/>
+			<field eval="150" name="availability"/>
+		</record>
+		
+		<record id="df_reading_record_340000002" model="df.reading.record">
+			<field eval="0" name="calc_usage"/>
+			<field name="resource_id" ref="df_maintenance.df_resource_340000004"/>
+			<field eval="100" name="average_value"/>
+			<field name="uom_id" ref="product.product_uom_km"/>
+			<field name="reading_date">2013-05-16</field>
+			<field eval="500" name="reading_value"/>
+			<field eval="500" name="accumulated_value"/>
+			<field eval="0" name="base_value"/>
+			<field eval="0" name="availability"/>
+		</record>
+		
+		<record id="df_reading_record_340000003" model="df.reading.record">
+			<field eval="0" name="calc_usage"/>
+			<field name="resource_id" ref="df_maintenance.df_resource_340000002"/>
+			<field eval="10" name="average_value"/>
+			<field name="uom_id" ref="product.uom_hour"/>
+			<field name="reading_date">2013-05-23</field>
+			<field eval="0" name="reading_value"/>
+			<field eval="0" name="accumulated_value"/>
+			<field eval="0" name="base_value"/>
+			<field eval="0" name="availability"/>
+		</record>
+		
+		<!-- df.maintenance.object -->
+		<record id="df_maintenance.df_maintenance_object_340000001" model="df.maintenance.object">
+			<field name="reading_id" ref="df_reading_record_340000001"/>
+			<field name="maintenance_template_id" ref="df_maintenance_template_340000002"/>
+		</record>
+		
+		<record id="df_maintenance.df_maintenance_object_340000002" model="df.maintenance.object">
+			<field name="reading_id" ref="df_reading_record_340000002"/>
+			<field name="maintenance_template_id" ref="df_maintenance_template_340000003"/>
+		</record>
+		
+		<record id="df_maintenance.df_maintenance_object_340000003" model="df.maintenance.object">
+			<field name="maintenance_template_id" ref="df_maintenance_template_340000001"/>
+		</record>
+		
+		<record id="df_maintenance.df_maintenance_object_340000004" model="df.maintenance.object">
+			<field name="maintenance_template_id" ref="df_maintenance_template_340000001"/>
+		</record>
+		
+		<record id="df_maintenance.df_maintenance_object_340000005" model="df.maintenance.object">
+			<field name="reading_id" ref="df_reading_record_340000003"/>
+			<field name="maintenance_template_id" ref="df_maintenance_template_340000002"/>
+		</record>
+		
+		<!-- df.work_order -->
+		<record id="df_work_order_340000008" model="df.work.order"/>
+		
+		<record id="df_work_order_340000009" model="df.work.order"/>
+			
+		<record id="df_work_order_340000010" model="df.work.order"/>
+				
+		<!-- df.maintenance.work_order -->
+		<record id="df_maintenance_work_order_340000007" model="df.maintenance.work.order">
+			<field name="work_type">preventive</field>	
+			<field name="work_order_id" ref="df_work_order_340000008"/>
+			<field name="date_start" eval="time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())"/>			
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000003"/>
+			<field name="priority">normal</field>
+			<field name="intervention_id" ref="df_maintenance_intervention_340000001"/>
+		</record>
+		
+		<record id="df_maintenance_work_order_340000011" model="df.maintenance.work.order">
+			<field name="work_type">preventive</field>
+			<field name="work_order_id" ref="df_work_order_340000009"/>
+			<field name="date_start" eval="time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())"/>	
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000005"/>
+			<field name="priority">normal</field>
+			<field name="intervention_id" ref="df_maintenance_intervention_340000003"/>
+		</record>
+		
+		<record id="df_maintenance_work_order_340000012" model="df.maintenance.work.order">
+			<field name="work_type">preventive</field>
+			<field name="work_order_id" ref="df_work_order_340000010"/>
+			<field name="date_start" eval="time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())"/>	
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000001"/>
+			<field name="priority">normal</field>
+			<field name="intervention_id" ref="df_maintenance_intervention_340000004"/>
+		</record>
+		
+		<!-- df.work_order_activity -->	
+		<record id="df_work_order_activity_340000008" model="df.work.order.activity">
+			<field name="order_id" ref="df_work_order_340000008"/>
+			<field eval="0" name="done"/>
+			<field name="name">Revisar salideros de aceite y combustible</field>
+			<field eval="1" name="sequence"/>
+		</record>
+		
+		<record id="df_work_order_activity_340000009" model="df.work.order.activity">
+			<field name="order_id" ref="df_work_order_340000008"/>
+			<field eval="0" name="done"/>
+			<field name="name">Daños en mangueras y conexiones electricas</field>
+			<field eval="2" name="sequence"/>
+		</record>
+		
+		<record id="df_work_order_activity_340000010" model="df.work.order.activity">
+			<field name="order_id" ref="df_work_order_340000008"/>
+			<field eval="0" name="done"/>
+			<field name="name">Existencia de ruidos anormales y vibracion en el motor</field>
+			<field eval="3" name="sequence"/>
+		</record>
+		
+		<record id="df_work_order_activity_340000011" model="df.work.order.activity">
+			<field name="order_id" ref="df_work_order_340000008"/>
+			<field eval="0" name="done"/>
+			<field name="name">Cambiar filtros de aceite</field>
+			<field eval="4" name="sequence"/>
+		</record>
+		
+		<record id="df_work_order_activity_340000012" model="df.work.order.activity">
+			<field name="order_id" ref="df_work_order_340000009"/>
+			<field eval="0" name="done"/>
+			<field name="name">Limpiar PC</field>
+			<field eval="1" name="sequence"/>
+		</record>
+		
+		<record id="df_work_order_activity_340000013" model="df.work.order.activity">
+			<field name="order_id" ref="df_work_order_340000009"/>
+			<field eval="0" name="done"/>
+			<field name="name">Revisar ventilador de PC</field>
+			<field eval="2" name="sequence"/>
+		</record>
+		
+		<record id="df_work_order_activity_340000014" model="df.work.order.activity">
+			<field name="order_id" ref="df_work_order_340000009"/>
+			<field eval="0" name="done"/>
+			<field name="name">Revisar Memoria RAM</field>
+			<field eval="3" name="sequence"/>
+		</record>
+		
+		<record id="df_work_order_activity_340000015" model="df.work.order.activity">
+			<field name="order_id" ref="df_work_order_340000009"/>
+			<field eval="0" name="done"/>
+			<field name="name">Cambio de Memoria RAM</field>
+			<field eval="4" name="sequence"/>
+		</record>
+		
+		<record id="df_work_order_activity_340000016" model="df.work.order.activity">
+			<field name="order_id" ref="df_work_order_340000010"/>
+			<field eval="0" name="done"/>
+			<field name="name">Limpiar PC</field>
+			<field eval="1" name="sequence"/>
+		</record>
+		
+		<record id="df_work_order_activity_340000017" model="df.work.order.activity">
+			<field name="order_id" ref="df_work_order_340000010"/>
+			<field eval="0" name="done"/>
+			<field name="name">Revisar ventilador de PC</field>
+			<field eval="2" name="sequence"/>
+		</record>
+		
+		<record id="df_work_order_activity_340000018" model="df.work.order.activity">
+			<field name="order_id" ref="df_work_order_340000010"/>
+			<field eval="0" name="done"/>
+			<field name="name">Revisar Memoria RAM</field>
+			<field eval="3" name="sequence"/>
+		</record>
+		
+		<record id="df_work_order_activity_340000019" model="df.work.order.activity">
+			<field name="order_id" ref="df_work_order_340000010"/>
+			<field eval="0" name="done"/>
+			<field name="name">Cambio de Memoria RAM</field>
+			<field eval="4" name="sequence"/>
+		</record>
+		
+		<record id="df_work_order_activity_340000020" model="df.work.order.activity">
+			<field name="order_id" ref="df_work_order_340000010"/>
+			<field eval="0" name="done"/>
+			<field name="name">Revisar Disco duro</field>
+			<field eval="5" name="sequence"/>
+		</record>
+		
+		<record id="df_work_order_activity_340000021" model="df.work.order.activity">
+			<field name="order_id" ref="df_work_order_340000010"/>
+			<field eval="0" name="done"/>
+			<field name="name">Cambiar Disco duro</field>
+			<field eval="6" name="sequence"/>
+		</record>
+		
+		<!-- df.work.order.product -->
+		<record id="df_work_order_product_340000001" model="df.work.order.product">
+			<field name="order_id" ref="df_work_order_340000008"/>
+			<field name="product_uom" ref="product.product_uom_unit"/>
+			<field name="product_id" ref="product.product_product_span100"/>
+			<field eval="10.0" name="product_req"/>
+			<field eval="1.00" name="price_unit"/>
+		</record>
+		
+		<record id="df_work_order_product_340000002" model="df.work.order.product">
+		    <field name="order_id" ref="df_work_order_340000009"/>
+			<field name="product_uom" ref="product.product_uom_unit"/>
+			<field name="product_id" ref="product.product_product_ram"/>
+			<field eval="1.0" name="product_req"/>
+			<field eval="40.00" name="price_unit"/>			
+		</record>
+		
+		<record id="df_work_order_product_340000003" model="df.work.order.product">
+		    <field name="order_id" ref="df_work_order_340000010"/>
+			<field name="product_uom" ref="product.product_uom_unit"/>
+			<field name="product_id" ref="product.product_product_ram"/>
+			<field eval="1.0" name="product_req"/>
+			<field eval="40.00" name="price_unit"/>			
+		</record>
+		
+		<record id="df_work_order_product_340000004" model="df.work.order.product">
+		    <field name="order_id" ref="df_work_order_340000010"/>
+			<field name="product_uom" ref="product.product_uom_unit"/>
+			<field name="product_id" ref="product.product_product_hdd1"/>
+			<field eval="1.0" name="product_req"/>
+			<field eval="40.00" name="price_unit"/>			
+		</record>
+		
+		<!-- df.maintenance.schedule -->
+		<record id="df_maintenance_schedule_340000001" model="df.maintenance.schedule">
+			<field name="next_execution_schedule">2013-05-23</field>
+			<field eval="340000002" name="category_tool_id"/>
+			<field eval="180" name="frequency_schedule"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000003"/>
+			<field name="order_id" ref="df_maintenance_work_order_340000007"/>
+			<field name="intervention_id" ref="df_maintenance_intervention_340000001"/>			
+		</record>
+		
+		<record id="df_maintenance_schedule_340000002" model="df.maintenance.schedule">
+			<field name="next_execution_schedule">2014-05-22</field>
+			<field eval="340000002" name="category_tool_id"/>
+			<field eval="365" name="frequency_schedule"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000003"/>
+			<field name="intervention_id" ref="df_maintenance_intervention_340000002"/>
+		</record>
+		
+		<record id="df_maintenance_schedule_340000003" model="df.maintenance.schedule">
+			<field eval="340000001" name="category_tool_id"/>
+			<field name="next_reading_date">2013-07-11</field>
+			<field eval="700" name="next_execution_reading"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000001"/>
+			<field name="intervention_id" ref="df_maintenance_intervention_340000003"/>
+			<field eval="500" name="reading_frequency"/>
+		</record>
+		
+		<record id="df_maintenance_schedule_340000004" model="df.maintenance.schedule">
+			<field eval="340000001" name="category_tool_id"/>
+			<field name="next_reading_date">2013-08-30</field>
+			<field eval="1200" name="next_execution_reading"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000001"/>
+			<field name="intervention_id" ref="df_maintenance_intervention_340000004"/>
+			<field eval="1000" name="reading_frequency"/>
+			<field name="order_id" ref="df_maintenance_work_order_340000012"/>
+		</record>
+		
+		<record id="df_maintenance_schedule_340000005" model="df.maintenance.schedule">
+			<field name="next_execution_schedule">2013-07-23</field>
+			<field eval="340000002" name="category_tool_id"/>
+			<field name="next_reading_date">2013-05-26</field>
+			<field eval="1500" name="next_execution_reading"/>
+			<field eval="2" name="frequency_schedule"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000002"/>
+			<field name="intervention_id" ref="df_maintenance_intervention_340000001"/>
+			<field eval="1000" name="reading_frequency"/>
+		</record>
+		
+		<record id="df_maintenance_schedule_340000006" model="df.maintenance.schedule">
+			<field name="next_execution_schedule">2013-09-23</field>
+			<field eval="340000002" name="category_tool_id"/>
+			<field name="next_reading_date">2013-06-05</field>
+			<field eval="2500" name="next_execution_reading"/>
+			<field eval="4" name="frequency_schedule"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000002"/>
+			<field name="intervention_id" ref="df_maintenance_intervention_340000002"/>
+			<field eval="2000" name="reading_frequency"/>
+		</record>
+		
+		<record id="df_maintenance_schedule_340000007" model="df.maintenance.schedule">
+			<field name="next_execution_schedule">2013-05-24</field>
+			<field eval="340000004" name="category_tool_id"/>
+			<field eval="180" name="frequency_schedule"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000004"/>
+			<field name="intervention_id" ref="df_maintenance_intervention_340000001"/>
+		</record>
+		
+		<record id="df_maintenance_schedule_340000008" model="df.maintenance.schedule">
+			<field name="next_execution_schedule">2014-05-23</field>
+			<field eval="340000004" name="category_tool_id"/>
+			<field eval="365" name="frequency_schedule"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000004"/>
+			<field name="intervention_id" ref="df_maintenance_intervention_340000002"/>
+		</record>
+		
+		<record id="df_maintenance_schedule_340000009" model="df.maintenance.schedule">
+			<field eval="340000001" name="category_tool_id"/>
+			<field name="next_reading_date">2013-06-02</field>
+			<field eval="100" name="next_execution_reading"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000005"/>
+			<field name="intervention_id" ref="df_maintenance_intervention_340000003"/>
+			<field name="order_id" ref="df_maintenance_work_order_340000011"/>
+			<field eval="100" name="reading_frequency"/>
+		</record>
+		
+		<record id="df_maintenance_schedule_340000010" model="df.maintenance.schedule">
+			<field eval="340000001" name="category_tool_id"/>
+			<field name="next_reading_date">2013-06-12</field>
+			<field eval="200" name="next_execution_reading"/>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000005"/>
+			<field name="intervention_id" ref="df_maintenance_intervention_340000004"/>			
+			<field eval="200" name="reading_frequency"/>
+		</record>		
+		
+		
+		
+		<workflow action="button_open" model="df.maintenance.work.order" ref="df_maintenance_work_order_340000007"/>
+		<workflow action="button_open" model="df.maintenance.work.order" ref="df_maintenance_work_order_340000011"/>
+		<workflow action="button_open" model="df.maintenance.work.order" ref="df_maintenance_work_order_340000012"/>
+		
+	</data>
+</openerp>

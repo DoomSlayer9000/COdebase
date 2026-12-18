@@ -1,0 +1,92 @@
+<?xml version="1.0"?>
+<openerp>
+    <data>
+    <!-- hr_salary_rule -->
+	<record id="hr_salary_rule_form_account_int" model="ir.ui.view">
+        <field name="name">hr.salary.rule.form.inherit</field>
+        <field name="model">hr.salary.rule</field>
+        <field name="inherit_id" ref="df_payroll_config.hr_salary_rule_form"/>
+        <field name="arch" type="xml">
+          <xpath expr="/form/group/field[@name='appears_on_payslip']" position="after">
+					<field name="financial_id"/>
+		  </xpath>
+		  
+          <xpath expr="/form/notebook/page[@string='General']" position="after">
+                <page string="Accounting">
+                    <field name="account_debit" domain="[('company_id', '=', company_id), ('type','&lt;&gt;','view'), ('type','&lt;&gt;','consolidation')]"/>
+                    <field name="account_credit" domain="[('company_id', '=', company_id), ('type','&lt;&gt;','view'), ('type','&lt;&gt;','consolidation')]"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+	<!-- payslip_run -->
+	<record id="hr_payslip_run_search_account_int" model="ir.ui.view">
+        <field name="name">hr.payslip.run.search.inherit</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="type">search</field>
+        <field name="inherit_id" ref="hr_payroll.hr_payslip_run_filter"/>
+        <field name="arch" type="xml">
+            <field name="date_end" position="after">
+            	<newline/>
+                <field name="journal_id" widget="selection"/>
+            </field>
+        </field>
+    </record>
+
+	<record id="hr_payslip_run_tree_account_int" model="ir.ui.view">
+        <field name="name">hr.payslip.run.tree.inherit</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="type">tree</field>
+        <field name="inherit_id" ref="hr_payroll.hr_payslip_run_tree"/>
+        <field name="arch" type="xml">
+            <field name="date_end" position="after">
+                <field name="journal_id"/>
+            </field>
+        </field>
+    </record>
+
+	<!-- Nuevos campos -->
+	<record id="hr_payslip_run_form_account_int" model="ir.ui.view">
+        <field name="name">hr.payslip.run.form.inherit</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="type">form</field>
+        <field name="inherit_id" ref="df_payroll.view_hr_payslip_run_form_df_payroll"/>
+        <field name="arch" type="xml">
+        	<xpath expr="/form/group/field[@name='parent_id']" position="after">
+				<field name="journal_id" readonly="1" options='{"nocreate": true, "noopen": true}'
+					attrs="{'invisible':[('payroll_id','=', False)]}"/>
+                <field name="move_id" readonly="1" attrs="{'invisible':[('move_id','=', False)]}"/>
+			</xpath>
+			<xpath expr="/form/group/field[@name='payroll_id']" position="replace">
+					<field name="payroll_id" on_change="onchange_payroll(payroll_id)"/>
+				</xpath>
+			
+			<xpath expr="/form/group/button[@string='Close']" position="replace">
+					<button string="Generate move lines" colspan="1" icon="star-on" 
+						name="waiting_payslip_run" type="object" states="approved"/>
+					<label string="Waiting for move line to be posted." 
+						attrs="{'invisible':['|','!',('state','=','waiting'),('ready_from_account','=', True)]}"/>
+					<field name="ready_from_account" invisible="True"/>
+			</xpath>
+        </field>
+    </record>
+    
+    <!-- Payroll -->
+    <record id="view_df_payroll_form_inherit" model="ir.ui.view">
+    	<field name="name">hr.payroll.form.inherit</field>
+		<field name="model">hr.payroll</field>
+		<field name="type">form</field>
+        <field name="inherit_id" ref="df_payroll_config.view_df_payroll_form"/>
+        <field name="arch" type="xml">
+        	<xpath expr="/form/group/field[@name='code']" position="after">
+				<field name="journal_id" required="1" domain="[('type', '=', 'payroll'),]" context="{'type':'payroll'}"/>
+			</xpath>
+			<xpath expr="/form/group/field[@name='currency_id']" position="after">
+				<field name="indicator_id" colspan="4"/>
+			</xpath>
+        </field>
+    </record>
+    
+    </data>
+</openerp>

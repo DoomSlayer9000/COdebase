@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+    <!-- Model Class -->
+    <record model="ir.actions.act_window" id="df_action_issue_change_meeting_tree">
+      <field name="res_model">df.issue.change.meeting</field>
+      <field name="domain">[]</field>
+    </record>
+  
+		<!-- Issue Change Form -->
+		<record id="df_issue_change_meeting_form_view" model="ir.ui.view">
+			<field name="name">df.issue.change.meeting.form</field>
+			<field name="model">df.issue.change.meeting</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Meeting">
+          <group colspan="8" col="8">
+            <field name="date" colspan="8" />
+            <field name="issue_change_ids" colspan="8" string="Issues Change"> 
+               <tree editable="top" string="">
+                    <field name="issue_change_ids" invisible="True"/>
+                    <field name="issue_change_approved_ids" invisible="True"/>
+                    <field name="issue_change_id" string="Issue Change" 
+                    domain="[('id', 'in', eval(issue_change_ids)),
+                    		('id', 'not in', eval(issue_change_approved_ids))]"
+                    							 options='{"nocreate": true}'/>
+                   <!-- -->
+                    <field name="meeting_aproved" string="Approved"/>
+                </tree>
+            </field>
+            <field name="participants" colspan="8" string="Participants"/>
+            <field name="agreements" colspan="8" string="Agreements"/>
+          </group>  
+				</form>
+      </field>
+		</record>
+		
+		<!-- Issue Change Tree -->
+		<record id="df_issue_change_meeeting_tree_view" model="ir.ui.view">
+			<field name="name">df.issue.change.meeting.tree</field>
+			<field name="model">df.issue.change.meeting</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Meetings">
+                  <field name="date" />
+                  <field name="agreements" />
+				</tree>
+			</field>
+		</record>
+		
+		<!-- Issue Change Search -->
+		<record id="df_issue_change_meeting_search_view" model="ir.ui.view">
+			<field name="name">df.issue.change.meeting.search</field>
+			<field name="model">df.issue.change.meeting</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Meetings">
+          <filter icon="terp-go-today" string="Today"
+                  domain="[('date','&gt;=',current_date), ('date','&lt;=',current_date)]"
+                  help="Todays's Changes" />
+          <filter icon="terp-go-week" string="7 Days" 
+                  domain="[('date','&lt;',current_date), ('date','&gt;=',(datetime.date.today()-datetime.timedelta(days=7)).strftime('%%Y-%%m-%%d'))]" 
+                  help="Meetings during last 7 days" />
+        
+          <field name="date" select="1" />
+          <field name="agreements" select="1" />
+          
+          <newline/>
+                                   
+          <group expand="0" string="Group By...">
+            <filter string="Date" icon="terp-go-month"
+                    domain="[]" help="Group by Creation Date"
+                    context="{'group_by':'date'}" />
+          </group>
+				</search>
+			</field>
+		</record>		
+    
+   <menuitem name="Issue Change Meeting" id="df_issue_change_meeting_item_menu"
+             parent="df_change_item_menu" action="df_action_issue_change_meeting_tree" sequence="2" />
+	</data>
+</openerp>

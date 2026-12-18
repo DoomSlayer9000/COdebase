@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+       <record id="df_maintenance_preventive_programming_form_view" model="ir.ui.view">
+            <field name="name">Initialize Schedule</field>
+            <field name="model">df.maintenance.object.template</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Initialize Schedules">                    
+                    <group colspan="6">                         
+                        <field name="object_id" readonly="context.get('object_id', False)" domain="[('maintenance_template_id','=',False)]" on_change="onchange_object_template(template_id,object_id,context)"/>						
+						<field name="template_id" options='{"nocreate": true}' attrs="{'readonly': [('object_id','=',False)]}" on_change="onchange_object_template(template_id,object_id,context)" domain="[('state','=','confirmed')]"/>	
+                    </group>                     
+                    <field name="regimen" invisible="True"/> 
+                    <field name="record_id" invisible="True"/> 
+                    <group col="4" colspan="4" attrs="{'invisible': ['|','|',('regimen','not in',['both','reading']),('object_id','=', False),('template_id', '=', False)]}">
+                        <group col="2" colspan="2" string="Meter Data">
+                       	 	<field name="uom_id" readonly="True"/> 
+                            <field name="base_value"/> 
+                            <field name="accumulated_value"/> 
+                        </group> 
+                        <group col="2" colspan="2" string="Reading Data"> 
+                            <field name="last_reading_date" attrs="{'required': [('regimen','in',['both','reading'])]}"/> 
+                            <field name="last_reading_value" attrs="{'required': [('regimen','in',['both','reading'])]}" on_change="onchange_last_reading_value(base_value,last_reading_value)"/> 
+                            <field name="average_value" attrs="{'required': [('regimen','in',['both','reading'])]}"/> 
+                        </group>                        
+                    </group>
+                    
+                    <group colspan="4" col="5"> 
+                        <separator string="" colspan="4"/>  
+                        <group colspan="2" col="2"/>                       
+                        <button icon="gtk-media-play" string="Initialize" name="initialize_action" type="object" attrs="{'readonly': ['|',('object_id', '=', False),('template_id', '=', False)]}"/>
+                        <button special="cancel" string="Close" icon="gtk-cancel"/> 
+                    </group>                   
+                 </form>
+            </field>
+        </record>
+        
+        <record id="df_action_maintenance_preventive_programming_form" model="ir.actions.act_window">
+                <field name="name">Initialize Schedules</field>
+                <field name="type">ir.actions.act_window</field>
+                <field name="res_model">df.maintenance.object.template</field>
+                <field name="view_type">form</field>
+                <field name="view_mode">form</field>
+                <field name="target">new</field>
+        </record>
+        
+        <record id="df_maintenance_preventive_initialize_schedule_form_view" model="ir.ui.view">
+            <field name="name">Initialize Schedules</field>
+            <field name="model">df.maintenance.initialize.schedule</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Initialize Schedules">                    
+                    <group colspan="6">                         
+                        <field colspan="4" name="object_template_ids" nolabel="1" > 
+                           <tree editable="bottom">
+	                            <field name="object_id" domain="[('maintenance_template_id','=',False)]" on_change="onchange_object_template(template_id,object_id,context)"/>
+	                            <field name="template_id" options='{"nocreate": true}'  attrs="{'readonly': [('object_id','=',False)]}" on_change="onchange_object_template(template_id,object_id,context)" domain="[('state','=','confirmed')]"/>
+		                        <field name="regimen" invisible="True"/>
+								<field name="record_id" invisible="True"/>
+								<field name="uom_id" invisible="True"/>  
+	                            <field name="last_reading_date" invisible="True"/>
+	                            <field name="last_reading_value" invisible="True"/>
+	                            <field name="average_value" invisible="True"/>                               
+	                       </tree> 	                                                                       
+                        </field>                         
+	                </group> 	                                                    
+                    <group colspan="4" col="5"> 
+                        <separator string="" colspan="4"/>  
+                        <group colspan="2" col="2"/>                       
+                        <button icon="STOCK_GO_FORWARD" string="Next" name="asociate_object_template" type="object" attrs="{'readonly': [('object_template_ids','=',False)]}"/>
+                        <button special="cancel" string="Close" icon="gtk-cancel"/> 
+                    </group>                   
+                 </form>
+            </field>
+        </record>
+        
+        <record id="df_maintenance_preventive_initialize_meter_readings_form_view" model="ir.ui.view">
+            <field name="name">Initialize Schedules</field>
+            <field name="model">df.maintenance.initialize.schedule</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Initialize Schedules">                    
+                    <group colspan="6">                         
+                        <field colspan="4" name="object_template_ids" nolabel="1"> 
+                           <tree editable="bottom" options='{"deletable": false, "addable": false, "selectable": false}'>
+	                            <field name="object_id" readonly="True"/>
+	                            <field name="template_id" invisible="True"/>
+		                        <field name="regimen" invisible="True"/>
+								<field name="record_id" invisible="True"/>
+								<field name="uom_id" readonly="True"/>  
+	                            <field name="last_reading_date" required="True" string="Reading Date"/>
+	                            <field name="last_reading_value" required="True" string="Reading Value" />
+	                            <field name="average_value" required="True"/>                               
+	                       </tree> 	                                                                       
+                        </field>                         
+	                </group> 	                                                    
+                    <group colspan="4" col="5"> 
+                        <separator string="" colspan="6"/>  
+                        <group colspan="2" col="2"/>   
+                        <button icon="STOCK_GO_BACK" string="Back" name="back_initialize" type="object"/>                    
+                        <button icon="STOCK_GO_FORWARD" string="Next" name="initialize" type="object"/>
+                        <button special="cancel" string="Close" icon="gtk-cancel"/> 
+                    </group>                   
+                 </form>
+            </field>
+        </record>
+        
+        <record id="df_action_maintenance_initialize_schedule_form" model="ir.actions.act_window">
+                <field name="name">Initialize Schedules</field>
+                <field name="type">ir.actions.act_window</field>
+                <field name="res_model">df.maintenance.initialize.schedule</field>
+                <field name="view_id" ref="df_maintenance_preventive_initialize_schedule_form_view"/>
+                <field name="view_type">form</field>
+                <field name="view_mode">form</field>
+                <field name="target">new</field>
+        </record>  
+        
+        <record id="df_action_maintenance_object_tree" model="ir.actions.act_window">            
+            <field name="res_model">df.maintenance.object</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('id', 'in', context.get('object_ids', False))]</field>
+            <field name="search_view_id" ref="df_maintenance.df_maintenance_object_search_view"/>
+        </record>
+        
+       <record id="df_maintenance_preventive_schedule_form_view" model="ir.ui.view">
+            <field name="name">Initialized Schedules</field>
+            <field name="model">df.maintenance.preventive.schedule</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Initialized Schedules">
+                    <label string="Programming the selected maintenance objects is initialized successfully!" colspan="4"/>
+                    <newline />
+                    <separator string="" colspan="4"/>
+                    <group colspan="4" col="5">
+                        <group colspan="2" col="2"/>  
+                        <button special="cancel" string="Close" icon="gtk-cancel"/>
+                        <button name="open_technical_records" string="Open Technical Records" type="object" icon="gtk-go-forward"/>
+                    </group>
+                 </form>
+            </field>
+       </record>
+
+       <record id="df_action_maintenance_preventive_schedule_form" model="ir.actions.act_window">
+            <field name="name">Initialized Schedules</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.maintenance.preventive.schedule</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+       </record>
+        
+        
+    </data>
+</openerp>

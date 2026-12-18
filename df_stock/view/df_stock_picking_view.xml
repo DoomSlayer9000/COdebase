@@ -1,0 +1,511 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<!-- Objeto picking -->
+		<record id="view_picking_tree" model="ir.ui.view">
+            <field name="model">stock.picking</field>
+            <field name="type">tree</field>
+            <field name="priority">1</field>
+            <field name="arch" type="xml">
+				<tree colors="green:type == 'in';darkred:type == 'out';black:type == 'internal';" options='{"show_actions": ["Create invoice","Registrar factura"]}' string="Pickings">
+					<field name="move_type_id" select="1" />
+					<field name="type" select="1" invisible="1"/>
+					<field name="name" select="1" />
+					<field name="date" select="1" />
+					<field name="min_date" invisible="1" />
+					<field name="company_id" groups="base.group_multi_company" />
+					<field name="warehouse_id" />
+					<field name="location_id" />
+					<field name="location_dest_id" />
+					<field name="state" select="1" />
+                    <field name="invoice_state"/>
+					<field name="date_done" select="1" groups="base.group_extended"/>
+					<button name="df_stock_picking_btn_confirm"
+							states="draft,ready,confirmed,assigned"
+							string="Confirm"
+							icon="gtk-apply"
+							confirm="Are you sure about confirming this picking?"/>
+					<button name="df_stock_picking_btn_cancel"
+							states="ready,draft"
+							string="Cancel"
+							icon="gtk-cancel"
+							confirm="Are you sure about canceling this picking?" />
+				</tree>
+            </field>
+        </record>
+        <record id="view_picking_form" model="ir.ui.view">
+            <field name="name">Picking</field>
+            <field name="model">stock.picking</field>
+            <field name="type">form</field>
+            <field name="priority">1</field>
+            <field name="arch" type="xml">
+                <form string="Picking">
+					<group colspan="4">
+						<separator string="General Information" colspan="4"/>
+						
+						<field name="move_type_domain" invisible="1" />
+
+                        <field name="initial_load" invisible="1" />
+						
+						<field colspan="2" name="move_type_id" select="1"
+						attrs="{'readonly':[('state','!=','draft')]}"
+						on_change="onchange_move_type(warehouse_id,move_type_id)"
+						options='{"nocreate": true}'
+						required="1" 
+						domain="[('id','in',eval(move_type_domain))]" />
+						
+						<field colspan="2" name="type" select="1" invisible="1" />
+						
+						<field colspan="2" name="name" select="1" readonly="1"/>
+	
+						<field colspan="2" name="date" select="1" attrs="{'readonly':['|','|',('state','=','ready'),('state','=','done'),('state','=','cancel')]}"/>
+	
+						<field colspan="2" name="company_id" select="1"
+						on_change="onchange_company(company_id,move_type_id,warehouse_id)"
+						groups="base.group_multi_company" widget="selection"
+						attrs="{'readonly':[('state','!=','draft')]}"/>
+						
+						<field colspan="2" name="warehouse_id" select="1"
+						domain="[('company_id','=',company_id)]"
+						on_change="onchange_warehouse(move_type_id,warehouse_id,company_id)"
+						context="{'company_id':company_id}"
+						attrs="{'readonly':[('state','!=','draft')]}"/>
+						
+						<field colspan="2" name="date_done" string="Due Date" readonly="1"/>						
+						
+						<field colspan="2" name="origin" select="1"
+							attrs="{'readonly':[('state','!=','draft')]}"/>
+							
+						<field colspan="2" name="warehouse_chief_id" select="1"/>
+					</group>
+					
+					<group colspan="4">
+						<separator string="Additional Information" colspan="4"/>
+						
+                        <field colspan="4" name="location_id"
+							string="Origin Location"
+							attrs="{'readonly':['|',('state','!=','draft')],'required':[('type','=','in')],'invisible':['|',('type','=',False)]}"
+							options='{"rosend": "1","nocreate": "1"}'
+							domain="[('usage','!=','view')]"
+							on_change="onchange_origin_location(warehouse_id,invoice_id,move_type_id,location_id,location_dest_id,company_id)"
+							select="1" />
+
+						<field colspan="4" name="location_dest_id"
+							string="Destination Location"
+							attrs="{'readonly':['|',('state','!=','draft')],'required':[('type','=','out')],'invisible':['|',('type','=',False)]}"
+							options='{"rosend": "1","nocreate": "1"}'
+							domain="[('usage','!=','view')]"
+							on_change="onchange_destination_location(warehouse_id,invoice_id,move_type_id,location_id,location_dest_id,company_id)"
+							select="1" />
+						
+						<field colspan="4" name="remote_warehouse_id" select="1"
+							attrs="{'readonly':[('state','!=','draft')],'required':[('requires_remote_warehouse','=',True)],'invisible':[('requires_remote_warehouse','!=',True)]}"
+							options='{"nocreate":"1"}'
+							domain="[('company_id','=',company_id),('id','!=',warehouse_id)]"
+						/>
+						
+						<field colspan="4" name="requires_deliverer" invisible="True"/>
+						<field colspan="4" name="requires_receiver" invisible="True"/>
+						<field colspan="4" name="requires_transporter" invisible="True"/>
+						<field colspan="4" name="requires_external_receiver" invisible="True"/>
+						<field colspan="4" name="requires_remote_cost_center" invisible="True"/>
+						<field colspan="4" name="requires_remote_warehouse" invisible="True"/>
+						<field colspan="4" name="requires_remote_company" invisible="True"/>
+						<field colspan="4" name="invoice_config" invisible="True"/>
+						<field colspan="4" name="location_config" invisible="1"/>
+						
+						<field colspan="2" name="invoice_id"
+							attrs="{'readonly':['|',('invoice_config','in',('creates_manual_invoice','creates_auto_invoice','not_invoice')),('state','!=','draft')],'invisible':[('invoice_config','=','not_invoice')]}"
+							on_change="onchange_invoice(warehouse_id,invoice_id,move_type_id,location_id,location_dest_id,company_id)"
+							domain="[('state','!=','draft')]"
+							context="{'picking_id': id}"
+							options='{"nocreate":"1","rosend": "1"}'
+							widget="many2one"
+						/>
+				
+						<field name="partner_id" colspan="2"
+							attrs="{'invisible':[('invoice_config','=','not_invoice')],
+									'readonly':['|',('invoice_config','in',('requires_invoice_open','requires_invoice_closed','not_invoice')),('state','!=','draft')]}"
+							options='{"nocreate":"1","rosend": "1"}'
+							on_change="on_change_partner_id(partner_id)"							
+						/>
+						<field name="address_id" colspan="4"
+							domain="[('partner_id','=',partner_id)]"
+							attrs="{'invisible':[('invoice_config','=','not_invoice')],
+									'readonly':['|',('invoice_config','in',('requires_invoice_open','requires_invoice_closed','not_invoice')),('state','!=','draft')]}"
+							options='{"nocreate":"1","rosend": "1"}'
+						/>
+						<field colspan="4" name="deliverer_id" select="1"
+	attrs="{'readonly':['|',('state','=','done'),('state','=','cancel')],
+				'invisible':[('requires_deliverer','!=',True)]}"/>
+						
+						<field colspan="4" name="receiver_id" select="1"
+	attrs="{'readonly':['|',('state','=','done'),('state','=','cancel')],
+				'invisible':[('requires_receiver','!=',True)]}"/>
+				
+						<field colspan="2" name="external_receiver_name" select="1"
+	attrs="{'readonly':['|',('state','=','done'),('state','=','cancel')],
+				'invisible':[('requires_external_receiver','!=',True)]}"/>
+				
+						<field colspan="2" name="external_receiver_idnumber" select="1"
+	options='{"regex":"(^[0-9]{2}(0[1-9]|1[012])(0[1-9]|[12][0-9]|3[01])[0-9]{5}$)|(^[0-9]{6}$)","invalidMsg":"Invalid value. Only accept number of 11 or 6 digit."}'
+	attrs="{'readonly':['|',('state','=','done'),('state','=','cancel')],
+				'invisible':[('requires_external_receiver','!=',True)]}"/>
+					
+						<field colspan="4" name="detail_readonly" invisible="1"/>
+						<field colspan="4" name="zero_quantity" invisible="1"/>
+						<field colspan="2" name="auto_price" invisible="1"/>
+					</group>
+					<notebook colspan="4">
+						<page string="Picking Lines">
+							<field colspan="4" name="move_lines" 
+								nolabel="1"
+								attrs="{'readonly':['|',('detail_readonly','=',True),('state','!=','draft')]}"
+								context="{'company_id':company_id,
+								'address_in_id': address_id,
+								'warehouse': warehouse_id,
+								'location_id':location_id,
+								'location_dest_id':location_dest_id,
+								'zero_quantity':zero_quantity,
+								'auto_price':auto_price,								
+								'what': ['in','out'],
+                                'states': ['done']}"
+								options='{"rosend": "1"}'
+							>
+								<tree>
+									<field name="company_id" invisible="1"/>
+                                    <field name="product_id"
+                           				domain="[('type','=','product')]"
+                           				context="{'type':'product','from_picking':True}"
+ 										on_change="onchange_product(product_id,product_uom,parent.location_id,parent.location_dest_id)"
+ 										options='{"rosend": "1"}'
+ 										/>
+                    				<field name="product_qty"
+                    						string="Quantity"
+											on_change="update_amount(product_qty,price_unit,amount,context)"
+											attrs="{'readonly':['|',('zero_quantity','=',True)]}"
+											options='{"rosend": "1"}'
+											/>
+                    				<field name="product_uom"
+                    						string="UoM"
+                    	   	attrs="{'readonly':[('zero_quantity','=',True)]}"
+                    	   	options='{"rosend": "1","nocreate": "1"}'/>
+                    				
+                    				<field name="price_unit"
+                    					string="Unit Price"
+            							on_change="update_amount(product_qty,price_unit,amount,context)"
+            							attrs="{'readonly':['|',('zero_quantity','=',True)]}"
+            							options='{"rosend": "1"}'
+            						/>
+                    				
+                    				<field name="amount" string="Amount"
+										attrs="{'readonly':[('zero_quantity','=',False)]}"
+						            	on_change="update_price(product_qty,price_unit,amount)"
+						            	options='{"rosend": "1"}'
+						            />
+            
+                    				<field name="product_uos"
+		                    			options='{"rosend": "1","nocreate": "1"}'
+		                    			groups="product.group_uos"
+		                    			attrs="{'readonly':[('zero_quantity','=',True)]}"
+                    				/>
+                    				
+					                <field name="prodlot_id"
+					                groups="base.group_extended"
+					                domain="[('product_id','=',product_id)]"
+					                context="{'product_id':product_id}"/>
+                    				
+                    				<field groups="base.group_extended"
+                    						name="tracking_id" />
+                    				<field name="location_id" invisible="1"/>
+                    				<field name="location_dest_id"
+                    				 						  invisible="1"/>
+                    				
+                    				<field name="existence" readonly="1"/>
+                    				<field name="real_time_existence" readonly="1"/>
+                    				<field name="balance" readonly="1"/>
+                    				
+                    				<field name="zero_quantity" invisible="1"/>
+                    				
+                    				<field name="state" invisible="1"/>
+								</tree>
+								<form string="Picking Detail">
+									<field name="company_id" invisible="1"/>
+                                    <field name="product_id" colspan="4"
+                           				domain="[('type','=','product'),('forbidden_move_type_ids','not in',parent.move_type_id)]"
+                           				context="{'type':'product','from_picking':True}"
+ 										on_change="onchange_product(product_id,product_uom,parent.location_id,parent.location_dest_id,parent.warehouse_id)"
+ 										options='{"rosend": "1"}'
+ 										/>
+                    				<field name="product_qty"
+                    						string="Quantity"
+											on_change="update_amount(product_qty,price_unit,amount,context)"            								
+											attrs="{'readonly':[('zero_quantity','=',True)]}"
+            								options='{"rosend": "1"}'/>
+            								
+            						<field name="product_uom"
+                    						attrs="{'readonly':[('zero_quantity','=',True)]}"
+                    						options='{"rosend": "1","nocreate": "1"}' string="UoM"/>
+                    						
+                    				<field name="price_unit"
+                    						string="Unit Price"
+											on_change="update_amount(product_qty,price_unit,amount,context)"                                            
+											attrs="{'readonly':['|',('auto_price','=',True),('zero_quantity','=',True)]}"
+											options='{"rosend": "1"}'
+                    						/>
+                    				
+                    				<field name="amount" string="Amount"
+											on_change="update_price(product_qty,price_unit,amount)"
+                    						attrs="{'readonly':['|',('zero_quantity','=',False),('auto_price','=',True)]}"
+                    						options='{"rosend": "1"}'
+                    				/>
+            							
+                    				<field name="product_uos"
+		                    			options='{"rosend": "1","nocreate": "1"}'
+		                    			groups="product.group_uos"
+		                    			attrs="{'readonly':[('zero_quantity','=',True)]}"
+                    				/>
+                    				
+                    				
+                    				
+					                <field name="prodlot_id"
+					                groups="base.group_extended"
+					                domain="[('product_id','=',product_id)]"
+					                context="{'product_id':product_id}"/>
+                    				
+                    				<field groups="base.group_extended"
+                    						name="tracking_id"/>
+                    				<field name="location_id" invisible="1"/>
+                    				<field name="location_dest_id"
+                    				 						  invisible="1"/>
+                    				                    				                 				
+                    				<field name="existence" readonly="1"/>
+                    				<field name="real_time_existence" readonly="1"/>
+                    				<field name="balance" readonly="1"/>
+                    				
+                    				<field name="zero_quantity" invisible="1"/>
+                    				<field name="auto_price" invisible="1"/>
+                    				<field name="state" invisible="1"/>
+								</form>
+							</field>
+						</page>
+						<page string="Transporter" attrs="{'invisible':[('requires_transporter','=',False)]}">
+								<field colspan="4"
+									name="transporter_company_id" />
+								<field colspan="4"
+									name="transporter_name" />
+								<field colspan="4"
+									name="transporter_idnumber"
+									options='{"regex":"(^[0-9]{2}(0[1-9]|1[012])(0[1-9]|[12][0-9]|3[01])[0-9]{5}$)|(^[0-9]{6}$)","invalidMsg":"Invalid value. Only accept number of 11 or 6 digit."}' 
+								/>
+								<field colspan="4"
+									name="transporter_vehicle"
+									options='{"regex":"(^[A-Z]{3}[0-9]{3}$)|(^[A-Z]{1}[0-9]{6}$)|(^[A-Z]{1}[0-9]{5}$)","invalidMsg":"Invalid value. Only strings with format A123456, A12345 or ABC123 are accepted."}' 
+								/>
+								<field colspan="4" 
+									name="transporter_railroad_locker" />
+								<field colspan="4"
+									name="transporter_aerial_guide" />
+							</page>	
+						<page string="Notes">
+							<field name="note" nolabel="1"/>	
+						</page>
+                        <page string="Journal Items" groups="account.group_account_user,account.group_account_manager">
+                            <field name="all_move_lines" colspan="4" nolabel="1" readonly="1">
+                                <tree string="Journal Items">
+                                    <field name="date"/>
+                                    <field name="account_id"/>
+                                    <field name="analytic_account_id"/>
+                                    <field name="indicator_id"/>
+                                    <field name="debit"/>
+                                    <field name="credit"/>
+                                    <field name="state"/>
+                                </tree>
+                            </field>
+                        </page>
+					</notebook>
+					<field name="can_change_quantities" invisible="1" />
+					<group col="12" colspan="9">
+						<field name="state" widget="statusbar"
+							statusbar_visible="draft,ready,done,cancel"
+							statusbar_colors='{"cancel":"darkred",
+								"done":"blue",
+								"ready":"green"}' />
+						<button name="change_quantities"
+                                attrs="{'invisible':[('can_change_quantities','!=',True)]}"
+                                string="Change quantities"
+                                type="object"
+                                help="Changes quantities of products"
+                                icon="gtk-edit" />
+                        <button name="df_stock_picking_btn_confirm"
+                                states="draft,ready"
+                                string="Confirm"
+                                help="Confirms this picking"
+                                confirm="Are you sure about confirming this picking?"
+                                icon="gtk-apply" />
+                        <button name="df_stock_picking_btn_cancel"
+                                states="draft,ready"
+                                string="Cancel"
+                                help="Cancels this picking"
+                                confirm="Are you sure about canceling this picking?"
+                                icon="gtk-cancel" />
+                        <button name="%(stock.report_picking_list)d"
+                                help="Prints this picking"
+                                string="Print Picking"
+                                type="action"
+                                icon="gtk-print"/>
+					</group>													
+				</form>
+            </field>
+        </record>
+        <record id="view_picking_search" model="ir.ui.view">
+            <field name="name">stock.picking.search</field>
+            <field name="model">stock.picking</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Search: Pickings" position="replace">
+					<group>
+						<filter string="Draft"
+								name="draft"
+								icon="terp-document-new"
+								domain="[('state','=','draft')]"
+								help="Draft Pickings"/>
+						<filter string="Ready"
+								name="ready"
+								icon="terp-folder-green"
+								domain="[('state','=','ready')]"
+								help="Ready Pickings"/>
+						<filter string="Done"
+								icon="terp-folder-blue"
+								domain="[('state','=','done')]"
+								help="Done Pickings"/>
+						<filter string="Canceled" 
+								icon="gtk-cancel"
+								domain="[('state','=','cancel')]"
+								help="Canceled Pickings"/>
+						<separator orientation="vertical"/>
+						<filter string="In"
+								icon="terp-gtk-jump-to-rtl"
+								domain="[('type','=','in')]"
+								help="Input Pickings"/>
+						<filter string="Out" 
+								icon="terp-gtk-jump-to-ltr"
+								domain="[('type','=','out')]"
+								help="Output Pickings"/>
+						
+						<separator orientation="vertical"/>
+						<field name="move_type_id" widget="selection"/>
+						<field name="name" />
+						<field name="date" />
+						<field name="company_id"
+							groups="base.group_multi_company"
+							widget="selection"/>
+						<field name="warehouse_id"/>						
+						<field name="location_id"/>
+						<field name="location_dest_id"/>
+						<field name="date_done"/>
+					</group>
+					<newline/>
+					<group expand="0" string="Extended Filters..." groups="base.group_extended">					
+						<field name="deliverer_id"/>
+						<field name="receiver_id"/>
+						<field name="origin" />
+						
+						<field name="date" string="Min Emission Date" filter_domain="[('date','&gt;=',self)]"/>
+						<field name="date" string="Max Emission Date" filter_domain="[('date','&lt;=', (datetime.datetime.strptime(self,'%%Y-%%m-%%d') + datetime.timedelta(1)).strftime('%%Y-%%m-%%d'))]"/>
+						<field name="date_done" string="Min Due Date" filter_domain="[('date_done','&gt;=',self)]"/>
+						<field name="date_done" string="Max Due Date" filter_domain="[('date_done','&lt;=', (datetime.datetime.strptime(self,'%%Y-%%m-%%d') + datetime.timedelta(1)).strftime('%%Y-%%m-%%d'))]"/>
+						
+						<field name="remote_cost_center_id" string="Remote Cost Center"/>
+						<field name="remote_company_id" string="Remote Company"/>
+						<field name="remote_warehouse_id" string="Remote Warehouse"/>
+						<field name="partner_id"/>
+					</group>
+					<newline/>
+                 	<group expand="0" string="Group By..." groups="base.group_extended">
+                        <filter string="Move Type"
+                        	name="groupby_move_type_id"
+                        	icon="terp-product" domain="[]"
+                        	context="{'group_by':'move_type_id'}"
+                        	help="Group by move types"/>
+                        <filter string="Emission Date"
+                        	name="groupby_date" icon="terp-go-month"
+                        	domain="[]"
+                        	context="{'group_by':'date'}"
+                        	help="Group by dates of emission"/>
+                        <filter string="Company"
+                        	groups="base.group_multi_company"
+                        	name="groupby_company_id" icon="terp-go-home"
+                        	domain="[]"
+                        	context="{'group_by':'company_id'}"
+                        	help="Group by companies"/>                       
+                        <filter string="Warehouse"
+                        	name="groupby_warehouse_id" icon="terp-go-home"
+                        	domain="[]"
+                        	context="{'group_by':'warehouse_id'}"
+                        	help="Group by warehouses"/>                                                
+                        <filter string="Origin Location"
+                        	name="groupby_location_id"
+                        	icon="terp-go-home" domain="[]"
+                        	context="{'group_by':'location_id'}"
+                        	help="Group by origin locations"/>
+                        <filter string="Destination Location"
+                        	name="groupby_location_dest_id"
+                        	icon="terp-go-home" domain="[]"
+                        	context="{'group_by':'location_dest_id'}"
+                        	help="Group by destination locations"/>
+                        <separator orientation="vertical"/>
+                        
+                        <separator orientation="vertical"/>
+                        <filter string="State"
+                        	name="groupby_state"
+                        	icon="terp-stock_effects-object-colorize"
+                        	domain="[]"
+                        	context="{'group_by':'state'}"
+                        	help="Group by states"/>
+                        <filter string="Invoice State"
+                        	name="group_by_invoice_state"
+                        	icon="terp-stock_effects-object-colorize"
+                        	domain="[]"
+                        	context="{'group_by':'invoice_state'}"
+                        	help="Group by invoice states"/>
+                        <separator orientation="vertical"/>
+                        <filter string="Due Date"
+                        	name="groupby_date_done" icon="terp-go-month"
+                        	domain="[]"
+                        	context="{'group_by':'date_done'}"
+                        	help="Group by dates of realization"/>
+                	</group>
+				</search>
+            </field>
+        </record>
+        <record id="action_picking_tree" model="ir.actions.act_window">
+            <field name="res_model">stock.picking</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form,calendar</field>
+            <field name="context">{'contact_display': 'partner_address', 'search_default_confirmed': 1, 'search_default_draft': 1, 'search_default_ready': 1}</field>
+            <field name="search_view_id" ref="view_picking_search"/>
+            <field name="help">This is the list of all stock documents that have to be prepared, according to your different sales orders and your logistics rules.</field>
+        </record>
+        <record id="action_picking_tree_view1_waiting" model="ir.actions.act_window.view">
+            <field eval="1" name="sequence"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="view_picking_tree"/>
+            <field name="act_window_id" ref="action_picking_tree"/>
+        </record>
+        <record id="action_picking_tree_view2_waiting" model="ir.actions.act_window.view">
+            <field eval="2" name="sequence"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_picking_form"/>
+            <field name="act_window_id" ref="action_picking_tree"/>
+        </record>
+        <record id="action_picking_tree_view2_waiting_cal" model="ir.actions.act_window.view">
+            <field eval="3" name="sequence"/>
+            <field name="view_mode">calendar</field>
+            <field name="act_window_id" ref="action_picking_tree"/>
+        </record>
+        <menuitem action="action_picking_tree" id="stock.menu_action_picking_tree" parent="stock.menu_stock_warehouse_mgmt" sequence="3" name="Pickings" string="Pickings"/>
+		<!-- Objeto picking-->
+	</data>
+</openerp>

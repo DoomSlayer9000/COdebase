@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+		<record id="df_work_order_procurement_wizard_form_view" model="ir.ui.view">
+            <field name="name">Select products</field>
+            <field name="model">df.work.order.procurement.wizard</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Select product to procurement">                    
+                    <field name="product_dummy_ids" invisible="1"/>
+                    <field name="location_id" />
+                    <field colspan="4" name="product_ids" options='{"nocreate": true}' nolabel="1" 
+                           domain="[('id','in', eval(product_dummy_ids))]"/> 
+                    <group colspan="4" col="5"> 
+                        <separator string="" colspan="4"/>  
+                        <group colspan="2" col="2"/>                       
+                        <button icon="STOCK_GO_FORWARD" string="Procure" name="make_procure" type="object" />
+                        <button special="cancel" string="Close" icon="gtk-cancel"/> 
+                    </group>                   
+                 </form>
+            </field>
+        </record>
+        
+        <record id="df_action_work_order_procurement_wizard_form" model="ir.actions.act_window">
+            <field name="name">Select product to procure</field>        
+            <field name="res_model">df.work.order.procurement.wizard</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>        
+        
+    </data>
+</openerp>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<openerp>
+    <data>
+        
+        <record id=" df_account_cost_analysis" model="ir.ui.view">
+            <field name="name">Analysis Report</field>
+            <field name="model">df_account.report.cost.analysis</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+	            <form string="Report Options">
+	               <field name="chart_account_id" widget='selection' on_change="onchange_chart_id(chart_account_id, context)" />
+                   <field name="company_id" invisible="1"/>
+                   <field name="fiscalyear_id" domain="[('company_id','=',company_id)]"/>
+                   <field name="period_from" domain="[('fiscalyear_id', '=', fiscalyear_id)]"/>
+                   <field name="account_type"/>                   
+                    <separator colspan="4"/>
+                    <group col="4" colspan="4">
+                        <button icon="gtk-cancel" special="cancel" string="Cancel" colspan="2"/>
+                        <button icon="gtk-print" name="check_report" string="Print" type="object" colspan="2" default_focus="1" />
+                    </group>
+	            </form>
+            </field>
+        </record>
+
+ 		<record id="action_df_cost_analysis_menu" model="ir.actions.act_window">
+			<field name="name">Analysis Report</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df_account.report.cost.analysis</field>
+			<field name="view_type">form</field>
+			<field name="view_id" ref=" df_account_cost_analysis" />
+			<field name="target">new</field>
+		</record>
+		
+ 		<menuitem
+            icon="STOCK_PRINT"
+            name="Analysis Report"
+            parent="account.final_accounting_reports"
+            action="action_df_cost_analysis_menu"
+            id="menu_cost_analysis"
+           />
+
+    </data>
+</openerp>

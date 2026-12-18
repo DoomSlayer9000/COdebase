@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="df_hr_prepayroll_report_wizard_action" model="ir.ui.view">
+            <field name="name">df.hr.prepayroll.report.wizard.form</field>
+            <field name="model">df.hr.prepayroll.report.wizard</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form>
+                    <separator string="Are you sure you want to print the report?"
+                        colspan="4" />
+                    <button special="cancel" string="Cancel" icon="gtk-cancel" />
+                    <button name="print_report" string="Yes" type="object"
+                        icon="terp-gtk-go-back-rtl" />
+                </form>
+            </field>
+        </record>
+        
+        <record id="view_df_hr_prepayroll_report_definition_error_message" model="ir.ui.view">
+			<field name="name">Report's definition error message</field>
+			<field name="model">df.hr.prepayroll.report.definition.error.message</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form>
+					<label
+						string="There is an error in the report definition.
+						 You must check if it has at least one column."
+						colspan="3" />
+					<newline />
+					<separator string="" colspan="3" />
+					<group colspan="3">
+						<button special="cancel" string="Close" icon="gtk-cancel" />
+					</group>
+				</form>
+			</field>
+		</record>
+
+		<!--  Call for Report definition error message Action 
+			  =============================================== -->
+		<record id="action_view_df_hr_prepayroll_report_definition_error_message"
+			model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.prepayroll.report.definition.error.message</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="target">new</field>
+		</record>
+        
+    </data>
+</openerp>

@@ -1,0 +1,301 @@
+<?xml version="1.0"?>
+<openerp>
+	<data>
+		<record model="workflow" id="df_finance_document_workflow">
+			<field name="name">document.wkf</field>
+			<field name="osv">df.finance.document</field>
+			<field name="on_create">True</field>
+		</record>
+
+		<!-- **********     BEGIN ACTIVITY   ********* -->
+		<record model="workflow.activity" id="act_document_draft">			<!--	DRAFT - Default	  -->
+			<field name="wkf_id" ref="df_finance_document_workflow" />		<!--	FLOW START	  -->
+			<field name="name">document_draft</field>
+			<field name="kind">function</field>
+			<field name="action">document_draft()</field>
+			<field name="flow_start">True</field>
+		</record>
+		<record model="workflow.activity" id="act_document_pend_signature">	<!--	Pending of Signature	--> 
+			<field name="wkf_id" ref="df_finance_document_workflow" />
+			<field name="name">document_pend_signature</field>
+			<field name="kind">function</field>
+			<field name="action">document_pend_signature()</field>
+		</record>
+		<record model="workflow.activity" id="act_document_pend_depos">		<!--	Pending to Deposit	-->
+			<field name="wkf_id" ref="df_finance_document_workflow" />
+			<field name="name">document_pend_depos</field>
+			<field name="kind">function</field>
+			<field name="action">document_pend_depos()</field>
+		</record>
+		<record model="workflow.activity" id="act_document_transit">		<!--	Transit	-->
+			<field name="wkf_id" ref="df_finance_document_workflow" />
+			<field name="name">document_transit</field>
+			<field name="kind">function</field>
+			<field name="action">document_transit()</field>
+		</record>
+		<record model="workflow.activity" id="act_document_processed">		<!--	Processed	-->
+			<field name="wkf_id" ref="df_finance_document_workflow" />		<!--	FLOW STOP	  -->
+			<field name="name">document_processed</field>
+			<field name="kind">function</field>
+			<field name="action">document_processed()</field>
+			<field name="flow_stop">True</field>
+		</record>
+		<record model="workflow.activity" id="act_document_annulled">		<!--	Annulled	-->
+			<field name="wkf_id" ref="df_finance_document_workflow" />
+			<field name="name">document_annulled</field>
+			<field name="kind">function</field>
+			<field name="action">document_annulled()</field>
+		</record>
+		<record model="workflow.activity" id="act_document_expired">		<!--	Expired	-->
+			<field name="wkf_id" ref="df_finance_document_workflow" />
+			<field name="name">document_expired</field>
+			<field name="kind">function</field>
+			<field name="action">document_expired()</field>
+		</record>
+		<record model="workflow.activity" id="act_document_cancelled">		<!--	Cancelled	-->
+			<field name="wkf_id" ref="df_finance_document_workflow" />
+			<field name="name">document_cancelled</field>
+			<field name="kind">function</field>
+			<field name="action">document_cancelled()</field>
+		</record>
+		<record model="workflow.activity" id="act_document_confirmed">		<!--	Confirmed	-->
+			<field name="wkf_id" ref="df_finance_document_workflow" />
+			<field name="name">document_confirmed</field>
+			<field name="kind">function</field>
+			<field name="action">document_confirmed()</field>
+		</record>
+		<record model="workflow.activity" id="act_document_pending">		<!--	Pending	-->
+			<field name="wkf_id" ref="df_finance_document_workflow" />
+			<field name="name">document_pending</field>
+			<field name="kind">function</field>
+			<field name="action">document_pending()</field>
+		</record>
+		<record model="workflow.activity" id="act_document_deposited">		<!--	Deposited	-->
+			<field name="wkf_id" ref="df_finance_document_workflow" />
+			<field name="name">document_deposited</field>
+			<field name="kind">function</field>
+			<field name="action">document_deposited()</field>
+		</record>
+		<record model="workflow.activity" id="act_document_bank_statement">		<!--	Bank_Statement	-->
+			<field name="wkf_id" ref="df_finance_document_workflow" />
+			<field name="name">document_bank_statement</field>
+			<field name="kind">function</field>
+			<field name="action">document_bank_statement()</field>
+		</record>
+		<!-- *********  END ACTIVITY  ********* -->
+
+
+		<!-- **********  BEGIN TRANSITIONS  ********* -->
+
+		<!-- BEGIN DRAFT   -->
+		<record model="workflow.transition" id="t1draft">					<!--	DRAFT - Default	  					-->
+			<field name="act_from" ref="act_document_draft" />				<!--			to	  						-->
+			<field name="act_to" ref="act_document_pend_signature" />		<!--				Pending of Signature	-->
+			<field name="signal">document_pend_signature</field>
+		</record>
+		<record model="workflow.transition" id="t2draft">					<!--	DRAFT - Default	  					-->
+			<field name="act_from" ref="act_document_draft" />				<!--			to	  						-->
+			<field name="act_to" ref="act_document_pend_depos" />			<!--				Pending to Deposit		-->
+			<field name="signal">document_pend_depos</field>
+		</record>
+		<record model="workflow.transition" id="t3draft">					<!--	DRAFT - Default	  					-->
+			<field name="act_from" ref="act_document_draft" />				<!--			to	  						-->
+			<field name="act_to" ref="act_document_confirmed" />			<!--				Confirmed				-->
+			<field name="signal">document_confirmed</field>
+		</record>
+		<!--  END DRAFT  -->
+
+		<!--  BEGIN PEND_SIGNATURE  -->
+		<record model="workflow.transition" id="t1pend_signature">			<!--	Pending of Signature				-->
+			<field name="act_from" ref="act_document_pend_signature" />		<!--			to	  						-->
+			<field name="act_to" ref="act_document_transit" />				<!--				Transit					-->
+			<field name="signal">document_transit</field>
+		</record>
+		<record model="workflow.transition" id="t2pend_signature">			<!--	Pending of Signature				-->
+			<field name="act_from" ref="act_document_pend_signature" />		<!--			to	  						-->
+			<field name="act_to" ref="act_document_annulled" />				<!--				Annulled				-->
+			<field name="signal">document_annulled</field>
+		</record>
+		<record model="workflow.transition" id="t3pend_signature">			<!--	Pending of Signature				-->
+			<field name="act_from" ref="act_document_pend_signature" />		<!--			to	  						-->
+			<field name="act_to" ref="act_document_draft" />				<!--				DRAFT - Default			-->
+			<field name="signal">document_draft</field>
+		</record>
+		<record model="workflow.transition" id="t4pend_signature">			<!--	Pending of Signature				-->
+			<field name="act_from" ref="act_document_pend_signature" />		<!--			to	  						-->
+			<field name="act_to" ref="act_document_pending" />				<!--				Pending					-->
+			<field name="signal">document_pending</field>
+		</record>
+		<!--  END PEND_SIGNATURE  -->
+
+		<!--  BEGIN PEND_DEPOS  -->
+		<record model="workflow.transition" id="t1pend_depos">				<!--	Pending to Deposit					-->
+			<field name="act_from" ref="act_document_pend_depos" />			<!--			to	  						-->
+			<field name="act_to" ref="act_document_transit" />				<!--				Transit					-->
+			<field name="signal">document_transit</field>
+		</record>
+		<record model="workflow.transition" id="t2pend_depos">				<!--	Pending to Deposit					-->
+			<field name="act_from" ref="act_document_pend_depos" />			<!--			to	  						-->
+			<field name="act_to" ref="act_document_expired" />				<!--				Expired					-->
+			<field name="signal">document_expired</field>
+		</record>
+		<record model="workflow.transition" id="t3pend_depos">				<!--	Pending to Deposit					-->
+			<field name="act_from" ref="act_document_pend_depos" />			<!--			to	  						-->
+			<field name="act_to" ref="act_document_draft" />				<!--				DRAFT - Default			-->
+			<field name="signal">document_draft</field>
+		</record>
+		<record model="workflow.transition" id="t4pend_depos">				<!--	Pending to Deposit					-->
+			<field name="act_from" ref="act_document_pend_depos" />			<!--			to	  						-->
+			<field name="act_to" ref="act_document_deposited" />			<!--				Deposited				-->
+			<field name="signal">document_deposited</field>
+		</record>
+		<record model="workflow.transition" id="t5pend_depos">				<!--	Pending to Deposit					-->
+			<field name="act_from" ref="act_document_pend_depos" />			<!--			to	  						-->
+			<field name="act_to" ref="act_document_cancelled" />			<!--				Cancelled				-->
+			<field name="signal">document_cancelled</field>
+		</record>
+		<!--  END PEND_DEPOS -->
+
+		<!--  BEGIN TRANSIT  -->
+		<record model="workflow.transition" id="t1transit">					<!--	Transit								-->
+			<field name="act_from" ref="act_document_transit" />			<!--			to	  						-->
+			<field name="act_to" ref="act_document_processed" />			<!--				Processed				-->
+			<field name="signal">document_processed</field>
+		</record>
+		<record model="workflow.transition" id="t2transit">					<!--	Transit								-->
+			<field name="act_from" ref="act_document_transit" />			<!--			to	  						-->
+			<field name="act_to" ref="act_document_expired" />				<!--				Expired					-->
+			<field name="signal">document_expired</field>
+		</record>
+		<record model="workflow.transition" id="t3transit">					<!--	Transit								-->
+			<field name="act_from" ref="act_document_transit" />			<!--			to	  						-->
+			<field name="act_to" ref="act_document_cancelled" />			<!--				Cancelled				-->
+			<field name="signal">document_cancelled</field>
+		</record>
+		<record model="workflow.transition" id="t4transit">					<!--	Transit								-->
+			<field name="act_from" ref="act_document_transit" />			<!--			to	  						-->
+			<field name="act_to" ref="act_document_bank_statement" />		<!--				Bank_Statement			-->
+			<field name="signal">document_bank_statement</field>
+		</record>
+		<!--  END TRANSIT -->
+
+		<!--  BEGIN ANNULLED -->
+		<record model="workflow.transition" id="t1annulled">				<!--	Annulled							-->
+			<field name="act_from" ref="act_document_annulled" />			<!--			to	  						-->
+			<field name="act_to" ref="act_document_pend_signature" />		<!--				Pending of Signature	-->
+			<field name="signal">document_pend_signature</field>
+		</record>
+		<!--  END ANNULLED  -->
+
+		<!-- BEGIN EXPIRED -->
+		<record model="workflow.transition" id="t1expired">					<!--	Expired								-->
+			<field name="act_from" ref="act_document_expired" />			<!--			to	  						-->
+			<field name="act_to" ref="act_document_pend_depos" />			<!--				Pending to Deposit		-->
+			<field name="signal">document_pend_depos</field>
+		</record>
+		<record model="workflow.transition" id="t2expired">					<!--	Expired								-->
+			<field name="act_from" ref="act_document_expired" />			<!--			to	  						-->
+			<field name="act_to" ref="act_document_transit" />				<!--				Transit					-->
+			<field name="signal">document_transit</field>
+		</record>
+		<record model="workflow.transition" id="t3expired">					<!--	Expired								-->
+			<field name="act_from" ref="act_document_expired" />			<!--			to	  						-->
+			<field name="act_to" ref="act_document_pending" />				<!--				Pending					-->
+			<field name="signal">document_pending</field>
+		</record>
+		<!--  END EXPIRED  -->
+
+		<!--  BEGIN CANCELLED  -->
+		<record model="workflow.transition" id="t1cancelled">				<!--	Cancelled							-->
+			<field name="act_from" ref="act_document_cancelled" />			<!--			to	  						-->
+			<field name="act_to" ref="act_document_transit" />				<!--				Transit					-->
+			<field name="signal">document_transit</field>
+		</record>
+		<record model="workflow.transition" id="t2cancelled">				<!--	Cancelled							-->
+			<field name="act_from" ref="act_document_cancelled" />			<!--			to	  						-->
+			<field name="act_to" ref="act_document_confirmed" />			<!--				Confirmed				-->
+			<field name="signal">document_confirmed</field>
+		</record>
+		<record model="workflow.transition" id="t3cancelled">				<!--	Cancelled							-->
+			<field name="act_from" ref="act_document_cancelled" />			<!--			to	  						-->
+			<field name="act_to" ref="act_document_pending" />				<!--				Pending					-->
+			<field name="signal">document_pending</field>
+		</record>
+		<record model="workflow.transition" id="t4cancelled">				<!--	Cancelled							-->
+			<field name="act_from" ref="act_document_cancelled" />			<!--			to	  						-->
+			<field name="act_to" ref="act_document_pend_depos" />				<!--			Pending to Deposit				-->
+			<field name="signal">document_pend_depos</field>
+		</record>
+		<!-- END CANCELLED  -->
+		
+		<!--  BEGIN CONFIRMED -->
+		<record model="workflow.transition" id="t1confirmed">				<!--	Confirmed							-->
+			<field name="act_from" ref="act_document_confirmed" />			<!--			to	  						-->
+			<field name="act_to" ref="act_document_draft" />				<!--				DRAFT - Default			-->
+			<field name="signal">document_draft</field>
+		</record>
+		<record model="workflow.transition" id="t2confirmed">				<!--	Confirmed							-->
+			<field name="act_from" ref="act_document_confirmed" />			<!--			to	  						-->
+			<field name="act_to" ref="act_document_cancelled" />			<!--				Cancelled				-->
+			<field name="signal">document_cancelled</field>
+		</record>
+		<record model="workflow.transition" id="t3confirmed">				<!--	Confirmed							-->
+			<field name="act_from" ref="act_document_confirmed" />			<!--			to	  						-->
+			<field name="act_to" ref="act_document_processed" />			<!--				Processed				-->
+			<field name="signal">document_processed</field>
+		</record>
+		<record model="workflow.transition" id="t4confirmed">				<!--	Confirmed							-->
+			<field name="act_from" ref="act_document_confirmed" />			<!--			to	  						-->
+			<field name="act_to" ref="act_document_bank_statement" />		<!--				Bank_Statement			-->
+			<field name="signal">document_bank_statement</field>
+		</record>
+		<!--  END CONFIRMED  -->
+		
+		<!--  BEGIN PENDING -->
+		<record model="workflow.transition" id="t1pending">					<!--	Pending								-->
+			<field name="act_from" ref="act_document_pending" />			<!--			to	  						-->
+			<field name="act_to" ref="act_document_expired" />				<!--				Expired					-->
+			<field name="signal">document_expired</field>
+		</record>
+		<record model="workflow.transition" id="t2pending">					<!--	Pending								-->
+			<field name="act_from" ref="act_document_pending" />			<!--			to	  						-->
+			<field name="act_to" ref="act_document_cancelled" />			<!--				Cancelled				-->
+			<field name="signal">document_cancelled</field>
+		</record>
+		<record model="workflow.transition" id="t3pending">					<!--	Pending								-->
+			<field name="act_from" ref="act_document_pending" />			<!--			to	  						-->
+			<field name="act_to" ref="act_document_processed" />			<!--				Processed				-->
+			<field name="signal">document_processed</field>
+		</record>
+		<record model="workflow.transition" id="t4pending">					<!--	Pending								-->
+			<field name="act_from" ref="act_document_pending" />			<!--			to	  						-->
+			<field name="act_to" ref="act_document_bank_statement" />		<!--				Bank_Statement			-->
+			<field name="signal">document_bank_statement</field>
+		</record>
+		<!--  END PENDING  -->
+		
+		<!--  BEGIN DEPOSITED -->
+		<record model="workflow.transition" id="t1deposited">				<!--	Deposited							-->
+			<field name="act_from" ref="act_document_deposited" />			<!--			to	  						-->
+			<field name="act_to" ref="act_document_processed" />			<!--				Processed				-->
+			<field name="signal">document_processed</field>
+		</record>
+		<record model="workflow.transition" id="t2deposited">				<!--	Deposited							-->
+			<field name="act_from" ref="act_document_deposited" />			<!--			to	  						-->
+			<field name="act_to" ref="act_document_bank_statement" />		<!--				Bank_Statement			-->
+			<field name="signal">document_bank_statement</field>
+		</record>		
+		<!--  END DEPOSITED  -->
+		
+		<!--  BEGIN BANK_STATEMENT -->
+		<record model="workflow.transition" id="t1bank_statement">			<!--	Bank_Statement							-->
+			<field name="act_from" ref="act_document_bank_statement" />		<!--			to	  						-->
+			<field name="act_to" ref="act_document_processed" />			<!--				Processed				-->
+			<field name="signal">document_processed</field>
+		</record>
+		<!--  END BANK_STATEMENT  -->
+
+		<!-- ********** END TRANSITIONS ********* -->
+
+	</data>
+</openerp>

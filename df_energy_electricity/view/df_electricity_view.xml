@@ -1,0 +1,474 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>      
+		
+      
+    <!-- Objeto de reading schedule -->
+	<record model="ir.ui.view" id="df_energy_electricity_reading_schedule_form_view">
+    <field name="name">df.energy.electricity.reading.schedule.form</field>
+    <field name="model">df.energy.electricity.reading.schedule</field>
+    <field name="type">form</field>
+    <field name="arch" type="xml">
+        <form string="Reading schedule">
+            <field name="number" options='{"regex": "^(\\d){0,10}$"}' /> 
+            <field name="description" />  
+            <field name="hour" options='{"regex": "^(\\d){0,10}$"}'/>
+            <field name="minute" options='{"regex": "^(\\d){0,10}$"}'/>
+            <field name="second" options='{"regex": "^(\\d){0,10}$"}'/>                    
+        </form>
+    </field>
+    </record>
+    
+    <record model="ir.ui.view" id="df_energy_electricity_reading_schedule_tree_view">
+        <field name="name">df.energy.electricity.reading.schedule.tree</field>
+        <field name="model">df.energy.electricity.reading.schedule</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Reading schedules">
+                <field name="number" />
+                <field name="description" />
+                <field name="hour" />  
+                <field name="minute" />
+                <field name="second" />
+            </tree>
+        </field>
+    </record>
+    
+    <record id="df_energy_electricity_reading_schedule_search_view" model="ir.ui.view">
+            <field name="name">df.energy.electricity.reading.schedule.search</field>
+            <field name="model">df.energy.electricity.reading.schedule</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Search ">
+                    <separator orientation="vertical"/>
+                    <field name="number" />
+                    <field name="description" />
+                </search>
+            </field>
+    </record>
+    
+    <record model="ir.actions.act_window" id="df_action_energy_electricity_reading_schedule_form">
+        <field name="res_model">df.energy.electricity.reading.schedule</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    
+    <!-- Fin objeto de reading schedule -->
+    
+    <!-- Objeto de electricity meter -->
+	<record model="ir.ui.view" id="df_energy_electricity_meter_form_view">
+    <field name="name">df.energy.electricity.meter.form</field>
+    <field name="model">df.energy.electricity.meter</field>
+    <field name="type">form</field>
+    <field name="arch" type="xml">
+        <form string="Electricity meter">
+            <field name="number"  /> 
+            <field name="description" /> 
+            <field name="factor" options='{"regex": "^(\\d){0,10}$"}'/> 
+            <field name="meter_type" /> 
+            <field name="work_time" options='{"regex": "^(\\d){0,10}$"}'/>                     
+        </form>
+    </field>
+    </record>
+    
+    <record model="ir.ui.view" id="df_energy_electricity_meter_tree_view">
+        <field name="name">df.energy.electricity.meter.tree</field>
+        <field name="model">df.energy.electricity.meter</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Electricity meters">
+                <field name="number"/>
+                <field name="description" />
+                <field name="factor" /> 
+                <field name="meter_type" />
+                <field name="work_time" />
+                <field name="company_id" widget="selection" groups="base.group_multi_company"/>                                                                              
+            </tree>
+        </field>
+    </record>
+    
+    <record id="df_energy_electricity_meter_search_view" model="ir.ui.view">
+            <field name="name">df.energy.electricity.meter.search</field>
+            <field name="model">df.energy.electricity.meter</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Search ">
+                    <separator orientation="vertical"/>
+                    <field name="number" />
+                    <field name="description" />
+                    <newline/>                         
+                    <group expand="0" string="Group By..." groups="base.group_extended">
+                        
+                       <filter string="Reading form" icon="terp-personal"
+                            domain="[]" help="Reading form"
+                            context="{'group_by':'meter_type'}" />
+                     </group>
+                </search>
+            </field>
+    </record>
+    
+    <record model="ir.actions.act_window" id="df_action_energy_electricity_meter_form">
+        <field name="res_model">df.energy.electricity.meter</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    
+    <!-- Fin objeto de electricity meter -->
+    
+    <!-- Objeto de plan mensual -->
+	<record model="ir.ui.view" id="df_energy_electricity_monthly_plan_form_view">
+    <field name="name">df.energy.electricity.monthly.plan.form</field>
+    <field name="model">df.energy.electricity.monthly.plan</field>
+    <field name="type">form</field>
+    <field name="arch" type="xml">
+        <form string="Monthly plan">
+            <field name="year" on_change="onchange_year(year,context)" options='{"regex": "^(\\d){0,10}$"}'/> 
+            <field name="month" /> 
+            <field name="meter_id" /> 
+            <field name="monthly_plan" />                    
+        </form>
+    </field>
+    </record>
+    
+    <record model="ir.ui.view" id="df_energy_electricity_monthly_plan_tree_view">
+        <field name="name">df.energy.electricity.monthly.plan.tree</field>
+        <field name="model">df.energy.electricity.monthly.plan</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Monthly plans">
+                <field name="year"/>
+                <field name="month" />
+                <field name="meter_id" />
+                <field name="monthly_plan" />                                                                              
+            </tree>
+        </field>
+    </record>
+    
+    <record id="df_energy_electricity_monthly_plan_search_view" model="ir.ui.view">
+            <field name="name">df.energy.electricity.monthly.plan.search</field>
+            <field name="model">df.energy.electricity.monthly.plan</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Search ">
+                    <separator orientation="vertical"/>
+                    <field name="year" />
+                    <field name="month" />
+                    <field name="meter_id" />
+                   
+                    <newline/>                         
+                    <group expand="0" string="Group By...">
+                        
+                       <filter string="Meter" icon="terp-personal"
+                            domain="[]" help="Electricity meter"
+                            context="{'group_by':'meter_id'}" />
+                     </group>
+                </search>
+            </field>
+    </record>
+        
+    <record model="ir.actions.act_window" id="df_action_energy_electricity_monthly_plan_form">
+        <field name="res_model">df.energy.electricity.monthly.plan</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!-- Fin objeto de plan mensual -->
+    
+    <!-- Objeto de plan diario -->
+	<record model="ir.ui.view" id="df_energy_electricity_daily_plan_form_view">
+    <field name="name">df.energy.electricity.daily.plan.form</field>
+    <field name="model">df.energy.electricity.daily.plan</field>
+    <field name="type">form</field>
+    <field name="arch" type="xml">
+        <form string="Daily plan">
+            <field name="date"   /> 
+            <field name="meter_id"  /> 
+            <field name="daily_plan" />                    
+        </form>
+    </field>
+    </record>
+    
+    <record model="ir.ui.view" id="df_energy_electricity_daily_plan_tree_view">
+        <field name="name">df.energy.electricity.daily.plan.tree</field>
+        <field name="model">df.energy.electricity.daily.plan</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Daily plans">
+                <field name="date"  />
+                <field name="meter_id" />
+                <field name="daily_plan" />                                                                              
+            </tree>
+        </field>
+    </record>
+    
+    <record id="df_energy_electricity_daily_plan_search_view" model="ir.ui.view">
+            <field name="name">df.energy.electricity.daily.plan.search</field>
+            <field name="model">df.energy.electricity.daily.plan</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Search ">
+                    <separator orientation="vertical"/>
+                    <field name="date" />
+                    <field name="meter_id" />
+                   
+                    <newline/>                         
+                    <group expand="0" string="Group By...">
+                        
+                       <filter string="Meter" icon="terp-personal"
+                            domain="[]" help="Electricity meter"
+                            context="{'group_by':'meter_id'}" />
+                     </group>
+                </search>
+            </field>
+    </record>
+    
+    <record model="ir.actions.act_window" id="df_action_energy_electricity_daily_plan_form">
+        <field name="res_model">df.energy.electricity.daily.plan</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!-- Fin objeto de plan diario -->
+    
+       <!-- Objeto de lecturas -->
+	<record model="ir.ui.view" id="df_energy_electricity_readings_form_view">
+    <field name="name">df.energy.electricity.readings.form</field>
+    <field name="model">df.energy.electricity.readings</field>
+    <field name="type">form</field>
+    <field name="arch" type="xml">
+        <form string="Reading">
+            <field name="date" widget="date" /> 
+            <field name="meter_id" /> 
+            <field name="reading_schedule_id" /> 
+            <field name="reading"  on_change="onchange_reading(reading, meter_id, reading_schedule_id, date,context)" />
+            <group col="12" colspan="9">
+				<field name="state" widget="statusbar"
+					statusbar_visible="draft,done"
+					statusbar_colors='{"draft":"darkred"}' />
+			</group>                    
+        </form>
+    </field>
+    </record>
+    
+    <record model="ir.ui.view" id="df_energy_electricity_readings_tree_view">
+        <field name="name">df.energy.electricity.readings.tree</field>
+        <field name="model">df.energy.electricity.readings</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Readings">
+                <field name="date"/>
+                <field name="meter_id" />
+                <field name="reading_schedule_id" />
+                <field name="reading"  />                                                                               
+            </tree>
+        </field>
+    </record>
+    
+    <record id="df_energy_electricity_readings_search_view" model="ir.ui.view">
+            <field name="name">df.energy.electricity.readings.search</field>
+            <field name="model">df.energy.electricity.readings</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Search ">
+                    <separator orientation="vertical"/>
+                    <field name="date" />
+                    <field name="meter_id" />
+                   
+                    <newline/>                         
+                    <group expand="0" string="Group By...">
+                        
+                       <filter string="Meter" icon="terp-personal"
+                            domain="[]" help="Electricity meter"
+                            context="{'group_by':'meter_id'}" />
+                     </group>
+                </search>
+            </field>
+    </record>
+    
+    <record model="ir.actions.act_window" id="df_action_energy_electricity_readings_form">
+        <field name="res_model">df.energy.electricity.readings</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!-- Fin objeto de lecturas -->
+    
+    <!-- Objeto de factura -->
+	<record model="ir.ui.view" id="df_energy_electricity_bills_form_view">
+    <field name="name">df.energy.electricity.bills.form</field>
+    <field name="model">df.energy.electricity.bills</field>
+    <field name="type">form</field>
+    <field name="arch" type="xml">
+        <form string="Consumption according to OBE">
+            <field name="year"  on_change="onchange_year(year,context)" options='{"regex": "^(\\d){0,10}$"}'/> 
+            <field name="month"  /> 
+            <field name="meter_id"  /> 
+            <field name="invoiced" /> 
+            <field name="agreement"  /> 
+            <field name="power_loss"  />                   
+        </form>
+    </field>
+    </record>
+    
+    <record model="ir.ui.view" id="df_energy_electricity_bills_tree_view">
+        <field name="name">df.energy.electricity.bills.tree</field>
+        <field name="model">df.energy.electricity.bills</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Consumptions according to OBE">
+                <field name="year"/>
+                <field name="month" /> 
+                <field name="meter_id" />
+            	<field name="invoiced" /> 
+            	<field name="agreement"  /> 
+            	<field name="power_loss"  />                                                                               
+            </tree>
+        </field>
+    </record>
+    
+    <record id="df_energy_electricity_bills_search_view" model="ir.ui.view">
+            <field name="name">df.energy.electricity.bills.search</field>
+            <field name="model">df.energy.electricity.bills</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Search ">
+                    <separator orientation="vertical"/>
+                    <field name="year"/>
+                	<field name="month" /> 
+                	<field name="meter_id" />
+                   
+                    <newline/>                         
+                    <group expand="0" string="Group By...">
+                        
+                       <filter string="Meter" icon="terp-personal"
+                            domain="[]" help="Electricity meter"
+                            context="{'group_by':'meter_id'}" />
+                     </group>
+                </search>
+            </field>
+    </record>
+    
+    <record model="ir.actions.act_window" id="df_action_energy_electricity_bills_form">
+        <field name="res_model">df.energy.electricity.bills</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!-- Fin objeto de factura -->
+    
+    <!-- Objeto de transformadores -->
+	<record model="ir.ui.view" id="df_energy_electricity_transformer_form_view">
+    <field name="name">df.energy.electricity.transformer.form</field>
+    <field name="model">df.energy.electricity.transformer</field>
+    <field name="type">form</field>
+    <field name="arch" type="xml">
+        <form string="Transformer">
+            <field name="number" /> 
+            <field name="meter_id" /> 
+            <field name="kva"  /> 
+            <field name="pfe"  /> 
+            <field name="pcu"  />                     
+        </form>
+    </field>
+    </record>
+    
+    <record model="ir.ui.view" id="df_energy_electricity_transformer_tree_view">
+        <field name="name">df.energy.electricity.transformer.tree</field>
+        <field name="model">df.energy.electricity.transformer</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Transformers">
+                <field name="number"  />
+                <field name="meter_id" />
+                <field name="kva" />
+                <field name="pfe"  />
+                <field name="pcu"  />                                                                   
+            </tree>
+        </field>
+    </record>
+    
+    <record id="df_energy_electricity_transformer_search_view" model="ir.ui.view">
+            <field name="name">df.energy.electricity.transformer.search</field>
+            <field name="model">df.energy.electricity.transformer</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Search ">
+                    <separator orientation="vertical"/>
+                    <field name="number"/>
+                	<field name="meter_id" />
+                	<newline/>                         
+               		<group expand="0" string="Group By...">
+                        
+                       <filter string="Meter" icon="terp-personal"
+                            domain="[]" help="Electricity meter"
+                            context="{'group_by':'meter_id'}" />
+                	</group>
+                </search>
+            </field>
+    </record>
+    
+    <record model="ir.actions.act_window" id="df_action_energy_electricity_transformer_form">
+        <field name="res_model">df.energy.electricity.transformer</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!-- Fin objeto de transformadores -->
+    
+    <!-- Objeto de lectura reactivo -->
+	<record model="ir.ui.view" id="df_energy_electricity_reading_reactive_form_view">
+    <field name="name">df.energy.electricity.reading.reactive.form</field>
+    <field name="model">df.energy.electricity.reading.reactive</field>
+    <field name="type">form</field>
+    <field name="arch" type="xml">
+        <form string="Reading reactive">
+            <field name="date"  /> 
+            <field name="meter_id" domain="[('transformer','=','True')]" /> 
+            <field name="reading_reactive"  />  
+            <group col="12" colspan="9">
+				<field name="state" widget="statusbar"
+					statusbar_visible="draft,done"
+					statusbar_colors='{"draft":"darkred"}' />
+			</group>                 
+        </form>
+    </field>
+    </record>
+    
+    <record model="ir.ui.view" id="df_energy_electricity_reading_reactive_tree_view">
+        <field name="name">df.energy.electricity.reading.reactive.tree</field>
+        <field name="model">df.energy.electricity.reading.reactive</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Readings reactive">
+                <field name="date"/>
+                <field name="meter_id" />
+                <field name="reading_reactive"  />                                                                               
+            </tree>
+        </field>
+    </record>
+    
+    <record id="df_energy_electricity_reading_reactive_search_view" model="ir.ui.view">
+            <field name="name">df.energy.electricity.reading.reactive.search</field>
+            <field name="model">df.energy.electricity.reading.reactive</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Search ">
+                    <separator orientation="vertical"/>
+                    <field name="date"/>
+                	<field name="meter_id" />
+                   
+                    <newline/>                         
+                    <group expand="0" string="Group By...">
+                        
+                       <filter string="Meter" icon="terp-personal"
+                            domain="[]" help="Electricity meter"
+                            context="{'group_by':'meter_id'}" />
+                     </group>
+                </search>
+            </field>
+    </record>
+    
+    <record model="ir.actions.act_window" id="df_action_energy_electricity_reading_reactive_form">
+        <field name="res_model">df.energy.electricity.reading.reactive</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!-- Fin objeto de lectura reactivo -->
+    
+  </data>
+</openerp> 

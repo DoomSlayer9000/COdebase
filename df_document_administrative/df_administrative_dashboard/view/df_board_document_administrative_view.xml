@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<openerp>
+ <data>
+ 	<!--Views of boards of administratives support documents -->
+ 	<!-- ************************************************************************ -->
+   
+ 	<!-- Search Dashboard of Pending Administratives Documents-->	
+ 		<record model="ir.ui.view" id="view_administrative_document_search">
+            <field name="name">df.document.administrative.dashboard.search</field>
+            <field name="model">df.document.administrative.dashboard</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Pending Administratives Documents">
+                    <group>
+                    <field name="name"/>
+                    <field name="state"/>
+                    </group>
+               </search>
+            </field>
+        </record>
+        
+    <!-- Tree Dashboard of Pending Administratives Documents-->  
+        <record model="ir.ui.view" id="view_administrative_document_tree">
+            <field name="name">df.document.administrative.dashboard.tree</field>
+            <field name="model">df.document.administrative.dashboard</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Pending Administratives Documents">
+                	<field name="id" />
+                    <field name="name"/>
+                    <field name="responsible"/>
+                    <field name="pending_date"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+        
+    <!-- Form Dashboard of Pending Support Documents-->
+ 		<record model="ir.ui.view" id="view_administrative_document_form">
+            <field name="name">df.document.administrative.dashboard.form</field>
+            <field name="model">df.document.administrative.dashboard</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Pending Administratives Documents">
+                	<field name="id"/>
+                    <field name="name"/>
+                    <field name="responsible"/>
+                    <field name="pending_date"/>
+                    <field name="state"/>
+                </form>
+            </field>
+        </record>
+        
+    <!-- Graph Dashboard of count of Pending Support Documents-->
+        <record model="ir.ui.view" id="view_board_count_admin_docs_graph">
+            <field name="name">Graphic Admininistratives Documents</field>
+            <field name="model">df.document.administrative.count.dashboard</field>
+            <field name="type">graph</field>
+            <field name="arch" type="xml">        	 	           	
+                <graph string="Administrative Documents" type="pie">
+                    <field name="doc_type"/>
+                    <field name="total"/>
+                </graph>
+            </field>
+		</record>
+        
+    <!-- Action Dashboard of Pending Administrative Documents-->        
+        <record model="ir.actions.act_window" id="action_view_administrative_document_tree">
+            <field name="name">Pending Administrative Document</field>
+            <field name="res_model">df.document.administrative.dashboard</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('state','=','inprocess')]</field>
+            <field name="search_view_id" ref="view_administrative_document_search"/>
+        </record>
+
+ 	<!-- Action Dashboard of Count of Pending Support Documents-->	
+        <record model="ir.actions.act_window" id="action_view_administrative_document_graph">
+            <field name="name">Pending Administrative Document</field>
+            <field name="res_model">df.document.administrative.count.dashboard</field>
+            <field name="view_id" ref="view_board_count_admin_docs_graph"></field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree</field>
+        </record>       
+ </data>
+</openerp>

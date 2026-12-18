@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<record id="df_budget_plan_area_wizard_form_view" model="ir.ui.view">
+			<field name="name">df.budget.plan.area.wizard.form.view</field>
+			<field name="model">df.budget.plan.area.wizard</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Create Budget Plan From Areas">
+				 	 <group col="1" colspan="6">
+						<separator string="Enter the data required to obtain the real executed for create the Budget Plan." colspan="6"/>
+					 </group>
+					 <group col="4" colspan="6">
+					 	<field name="area" on_change="onchange_area(area,context)"/>
+						<field name="year" on_change="onchange_year_valid(year,context)"/>
+						<field name="currency"/>
+						<field name="analytic_account_id" attrs="{'readonly':[('partner_id','!=','')]}" groups="analytic.group_analytic_accounting"/>
+						<field name="partner_id"  attrs="{'readonly':[('analytic_account_id','!=','')]}" domain="['|',('customer', '=', True),('supplier', '=', True)]"/>
+						<field name="code"/>
+						<field name="year_plan" on_change="onchange_year_valid(year_plan,context)"/>
+						<group col="2" colspan="2">
+						</group>
+					 </group>
+					 <notebook colspan="6">
+					 	<page string="Indicators">
+					 		<field name="indicator_ids" nolabel="1" options='{"nocreate": true}' domain="[('type','=','normal'),('active','=',True)]"/>
+					 	</page>
+					 </notebook>
+					 <group col="6" colspan="6">
+					 	<separator colspan="6"/>
+						<button special="cancel" string="Close" icon="gtk-cancel" colspan="1"/>
+						<button type="object" name="create_budget_plan" string="Create" icon="gtk-apply" colspan="1"/>
+						<group colspan="4"/>
+					 </group>
+				</form>
+			</field>
+		</record>
+		
+		<record id="df_action_budget_plan_area_wizard_form" model="ir.actions.act_window">
+			<field name="name">Create Budget Plan From Areas</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.budget.plan.area.wizard</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="target">new</field>
+		</record>
+	</data>
+</openerp>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+
+<!-- cambio de portador  masivo-->
+
+  		<record id="df_card_change_energy_form_view" model="ir.ui.view">
+            <field name="name">df.card.change.energy.form</field>
+            <field name="model">df.card.change.energy</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Change of energy source ">  
+                    <separator  colspan="4"/>
+                    <field name="date"/>
+				    <field name="energy_source_id_new"/>
+                    <separator colspan="4"/>
+                    <group colspan="4" col="6">
+                    	<button  icon="gtk-cancel" special="cancel" string="Cancel"/>
+                    	<button  icon="gtk-ok" name="confirm" string="Change energy" type="object"/>
+                   </group>
+               </form>
+            </field>
+  		</record>
+
+        <record id="df_action_card_change_energy_form" model="ir.actions.act_window">
+            <field name="name">Several change of energy source</field>
+            <field name="res_model">df.card.change.energy</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+           <field name="view_id" ref="df_card_change_energy_form_view"/>
+           <field name="target">new</field>
+        </record>
+
+        <act_window id="df_action_magnetic_card_changes"
+    		key2="client_action_multi" name="Energy source change"
+    		res_model="df.card.change.energy" src_model="df.energy.magnetic.card"
+    		view_mode="form" target="new" view_type="form"/>
+
+    </data>
+</openerp>

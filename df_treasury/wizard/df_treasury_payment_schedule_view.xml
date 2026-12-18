@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<!-- Step1 Form View -->
+		<record id="df_schedule_step1_form_view" model="ir.ui.view">
+			<field name="name">df.schedule.step1.form</field>
+			<field name="model">df.treasury.schedule.step1</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Define schedule parameters">
+					<group colspan="4">
+						<separator string="Define shipments parameters" colspan="4" />
+						<field name="first_shipment_date" required="True" context="{'cc_emis_date': context.get('emission_date',' ')}"/>
+						<separator string="Define terms parameters" colspan="4" />
+						<field name="first_term_days" required="True" />
+						<field name="terms_quantity" required="True" />
+						<field name="terms_duration" required="True" />
+					</group>
+					<separator orientation="horizontal" colspan="4" />
+					<button icon="gtk-cancel" special="cancel" string="Close" />
+					<button icon="gtk-go-forward" name="define_term_percent_to_pay" string="Continue" type="object" />
+				</form>
+			</field>
+		</record>
+
+		<!-- Step2 Form View -->
+		<record id="df_schedule_step2_form_view" model="ir.ui.view">
+			<field name="name">df.schedule.step2.form</field>
+			<field name="model">df.treasury.schedule.step2</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Terms">
+					<group colspan="4">
+						<field name="df_treasury_schedule_term_ids" colspan="4" nolabel="1" mode="tree">
+							<tree string="Terms" editable="bottom" options='{"addable":null, "deletable":null, "selectable":null}'>
+								<field name="name" string="Name" readonly="1" />
+								<field name="percent" string="Percent" />
+							</tree>
+						</field>
+					</group>
+					<separator orientation="horizontal" colspan="4" />
+					<button icon="gtk-cancel" special="cancel" string="Close" />
+					<button icon="gtk-go-forward" string="Do schedule" type="object" name="do_schedule" />
+				</form>
+			</field>
+		</record>
+
+		<!-- Step0 action -->
+		<record id="df_action_credit_letter" model="ir.actions.act_window">
+			<field name="name">Define shipment's and term's parameters.</field>
+			<field name="res_model">df.treasury.schedule.step1</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="target">new</field>
+		</record>
+	</data>
+</openerp>

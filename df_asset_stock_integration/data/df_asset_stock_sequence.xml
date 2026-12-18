@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data noupdate="1">
+
+        <!--<record forcecreate="1" id="seq_asset_reception_id" model="ir.sequence.type">-->
+            <!--<field name="name">asset_reception_sequence</field>-->
+            <!--<field name="code">asset_reception_sequence</field>-->
+        <!--</record>-->
+
+        <!--<record forcecreate="1" id="seq_asset_picking_seq_id" model="ir.sequence">-->
+            <!--<field name="name">Asset reception sequence</field>-->
+            <!--<field name="code">asset_reception_sequence</field>-->
+            <!--<field name="type" ref="seq_asset_reception_id"/>-->
+            <!--<field name="padding" eval="1"/>-->
+            <!--<field name="prefix">asset reception%(year)_</field>-->
+        <!--</record>-->
+
+
+        <record forcecreate="1" id="seq_asset_reception_id" model="ir.sequence.type">
+            <field name="name">Asset reception</field>
+            <field name="code">asset_reception_sequence</field>
+        </record>
+
+        <record forcecreate="1" id="seq_asset_reception_code_id" model="ir.sequence">
+            <field name="name">Asset reception sequence</field>
+            <field name="code">asset_reception_sequence</field>
+            <field name="type" ref="seq_asset_reception_id"/>
+            <field name="padding" eval="1"/>
+            <field name="prefix">RS_%(year)s_</field>
+        </record>
+
+        <record forcecreate="1" id="seq_asset_reception_line_id" model="ir.sequence.type">
+            <field name="name">Asset reception line</field>
+            <field name="code">asset_reception_line_sequence</field>
+        </record>
+
+        <record forcecreate="1" id="seq_asset_reception_line_code_id" model="ir.sequence">
+            <field name="name">Asset reception line sequence</field>
+            <field name="code">asset_reception_line_sequence</field>
+            <field name="type" ref="seq_asset_reception_line_id"/>
+            <field name="padding" eval="1"/>
+            <field name="prefix">RLS_%(year)s_</field>
+        </record>
+
+
+    </data>
+</openerp>

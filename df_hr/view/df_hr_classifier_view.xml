@@ -1,0 +1,850 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+
+		<!-- ====================== Day Off ====================== -->
+		<record id="df_hr_classifier_day_off_view_tree" model="ir.ui.view">
+			<field name="name">df.hr.classifier.day.off.tree</field>
+			<field name="model">df.hr.classifier.day.off</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Off Day List" editable="bottom">
+					<field name="name" selection="1" />
+					<field name="type" selection="1" />
+					<field name="description" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_day_off_view_tree_select" model="ir.ui.view">
+			<field name="name">df.hr.classifier.day.off.tree.select</field>
+			<field name="model">df.hr.classifier.day.off</field>
+			<field name="type">tree</field>
+			<field name="priority">-1</field>
+			<field name="arch" type="xml">
+				<tree string="Off Day List">
+					<field name="name" selection="1" />
+					<field name="type" selection="1" />
+					<field name="description" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_day_off_view_form" model="ir.ui.view">
+			<field name="name">df.hr.classifier.day.off.form</field>
+			<field name="model">df.hr.classifier.day.off</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Day Off">
+					<group colspan="4" col="4">
+						<field name="name" colspan="2" />
+						<field name="type" colspan="2" />
+						<separator colspan="2" />
+						<newline />
+						<field name="description" colspan="2" />
+					</group>
+				</form>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_day_off_view_search" model="ir.ui.view">
+			<field name="name">df.hr.classifier.day.off.search</field>
+			<field name="model">df.hr.classifier.day.off</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Day Off">
+					<field name="name" />
+					<field name="type" />
+					<newline />
+					<group string="Group By" expand="1">
+						<filter string="Type" icon="terp-camera_test" domain="[]"
+							context="{'group_by':'type'}" help="Types of free days"/>
+					</group>
+				</search>
+			</field>
+		</record>
+
+		<record id="df_action_hr_day_off" model="ir.actions.act_window">
+			<field name="name">Day Offs</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.classifier.day.off</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_hr_classifier_day_off_view_tree" />
+		</record>
+		
+		<!-- ======================== Awards ======================== -->
+		<record id="df_hr_classifier_award_view_tree" model="ir.ui.view">
+			<field name="name">df.hr.classifier.award.tree</field>
+			<field name="model">df.hr.classifier.award</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Awards List" editable="bottom">
+					<field name="name" selection="1" />
+					<field name="description" selection="1" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_award_view_tree_select" model="ir.ui.view">
+			<field name="name">df.hr.classifier.award.tree.select</field>
+			<field name="model">df.hr.classifier.award</field>
+			<field name="type">tree</field>
+			<field name="priority">-1</field>
+			<field name="arch" type="xml">
+				<tree string="Awards List">
+					<field name="name" selection="1" />
+					<field name="description" selection="1" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_award_view_form" model="ir.ui.view">
+			<field name="name">df.hr.classifier.award.form</field>
+			<field name="model">df.hr.classifier.award</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Award">
+					<group colspan="4" col="4">
+						<field name="name" colspan="2" selection="1" />
+						<field name="description" colspan="2" />
+					</group>
+				</form>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_award_view_search" model="ir.ui.view">
+			<field name="name">df.hr.classifier.award.search</field>
+			<field name="model">df.hr.classifier.award</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Awards">
+					<field name="name" />
+				</search>
+			</field>
+		</record>
+
+		<record id="df_action_hr_classifier_award" model="ir.actions.act_window">
+			<field name="name">Awards</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.classifier.award</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_hr_classifier_award_view_tree" />
+		</record>
+		<!-- ======================== Political Affiliation ======================== -->
+		<record id="df_hr_classifier_political_affiliation_view_tree"
+			model="ir.ui.view">
+			<field name="name">df.hr.classifier.political.affiliation.tree</field>
+			<field name="model">df.hr.classifier.political.affiliation</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Political Affiliations List" editable="bottom">
+					<field name="name" selection="1" />
+					<field name="description" selection="1" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_political_affiliation_view_tree_select"
+			model="ir.ui.view">
+			<field name="name">df.hr.classifier.political.affiliation.tree.select</field>
+			<field name="model">df.hr.classifier.political.affiliation</field>
+			<field name="type">tree</field>
+			<field name="priority">-1</field>
+			<field name="arch" type="xml">
+				<tree string="Political Affiliations List">
+					<field name="name" selection="1" />
+					<field name="description" selection="1" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_political_affiliation_view_form"
+			model="ir.ui.view">
+			<field name="name">df.hr.classifier.political.affiliation.form</field>
+			<field name="model">df.hr.classifier.political.affiliation</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Political Affiliation">
+					<group colspan="4" col="4">
+						<field name="name" colspan="2" />
+						<newline />
+						<field name="description" />
+					</group>
+				</form>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_political_affiliation_view_search"
+			model="ir.ui.view">
+			<field name="name">df.hr.classifier.political.affiliation.search
+			</field>
+			<field name="model">df.hr.classifier.political.affiliation</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Political Affiliation">
+					<field name="name" />
+				</search>
+			</field>
+		</record>
+
+		<record id="df_action_hr_classifier_political_affiliation"
+			model="ir.actions.act_window">
+			<field name="name">Political Affiliations</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.classifier.political.affiliation</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_hr_classifier_political_affiliation_view_tree" />
+		</record>
+
+		<!-- ======================== Employee's Relatives ======================== -->
+		<record id="df_hr_classifier_employee_relative_view_tree"
+			model="ir.ui.view">
+			<field name="name">df.hr.classifier.employee.relative.tree</field>
+			<field name="model">df.hr.classifier.employee.relative</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Employee's Relatives List" editable="bottom">
+					<field name="name" selection="1" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_employee_relative_view_tree_select"
+			model="ir.ui.view">
+			<field name="name">df.hr.classifier.employee.relative.tree.select</field>
+			<field name="model">df.hr.classifier.employee.relative</field>
+			<field name="type">tree</field>
+			<field name="priority">-1</field>
+			<field name="arch" type="xml">
+				<tree string="Employee's Relatives List">
+					<field name="name" selection="1" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_employee_relative_view_form"
+			model="ir.ui.view">
+			<field name="name">df.hr.classifier.employee.relative.form</field>
+			<field name="model">df.hr.classifier.employee.relative</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Employee's Relatives">
+					<group colspan="4" col="4">
+						<field name="name" colspan="2" />
+					</group>
+				</form>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_employee_relative_view_search"
+			model="ir.ui.view">
+			<field name="name">df.hr.classifier.employee.relative.search
+			</field>
+			<field name="model">df.hr.classifier.employee.relative</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Employee's Relatives">
+					<field name="name" />
+				</search>
+			</field>
+		</record>
+
+		<record id="df_action_hr_classifier_employee_relative" model="ir.actions.act_window">
+			<field name="name">Employee's Relatives</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.classifier.employee.relative</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_hr_classifier_employee_relative_view_tree" />
+		</record>
+
+		<!-- ======================== Clothing Item ======================== -->
+		<record id="df_hr_classifier_clothing_item_view_tree" model="ir.ui.view">
+			<field name="name">df.hr.classifier.clothing.item.tree</field>
+			<field name="model">df.hr.classifier.clothing.item</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Clothing Item Types" editable="bottom">
+					<field name="name" selection="1" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_clothing_item_view_tree_select" model="ir.ui.view">
+			<field name="name">df.hr.classifier.clothing.item.tree.select</field>
+			<field name="model">df.hr.classifier.clothing.item</field>
+			<field name="type">tree</field>
+			<field name="priority">-1</field>
+			<field name="arch" type="xml">
+				<tree string="Clothing Item Types">
+					<field name="name" selection="1" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_clothing_item_view_search" model="ir.ui.view">
+			<field name="name">df.hr.classifier.clothing.item.search</field>
+			<field name="model">df.hr.classifier.clothing.item</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search>
+					<field name="name" selection="1" />
+				</search>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_clothing_item_view_form" model="ir.ui.view">
+			<field name="name">df.hr.classifier.clothing.item.form</field>
+			<field name="model">df.hr.classifier.clothing.item</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Clothing Item Type">
+					<field name="name" colspan="2" />
+				</form>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_clothing_item" model="ir.actions.act_window">
+			<field name="name">Clothing Items</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.classifier.clothing.item</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_hr_classifier_clothing_item_view_tree" />
+		</record>
+
+		<!-- ======================== Antiquity Rank ======================== -->
+		<record id="df_hr_classifier_antiquity_rank_view_tree" model="ir.ui.view">
+			<field name="name">df.hr.classifier.antiquity.rank.tree</field>
+			<field name="model">df.hr.classifier.antiquity.rank</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Antiquity Ranks List" editable="bottom">
+					<field name="name" selection="1"/>
+					<field name="initial_value" selection="1"/>
+					<field name="end_value" selection="1"/>
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_antiquity_rank_view_tree_select" model="ir.ui.view">
+			<field name="name">df.hr.classifier.antiquity.rank.tree.select</field>
+			<field name="model">df.hr.classifier.antiquity.rank</field>
+			<field name="type">tree</field>
+			<field name="priority">-1</field>
+			<field name="arch" type="xml">
+				<tree string="Antiquity Ranks List">
+					<field name="name" selection="1"/>
+					<field name="initial_value" selection="1"/>
+					<field name="end_value" selection="1"/>
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_antiquity_rank_view_form" model="ir.ui.view">
+			<field name="name">df.hr.classifier.antiquity.rank.form</field>
+			<field name="model">df.hr.classifier.antiquity.rank</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Antiquity Rank">
+					<field name="name" colspan="2" />
+					<newline />
+					<group colspan="4" col="6">
+						<field name="initial_value" colspan="2"/> 
+						<field name="end_value" colspan="2"/>
+					</group>
+				</form>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_antiquity_rank_view_search" model="ir.ui.view">
+			<field name="name">df.hr.classifier.antiquity.rank.search
+			</field>
+			<field name="model">df.hr.classifier.antiquity.rank</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Antiquity Rank">
+					<field name="name" />
+					<field name="initial_value" />
+					<field name="end_value" />
+				</search>
+			</field>
+		</record>
+
+		<record id="df_action_hr_classifier_antiquity_rank" model="ir.actions.act_window">
+			<field name="name">Antiquity Ranks</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.classifier.antiquity.rank</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_hr_classifier_antiquity_rank_view_tree" />
+		</record>
+
+		<!-- ======================== Age Rank ======================== -->
+		<record id="df_hr_classifier_age_rank_view_tree" model="ir.ui.view">
+			<field name="name">df.hr.classifier.age.rank.tree</field>
+			<field name="model">df.hr.classifier.age.rank</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Age Ranks List" editable="bottom">
+					<field name="name" selection="1" />
+					<field name="initial_value" selection="1"/>
+					<field name="end_value" selection="1" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_age_rank_view_tree_select" model="ir.ui.view">
+			<field name="name">df.hr.classifier.age.rank.tree.select</field>
+			<field name="model">df.hr.classifier.age.rank</field>
+			<field name="type">tree</field>
+			<field name="priority">-1</field>
+			<field name="arch" type="xml">
+				<tree string="Age Ranks List">
+					<field name="name" selection="1" />
+					<field name="initial_value" selection="1"/>
+					<field name="end_value" selection="1" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_age_rank_view_form" model="ir.ui.view">
+			<field name="name">df.hr.classifier.age.rank.form</field>
+			<field name="model">df.hr.classifier.age.rank</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Age Rank">
+					<field name="name" colspan="2" />
+					<newline />
+					<group colspan="4" col="6">
+						<field name="initial_value" colspan="2"/>					
+						<field name="end_value" colspan="2"/>
+					</group>
+				</form>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_age_rank_view_search" model="ir.ui.view">
+			<field name="name">df.hr.classifier.age.rank.search</field>
+			<field name="model">df.hr.classifier.age.rank</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Age Ranks">
+					<field name="name" />
+					<field name="initial_value" />
+					<field name="end_value" />
+				</search>
+			</field>
+		</record>
+
+		<record id="df_action_hr_classifier_age_rank" model="ir.actions.act_window">
+			<field name="name">Age Ranks</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.classifier.age.rank</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_hr_classifier_age_rank_view_tree" />
+		</record>
+
+		<!-- ======================== Penalization ======================== -->
+		<record id="df_hr_classifier_penalization_view_tree" model="ir.ui.view">
+			<field name="name">df.hr.classifier.penalization.tree</field>
+			<field name="model">df.hr.classifier.penalization</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Penalization List" editable="bottom">
+					<field name="name" selection="1" />
+					<field name="description" selection="1" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_penalization_view_tree_select" model="ir.ui.view">
+			<field name="name">df.hr.classifier.penalization.tree.select</field>
+			<field name="model">df.hr.classifier.penalization</field>
+			<field name="type">tree</field>
+			<field name="priority">-1</field>
+			<field name="arch" type="xml">
+				<tree string="Penalization List">
+					<field name="name" selection="1" />
+					<field name="description" selection="1" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_penalization_view_form" model="ir.ui.view">
+			<field name="name">df.hr.classifier.penalization.form</field>
+			<field name="model">df.hr.classifier.penalization</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Penalization">
+					<field name="name" colspan="2" />
+					<newline />
+					<field name="description" colspan="2" />
+				</form>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_penalization_view_search" model="ir.ui.view">
+			<field name="name">df.hr.classifier.penalization.search</field>
+			<field name="model">df.hr.classifier.penalization</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Penalization">
+					<field name="name" />
+				</search>
+			</field>
+		</record>
+
+		<record id="df_action_hr_classifier_penalization" model="ir.actions.act_window">
+			<field name="name">Penalizations</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.classifier.penalization</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_hr_classifier_penalization_view_tree" />
+		</record>
+
+		<!-- ======================== Military Location ======================== -->
+		<record id="df_hr_classifier_military_location_view_tree"
+			model="ir.ui.view">
+			<field name="name">df.hr.classifier.military.location.tree</field>
+			<field name="model">df.hr.classifier.military.location</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Military Locations List" editable="bottom">
+					<field name="name" selection="1" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_military_location_view_tree_select"
+			model="ir.ui.view">
+			<field name="name">df.hr.classifier.military.location.tree.select</field>
+			<field name="model">df.hr.classifier.military.location</field>
+			<field name="type">tree</field>
+			<field name="priority">-1</field>
+			<field name="arch" type="xml">
+				<tree string="Military Locations List">
+					<field name="name" selection="1" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_military_location_view_form"
+			model="ir.ui.view">
+			<field name="name">df.hr.classifier.military.location.form</field>
+			<field name="model">df.hr.classifier.military.location</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Military Location">
+					<field name="name" />
+				</form>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_military_location_view_search"
+			model="ir.ui.view">
+			<field name="name">df.hr.classifier.military.location.search
+			</field>
+			<field name="model">df.hr.classifier.military.location</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Military Locations">
+					<field name="name" />
+				</search>
+			</field>
+		</record>
+
+		<record id="df_action_hr_classifier_military_location" model="ir.actions.act_window">
+			<field name="name">Military Locations</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.classifier.military.location</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_hr_classifier_military_location_view_tree" />
+		</record>
+		
+		<!-- ======================== Academic category ======================== -->
+		<record id="df_hr_classifier_academic_category_view_tree"
+			model="ir.ui.view">
+			<field name="name">df.hr.classifier.academic.category.tree</field>
+			<field name="model">df.hr.classifier.academic_category</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Academics Categorys " editable="bottom">
+					<field name="name" selection="1" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_academic_category_view_tree_select"
+			model="ir.ui.view">
+			<field name="name">df.hr.classifier.academic.category.tree.select</field>
+			<field name="model">df.hr.classifier.academic_category</field>
+			<field name="type">tree</field>
+			<field name="priority">-1</field>
+			<field name="arch" type="xml">
+				<tree string="Academics Categorys ">
+					<field name="name" selection="1" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_academic_category_view_form"
+			model="ir.ui.view">
+			<field name="name">df.hr.classifier.academic.category.form</field>
+			<field name="model">df.hr.classifier.academic.category</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Academic Category">
+					<field name="name" />
+				</form>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_academic_category_view_search"
+			model="ir.ui.view">
+			<field name="name">df.hr.classifier.academic.category.search
+			</field>
+			<field name="model">df.hr.classifier.academic.category</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Academic Category">
+					<field name="name" />
+				</search>
+			</field>
+		</record>
+
+		<record id="df_action_hr_classifier_academic_category" model="ir.actions.act_window">
+			<field name="name">Academic Category</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.classifier.academic.category</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_hr_classifier_academic_category_view_tree"/>
+		</record>
+
+		<!-- ======================== Motive of Payroll Movement ======================== -->
+		<record id="df_hr_classifier_payroll_movement_motive_view_tree"
+			model="ir.ui.view">
+			<field name="name">df.hr.classifier.payroll.movement.motive.tree</field>
+			<field name="model">df.hr.classifier.payroll.movement.motive</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Motive of Payroll Movement List" options='{"addable":false,"isClarkGable": false,"editable": false,"deletable":false}'>
+					<field name="name" selection="1"/>
+					<field name="fluctuation" selection="1"/>
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_payroll_movement_motive_view_form"
+			model="ir.ui.view">
+			<field name="name">df.hr.classifier.payroll.movement.motive.form</field>
+			<field name="model">df.hr.classifier.payroll.movement.motive</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Motive of Payroll Movement" options='{"addable":false,"isClarkGable": false,"editable": false,"deletable":false}'>
+					<field name="name"/>
+					<field name="fluctuation"/>
+				</form>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_payroll_movement_motive_view_search"
+			model="ir.ui.view">
+			<field name="name">df.hr.classifier.payroll.movement.motive.search</field>
+			<field name="model">df.hr.classifier.payroll.movement.motive</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Motives of Payroll Movements">
+					<field name="name" />
+				</search>
+			</field>
+		</record>
+
+		<record id="df_action_hr_classifier_payroll_movement_motive" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.classifier.payroll.movement.motive</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_hr_classifier_payroll_movement_motive_view_tree" />
+		</record>
+
+		<!-- ======================== Type of Payroll Movement ======================== -->
+		<record id="df_hr_classifier_payroll_movement_type_view_tree" model="ir.ui.view">
+			<field name="name">df.hr.classifier.payroll.movement.type.tree</field>
+			<field name="model">df.hr.classifier.payroll.movement.type</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Types of Payroll Movements" options='{"addable":false,"isClarkGable": false,"editable": false,"deletable":false}'>
+					<field name="name" selection="1" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_payroll_movement_type_view_form"
+			model="ir.ui.view">
+			<field name="name">df.hr.classifier.payroll.movement.type.form</field>
+			<field name="model">df.hr.classifier.payroll.movement.type</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Type of Payroll Movement" options='{"addable":false,"isClarkGable": false,"editable": false,"deletable":false}'>
+					<field name="name" />
+				</form>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_payroll_movement_type_view_search"
+			model="ir.ui.view">
+			<field name="name">df.hr.classifier.payroll.movement.type.search
+			</field>
+			<field name="model">df.hr.classifier.payroll.movement.type</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Types of Payroll Movements">
+					<field name="name" />
+				</search>
+			</field>
+		</record>
+
+		<record id="df_action_hr_classifier_payroll_movement_type"
+			model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.classifier.payroll.movement.type</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_hr_classifier_payroll_movement_type_view_tree" />
+		</record>
+
+
+		<!-- ======================== Type of Driving license ======================== -->
+		<record id="df_hr_classifier_driving_license_type_view_tree"
+			model="ir.ui.view">
+			<field name="name">df.hr.classifier.driving.license.type.tree</field>
+			<field name="model">df.hr.classifier.driving.license.type</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Driving license Types" editable="bottom">
+					<field name="name" selection="1" />
+					<field name="description" selection="1" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_driving_license_type_view_tree_select"
+			model="ir.ui.view">
+			<field name="name">df.hr.classifier.driving.license.type.tree.select</field>
+			<field name="model">df.hr.classifier.driving.license.type</field>
+			<field name="type">tree</field>
+			<field name="priority">-1</field>
+			<field name="arch" type="xml">
+				<tree string="Driving license Types">
+					<field name="name" selection="1" />
+					<field name="description" selection="1" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_driving_license_type_view_form"
+			model="ir.ui.view">
+			<field name="name">df.hr.classifier.driving.license.type.form</field>
+			<field name="model">df.hr.classifier.driving.license.type</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Driving license">
+					<field name="name" />
+					<field name="description" />
+				</form>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_driving_license_type_view_search"
+			model="ir.ui.view">
+			<field name="name">df.hr.classifier.driving.license.type.search
+			</field>
+			<field name="model">df.hr.classifier.driving.license.type</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Driving license Types">
+					<field name="name" />
+				</search>
+			</field>
+		</record>
+
+		<record id="df_action_hr_classifier_driving_license_type"
+			model="ir.actions.act_window">
+			<field name="name">Driving License Types</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.classifier.driving.license.type</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_hr_classifier_driving_license_type_view_tree" />
+		</record>
+
+<!-- ======================== Resoluteness and articles ======================== -->
+		<record id="df_hr_classifier_article_view_tree"
+			model="ir.ui.view">
+			<field name="name">df.hr.article.tree</field>
+			<field name="model">df.hr.article</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Resoluteness and articles" editable="bottom">
+					<field name="name" selection="1"/>					
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_article_view_tree_select"
+			model="ir.ui.view">
+			<field name="name">df.hr.article.tree.select</field>
+			<field name="model">df.hr.article</field>
+			<field name="type">tree</field>
+			<field name="priority">-1</field>
+			<field name="arch" type="xml">
+				<tree string="Resoluteness and articles">
+					<field name="name" selection="1"/>					
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_article_view_form"
+			model="ir.ui.view">
+			<field name="name">df.hr.classifier.article.form</field>
+			<field name="model">df.hr.classifier.article</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Resoluteness and articles">
+					<field name="name"/>					
+				</form>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_article_view_search"
+			model="ir.ui.view">
+			<field name="name">df.hr.classifier.article.search
+			</field>
+			<field name="model">df.hr.classifier.article</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Resoluteness and articles">
+					<field name="name" />
+				</search>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_article_action"
+			model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.classifier.article</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_hr_classifier_article_view_tree"/>
+		</record>
+		
+	</data>
+</openerp>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+       <!-- Reimbursement form View -->
+        <record id="df_reimbursement_form_inherited_view" model="ir.ui.view">
+            <field name="name">Reimbursement.form.inherited</field>
+            <field name="model">df.cash.document</field>
+            <field name="inherit_id" ref="df_cash.df_cash_document_form_view"/>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <!-- add the payment order field to the view -->      
+                <field name="authorization_date" position="after">
+                     <field name="cash_payment_request_ids" invisible="1" />
+                     <field name="cant_be_payed" invisible="1"/>
+                </field>
+                <button name="doc_cancel" position="before">
+                      <button name="make_payment_request" 
+                        string="Make Payment Request" 
+                        type="object"
+                        icon="gtk-find-and-replace"
+                        attrs="{'invisible':[('cant_be_payed', '=', False)]}" 
+                     />
+                </button>
+                <!-- remove button from the view -->      
+                <button name="doc_reimbursement" position="replace"/>
+            </field>
+        </record>
+        <!-- End Reimbursement form View -->      
+       
+       <!-- Reimbursement tree View -->
+        <record id="df_reimbursement_tree_inherited_view" model="ir.ui.view">
+            <field name="name">Reimbursement.tree.inherited</field>
+            <field name="model">df.cash.document</field>
+            <field name="inherit_id" ref="df_cash.df_cash_document_tree_view"/>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <!-- add the payment order field to the view -->      
+                <field name="state" position="after">
+                     <field name="cash_payment_request_ids" invisible="1" />
+                     <field name="cant_be_payed" invisible="1"/>
+                </field>
+                <button name="doc_cancel" position="before">
+                     <button name="make_payment_request" 
+                        string="Make Payment Request" 
+                        type="object"
+                        icon="gtk-find-and-replace"
+                        attrs="{'invisible':[('cant_be_payed', '=', False)]}" 
+                     />
+                </button>
+                <button name="doc_cancel" position="attributes">
+                     <attribute name="attrs">{'invisible':[('cant_be_payed','=',False)]}</attribute>
+                </button>
+                <!-- remove button from the view -->      
+                <button name="doc_reimbursement" position="replace"/>
+            </field>
+        </record>
+        <!-- End Reimbursement tree View -->      
+    </data>
+</openerp>

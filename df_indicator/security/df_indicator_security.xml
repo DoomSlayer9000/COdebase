@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="0">
+		<record model="ir.module.category" id="module_category_indicators_management">
+            <field name="name">Indicators</field>
+            <field name="description">Helps you handle your Indicators.</field>
+        </record>
+        <record id="df_group_indicator_user" model="res.groups">
+	        <field name="name">User - Read only</field>
+	        <field name="category_id" ref="module_category_indicators_management"/>
+	    </record>
+	    <record id="df_group_indicator_manager" model="res.groups">
+	        <field name="name">Indicators Manager</field>
+	        <field name="category_id" ref="module_category_indicators_management"/>
+        	<field name="implied_ids" eval="[(4, ref('df_group_indicator_user'))]"/>
+	    </record>
+	</data>
+</openerp>

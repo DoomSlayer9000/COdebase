@@ -1,0 +1,26 @@
+<openerp>
+    <data>
+	<!--
+    =========================
+    Account inherit
+    =========================
+    -->    
+		<!--  Form     -->
+		<record id="df_view_account_chart_form_inherit" model="ir.ui.view">
+		    <field name="name">df.view.account.chart.form.inherit</field>
+			<field name="model">account.chart</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="account.view_account_chart" />
+			<field name="arch" type="xml">
+				 <data>
+                    <xpath expr="//field[@name='period_from']" position="attributes">
+                        <attribute name="domain">[('fiscalyear_id','=',fiscalyear)]</attribute>
+                    </xpath>
+                    <xpath expr="//field[@name='period_to']" position="attributes">
+                        <attribute name="domain">[('fiscalyear_id','=',fiscalyear)]</attribute>
+                    </xpath>
+	            </data>
+            </field>
+        </record>
+  	</data>
+</openerp>

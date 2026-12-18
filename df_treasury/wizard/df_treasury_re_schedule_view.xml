@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<!-- Step0 Form View -->
+		<record id="df_re_schedule_step0_form_view" model="ir.ui.view">
+			<field name="name">df.re_schedule.step0.form</field>
+			<field name="model">df.treasury.reschedule.step0</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Select shipment date">
+					<group col="2">
+						<field name="shipment_date" required="True" />
+					</group>
+					<separator orientation="horizontal" colspan="4"/>
+					<button icon="gtk-cancel" special="cancel" string="Cancel" />
+					<button icon="gtk-go-forward" name="do_re_schedule" string="Re-schedule" type="object" />
+				</form>
+			</field>
+		</record>
+	</data>
+</openerp>
+

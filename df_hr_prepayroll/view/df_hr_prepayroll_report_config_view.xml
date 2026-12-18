@@ -1,0 +1,72 @@
+<?xml version="1.0" ?>
+<openerp>
+	<data>
+
+		<record id="df_hr_prepayroll_report_config_list_view" model="ir.ui.view">
+			<field name="name">df.hr.prepayroll.report.config.tree</field>
+			<field name="model">df.hr.prepayroll.report.config</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Reports definitions">
+					<field name="name" />
+					<field name="service_name" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_prepayroll_report_config_form" model="ir.ui.view">
+			<field name="name">df.hr.prepayroll.report.config.form</field>
+			<field name="model">df.hr.prepayroll.report.config</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Report definition">
+					<group col="4" colspan="4">
+						<field name="name" select="1" />
+						<field name="service_name" select="1" />
+						<field name="prepayroll_id"/>	
+						<!-- <field name="date_end"/>  -->
+					</group>
+					<notebook colspan="4">
+						<page string="Report Columns">
+							<field colspan="4" name="reason_ids" nolabel="1" select="1"> 
+								<tree string="Reasons" editable="bottom">
+									<field name="reason_id" widget="many2one" options='{"nocreate": true}'/>
+									<field name="leaded"/>
+									<field name="order"/>
+								 </tree>
+							 </field>
+						</page>									
+					</notebook>
+				</form>
+			</field>
+		</record>
+
+		<record id="df_hr_prepayroll_report_config_search" model="ir.ui.view">
+			<field name="name">df.hr.prepayroll.report.config.search</field>
+			<field name="model">df.hr.prepayroll.report.config</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Reports definitions">
+					<field name="name" />
+					<field name="service_name" />
+					<newline />
+				</search>
+			</field>
+		</record>
+
+		<!--  Call for Reports Definitions Action 
+			  =================================== -->
+		<record id="df_hr_prepayroll_report_config_action"
+			model="ir.actions.act_window">
+			<field name="res_model">df.hr.prepayroll.report.config</field>
+			<field name="view_type">form</field>
+			<field name="view_id" ref="df_hr_prepayroll_report_config_list_view"/>
+		</record>
+		
+		<!-- Menu for the definition of the reports of the prepayroll 
+	       	========================================================= -->
+		<menuitem id="df_hr_prepayroll_report_config_menu" action="df_hr_prepayroll_report_config_action"
+			parent="df_hr_prepayroll_configure_menu" sequence="11" name="Reports definitions" groups="base.group_hr_user"/>
+		
+	</data>
+</openerp>

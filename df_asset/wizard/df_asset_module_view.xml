@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="view_df_asset_module_link" model="ir.ui.view">
+            <field name="name">df.asset.module.link.form</field>
+            <field name="model">df.asset.module.link</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Link Assets to a Module">
+                    <field name="case" invisible="1" />
+                    <group colspan="4" attrs="{'invisible': [('case','!=', 1)]}">
+                        <label string="To link a module asset by this wizard must be running state."
+                           colspan="4"/>
+                        <separator colspan="4"/>
+                    </group>
+                    <group colspan="4" attrs="{'invisible': [('case','!=', 2)]}">
+                        <label string="All assets belonging to the categories configured to contain modules."
+                           colspan="4"/>
+                        <separator colspan="4"/>
+                    </group>
+                    <group colspan="4" attrs="{'invisible': [('case','!=', 3)]}">
+                        <label string="Hay activos que ya estan vinculados a algun modulo."
+                           colspan="4"/>
+                        <separator colspan="4"/>
+                    </group>
+                    <group colspan="4" attrs="{'invisible': [('case','!=', 4)]}">
+                        <label string="Assets can only belong to a module."
+                           colspan="4"/>
+                        <separator colspan="4"/>
+                    </group>
+                    <!--<group colspan="4" attrs="{'invisible': [('case','!=', 5)]}">-->
+                        <!--<label string="Some of the selected assets were recorded in the initial load. If you want to insert modules into the initial load system all assets therefore should registered under this concept."-->
+                           <!--colspan="4"/>-->
+                        <!--<separator colspan="4"/>-->
+                    <!--</group>-->
+                    <group colspan="4" attrs="{'invisible': [('case','!=', 6)]}">
+                        <label string="The assets belong to a module must be in places defined by fencing, walls, doors, corridors, etc.. for defining the area in which they are. So to link assets to a module must be in the same area of ​​responsibility and be assigned to the same charge."
+                           colspan="4"/>
+                        <separator colspan="4"/>
+                    </group>
+                    <group colspan="4" attrs="{'invisible': [('case','!=', 0)]}">
+                        <label string="In this wizard the possibility of linking the active execution state of a module is provided. This operation once accepted, automatically create 2 movements, belonging to the Lower and Upper assets as part of a module. This operation is irreversible so it should be used with caution."
+                            colspan="4"/>
+                        <newline/>
+                        <separator colspan="4"/>
+                    </group>
+                    <group colspan="4">
+                        <field name="asset_module_id" required="True" attrs="{'invisible': [('case','!=', 0)]}"
+                               domain="[('state','!=', 'close')]" context="{'module': True}" options='{"nocreate": true}'/>
+                        <field name="account_asset_asset_ids" nolabel="1" colspan="4">
+                            <tree string="Asset" options='{"addable": null, "deletable": null, "sidebar": false, "isClarkGable":false}'>
+                                <field name="inventory_number"/>
+                                <field name="name"/>
+                                <field name="category_id"/>
+                                <field name="asset_module_id"/>
+                                <field name="purchase_value"/>
+                                <field name="value_amount_depreciation"  invisible="context.get('initial_load_id',False)"/>
+                                <field name="state"/>
+                            </tree>
+                        </field>
+                        <separator string="" colspan="4"/>
+                        <group colspan="4" col="6" attrs="{'invisible': [('case','!=', 0)]}">
+                            <button icon="gtk-cancel" special="cancel" string="Cancel"/>
+                            <button icon="terp-gtk-go-back-rtl" string="Accept" name="create_assets_module" type="object"/>
+                        </group>
+                        <group colspan="2" attrs="{'invisible': [('case','==', 0)]}">
+                            <button icon="terp-dialog-close" special="cancel" string="Close"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_view_df_asset_module_link" model="ir.actions.act_window">
+            <field name="name">Link Assets to a Module</field>
+            <field name="res_model">df.asset.module.link</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_df_asset_module_link"/>
+            <field name="target">new</field>
+            <field name="help"></field>
+        </record>
+
+        <act_window name="Link Assets to a Module"
+            context="{'account_asset_asset_ids': context.get('active_id', False)}"
+            res_model="df.asset.module.link"
+            src_model="account.asset.asset"
+            id="action_asset_module_link"
+            view_mode="form" target="new" view_type="form"/>
+
+        <record id="view_df_asset_module_unlink" model="ir.ui.view">
+            <field name="name">df.asset.module.unlink.form</field>
+            <field name="model">df.asset.module.unlink</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Link Assets to a Module">
+                    <group colspan="4">
+                        <label string="In this wizard the ability to decouple the active execution state of a module is provided. This operation once accepted, will create 2 movements automatically, corresponding to the lower of the asset as an integral module and senior active. This operation is irreversible so it should be used with caution."
+                           colspan="4"/>
+                        <newline/>
+                        <separator colspan="4"/>
+                    </group>
+                    <group colspan="4">
+                        <field name="account_asset_asset_id" required="True" readonly="1" options='{"rosend": "1"}'/>
+                        <group colspan="4" col="6">
+                            <button icon="gtk-cancel" special="cancel" string="Cancel"/>
+                            <button icon="terp-gtk-go-back-rtl" string="Accept" name="create_assets_move" type="object"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_view_df_asset_module_unlink" model="ir.actions.act_window">
+            <field name="name">Unlink Assets to a Module</field>
+            <field name="res_model">df.asset.module.unlink</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_df_asset_module_unlink"/>
+            <field name="target">new</field>
+            <field name="help"></field>
+        </record>
+
+        <!--<record model="ir.actions.act_window" id="account_analytic_plan_instance_action">-->
+            <!--<field name="name">Analytic Distribution's Models</field>-->
+            <!--<field name="type">ir.actions.act_window</field>-->
+            <!--<field name="res_model">account.analytic.plan.instance</field>-->
+            <!--<field name="domain">[('plan_id','&lt;&gt;',False)]</field>-->
+            <!--<field name="view_type">form</field>-->
+            <!--<field name="view_mode">tree,form</field>-->
+        <!--</record>-->
+    </data>
+</openerp>

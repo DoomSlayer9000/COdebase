@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<record model="ir.ui.view" id="df_budget_plan_indicator_form_view">
+            <field name="name">df.budget.plan.indicator.form.view</field>
+            <field name="model">df.budget.plan.indicator</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+            	<form string="Indicator">
+					<field name="indicator_id" readonly="1" />
+					<field name="total_annual" />
+					<field name="january" />
+					<field name="february" />
+					<field name="march" />
+					<field name="april" />
+					<field name="may" />
+					<field name="june" />
+					<field name="july" />
+					<field name="august" />
+					<field name="september" />
+					<field name="october" />
+					<field name="november" />
+					<field name="december" />
+				</form>
+            </field>
+        </record>
+		
+		<record model="ir.ui.view" id="df_budget_plan_indicator_base_currency_board_tree_view">
+			<field name="model">df.budget.plan.indicator</field>
+			<field name="name">df.budget.plan.indicator.base.currency.board.tree.view</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Indicators" colors="blue:type == 'view';" options='{"isClarkGable":false, "editable":false, "deletable":false, "addable":false}'>
+					<field name="type" invisible="1"/>
+					<field name="indicator_id"/>
+					<field name="january"/>
+					<field name="february"/>
+					<field name="march"/>
+					<field name="april"/>
+					<field name="may"/>
+					<field name="june"/>
+					<field name="july"/>
+					<field name="august"/>
+					<field name="september"/>
+					<field name="october"/>
+					<field name="november"/>
+					<field name="december"/>
+					<field name="total_annual"/>
+				</tree>
+			</field>
+		</record>
+		
+		<record model="ir.actions.act_window" id="df_action_budget_plan_indicator_base_currency_board_form">
+			<field name="res_model">df.budget.plan.indicator</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree</field>
+			<field name="context">{}</field>
+			<field name="domain">[('year','=',time.strftime('%Y')),('is_current_user_company','=',True),('level_plan','=','general_budget_plan'),('state','=','approved'),('level','=','1'),('is_base_currency','=',True)]</field>
+			<field name="view_id" ref="df_budget_plan_indicator_base_currency_board_tree_view" />
+		</record>
+		
+		<record model="ir.ui.view" id="df_budget_plan_indicator_base_currency_board_graph_view">
+			<field name="name">df.budget.plan.indicator.base.currency.board.graph.view</field>
+			<field name="model">df.budget.plan.indicator</field>
+			<field name="type">graph</field>
+			<field name="arch" type="xml">
+				<graph string="Indicators" type="bar">
+					<field name="indicator_id"/>
+					<field name="total_annual" operator="+"/>
+				</graph>
+			</field>
+		</record>
+		
+		<record model="ir.actions.act_window" id="df_action_budget_plan_indicator_base_currency_board_graph_form">
+			<field name="res_model">df.budget.plan.indicator</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">graph</field>
+			<field name="context">{}</field>
+			<field name="domain">[('year','=',time.strftime('%Y')),('is_current_user_company','=',True),('level_plan','=','general_budget_plan'),('state','=','approved'),('level','=','1'),('is_base_currency','=',True)]</field>
+			<field name="view_id" ref="df_budget_plan_indicator_base_currency_board_graph_view" />
+		</record>
+		
+		<record id="df_budget_board_form_view" model="ir.ui.view">
+            <field name="name">df.budget.board.form.view</field>
+            <field name="model">board.board</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Budget Dashboard">
+                    <board style="2-1">
+                        <column>
+                            <action name="%(df_action_budget_plan_indicator_base_currency_board_form)d"
+                                string="Approved budget"/>
+                        </column>
+                        <column>
+                            <action name="%(df_action_budget_plan_indicator_base_currency_board_graph_form)d"
+                                string="Approved budget"/>
+                        </column>
+                    </board>
+                </form>
+            </field>
+        </record>
+
+        <record id="df_action_budget_board" model="ir.actions.act_window">
+            <field name="res_model">board.board</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="df_budget_board_form_view"/>
+        </record>
+	</data>
+</openerp> 

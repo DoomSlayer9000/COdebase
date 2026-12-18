@@ -1,0 +1,580 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+        <record id="fleet_class_vehicle_form" model="ir.ui.view">
+			<field name="name">fleet.class.vehicle.form</field>
+			<field name="model">fleet.class.vehicle</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Class vehicle">
+                    <field name="name"/>
+				</form>
+			</field>
+		</record>
+
+		<record id="fleet_class_vehicle_tree" model="ir.ui.view">
+			<field name="name">fleet.class.vehicle.tree</field>
+			<field name="model">fleet.class.vehicle</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Class vehicles">
+					<field name="name" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="fleet_class_vehicle_search_view" model="ir.ui.view">
+            <field name="name">fleet.class.vehicle.search</field>
+            <field name="model">fleet.class.vehicle</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Search Class Vehicles">
+                    <separator orientation="vertical"/>
+                    <field name="name" />
+                </search>
+            </field>
+        </record>
+
+		<record id="fleet_class_vehicle_form_act"
+			model="ir.actions.act_window">
+		 	<field name="res_model">fleet.class.vehicle</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="search_view_id" ref="fleet_class_vehicle_search_view"/>
+		</record>
+
+		<record id="fleet_vehicle_form" model="ir.ui.view">
+			<field name="name">fleet.vehicle.form</field>
+			<field name="model">fleet.vehicle</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Vehicle">
+					<group colspan="2" col="4">
+						<separator string="Vehicle Details" colspan="4" />
+						<field name="name" select="1" /><!--on_change="_getlastodo(name,regnno)"/-->
+						<field name="regnno" />
+						<field name="company_id" />
+						<field name="location" />
+						<field name="code" />
+						<field name="general_descriptions" />
+						<field name="photo" />
+						<field name="technical_state" />
+					</group>
+					<separator string="Analysis Information"
+						colspan="4" />
+					<notebook>
+						<page string="Additional Details">
+							<separator string="Manufacture Details"
+								colspan="4" />
+							<field name="year" />
+							<field name="make" />
+							<field name="model" />
+							<field name="serial" />
+							<field name="type" />
+							<separator string="Current Details"
+								colspan="4" />
+							<field name="status" />
+							<field name="ownership" />
+							<separator string="Other Details"
+								colspan="4" />
+							<field name="capacity" />
+							<field name="tractive" />							
+							<field name="authorized_service" />
+							<field name="parking_place" />
+							<field name="index_consumption" />
+							<field name="number_file" />
+							<field name="dates_expiration_ficav" />
+							<field name="number_operative_license" />
+							<field name="dates_expiration_lot" />
+							<field name="route_leaf" />
+							<field name="resolution" />
+						</page>
+						<page string="Purchase Details">
+							<field name="pdate" />
+							<field name="ppartner" />
+							<field name="pinvoice" />
+							<field name="pcost" />
+							<field name="podometer" />
+							<separator string="Warranty Expiry"
+								colspan="4" />
+							<field name="warrexp" />
+							<field name="warrexpmil" />
+						</page>
+						<page string="Fuel and Maintainace">
+							<field name="primarymeter" />
+							<field name="startodometer" />
+							<newline />
+							<!-- field name="lastodometer" /-->
+							<!-- field name="lastrecdate" /-->
+							<separator string="Fuel Details"
+								colspan="4" />
+							<field name="fueltype" />
+							<!--field name="fuelcardno" /-->
+							<field name="fueltankcap" />
+							<separator string="Preventive Maintainance" colspan="4" />
+							<field name="cmil" />
+							<field name="bmil" />
+							<field name="bdate" />
+						</page>
+						<page string="Other Details">
+							<field name="available_kilometers" attrs="{'readonly':[('visibility','=',False)]}"/>
+							<field name="visibility"  invisible="1" nolabel="1"/>  						
+						</page>
+					</notebook>
+				</form>
+			</field>
+		</record>
+
+		<record id="fleet_vehicle_tree" model="ir.ui.view">
+			<field name="name">fleet.vehicle.tree</field>
+			<field name="model">fleet.vehicle</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Vehicles">
+					<field name="name" />
+					<field name="regnno" />
+					<field name="company_id" />
+					<field name="type" />
+					<field name="number_file" />
+					<field name="dates_expiration_ficav" />
+					<field name="number_operative_license" />
+					<field name="dates_expiration_lot" />
+					<field name="available_kilometers" />
+				</tree>
+			</field>
+		</record>
+		
+		<record id="fleet_vehicle_search_view" model="ir.ui.view">
+            <field name="name">fleet.vehicle.search</field>
+            <field name="model">fleet.vehicle</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Search Vehicles">
+                    <separator orientation="vertical"/>
+                    <field name="name" />
+                    <field name="regnno" />
+                    <field name="company_id" />
+                   
+                    <newline/>                         
+                    <group expand="0" string="Group By...">
+                        
+                       <filter string="Company" icon="terp-personal"
+                            domain="[]" help="Company"
+                            context="{'group_by':'company_id'}" />
+                   
+                   </group>
+                </search>
+            </field>
+        </record>
+        
+		<record id="fleet_vehicle_form_act"
+			model="ir.actions.act_window">
+		 	<field name="res_model">fleet.vehicle</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="search_view_id" ref="fleet_vehicle_search_view"/>
+		</record>
+		
+		<!-- Replace the existing HR form with modifications -->
+		<!-- <record id="view_employee_form_fleet" model="ir.ui.view">
+			<field name="name">hr.employee.form.fleet</field>
+			<field name="model">hr.employee</field>
+			<field name="inherit_id" ref="hr.view_employee_form" />
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<field name="ssnid" position="replace">
+					<field name="licenseno" select="1" />
+				</field>
+			</field>
+		</record>
+		<record id="view_employee_form_fleet2" model="ir.ui.view">
+			<field name="name">hr.employee.form.fleet2</field>
+			<field name="model">hr.employee</field>
+			<field name="inherit_id" ref="hr.view_employee_form" />
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<field name="sinid" position="replace">
+					<field name="licexpiry" />
+				</field>
+			</field>
+		</record>
+		<record id="view_employee_form_fleet3" model="ir.ui.view">
+			<field name="name">hr.employee.form.fleet3</field>
+			<field name="model">hr.employee</field>
+			<field name="inherit_id" ref="hr.view_employee_form" />
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<field name="otherid" position="replace">
+					<field name="licensetyp" />
+					<field name="photo" widget="image" nolabel="1"
+						colspan="2" />
+				</field>
+			</field>
+		</record> -->
+		
+		<record id="view_employee_form_fleet" model="ir.ui.view">
+			<field name="name">hr.employee.form.fleet</field>
+			<field name="model">hr.employee</field>
+			<field name="inherit_id" ref="df_hr_base.view_employee_form_inherit" />
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+			
+				<notebook position="inside">                           
+					<page string="Chauffeur">			
+					    <field name="enabler"/>			            
+			            <field name="vehicle_id"/>
+			            <field name="ccost_id"/>	            		
+					</page>
+				</notebook>
+				
+			</field>		
+		</record>
+		
+		
+	<!-- Objeto de destiny -->
+	<record model="ir.ui.view" id="df_energy_destiny_form_view">
+    <field name="name">df.energy.destiny.form</field>
+    <field name="model">df.energy.destiny</field>
+    <field name="type">form</field>
+    <field name="arch" type="xml">
+        <form string="Destination">
+            <field name="name"  select="1"/>                   
+        </form>
+    </field>
+    </record>
+    
+    <record model="ir.ui.view" id="df_energy_destiny_tree_view">
+        <field name="name">df.energy.destiny.tree</field>
+        <field name="model">df.energy.destiny</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Destinations">
+                <field name="name"/>                                                                         
+            </tree>
+        </field>
+    </record>
+    
+    <record model="ir.actions.act_window" id="df_action_energy_destiny_form">
+        <field name="res_model">df.energy.destiny</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!-- Fin objeto de destiny -->
+    
+	<!-- Objeto de hoja de ruta-->
+	<record model="ir.ui.view" id="df_energy_transport_routing_sheet_form_view">
+        <field name="name">df.energy.transport.routing.sheet.form</field>
+        <field name="model">df.energy.transport.routing.sheet</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Route Sheet">
+                <field name="name" attrs="{'readonly':[('state','=','close')]}"/>
+                <field name="vehicle_id" on_change="onchange_vehicle(vehicle_id)"  attrs="{'readonly':[('state','=','close')]}" domain="[('available_kilometers', '>', 0), ('route_leaf', '=', True)]"/>
+                <!-- <field name="subquery" invisible="True"/> -->
+                <field name="available_kilometers" />
+                <field name="delivery_date" attrs="{'readonly':[('state','=','close')]}"/>                
+                <field name="received_id" attrs="{'readonly':[('state','=','close')]}"/>
+                <field name="enebled_id" domain="[('enabler','=','True')]"/> 
+                <field name="total_kilometers" attrs="{'readonly':[('state','=','close')]}"/>
+                <field name="total_hours" attrs="{'readonly':[('state','=','close')]}"/>
+                <field name="total_travel" attrs="{'readonly':[('state','=','close')]}" options='{"regex": "^(\\d){0,10}$"}'/>
+                <field name="return_date" attrs="{'readonly':[('state','=','close')]}"/>
+                <field name="canceled" attrs="{'readonly':[('state','=','close')]}"/>
+                <field name="active" attrs="{'readonly':[('state','=','close')]}"/>    
+                <field name="observations" colspan="4"/>
+                <field name="visibility"  invisible="1" nolabel="1"/> 
+                
+                <notebook colspan="4">
+                        <page string="Drivers">
+                            <field name="drivers_id" colspan="4" nolabel="1">
+                                <tree string="Drivers" editable="bottom">
+                                    <field name="worker_id" />                                    
+                                </tree>
+                                <form string="Drivers">
+                                    <field name="worker_id"/>                                    
+                                </form>
+                            </field> 
+                        </page>
+                        <page string="Details">
+                            <field name="details_id" colspan="4" nolabel="1">
+                                <tree string="Details" editable="bottom">
+                                    <field name="name" />
+                                    <field name="origin_id" />
+                                    <field name="destiny_id" />
+                                    <field name="output_date" />
+                                    <field name="arrival_date" />
+                                    <field name="output_kilometers" />
+                                    <field name="arrival_kilometers" /> 
+                                    <field name="leads" />             
+                                </tree>
+                                <form string="Drivers">
+                                    <field name="name"/>
+                                    <field name="origin_id" />
+                                    <field name="destiny_id" />
+                                    <field name="output_date" />
+                                    <field name="arrival_date" />
+                                    <field name="output_kilometers" />
+                                    <field name="arrival_kilometers" /> 
+                                    <field name="leads" />                                   
+                                </form>
+                            </field> 
+                        </page>
+				</notebook>  
+				<field name="state" widget="statusbar"
+					statusbar_visible="new,close"
+					statusbar_colors='{"new":"darkred"}' />          
+            </form>
+        </field>
+    </record>
+    
+    <record model="ir.ui.view" id="df_energy_transport_routing_sheet_tree_view">
+        <field name="name">df.energy.transport.routing.sheet.tree</field>
+        <field name="model">df.energy.transport.routing.sheet</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree colors="red:state == 'new'; black:state == 'close'" string="Route Sheets">
+                <field name="name" />
+                <field name="vehicle_id" />
+                <field name="total_kilometers" />
+                <field name="delivery_date" />
+                <field name="received_id" />
+                <field name="return_date" />
+                <field name="state" />
+                <button name="df_fleet_routing_sheet_btn_close"
+							states="new"
+							string="Close"
+							help="Close this routing sheet"							
+							icon="gtk-apply" />	               
+            </tree>
+        </field>
+    </record>
+    
+    <record id="df_energy_transport_route_sheet_search_view" model="ir.ui.view">
+            <field name="name">Route Sheet</field>
+            <field name="model">df.energy.transport.routing.sheet</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Search Route sheet">
+                    <separator orientation="vertical"/>
+                    <field name="name" />
+                    <field name="vehicle_id" />
+                    <field name="received_id" />
+                   
+                    <newline/>                         
+                    <group expand="0" string="Group By...">
+                        
+                       <filter string="Vehicle" icon="terp-partner"
+                            domain="[]" help="Vehicle"
+                            context="{'group_by':'vehicle_id'}" />
+                       
+                       <separator orientation="vertical"/>
+                       
+                       <filter string="Received by" icon="terp-hr"
+                            domain="[]" help="Received by"
+                            context="{'group_by':'received_id'}" />
+                   
+                   </group>
+                </search>
+            </field>
+        </record>
+    
+    <record model="ir.actions.act_window" id="df_action_energy_transport_routing_sheet_form">
+        <field name="res_model">df.energy.transport.routing.sheet</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>   
+    <!-- Fin objeto de hoja de ruta -->
+    
+    <!-- Objeto de hoja de ruta para otros vehiculos-->
+	<record model="ir.ui.view" id="df_energy_transport_routing_sheet_other_form_view">
+        <field name="name">df.energy.transport.routing.sheet.other.form</field>
+        <field name="model">df.energy.transport.routing.sheet.other</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Route Sheet for other vehicle">                
+                <field name="vehicle_id" on_change="onchange_vehicle(vehicle_id)"  attrs="{'readonly':[('visibility','=',False)]}" domain="[('route_leaf','=',False), ('available_kilometers', '>', 0)]"/>
+                <field name="available_kilometers" />
+                <field name="delivery_date" />                
+                <field name="total_kilometers" attrs="{'readonly':[('visibility','=',False)]}"/>                   
+                <field name="observations" colspan="4"/>
+                <field name="visibility"  invisible="1" nolabel="1"/>     
+            </form>
+        </field>
+    </record>
+    
+    <record model="ir.ui.view" id="df_energy_transport_routing_sheet_other_tree_view">
+        <field name="name">df.energy.transport.routing.sheet.other.tree</field>
+        <field name="model">df.energy.transport.routing.sheet.other</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Routes Sheet for other vehicles">                
+                <field name="vehicle_id" />               
+                <field name="delivery_date" />
+                <field name="total_kilometers" />                               
+            </tree>
+        </field>
+    </record>
+    
+    <record id="df_energy_transport_route_sheet_other_search_view" model="ir.ui.view">
+        <field name="name">df.energy.transport.routing.sheet.other.search</field>
+        <field name="model">df.energy.transport.routing.sheet.other</field>
+        <field name="type">search</field>
+        <field name="arch" type="xml">
+            <search string="Search Route sheet for other vehicle">
+                <separator orientation="vertical"/>
+                <field name="vehicle_id" />
+                <field name="delivery_date" />
+                <field name="total_kilometers" />
+               
+                <newline/>                         
+                <group expand="0" string="Group By...">
+                    
+                   <filter string="Vehicle" icon="terp-partner"
+                        domain="[]" help="Vehicle"
+                        context="{'group_by':'vehicle_id'}" />
+                   
+               </group>
+            </search>
+        </field>
+    </record>
+    
+    <record model="ir.actions.act_window" id="df_action_energy_transport_routing_sheet_other_form">
+        <field name="res_model">df.energy.transport.routing.sheet.other</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>   
+    <!-- Fin objeto de hoja de ruta para otros vehiculos-->
+    
+    <!-- Objeto plan por vehiculos-->
+	<record model="ir.ui.view" id="df_energy_transport_vehicle_consumption_plan_form_view">
+        <field name="name">df.energy.transport.vehicle.consumption.plan.form</field>
+        <field name="model">df.energy.transport.vehicle.consumption.plan</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Vehicle consumption plan">                
+                <field name="vehicle_id" />
+                <field name="year" options='{"regex": "^(\\d){0,10}$"}'/>
+                <field name="month" />
+                <field name="plan" />
+                <field name="visibility"  invisible="1" nolabel="1"/>     
+            </form>
+        </field>
+    </record>
+    
+    <record model="ir.ui.view" id="df_energy_transport_vehicle_consumption_plan_tree_view">
+        <field name="name">df.energy.transport.vehicle.consumption.plan.tree</field>
+        <field name="model">df.energy.transport.vehicle.consumption.plan</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Vehicles Consumption Plan">                
+                <field name="vehicle_id" />
+                <field name="year" />
+                <field name="month" /> 
+                <field name="plan" />                                               
+            </tree>
+        </field>
+    </record>
+    
+    <record id="df_energy_transport_vehicle_consumption_plan_search_view" model="ir.ui.view">
+            <field name="name">Vehicle consumption plan</field>
+            <field name="model">df.energy.transport.vehicle.consumption.plan</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Vehicles consumption plan">
+                    <separator orientation="vertical"/>
+                    <field name="vehicle_id" />
+                    <field name="month" />
+                    
+                    <newline/>                         
+                    <group expand="0" string="Group By...">
+                        
+                       <filter string="Vehicle" icon="terp-partner"
+                            domain="[]" help="Vehicle"
+                            context="{'group_by':'vehicle_id'}" />
+                       
+                       <separator orientation="vertical"/>
+                       
+                       <filter string="Month" icon="terp-hr"
+                            domain="[]" help="Month"
+                            context="{'group_by':'month'}" />
+                   
+                   </group>
+                </search>
+            </field>
+        </record>
+    
+    <record model="ir.actions.act_window" id="df_energy_transport_vehicle_consumption_plan_form">
+        <field name="res_model">df.energy.transport.vehicle.consumption.plan</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>   
+    <!-- Fin objeto plan por vehiculos -->
+    
+    <!-- Objeto litros en el tanque por vehiculos-->
+	<record model="ir.ui.view" id="df_energy_transport_vehicle_liter_tank_form_view">
+        <field name="name">df.energy.transport.vehicle.liter.tank.form</field>
+        <field name="model">df.energy.transport.vehicle.liter.tank</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Vehicle liters tank">                
+                <field name="vehicle_id" />
+                <field name="year" options='{"regex": "^(\\d){0,10}$"}'/>
+                <field name="month" />
+                <field name="liters" />
+                <field name="visibility"  invisible="1" nolabel="1"/>     
+            </form>
+        </field>
+    </record>
+    
+    <record model="ir.ui.view" id="df_energy_transport_vehicle_liter_tank_tree_view">
+        <field name="name">df.energy.transport.vehicle.liter.tank.tree</field>
+        <field name="model">df.energy.transport.vehicle.liter.tank</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Vehicles liters tank">                
+                <field name="vehicle_id" />
+                <field name="year" />
+                <field name="month" />
+                <field name="liters" />                                               
+            </tree>
+        </field>
+    </record>
+    
+    <record id="df_energy_transport_vehicle_liter_tank_search_view" model="ir.ui.view">
+            <field name="name">df.energy.transport.vehicle.liter.tank.search</field>
+            <field name="model">df.energy.transport.vehicle.liter.tank</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Vehicles liters tank">
+                    <separator orientation="vertical"/>
+                    <field name="vehicle_id" />
+                    <field name="month" />
+                    
+                    <newline/>                         
+                    <group expand="0" string="Group By...">
+                        
+                       <filter string="Vehicle" icon="terp-partner"
+                            domain="[]" help="Vehicle"
+                            context="{'group_by':'vehicle_id'}" />
+                       
+                       <separator orientation="vertical"/>
+                       
+                       <filter string="Month" icon="terp-hr"
+                            domain="[]" help="Month"
+                            context="{'group_by':'month'}" />
+                   
+                   </group>
+                </search>
+            </field>
+        </record>
+    
+    <record model="ir.actions.act_window" id="df_energy_transport_vehicle_liter_tank_form">
+        <field name="res_model">df.energy.transport.vehicle.liter.tank</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>   
+    <!-- Fin objeto litros en el tanque por vehiculos -->
+    
+	</data>
+</openerp>
+

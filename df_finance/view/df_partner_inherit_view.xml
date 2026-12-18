@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	
+		<!-- ========================= res.partner ========================= -->
+		<!-- form -->
+		<record id="view_partner_employee_form_inherit" model="ir.ui.view">
+			<field name="name">Partners</field>
+			<field name="model">res.partner</field>
+			<field name="inherit_id" ref="df_base.view_partner_form_inherit" />
+			<field name="priority">40</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<xpath expr="//field[@name='name']" position="after">
+					<field name="employee_id" attrs="{'invisible':[('employee','=', False)], 'required':[('employee','=', True)]}"
+					on_change="onchange_employee_id(employee_id, context)"/>
+				</xpath>
+				<xpath expr="//field[@name='employee']" position="attributes">
+					<attribute name="on_change">onchange_partner_employee(employee, context)</attribute>
+				</xpath>				
+			</field>
+		</record>
+	</data>
+</openerp>

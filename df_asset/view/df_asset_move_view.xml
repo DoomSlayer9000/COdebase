@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <!--
+                Asset Move Category
+        -->
+
+        <record model="ir.ui.view" id="view_asset_move_category_form">
+            <field name="name">df.asset.move.form</field>
+            <field name="model">df.asset.move.category</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Asset moves category">
+                    <field name="name" colspan="4" readonly="1"/>
+                    <field name="code"/>
+                </form>
+            </field>
+        </record>
+        <!--
+                  Asset Move
+        -->
+
+        <record model="ir.ui.view" id="view_asset_move_form">
+            <field name="name">df.asset.move.form</field>
+            <field name="model">df.asset.move</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Asset move">
+                    <field name="emission_number" colspan="2" readonly="1"/>
+                    <field name="who_elaborate_model"/>
+                    <field name="predecessor_move_id" invisible="1"/>
+                    <field name="revert_move" invisible="1"/>
+                    <field name="emission_date" /><!--on_change="onchange_emission_date(emission_date,context)"-->
+                    <field name="module_move" invisible="1" attrs="{'readonly': ['|',('account_asset_asset_id','!=', False),('asset_module_id','!=', False)]}" options='{"rosend": "1"}'/>
+                    <field name="asset_module_id" invisible="1" />
+                    <field name="is_linking_module" invisible="1" />
+                    <field name="move_confirmed" invisible="1"/>
+                    <field name="move_category_domain" invisible="1"/>
+                    <field name="id" invisible="1"/>
+                    <notebook colspan="4">
+                        <page string="Asset information" attrs="{'invisible': [('module_move','!=', False)]}" >
+                            <separator string="Asset information" colspan="4" />
+                            <field name="account_asset_asset_id" on_change="on_change_asset(account_asset_asset_id,context)" attrs="{'required': [('module_move','=', False)]}" domain="[('rented_asset','!=',True),('asset_repair','!=',True),('state','!=','close')]"/>
+                            <!--<field name="inventory_number"/>-->
+                            <field name="description" readonly="1"/>
+                            <separator string="Company asset information" colspan="4" />
+                            <field name="company"/>
+                            <field name="company_code"/>
+                            <field name="address"/>
+                            <field name="area"/>
+                        </page>
+
+                        <page string="Operation information" attrs="{'invisible': [('account_asset_asset_id','=', False)]}">
+                            <field name="asset_move_category_id" on_change="on_change_operation(asset_move_category_id,context)"
+                                   widget="selection"
+                                   attrs="{'required': ['|',('account_asset_asset_id','!=',False)]}" options='{"nocreate": true}'/>
+                            <field name="date"/><!-- on_change="onchange_date(date, context)"-->
+                            <!--<field name="partner_id" attrs="{'invisible': [('asset_move_category_code','not in', ('05','06'))],'required': [('asset_move_category_code','in', ('05','06'))]}"/>-->
+                            <field name="asset_move_category_code" invisible="1"/>
+                            <field name="move_group_type" invisible="1"/>
+                            <field name="accumulated_depreciation_amount" attrs="{'invisible': [('asset_move_category_code','in', ('','-1','01','02','03','04','05','06','07','08','09','10','12','13','14','15','16','17','18','21','22','23','25','26','20','27','28','29'))]}" options='{"regex": "^[0-9]+((\\.|\\,)([0-9])+)?$"}'/>
+                            <field name="sale_amount" invisible="1"  /><!--attrs="{'invisible': [('asset_move_category_code','in', ('','-1','01','02','03','04','05','06','08','09','10','11','12','13','14','15','16','17','18','19','20','21','22','23','25','26','27'))]}"-->
+                            <field name="valuation_amount" attrs="{'invisible': [('asset_move_category_code','in', ('','-1','01','02','03','04','05','06','07','08','09','10','11','12','14','15','16','17','18','19','20','21','22','23','25','26','27','28','29'))]}" options='{"regex": "^[0-9]+((\\.|\\,)([0-9])+)?$"}'/>
+                            <field name="depreciation_date" attrs="{'invisible': [('asset_move_category_code','in', ('','-1','07','08','09','10','12','13','14','15','16','17','18','20','21','22','23','25','26','27','05','06','28','29'))],'required': [('asset_move_category_code','in',('01','02','03','04','19'))]}"/><!--on_change="onchange_depreciation_date(depreciation_date,context)"-->
+                            <field name="account_move_ids" attrs="{'invisible': [('state','in', ('draft','approved'))]}" colspan="4" nolabel="1"
+                                   options='{"deletable": null, "addable": false, "sidebar": false, "isClarkGable":false, "limit": 2}'/>
+                        </page>
+                        <page string="Emission information" attrs="{'invisible':[('is_linking_module','!=',False)]}">
+                            <separator string="Technical information" colspan="4"/>
+                            <field name="employee_technical"/>
+                            <field name="technical_external" attrs="{'invisible':[('employee_technical','=',True)],'required': [('asset_move_category_code','in',('10','11','12','21')),('employee_technical','!=',True)]}"/>
+                            <field name="technical_id" on_change="on_change_technical(technical_id,context)" attrs="{'required': [('asset_move_category_code','in',('10','11','12','21')),('employee_technical','=',True)],'invisible': [('employee_technical','!=',True)]}" domain="[('status','=','hired')]" options='{"nocreate": 1}'/>
+                            <field name="technical_charge" readonly="1" attrs="{'invisible': [('employee_technical','!=',True)]}"/>
+                            <field name="tec_state" widget="selection" attrs="{'required': ['|',('technical_id','!=',False),('technical_external','!=',False)]}"/>
+                            <separator string="Approve information" colspan="4"/>
+                            <field name="who_approve_model" on_change="on_change_who_approve(who_approve_model,context)" attrs="{'required': [('is_linking_module','=',False)]}" options='{"nocreate": 1}'/><!--domain="[('id','!=',who_score_registration),('status','=','hired')]"-->
+                            <!--attrs="{'required': [('is_linking_module','=',False),('id','!=',False)]}"-->
+                            <field name="who_approve_model_charge" readonly="1" />
+                            <field name="authorization_date" attrs="{'required': [('who_approve_model','!=',False)]}"/><!--on_change="onchange_authorization_date(authorization_date, context)"-->
+                            <field name="who_score_registration"  domain="[('id','!=',who_approve_model),('status','=','hired')]" attrs="{'required': [('state','!=','draft'),('is_linking_module','=',False)]}" options='{"nocreate": 1}'/>
+                        </page>
+
+                        <page string="Receiver company information" attrs="{'invisible': [('asset_move_category_code','in',('','-1','02','07','08','09','13','14','15','16','17','20','29','12'))]}">
+                            <field name="company_id" attrs="{'required': [('asset_move_category_code','in',('01','10','11','21','22','23','19'))]}" on_change="onchange_company_area(company_id,account_asset_asset_id,asset_module_id,context)" groups="base.group_multi_company"/>
+                            <field name="partner_id" attrs="{'invisible': [('asset_move_category_code','not in', ('21','22','05','06'))],'required': [('asset_move_category_code','in',('21','05','06'))],'readonly': [('reception_area','!=',False)]}"/>
+                            <field name="reception_area" attrs="{'required': [('asset_move_category_code','in',('01','10','11','23','19','27','03','04','18'))],'readonly': ['|','|',('company_id','=',False),('state','in',('confirmed', 'canceled')),('partner_id','!=',False)],'invisible': [('asset_move_category_code','in', ('05','06','21'))]}" on_change="onchange_area_resp(reception_area,context)"/> <!--('asset_move_category_code','in',('','02','03','04','05','06','07','08','09','14','15','16','17','18')),-->
+                            <field name="receiver_name" options='{"nocreate": 1}' domain="[('status','=','hired')]" attrs="{'required': [('asset_move_category_code','in',('01','10','11','19','27','23')),('state','=','draft')],'readonly': ['|',('state','in',('confirmed', 'canceled')),('reception_area','=',False)],'invisible': [('asset_move_category_code','in', ('05','06','21'))]}"/><!--('asset_move_category_code','in',('','02','03','04','05','06','07','08','09','14','15','16','17','18','21','22','23'))-->
+                            <field name="reception_date" on_change="onchange_reception_date(reception_date, context)"  attrs="{'required': [('asset_move_category_code','in',('01','10','11','23','19','27','03','04','18')),('state','=','draft')],'readonly': [('partner_id','!=',False)],'invisible': [('asset_move_category_code','in', ('05','06','21'))]}"/>
+
+                        </page>
+                        <page string="Notes" >
+                            <field name="move_description" colspan="4" nolabel="1"/>
+                        </page>
+                    </notebook>
+                    <separator string="" colspan="4"/>
+                    <field name="state" readonly="1" colspan="2" widget="statusbar" statusbar_visible="draft,approved,confirmed,canceled"
+                           statusbar_colors='{"cancel":"darkred",
+								"approved":"blue",
+								"confirmed":"green"}'/>
+                    <group colspan="1" col="4">
+                       <button name="confirm" string="Confirm" icon="gtk-apply" type="object" attrs="{'invisible': [('state','in', (False,'draft','confirmed','canceled'))]}" default_focus="1"/>
+                       <button name="approve" string="Approved"  icon="terp-gtk-media-pause" type="object" attrs="{'invisible': ['|',('id','=',False),('state','in', (False,'approved','confirmed','canceled'))]}" default_focus="1"/>
+                       <button name="revert" string="Revert" icon="gtk-revert-to-saved" type="object" attrs="{'invisible':['|','|','|',('state','in', (False,'draft','canceled','approved')),('revert_move','=',False),('is_linking_module','!=',False),('move_confirmed','!=',True)]}"/>
+                       <button name="cancel" string="Cancel" icon="gtk-cancel" type="object" attrs="{'invisible':['|','|',('state','in', (False,'canceled')),('revert_move','=',False),('move_confirmed','=',True)]}"/>
+                        <!--<button name="cancel" string="Cancel" icon="gtk-cancel" type="object" attrs="{'invisible': [('state','in', (False,'draft','canceled'),('account_move_ids','=', False))]}"/>-->
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_asset_move_tree">
+            <field name="name">df.asset.move.tree</field>
+            <field name="model">df.asset.move</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Assets entries" colors="blue:(state == 'approved');green:(state == 'confirmed');darkred:(state == 'canceled');">
+                    <field name="emission_number" />
+                    <field name="account_asset_asset_id"/>
+                    <!--<field name="asset_module_id"/>-->
+                    <field name="asset_move_category_id"/>
+                    <field name="date"/>
+                    <field name="state"/>
+                    <field name="account_move_ids" invisible="1"/>
+                    <field name="asset_move_category_code" invisible="1"/>
+                    <field name="revert_move" invisible="1"/>
+                    <field name="predecessor_move_id" invisible="1"/>
+                    <field name="is_linking_module" invisible="1"/>
+                    <field name="move_confirmed" invisible="1"/>
+                    <button name="confirm" string="Confirm" icon="gtk-apply" type="object" attrs="{'invisible': [('state','in', (False,'draft','confirmed','canceled'))]}" context="{'execute':'True'}"/>
+                    <button name="approve" string="Approved"  icon="terp-gtk-media-pause" type="object" attrs="{'invisible': [('state','in', (False,'approved','confirmed','canceled'))]}" context="{'execute':'True'}" />
+                    <button name="revert" string="Revert" icon="gtk-revert-to-saved" type="object" attrs="{'invisible':['|','|','|',('state','in', (False,'draft','canceled','approved')),('revert_move','=',False),('is_linking_module','!=',False),('move_confirmed','!=',True)]}"/><!--'readonly': [('asset_move_category_code','in', ('-1','10','21','22','23','26','27'))],-->
+                    <button name="cancel" string="Cancel" icon="gtk-cancel" type="object" attrs="{'invisible':['|','|',('state','in', (False,'canceled')),('revert_move','=',False),('move_confirmed','=',True)]}"/><!--,('move_piking','=',False)-->
+                    <!--<button name="cancel" string="Cancel" icon="gtk-cancel" type="object" attrs="{'invisible': [('state','in', (False,'draft','canceled'),('account_move_ids','=', False),('asset_move_category_code','in',('07','01','02','03','04','05','06','08','09','11','12','13','14','15','16','17','18','19','20','25')))]}"/>-->
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_asset_move_search" model="ir.ui.view">
+            <field name="name">df.asset.move.search</field>
+            <field name="model">df.asset.move</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Search: Assets entries" options='{"searchable": false, "clearable": false}'>
+                    <group col="10" colspan="12">
+                        <filter name="draft" string="Draft" icon="terp-document-new" domain="[('state','=','draft')]" help="Move in draft state"/>
+                        <separator orientation="vertical"/>
+                        <filter name="confirmed" string="Confirmed" icon="terp-document-new" domain="[('state','=','confirmed')]" help="Move in confirmed state"/>
+                    </group>
+                    <newline/>
+                    <group expand="1" string="Group By..." col="10" colspan="12">
+                        <filter string="Asset" name="account_asset_asset_id" context="{'group_by':'account_asset_asset_id'}" domain="[('account_asset_asset_id','!=',False)]" icon="terp-stock_symbol-selection"/>
+                        <separator orientation="vertical"/>
+                        <filter string="Asset module" name="asset_module_id" context="{'group_by':'asset_module_id'}" domain="[('asset_module_id','!=',False)]" icon="terp-stock_symbol-selection"/>
+                        <separator orientation="vertical"/>
+                        <filter string="Operation type" name="asset_move_category_id" context="{'group_by':'asset_move_category_id'}"  icon="terp-stock_symbol-selection"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="df_action_asset_move">
+            <field name="res_model">df.asset.move</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <!--<field name="domain">[('account_asset_asset_id','!=',False),('asset_module_id','!=',False)]</field>-->
+            <field name="limit">16</field>
+            <field name="context">{'search_default_open':1, 'search_default_asset_move_category_id':1,'group_by':[], 'group_by_no_leaf':0}</field>
+            <field name="search_view_id" ref="view_asset_move_search"/>
+        </record>
+
+        <record model="ir.actions.act_window" id="df_action_asset_move_category">
+            <field name="name">Asset moves category</field>
+            <field name="res_model">df.asset.move.category</field>
+            <field name="limit">16</field>
+        </record>
+
+<!--
+Asset Depreciation Line
+-->
+
+
+        <record id="view_depreciation_line_search" model="ir.ui.view">
+            <field name="name">account.depreciation_line.search</field>
+            <field name="model">account.asset.depreciation.line</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Depreciation entries" options='{"searchable": false, "clearable": false}'>
+                    <group col="10" colspan="12">
+                        <filter string="Module Asset and Asset" name="asset_or_module" context="{'group_by':'asset_or_module'}"
+                                icon="terp-stock_symbol-selection"/>
+                        <filter string="Asset" name="asset_id" context="{'group_by':'asset_id'}"
+                                icon="terp-stock_symbol-selection" domain="[('asset_id','!=',False)]"/>
+                        <filter string="Asset Module" name="asset_module_id" context="{'group_by':'asset_module_id'}"
+                                icon="terp-stock_symbol-selection" domain="[('asset_module_id','!=',False)]"/>
+                        <!--<filter string="Asset" name="asset_id" context="{'group_by':'asset_id','asset':'True'}" icon="terp-stock_symbol-selection" />-->
+                        <filter string="Asset Category" name="category_id" context="{'group_by':'category_id','category':'True'}" icon="terp-stock_symbol-selection" />
+                        <filter string="Depreciation Date" name="depreciation_date" context="{'group_by':'depreciation_date','depreciation_date':'True'}" icon="terp-go-today" />
+                    </group>
+                </search>
+            </field>
+        </record>
+
+
+        <record model="ir.ui.view" id="view_depreciation_line_search_tree">
+            <field name="name">account.depreciation_line.tree</field>
+            <field name="model">account.asset.depreciation.line</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Depreciation entries" options='{"deletable": false, "addable": null,"isClarkGable":false}'>
+                    <field name="asset_or_module" invisible="1"/>
+                    <field name="asset_id" invisible="1"/>
+                    <field name="asset_module_id" invisible="1"/>
+                    <field name="category_id" invisible="1"/>
+                    <field name="depreciation_date" invisible="0"/>
+                    <field name="purchase_value" /><!--sum="Acquisition value"-->
+                    <field name="depreciated_value"/> <!--sum="Amount Already Depreciated"-->
+                    <field name="amount" /><!--sum="Depreciation Amount"-->
+                    <field name="remaining_value" /><!--sum="Amount to Depreciate"-->
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="df_account_asset_depreciation_line_tree">
+            <field name="name">Depreciation entries</field>
+            <field name="res_model">account.asset.depreciation.line</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree</field>
+            <field name="domain">[('move_id','!=',False)]</field>
+            <field name="context">{'search_default_asset_or_module':1,'group_by':[], 'group_by_no_leaf':0}</field>
+            <field name="search_view_id" ref="view_depreciation_line_search"/>
+        </record>
+    </data>
+</openerp>

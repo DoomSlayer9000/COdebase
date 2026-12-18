@@ -1,0 +1,1724 @@
+﻿# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_sale
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.0dev\n"
+"Report-Msgid-Bugs-To: support@openerp.com\n"
+"POT-Creation-Date: 2011-01-11 11:15+0000\n"
+"PO-Revision-Date: 2011-03-12 19:47+0000\n"
+"Last-Translator: Daniel Conde Urra "
+"<daniel.conde@hab.desoft.cu>\n"
+"<yaimara.espineira@hab.desoft.cu>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Launchpad-Export-Date: 2012-10-12 06:15+0000\n"
+"X-Generator: Launchpad (build 12559)\n"
+
+#. module: df_sale
+#: constraint:sale.order.line:0
+msgid "You must specify other value than 0 in the field Percent on the detail line when you select the checkbox Surcharge or Discount on that line."
+msgstr "Debe especificar un valor distinto de 0 en el campo Porciento de la linea de detalle si selecciona la casilla Recargar o Descontar en esa linea."
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Processed"
+msgstr "Procesado"
+
+#. module: df_sale
+#: code:addons/df_contract/df_contract.py:1042
+#, python-format
+msgid ""
+"The selling price %s for product %s must be greater than the cost price %s."
+msgstr ""
+"El precio de venta %s del producto %s debe ser mayor que el precio de costo %s."
+
+#. module: df_sale
+#: field:sale.order,partner_bank_id:0
+msgid "Bank Account"
+msgstr "Cuenta Bancaria"
+
+#. module: df_sale
+#: field:report.plansale,contracted:0
+msgid "contracted"
+msgstr "Contratado"
+
+#. module: df_sale
+#: model:ir.actions.report.xml,report_name:df_sale.sale_report
+msgid "df_sale_report"
+msgstr "df_reporte_venta"
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Document Expided Date"
+msgstr "Fecha de expedición del documento"
+
+#. module: df_sale
+#: code:addons/sale/sale.py:354
+#: code:addons/df_sale/df_sale.py:657
+#, python-format
+msgid "The quotation '%s' has been converted to a sales order."
+msgstr "La oferta ha sido convertida al pedido de venta '%s'."
+
+#. module: df_sale
+#: code:addons/df_sale/df_sale.py:565
+#: code:addons/df_sale/df_sale.py:567
+#: code:addons/df_sale/df_sale.py:1168
+#: code:addons/df_sale/df_sale.py:1170
+#: code:addons/df_sale/df_sale.py:1185
+#: code:addons/df_sale/df_sale.py:1199
+#: code:addons/df_sale/df_sale.py:1213
+#: code:addons/df_sale/df_sale.py:1228
+#: code:addons/df_sale/df_sale.py:1244
+#: code:addons/df_sale/df_sale.py:1246
+#: code:addons/df_sale/df_sale.py:1260
+#: code:addons/df_sale/df_sale.py:1278
+#, python-format
+msgid "Invalid action !"
+msgstr "Acción Inválida !"
+
+#. module: df_sale
+#: code:addons/df_sale/df_sale.py:565
+#, python-format
+msgid "You can not delete a sale offer in state Processed."
+msgstr "No puede eliminar una oferta de venta en estado Procesado."
+
+#. module: df_sale
+#: code:addons/df_sale/df_sale.py:567
+#, python-format
+msgid "In order to delete a confirmed sale order, you must cancel it before ! To cancel a sale order, you must first cancel related delivery orders."
+msgstr "Para eliminar un pedido confirmado, antes debe cancelarlo ! Para cancelar un pedido, debe cancelar primeramente las facturas de venta y salidas de almacén relacionadas."
+
+#. module: df_sale
+#: code:addons/df_sale/df_sale.py:586
+#, python-format
+msgid "Could not cancel sales order !"
+msgstr "No puede cancelar el pedido !"
+
+#. module: df_sale
+#: code:addons/df_sale/df_sale.py:587
+#, python-format
+msgid "You must first cancel all picking attached to this sales order."
+msgstr "Primeramente debe cancelar todos los albaranes asociados al pedido."
+
+#. module: df_sale
+#: code:addons/sale/sale.py:643
+#: code:addons/df_sale/df_sale.py:607
+#, python-format
+msgid "The sales order '%s' has been cancelled."
+msgstr "El documento de venta '%s' ha sido cancelado." 
+
+#. module: df_sale
+#: selection:sale.order,state:0
+#: selection:sale.report,state:0
+msgid "Processed"
+msgstr "Procesado"
+
+#. module: df_sale
+#: code:addons/sale/sale.py:322
+#, python-format
+msgid "The sales order '%s' has been set in draft state."
+msgstr "El documento '%s' ha sido cambiado a estado oferta."
+
+#. module: df_sale
+#: code:addons/df_sale/df_sale.py:429
+#, python-format
+msgid "You can't create a sale order from an offer without detail lines."
+msgstr "No puede crear un Pedido a partir de una Oferta sin línea de detalles."
+
+#. module: df_sale
+#: code:addons/df_sale/df_sale.py:281
+#, python-format
+msgid "Offer: %s"
+msgstr "Oferta: %s"
+
+#. module: df_sale
+#: code:addons/df_sale/df_sale.py:475
+#, python-format
+msgid ""
+"In order to delete a confirmed sale order, you must cancel it before ! To "
+"cancel a sale order, you must first cancel related picking or delivery "
+"orders."
+msgstr "Para eliminar un Pedido de venta, primeramente debe cancelarlo! Para "
+"cancelar un Pedido de venta, primeramente debe cancelar los picking or delivery orders "
+"relacionadas."
+
+#. module: df_sale
+#: code:addons/df_sale/df_sale.py:600
+#, python-format
+msgid "Could not cancel this sales order !"
+msgstr "No puede cancelar este pedido !"
+
+#. module: df_sale
+#: code:addons/df_sale/df_sale.py:601
+#, python-format
+msgid "You must first cancel all invoices attached to this sales order."
+msgstr "Primeramente usted debe cancelar todas las facturas asociadas a este pedido de venta."
+
+#. module: df_sale
+#: model:ir.ui.menu,name:df_sale.menu_df_sale_invoice
+#:view:sale.order:0
+msgid "Customer Invoices"
+msgstr "Facturas de Cliente"
+
+#. module: df_sale
+#: view:sale.order:0
+#: model:ir.actions.act_window,name:df_sale.df_invoice_account_customer_invoice
+msgid "Select Period"
+msgstr "Seleccione Período"
+
+#. module: df_sale
+#: help:sale.order,discount_order:0
+msgid "Check this checkbox if you want to apply a discount amount."
+msgstr "Marque esta casilla si desea aplicar un importe de descuento."
+
+#. module: df_sale
+#: help:sale.order,surcharge_order:0
+msgid "Check this checkbox if you want to apply a surcharge amount."
+msgstr "Marque esta casilla si desea aplicar un importe de recargo."
+
+#. module: df_sale
+#: help:sale.order,due_date:0
+msgid "Due date of this document."
+msgstr "Fecha en la que vence el presente documento."
+
+#. module: df_sale
+#: help:sale.order,amount_untaxed:0
+msgid "The amount without applying taxes, surcharges or discounts."
+msgstr "El importe sin aplicar impuestos, recargos o descuentos."
+
+#. module: df_sale
+#: sql_constraint:sale.order:0
+msgid "The expedition date must be before or equal to the due date!"
+msgstr "La Fecha de Expedición debe ser menor o igual a la Fecha de Vencimiento!"
+
+#. module: df_sale
+#: sql_constraint:sale.order.line:0
+msgid "You must specify a different value than 0 in the field Percent of the detail line, if you select the Surcharge or Discount on that line."
+msgstr "Debe especificar un valor distinto de 0 en el campo Porciento de la línea de detalle, si selecciona la casilla Recargar o Descontar en esa línea."
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Details"
+msgstr "Detalles"
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Date on which this document is created."
+msgstr "Fecha de creación."
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Creates a new Sale Orders by different customers containing the detail lines."
+msgstr "Crea un nuevo Pedido de Venta por los diferentes clientes que contienen las líneas de detalles."
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Print"
+msgstr "Imprimir"
+
+#. module: df_sale
+#: view:res.partner:0
+#: model:ir.ui.menu,name:base.menu_base_partner
+#: model:ir.ui.menu,name:base.menu_sale_config_sales
+#: model:ir.ui.menu,name:base.menu_sales
+msgid "Sales"
+msgstr "Ventas"
+
+#. module: df_sale
+#: field:sale.order,due_date:0
+msgid "Due Date"
+msgstr "Fecha Vencimiento"
+
+#. module: df_sale
+#: field:sale.order,expired_date:0
+msgid "Expired"
+msgstr "Vencida"
+
+#. module: df_sale
+#: selection:sale.order,state:0
+msgid "Quotation"
+msgstr "Oferta"
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Line"
+msgstr "Línea"
+
+#. module: df_sale
+#: view:report.plansale:0
+msgid "Group by GAP"
+msgstr "Agrupar por GAP"
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Lines"
+msgstr "Líneas"
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Quotations"
+msgstr "Ofertas"
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Print Offer"
+msgstr "Imprimir Oferta"
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Cancel Offer"
+msgstr "Cancelar Oferta"
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Reference"
+msgstr "Referencia"
+
+#. module: df_sale
+#: sql_constraint:stock.picking:0
+msgid "Reference must be unique per Company!"
+msgstr "La Referencia debe ser única por Empresa"
+
+#. module: df_sale
+#: view:board.board:0
+#: view:sale.order:0
+#: view:sale.report:0
+msgid "Quotations"
+msgstr "Ofertas"
+
+#. module: df_sale
+#: code:addons/sale/sale.py:638
+#, python-format
+msgid "The quotation '%s' has been converted to a sales order."
+msgstr "La oferta '%s' ha sido convertido a un pedido de venta."
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Set to Offer"
+msgstr "Cambiar a Oferta"
+
+#. module: df_sale
+#: field:sale.order,invoiced_amount:0
+msgid "Invoiced Amount"
+msgstr "Importe Facturado"
+
+#. module: df_sale
+#: field:sale.order,percent_order:0
+#: field:sale.order,discount_all:0
+#: field:sale.order.line,discount:0
+#: field:sale.order.line,discount_ro:0
+#: field:sale.order.line,percent_line:0
+msgid "Percent (%)"
+msgstr "Porciento (%)"
+
+#. module: df_sale
+#: help:sale.order,amount_percent_order:0
+#: help:sale.order.line,total_percent_order:0
+msgid "Amount of discount or surcharge applied."
+msgstr "Monto que representa el porciento (%), a descontar o recargar, del importe (base imponible) sin aplicar valores de impuestos, recargos o descuentos."
+
+#. module: df_sale
+#: help:sale.order,percent_order:0
+#: help:sale.order.line,discount:0
+#: help:sale.order.line,discount_ro:0
+msgid "Value in percent (%) to discount or to surcharge."
+msgstr "Porciento (%) que representa el monto, a descontar o recargar, del importe (base imponible) sin aplicar valores de impuestos, recargos o descuentos."
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Date"
+msgstr "Fecha"
+
+#. module: df_sale
+#: field:sale.order,amount_percent_order:0
+#: field:sale.order,total_percent_order:0
+#: field:sale.order,amount_discount:0
+msgid "Amount"
+msgstr "Monto"
+
+#. module: df_sale
+#: model:process.node,name:sale.process_node_quotation
+#: selection:sale.order,state:0
+#: selection:sale.report,state:0
+#: view:sale.order:0
+msgid "Offer"
+msgstr "Oferta"
+
+#. module: df_sale
+#: code:addons/df_sale/df_sale.py:26
+#: view:sale.order:0
+msgid "Sale Order"
+msgstr "Pedido de Venta"
+
+#. module: df_sale
+#: code:addons/df_sale/df_sale.py:24
+#: view:sale.order:0
+msgid "Sale Offer"
+msgstr "Oferta de Venta"
+
+#. module: df_sale
+#: field:sale.order.line,discount_line:0
+#: field:sale.order,discount_order:0
+msgid "Discount"
+msgstr "Descontar"
+
+#. module: df_sale
+#: view:report.plansale:0
+msgid "Group by month"
+msgstr "Agrupar por mes"
+
+#. module: df_sale
+#: field:sale.order.line,surcharge_line:0
+#: field:sale.order,surcharge_order:0
+msgid "Surcharge"
+msgstr "Recargar"
+
+#. module: df_sale
+#: field:sale.order.line,account_analytic_id:0
+msgid "Analytic Account"
+msgstr "Cuenta Analítica"
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Price"
+msgstr "Precio"
+
+#. module: df_sale
+#: help:sale.order,amount_discount:0
+msgid "Discount amount or surcharge."
+msgstr "Cantidad descontada o recargada."
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Create Sale Order"
+msgstr "Crear Pedido"
+
+#. module: df_sale
+#: view:sale.order:0
+#: model:ir.ui.menu,name:df_sale.df_sale_offer_menu
+msgid "Offers"
+msgstr "Ofertas"
+
+#. module: df_sale
+#: model:ir.ui.menu,name:df_sale.df_sale_order_menu
+msgid "Orders"
+msgstr "Pedidos"
+
+#. module: df_sale
+#: report:df_sale_report:0
+#: view:sale.order:0
+#: field:sale.order.line,line_partner_id:0
+#: field:sale.order.report,customer_id:0
+#: selection:sale.order.report,partner_selection:0
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: df_sale
+#: view:sale.order.line:0
+#: view:sale.order:0
+msgid "Integrity"
+msgstr "Integridad"
+
+#. module: df_sale
+#: field:sale.order.line,line_group:0
+msgid "Group"
+msgstr "Grupo"
+
+#. module: df_sale
+#: field:sale.order.line,line_activity:0
+msgid "Activity"
+msgstr "Actividad"
+
+#. module: df_sale
+#: field:sale.order.line,line_project:0
+msgid "Project"
+msgstr "Proyecto"
+
+#. module: df_sale
+#: field:sale.order.line,line_oct:0
+msgid "LCW"
+msgstr "OCT"
+
+#. module: df_sale
+#: help:sale.order.line,line_oct:0
+msgid "Labor/Course/Work."
+msgstr "Obra/Curso/Trabajo."
+
+#. module: df_sale
+#: field:res.partner,sales_ids:0
+msgid "Sale Orders that refers a Partner."
+msgstr "Pedidos de ventas asociados al proveedor."
+
+#. module: df_sale
+#: field:res.partner,invoice_ids:0
+msgid "Invoices that refers a Partner."
+msgstr "Facturas asociadas al proveedor."
+
+#. module: df_sale
+#: view:res.partner:0
+msgid "Offers and Orders"
+msgstr "Ofertas y Pedidos"
+
+#. module: df_sale
+#: view:res.partner:0
+msgid "Invoices"
+msgstr "Facturas"
+
+#. module: df_sale
+#: field:sale.order,order_policy:0
+msgid "Invoice Policy"
+msgstr "Política de Facturación"
+
+#. module: df_sale
+#: selection:sale.order,order_policy:0
+msgid "Pay before delivery"
+msgstr "Pagar antes de la entrega"
+
+#. module: df_sale
+#: selection:sale.order,order_policy:0
+msgid "Deliver & invoice on demand"
+msgstr "Entregar y facturar con la demanda"
+
+#. module: df_sale
+#: selection:sale.order,order_policy:0
+msgid "Invoice based on deliveries"
+msgstr "Facturar desde albaranes"
+
+#. module: df_sale
+#: selection:sale.order,order_policy:0
+msgid "Invoice on order after delivery"
+msgstr "Facturar el pedido después del envío"
+
+#. module: df_sale
+#: view:report.plansale:0
+msgid "Group by category of product"
+msgstr "Agrupar por categoría del producto"
+
+#. module: df_sale
+#: field:sale.config.picking_policy,order_policy:0
+msgid "Main Method Based On"
+msgstr "Método principal basado en"
+
+#. module: df_sale
+#: help:sale.order,order_policy:0
+msgid ""
+"The Invoice Policy is used to synchronise invoice and delivery operations.\n"
+"  - The 'Invoice based on deliveries' choice is used to create an invoice during the picking process.\n"
+"  - The 'Invoice on order after delivery' choice will generate the draft invoice based on sales order "
+"after all picking lists have been finished.\n"
+"  - The 'Pay before delivery' choice will first generate the invoice and then generate the picking order "
+"after the payment of this invoice."
+msgstr ""
+"La Política de Facturación es usada para sincronizar facturas y operaciones de entrega.\n"
+"  - La opción 'Facturar desde albaranes' es usada para crear una factura desde albaranes.\n"
+"  - La opción 'Facturar el pedido después del envío' generará la factura preliminar basada en el pedido de venta "
+"después que todos los albaranes de la lista sean procesados.\n"
+"  - La opción 'Pagar antes de la entrega' primero generará la factura y luego generará el albarán de salida "
+"después de pagar esta factura."
+
+#. module: df_sale
+#: field:sale.order,incoterm:0
+msgid "Incoterm"
+msgstr "Incoterm"
+
+#. module: df_sale
+#: view:sale.order:0
+#: field:sale.order,categ_id:0
+msgid "Category"
+msgstr "Categoría"
+
+#. module: df_sale
+#: field:sale.order,picking_policy:0
+msgid "Picking Policy"
+msgstr "Política de envío"
+
+#. module: df_sale
+#: selection:sale.order,picking_policy:0
+msgid "Deliver each product when available"
+msgstr "Entregar cada producto cuando esté disponible"
+
+#. module: df_sale
+#: selection:sale.order,picking_policy:0
+msgid "Deliver all products at once"
+msgstr "Entregar todos los productos a la vez"
+
+#. module: df_sale
+#: view:sale.config.picking_policy:0
+msgid ""
+"This tool will help you to install the right module and configure the system "
+"according to the method you use to invoice your customers."
+msgstr "Esta herramienta le ayudará a instalar el módulo adecuado y configurar el sistema"
+"de acuerdo con el método que se utiliza para facturar a sus clientes."
+
+#. module: df_sale
+#: model:ir.actions.act_window,name:sale.action_config_picking_policy
+#: view:sale.config.picking_policy:0
+msgid "Setup your Invoicing Method"
+msgstr "Configure su Método de Facturación"
+
+#. module: df_sale
+#: field:sale.config.picking_policy,timesheet:0
+msgid "Based on Timesheet"
+msgstr "Basado en parte de horas"
+
+#. module: df_sale
+#: field:sale.config.picking_policy,task_work:0
+msgid "Based on Tasks' Work"
+msgstr "Basado en Tareas de Trabajo"
+
+#. module: df_sale
+#: field:sale.config.picking_policy,charge_delivery:0
+msgid "Do you charge the delivery?"
+msgstr "Debo pagar la entrega?"
+
+#. module: df_sale
+#: view:board.board:0 model:ir.actions.act_window,name:sale.open_board_sales
+msgid "Sales Dashboard"
+msgstr "Tablero de Ventas"
+
+#. module: df_sale
+#: model:ir.ui.menu,name:df_sale.menu_management_invoice
+msgid "Invoices and Prepayments"
+msgstr "Facturas y Anticipos"
+
+#. module: df_sale
+#: model:ir.actions.act_window,name:account.action_invoice_tree1
+#: model:ir.ui.menu,name:df_sale.menu_management_invoice_client
+msgid "Customer Invoices"
+msgstr "Facturas de cliente"
+
+#. module: df_sale
+#: model:ir.actions.act_window,name:account.action_invoice_tree3
+#: model:ir.ui.menu,name:df_sale.menu_management_invoice_corrective
+msgid "Customer Refunds"
+msgstr "Facturas rectificativas de cliente"
+
+#. module: df_sale
+#: view:board.board:0
+#: view:sale.order:0
+#: view:sale.report:0
+msgid "Quotations"
+msgstr "Ofertas"
+
+#. module: df_sale
+#: report:sale.order:0
+msgid "Quotation Date"
+msgstr "Fecha oferta"
+
+#. module: df_sale
+#: model:ir.actions.report.xml,name:sale.report_sale_order
+msgid "Quotation / Order"
+msgstr "Oferta / Pedido"
+
+#. module: df_sale
+#: model:ir.actions.act_window,name:sale.action_order_tree5
+msgid "All Quotations"
+msgstr "Todos las Ofertas"
+
+#. module: df_sale
+#: model:process.node,name:sale.process_node_quotation0
+#: selection:sale.order,state:0
+#: selection:sale.report,state:0
+msgid "Quotation"
+msgstr "Oferta"
+
+#. module: df_sale
+#: report:sale.order:0
+msgid "Quotation N°"
+msgstr "Oferta Nº"
+
+#. module: df_sale
+#: report:sale.order:0
+msgid "Quotation Date"
+msgstr "Fecha oferta"
+
+#. module: df_sale
+#: view:board.board:0
+#: model:ir.actions.act_window,name:df_sale.df_sale_order_board_action
+msgid "My Orders"
+msgstr "Mis Pedidos"
+
+#. module: df_sale
+#: view:board.board:0
+#: model:ir.actions.act_window,name:df_sale.action_quotation_for_sale
+msgid "My Quotations"
+msgstr "Mis Ofertas"
+
+#. module: df_sale
+#: view:board.board:0
+#: model:ir.actions.act_window,name:sale.action_quotation_for_sale
+msgid "My Quotations"
+msgstr "Oferta de Venta"
+
+#. module: df_sale
+#: model:ir.actions.act_window,name:df_sale.df_sale_order_board_action
+msgid "Sale Order"
+msgstr "Pedido de Venta"
+
+#. module: df_sale
+#: code:addons/df_sale/df_sale.py:651
+#, python-format
+msgid "You cannot confirm a sale order which has no line."
+msgstr "No puede crear un Pedido de Venta sin línea de detalle."
+
+#. module: base
+#: model:ir.module.category,name:base.module_category_reporting
+#: model:ir.ui.menu,name:base.menu_lunch_reporting
+#: model:ir.ui.menu,name:base.menu_project_report
+#: model:ir.ui.menu,name:base.menu_report_association
+#: model:ir.ui.menu,name:base.menu_report_marketing
+#: model:ir.ui.menu,name:base.menu_reporting
+#: model:ir.ui.menu,name:base.next_id_64
+#: model:ir.ui.menu,name:base.next_id_73
+#: model:ir.ui.menu,name:base.reporting_menu
+msgid "Reporting"
+msgstr "Informes"
+
+#. module: base
+#: model:ir.ui.menu,name:base.menu_product
+msgid "Products"
+msgstr "Productos"
+
+#. module: board
+#: view:board.board:0
+#: field:board.board,name:0
+#: field:board.board.line,board_id:0
+#: model:ir.ui.menu,name:board.menu_dasboard
+msgid "Dashboard"
+msgstr "Tablero"
+
+#. module: df_sale
+#: field:df.sale.order.line.memory,price_unit:0
+msgid "Unit Price"
+msgstr "Precio"
+
+#. module: df_sale
+#: view:df.sale.advance.payment.inv:0
+msgid "Create Invoice"
+msgstr "Crear Factura"
+
+#. module: df_sale
+#: field:account.invoice,is_advance:0
+msgid "Advance"
+msgstr "Avanzar"
+
+#. module: df_sale
+#: view:df.sale.advance.payment.inv:0
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: df_sale
+#: field:df.sale.order.line.memory,product_uos:0
+msgid "Product UoS"
+msgstr "Producto UoS"
+
+#. module: df_sale
+#: help:sale.order,invoiced_lines_linked:0
+msgid "It indicates that all sales lines has been linked with an invoice lines."
+msgstr "Indica si todas las líneas de pedido de una orden tienen vinculadas líneas de factura."
+
+#. module: df_sale
+#: view:df.sale.advance.payment.inv:0
+msgid "Qty(UoS)"
+msgstr "Cantidad"
+
+#. module: df_sale
+#: view:df.sale.advance.payment.inv:0
+msgid "Order lines"
+msgstr "Líneas de Pedido de Venta"
+
+#. module: df_sale
+#: field:df.sale.order.line.memory,discount:0
+msgid "Discount (%)"
+msgstr "Descuento (%)"
+
+#. module: df_sale
+#: view:sale.view_order_product_search:0 
+msgid "Quotations"
+msgstr "Ofertas"
+
+#. module: df_sale
+#: view:df.sale.advance.payment.inv:0
+#: model:ir.actions.act_window,name:df_sale.action_view_df_sale_advance_payment_inv
+#: model:ir.actions.act_window,name:df_sale.action_view_sale_advance_payment_inv
+#: view:sale.order:0
+msgid "Advance Invoice"
+msgstr "Avanzar Factura"
+
+#. module: df_sale
+#: field:sale.order,invoiced_lines_linked:0
+msgid "Invoiced"
+msgstr "Facturado"
+
+#. module: df_sale
+#: code:addons/df_sale/wizard/df_sale_make_invoice_advance.py:78
+#, python-format
+msgid "Quantity to advance for product: %s is bigger that the sale order line quantity."
+msgstr "La cantidad a facturar del producto %s es mayor que la cantidad del pedido de venta."
+	
+#. module: df_sale
+#: view:df.sale.advance.payment.inv:0
+msgid "Compute"
+msgstr "Calcular"
+
+#. module: df_sale
+#: view:df.sale.advance.payment.inv:0
+msgid "Qty(UoM)"
+msgstr "Cantidad"
+
+#. module: df_sale
+#: view:df.sale.advance.payment.inv:0
+msgid "UM"
+msgstr "UM"
+
+#. module: df_sale
+#: code:addons/df_sale/wizard/df_sale_make_invoice_advance.py:128
+#, python-format
+msgid "Open Invoice"
+msgstr "Abrir factura"
+
+#. module: df_sale
+#: field:account.invoice,sale_order_id:0
+#: selection:sale.order,document_type:0
+msgid "Sale Order"
+msgstr "Pedido de venta"
+
+#. module: stock
+#: code:addons/stock/stock.py:2697
+#, python-format
+msgid "Inventory '%s' is done."
+msgstr ""
+
+#. module: df_sale
+#: help:sale.order.line,surcharge_line:0
+msgid "Check this checkbox if you want to apply a surcharge amount."
+msgstr "Marque esta casilla si desea aplicar un importe de recargo."
+
+#. module: df_sale
+#: help:sale.order.line,discount_line:0
+msgid "Check this checkbox if you want to apply a discount amount."
+msgstr "Marque esta casilla si desea aplicar un importe de descuento."
+
+#. module: df_sale
+#: code:addons/sale/sale.py:1171
+#, python-format
+msgid ""
+"You have to select a customer in the sales form !\n"
+"Please set one customer before choosing a product."
+msgstr ""
+"¡Debe seleccionar un cliente en el formulario de la oferta!\n"
+"Introduzca un cliente antes de seleccionar un producto."
+
+#. module: df_sale
+#: view:sale.report:0
+msgid "Orders"
+msgstr "Pedidos"
+
+#. module: df_sale
+#: selection:sale.report,state:0
+#: code:addons/df_sale/df_sale.py:1136
+#, python-format
+msgid "Canceled Offer"
+msgstr "Oferta Cancelada"
+
+#. module: df_sale
+#: selection:sale.report,state:0
+#: code:addons/df_sale/df_sale.py:1132
+#, python-format
+msgid "Processed Offer"
+msgstr "Oferta Procesada"
+
+#. module: df_sale
+#: selection:sale.report,state:0
+msgid "Manual In Progress"
+msgstr "Para Facturar"
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Sale Orders ready to be invoiced"
+msgstr "Pedidos de Venta listos para facturar"
+
+#. module: sale
+#: model:ir.actions.act_window,name:sale.action_order_tree
+msgid "Old Quotations"
+msgstr "Ofertas antiguas"
+
+#. module: df_sale
+#: view:res.partner:0
+msgid "Contacts"
+msgstr "Contactos"
+
+#. module: df_sale
+#: view:sale.report:0
+msgid "Ordered Year of the sales order"
+msgstr "Ordenado por Año de la orden de venta"
+
+#. module: df_sale
+#: view:sale.report:0
+msgid "Ordered month of the sales order"
+msgstr "Ordenado por Mes de la orden de venta"
+
+#. module: df_sale
+#: view:sale.report:0
+msgid "Ordered date of the sales order"
+msgstr "Ordenado por Día de la orden de venta"
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Offers that became a sales order"
+msgstr "Ofertas que se convirtieron a pedido de venta"
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Offers that haven't yet been converted to sale order"
+msgstr "Ofertas que no se han convertido a pedido de venta"
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Orders ready to be invoiced"
+msgstr "Pedidos listos para facturar"
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Orders in invoicing process"
+msgstr "Pedidos en proceso de facturación"
+
+#. module: df_sale
+#: code:addons/df_sale/df_sale.py:697
+#, python-format
+msgid "You can't create a sale offer without detail lines."
+msgstr "No puede crear una Oferta de venta sin línea de detalles."
+
+#. module: df_sale
+#: code:addons/sale/sale.py:1294
+#, python-format
+msgid "Couldn't find a pricelist line matching this product and quantity.\n"
+"You have to change either the product, the quantity or the pricelist."
+msgstr "No se encontró un listado de precios para este producto y la cantidad.\n"
+"Debe cambiar ya sea el producto, la cantidad o el listado de precios."
+
+#. modules: df_sale
+#: field:df.sale.order.line.memory,product_uos_qty:0
+#: field:sale.order.line,product_uos_qty:0
+msgid "Quantity (UoS)"
+msgstr "Cantidad (UoS)"
+
+#. module: sale
+#: view:sale.order.line:0
+msgid "Sale Order Lines that are in 'done' state"
+msgstr "Líneas que se encuentran en estado 'realizado'"
+
+#. modules: df_sale
+#: view:sale.order:0
+msgid "Print Order"
+msgstr "Imprimir Pedido"
+
+#. module: sale
+#: view:sale.report:0
+msgid "Sales order created in current year"
+msgstr "Documento creado en el año actual"
+
+#. module: sale
+#: view:sale.report:0
+msgid "Sales order created in last month"
+msgstr "Documento creado en el mes pasado"
+
+#. module: sale
+#: view:sale.order.line:0
+msgid "Sale order lines done"
+msgstr "Líneas realizadas"
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Sales Offers"
+msgstr "Ofertas de Venta"
+
+#. module: df_sale
+#: view:sale.order.line:0
+msgid "Sale Order Lines ready to be invoiced"
+msgstr "Líneas listas para facturar"
+
+#. module: df_sale
+#: help:sale.order.line,sequence:0
+msgid "Gives the sequence order when displaying a list of sales order lines."
+msgstr "Brinda la orden de secuencia cuando muestra la lista de las líneas."
+
+#. module: df_sale
+#: code:addons/sale/sale.py:1280
+#, python-format
+msgid "Not enough stock ! : "
+msgstr "No suficiente en almacén ! : "
+
+#. module: df_sale
+#: code:addons/sale/sale.py:1286
+#, python-format
+msgid "No Pricelist ! : "
+msgstr "No lista de precios ! : "
+
+#. module: df_sale
+#: help:sale.order.line,type:0
+msgid ""
+"If 'on order', it triggers a procurement when the sale order is confirmed to "
+"create a task, purchase order or manufacturing order linked to this sale "
+"order line."
+msgstr "Muestra por defecto el método de abastecimiento definido en el producto. La opción 'bajo pedido', ejecuta la provisión "
+"cuando el pedido asociado a la línea es confirmado. La opción 'desde almacén', coge del almacén o espera hasta "
+"que sea reabastecido."
+
+#. module: df_sale
+#: selection:sale.order.line,type:0
+msgid "from stock"
+msgstr "desde almacén"
+
+#. module: df_sale
+#: code:addons/df_sale/wizard/df_sale_make_invoice_advance.py:85
+#, python-format
+msgid "There is no income account defined for this product: %s"
+msgstr "No está definida la cuenta de ingresos para este producto: %s"
+
+#. module: df_sale
+#: code:addons/df_sale/df_sale.py:1153
+#, python-format
+msgid "You can only create invoice from an order."
+msgstr "Solo puede crear facturas a partir del Pedido."
+
+#. module: df_sale
+#: view:report.plansale:0
+msgid "Group by product"
+msgstr "Agrupar por producto"
+
+#. module: df_sale
+#: field:sale.order,project_id:0
+msgid "Contract/Analytic Account"
+msgstr "Cuenta Analítica"
+
+#. module: df_sale
+#: help:account.analytic.account,quantity_max:0
+#: help:df.stock.manage.supply.analytic.account,quantity_max:0
+msgid "Sets the higher limit of time to work on the contract."
+msgstr "Sitúa el límite de tiempo superior para trabajar en el contrato."
+
+#. module: df_sale
+#: help:sale.order,project_id:0
+msgid "The analytic account related to a sales order."
+msgstr "La cuenta analítica relacionada con una oferta y un pedido de venta."
+
+#. module: df_sale
+#: code:addons/sale/sale.py:1156
+#, python-format
+msgid "Picking Information ! : "
+msgstr "Información de Albarán ! : "
+ 
+#. module: df_sale
+#: code:addons/sale/sale.py:1151
+#, python-format
+msgid ""
+"You selected a quantity of %d Units.\n"
+"But it's not compatible with the selected packaging.\n"
+"Here is a proposition of quantities according to the packaging:\n"
+"EAN: %s Quantity: %s Type of ul: %s"
+msgstr ""
+"Usted seleccionó una cantidad de %d Unidades.\n"
+"Pero no es compatible con la Política de facturación seleccionada.\n"
+"Esta es una proposición acorde a las cantidades del empaquetado:\n"
+"EAN: %s Cantidad: %s Tipo de empaquetado: %s"
+
+#. module: df_sale
+#: code:addons/product/product.py:143
+#, python-format
+msgid ""
+"Conversion from Product UoM %s to Default UoM %s is not possible as they "
+"both belong to different Category!."
+msgstr ""
+"¡La conversión de la UdM %s del producto a UdM por defecto %s no es posible "
+"debido a que no pertenecen a la misma categoría!"
+
+#. module: df_sale
+#: code:addons/stock/stock.py:1332
+#, python-format
+msgid "Delivery Order"
+msgstr "Albarán de salida"
+
+#. module: df_sale
+#: code:addons/stock/stock.py:1345
+#, python-format
+msgid "is scheduled %s."
+msgstr "está programado %s."
+
+#. module: df_sale
+#: code:addons/stock/stock.py:1343
+#, python-format
+msgid " for the "
+msgstr " para el "
+
+#. module: df_sale
+#: code:addons/account/account_invoice.py:364
+#, python-format
+msgid "Invoice '%s' is waiting for validation."
+msgstr "La factura '%s' está esperando para validación."
+
+#. module: df_sale
+#: view:sale.report:0
+msgid "Sales order created in current month"
+msgstr "Documento creado en el mes actual"
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "My Sale Orders"
+msgstr "Mis Documentos de Venta"
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Totals"
+msgstr "Totales"
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Discount/Surcharge"
+msgstr "Descuento/Recargo"
+
+#. module: df_sale
+#: view:sale.report:0
+msgid "Reference UoM"
+msgstr "Referencia UM"
+
+#. module: df_sale
+#: field:sale.order.line,product_uom:0
+msgid "Product UoM"
+msgstr "UM del producto"
+
+#. module: df_sale
+#: view:sale.order:0 view:sale.order.line:0 field:sale.report,product_uom:0
+msgid "UoM"
+msgstr "UM"
+
+#. module: df_sale
+#: field:sale.order.line,product_uom_qty:0
+msgid "Quantity (UoM)"
+msgstr "Cantidad (UM)"
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Qty(UoM)"
+msgstr "Cant(UM)"
+
+#. module: df_sale
+#: view:res.partner:0
+msgid "Date"
+msgstr "Fecha"
+
+#. module: sale
+#: model:ir.actions.act_window,name:sale.action_order_line_product_tree
+#: view:sale.order:0 view:sale.order.line:0
+msgid "Sales Order Lines"
+msgstr "Líneas"
+
+#. module: df_sale
+#: code:addons/sale/sale.py:1041
+#: code:addons/sale/wizard/sale_make_invoice_advance.py:71
+#, python-format
+msgid "There is no income account defined for this product: '%s' (id:%d)"
+msgstr "No se ha definido una cuenta de ingresos para este producto: '%s' (id:%d)"
+
+#. module: sale
+#: code:addons/sale/sale.py:1041
+#: code:addons/sale/wizard/sale_make_invoice_advance.py:71
+#, python-format
+msgid "There is no income account defined for this product: \"%s\" (id:%d)"
+msgstr "No se ha definido una cuenta de ingresos para este producto: \"%s\" (id:%d)"
+
+#. module: sale
+#: code:addons/sale/sale.py:1058
+#, python-format
+msgid ""
+"There is no income category account defined in default Properties for "
+"Product Category or Fiscal Position is not defined !"
+msgstr ""
+"¡No hay ninguna cuenta de categoría de ingresos definida en las propiedades "
+"por defecto de la categoría del producto o la posición fiscal no está "
+"definida!"
+
+#. module: df_sale
+#: code:addons/df_sale/df_sale.py:673
+#, python-format
+msgid "Partner is not configured accounts receivable."
+msgstr "El cliente no tiene configurada la cuenta por cobrar."
+
+#. module: sale
+#: help:sale.order,state:0
+msgid ""
+"Gives the state of the quotation or sales order. \n"
+"The exception state is automatically set when a cancel operation occurs in "
+"the invoice validation (Invoice Exception) or in the picking list process "
+"(Shipping Exception). \n"
+"The 'Waiting Schedule' state is set when the invoice is confirmed but "
+"waiting for the scheduler to run on the order date."
+msgstr ""
+"Brinda el estado del pedido de venta. \n"
+"El estado excepción se pone automáticamente cuando ocurre una operación de cancelación en "
+"la validación de la factura (Excepción de factura) o en el proceso del listado de albaranes de salida "
+"(Excepción de envío). \n"
+"El estado 'Esperando fecha planificada' se pone cuando la factura es confirmada pero "
+"está esperando por la planificación para iniciar en la fecha del pedido."
+
+#. module: sale
+#: model:ir.ui.menu,name:sale.menu_sales_configuration_misc
+msgid "Miscellaneous"
+msgstr "Misceláneas"
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Date Offer"
+msgstr "Fecha de la oferta"
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Date Order"
+msgstr "Fecha del pedido"
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Salesman"
+msgstr "Comercial"
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Sale Order state"
+msgstr "Estado del Pedido"
+
+#. module: df_sale
+#: constraint:sale.order.line:0
+msgid "Error! The price of the product in the line can not be a big number."
+msgstr "Error! El precio unitario del producto en la línea de detalle no puede ser un número tan grande."
+
+#. module: df_sale
+#: constraint:sale.order.line:0
+msgid "Error! The price of the product in the line can not be zero or negative."
+msgstr "Error! El precio del producto en la línea de detalle no puede ser cero o negativo."
+
+#. module: df_sale
+#: constraint:sale.order.line:0
+msgid "Error! The quantity of product in the line can not be a big number."
+msgstr "Error! La cantidad del producto no puede ser un número tan grande."
+
+#. module: df_sale
+#: constraint:sale.order.line:0
+msgid "Error! The quantity of product in the line can not be zero or negative."
+msgstr "Error! La cantidad del producto no puede ser cero o negativa."
+
+#. module: df_sale
+#: code:addons/df_sale/df_sale.py:1168
+#, python-format
+msgid "You cannot delete a partner which is assigned to sale offer line or sale order line."
+msgstr "No puede eliminar un cliente que esté asignado a una línea de detalle de una oferta o de un pedido de venta."
+
+#. module: df_sale
+#: code:addons/df_sale/df_sale.py:1170
+#, python-format
+msgid "You cannot delete a partner which is assigned to sale offer or sale order."
+msgstr "No puede eliminar un cliente que esté asignado a una oferta o a un pedido de venta."
+
+#. module: df_sale
+#: code:addons/df_sale/df_sale.py:1185
+#, python-format
+msgid "You cannot delete a contact which is assigned to sale offer or sale order."
+msgstr "No puede eliminar un contacto que esté asignado a una oferta o a un pedido de venta."
+
+#. module: df_sale
+#: view:report.plansale:0
+msgid "Group by Supplier"
+msgstr "Agrupar por proveedor"
+
+#. module: df_sale
+#: code:addons/df_sale/df_sale.py:1199
+#, python-format
+msgid "You cannot delete a commercial which is assigned to sale offer or sale order."
+msgstr "No puede eliminar un comercial que esté asignado a una oferta o a un pedido de venta."
+
+#. module: df_sale
+#: code:addons/df_sale/df_sale.py:1213
+#, python-format
+msgid "You cannot delete a product which is assigned to sale offer line or sale order line."
+msgstr "No puede eliminar un producto que esté asignado a una línea de detalle de una oferta o de un pedido de venta."
+
+#. module: df_sale
+#: code:addons/df_sale/df_sale.py:1228
+#, python-format
+msgid "You cannot delete a tax which is assigned to sale offer line or sale order line."
+msgstr "No puede eliminar un impuesto que esté asignado a una línea de detalle de una oferta o de un pedido de venta."
+
+#. module: df_sale
+#: code:addons/df_sale/df_sale.py:1244
+#, python-format
+msgid "You cannot delete a analytic account which is assigned to sale offer line or sale order line."
+msgstr "No puede eliminar una cuenta analítica que esté asignada a una línea de detalle de una oferta o de un pedido de venta."
+
+#. module: df_sale
+#: code:addons/df_sale/df_sale.py:1246
+#, python-format
+msgid "You cannot delete a analytic account which is assigned to sale offer or sale order."
+msgstr "No puede eliminar una cuenta analítica que esté asignada a una oferta o a un pedido de venta."
+
+#. module: df_sale
+#: code:addons/df_sale/df_sale.py:1260
+#, python-format
+msgid "You cannot delete a price list which is assigned to sale offer or sale order."
+msgstr "No puede eliminar un listado de precio que esté asignado a una oferta o a un pedido de venta."
+
+#. module: df_sale
+#: code:addons/df_sale/df_sale.py:1278
+#, python-format
+msgid "You cannot delete a product packaging which is assigned to sale offer line or sale order line."
+msgstr "No puede eliminar un producto que esté asignado a una línea de detalle de una oferta o de un pedido de venta."
+
+#. module: df_sale
+#: view:sale.report:0
+msgid "Sale Offers"
+msgstr "Ofertas de venta"
+
+#. module: df_sale
+#: view:sale.report:0
+msgid "Sale Orders"
+msgstr "Pedidos de venta"
+
+#. module: df_sale
+#: view:sale.report:0
+msgid "Salesman"
+msgstr "Comercial"
+
+#. module: df_sale
+#: view:sale.report:0
+msgid "Partner"
+msgstr "Empresa"
+
+#. module: df_sale
+#: view:sale.report:0
+msgid "Product"
+msgstr "Producto"
+
+#. module: df_sale
+#: view:sale.report:0
+msgid "Reference UM"
+msgstr "Referencia de Unidad de Medida"
+
+#. module: df_sale
+#: view:sale.report:0
+msgid "Category of Product"
+msgstr "Ctegoría de producto"
+
+#. module: df_sale
+#: view:sale.report:0
+msgid "Analytic Account"
+msgstr "Cuenta Analítica"
+
+#. module: df_sale
+#: view:sale.report:0
+msgid "State"
+msgstr "Estado"
+
+#. module: df_sale
+#: view:sale.report:0
+msgid "Company"
+msgstr "Compañía"
+
+#. module: df_sale
+#: view:sale.report:0
+msgid "Ordered date of the document"
+msgstr "Ordenado por día del documento"
+
+#. module: df_sale
+#: view:sale.report:0
+msgid "Filter for name partner"
+msgstr "Filtro por cliente"
+
+#. module: df_sale
+#: view:sale.report:0
+msgid "Ordered Year of the document"
+msgstr "Ordenado por año del documento"
+
+#. module: df_sale
+#: view:report.plansale:0
+msgid "First Quarter"
+msgstr "Primer Trimestre"
+
+#. module: df_sale
+#: view:report.plansale:0
+msgid "Second Quarter"
+msgstr "Segundo Trimestre"
+
+#. module: df_sale
+#: view:report.plansale:0
+msgid "Third Quarter"
+msgstr "Tercer Trimestre"
+
+#. module: df_sale
+#: view:report.plansale:0
+msgid "Fourth Quarter"
+msgstr "Cuarto Trimestre"
+
+#. module: df_sale
+#: view:report.plansale:0
+msgid "Order in first quarter of year"
+msgstr "Ventas pertenecientes al primer trimestre"
+
+#. module: df_sale
+#: view:report.plansale:0
+msgid "Order in second quarter of year"
+msgstr "Ventas pertenecientes al segundo Trimestre"
+
+#. module: df_sale
+#: view:report.plansale:0
+msgid "Order in third quarter of year"
+msgstr "Ventas pertenecientes al tercer Trimestre"
+
+#. module: df_sale
+#: view:report.plansale:0
+msgid "Order in fourth quarter of year"
+msgstr "Ventas pertenecientes al cuarto Trimestre"
+
+#. module: df_sale
+#: view:report.plansale:0
+msgid "Order in current year"
+msgstr "Ventas pertenecientes al año actual"
+
+#. module: df_sale
+#: view:report.plansale:0
+msgid "Order in  current month"
+msgstr "Ventas pertenecientes al mes actual"
+
+#. module: df_sale
+#: view:report.plansale:0
+msgid "Order in last month"
+msgstr "Ventas pertenecientes al mes anterior del actual"
+
+#. module: df_sale
+#: view:report.plansale:0
+msgid "Group by GAP"
+msgstr "Agrupar por Cuenta Analítica"
+
+#. module: df_sale
+#: view:report.plansale:0
+msgid "Group by Supplier"
+msgstr "Agrupar por proveedor"
+
+#. module: df_sale
+#: view:report.plansale:0
+msgid "Group by category of product"
+msgstr "Agrupar por categoría del producto"
+
+#. module: df_sale
+#: view:report.plansale:0
+msgid "Group by product"
+msgstr "Agrupar por producto"
+
+#. module: df_sale
+#: view:report.plansale:0
+msgid "Group by month"
+msgstr "Agrupar por mes"
+
+#. module: df_sale
+#: view:report.plansale:0
+msgid "Group by Sale Order/Invoice"
+msgstr "Agrupar por Pedido/Factura"
+
+#. module: df_sale
+#: view:report.plansale:0
+msgid "Product"
+msgstr "Producto"
+
+#. module: df_sale
+#: view:report.plansale:0
+msgid "Group by Sale Order/Invoice"
+msgstr "Agrupar por Pedido/Factura"
+
+#. module: df_sale
+#: help:sale.order,amount_total:0
+msgid "The total amount."
+msgstr "El importe total aplicando los impuestos y el monto de recargo o descuento del documento o de las líneas del documento."
+
+#. module: df_sale
+#: code:addons/df_sale/df_sale.py:1019
+#, python-format
+msgid "Warning !"
+msgstr "Advertencia !"
+
+#. module: df_sale
+#: view:sale.order:0 view:sale.order.line:0 field:sale.order.line,state:0
+msgid "State"
+msgstr "Estado"
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Packings"
+msgstr "Salidas de Almacén"
+
+#. module: df_sale
+#: field:sale.order,picking_ids:0
+msgid "Related Picking"
+msgstr "Salida relacionada"
+
+#. module: sale
+#: help:sale.order,picking_ids:0
+msgid ""
+"This is a list of picking that has been generated for this sales order."
+msgstr ""
+"Esta es la lista de las salidas de almacén que han sido generadas para este pedido de "
+"venta."
+
+#. module: sale
+#: help:sale.order,invoiced:0
+msgid "It indicates that an invoice has been paid."
+msgstr "Indica que la factura asociada al pedido de venta ha sido pagada. Este campo se actualiza "
+"automáticamente cuando se realiza el pago de la factura."
+
+#. module: sale
+#: help:sale.order,shipped:0
+msgid ""
+"It indicates that the sales order has been delivered. This field is updated "
+"only after the scheduler(s) have been launched."
+msgstr ""
+"Indica que el pedido de venta ha sido entregado. Este campo se actualiza automáticamente"
+"cuando se realiza la entrega de los productos del pedido."
+
+#. module: sale
+#: help:sale.order.line,delay:0
+msgid ""
+"Number of days between the order confirmation the shipping of the products "
+"to the customer"
+msgstr ""
+"Número de días promedio entre la confirmación del pedido y el envío de los productos "
+"al cliente."
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Deadline by which must be paid associated invoices with sales document."
+msgstr "Plazo en el que se deben pagar las facturas asociadas al documento de venta."
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "Tax rate applied to the document of sale and associated invoice."
+msgstr "Tipo de impuesto a aplicar al documento de venta y factura asociada."
+
+#. module: sale
+#: help:sale.order,picking_policy:0
+msgid ""
+"If you don't have enough stock available to deliver all at once, do you "
+"accept partial shipments or not?"
+msgstr ""
+"La opción 'Entregar todos los productos a la vez' indica que la salida de almacén "
+"se realizará una vez todos los productos del documento de venta estén facturados. "
+"La opción 'Entregar cada producto después de facturar' indica que una vez un producto "
+"sea facturado se realizará la salida de almacén permitiendo facturar parcialmente "
+"el pedido si no dispone de suficiente existencia para enviarlo todo de una vez."
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "The 'Pay before delivery' to create the invoice and from this is generated stock output."
+msgstr "La opción 'Pagar antes de la entrega' permite crear la factura y a partir de esta se genera la salida de almacén."
+
+#. module: df_sale
+#: view:sale.order:0
+msgid "The 'Ordered Quantities' indicates that the invoice from this is generated will by based to ordered qantities."
+msgstr "La opción 'Cantidades pedidas' indica que la factura que se genere se basará en las cantidades pedidas."
+
+#. module: df_sale
+#: view:report.plansale:0
+msgid "Sale Order/Invoice"
+msgstr "Pedido de Venta/ Factura"
+
+#. module: df_sale
+#: field:report.plansale,cant_product:0
+msgid "cant_product"
+msgstr "Cantidad de Productos"
+
+#. module: df_sale
+#: field:report.plansale,proyected:0
+msgid "proyected"
+msgstr "Proyectado"
+
+#. module: df_sale
+#: field:report.plansale,invoiced:0
+msgid "invoiced"
+msgstr "Facturado"
+
+#. module: df_sale
+#: model:ir.actions.report.xml,name:df_sale.sale_report
+#: model:ir.model,name:df_sale.model_sale_order_report
+#: model:ir.ui.menu,name:df_sale.sale_order
+#: report:sale_report:0
+msgid "Sale Order Report"
+msgstr "Pedidos de Ventas"
+
+#. module: df_sale
+#: view:sale.report:0
+#: report:sale_report:0
+msgid "Company"
+msgstr "Compannia"
+
+#. module: df_sale
+#: field:sale.order.report,filter:0
+msgid "Filter by"
+msgstr "Filtrar por"
+
+#. module: df_sale
+#: field:sale.order.report,partner_selection:0
+msgid "Partner's"
+msgstr "Empresa"
+
+#. module: df_sale
+#: field:sale.order.report,state:0
+msgid "State"
+msgstr "Estado"
+
+#. module: df_sale
+#: field:sale.order.report,date_from:0
+msgid "Start Date"
+msgstr "Fecha Inicio"
+
+#. module: df_sale
+#: field:sale.order.report,date_to:0
+msgid "End Date"
+msgstr "Fecha Fin"
+
+#. module: df_sale
+#: report:sale_report:0
+msgid "Period"
+msgstr "Periodo"
+
+#. module: df_sale
+#: code:addons/df_sale/df_sale.py:399
+#, python-format
+msgid "The amount total cannot be less than zero."
+msgstr "El importe total no puede ser menor que cero."
+
+#. module: df_sale
+#: model:ir.actions.act_window,name:df_sale.df_sale_order_report
+msgid "Sale Order Action"
+msgstr "Pedidos de Ventas"
+
+#. module: df_sale
+#: report:df_sale_report:0
+#: view:res.partner:0
+#: view:sale.order:0
+#: field:sale.order.report,state:0
+#: view:sale.report:0
+msgid "State"
+msgstr "Estado"
+
+#. module: df_sale
+#: report:df_sale_report:0
+msgid "Order state"
+msgstr "Estado del pedido"
+
+#. module: df_sale
+#: report:df_sale_report:0
+msgid "Amount total (CUP)"
+msgstr "Importe total (CUP)"
+
+#. module: df_sale
+#: report:df_sale_report:0
+msgid "Order reference"
+msgstr "Referencia del Pedido"
+
+#. module: sale
+#: view:report.plansale:0
+#: view:sale.report:0
+#: view:sale.view_order_product_search:0 
+msgid "Month-1"
+msgstr "MES-1"
+
+#. module: df_sale
+#: view:df.sale.advance.payment.inv:0
+#: field:df.sale.order.line.memory,product_id:0
+#: model:ir.model,name:df_sale.model_product_product
+#: view:report.plansale:0
+#: field:report.plansale,product:0
+#: view:sale.report:0
+msgid "Product"
+msgstr "Producto"
+
+#. module: df_sale
+#: view:report.plansale:0
+#: field:report.plansale,month:0
+#: view:sale.report:0
+msgid "Month"
+msgstr "Mes"
+
+#. module: df_sale
+#: view:report.plansale:0
+#: field:report.plansale,partner:0
+msgid "Supplier"
+msgstr "Proveedor"
+
+#. module: df_sale
+#: model:ir.actions.act_window,name:df_sale.action_report_plansale_all
+#: model:ir.ui.menu,name:df_sale.menu_report_plansale_all
+#: view:report.plansale:0
+msgid "Operational Plan"
+msgstr "Plan Operativo"
+
+#. module: df_sale
+#: view:board.board:0
+msgid "My Customer Invoices"
+msgstr "Mis Facturas de Cliente"
+
+#. module: df_sale
+#: view:sale.open.invoice:0
+msgid "You invoice has been successfully created!"
+msgstr "¡Factura(s) creada(s) correctamente!"
+
+#. module: df_sale
+#: code:addons/df_sale/wizard/df_sale_make_invoice_advance.py:80
+#, python-format
+msgid "Configuration Error !"
+msgstr "Error de Configuración !"
+
+#. module: sale
+#: field:sale.config.picking_policy,deli_orders:0
+msgid "Based on Delivery Orders"
+msgstr "Basado en Ordenes de Entrega"
+
+#. module: sale
+#: field:sale.config.picking_policy,sale_orders:0
+msgid "Based on Sales Orders"
+msgstr "Basado en Ordenes de Ventas"
+
+#. module: df_sale
+#: help:account.invoice,sale_order_id:0
+msgid "Sales Order for which the invoice is issued. Sale order lines pending \n"
+"to invoice are added automatically. If not warehouse is selected only \n"
+"services or consumable are added."
+msgstr "Pedido de Venta para la cual se emite la factura.\n"
+"Se adicionan las líneas del pedido pendiente de facturar automáticamente.\n"
+"Si no está seleccionado el almacén solo se adicionan los servicios o consumibles."
+
+#. module: df_sale
+#: code:addons/df_sale/df_sale.py:675
+#, python-format
+msgid "The sale offer '%s' has been cancelled."
+msgstr "La oferta de venta '%s' ha sido cancelada." 
+
+#. module: df_sale
+#: code:addons/df_sale/df_invoice.py:753
+#, python-format
+msgid "Created customer invoices from this Order sale, go to the Customer Invoices menu to manage them."
+msgstr "Creadas las facturas de a partir de este Pedido de venta, navegue por el menú de Facturas de Cliente para manejarlas."
+
+#. module: df_sale
+#: view:sale.order.line:0
+msgid "Processed"
+msgstr "Procesado"

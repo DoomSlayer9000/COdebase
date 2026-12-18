@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+
+		<record model="ir.ui.view" id="df_issue_base_by_responsible_graph_view">
+			<field name="name">df.issue.base.by.responsible.graph</field>
+			<field name="model">df.issue.base.by.responsible.report</field>
+			<field name="type">graph</field>
+			<field name="arch" type="xml">
+				<graph string="Responsible Assigned Issues Percent">
+					<field name="responsible" />
+					<field name="number" />
+				</graph>
+			</field>
+		</record>
+		
+		<record model="ir.ui.view" id="df_issue_base_by_responsible_tree_view">
+			<field name="name">df.issue.base.by.responsible.tree</field>
+			<field name="model">df.issue.base.by.responsible.report</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Responsible Assigned Issues Percent">
+					<field name="responsible" />
+					<field name="number" />
+				</tree>
+			</field>
+		</record>
+
+		<record model="ir.ui.view" id="df_issue_base_orders_solved_graph_view">
+			<field name="name">df.issue.base.orders.solved.graph</field>
+			<field name="model">df.issue.base.orders.solved.report</field>
+			<field name="type">graph</field>
+			<field name="arch" type="xml">
+				<graph string="Orders Solved Percent">
+					<field name="name" />
+					<field name="quantity" />
+				</graph>
+			</field>
+		</record>
+		
+		<record model="ir.ui.view" id="df_issue_base_orders_solved_tree_view">
+			<field name="name">df.issue.base.orders.solved.tree</field>
+			<field name="model">df.issue.base.orders.solved.report</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Orders Solved Percent">
+					<field name="name" />
+					<field name="quantity" />
+				</tree>
+			</field>
+		</record>
+		
+		<record model="ir.ui.view" id="df_issue_base_channel_percent_graph_view">
+			<field name="name">df.issue.base.channel.percent.graph</field>
+			<field name="model">df.issue.base.channel.percent.report</field>
+			<field name="type">graph</field>
+			<field name="arch" type="xml">
+				<graph string="Channel Response Percent">
+					<field name="name" />
+					<field name="quantity" />
+				</graph>
+			</field>
+		</record>
+		
+		<record model="ir.ui.view" id="df_issue_base_channel_percent_tree_view">
+			<field name="name">df.issue.base.channel.percent.tree</field>
+			<field name="model">df.issue.base.channel.percent.report</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Channel Response Percent">
+					<field name="name" />
+					<field name="quantity" />
+				</tree>
+			</field>
+		</record>
+		
+		<record model="ir.ui.view" id="df_issue_base_first_line_solution_percent_graph_view">
+			<field name="name">df.issue.base.first.line.solution.percent.graph</field>
+			<field name="model">df.issue.base.first.line.solution.percent.report</field>
+			<field name="type">graph</field>
+			<field name="arch" type="xml">
+				<graph string="First Level Solution Percent">
+					<field name="name" />
+					<field name="quantity" />
+				</graph>
+			</field>
+		</record>
+		
+		<record model="ir.ui.view" id="df_issue_base_first_line_solution_percent_tree_view">
+			<field name="name">df.issue.base.first.line.solution.percent.tree</field>
+			<field name="model">df.issue.base.first.line.solution.percent.report</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="First Level Solution Percent">
+					<field name="name" />
+					<field name="quantity" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_action_issue_by_responsible_graph" model="ir.actions.act_window">
+			<field name="name">Issue by Responsible Graph </field>
+			<field name="res_model">df.issue.base.by.responsible.report</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">graph</field>
+			<field name="view_id" ref="df_issue_base_by_responsible_graph_view" />
+		</record>
+
+		<record id="df_action_issue_base_orders_solved_graph"
+			model="ir.actions.act_window">
+			<field name="name">Orders Solved Graph </field>
+			<field name="res_model">df.issue.base.orders.solved.report</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">graph</field>
+			<field name="view_id" ref="df_issue_base_orders_solved_graph_view" />
+		</record>
+		
+		<record id="df_action_issue_base_first_line_solution_percent_graph"
+			model="ir.actions.act_window">
+			<field name="name">Issues Solved in First Level Graph </field>
+			<field name="res_model">df.issue.base.first.line.solution.percent.report</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">graph</field>
+			<field name="view_id" ref="df_issue_base_first_line_solution_percent_graph_view" />
+		</record>
+		
+		<record id="df_action_issue_base_channel_percent_graph"
+			model="ir.actions.act_window">
+			<field name="name">Channel Response Percent </field>
+			<field name="res_model">df.issue.base.channel.percent.report</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">graph</field>
+			<field name="view_id" ref="df_issue_base_channel_percent_graph_view" />
+		</record>
+
+		<record id="df_board_support_perf_report_form_view" model="ir.ui.view">
+			<field name="name">df.board.support.perf.report.form.view</field>
+			<field name="model">board.board</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Support Performance Report">
+					<board style="2-1">
+						<column>
+							<action name="%(df_issue_base.df_action_issue_by_responsible_graph)d"
+								string="Responsible Assigned Issues Percent" />
+							<action
+								name="%(df_issue_base.df_action_issue_base_orders_solved_graph)d"
+								string="Orders Solved Percent" />
+							<action
+								name="%(df_issue_base.df_action_issue_base_channel_percent_graph)d"
+								string="Channel Response Percent" />
+							<action
+								name="%(df_issue_base.df_action_issue_base_first_line_solution_percent_graph)d"
+								string="First Level Solution Percent" />
+						</column>
+						<column />
+					</board>
+				</form>
+			</field>
+		</record>
+
+		<record id="df_action_board_support_perf_report_form" model="ir.actions.act_window">
+			<field name="name">Support Performance Report</field>
+			<field name="res_model">board.board</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="view_id" ref="df_board_support_perf_report_form_view" />
+		</record>
+
+        <menuitem id="df_reporting_group_menu" name="Reporting"
+			parent="df_issue_group_menu" sequence="4" />  
+		<menuitem id="df_printables_group_menu" name="Printables"
+			parent="df_reporting_group_menu" sequence="1" />
+			<menuitem id="df_issue_by_dptmt_report_item_menu" name="Issue by Departament"
+				action="df_action_issue_base_department_report_wizard" parent="df_printables_group_menu"
+				sequence="0" />
+			<menuitem id="df_issue_avg_times_report_item_menu"
+				name="Issue Times" action="df_action_issue_base_avg_times_report_wizard"
+				parent="df_printables_group_menu" sequence="0" />
+		 	<menuitem id="df_issue_base_and_channel_response_report_item_menu"
+				name="Issue and Channel Response" action="df_action_issue_base_channel_response_wizard"
+				parent="df_printables_group_menu" sequence="0" /> 
+			<menuitem id="df_issue_base_by_channel_report_item_menu"
+				name="Issue by Channel" action="df_action_issue_base_channel_wizard_form"
+				parent="df_printables_group_menu" sequence="0" />
+
+		<menuitem id="df_dashboard_group_menu" name="Dashboard"
+			parent="df_reporting_group_menu" sequence="2" />
+			<menuitem id="df_support_perf_report_board_item_menu" name="Support Performance Report"
+				action="df_action_board_support_perf_report_form" parent="df_dashboard_group_menu"
+				sequence="4" />
+
+
+	</data>
+</openerp>
+    

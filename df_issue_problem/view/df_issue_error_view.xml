@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+		<!-- Issue Error Form -->
+		<record id="df_issue_error_form_view" model="ir.ui.view">
+			<field name="name">issue.error.form</field>
+			<field name="model">df.issue.error</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Error">
+					<group col="2" colspan="4">						
+						<field name="name" select="1" attrs="{'readonly': [('state', '=', 'closed')]}" />	
+						<field name="solutions" attrs="{'readonly': [('state', '=', 'closed')]}" />
+					</group>
+					<separator colspan="4"/>
+					<field name="state" select="1" widget="statusbar" statusbar_visible="identified,evaluated,checked,closed" 
+                               statusbar_colors='{"identified":"blue"}' attrs="{'readonly': [('state', '=', 'closed')]}" />					
+				</form>
+			</field>
+		</record>
+		
+		<!-- Issue Error Tree -->
+		<record id="df_issue_error_tree_view" model="ir.ui.view">
+			<field name="name">issue.error.tree</field>
+			<field name="model">df.issue.error</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Errors Management">
+				  <field name="name"/>
+					<field name="solutions" />
+				</tree>
+			</field>
+		</record>
+		
+		<!-- Open Issue Error Form Action -->
+		<record id="df_action_issue_error_tree" model="ir.actions.act_window">
+			<!-- <field name="name">Errors</field> -->
+			<field name="res_model">df.issue.error</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form,tree</field>
+			<field name="view_id" ref="df_issue_error_tree_view" />
+		</record>
+		
+		<!-- Issue Error Search -->
+		<record id="df_issue_error_search_view" model="ir.ui.view">
+			<field name="name">issue.error.search</field>
+			<field name="model">df.issue.error</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Error Search">
+          <separator orientation="vertical"/>
+          <field name="name" select="1" />
+					<field name="solutions" select="1" /> 
+				</search>
+			</field>
+		</record>
+         
+    <!-- Issue Error Menu Item -->
+    <menuitem name="Error1" id="df_issue_error_item_menu" parent="df_issue_problem_group_menu" 
+    	action="df_action_issue_error_tree" sequence="1" />
+	</data>  
+</openerp>

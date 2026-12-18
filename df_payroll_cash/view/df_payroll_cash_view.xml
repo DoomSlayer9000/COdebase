@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<!-- Payslip Run (Paycycle) -->
+		<record id="view_payroll_cash_form" model="ir.ui.view">
+			<field name="name">hr.payslip.run.cash.form</field>
+			<field name="model">hr.payslip.run</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Pay Cycle" options='{"deletable": false,"addable": null}'>
+					<group col="6" colspan="6">
+						<field name="name" select="1" />
+						<field name="date_start" select="1"/>
+						<field name="date_end" select="1"/>
+						<field name="amount_total"  />
+                        <field name="amount_paid" />
+                       	<field name="state" invisible ="1" />
+						<field name="payed" invisible ="1" />
+					</group>
+					<group col="8" colspan="4">
+						<field name="payroll_id" select="1" colspan="2" />
+						<!--<field name="fund_type_id" widget="selection" />
+						<field name="payed" select="1" colspan="2" />-->
+						<button name = "set_paid_run" 
+						   string="Paid Cycle" 
+						   type="object" 
+						   attrs="{'readonly':[('payed','=',True)]}"
+						   icon="terp-dolar_ok!"/>
+					</group>
+					
+					<notebook colspan="4">
+                        <page string="Payslip">
+                            <field name="slip_ids" colspan="4" nolabel="1">
+                                <tree string="Payslip" editable="bottom">
+                                    <field name="employee_id"/>
+                                    <field name="date_from" />
+                                    <field name="date_to"/>
+                                    <field name="state" invisible ="1"/>
+                                    
+                                    <field name="payed" />
+                                    <button name = "set_paid" 
+                                        string="Paid" 
+                                        type="object" 
+                                        icon="terp-dolar_ok!"
+                                    />
+                                    <button name = "set_unpaid" 
+                                        string="Unpaid" 
+                                        type="object"  
+                                        icon="terp-dolar"
+                                    />
+                                </tree>
+                                <form string="Payslip">
+                                    <group>
+                                        <field name="employee_id"/>
+                                        <field name="date_from"/>
+                                        <field name="date_to"/>
+                                        <field name="state" invisible="1"/>
+                                        <field name="payed"/>
+                                        
+                                    </group>
+                                    
+                                </form>
+                            </field>
+                            <button name = "set_paid" 
+                                string="Paid All" 
+                                type="object"
+                                attrs="{'readonly':[('payed','=',True)]}"
+                                icon="terp-dolar_ok!"/>
+                        </page>
+                    </notebook>
+                   
+				</form>
+			</field>
+		</record>
+
+		<record id="view_payroll_cash_tree" model="ir.ui.view">
+			<field name="name">hr.payslip.run.cash.tree</field>
+			<field name="model">hr.payslip.run</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Pay Cycle" options='{"deletable": false,"addable": null}'>
+					<field name="name" />
+					<field name="payroll_id" />
+					<field name="date_start" />
+					<field name="date_end" />
+					<field name="payed" />
+					<field name="state" invisible ="1"/>
+				</tree>
+			</field>
+		</record>
+
+		<record id="view_payroll_cash_search" model="ir.ui.view">
+			<field name="name">hr.payslip.run.cash.search</field>
+			<field name="model">hr.payslip.run</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Pay Cycle">
+					<field name="name" />
+					<field name="payroll_id" />
+					<field name="date_start" />
+					<field name="date_end" />
+				</search>
+			</field>
+		</record>
+
+		<record id="action_view_payroll_cash_tree" model="ir.actions.act_window">
+			<field name="name">Pay Cycle</field>
+			<field name="res_model">hr.payslip.run</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="view_payroll_cash_tree"/>
+			<field name="search_view_id" ref="view_payroll_cash_search"/>
+			<field name="domain">[('state','=','close'),('payed','=',False),('ready_to_pay','=',True)]</field>
+		</record>
+		
+		 <record id="action_view_payroll_cash_tree_view" model="ir.actions.act_window.view">
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="view_payroll_cash_tree"/>
+            <field name="act_window_id" ref="action_view_payroll_cash_tree"/>
+        </record>
+        <record id="action_view_payroll_cash_form_view" model="ir.actions.act_window.view">
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_payroll_cash_form"/>
+            <field name="act_window_id" ref="action_view_payroll_cash_tree"/>
+        </record>
+
+		<menuitem name="Confirm salary paid" action="action_view_payroll_cash_tree"
+			id="menu_df_payroll_cash_tree" parent="df_cash.df_cash_group_menu" />
+	</data>
+</openerp>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+	<openerp>
+	<data>
+
+		<record id="df_payment_request_line_form_view" model="ir.ui.view">
+			<field name="name">df.payment.request.line.form</field>
+			<field name="model">df.payment.request.line</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Payment request line" >
+					<separator orientation="horizontal" string="General information" colspan="6" />
+					<group col="4" colspan="4">
+						<field name='id' invisible="True"/>
+						<field name='reference' />
+						<field name='nature' invisible="1"/>
+						<field name='is_debit' invisible="1"/>
+						<field name='financial_id' />
+						<field name='used_in_paid' />
+						<field name='account_analytic_id' groups="analytic.group_analytic_accounting" />
+						<field name='amount' on_change="onchange_amount(amount,context)" options='{"regex": "^[\\d\\.\\,]+$"}'/>
+					</group>
+					<separator orientation="horizontal" string="Status" colspan="6" />
+					<group col="4" colspan="4">
+						<field name="state" invisible="1" />
+						<field name="status_bar" widget="statusbar" on_change="onchange_status(state,context)"/>
+						<newline />
+					</group>
+					<group col="4">
+						<button name="show_reconciled_detail_line_wizard" icon="gtk-convert" string="Reconciled ..." type="object" groups="df_payment_order.group_po_admin" attrs="{'invisible':[('state','not in',['pend_reconciled']),]}"/>
+					</group>
+				</form>
+			</field>
+		</record>
+		
+		<record id="df_payment_request_line_tree_view" model="ir.ui.view">
+			<field name="name">df.payment.request.line.tree</field>
+			<field name="model">df.payment.request.line</field>
+			<field name="type">tree</field>
+			<field name="priority">1</field>
+			<field name="arch" type="xml">
+				<tree string="Payment request line">
+						<field name='reference' />
+						<field name='nature' invisible="1"/>
+						<field name='financial_id' />
+						<field name='account_analytic_id' groups="analytic.group_analytic_accounting" />
+ 						<field name='solicited_amount' readonly='True' /> 
+						<field name='amount' />
+ 						<field name='pending_amount' readonly='True' /> 
+						<field name='state' readonly="1" />
+						<button name="show_reconciled_detail_line_wizard" icon="gtk-convert" string="Reconciled ..." type="object" groups="df_payment_order.group_po_admin" attrs="{'invisible':[('state','not in',['pend_reconciled']),]}"/>
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_payment_request_line_search_view" model="ir.ui.view">
+			<field name="name">df.payment.request.line.search</field>
+			<field name="model">df.payment.request.line</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Payment request line">
+					<field name='payment_request_id' />
+						<field name='reference' />
+						<field name='financial_id' />
+						<field name='account_analytic_id' groups="analytic.group_analytic_accounting" />
+				</search>
+			</field>
+		</record>
+		
+	</data>
+</openerp>

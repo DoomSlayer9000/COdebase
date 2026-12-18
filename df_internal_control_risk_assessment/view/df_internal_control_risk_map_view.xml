@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+    <record id="df_internal_control_risk_map_tree_view" model="ir.ui.view">
+        <field name="name">df.internal.control.risk.map.tree</field>
+        <field name="model">df.internal.control.risk.map</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Risks map" 
+                  options='{"deletable": false, "addable": false, "selectable": true, "editable": false, "isClarkGable": false}'>
+                 <field name="order_number"/>
+                 <field name="name"/>
+                 <field name="type_risk_id"/>
+                 <field name="organizational_unit_id"/>
+                 <field name="subprocess_ids_text"/>
+                 <field name="source_risk"/>
+                 <field name="objectivespecific_text"/>
+                 <field name="frequency_id"/>
+                 <field name="impact_id"/>
+                 <field name="level_detection_id"/>
+                 <field name="priority_level_id"/>
+                 <field name="estimated_loss"/>
+                 <field name="expected_loss"/>
+             </tree>
+        </field>
+    </record>
+       
+
+	<record id="df_internal_control_risk_map_search_view" model="ir.ui.view">
+        <field name="name">df.internal.control.risk.map.search</field>
+        <field name="model">df.internal.control.risk.map</field>
+        <field name="type">search</field>
+        <field name="arch" type="xml">
+            <search string="Risks map">
+              <group>                   
+                   <field name="name"/>
+                   <separator orientation="vertical"/>
+                   <field name="type_risk_id" widget="selection"/>
+                   <separator orientation="vertical"/>
+                   <field name="organizational_unit_id" widget="selection"/>
+                   <separator orientation="vertical"/>
+                   <field name="frequency_id" widget="selection"/>
+                   <separator orientation="vertical"/>
+                   <field name="impact_id" widget="selection"/>
+                   <separator orientation="vertical"/>
+                   <field name="level_detection_id" widget="selection"/>
+                   <separator orientation="vertical"/>
+                   <field name="priority_level_id" widget="selection"/>
+                   <separator orientation="vertical"/>                                      
+                </group>
+                <newline/>
+                <group expand="1" string="Group by...">
+                    <filter string="Type of risk" name="type_risk" 
+                            icon="STOCK_DIALOG_WARNING" context="{'group_by':'type_risk_id'}" help="Group by type of risk"/>
+                    <separator orientation="vertical"/>
+                    <filter string="Organizational Unit" name="organizational_unit" 
+                            icon="STOCK_HOME" context="{'group_by':'organizational_unit_id'}" 
+                            help="Group by organizational unit"/>
+                    <separator orientation="vertical"/>
+                    <filter string="Frequency" name="frecuency" 
+                            icon="terp-stock_symbol-selection" context="{'group_by':'frequency_id'}" 
+                            help="Group by frequency"/>
+                    <separator orientation="vertical"/>
+                    <filter string="Impact" name="impact" 
+                            icon="terp-stock_symbol-selection" context="{'group_by':'impact_id'}" 
+                            help="Group by impact"/>
+                    <separator orientation="vertical"/>
+                    <filter string="Level of detection" 
+                            name="level_detection" icon="terp-stock_symbol-selection" 
+                            context="{'group_by':'level_detection_id'}" help="Group by level detection"/>
+                    <separator orientation="vertical"/>
+                    <filter string="Priority Level" name="priority_level" 
+                            icon="terp-stock_symbol-selection" context="{'group_by':'priority_level_id'}" 
+                            help="Group by priority level"/>
+                    <separator orientation="vertical"/>                                                            
+                </group>                
+            </search>
+        </field>
+    </record>
+    
+    <record id="df_action_internal_control_risk_map_tree" model="ir.actions.act_window">
+        <field name="res_model">df.internal.control.risk.map</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree</field>       
+        <field name="search_view_id" ref="df_internal_control_risk_map_search_view"/>
+        <field name="limit">20</field>
+     </record>
+
+    <menuitem id="df_internal_control_risk_assessment_risk_map_item_menu" name="Risk Map" 
+              parent="df_internal_control_base.df_internal_control_analysis_group_menu" 
+              action="df_action_internal_control_risk_map_tree"
+              sequence="6"/>
+
+</data>
+</openerp>

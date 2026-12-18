@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+		
+		<record id="df_project_change_request_plan_form_view" model="ir.ui.view">
+			<field name="name">df.project.change.request.plan.form</field>
+			<field name="model">df.project.change.request.plan</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Change Request Plan">
+					<group colspan="4" col="4">
+						<field name="name" select="1"/>
+						<field name="project_id" select="1" />
+						<field name="progress_rate" widget="progressbar" />
+						<button colspan="2" name="close_plan"
+							string="Close Plan" type="object" icon="terp-dialog-close"/>
+						
+						<notebook colspan="4">
+		                	<page string="Change Requests" >
+								<field name="change_ids" nolabel="1" string="Change Request" domain="[('project_id','=',project_id), ('state', '=', 'evaluated')]"/>
+							</page>
+							<page string="Tasks" >
+								<field name="task_ids" nolabel="1" string="Tasks" context="{'project_id' : project_id}" />
+							</page>
+							 
+						</notebook>
+					        <field name="state" select="1" widget="statusbar" statusbar_visible="in_process,closed" statusbar_colors='{"active":"blue"}'/>				
+				
+                    </group>                          
+				</form>
+			</field>
+		</record>
+
+		<!-- Change Base  Request Plan Tree -->
+		<record id="df_project_change_request_plan_tree_view" model="ir.ui.view">
+			<field name="model">df.project.change.request.plan</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Changes Requests Plans">
+					<field name="name" select="1"/>
+                  <!--                     <button name="show_tasks_gantt" string="Tasks Gantt" type="object" icon="stock_gantt" />    			 -->			
+				</tree>
+			</field>
+		</record>		
+
+<record id="df_project_change_request_plan_task_form_view" model="ir.ui.view">
+			<field name="name">df.project.change.request.plan.task.form</field>
+			<field name="model">df.project.change.request.plan.task</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="">
+					<group colspan="4" col="4">
+						<field name='task_id'  nolabel="1" string="Tasks" context="{'project_id' : project_id}" />
+					</group>                          
+				</form>
+			</field>
+		</record>
+		
+		<record id="df_project_change_request_plan_task_tree_view" model="ir.ui.view">
+			<field name="name">df.project.change.request.plan.task.tree</field>
+			<field name="model">df.project.change.request.plan.task</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="">
+					<field name="name" select="1"/>
+					<field name="description" />
+                    <field name="start_date" />
+                    <field name="finish_date" />                        			
+				</tree>
+			</field>
+		</record>		
+
+
+		<record id="df_project_change_request_plan_task_gantt_view" model="ir.ui.view">
+            <field name="name">df.project.change.request.plan.task.gantt</field>
+            <field name="model">df.project.change.request.plan.task</field>
+            <field name="type">gantt</field>
+            <field name="arch" type="xml">
+                <gantt date_start="start_date" date_stop="finish_date" string="Tasks" default_group_by="plan_id">
+                </gantt>
+            </field>
+        </record>
+
+
+		<!-- Search View-->
+	    <record model="ir.ui.view" id="df_project_change_request_evaluate_search_view">
+			<field name="name">df.project.change.request.evaluate.form.view</field>
+			<field name="model">df.project.change.request.evaluate</field>
+	        <field name="type">search</field>
+	        <field name="arch" type="xml">
+	            <search>		
+						 <field name="change_base_id" /> 	
+						<field name="urgency" />				  
+						<field name="priority"  />
+						<field name="impact" />
+					<newline/>						
+					<group expand="0" string="Group By...">								
+						<filter string="Urgency" domain="[]" context="{'group_by':'urgency'}"
+							help="Group by urgency" />									
+						<filter string="Priority" domain="[]" context="{'group_by':'priority'}"
+							help="Group by priority" />	
+						<filter string="Impact" domain="[]" context="{'group_by':'impact'}"
+							help="Group by impact" />															
+					</group>	            	
+	            </search>	            
+	        </field>
+    	</record>
+		
+		<record id="df_project_change_request_evaluate_form_view" model="ir.ui.view">
+			<field name="name">df.project.change.request.evaluate.form.view</field>
+			<field name="model">df.project.change.request.evaluate</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Evaluate Change">
+				  	<group col="2" colspan="2">	
+				  		<field name="change_ids" invisible="True"/>					
+						 <field name="change_base_id" domain="[('id', 'not in', eval(change_ids)),('state','=','registered')]" /> 	
+						<field name="urgency" on_change="priority_calc(impact,urgency)"/>
+					</group>
+					<group colspan="2" col="2">
+						  
+						<field name="priority"  />
+						<field name="impact" on_change="priority_calc(impact,urgency)"/>
+					</group>
+				</form>
+			</field>
+		</record>
+		
+		<record id="df_project_change_request_evaluate_tree_view" model="ir.ui.view">
+			<field name="name">df.project.change.request.evaluate.tree.view</field>
+			<field name="model">df.project.change.request.evaluate</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Evaluates Changes">
+						<field name="change_ids" invisible="True"/>
+						<field name="change_base_ids" invisible="True"/>
+						<field name="change_base_id" domain="[('id', 'not in', eval(change_ids)),('id', 'in', eval(change_base_ids)),('state','=','registered')]"/>
+						<field name="urgency" on_change="priority_calc(impact,urgency)"/>
+						<field name="priority"/>                    
+						<field name="impact" on_change="priority_calc(impact,urgency)"/>
+		<!-- 						<field name="name"/> -->
+				</tree>
+			</field>
+		</record>	
+		
+		
+		<record model="ir.ui.view" id="df_project_change_request_search_inherited_view">
+			<field name="name">df.project.change.request.search</field>
+			<field name="model">df.project.change.request</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Change Request">
+					<field name="name" select="1" />
+					<field name="creation_date" select="1" />
+					<field name="partner_id" select="1" widget="selection"/>
+					<field name="project_id" context="{'project_id':self}">
+                    	<filter domain="[('project_id.user_id','=',uid)]" help="My Projects" icon="terp-personal"/>
+                    </field>
+                    <field name="register_user_id">
+                    	<filter domain="[('register_user_id','=',uid)]"  help="My Change Requests" icon="terp-personal" />
+                    </field>
+					<newline/>						
+					<group expand="0" string="Group By...">
+						<filter string="Partner" domain="[]" context="{'group_by':'partner_id'}"
+							help="Group by partner" />
+						<filter string="Project" domain="[]" context="{'group_by':'project_id'}"
+							help="Group by project" />	
+						<filter string="User" domain="[]" context="{'group_by':'register_user_id'}"
+							help="Group by user" />																				
+					</group>                    
+				</search>
+			</field>
+		</record>
+		
+		
+		
+		<record id="df_project_change_request_item_form_view" model="ir.ui.view">
+			<field name="name">project.change.request.item.form</field>
+			<field name="model">df.project.change.request.item</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">				
+				<form string="Change">
+				<separator colspan="1" string="Change Request Item" />	
+				  	<group col="6" colspan="6">						
+						<field name="type"/>
+						<field name="clasification"/>
+						<field name="estimated_time" />	
+					</group>						
+					<group colspan="6" col="1">
+					<separator colspan="1" string="Description" />	
+						<field name="name" nolabel="1"/>
+					<separator colspan="1" string="Causes" />	
+						<field name="causes" nolabel="1"/>	
+					</group>
+					  <separator colspan="3"/>
+					<field name="state" select="1" widget="statusbar" statusbar_visible="registered,accepted,rejected,implemented,closed" statusbar_colors='{"active":"blue"}'/>				
+				</form>
+			</field>
+		</record>
+		
+		
+		
+		<record id="df_project_change_request_item_tree_view" model="ir.ui.view">
+			<field name="name">project.change.request.item.tree</field>
+			<field name="model">df.project.change.request.item</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Changes">
+						<field name="name"/>
+						<field name="type"/>
+						<field name="state"/>
+						 
+						<button name="case_accept" string="Accept"
+                        states="registered,rejected" type="object" 
+                        icon="gtk-apply" />
+                        <button name="case_reject" string="Rejected"
+                        states="registered,accepted" type="object"
+                        icon="gtk-cancel" />
+                        <button name="case_close" string="Close" 
+                        states="registered,rejected,accepted"
+                        type="object" 
+                        icon="gtk-close" /> 
+				</tree>
+			</field>
+		</record>
+		
+		
+		<record id="df_project_change_request_item_search_view" model="ir.ui.view">
+			<field name="name">project.change.request.item.search</field>
+			<field name="model">df.project.change.request.item</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Changes">
+					<field name="type" select="1" />		              
+				</search>
+			</field>
+		</record>	
+		
+		
+
+				
+		
+
+		<record id="df_project_change_request_form_inherited_view" model="ir.ui.view">
+			<field name="name">df.project.change.request.form</field>
+			<field name="model">df.project.change.request</field>
+			<field name="type">form</field>	
+			<field name="arch" type="xml">
+				<form string="Change Management">
+				  <notebook colspan="4">
+                   <page string="General" >
+					<group col="2" colspan="2">
+					    <field name="name"/>						
+						<field name="creation_date"/>	
+					</group>
+						
+					<group colspan="2" col="2">
+						<field name="partner_id" select="1" /> 
+						<field name="project_id" select="1" />
+						<field name="register_user_id" invisible="1" />
+					</group>
+					<group colspan="4" col="1">
+					<separator colspan="8" string="Description" />	
+						<field name="description" nolabel="1"/>	
+					</group>
+					  <separator colspan="4"/>
+					</page>
+					<page string="Changes" >
+						<field name="change_ids" nolabel="1" context="{'form_view_ref' : 'df_project_change_request_item_form_view', 'tree_view_ref' : 'df_project_change_request_item_tree_view'}"/>
+					</page>
+					</notebook>
+					<field name="state" select="1" widget="statusbar" statusbar_visible="registered,evaluated,closed" statusbar_colors='{"active":"blue"}'/>  	                          
+				</form>
+			</field>
+		</record>
+		
+		<record id="df_project_change_request_tree_inherited_view" model="ir.ui.view">
+			<field name="name">Change Request</field>
+			<field name="model">df.project.change.request</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Changes Requests" options='{"modifiers": { "isClarkGable": [["state", "in", ["registered","evaluated","rejected"] ]]} }'>
+						<field name="name"/>
+						<field name="creation_date"/>
+						<field name="partner_id"/>
+						<field name="project_id" />
+						<field name="register_user_id" />
+						<field name="state"/>
+						<button name="case_close" string="Close"
+						states="registered,evaluated,rejected" 
+                        type="object"
+                        icon="gtk-close" />                    
+				</tree>				
+			</field>
+		</record>		
+
+		<!-- Action -->
+		<record id="df_project_change_request_action" model="ir.actions.act_window">
+			<field name="res_model">df.project.change.request</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_project_change_request_tree_inherited_view" />
+			<field name="help">Performance analysis of the project can generate a
+				request for change in some aspect of the project. Requested changes
+				are processed for review and disposition through the Change Control
+				process.</field>
+		</record>
+		
+		
+		<!-- Action -->
+		<record id="df_project_change_request_evaluate_action" model="ir.actions.act_window">
+			<field name="res_model">df.project.change.request.evaluate</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_project_change_request_evaluate_tree_view" />
+			<field name="help">Performance analysis of the project can generate a
+				request for change in some aspect of the project. Requested changes
+				are processed for review and disposition through the Change Control
+				process.</field>
+		</record>
+		
+		
+		
+		<record id="df_project_change_request_plan_action" model="ir.actions.act_window">
+			<field name="res_model">df.project.change.request.plan</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_project_change_request_plan_tree_view" />
+		</record>
+		
+		
+		<record id="df_project_change_request_plan_task_action" model="ir.actions.act_window">
+			<field name="res_model">df.project.change.request.plan.task</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form,gantt</field>
+			<field name="view_id" ref="df_project_change_request_plan_task_tree_view" />
+		</record>
+		
+		
+		<!-- Menuitems -->
+		<menuitem id="df_project_change_request_top_menu" name="Changes Requests"
+			action="df_project_change_request_action" parent="base.menu_main_pm" sequence="1"/>
+	  	
+   		<menuitem name="Changes Requests" id="df_project_change_request_item" parent="df_project_change_request_top_menu" action="df_project_change_request_action" sequence="0"/>
+   		<menuitem name="Changes Requests Evaluates" id="df_project_change_request_evaluate" parent="df_project_change_request_top_menu" action="df_project_change_request_evaluate_action" sequence="1"/> 
+		<menuitem name="Changes Requests Plans" id="df_project_change_request_plan" parent="df_project_change_request_top_menu" action="df_project_change_request_plan_action" sequence="2"/>
+
+		
+	</data>
+</openerp>

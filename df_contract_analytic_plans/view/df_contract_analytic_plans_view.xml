@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<openerp>
+  <data>
+
+    <record model="ir.ui.view" id="view_contract_proform_form_analytics">
+        <field name="name">df.contract.form.inherit2</field>
+        <field name="model">df.contract</field>
+        <field name="type">form</field>
+        <field name="inherit_id" ref="df_contract.view_contract_proform_form"/>
+        <field name="arch" type="xml">
+           <xpath expr="//field[@name='account_analytic_id']" position="replace">
+               <field name="analytics_id" colspan="4" groups="analytic.group_analytic_accounting"/>
+           </xpath>
+
+        </field>
+    </record>
+
+  </data>
+</openerp>

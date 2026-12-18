@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="df_hr_employee_code_wzd_view_form" model="ir.ui.view">
+            <field name="name">df.hr.employee.code.wzd.view.form</field>
+            <field name="model">df.hr.employee.code.wzd</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Employee's info">
+                    <group colspan="4" col="8">
+	                    <group colspan="6" col="6">
+	                        <field name="code_length" invisible="1" />
+							<field name="code_equal_id_card" invisible="1" />
+							<field name="code_from_id_number" invisible="1" />
+							<field name="use_id_card" invisible="1" />
+							<field name="id_card_length" invisible="1" />
+							<label colspan="6"/> <newline/>
+						    <label colspan="6"/> <newline/>
+						    <field name="employee_id" required="1" readonly="1" colspan="6"/>
+							<newline/>
+							<field name="code" colspan="2" required="1" on_change="onchange_code(employee_id,code,otherid,code_length,code_equal_id_card,context)"
+								   options='{"regex":"^[0-9]+$"}' />
+							<field name="otherid" colspan="2" on_change="onchange_other_id(employee_id,code,otherid,code_equal_id_card,context)"
+								   attrs="{'readonly':[('code_equal_id_card','=',True),('code_from_id_number','=',True)],'required':[('use_id_card','=',True)],'invisible':[('use_id_card','=',False)]}"
+								   options='{"rosend":"1","regex":"^[0-9]*$"}'/>
+							<label colspan="2"/>				   
+						</group>
+	                    <group colspan="2" col="1">
+	                      <field name="photo" widget='image' nolabel="1" readonly="1"/>
+	                    </group>
+                    </group>
+                    <group colspan="4" col="8">
+                        <button icon="gtk-go-forward" string="Save" name="set_code" type="object"/>
+			        </group>
+               </form>
+            </field>
+        </record> 
+        
+    </data>
+</openerp>

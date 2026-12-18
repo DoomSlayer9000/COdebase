@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+	<t t-name="template_dashboard_designer">					
+		<meta http-equiv="content-type" content="text/html; charset=iso-8859-1"/>
+		<div id="dashboard-container">
+			<div id="dashboard-left">
+				<div id="dashboard-left-header">
+					<span>Widgets Palette</span>
+				</div>
+				<div id="dashboard-left-content">
+
+				</div>
+			</div>
+			<div id="dashboard-right">
+				<div id="dashboard-right-header">
+					<div id="dashboard-operations-container">
+						<ul id="dashboard-operations">
+							<li><a class="dashboard_button hover_efect" id="new_dashboard_button" href="#"></a></li>
+							<li><a class="dashboard_button hover_efect button_disabled" id="open_dashboard_button" href="#"></a></li>
+							<li class="button_vertical_separator"></li>					
+							<li><a class="dashboard_button hover_efect button_disabled" id="edit_dashboard_button" href="#"></a></li>
+			        		<li><a class="dashboard_button hover_efect button_disabled" id="save_dashboard_button" href="#"></a></li>
+			            	<li><a class="dashboard_button hover_efect button_disabled" id="save_as_dashboard_button" href="#"></a></li>
+			            	<li class="button_vertical_separator"></li>
+			            	<li><a class="dashboard_button hover_efect button_disabled" id="undo_dashboard_button" href="#"></a></li>
+			            	<li><a class="dashboard_button hover_efect button_disabled" id="redo_dashboard_button" href="#"></a></li>
+			            	<li class="button_vertical_separator"></li>
+			            	<li><a disable="true" class="dashboard_button hover_efect button_disabled" id="show_menu_button" href="#"></a></li>
+			            	<li><a disable="true" class="dashboard_button hover_efect button_disabled" id="export_menu_button" href="#"></a></li>
+			            	<li class="button_vertical_separator"></li>
+			            	<li><a class="dashboard_button hover_efect button_disabled" id="change_layout_dashboard_button" href="#"></a></li>
+                            <li class="button_vertical_separator"></li>
+                            <!--li><a title="Zoom Selected Board" class="dashboard_button fullscreen hover_efect" id="zoom_board" href="#"></a></li-->
+                            <li><a title="Zoom In" class="dashboard_button fullscreen hover_efect" id="zoom" href="#"></a></li>
+                            <li class="button_vertical_separator"></li>
+                            <!--li class="button_vertical_separator"></li>
+                            <li><a class="dashboard_button hover_efect" id="help" href="#"></a></li-->
+			            	<!--li><a title="Properties" class="dashboard_button hover_efect" id="properties_dashboard_button" href="#"></a></li-->
+						</ul>
+					</div>
+
+					<div id="dashboard-information">
+						<ul class="oe-arrow-list">
+							<li id="new" class="">
+								<span>New</span>
+								<span class="oe-arrow-list-after"/>
+							</li>
+							<li id="saved" class="oe-arrow-list-selected">
+								<span class="oe-arrow-list-before"/>
+								<span class="no-first">Saved</span>
+								<span class="oe-arrow-list-after"/>
+							</li>	
+							<li id="unsaved">
+								<span class="oe-arrow-list-before"/>
+								<span class="no-first">Modified</span>
+							</li>						
+						</ul>
+					</div>
+				</div>	
+				<div id="dashboard-right-tabs">
+							
+				</div>	
+				<div id="dashboard-right-content">
+					<div id="dashboard-filters-area">
+
+					</div>
+					<div id="dashboard_edit_area">
+
+					</div>
+				</div>
+			</div>
+		</div>
+        <div id="truncate_text">
+            <div id="board-zoom-screen" style="display:none">
+                <li><a title="Edit dashboard" class="dashboard_button hover_efect" id="close_zoom" href="#"></a></li>
+                <div id="board-zoom"></div>
+            </div>
+        </div>
+	</t>
+	<t t-name="template_dashboard_viewer">					
+		<meta http-equiv="content-type" content="text/html; charset=iso-8859-1"/>
+		<div id="dashboard-viewer">			
+			<div id="dashboard-right-header">
+				<div id="dashboard-operations-container">
+					<ul id="dashboard-operations">
+						<li><a title="Edit dashboard" class="dashboard_button hover_efect rigths" id="go_to_designer_button" href="#"></a></li>
+                        <li><a title="Go to dashboard manager" class="dashboard_button hover_efect rigths" id="go_to_manager_button" href="#"></a></li>
+                        <li class="button_vertical_separator rigths"></li>
+                        <li><a title="Clear cache" class="dashboard_button hover_efect" id="clear_cache_button" href="#"></a></li>
+                        <li class="button_vertical_separator"></li>
+					</ul>		
+				</div>
+                <li id="dashboard-name"></li>
+			</div>
+            <div id="dashboard-filters-area">
+
+            </div>
+            <div id="dashboard_edit_area">
+
+            </div>
+		</div>
+        <div id="dialog-confirm-cache" title="Clear Cache">
+            <p><span class="ui-icon ui-icon-alert" style="float:left; margin:0 7px 20px 0;"></span>Cache flushed successfully</p>
+        </div>
+        <div id="filter_area">
+            <div id="filter_area_top"/>
+            <div id="filter_area_bottom"/>
+        </div>
+	</t>
+</templates>

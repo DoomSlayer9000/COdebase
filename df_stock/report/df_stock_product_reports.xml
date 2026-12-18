@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<openerp>
+	<data>
+		<report
+            id="report_df_stock_product_moves"
+            string="Stock Moves"
+            model="product.product"
+            name="df.stock.product.moves"
+            rml="df_stock/report/df_stock_product_moves.rml"
+            header="False"
+    		multi="True"
+    		menu="False"
+            auto="False"
+        />
+        <report
+            id="report_df_stock_active_product_moves"
+            string="Active Products Stock Moves"
+            model="product.product"
+            name="df.stock.active.product.moves"
+            rml="df_stock/report/df_stock_active_product_moves.rml"
+            header="False"
+    		multi="False"
+    		menu="False"
+            auto="False"
+        />
+        <report
+            id="report_df_stock_account_daily_control"
+            string="Stock Account Daily Control"
+            model="account.account"
+            name="df.stock.account.daily.control"
+            rml="df_stock/report/df_stock_account_daily_control.rml"
+            header="False"
+    		multi="False"
+    		menu="False"
+            auto="False"
+        />
+	</data>
+</openerp>

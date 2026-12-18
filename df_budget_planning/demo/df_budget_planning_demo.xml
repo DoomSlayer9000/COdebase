@@ -1,0 +1,999 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+		<!-- Departamentos -->
+		
+		<record id="df_dpto_desarrollo" model="account.analytic.account">
+			<field name="name">Desarrollo</field>
+			<field name="type">normal</field>
+		</record>
+		<record id="df_dpto_implementacion" model="account.analytic.account">
+			<field name="name">Implementación</field>
+			<field name="type">normal</field>
+		</record>
+		
+		<!-- Plan de Presupuesto de ingresos de Desarrollo  -->
+		
+		<record id="df_ingresos_desarrollo" model="df.budget.plan" context="{'form':'plan'}">
+			<field name="analytic_account_id" ref="df_dpto_desarrollo"/>
+			<field name="tight"></field>
+			<field name="period">monthly</field>
+			<field name="measuring_unit">$</field>
+			<field name="code" eval="'Ingresos-Desarrollo-'+time.strftime('%Y')"/>
+			<field name="year" eval="time.strftime('%Y')"/>
+			<field name="currency" ref="df_base.res_currency_CUP"/>
+			<field name="description">Presupuesto de Ingresos del departamento de Desarrollo</field>
+			<field eval="'model'" name="state"/>
+			<field name="bunched"></field>
+			<field name="disaggregate"></field>
+			<field name="level">budget_plan</field>
+			<field name="indicator_ids" eval="[(6, 0, [ref('df_indicator.ind_servicios_especializados'), ref('df_indicator.ind_consult_informatica'), ref('df_indicator.ind_ventas_y_negocios'), ref('df_indicator.ind_formacion')])]"/>
+		</record>
+		
+		<!-- Indicadores para el plan de ingresos de desarrollo -->
+		
+		<delete model="df.budget.plan.indicator" search="[('plan_id','=',ref('df_ingresos_desarrollo')),('currency_id','=',ref('df_base.res_currency_CUP'))]"/>
+		
+		<record id="df_plan_ind_ingresos" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_ingresos_desarrollo"/>
+			<field name="indicator_id" ref="df_indicator.ind_ingresos"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">22000.00</field>
+			<field name="february">24000.00</field>
+			<field name="march">23000.00</field>
+			<field name="april">22000.00</field>
+			<field name="may">21000.00</field>
+			<field name="june">20500.00</field>
+			<field name="july">10000.00</field>
+			<field name="august">11000.00</field>
+			<field name="september">21000.00</field>
+			<field name="october">17000.00</field>
+			<field name="november">19500.00</field>
+			<field name="december">15000.00</field>
+			<field name="total_annual">226000.00</field>
+		</record>
+		<record id="df_plan_ventas" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_ingresos_desarrollo"/>
+			<field name="indicator_id" ref="df_indicator.ventas"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">22000.00</field>
+			<field name="february">24000.00</field>
+			<field name="march">23000.00</field>
+			<field name="april">22000.00</field>
+			<field name="may">21000.00</field>
+			<field name="june">20500.00</field>
+			<field name="july">10000.00</field>
+			<field name="august">11000.00</field>
+			<field name="september">21000.00</field>
+			<field name="october">17000.00</field>
+			<field name="november">19500.00</field>
+			<field name="december">15000.00</field>
+			<field name="total_annual">226000.00</field>
+		</record>
+		<record id="df_plan_ind_servicios_especializados" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_ingresos_desarrollo"/>
+			<field name="indicator_id" ref="df_indicator.ind_servicios_especializados"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">5000.00</field>
+			<field name="february">4000.00</field>
+			<field name="march">6000.00</field>
+			<field name="april">3000.00</field>
+			<field name="may">4000.00</field>
+			<field name="june">2500.00</field>
+			<field name="july">2000.00</field>
+			<field name="august">4000.00</field>
+			<field name="september">3000.00</field>
+			<field name="october">1000.00</field>
+			<field name="november">2500.00</field>
+			<field name="december">2000.00</field>
+			<field name="total_annual">39000.00</field>
+		</record>
+		<record id="df_plan_ind_consult_informatica" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_ingresos_desarrollo"/>
+			<field name="indicator_id" ref="df_indicator.ind_consult_informatica"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">4000.00</field>
+			<field name="february">6000.00</field>
+			<field name="march">5000.00</field>
+			<field name="april">3000.00</field>
+			<field name="may">2000.00</field>
+			<field name="june">4000.00</field>
+			<field name="july">0.00</field>
+			<field name="august">0.00</field>
+			<field name="september">4000.00</field>
+			<field name="october">4000.00</field>
+			<field name="november">5000.00</field>
+			<field name="december">4000.00</field>
+			<field name="total_annual">41000.00</field>
+		</record>
+		<record id="df_plan_ind_ventas_y_negocios" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_ingresos_desarrollo"/>
+			<field name="indicator_id" ref="df_indicator.ind_ventas_y_negocios"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">10000.00</field>
+			<field name="february">10000.00</field>
+			<field name="march">10000.00</field>
+			<field name="april">10000.00</field>
+			<field name="may">10000.00</field>
+			<field name="june">10000.00</field>
+			<field name="july">8000.00</field>
+			<field name="august">7000.00</field>
+			<field name="september">11000.00</field>
+			<field name="october">10000.00</field>
+			<field name="november">10000.00</field>
+			<field name="december">6000.00</field>
+			<field name="total_annual">112000.00</field>
+		</record>
+		<record id="df_plan_ind_formacion" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_ingresos_desarrollo"/>
+			<field name="indicator_id" ref="df_indicator.ind_formacion"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">3000.00</field>
+			<field name="february">4000.00</field>
+			<field name="march">2000.00</field>
+			<field name="april">6000.00</field>
+			<field name="may">5000.00</field>
+			<field name="june">4000.00</field>
+			<field name="july">0.00</field>
+			<field name="august">0.00</field>
+			<field name="september">3000.00</field>
+			<field name="october">2000.00</field>
+			<field name="november">2000.00</field>
+			<field name="december">3000.00</field>
+			<field name="total_annual">34000.00</field>
+		</record>
+		
+		<function name="execute_workflow_for_plans_demo" model="df.budget.plan">
+			<value eval="[ref('df_ingresos_desarrollo')]"/>
+			<value eval="{}"/>
+		</function>
+		
+		
+		<!-- Plan de Presupuesto de gastos de Desarrollo -->
+		
+		<record id="df_gastos_desarrollo" model="df.budget.plan" context="{'form':'plan'}">
+			<field name="analytic_account_id" ref="df_dpto_desarrollo"/>
+			<field name="tight"></field>
+			<field name="period">monthly</field>
+			<field name="measuring_unit">$</field>
+			<field name="code" eval="'Gastos-Desarrollo-'+time.strftime('%Y')"/>
+			<field name="year" eval="time.strftime('%Y')"/>
+			<field name="currency" ref="df_base.res_currency_CUP"/>
+			<field name="description">Presupuesto de Gastos del departamento de Desarrollo</field>
+			<field eval="'model'" name="state"/>
+			<field name="bunched"></field>
+			<field name="disaggregate"></field>
+			<field name="level">budget_plan</field>
+			<field name="indicator_ids" eval="[(6, 0, [ref('df_indicator.ind_finan_otorgado_para_compra_de_mat_construc'), ref('df_indicator.ind_serv_mant_y_repar_construc'), ref('df_indicator.ind_serv_profesionales'), ref('df_indicator.ind_viaticos'), ref('df_indicator.ind_salario'), ref('df_indicator.ind_combustible'), ref('df_indicator.ind_util_herramienta'), ref('df_indicator.ind_libro_y_libreta'), ref('df_indicator.ind_vest_lenceria'), ref('df_indicator.ind_alimentos')])]"/>
+		</record>
+		
+		<!-- Indicadores para el plan de gastos de desarrollo -->
+		
+		<delete model="df.budget.plan.indicator" search="[('plan_id','=',ref('df_gastos_desarrollo')),('currency_id','=',ref('df_base.res_currency_CUP'))]"/>
+		
+		<record id="df_plan_indicador_egresos" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_desarrollo"/>
+			<field name="indicator_id" ref="df_indicator.ind_egr"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">15780.00</field>
+			<field name="february">14690.00</field>
+			<field name="march">6820.00</field>
+			<field name="april">16275.00</field>
+			<field name="may">6130.00</field>
+			<field name="june">6675.00</field>
+			<field name="july">5440.00</field>
+			<field name="august">5270.00</field>
+			<field name="september">6155.00</field>
+			<field name="october">6225.00</field>
+			<field name="november">6375.00</field>
+			<field name="december">7370.00</field>
+			<field name="total_annual">103205.00</field>
+		</record>
+		
+		<record id="df_plan_ind_gastos_corrientes" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_desarrollo"/>
+			<field name="indicator_id" ref="df_indicator.ind_gastos_corrientes"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">15780.00</field>
+			<field name="february">14690.00</field>
+			<field name="march">6820.00</field>
+			<field name="april">16275.00</field>
+			<field name="may">6130.00</field>
+			<field name="june">6675.00</field>
+			<field name="july">5440.00</field>
+			<field name="august">5270.00</field>
+			<field name="september">6155.00</field>
+			<field name="october">6225.00</field>
+			<field name="november">6375.00</field>
+			<field name="december">7370.00</field>
+			<field name="total_annual">103205.00</field>
+		</record>
+		
+		<record id="df_plan_ind_otros_gastos" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_desarrollo"/>
+			<field name="indicator_id" ref="df_indicator.ind_otros_gastos"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">3100.00</field>
+			<field name="february">4500.00</field>
+			<field name="march">550.00</field>
+			<field name="april">10000.00</field>
+			<field name="june">300.00</field>
+			<field name="july">200.00</field>
+			<field name="august">100.00</field>
+			<field name="november">100.00</field>
+			<field name="december">700.00</field>
+			<field name="total_annual">19550.00</field>
+		</record>
+		
+		<record id="df_plan_ind_finan_otorgado_para_compra_de_mat_construc" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_desarrollo"/>
+			<field name="indicator_id" ref="df_indicator.ind_finan_otorgado_para_compra_de_mat_construc"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">3000.00</field>
+			<field name="february">4000.00</field>
+			<field name="total_annual">7000.00</field>
+		</record>
+		
+		<record id="df_plan_ind_serv_mant_y_repar_construc" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_desarrollo"/>
+			<field name="indicator_id" ref="df_indicator.ind_serv_mant_y_repar_construc"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="april">10000.00</field>
+			<field name="total_annual">10000.00</field>
+		</record>
+		
+		<record id="df_plan_ind_serv_profesionales" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_desarrollo"/>
+			<field name="indicator_id" ref="df_indicator.ind_serv_profesionales"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">100.00</field>
+			<field name="february">200.00</field>
+			<field name="march">150.00</field>
+			<field name="june">300.00</field>
+			<field name="july">200.00</field>
+			<field name="august">100.00</field>
+			<field name="november">100.00</field>
+			<field name="december">200.00</field>
+			<field name="total_annual">1350.00</field>
+		</record>
+		
+		<record id="df_plan_ind_viaticos" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_desarrollo"/>
+			<field name="indicator_id" ref="df_indicator.ind_viaticos"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="february">300.00</field>
+			<field name="march">400.00</field>
+			<field name="december">500.00</field>
+			<field name="total_annual">1200.00</field>
+		</record>
+		
+		<record id="df_plan_ind_gastos_de_personal" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_desarrollo"/>
+			<field name="indicator_id" ref="df_indicator.ind_gastos_de_personal"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">6000.00</field>
+			<field name="february">6000.00</field>
+			<field name="march">6000.00</field>
+			<field name="april">6000.00</field>
+			<field name="may">6000.00</field>
+			<field name="june">6000.00</field>
+			<field name="july">5000.00</field>
+			<field name="august">5000.00</field>
+			<field name="september">6000.00</field>
+			<field name="october">6000.00</field>
+			<field name="november">6000.00</field>
+			<field name="december">6000.00</field>
+			<field name="total_annual">70000.00</field>
+		</record>
+		
+		<record id="df_plan_ind_salario" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_desarrollo"/>
+			<field name="indicator_id" ref="df_indicator.ind_salario"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">6000.00</field>
+			<field name="february">6000.00</field>
+			<field name="march">6000.00</field>
+			<field name="april">6000.00</field>
+			<field name="may">6000.00</field>
+			<field name="june">6000.00</field>
+			<field name="july">5000.00</field>
+			<field name="august">5000.00</field>
+			<field name="september">6000.00</field>
+			<field name="october">6000.00</field>
+			<field name="november">6000.00</field>
+			<field name="december">6000.00</field>
+			<field name="total_annual">70000.00</field>
+		</record>
+		
+		<record id="df_plan_ind_comb_y_lubric" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_desarrollo"/>
+			<field name="indicator_id" ref="df_indicator.ind_comb_y_lubric"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">30.00</field>
+			<field name="february">40.00</field>
+			<field name="march">45.00</field>
+			<field name="april">50.00</field>
+			<field name="may">30.00</field>
+			<field name="june">25.00</field>
+			<field name="july">40.00</field>
+			<field name="august">45.00</field>
+			<field name="september">55.00</field>
+			<field name="october">25.00</field>
+			<field name="november">35.00</field>
+			<field name="december">20.00</field>
+			<field name="total_annual">440.00</field>
+		</record>
+		
+		<record id="df_plan_ind_combustible" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_desarrollo"/>
+			<field name="indicator_id" ref="df_indicator.ind_combustible"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">30.00</field>
+			<field name="february">40.00</field>
+			<field name="march">45.00</field>
+			<field name="april">50.00</field>
+			<field name="may">30.00</field>
+			<field name="june">25.00</field>
+			<field name="july">40.00</field>
+			<field name="august">45.00</field>
+			<field name="september">55.00</field>
+			<field name="october">25.00</field>
+			<field name="november">35.00</field>
+			<field name="december">20.00</field>
+			<field name="total_annual">440.00</field>
+		</record>
+		
+		<record id="df_plan_ind_mat_prim_mat" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_desarrollo"/>
+			<field name="indicator_id" ref="df_indicator.ind_mat_prim_mat"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">6650.00</field>
+			<field name="february">4150.00</field>
+			<field name="march">225.00</field>
+			<field name="april">225.00</field>
+			<field name="may">100.00</field>
+			<field name="june">350.00</field>
+			<field name="july">200.00</field>
+			<field name="august">125.00</field>
+			<field name="september">100.00</field>
+			<field name="october">200.00</field>
+			<field name="november">240.00</field>
+			<field name="december">650.00</field>
+			<field name="total_annual">13215.00</field>
+		</record>
+		
+		<record id="df_plan_ind_util_herramienta" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_desarrollo"/>
+			<field name="indicator_id" ref="df_indicator.ind_util_herramienta"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">50.00</field>
+			<field name="february">50.00</field>
+			<field name="march">100.00</field>
+			<field name="april">100.00</field>
+			<field name="october">50.00</field>
+			<field name="november">40.00</field>
+			<field name="december">50.00</field>
+			<field name="total_annual">440.00</field>
+		</record>
+		
+		<record id="df_plan_ind_libro_y_libreta" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_desarrollo"/>
+			<field name="indicator_id" ref="df_indicator.ind_libro_y_libreta"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">500.00</field>
+			<field name="june">200.00</field>
+			<field name="december">100.00</field>
+			<field name="total_annual">800.00</field>
+		</record>
+		
+		<record id="df_plan_ind_vest_lenceria" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_desarrollo"/>
+			<field name="indicator_id" ref="df_indicator.ind_vest_lenceria"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">6000.00</field>
+			<field name="february">4000.00</field>
+			<field name="total_annual">10000.00</field>
+		</record>
+		
+		<record id="df_plan_ind_alimentos" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_desarrollo"/>
+			<field name="indicator_id" ref="df_indicator.ind_alimentos"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">100.00</field>
+			<field name="february">100.00</field>
+			<field name="march">125.00</field>
+			<field name="april">125.00</field>
+			<field name="may">100.00</field>
+			<field name="june">150.00</field>
+			<field name="july">200.00</field>
+			<field name="august">125.00</field>
+			<field name="september">100.00</field>
+			<field name="october">150.00</field>
+			<field name="november">200.00</field>
+			<field name="december">500.00</field>
+			<field name="total_annual">1975.00</field>
+		</record>
+		
+		<function name="execute_workflow_for_plans_demo" model="df.budget.plan">
+			<value eval="[ref('df_gastos_desarrollo')]"/>
+			<value eval="{}"/>
+		</function>
+		
+		<!-- Plan de Presupuesto de ingresos y gastos de desarrollo -->
+		
+		<record id="df_ingresos_gastos_desarrollo" model="df.budget.plan" context="{'form':'plan'}">
+			<field name="analytic_account_id" ref="df_dpto_desarrollo"/>
+			<field name="tight"></field>
+			<field name="period">monthly</field>
+			<field name="measuring_unit">$</field>
+			<field name="code" eval="'Ingresos y Gastos-Desarrollo-'+time.strftime('%Y')"/>
+			<field name="year" eval="time.strftime('%Y')"/>
+			<field name="currency" ref="df_base.res_currency_CUP"/>
+			<field name="description">Presupuesto de Ingresos y Gastos de Desarrollo</field>
+			<field eval="'model'" name="state"/>
+			<field name="bunched"></field>
+			<field name="disaggregate"></field>
+			<field name="level">budget_plan</field>
+			<field name="indicator_ids" eval="[(6, 0, [ref('df_indicator.ind_servicios_especializados'), ref('df_indicator.ind_consult_informatica'), ref('df_indicator.ind_ventas_y_negocios'), ref('df_indicator.ind_formacion'), ref('df_indicator.ind_finan_otorgado_para_compra_de_mat_construc'), ref('df_indicator.ind_serv_mant_y_repar_construc'), ref('df_indicator.ind_serv_profesionales'), ref('df_indicator.ind_viaticos'), ref('df_indicator.ind_salario'), ref('df_indicator.ind_combustible'), ref('df_indicator.ind_util_herramienta'), ref('df_indicator.ind_libro_y_libreta'), ref('df_indicator.ind_vest_lenceria'), ref('df_indicator.ind_alimentos')])]"/>
+			<field name="child_ids" eval="[(6, 0, [ref('df_ingresos_desarrollo'),ref('df_gastos_desarrollo')])]"/>
+		</record>
+		
+		<function name="bunched" model="df.budget.plan">
+			<value eval="[ref('df_ingresos_gastos_desarrollo')]"/>
+			<value eval="{}"/>
+		</function>
+		
+		<function name="execute_workflow_for_plans_demo" model="df.budget.plan">
+			<value eval="[ref('df_ingresos_gastos_desarrollo')]"/>
+			<value eval="{}"/>
+		</function>
+		
+		
+		
+		
+		<!-- \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ -->
+		
+		
+		
+		
+		<!-- Plan de Presupuesto de ingresos de Implementacion -->
+		
+		<record id="df_ingresos_implementacion" model="df.budget.plan" context="{'form':'plan'}">
+			<field name="analytic_account_id" ref="df_dpto_implementacion"/>
+			<field name="tight"></field>
+			<field name="period">monthly</field>
+			<field name="measuring_unit">$</field>
+			<field name="code" eval="'Ingresos-Implementación-'+time.strftime('%Y')"/>
+			<field name="year" eval="time.strftime('%Y')"/>
+			<field name="currency" ref="df_base.res_currency_CUP"/>
+			<field name="description">Presupuesto de Ingresos del departamento de Implementación</field>
+			<field eval="'model'" name="state"/>
+			<field name="bunched"></field>
+			<field name="disaggregate"></field>
+			<field name="level">budget_plan</field>
+			<field name="indicator_ids" eval="[(6, 0, [ref('df_indicator.ind_servicios_especializados'), ref('df_indicator.ind_consult_informatica'), ref('df_indicator.ind_ventas_y_negocios'), ref('df_indicator.ind_formacion')])]"/>
+		</record>
+		
+		<!-- Indicadores para el plan de ingresos de implementacón -->
+		
+		<delete model="df.budget.plan.indicator" search="[('plan_id','=',ref('df_ingresos_implementacion')),('currency_id','=',ref('df_base.res_currency_CUP'))]"/>
+		
+		<record id="df_plan_ind_ingresos_imp" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_ingresos_implementacion"/>
+			<field name="indicator_id" ref="df_indicator.ind_ingresos"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">27000.00</field>
+			<field name="february">29000.00</field>
+			<field name="march">33000.00</field>
+			<field name="april">26000.00</field>
+			<field name="may">25000.00</field>
+			<field name="june">27000.00</field>
+			<field name="july">14000.00</field>
+			<field name="august">14000.00</field>
+			<field name="september">29000.00</field>
+			<field name="october">25000.00</field>
+			<field name="november">26000.00</field>
+			<field name="december">13000.00</field>
+			<field name="total_annual">288000.00</field>
+		</record>
+		<record id="df_plan_ventas_imp" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_ingresos_implementacion"/>
+			<field name="indicator_id" ref="df_indicator.ventas"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">27000.00</field>
+			<field name="february">29000.00</field>
+			<field name="march">33000.00</field>
+			<field name="april">26000.00</field>
+			<field name="may">25000.00</field>
+			<field name="june">27000.00</field>
+			<field name="july">14000.00</field>
+			<field name="august">14000.00</field>
+			<field name="september">29000.00</field>
+			<field name="october">25000.00</field>
+			<field name="november">26000.00</field>
+			<field name="december">13000.00</field>
+			<field name="total_annual">288000.00</field>
+		</record>
+		<record id="df_plan_ind_servicios_especializados_imp" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_ingresos_implementacion"/>
+			<field name="indicator_id" ref="df_indicator.ind_servicios_especializados"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">6000.00</field>
+			<field name="february">7000.00</field>
+			<field name="march">8000.00</field>
+			<field name="april">6000.00</field>
+			<field name="may">6000.00</field>
+			<field name="june">4000.00</field>
+			<field name="july">3000.00</field>
+			<field name="august">3000.00</field>
+			<field name="september">5000.00</field>
+			<field name="october">4000.00</field>
+			<field name="november">3000.00</field>
+			<field name="december">3000.00</field>
+			<field name="total_annual">58000.00</field>
+		</record>
+		<record id="df_plan_ind_consult_informatica_imp" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_ingresos_implementacion"/>
+			<field name="indicator_id" ref="df_indicator.ind_consult_informatica"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">2000.00</field>
+			<field name="february">5000.00</field>
+			<field name="march">5000.00</field>
+			<field name="april">2000.00</field>
+			<field name="may">2000.00</field>
+			<field name="june">3000.00</field>
+			<field name="july">0.00</field>
+			<field name="august">0.00</field>
+			<field name="september">5000.00</field>
+			<field name="october">3000.00</field>
+			<field name="november">4000.00</field>
+			<field name="december">4000.00</field>
+			<field name="total_annual">35000.00</field>
+		</record>
+		<record id="df_plan_ind_ventas_y_negocios_imp" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_ingresos_implementacion"/>
+			<field name="indicator_id" ref="df_indicator.ind_ventas_y_negocios"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">14000.00</field>
+			<field name="february">12000.00</field>
+			<field name="march">14000.00</field>
+			<field name="april">12000.00</field>
+			<field name="may">12000.00</field>
+			<field name="june">12000.00</field>
+			<field name="july">9000.00</field>
+			<field name="august">9000.00</field>
+			<field name="september">15000.00</field>
+			<field name="october">14000.00</field>
+			<field name="november">14000.00</field>
+			<field name="december">1000.00</field>
+			<field name="total_annual">138000.00</field>
+		</record>
+
+		<record id="df_plan_ind_formacion_imp" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_ingresos_implementacion"/>
+			<field name="indicator_id" ref="df_indicator.ind_formacion"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">5000.00</field>
+			<field name="february">5000.00</field>
+			<field name="march">6000.00</field>
+			<field name="april">6000.00</field>
+			<field name="may">5000.00</field>
+			<field name="june">8000.00</field>
+			<field name="july">2000.00</field>
+			<field name="august">2000.00</field>
+			<field name="september">4000.00</field>
+			<field name="october">4000.00</field>
+			<field name="november">5000.00</field>
+			<field name="december">5000.00</field>
+			<field name="total_annual">57000.00</field>
+		</record>
+		
+		<function name="execute_workflow_for_plans_demo" model="df.budget.plan">
+			<value eval="[ref('df_ingresos_implementacion')]"/>
+			<value eval="{}"/>
+		</function>
+		
+
+		<!-- Plan de Presupuesto de gastos de Implementación -->
+		
+		<record id="df_gastos_implementacion" model="df.budget.plan" context="{'form':'plan'}">
+			<field name="analytic_account_id" ref="df_dpto_implementacion"/>
+			<field name="tight"></field>
+			<field name="period">monthly</field>
+			<field name="measuring_unit">$</field>
+			<field name="code" eval="'Gastos-Implementación-'+time.strftime('%Y')"/>
+			<field name="year" eval="time.strftime('%Y')"/>
+			<field name="currency" ref="df_base.res_currency_CUP"/>
+			<field name="description">Presupuesto de Gastos del departamento de Implementación</field>
+			<field name="bunched"></field>
+			<field name="disaggregate"></field>
+			<field name="level">budget_plan</field>
+			<field name="indicator_ids" eval="[(6, 0, [ref('df_indicator.ind_finan_otorgado_para_compra_de_mat_construc'), ref('df_indicator.ind_serv_mant_y_repar_construc'), ref('df_indicator.ind_serv_profesionales'), ref('df_indicator.ind_viaticos'), ref('df_indicator.ind_salario'), ref('df_indicator.ind_combustible'), ref('df_indicator.ind_util_herramienta'), ref('df_indicator.ind_libro_y_libreta'), ref('df_indicator.ind_vest_lenceria'), ref('df_indicator.ind_alimentos')])]"/>
+		</record>
+		
+		<!-- Indicadores para el plan de gastos de implementación -->
+		
+		<delete model="df.budget.plan.indicator" search="[('plan_id','=',ref('df_gastos_implementacion')),('currency_id','=',ref('df_base.res_currency_CUP'))]"/>
+		
+		<record id="df_plan_indicador_egresos_impl" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_implementacion"/>
+			<field name="indicator_id" ref="df_indicator.ind_egr"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">17795.00</field>
+			<field name="february">15830.00</field>
+			<field name="march">9940.00</field>
+			<field name="april">9480.00</field>
+			<field name="may">9240.00</field>
+			<field name="june">9730.00</field>
+			<field name="july">9580.00</field>
+			<field name="august">9360.00</field>
+			<field name="september">12245.00</field>
+			<field name="october">11180.00</field>
+			<field name="november">18350.00</field>
+			<field name="december">10280.00</field>
+			<field name="total_annual">143010.00</field>
+		</record>
+		
+		<record id="df_plan_ind_gastos_corrientes_impl" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_implementacion"/>
+			<field name="indicator_id" ref="df_indicator.ind_gastos_corrientes"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">17795.00</field>
+			<field name="february">15830.00</field>
+			<field name="march">9940.00</field>
+			<field name="april">9480.00</field>
+			<field name="may">9240.00</field>
+			<field name="june">9730.00</field>
+			<field name="july">9580.00</field>
+			<field name="august">9360.00</field>
+			<field name="september">12245.00</field>
+			<field name="october">11180.00</field>
+			<field name="november">18350.00</field>
+			<field name="december">10280.00</field>
+			<field name="total_annual">143010.00</field>
+		</record>
+		
+		<record id="df_plan_ind_otros_gastos_impl" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_implementacion"/>
+			<field name="indicator_id" ref="df_indicator.ind_otros_gastos"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">120.00</field>
+			<field name="february">600.00</field>
+			<field name="march">600.00</field>
+			<field name="april">100.00</field>
+			<field name="may">50.00</field>
+			<field name="june">300.00</field>
+			<field name="july">200.00</field>
+			<field name="august">100.00</field>
+			<field name="september">3000.00</field>
+			<field name="october">2000.00</field>
+			<field name="november">9100.00</field>
+			<field name="december">700.00</field>
+			<field name="total_annual">16870.00</field>
+		</record>
+		
+		<record id="df_plan_ind_finan_otorgado_para_compra_de_mat_construc_impl" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_implementacion"/>
+			<field name="indicator_id" ref="df_indicator.ind_finan_otorgado_para_compra_de_mat_construc"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="september">3000.00</field>
+			<field name="october">2000.00</field>
+			<field name="total_annual">5000.00</field>
+		</record>
+		
+		<record id="df_plan_ind_serv_mant_y_repar_construc_impl" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_implementacion"/>
+			<field name="indicator_id" ref="df_indicator.ind_serv_mant_y_repar_construc"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="november">9000.00</field>
+			<field name="total_annual">9000.00</field>
+		</record>
+		
+		<record id="df_plan_ind_serv_profesionales_impl" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_implementacion"/>
+			<field name="indicator_id" ref="df_indicator.ind_serv_profesionales"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">120.00</field>
+			<field name="february">200.00</field>
+			<field name="march">150.00</field>
+			<field name="april">100.00</field>
+			<field name="may">50.00</field>
+			<field name="june">300.00</field>
+			<field name="july">200.00</field>
+			<field name="august">100.00</field>
+			<field name="november">100.00</field>
+			<field name="december">200.00</field>
+			<field name="total_annual">1520.00</field>
+		</record>
+		
+		<record id="df_plan_ind_viaticos_impl" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_implementacion"/>
+			<field name="indicator_id" ref="df_indicator.ind_viaticos"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="february">400.00</field>
+			<field name="march">450.00</field>
+			<field name="december">500.00</field>
+			<field name="total_annual">1350.00</field>
+		</record>
+		
+		<record id="df_plan_ind_gastos_de_personal_impl" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_implementacion"/>
+			<field name="indicator_id" ref="df_indicator.ind_gastos_de_personal"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">9000.00</field>
+			<field name="february">9000.00</field>
+			<field name="march">9000.00</field>
+			<field name="april">9000.00</field>
+			<field name="may">9000.00</field>
+			<field name="june">9000.00</field>
+			<field name="july">9000.00</field>
+			<field name="august">9000.00</field>
+			<field name="september">9000.00</field>
+			<field name="october">9000.00</field>
+			<field name="november">9000.00</field>
+			<field name="december">9000.00</field>
+			<field name="total_annual">108000.00</field>
+		</record>
+		
+		<record id="df_plan_ind_salario_impl" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_implementacion"/>
+			<field name="indicator_id" ref="df_indicator.ind_salario"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">9000.00</field>
+			<field name="february">9000.00</field>
+			<field name="march">9000.00</field>
+			<field name="april">9000.00</field>
+			<field name="may">9000.00</field>
+			<field name="june">9000.00</field>
+			<field name="july">9000.00</field>
+			<field name="august">9000.00</field>
+			<field name="september">9000.00</field>
+			<field name="october">9000.00</field>
+			<field name="november">9000.00</field>
+			<field name="december">9000.00</field>
+			<field name="total_annual">108000.00</field>
+		</record>
+		
+		<record id="df_plan_ind_comb_y_lubric_impl" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_implementacion"/>
+			<field name="indicator_id" ref="df_indicator.ind_comb_y_lubric"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">45.00</field>
+			<field name="february">50.00</field>
+			<field name="march">60.00</field>
+			<field name="april">60.00</field>
+			<field name="may">40.00</field>
+			<field name="june">50.00</field>
+			<field name="july">80.00</field>
+			<field name="august">60.00</field>
+			<field name="september">45.00</field>
+			<field name="october">30.00</field>
+			<field name="november">40.00</field>
+			<field name="december">30.00</field>
+			<field name="total_annual">590.00</field>
+		</record>
+		
+		<record id="df_plan_ind_combustible_impl" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_implementacion"/>
+			<field name="indicator_id" ref="df_indicator.ind_combustible"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">45.00</field>
+			<field name="february">50.00</field>
+			<field name="march">60.00</field>
+			<field name="april">60.00</field>
+			<field name="may">40.00</field>
+			<field name="june">50.00</field>
+			<field name="july">80.00</field>
+			<field name="august">60.00</field>
+			<field name="september">45.00</field>
+			<field name="october">30.00</field>
+			<field name="november">40.00</field>
+			<field name="december">30.00</field>
+			<field name="total_annual">590.00</field>
+		</record>
+		
+		<record id="df_plan_ind_mat_prim_mat_impl" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_implementacion"/>
+			<field name="indicator_id" ref="df_indicator.ind_mat_prim_mat"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">8630.00</field>
+			<field name="february">6180.00</field>
+			<field name="march">280.00</field>
+			<field name="april">320.00</field>
+			<field name="may">150.00</field>
+			<field name="june">380.00</field>
+			<field name="july">300.00</field>
+			<field name="august">200.00</field>
+			<field name="september">200.00</field>
+			<field name="october">150.00</field>
+			<field name="november">210.00</field>
+			<field name="december">550.00</field>
+			<field name="total_annual">17550.00</field>
+		</record>
+		
+		<record id="df_plan_ind_util_herramienta_impl" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_implementacion"/>
+			<field name="indicator_id" ref="df_indicator.ind_util_herramienta"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">80.00</field>
+			<field name="february">60.00</field>
+			<field name="march">150.00</field>
+			<field name="april">180.00</field>
+			<field name="may">60.00</field>
+			<field name="june">40.00</field>
+			<field name="october">50.00</field>
+			<field name="november">60.00</field>
+			<field name="december">70.00</field>
+			<field name="total_annual">750.00</field>
+		</record>
+		
+		<record id="df_plan_ind_libro_y_libreta_impl" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_implementacion"/>
+			<field name="indicator_id" ref="df_indicator.ind_libro_y_libreta"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">400.00</field>
+			<field name="june">200.00</field>
+			<field name="december">80.00</field>
+			<field name="total_annual">680.00</field>
+		</record>
+		
+		<record id="df_plan_ind_vest_lenceria_impl" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_implementacion"/>
+			<field name="indicator_id" ref="df_indicator.ind_vest_lenceria"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">8000.00</field>
+			<field name="february">6000.00</field>
+			<field name="total_annual">14000.00</field>
+		</record>
+		
+		<record id="df_plan_ind_alimentos_impl" model="df.budget.plan.indicator">
+			<field name="plan_id" ref="df_gastos_implementacion"/>
+			<field name="indicator_id" ref="df_indicator.ind_alimentos"/>
+			<field name="currency_id" ref="df_base.res_currency_CUP"/>
+			<field name="january">150.00</field>
+			<field name="february">120.00</field>
+			<field name="march">130.00</field>
+			<field name="april">140.00</field>
+			<field name="may">90.00</field>
+			<field name="june">140.00</field>
+			<field name="july">300.00</field>
+			<field name="august">200.00</field>
+			<field name="september">200.00</field>
+			<field name="october">100.00</field>
+			<field name="november">150.00</field>
+			<field name="december">400.00</field>
+			<field name="total_annual">2120.00</field>
+		</record>
+		
+		<function name="execute_workflow_for_plans_demo" model="df.budget.plan">
+			<value eval="[ref('df_gastos_implementacion')]"/>
+			<value eval="{}"/>
+		</function>
+		
+		
+		<!-- Plan de Presupuesto de ingresos y gastos de implementacion -->
+		
+		<record id="df_ingresos_gastos_implementacion" model="df.budget.plan" context="{'form':'plan'}">
+			<field name="analytic_account_id" ref="df_dpto_implementacion"/>
+			<field name="tight"></field>
+			<field name="period">monthly</field>
+			<field name="measuring_unit">$</field>
+			<field name="code" eval="'Ingresos y Gastos-Implementación-'+time.strftime('%Y')"/>
+			<field name="year" eval="time.strftime('%Y')"/>
+			<field name="currency" ref="df_base.res_currency_CUP"/>
+			<field name="description">Presupuesto de Ingresos y Gastos de Implementación</field>
+			<field eval="'model'" name="state"/>
+			<field name="bunched"></field>
+			<field name="disaggregate"></field>
+			<field name="level">budget_plan</field>
+			<field name="indicator_ids" eval="[(6, 0, [ref('df_indicator.ind_servicios_especializados'), ref('df_indicator.ind_consult_informatica'), ref('df_indicator.ind_ventas_y_negocios'), ref('df_indicator.ind_formacion'), ref('df_indicator.ind_finan_otorgado_para_compra_de_mat_construc'), ref('df_indicator.ind_serv_mant_y_repar_construc'), ref('df_indicator.ind_serv_profesionales'), ref('df_indicator.ind_viaticos'), ref('df_indicator.ind_salario'), ref('df_indicator.ind_combustible'), ref('df_indicator.ind_util_herramienta'), ref('df_indicator.ind_libro_y_libreta'), ref('df_indicator.ind_vest_lenceria'), ref('df_indicator.ind_alimentos')])]"/>
+			<field name="child_ids" eval="[(6, 0, [ref('df_ingresos_implementacion'),ref('df_gastos_implementacion')])]"/>
+		</record>
+		
+		<function name="bunched" model="df.budget.plan">
+			<value eval="[ref('df_ingresos_gastos_implementacion')]"/>
+			<value eval="{}"/>
+		</function>
+		
+		<function name="execute_workflow_for_plans_demo" model="df.budget.plan">
+			<value eval="[ref('df_ingresos_gastos_implementacion')]"/>
+			<value eval="{}"/>
+		</function>
+		
+		
+		
+		
+		<!-- \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ -->
+		
+				
+		
+		
+		<!-- Plan de Presupuesto de gastos de la Compañia -->
+		
+		<record id="df_gastos_compannia" model="df.budget.plan" context="{'form':'plan'}">
+			<field name="tight"></field>
+			<field name="period">monthly</field>
+			<field name="measuring_unit">$</field>
+			<field name="code" eval="'Gastos-'+time.strftime('%Y')"/>
+			<field name="year" eval="time.strftime('%Y')"/>
+			<field name="currency" ref="df_base.res_currency_CUP"/>
+			<field name="description">Presupuesto de Gastos de la compañía</field>
+			<field eval="'model'" name="state"/>
+			<field name="bunched"></field>
+			<field name="disaggregate"></field>
+			<field name="level">budget_plan</field>
+			<field name="indicator_ids" eval="[(6, 0, [ref('df_indicator.ind_finan_otorgado_para_compra_de_mat_construc'), ref('df_indicator.ind_serv_mant_y_repar_construc'), ref('df_indicator.ind_serv_profesionales'), ref('df_indicator.ind_viaticos'), ref('df_indicator.ind_salario'), ref('df_indicator.ind_combustible'), ref('df_indicator.ind_util_herramienta'), ref('df_indicator.ind_libro_y_libreta'), ref('df_indicator.ind_vest_lenceria'), ref('df_indicator.ind_alimentos')])]"/>
+			<field name="child_ids" eval="[(6, 0, [ref('df_gastos_desarrollo'),ref('df_gastos_implementacion')])]"/>
+		</record>
+		
+		<function name="bunched" model="df.budget.plan">
+			<value eval="[ref('df_gastos_compannia')]"/>
+			<value eval="{}"/>
+		</function>
+		
+		<function name="execute_workflow_for_plans_demo" model="df.budget.plan">
+			<value eval="[ref('df_gastos_compannia')]"/>
+			<value eval="{}"/>
+		</function>
+		
+		<!-- Plan de Presupuesto de ingresos de la Compañia -->
+		
+		<record id="df_ingresos_compannia" model="df.budget.plan" context="{'form':'plan'}">
+			<field name="tight"></field>
+			<field name="period">monthly</field>
+			<field name="measuring_unit">$</field>
+			<field name="code" eval="'Ingresos-'+time.strftime('%Y')"/>
+			<field name="year" eval="time.strftime('%Y')"/>
+			<field name="currency" ref="df_base.res_currency_CUP"/>
+			<field name="description">Presupuesto de Ingresos de la compañía</field>
+			<field eval="'model'" name="state"/>
+			<field name="bunched"></field>
+			<field name="disaggregate"></field>
+			<field name="level">budget_plan</field>
+			<field name="indicator_ids" eval="[(6, 0, [ref('df_indicator.ind_servicios_especializados'), ref('df_indicator.ind_consult_informatica'), ref('df_indicator.ind_ventas_y_negocios'), ref('df_indicator.ind_formacion')])]"/>
+			<field name="child_ids" eval="[(6, 0, [ref('df_ingresos_desarrollo'),ref('df_ingresos_implementacion')])]"/>
+		</record>
+		
+		<function name="bunched" model="df.budget.plan">
+			<value eval="[ref('df_ingresos_compannia')]"/>
+			<value eval="{}"/>
+		</function>
+		
+		<function name="execute_workflow_for_plans_demo" model="df.budget.plan">
+			<value eval="[ref('df_ingresos_compannia')]"/>
+			<value eval="{}"/>
+		</function>
+		
+		
+		<!-- \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ -->
+		
+		
+		
+		<!-- Plan de Presupuesto General de la compañia -->
+		
+		<record id="df_general_compannia" model="df.budget.plan" context="{'form':'general'}">
+			<field name="tight"></field>
+			<field name="period">monthly</field>
+			<field name="measuring_unit">$</field>
+			<field name="code" eval="'General-'+time.strftime('%Y')"/>
+			<field name="year" eval="time.strftime('%Y')"/>
+			<field name="currency" ref="df_base.res_currency_CUP"/>
+			<field name="description">Presupuesto General de la compañía</field>
+			<field eval="'model'" name="state"/>
+			<field name="bunched"></field>
+			<field name="disaggregate"></field>
+			<field name="level">general_budget_plan</field>
+			<field name="child_ids" eval="[(6, 0, [ref('df_gastos_compannia'),ref('df_ingresos_compannia')])]"/>
+		</record>
+		
+		<function name="general_bunched" model="df.budget.plan">
+			<value eval="[ref('df_general_compannia')]"/>
+			<value eval="{}"/>
+		</function>
+		
+		<function name="execute_workflow_for_plans_demo" model="df.budget.plan">
+			<value eval="[ref('df_general_compannia')]"/>
+			<value eval="{}"/>
+		</function>
+	</data>
+</openerp>

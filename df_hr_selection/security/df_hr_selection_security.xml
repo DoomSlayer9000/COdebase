@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data noupdate="1">
+	
+    <record id="base.group_df_hr_attendant" model="res.groups">
+        <field name="name">HR Attendant</field> 
+        <field name="category_id" ref="base.module_category_human_resources"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>       
+    </record>
+    
+    <record id="property_rule_selection" model="ir.rule">
+        <field name="name">Selection test rule</field>
+        <field model="ir.model" name="model_id" ref="model_df_hr_selection_test"/>
+        <field name="domain_force">[('user_id','=',user.id)]</field>
+        <field name="groups" eval="[(4,ref('base.group_df_hr_attendant'))]"/>
+    </record>
+   </data>
+</openerp>

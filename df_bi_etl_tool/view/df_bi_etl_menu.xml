@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+	<openerp>
+		<data>
+    
+		    # ------------------------------------------------------------------
+		    # ETL Tools menu
+		    # ------------------------------------------------------------------
+		
+			<menuitem name="ETL Tools"  id="menu_etl_tools"  parent="df_bi.menu_bi" groups="df_bi.group_bi_manager"/>
+			
+		    <menuitem name="Fact tables"  id="menu_fact_tables"  parent="menu_etl_tools" groups="df_bi.group_bi_manager"/>
+		    
+		    <menuitem name="Resources Managment"  id="menu_managment_tables"  parent="menu_etl_tools" groups="df_bi.group_bi_manager"/>
+		    
+		    <menuitem name="Databases"  id="menu_database_menu" parent="menu_fact_tables" groups="df_bi.group_bi_manager"/>
+		    
+		    <menuitem name="Databases"  id="menu_database" parent="menu_database_menu" action="df_bi.action_view_df_bi_fact_database_form" groups="df_bi.group_bi_manager"/>
+		    
+		    <menuitem name="Load Data Structure"  id="menu_load_data" parent="menu_database_menu" action="df_bi.act_bi_load_db_wizard" groups="df_bi.group_bi_manager"/>
+		    
+		    <menuitem name="Tables"  id="menu_table"  parent="menu_fact_tables" action="df_bi.action_view_df_bi_database_tables_form" groups="df_bi.group_bi_manager"/>
+		    
+		    <menuitem name="Columns"  id="menu_column"  parent="menu_fact_tables" action="df_bi.action_view_df_bi_database_columns_form" groups="df_bi.group_bi_manager"/>
+		
+		    
+		    <record id="df_bi_etl_jsp" model="ir.ui.menu"> 
+				<field name="name">Designer</field>
+				<field name="action" ref="action_bi_etl_tool"/> 
+			</record>	    
+		    <menuitem name="Designer"  id="df_bi_etl_jsp"  parent="menu_etl_tools" groups="df_bi.group_bi_manager"/>
+		    
+		  	 
+		     <menuitem name="Transformations"  id="df_bi_transformations_management" parent="menu_managment_tables" action="action_open_transformation" groups="df_bi.group_bi_manager"/>
+		     <menuitem name="Jobs"  id="df_bi_jobs_management" parent="menu_managment_tables" action="action_open_job" groups="df_bi.group_bi_manager"/>
+	    </data>
+	</openerp>
+		

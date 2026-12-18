@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        
+<!-- Deparment inherits -->
+
+        <!--  Tree     -->
+         <record id="view_department_tree_inherit" model="ir.ui.view">
+            <field name="name">Departments list</field>
+            <field name="model">hr.department</field>
+            <field name="type">tree</field>
+            <field name="field_parent">child_ids</field>
+            <field name="inherit_id" ref="hr.view_department_tree"/>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <tree string="Companies" position="replace">
+                	<tree string="Departments">
+	                	<field name="complete_name"/>
+	                    <field name="category_id"/>
+	                    <field name="manager_id"/>	                    
+	                    <field name="company_id" groups="base.group_multi_company,base.group_extended"/>
+                    </tree>
+                </tree>
+            </field>
+        </record> 
+        
+        <!--  Search     -->
+         <record id="view_department_filter_inherit" model="ir.ui.view">
+            <field name="name">Departments search</field>
+            <field name="model">hr.department</field>
+            <field name="type">search</field>
+            <field name="inherit_id" ref="hr.view_department_filter" />
+            <field name="arch" type="xml">
+                <search string="Departments" position="replace">
+                    <search string="Departments">
+                    	<field name="company_id" groups="base.group_multi_company,base.group_extended"/>
+                    	<field name="name" string="Department name"/>
+                    	<field name="category_id"/>
+                    	<field name="manager_id" />
+                    	<newline/>
+                    	<group expand="1" string="Group By...">
+	                        <filter string="Company" context="{'group_by':'company_id'}" help="Group by company"/>
+	                        <separator orientation="vertical"/>
+	                        <filter string="Workforce Type" context="{'group_by':'category_id'}" help="Group by workforce type"/>
+	                        <separator orientation="vertical"/>
+	                        <filter string="Manager" context="{'group_by':'manager_id'}" help="Group by manager"/>
+	                	</group>
+                	</search>
+                </search>
+             </field>
+         </record>
+
+        <!--  Form     -->
+        <record id="view_department_form_df" model="ir.ui.view">
+            <field name="name">Edit department</field>
+            <field name="model">hr.department</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="hr.view_department_form" />
+            <field name="arch" type="xml">
+                <form string="department" position="replace">
+                    <form string="Department">
+	                    <group col="6" colspan="4" string ="General informations" >
+	                        <field name="name" string ="Department"/>
+	                        <field name="category_id" /> 
+	                        
+	                        <field name="parent_id" string ="Parent department"/>
+	                        <field name="manager_id" select="1" widget="selection"/>
+	                        <field name="company_id" widget="selection" groups="base.group_multi_company,base.group_extended,base.group_hr_user,base.group_hr_manager"/>
+	                    </group>
+	                    <notebook colspan="4" >
+	                       <page string = "Employees" >
+	                        	<field name="employee_ids" nolabel = '1' mode="tree,form" readonly="1">
+	                        		<tree>
+				                        <field name="code"/> 
+				                        <field name="full_name"/>
+		                   			</tree>
+	                        	</field>
+	                        </page>
+	                        <page string="Locals">
+	                        	<field name="local_ids" nolabel = '1' mode="tree,form"/>
+	                    	</page>
+	                    	<page string="Resources">
+	                        	<field name="resource_ids" nolabel = '1' mode="tree,form" widget="many2many" domain="[('department_id','=',False)]"/>
+	                    	</page>
+	                    	<page string="Asset" invisible="1">
+	                        </page>
+	                    </notebook>
+                	</form>
+                </form>
+            </field>
+        </record>
+        
+        <!--  Actions     -->
+        <record id="normal_action_df_department_list" model="ir.actions.act_window">
+            <field name="res_model">hr.department</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" eval="view_department_tree_inherit"/>
+        </record>
+        
+     
+  </data>
+</openerp> 

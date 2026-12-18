@@ -1,0 +1,934 @@
+﻿# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_stock_sale
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2013-03-25 15:32+0000\n"
+"PO-Revision-Date: 2013-03-25 15:32+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: df_sale_stock
+#: model:ir.module.module,shortdesc:base.module_df_sale_stock
+msgid "Integration module for Stock and Sale"
+msgstr "Módulo de integración entre Inventarios y Ventas"
+
+#. module: df_sale_stock
+#: code:df_stock_sale\df_stock.py:0
+msgid "This location can not be selected with this move type!"
+msgstr "¡Esta ubicación no se puede seleccionar con este tipo de movimiento!"
+
+#. module: df_sale_stock
+#: code:addons/df_sale_stock/df_invoice.py:38
+#, python-format
+msgid "You can't pending a sale order without detail lines."
+msgstr "No puede cambiar a pendiente el pedido sin línea de detalles."
+
+#. module: df_sale_stock
+#: code:addons/df_sale_stock/df_sale_order.py:44
+#, python-format
+msgid "You must define a store for the product "%s"."
+msgstr "Debe definir un almacén para el producto "%s"."
+
+#. module: df_sale_stock
+#: code:addons/df_sale_stock/df_sale_order.py:86
+#, python-format
+msgid "You must define the movement type associated to location of sale."
+msgstr "Debe definir el tipo de movimiento aosciado a la ubicación de la venta."
+
+#. module: df_asset_invoice
+#: model:account.journal,name:df_asset_invoice.account_asset_journal
+#: model:ir.sequence,name:df_asset_invoice.sequence_asset_sale_journal
+msgid "Asset Sale Journal"
+msgstr "Diario de Ventas de Activos Fijos"
+
+#. module: df_asset_invoice
+#: selection:account.journal,type:0
+msgid "Asset Sale"
+msgstr "Ventas de Activos Fijos"
+
+#. module: df_asset_invoice
+#: selection:df.payment.order,provenance:0
+msgid "Asset Sale"
+msgstr "Ventas de Activos Fijos"
+
+#. module: df_asset_invoice
+#: constraint:product.product:0
+msgid "Stockable products must use average cost method!"
+msgstr "¡Los productos de tipo almacenable deben usar el método de costo de precio promedio!"
+
+#. module: df_asset_invoice
+#: view:df.asset.move:0
+msgid "Move the sale asset"
+msgstr "Movimiento de venta de activos fijos"
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/wizard/df_asset_move_invoice_wizard.py:196
+#, python-format
+msgid "You can not create invoice asset in period close."
+msgstr "No puede crear facturas de ventas de activos en un período cerrado."
+
+#. module: df_asset_invoice
+#: field:account.invoice.line,asset_id:0
+#: field:df.asset.move.invoice.line.wizard,account_asset_asset_id:0
+#: help:df.asset.move.invoice.line.wizard,account_asset_asset_id:0
+#: model:ir.model.fields,field_description:df_asset_invoice.field_account_invoice_line_asset_id
+#: model:ir.model.fields,field_description:df_asset_invoice.field_df_asset_move_invoice_line_wizard_account_asset_asset_id
+msgid "Asset"
+msgstr "Activo Fijo"
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/df_invoice.py:127
+#, python-format
+msgid "Invoice  created from invoice %s."
+msgstr "Factura creada rectificando la factura %s."
+
+#. module: df_asset_invoice
+#: model:ir.model,name:df_asset_invoice.model_df_payment_order
+msgid "df.payment.order"
+msgstr "Orden de Pago"
+
+#. module: df_asset_invoice
+#: view:df.asset.move.invoice.wizard:0
+msgid "Si algunos de los activos a vender se vende en un precio diferente al precio actual debe especificarlo en el campo precio de venta de cada activo sino automaticamente lo vendera con el valor actual del activo.."
+msgstr "Si algunos de los activos a vender se vende en un precio diferente al precio actual debe especificarlo en el campo precio de venta de cada activo sino automáticamente lo venderá con el valor actual del activo."
+
+#. module: df_asset_invoice
+#: constraint:account.move:0
+msgid "Can not create the accounting entry!\n"
+" Please check it before approve!"
+msgstr "Can not create the accounting entry!\n"
+" Please check it before approve!"
+
+#. module: df_asset_invoice
+#: model:ir.model,name:df_asset_invoice.model_df_asset_move_invoice_line_wizard
+msgid "Asset sale generate invoice line."
+msgstr "Asset sale generate invoice line."
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/df_invoice.py:261
+#, python-format
+msgid "Emission date invoice must be greater than or equal to the last validated invoice."
+msgstr "La fecha de emisión de la factura debe ser mayor o igual a la última factura validada."
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/wizard/df_asset_move_invoice_wizard.py:123
+#: code:addons/df_asset_invoice/wizard/df_asset_move_invoice_wizard.py:195
+#, python-format
+msgid "Warning !"
+msgstr "¡Aviso!"
+
+#. module: df_asset_invoice
+#: view:account.invoice:0
+msgid "This button only appears when the state of the invoice is 'paid' (showing that it has been fully reconciled) and auto-computed boolean 'reconciled' is False (depicting that it's not the case anymore). In other words, the invoice has been dereconciled and it does not fit anymore the 'paid' state. You should press this button to re-open it and let it continue its normal process after having resolved the eventual exceptions it may have created."
+msgstr "Este botón solo aparece cuando el estado de la factura es 'pagado' (mostrando que ha sido totalmente conciliado) y el campo booleano autocalculado 'pagado/conciliado' es falso (representa que ya no es el caso). En otras palabra, la conciliación de la factura ha sido rota y ya no está en estado 'pagado'. Debería presionar este botón para volver a abrir la factura y le permitirá continuar su proceso normal después de haber resuelto la excepción eventual que lo puede haber producido."
+
+#. module: df_asset_invoice
+#: help:account.asset.category,outcome_indicator_id:0
+#: help:product.product,asset_outcome_indicator_id:0
+msgid "Indicator that was affected for expense in the sale asset"
+msgstr "Indicador que se vió afectado por los gastos en la venta de activos."
+
+#. module: df_asset_invoice
+#: constraint:df.payment.order:0
+msgid "Error: The provider is not correct. Verify that the selected vendor is provider type if the selected provenance is Purchase, otherwise the provider must be of type employee."
+msgstr "Error: El proveedor seleccionado no es correcto. Verifique dependiendo de la naturaleza de la orden si debe seleccionar un cliente, un proveedor o un empleado."
+
+#. module: df_asset_invoice
+#: selection:df.asset.move,invoice_state:0
+msgid "To Be Invoiced"
+msgstr "Para facturar"
+
+#. module: df_asset_invoice
+#: selection:df.asset.move,invoice_state:0
+msgid "Invoiced Cancel"
+msgstr "Facturación cancelada"
+
+#. module: df_asset_invoice
+#: selection:df.asset.move,invoice_state:0
+msgid "Paid"
+msgstr "Pagada"
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/df_invoice.py:119
+#, python-format
+msgid "No Period found on Invoice!"
+msgstr "No se encontró un período en la factura."
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/df_invoice.py:935
+#, python-format
+msgid "Purchase"
+msgstr "Compra"
+
+#. module: df_asset_invoice
+#: view:df.asset.move.invoice.wizard:0
+msgid "Data required for the invoice:"
+msgstr "Datos necesarios para la factura:"
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/df_invoice.py:409
+#, python-format
+msgid "Invoice date must be in selected period"
+msgstr "La fecha de la factura debe estar en el período seleccionado."
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/df_invoice.py:927
+#, python-format
+msgid "Sale"
+msgstr "Venta"
+
+#. module: df_asset_invoice
+#: view:account.invoice:0
+msgid "Untaxed Amount"
+msgstr "Base imponible"
+
+#. module: df_asset_invoice
+#: constraint:account.journal:0
+msgid "Configuration error! The currency chosen should be shared by the default accounts too."
+msgstr "¡Error de configuración! La moneda elegida debería ser también la misma en las cuentas por defecto."
+
+#. module: df_asset_invoice
+#: view:df.asset.move.invoice.wizard:0
+msgid "Los movimientos deben haberse facturado."
+msgstr "Los movimientos deben haberse facturado."
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/df_invoice.py:83
+#, python-format
+msgid "Can not %s invoice which is already reconciled, invoice should be unreconciled first. You can only Refund this invoice"
+msgstr "No se puede %s factura que ya está conciliada, primero debería romper la conciliación de la factura. Sólo puede hacer un abono (factura rectificativa) de esta factura."
+
+#. module: df_asset_invoice
+#: selection:df.asset.move,invoice_state:0
+msgid "Not Applicable"
+msgstr "No aplicable"
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/df_invoice.py:800
+#: model:ir.model,name:df_asset_invoice.model_df_payment_order_document_base_wzd
+#, python-format
+msgid "Create Payment Order"
+msgstr "Create Payment Order"
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/df_invoice.py:373
+#, python-format
+msgid "UserError"
+msgstr "Error de usuario"
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/df_invoice.py:285
+#, python-format
+msgid "Please verify the price of the invoice !\n"
+"The real total does not match the computed total."
+msgstr "¡Compruebe el importe de la factura!\n"
+"El total real no concuerda con el total calculado."
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/df_invoice.py:296
+#, python-format
+msgid "Can not create the invoice !\n"
+"The related payment term is probably misconfigured as it gives a computed amount greater than the total invoiced amount. The latest line of your payment term must be of type 'balance' to avoid rounding issues."
+msgstr "¡No puede crear la factura!"
+
+#. module: df_asset_invoice
+#: constraint:df.asset.move:0
+msgid "The accumulated depreciation amount can not be 0!"
+msgstr "La depreciación acumulada no puede ser 0."
+
+#. module: df_asset_invoice
+#: view:account.invoice:0
+msgid "Re-Open"
+msgstr "Reabrir"
+
+#. module: df_asset_invoice
+#: field:df.asset.move.invoice.line.wizard,df_asset_move_id:0
+#: field:df.asset.move.invoice.wizard,df_asset_move_invoice_line_ids:0
+#: model:ir.model.fields,field_description:df_asset_invoice.field_df_asset_move_invoice_line_wizard_df_asset_move_ids
+#: model:ir.model.fields,field_description:df_asset_invoice.field_df_asset_move_invoice_wizard_df_asset_move_invoice_line_ids
+msgid "Asset move"
+msgstr "Movimiento de activo fijo"
+
+#. module: df_asset_invoice
+#: field:df.asset.move.invoice.wizard,partner_id:0
+#: model:ir.model.fields,field_description:df_asset_invoice.field_df_asset_move_invoice_wizard_partner_id
+msgid "Partner"
+msgstr "Empresa"
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/df_invoice.py:470
+#, python-format
+msgid "Generated from Sale invoice number %s"
+msgstr "Generado de la Factura de Venta número %s"
+
+#. module: df_asset_invoice
+#: model:ir.model,name:df_asset_invoice.model_df_asset_move
+msgid "Asset Move"
+msgstr "Movimiento de Activo fijo"
+
+#. module: df_asset_invoice
+#: help:account.asset.category,account_provisions_id:0
+msgid "If the product has not configured this account this is for the sale of assets will be used. Generally you should put the Lease provisions account for investment, but if the sale is not planned or budgeted to be made ​​by a company must use the account Obligations with the state budget."
+msgstr "If the product has not configured this account this is for the sale of assets will be used. Generally you should put the Lease provisions account for investment, but if the sale is not planned or budgeted to be made ​​by a company must use the account Obligations with the state budget."
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/df_invoice.py:81
+#, python-format
+msgid "Can not %s draft/proforma/cancel invoice."
+msgstr "No se puede %s factura borrador/proforma/cancelada."
+
+#. module: df_asset_invoice
+#: field:df.asset.move,invoice_state:0
+#: model:ir.model.fields,field_description:df_asset_invoice.field_df_asset_move_invoice_state
+msgid "Invoice Control"
+msgstr "Facturación"
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/df_invoice.py:244
+#: code:addons/df_asset_invoice/df_invoice.py:268
+#, python-format
+msgid "No Invoice Lines !"
+msgstr "¡No hay líneas de factura!"
+
+#. module: df_asset_invoice
+#: view:account.invoice:0
+msgid "Asset Invoice"
+msgstr "Factura de activo fijo"
+
+#. module: df_asset_invoice
+#: constraint:account.invoice:0
+msgid "Emission date must be less than Invoice date."
+msgstr "Fecha de emisión debe ser menor que la fecha de factura."
+
+#. module: df_asset_invoice
+#: constraint:account.invoice.line:0
+msgid "The unit price on detail lines must be greater than zero."
+msgstr "El precio unitario en las líneas de detalle no puede ser cero."
+
+#. module: df_asset_invoice
+#: constraint:account.invoice:0
+msgid "Emission date and date invoice must be into contract period."
+msgstr "La fecha de emisión y recepción de la factura deben estar contenidas en el período de vigencia del contrato."
+
+#. module: df_asset_invoice
+#: constraint:df.asset.move:0
+msgid "The valuation amount can not be 0!"
+msgstr "El valor de reevaluación no puede ser 0."
+
+#. module: df_asset_invoice
+#: constraint:account.invoice:0
+msgid "Projection date must be greater than emission date and less than Due date."
+msgstr "Fecha de proyección debe ser mayor que la fecha de emisión y menor que la fecha de vencimiento."
+
+#. module: df_asset_invoice
+#: field:df.asset.move.invoice.line.wizard,value_residual:0
+#: model:ir.model.fields,field_description:df_asset_invoice.field_df_asset_move_invoice_line_wizard_value_residual
+msgid "Gross value "
+msgstr "Valor bruto "
+
+#. module: df_asset_invoice
+#: field:df.asset.move.invoice.line.wizard,sale_value:0
+#: model:ir.model.fields,field_description:df_asset_invoice.field_df_asset_move_invoice_line_wizard_sale_value
+msgid "Sale Price "
+msgstr "Precio de Venta"
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/df_invoice.py:81
+#: code:addons/df_asset_invoice/df_invoice.py:83
+#: code:addons/df_asset_invoice/df_invoice.py:242
+#: code:addons/df_asset_invoice/df_invoice.py:259
+#: code:addons/df_asset_invoice/df_invoice.py:261
+#: code:addons/df_asset_invoice/df_invoice.py:266
+#: code:addons/df_asset_invoice/df_invoice.py:296
+#: code:addons/df_asset_invoice/df_invoice.py:807
+#: code:addons/df_asset_invoice/df_invoice.py:861
+#, python-format
+msgid "Error !"
+msgstr "¡Error!"
+
+#. module: df_asset_invoice
+#: constraint:account.asset.category:0
+msgid "The end date can not be less than the current date!"
+msgstr "La fecha final no puede ser menor que la fecha actual!"
+
+#. module: df_asset_invoice
+#: constraint:df.payment.order:0
+msgid "Error: The reception date can't less than the emission date."
+msgstr "Error: La fecha de recepción no puede ser anterior a la fecha de emisión."
+
+#. module: df_asset_invoice
+#: view:df.asset.move.invoice.wizard:0
+msgid "You must configure the entry and exit indicators for sale in the categories of assets Involved."
+msgstr "Debes configurar los indicadores de ingreso y egreso por venta en las categorías de los activos implicados."
+
+#. module: df_asset_invoice
+#: sql_constraint:account.journal:0
+msgid "The code of the journal must be unique per company !"
+msgstr "¡El código del diario debe ser único por compañía!"
+
+#. module: df_asset_invoice
+#: view:df.asset.move.invoice.wizard:0
+msgid "En este asistente se brinda la posibilidad de generar una factura de venta de activos fijos a un proveedor."
+msgstr "En este asistente se brinda la posibilidad de generar una factura de venta de activos fijos a un proveedor."
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/df_invoice.py:177
+#, python-format
+msgid "Invoice created modifying the invoice %s."
+msgstr "Factura creada modificando la factura %s."
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/df_invoice.py:374
+#, python-format
+msgid "You cannot create an invoice on a centralised journal. Uncheck the centralised counterpart box in the related journal from the configuration menu."
+msgstr "No puede crear una factura en un diario centralizado. Desclicke la casilla \"Homólogo centralizado\" en el diario relacionado, desde el menú de configuración"
+
+#. module: df_asset_invoice
+#: field:df.asset.move.invoice.line.wizard,signature:0
+#: field:df.asset.move.invoice.wizard,signature:0
+#: model:ir.model.fields,field_description:df_asset_invoice.field_df_asset_move_invoice_line_wizard_signature
+#: model:ir.model.fields,field_description:df_asset_invoice.field_df_asset_move_invoice_wizard_signature
+msgid "Row security signature"
+msgstr "Columna de seguridad"
+
+#. module: df_asset_invoice
+#: view:account.invoice:0
+msgid "Receive date"
+msgstr "Fecha de recepción"
+
+#. module: df_asset_invoice
+#: constraint:account.journal:0
+msgid "Can not create the journal                             account because the currency are incompatible"
+msgstr "No se puede crear la cuenta de diario porque las monedas son diferentes."
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/df_invoice.py:409
+#: code:addons/df_asset_invoice/df_invoice.py:413
+#: code:addons/df_asset_invoice/df_invoice.py:417
+#: code:addons/df_asset_invoice/df_invoice.py:425
+#: code:addons/df_asset_invoice/df_invoice.py:429
+#: code:addons/df_asset_invoice/df_invoice.py:442
+#, python-format
+msgid "ERROR"
+msgstr "Error"
+
+#. module: df_asset_invoice
+#: constraint:df.payment.order:0
+msgid "Error: The partner bank account selected don´t below to the partner selected."
+msgstr "Error: La cuenta bancaria del cliente/proveedor seleccionada no está dentro de las cuentas bancarias del cliente/proveedor seleccionado."
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/df_invoice.py:461
+#, python-format
+msgid "Generated from Purchase invoice number %s"
+msgstr "Generado de la Factura de Compra número %s"
+
+#. module: df_asset_invoice
+#: view:account.invoice:0
+msgid "Invoices"
+msgstr "Facturas"
+
+#. module: df_asset_invoice
+#: model:ir.model,name:df_asset_invoice.model_account_invoice_line
+msgid "Invoice Line"
+msgstr "Línea de factura"
+
+#. module: df_asset_invoice
+#: view:account.invoice:0
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: df_asset_invoice
+#: view:df.asset.move:0
+msgid "Move the sale asset."
+msgstr "Move the sale asset."
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/df_invoice.py:807
+#, python-format
+msgid "At least one document is required"
+msgstr "Se requiere al menos un documento."
+
+#. module: df_asset_invoice
+#: constraint:df.asset.move:0
+msgid "The accumulated depreciation amount can not be major than purchase_value of asset!"
+msgstr "La depreciación acumulada no puede ser mayor que el valor del activo fijo."
+
+#. module: df_asset_invoice
+#: help:product.product,account_provisions_id:0
+msgid "This account is used in the sale of assets generally must put the account of Lease provisions for investment, but if the sale is not planned or to be performed by a budgeted company should use account Obligations to the state budget."
+msgstr "This account is used in the sale of assets generally must put the account of Lease provisions for investment, but if the sale is not planned or to be performed by a budgeted company should use account Obligations to the state budget."
+
+#. module: df_asset_invoice
+#: view:account.invoice:0
+msgid "Additional Information"
+msgstr "Información adicional"
+
+#. module: df_asset_invoice
+#: constraint:account.move:0
+msgid "You can not create more than one move per period on centralized journal"
+msgstr "No puede crear más de un movimiento por periodo en un diario centralizado"
+
+#. module: df_asset_invoice
+#: field:account.asset.category,account_expense_sale_id:0
+#: model:ir.model.fields,field_description:df_asset_invoice.field_account_asset_category_account_expense_sale_id
+msgid "Account expense of sale asset"
+msgstr "Cuenta de gastos para la venta de activos fijos"
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/df_invoice.py:285
+#, python-format
+msgid "Bad total !"
+msgstr "¡Total erróneo!"
+
+#. module: df_asset_invoice
+#: view:account.invoice:0
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: df_asset_invoice
+#: model:ir.actions.act_window,name:df_asset_invoice.action_view_df_asset_move_invoice_wizard
+msgid "Asset sale generate invoice"
+msgstr "Generando factura de la venta de activos fijos"
+
+#. module: df_asset_invoice
+#: field:account.asset.category,account_income_sale_id:0
+#: model:ir.model.fields,field_description:df_asset_invoice.field_account_asset_category_account_income_sale_id
+msgid "Account income of sale asset"
+msgstr "Cuenta de ingreso para la venta de activos fijos"
+
+#. module: df_asset_invoice
+#: help:df.asset.move.invoice.wizard,journal_id:0
+msgid "Journal where collected daily accounting entries."
+msgstr "Diario donde recogió los asientos contables diarios."
+
+#. module: df_asset_invoice
+#: view:account.invoice:0
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: df_asset_invoice
+#: model:ir.actions.act_window,name:df_asset_invoice.df_action_invoice_asset1
+#: model:ir.ui.menu,name:df_asset_invoice.menu_management_invoice_asset_refunds_client
+msgid "Customer Refunds"
+msgstr "Facturas rectificativas de cliente"
+
+#. module: df_asset_invoice
+#: field:df.asset.move.invoice.line.wizard,asset_invoice_wizard_id:0
+#: model:ir.model.fields,field_description:df_asset_invoice.field_df_asset_move_invoice_line_wizard_asset_invoice_wizard_id
+msgid "Invoice Wizard"
+msgstr "Invoice Wizard"
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/df_invoice.py:862
+#, python-format
+msgid "The product %s does not have a financial indicator related. Please go to Product Menu and select one."
+msgstr "El producto %s no tiene indicador financiero asociado. Por favor selecciónele uno en el menu Productos."
+
+#. module: df_asset_invoice
+#: field:df.asset.move.invoice.line.wizard,read_time_stamp:0
+#: field:df.asset.move.invoice.wizard,read_time_stamp:0
+#: model:ir.model.fields,field_description:df_asset_invoice.field_df_asset_move_invoice_line_wizard_read_time_stamp
+#: model:ir.model.fields,field_description:df_asset_invoice.field_df_asset_move_invoice_wizard_read_time_stamp
+msgid "unknown"
+msgstr "Desconocido"
+
+#. module: df_asset_invoice
+#: view:account.invoice:0
+msgid "Total Amount"
+msgstr "Importe total"
+
+#. module: df_asset_invoice
+#: field:df.asset.move.invoice.wizard,date_invoice:0
+#: model:ir.model.fields,field_description:df_asset_invoice.field_df_asset_move_invoice_wizard_date_invoice
+msgid "Date Reception Invoice"
+msgstr "Fecha de recepción de la factura"
+
+#. module: df_asset_invoice
+#: constraint:account.asset.category:0
+msgid "The rate of depreciation can not be 0!"
+msgstr "La tasa de depreciación no puede ser 0.!"
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/df_invoice.py:0
+#: code:addons/df_asset_invoice/df_invoice.py:0
+msgid "Please define sequence on the journal related to this invoice."
+msgstr "Por favor defina la secuencia de diario relacionado con esta factura."
+
+
+#. module: df_asset_invoice
+#: model:account.journal,name:df_asset_invoice.account_asset_refund_journal
+#: model:ir.sequence,name:df_asset_invoice.sequence_asset_sale_refund_journal
+msgid "Asset Sale Refund Journal"
+msgstr "Diario de Develociones de Venta de Activos Fijos"
+
+#. module: df_asset_invoice
+#: selection:account.journal,type:0
+msgid "Asset Sale Refund"
+msgstr "Abono de Ventas de Activos Fijos"
+
+#. module: df_asset_invoice
+#: view:account.invoice:0
+msgid "Payment Date"
+msgstr "Fecha de pago"
+
+#. module: df_asset_invoice
+#: view:account.invoice:0
+msgid "Journal Items"
+msgstr "Elementos del diario"
+
+#. module: df_asset_invoice
+#: model:ir.ui.menu,name:df_asset_invoice.menu_management_invoice_asset
+msgid "Invoicing"
+msgstr "Facturación"
+
+#. module: df_asset_invoice
+#: constraint:account.journal:0
+msgid "Can not create the journal because credit or debit account are         exists for Bank and Cheques type."
+msgstr "Can not create the journal because credit or debit account are         exists for Bank and Cheques type."
+
+#. module: df_asset_invoice
+#: view:df.asset.move.invoice.wizard:0
+msgid "Los movimientos de ventas de activos deben estar confirmados."
+msgstr "Los movimientos de ventas de activos deben estar confirmados."
+
+#. module: df_asset_invoice
+#: constraint:df.payment.order:0
+msgid "Error: Have to exist at least one valid detail line in the payment order."
+msgstr "Error: Tiene que existir al menos una línea de detalle válida en la orden."
+
+#. module: df_asset_invoice
+#: help:account.asset.category,income_indicator_id:0
+#: help:product.product,asset_income_indicator_id:0
+msgid "Indicator that was affected for income in the sale asset"
+msgstr "Indicador que se vió afectado por el ingreso en la venta de activos."
+
+#. module: df_asset_invoice
+#: constraint:account.asset.category:0
+msgid "The category have assets registered!"
+msgstr "La categoría tiene activos registrados!"
+
+#. module: df_asset_invoice
+#: model:ir.actions.act_window,help:df_asset_invoice.df_action_invoice_asset
+msgid "With Customer Invoices you can create and manage\n"
+"				sales invoices issued to your customers. OpenERP can also generate\n"
+"				draft invoices automatically from sales asset or deliveries.\n"
+"			"
+msgstr "With Customer Invoices you can create and manage\n"
+"				sales invoices issued to your customers. OpenERP can also generate\n"
+"				draft invoices automatically from sales asset or deliveries.\n"
+"			"
+
+#. module: df_asset_invoice
+#: model:ir.model,name:df_asset_invoice.model_df_payment_order_payable_document_line
+msgid "df.payment.order.payable.document.line"
+msgstr "df.payment.order.payable.document.line"
+
+#. module: df_asset_invoice
+#: constraint:account.asset.category:0
+msgid "The rate of depreciation can not major than 100!"
+msgstr "La tasa de depreciación no puede ser mayor que 100."
+
+#. module: df_asset_invoice
+#: field:account.asset.category,account_provisions_id:0
+#: model:ir.model.fields,field_description:df_asset_invoice.field_account_asset_category_account_provisions_id
+#: model:ir.model.fields,field_description:df_asset_invoice.field_product_product_account_provisions_id
+#: field:product.product,account_provisions_id:0
+msgid "Account provisions for investments"
+msgstr "Cuenta de provisiones para inversiones"
+
+#. module: df_asset_invoice
+#: view:account.invoice:0
+msgid "Refund"
+msgstr "Factura rectificativa"
+
+#. module: df_asset_invoice
+#: sql_constraint:account.invoice:0
+msgid "Invoice Number must be unique per Company!"
+msgstr "¡El número de factura debe ser único por compañía!"
+
+#. module: df_asset_invoice
+#: view:account.invoice:0
+msgid "Residual Amount"
+msgstr "Importe residual"
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/df_invoice.py:118
+#, python-format
+msgid "Data Insufficient !"
+msgstr "¡Datos insuficientes!"
+
+#. module: df_asset_invoice
+#: view:account.invoice:0
+#: model:ir.model,name:df_asset_invoice.model_account_invoice
+msgid "Invoice"
+msgstr "Factura"
+
+#. module: df_asset_invoice
+#: view:account.invoice:0
+#: view:df.asset.move.invoice.wizard:0
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: df_asset_invoice
+#: view:df.asset.move.invoice.wizard:0
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/df_invoice.py:931
+#: view:df.asset.move.invoice.wizard:0
+#, python-format
+msgid "Sale Asset"
+msgstr "Sale Asset"
+
+#. module: df_asset_invoice
+#: view:account.asset.category:0
+msgid "Outcome indicator for sale asset"
+msgstr "Indicador de egreso en venta de activos"
+
+#. module: df_asset_invoice
+#: view:df.asset.move.invoice.wizard:0
+msgid "Solo debe seleccionar para generar factura los movimientos de venta de activos."
+msgstr "Solo debe seleccionar para generar factura los movimientos de venta de activos."
+
+#. module: df_asset_invoice
+#: view:account.invoice:0
+msgid "Other Info"
+msgstr "Otra información"
+
+
+#. module: df_asset_invoice
+#: constraint:account.journal:0
+msgid "You must select one or more Analysis Line for this Journal"
+msgstr "Debe seleccionar una o más líneas de análisis para este diario."
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/df_invoice.py:244
+#: code:addons/df_asset_invoice/df_invoice.py:268
+#, python-format
+msgid "Please create some invoice lines."
+msgstr "Cree algunas líneas de factura"
+
+#. module: df_asset_invoice
+#: constraint:account.invoice:0
+msgid "Invoice date does not belong to selected period!"
+msgstr "La fecha de la factura no pertenece al período seleccionado!"
+
+#. module: df_asset_invoice
+#: constraint:df.payment.order:0
+msgid "Error: The reference payment order has to be in different currency that the current payment order"
+msgstr "Error: La orden de referencia tiene que estar en una moneda distinta a la de la orden."
+
+#. module: df_asset_invoice
+#: model:ir.model,name:df_asset_invoice.model_product_product
+msgid "Product"
+msgstr "Producto"
+
+#. module: df_asset_invoice
+#: view:account.asset.category:0
+msgid "Income indicator for sale asset"
+msgstr "Indicador de ingresos de la venta de activos."
+
+#. module: df_asset_invoice
+#: field:account.asset.category,outcome_indicator_id:0
+#: model:ir.model.fields,field_description:df_asset_invoice.field_account_asset_category_outcome_indicator_id
+#: model:ir.model.fields,field_description:df_asset_invoice.field_product_product_asset_outcome_indicator_id
+#: field:product.product,asset_outcome_indicator_id:0
+msgid "Outcome indicator"
+msgstr "Indicador de egreso"
+
+#. module: df_asset_invoice
+#: field:account.asset.category,income_indicator_id:0
+#: model:ir.model.fields,field_description:df_asset_invoice.field_account_asset_category_income_indicator_id
+#: model:ir.model.fields,field_description:df_asset_invoice.field_product_product_asset_income_indicator_id
+#: field:product.product,asset_income_indicator_id:0
+msgid "Income indicator"
+msgstr "Indicador de ingreso"
+
+#. module: df_asset_invoice
+#: field:df.asset.move.invoice.wizard,journal_id:0
+#: model:ir.model,name:df_asset_invoice.model_account_journal
+#: model:ir.model.fields,field_description:df_asset_invoice.field_df_asset_move_invoice_wizard_journal_id
+msgid "Journal"
+msgstr "Diario"
+
+#. module: df_asset_invoice
+#: constraint:account.invoice:0
+#: code:addons/df_asset_invoice/df_invoice.py:413
+#: code:addons/df_asset_invoice/df_invoice.py:417
+#: code:addons/df_asset_invoice/df_invoice.py:425
+#: code:addons/df_asset_invoice/df_invoice.py:429
+#: code:addons/df_asset_invoice/df_invoice.py:442
+#, python-format
+msgid "Due date must be greater than emission date."
+msgstr "Fecha de vencimiento debe ser mayor que la fecha de emisión."
+
+#. module: df_asset_invoice
+#: constraint:account.asset.category:0
+msgid "The code already exists!"
+msgstr "Error! El código ya existe."
+
+#. module: df_asset_invoice
+#: view:account.invoice:0
+msgid "Invoice lines"
+msgstr "Líneas de factura"
+
+#. module: df_asset_invoice
+#: model:ir.actions.act_window,name:df_asset_invoice.df_action_invoice_asset
+#: model:ir.ui.menu,name:df_asset_invoice.menu_management_invoice_asset_client
+msgid "Customer Invoices"
+msgstr "Facturas de cliente"
+
+#. module: df_asset_invoice
+#: field:df.asset.move.invoice.wizard,case:0
+#: model:ir.model.fields,field_description:df_asset_invoice.field_df_asset_move_invoice_wizard_case
+msgid "Case"
+msgstr "Caja"
+
+#. module: df_asset_invoice
+#: constraint:product.product:0
+msgid "Services and consumibles must not use average cost method!"
+msgstr "¡Los productos de tipo servicio o consumible no pueden usar el método de costo de precio promedio!"
+
+#. module: df_asset_invoice
+#: model:ir.model,name:df_asset_invoice.model_account_invoice_refund
+msgid "Invoice Refund"
+msgstr "Abono factura"
+
+#. module: df_asset_invoice
+#: view:account.invoice:0
+msgid "Payments"
+msgstr "Pagos"
+
+#. module: df_asset_invoice
+#: model:ir.model,name:df_asset_invoice.model_account_asset_category
+msgid "Asset category"
+msgstr "Categoría de activo"
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/df_invoice.py:259
+#, python-format
+msgid "Date invoice must be greater than or equal to the last validated invoice."
+msgstr "Fecha de recepción de la factura debe ser mayor o igual a la de la última factura validada."
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/wizard/df_asset_move_invoice_wizard.py:124
+#, python-format
+msgid "El cliente debe tener configurada la cuenta por cobrar diversa."
+msgstr "El cliente debe tener configurada la cuenta por cobrar diversa."
+
+#. module: df_asset_invoice
+#: view:account.invoice:0
+msgid "Approve"
+msgstr "Aprobar"
+
+#. module: df_asset_invoice
+#: view:account.invoice:0
+msgid "Payment Terms Dates"
+msgstr "Fechas para Términos de Pago"
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/df_invoice.py:464
+#, python-format
+msgid "Generated from Sale Asset invoice number %s"
+msgstr "Generated from Sale Asset invoice number %s"
+
+#. module: df_asset_invoice
+#: model:ir.model,name:df_asset_invoice.model_df_purchase_payment_order
+msgid "df.purchase.payment.order"
+msgstr "df.purchase.payment.order"
+
+#. module: df_asset_invoice
+#: model:ir.model,name:df_asset_invoice.model_df_asset_move_invoice_wizard
+msgid "Asset sale generate invoice."
+msgstr "Generación de factura de venta de activos."
+
+#. module: df_asset_invoice
+#: model:ir.model,name:df_asset_invoice.model_account_move
+msgid "Account Entry"
+msgstr "Asiento contable"
+
+#. module: df_asset_invoice
+#: view:df.asset.move.invoice.wizard:0
+msgid "You must configure the accounts Provision for investments, revenues from sales and sales expenses in the categories of assets involved."
+msgstr "Debes configurar las cuentas Provisión para inversiones, Ingresos por ventas y Gastos por ventas en las categorías de los activos implicados."
+
+#. module: df_asset_invoice
+#: model:ir.actions.act_window,help:df_asset_invoice.df_action_invoice_asset1
+msgid "With Customer Refunds you can manage the credit notes for your customers. A refund is a document that credits an invoice completely or partially. You can easily generate refunds and reconcile them directly from the invoice form."
+msgstr "Con las facturas rectificativas (abonos) a clientes puede gestionar las devoluciones de sus clientes. Una factura rectificativa es un documento que abona una factura completa o parcialmente. Puede generar fácilmente facturas rectificativas y conciliarlas directamente desde el formulario de factura."
+
+#. module: df_asset_invoice
+#: field:df.asset.move.invoice.wizard,payment_term:0
+#: model:ir.model.fields,field_description:df_asset_invoice.field_df_asset_move_invoice_wizard_payment_term
+msgid "Payment Term"
+msgstr "Plazo de pago"
+
+#. module: df_asset_invoice
+#: sql_constraint:account.journal:0
+msgid "The name of the journal must be unique per company !"
+msgstr "¡El nombre del diario debe ser único por compañía!"
+
+#. module: df_asset_invoice
+#: view:df.asset.move.invoice.wizard:0
+msgid "Accept"
+msgstr "Aceptar"
+
+#. module: df_asset_invoice
+#: sql_constraint:account.asset.category:0
+msgid "The name already exists!"
+msgstr "El nombre de la categoría ya existe."
+
+#. module: df_asset_invoice
+#: constraint:product.product:0
+msgid "Error: Invalid ean code"
+msgstr "Error: Código EAN no válido"
+
+#. module: df_asset_invoice
+#: view:df.asset.move.invoice.wizard:0
+msgid "Link Assets to a Module"
+msgstr "Vincular Activos fijos a un Módulo"
+
+#. module: df_asset_invoice
+#: selection:df.asset.move,invoice_state:0
+msgid "Invoiced"
+msgstr "Facturado"
+
+#. module: df_asset_invoice
+#: model:ir.ui.menu,name:df_asset_invoice.menu_df_report_asset_invoice
+msgid "Report Customer Invoices"
+msgstr "Reporte de Facturas del cliente"
+
+#. module: df_asset_invoice
+#: field:df.asset.move.invoice.wizard,partner_address_id:0
+msgid "Invoice Address"
+msgstr "Dirección de factura"
+
+#. module: df_asset_invoice
+#: code: df_asset_invoice/df_invoice.py:0
+msgid "Generated by the costs of the bill of sale of assets."
+msgstr "Generado por los gastos de la factura de venta de activos fijos."
+
+#. module: df_asset_invoice
+#: view:df.asset.move.invoice.wizard:0
+msgid "If some of the assets sold at a different price than the current price, you must specify in the sales price of each active field, but will be sold automatically by the current value of the asset."
+msgstr "Si algunos de los activos se vende en un precio diferente al precio actual, debe especificarlo en el campo Precio de venta de cada activo, sino automáticamente se venderá por el valor actual del activo."
+
+#. module: df_asset_invoice
+#: view:account.partner.invoice:0
+msgid "Report unpaid invoices"
+msgstr "Reporte de facturas sin pagar"
+
+#. module: df_asset_invoice
+#: code:addons/df_asset_invoice/wizard/df_asset_move_invoice_wizard.py:0
+msgid "The client must have configured accounts receivable diverse."
+msgstr "El cliente debe tener configurada la cuenta por cobrar diversa."

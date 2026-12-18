@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+  <data>
+    <!-- Model Class -->
+    <record model="ir.actions.act_window" id="df_action_response_tree">
+      <field name="res_model">df.issue.response</field>
+      <field name="domain">[]</field>
+    </record>
+
+    <!-- Listado de Respuestas -->
+    <record model="ir.ui.view" id="df_response_tree_view">
+      <field name="name">df.issue.response</field>
+      <field name="model">df.issue.response</field>
+      <field name="type">tree</field>
+      <field name="priority" eval="5" />
+      <field name="arch" type="xml">
+        <tree string="Responses">
+          <field colspan="6" name="name" nolabel="1" />
+          <field colspan="6" name="date" nolabel="1" />
+          <button name="convert_to_article" string="Convert to Article" type="object" icon="gtk-convert"
+                                help="Become the Response into Article of the KB" />
+        </tree>
+      </field>
+    </record>
+    
+    <!-- Formulario de Respuesta a una Incidencia -->
+    <record model="ir.ui.view" id="df_response_form_view">
+      <field name="name">df.issue.response</field>
+      <field name="model">df.issue.response</field>
+      <field name="type">form</field>
+      <field name="priority" eval="5" />
+      <field name="arch" type="xml">
+       <form string="Response" options='{"action_buttons":true}'> 
+          <group colspan="8" col="8">
+            <field colspan="8" name="name" />
+            <field colspan="8" name="date" />
+            
+            <separator colspan="8" string="Issues" />
+            <field colspan="8" name="issue_ids" />
+          </group>
+        </form>
+      </field>
+    </record>
+
+    <!-- Filtros de Respuestas -->    
+    <record model="ir.ui.view" id="df_response_search_view">
+      <field name="name">df.issue.response</field>
+      <field name="model">df.issue.response</field>
+      <field name="type">search</field>
+      <field name="arch" type="xml">
+        <search string="Search in Responses">
+          <filter icon="terp-go-today" string="Today" domain="[('date','&gt;=',current_date), ('date','&lt;=',current_date)]"
+            help="Todays's Responses" />
+          <filter icon="terp-go-week" string="7 Days" help="Responses created during the last 7 days"
+            domain="[('date','&lt;',current_date), ('date','&gt;=',(datetime.date.today()-datetime.timedelta(days=7)).strftime('%%Y-%%m-%%d'))]" />
+            
+          <separator orientation="vertical" />
+          
+          <field name="name" string="Description" />
+          <field name="date" />
+          <field name="issue_ids" widget="selection" />
+          
+          
+          <newline />
+          
+          <group expand="0" string="Group By...">
+            <filter string="Date" icon="terp-go-month" domain="[]" help="Group by Date" context="{'group_by':'date'}" />
+          </group>          
+        </search>
+      </field>
+    </record>    
+  </data>
+</openerp>

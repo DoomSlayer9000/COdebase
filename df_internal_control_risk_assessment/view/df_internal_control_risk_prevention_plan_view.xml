@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <!-- Prevention Plan Form -->        
+         <record model="ir.ui.view" id="df_internal_control_prevention_plan_form_view">
+                <field name="name">df.internal.control.prevention.plan.form</field>
+                <field name="model">df.internal.control.prevention.plan</field>                
+                <field name="type">form</field>                
+                <field name="priority" eval="10"/>
+                <field name="arch" type="xml">    
+                    <form string="Prevention plan" options='{"duplicate": false}'>
+                        <group colspan="4">                            
+                            <field name="name" colspan="4" select="1"/>
+                            <newline/>                               
+                            <field name="risk_id" colspan="4" 
+                                   required="not context.get('form',False)" 
+                                   invisible="context.get('form',False)"/>
+                            <newline/>
+                            <field name="date_creation"/>                         
+                            <field name="date"/>                                                                                                                                                                    
+                        </group>
+                        <notebook colspan="4">
+                            <page string="Prevention measurements">
+                                <field name="measurement_plan_ids" nolabel="1" 
+                                       colspan="4" context="{'form': 'risk_prevention_plan', 'date': date}">
+                                       <tree>
+                                            <field name="name"/>                       
+                                            <field name="date_creation"/>
+                        					<field name="date"/>
+                        					<field name="responsible_id"/>
+                        					<field name="executor_id"/>
+                        					<field name="state_measurement_id"/>
+                                       </tree>
+                                </field>
+                            </page>
+                            <page string="Description">
+                                <field name="description" widget="text_wiki" 
+                                       nolabel="1" colspan="4"/>
+                            </page>
+                        </notebook>
+                    </form>                                                           
+                </field>                        
+         </record>                     
+        
+        <!-- Prevention Plan View -->
+            <record model="ir.ui.view" id="df_internal_control_prevention_plan_tree_view">
+                <field name="name">df.internal.control.prevention.plan.tree</field>
+                <field name="model">df.internal.control.prevention.plan</field>
+                <field name="type">tree</field>
+                <field name="priority" eval="10"/>
+                <field name="arch" type="xml">                   
+                    <tree string="Prevention plans">
+                        <field name="name"/>
+                        <field name="risk_id"/>
+                        <field name="date"/> 
+                    </tree>                    
+                </field>
+            </record>       
+            
+         <!-- Prevention Plan Search -->
+            <record model="ir.ui.view" id="df_internal_control_prevention_plan_search_view">
+                <field name="name">df.internal.control.prevention.plan.search</field>
+                <field name="model">df.internal.control.prevention.plan</field>
+                <field name="type">search</field>
+                <field name="arch" type="xml">
+                    <search>
+                    	<group>
+                        	<field name="name"/>
+                        	<separator orientation="vertical"/>
+                        	<field name="risk_id"/>
+                        	<separator orientation="vertical"/>
+                        	<field name="date"/>
+                        </group>
+                        <newline/> 
+                        <group string="Group by ...">
+	                        <group>
+	                            <filter string="Risk" icon="STOCK_DIALOG_WARNING" domain="[]" context="{'group_by':'risk_id'}" help="Group to the prevention plans according risk"/>
+	                            <separator orientation="vertical"/>	                            
+	                        </group>
+                        </group>                        
+                    </search>
+                </field>
+            </record>   
+            
+        <!-- Actions -->                    
+            <record model="ir.actions.act_window" id="df_action_internal_control_prevention_plan_form">
+                <field name="res_model">df.internal.control.prevention.plan</field>        
+                <field name="view_type">form</field>               
+                <field name="view_mode">tree,form</field>                
+                <field name="search_view_id" ref="df_internal_control_prevention_plan_search_view"/>
+                <field name="limit">20</field>                              
+            </record>
+        <!-- Menus -->
+
+        <menuitem id="df_internal_control_risk_prevention_plan_item_menu" 
+                  name="Prevention Plan" 
+                  parent="df_internal_control_base.df_internal_control_risk_assessment_prevention_plan_group_menu" 
+                  action="df_action_internal_control_prevention_plan_form"/>
+    
+    </data>
+</openerp>
+ 

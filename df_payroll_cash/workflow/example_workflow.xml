@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    	<!-- Workflow Definition   -->
+		<record id="wkf" model="workflow">
+            <field name="name">example.workflow.basic</field>
+			<field name="osv">my.module.book</field>
+			<field name="on_create">True</field>
+		</record>
+		
+		<!-- Workflow Activities   -->
+        <record id="act_stock" model="workflow.activity">
+            <field name="wkf_id" ref="wkf"/>
+            <field name="flow_start">True</field>
+            <field name="name">stock</field>
+            <field name="action">write({'state':'stock'})</field>
+            <field name="kind">function</field>
+        </record>       
+
+        <record id="act_borrowed" model="workflow.activity">
+            <field name="wkf_id" ref="wkf"/>
+            <field name="name">borrowed</field>
+            <field name="action">write({'state':'borrowed'})</field>
+            <field name="kind">function</field>
+        </record> 
+        
+        <record id="act_unsubscribe" model="workflow.activity">
+            <field name="wkf_id" ref="wkf"/>
+            <field name="name">unsubscribe</field>
+            <field name="flow_stop">True</field>
+            <field name="action">write({'state':'unsubscribe'})</field>
+            <field name="kind">function</field>
+        </record> 
+        
+        <!---Workflow Transitions-->
+        <record id="t4" model="workflow.transition">
+            <field name="act_from" ref="act_stock"/>
+            <field name="act_to" ref="act_borrowed"/>
+            <field name="signal">button_borrowed</field>
+        </record>
+        
+        <record id="t9" model="workflow.transition">
+            <field name="act_from" ref="act_stock"/>
+            <field name="act_to" ref="act_unsubscribe"/>
+            <field name="signal">button_unsubscribe</field>
+        </record>
+        <record id="t12" model="workflow.transition">
+            <field name="act_from" ref="act_borrowed"/>
+            <field name="act_to" ref="act_unsubscribe"/>
+            <field name="signal">button_unsubscribe</field>
+        </record>  
+        <record id="t13" model="workflow.transition">
+            <field name="act_from" ref="act_borrowed"/>
+            <field name="act_to" ref="act_stock"/>
+            <field name="signal">button_stock</field>
+        </record> 
+        
+        <record id="t14" model="workflow.transition">
+            <field name="act_from" ref="act_unsubscribe"/>
+            <field name="act_to" ref="act_stock"/>
+            <field name="signal">button_stock</field>
+        </record>          
+    </data>
+</openerp>

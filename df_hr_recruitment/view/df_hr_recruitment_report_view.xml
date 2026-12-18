@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+	<!-- MODIFICACION DE LA VISTA TREE REPORT RECRUITMENT ANALISIS --> 
+    	<record model="ir.ui.view" id="df_hr_recruitment_report_view">
+		    <field name="name">hr.recruitment.report.tree.inherit</field>
+		    <field name="model">hr.recruitment.report</field>
+		    <field name="type">tree</field>
+		    <field name="inherit_id" ref="hr_recruitment.view_hr_recruitment_report_tree"/>		    
+		    <field name="arch" type="xml">
+		    <data>	
+			  <field name="type_id" invisible="1" position="replace">
+			  	<field name="title_id" invisible="1"/>
+			  </field>
+			   <field name="stage_id" invisible="1" position="after">
+			  	<field name="recl_source_id" invisible="1"/>
+			  	
+			  </field>
+			  <field name="delay_open" avg='Avg Delay to Open' position="replace"/>
+              <field name="delay_close" avg='Avg Delay to Close' position="replace"/>
+		    </data>
+		    </field>
+    	</record> 
+  	<!-- MODIFICACION DE LA VISTA SEARCH REPORT RECRUITMENT ANALISIS --> 
+    	<record model="ir.ui.view" id="df_hr_recruitment_report_search_view">
+		    <field name="name">hr.recruitment.report.search.inherit</field>
+		    <field name="model">hr.recruitment.report</field>
+		    <field name="type">search</field>
+		    <field name="inherit_id" ref="hr_recruitment.view_hr_recruitment_report_search"/>		    
+		    <field name="arch" type="xml">
+		    <data>	
+		    	<filter icon="terp-go-year" string="Year" name="year"
+                 domain="[('date','&lt;=', time.strftime('%%Y-%%m-%%d')),('date','&gt;=',time.strftime('%%Y-01-01'))]"
+                 help="Recruitment performed in current year" position="replace">
+                <filter icon="terp-go-year" string="Year" name="year"
+                        domain="[('date','&lt;=', time.strftime('%%Y-%%m-%%d')),('date','&gt;=',time.strftime('%%Y-01-01'))]"
+                        help="Recruitment performed in current year"/>        
+                </filter>
+                    
+                <filter icon="terp-go-month" string="Month"
+                 name="month" domain="[('date','&lt;=',(datetime.date.today()+relativedelta(day=31)).strftime('%%Y-%%m-%%d')),('date','&gt;=',(datetime.date.today()-relativedelta(day=1)).strftime('%%Y-%%m-%%d'))]"
+                 help="Recruitment performed in current month" position="replace">
+                    <filter icon="terp-go-month" string="Month"
+                    	name="month" domain="[('date','&lt;=',(datetime.date.today()+relativedelta(day=31)).strftime('%%Y-%%m-%%d')),('date','&gt;=',(datetime.date.today()-relativedelta(day=1)).strftime('%%Y-%%m-%%d'))]"
+                    	help="Recruitment performed in current month"/>
+                </filter>
+               <filter icon="terp-go-month"
+               		string="    Month-1    "
+                    domain="[('date','&lt;=', (datetime.date.today() - relativedelta(day=31, months=1)).strftime('%%Y-%%m-%%d')),('date','&gt;=',(datetime.date.today() - relativedelta(day=1,months=1)).strftime('%%Y-%%m-%%d'))]"
+                    help="Recruitment during last month" position="replace">
+                    <filter icon="terp-go-month"
+               			string="    Month-1    "
+                    	domain="[('date','&lt;=', (datetime.date.today() - relativedelta(day=31, months=1)).strftime('%%Y-%%m-%%d')),('date','&gt;=',(datetime.date.today() - relativedelta(day=1,months=1)).strftime('%%Y-%%m-%%d'))]"
+                    	help="Recruitment during last month"/>
+               </filter>
+                 <filter string="New"  icon="terp-document-new" domain="[('state','=','draft')]" help = "Draft recruitment" position="replace">
+                 	<filter string="New"  icon="terp-document-new" domain="[('state','=','draft')]" help = "Draft recruitment."/>
+                 </filter>       
+                        
+		    	<filter string="In progress" icon="terp-camera_test"  domain="[('state', '=' ,'open')]"  help = "In progress recruitment" position="replace">
+                       <filter string="In progress" icon="gtk-go-forward" domain="[('state', '=' ,'open')]" help = "In progress recruitment."/>
+                       <filter string="Hired" icon="terp-camera_test"  domain="[('state','=','done')]" help = "Hired employees."/>
+                </filter>
+                <filter string="Pending" icon="terp-gtk-media-pause"  domain="[('state','=','pending')]" help = "Pending recruitment" position="replace">
+                	<filter string="Pending" icon="terp-gtk-media-pause"  domain="[('state','=','pending')]" help = "Pending recruitment."/>
+                </filter>
+                <filter string="Hired" icon="terp-camera_test"  domain="[('state','=','done')]" help = "Hired employees" position="replace">
+                	<filter icon="gtk-cancel" string="Refused"  domain="[('state','=','cancel')]" help = "Refused applicants."/>
+                </filter>  
+                
+				<field name="job_id" position="replace"/>
+				<field name="department_id" widget="selection" position="replace"/>
+				<field name="user_id" string="Responsible" position="replace">
+					<!--<filter icon="terp-personal" string="My Recruitment" help="My Recruitment" domain="[('user_id','=',uid)]" position="replace"/>
+				--></field>
+				<group expand="0" string="Extended Filters..." groups="base.group_extended" position="replace">
+					<group expand="0" string="Extended Filters..." groups="base.group_extended">
+						<field name="job_id"/>
+						<field name="department_id" widget="selection"/>
+						<field name="user_id" string="Responsible">
+							<filter icon="terp-personal" string="My Recruitment" help="My Recruitment" domain="[('user_id','=',uid)]"/>
+						</field>
+						<field name="priority"/>
+						<field name="stage_id" widget="selection"/>
+						<field name="company_id" widget="selection" groups="base.group_multi_company"/>
+						<field name="date" string="Creation Date"/>
+						<field name="date_closed"/>
+					</group>
+                </group>
+		    	<filter string="Responsible" name='User' icon="terp-personal" domain="[]" context="{'group_by':'user_id'}" position="replace"/>
+		    	<filter string="Stage" icon="terp-stage" domain="[]" context="{'group_by':'stage_id'}" position="replace"/>
+		    
+				<filter string="Degree" name="degree" icon="terp-gtk-select-all" domain="[]" context="{'group_by':'type_id'}" position="replace">
+                        <filter string="Title" name="title" icon="terp-gtk-select-all" domain="[]" context="{'group_by':'title_id'}" 
+                        	help = "Group By Title."/>                        
+                </filter>
+                
+				<filter string="Title" name="title" icon="terp-gtk-select-all" domain="[]" context="{'group_by':'title_id'}" position="after">
+                        <filter string="Source" name="source" icon="terp-face-plain" domain="[]" context="{'group_by':'recl_source_id'}" 
+                        help = "Group By Recruitment Source."/>                        
+                </filter>
+				<field name="stage_id" widget="selection" position="replace"/>
+		    </data>
+		    </field>
+    	</record> 
+
+</data>
+</openerp>

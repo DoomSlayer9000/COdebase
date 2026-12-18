@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+   <!-- Cost Analysis Report -->
+        <report auto="False"     
+        		id="df_account_cost_analysis_report" 
+        		model="account.account" 
+        		name="df_account.cost.analysis"
+                rml="df_account/report/df_account_report_cost_analysis.rml" 
+                string="Cost Analysis Report"
+                usage="default"
+                menu="False"/>
+                
+                
+                
+	<!-- General Ledger Report -->
+        <report auto="False"     
+        		id="df_account_general_ledger_report" 
+        		model="account.account" 
+        		name="df_acount.general.ledger"
+                rml="df_account/report/df_account_general_ledger_report.rml" 
+                string="General Ledger Report"
+                usage="default"/>
+                
+        <report auto="False" 
+        		id="account_general_ledger" 
+        		menu="False" 
+        		model="account.account" 
+        		name="account.general.ledger" 
+        		rml="account/report/account_general_ledger.rml" 
+        		string="General Ledger1"/>
+       
+
+    </data>
+</openerp>

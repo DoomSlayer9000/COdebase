@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<record id="df_budget_plan_real_projected_wizard_form_view" model="ir.ui.view">
+			<field name="name">df.budget.plan.real.projected.wizard.form.view</field>
+			<field name="model">df.budget.plan.real.projected.wizard</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Budget Projection">
+				 	 <group col="1" colspan="6">
+						<separator string="Enter the data required to filter the information" colspan="6"/>
+					 </group>
+					 <group col="2" colspan="2">
+						<field name="currency"/>
+					 </group>
+					 <group col="2" colspan="2">
+					 </group>
+					 <group col="6" colspan="6">
+					 	<separator colspan="6"/>
+						<button special="cancel" string="Close" icon="gtk-cancel" colspan="1"/>
+						<button type="object" name="print_report_plan_real_projected" string="Print" icon="gtk-print" colspan="1"/>
+						<group colspan="4"/>
+					 </group>
+				</form>
+			</field>
+		</record>
+		
+		<record id="df_action_plan_real_projected_wizard_form" model="ir.actions.act_window">
+			<field name="name">Budget Projection</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.budget.plan.real.projected.wizard</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="target">new</field>
+		</record>
+	</data>
+</openerp>

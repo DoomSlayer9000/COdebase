@@ -1,0 +1,178 @@
+<?xml version="1.0" ?>
+<openerp>
+	<data>		
+		<report id="df_payroll_report_preview" auto="False"
+			model="hr.payslip.line" name="hr.payroll.report.preview" string="Payroll Report Preview"
+			header="True" rml="df_payroll/report/df_payroll_report_preview.rml" />
+
+		<!-- Reports Definitions -->
+
+		<record id="view_hr_payroll_report_config_list_view" model="ir.ui.view">
+			<field name="name">hr.payroll.report.config.tree</field>
+			<field name="model">hr.payroll.report.config</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Reports definitions">
+					<field name="name" />
+					<field name="service_name" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="view_hr_payroll_report_config_form" model="ir.ui.view">
+			<field name="name">hr.payroll.report.config.form</field>
+			<field name="model">hr.payroll.report.config</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Report definition">
+					<group colspan="4">
+						<field name="name" select="1" />
+						<field name="service_name" select="1" />
+						<field name="payroll_id" attrs="{'readonly':[('rule_ids','!=', False)]}" on_change="onchange_payroll(payroll_id)"
+								widget="selection"/>
+						<field name="payroll_id_copy" invisible="1"  nolabel="1"/>
+						<field name="payroll_report"/>
+						<field name="rule_payroll_ids_char" invisible="1" nolabel="1"/>
+					</group>
+					<notebook colspan="4">
+						<page string="Report Columns">
+							<field colspan="4" name="rule_ids" nolabel="1" select="1" attrs="{'readonly':[('payroll_id','==', False)]}"
+							on_change="onchange_rule_ids(rule_ids,payroll_id_copy)"> 
+								<tree string="Salary Rules" editable="bottom">
+									<field name="rule_id" context="{'payroll_rules':parent.rule_payroll_ids_char}" 
+											widget="many2one" options='{"nocreate": true}'/>
+									<field name="leaded"/>
+									<field name="order"/>
+								</tree>
+							</field>
+						</page>
+						<page string="Page Styles">
+							<group colspan="4" col="4">
+								<group colspan="2" col="2">
+									<separator string="Paper format" colspan="2" />
+									<field name="page_format" on_change="onchange_page_format(page_format)" />
+									<field name="width" on_change="onchange_width(active_change)" />
+									<field name="height" on_change="onchange_height(active_change)" />
+									<field name="orientation" on_change="onchange_orientation(orientation, page_format,width,height)"/>
+									<field name="active_change" attrs="{'invisible': True}" />
+								</group>
+								<group colspan="2" col="2">
+									<separator string="Margins" colspan="2" />
+									<field name="left_margin" />
+									<field name="right_margin" />
+									<field name="top_margin" />
+									<field name="bottom_margin" />
+								</group>
+							</group>
+							<separator string="" colspan="4" />
+							<group colspan="2" col="2">
+								<label string="" colspan="2" />
+							</group>
+							<group colspan="2" col="2">
+								<!-- button name="%(df_payroll_report_preview)d" string="Preview" type="action"
+									icon="gtk-print" /-->								
+								<button string="Default Values" icon="gtk-execute"
+									name="default_values_styles" type='object' />
+							</group>
+						</page>
+						<page string="Filters" attrs="{'invisible':[('payroll_id','=', False)]}">
+							<group colspan="4" col="4">
+								<group colspan="2" col="2">
+									<separator string="Rules validations" colspan="2" />
+									<field name="filter_ids" colspan="2" nolabel="1" context="{'payroll_id':payroll_id}">
+										<tree>
+											<field name="name"/>
+										</tree>
+										<form string="Filter">
+											<group col="2" colspan="2">
+												<separator string="Information" colspan="2" />
+												<field name="name" select="1" />
+												<field name="payroll_id" select="1"
+													on_change="onchange_payroll(payroll_id)" readonly="1"/>
+												<field name="rules_id" invisible="1" nolabel="1" />
+											</group>
+											<group col="2" colspan="2">
+												<separator string="Definition" colspan="2" />
+												<field name="rule_one" select="1" widget="many2one"
+													options='{"nocreate": true}' context="{'payroll_id':payroll_id}" 
+													domain="[('id','in', eval(rules_id and rules_id or '[]')),('id','!=',rule_two)]"/>
+												<field name="operator" select="0" />
+												<field name="rule_two" select="1" widget="many2one"
+													options='{"nocreate": true}' context="{'payroll_id':payroll_id}" 
+													domain="[('id','in', eval(rules_id and rules_id or '[]')),('id','!=',rule_one)]"/>
+											</group>
+										</form>
+									</field>
+								</group>
+								<group colspan="2" col="2">
+									<separator string="Filtered departments" colspan="2"/>
+									<field name="departments_ids" colspan="2" nolabel="1">
+										<tree>
+											<field name="name"/>
+										</tree>
+									</field>									
+								</group>
+							</group>
+						</page>
+						<page string="General information">
+							<group colspan="2" col="2">
+                            	<field name="title"/>
+                            </group>
+						</page>
+						<!-- page string="Header/Footer">
+							<separator string="General Information" colspan="4" />
+							<group colspan="2" col="2">
+                            	<field name="title"/>                            	                               	
+                            </group>                                                    	
+							<separator string="Corporate Header/Footer" colspan="4" />
+                            <group colspan="2" col="2">
+                            	<field name="corporate_header_footer" on_change="on_change_corporate(corporate_header_footer)"/>                               	
+                            </group>                           
+                            <separator string="Header/Footer of Reports" colspan="4"/>
+                            <group colspan="4" col="2">
+                            	<field name="logo" widget="image" attrs="{'readonly': [('corporate_header_footer', '=', True)]}"/>
+                        	</group>
+                            <group colspan="4" col="2">                            	
+                            	<group colspan="2">
+                            		<field name="rml_header1" colspan="3" attrs="{'readonly': [('corporate_header_footer', '=', True)]}"/>
+                            	</group>
+                                <group colspan="2">
+                                	<field name="rml_footer1" colspan="3" attrs="{'readonly': [('corporate_header_footer', '=', True)]}"/>
+								</group>	                                                                                                                               
+                            </group>
+                            
+                            <separator string="RML Header/Footer" colspan="4" />
+                            <field colspan="4" name="rml_header" nolabel="1" attrs="{'readonly': [('corporate_header_footer', '=', True)]}"/>
+                        </page-->						
+					</notebook>
+				</form>
+			</field>
+		</record>
+
+		<record id="view_hr_payroll_report_config_filter" model="ir.ui.view">
+			<field name="name">hr.payroll.report.config.select</field>
+			<field name="model">hr.payroll.report.config</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Reports definitions">
+					<field name="name" />
+					<field name="service_name" />
+					<newline />
+				</search>
+			</field>
+		</record>
+
+		<record id="action_view_hr_payroll_report_config_list_form"
+			model="ir.actions.act_window">
+			<field name="res_model">hr.payroll.report.config</field>
+			<field name="view_type">form</field>
+			<field name="view_id" ref="view_hr_payroll_report_config_list_view" />
+		</record>
+		
+		<menuitem id="menu_hr_payroll_report_config_view" action="action_view_hr_payroll_report_config_list_form"
+			parent="hr_payroll.payroll_configure" sequence="10" name="Reports definitions"/>
+
+		<!-- End Reports Definitions -->
+
+	</data>
+</openerp>

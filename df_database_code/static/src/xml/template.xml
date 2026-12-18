@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-extend="Database.CreateDB">
+        <t t-jquery="tr:has(label[for='demo_data'])" t-operation="after">
+            <tr>
+                <td><label for="db_code">New database code:</label></td>
+                <td><input type="text" name="db_code" class="required" matches_code="^(\\d){2,2}$"/></td>
+            </tr>
+        </t>
+    </t>
+</templates> 

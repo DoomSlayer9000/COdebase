@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <!-- Strategic Objective Form -->      
+         <record model="ir.ui.view" id="df_internal_control_objectivestrategic_form_view">
+                <field name="name">df.internal.control.objective.strategic.form</field>
+                <field name="model">df.internal.control.objective.strategic</field>                
+                <field name="type">form</field>                
+                <field name="arch" type="xml">    
+                    <form string="Strategic Objective" options='{"duplicate": false}'>
+                        <group colspan="4" col="7">
+                            <field name="name" colspan="5"/>
+                            <field name="compliance_date" colspan="2"/>                            
+                        </group>
+                        <notebook colspan="4">
+                            <page string="Annuals Objectives">
+                                <field name="objectivegeneral_ids" colspan="4" 
+                                       nolabel="1" context="{'form':'strategic'}">
+                                    <tree>                                        
+                                        <field name="name"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Description">
+                                <field name="description" nolabel="1" widget="text_wiki" colspan="4"/>
+                            </page> 
+                        </notebook>
+                    </form>                                                           
+                </field>                        
+         </record>                     
+        
+        <!-- Strategic Objective View -->
+            <record model="ir.ui.view" id="df_internal_control_objectivestrategic_tree_view">
+                <field name="name">df.internal.control.objective.strategic.tree</field>
+                <field name="model">df.internal.control.objective.strategic</field>
+                <field name="type">tree</field>
+                <field name="arch" type="xml">                   
+                    <tree string="Strategics Objectives">
+                        <field name="name" select="1"/>
+                        <field name="compliance_date"/>
+                    </tree>                    
+                </field>
+            </record>       
+            
+        <!-- Actions -->                    
+            <record model="ir.actions.act_window" id="df_action_internal_control_objectivestrategic_form">                             
+                <field name="res_model">df.internal.control.objective.strategic</field>           
+                <field name="view_type">form</field>
+                <field name="view_mode">tree,form</field>
+                <field name="view_id" ref="df_internal_control_objectivestrategic_tree_view"/>
+                <field name="limit">20</field>    
+            </record>
+
+        <!-- Menus -->
+        <menuitem id="df_internal_control_process_management_process_strategic_objective_item_menu" 
+        name="Strategic Objective" 
+        parent="df_internal_control_base.df_internal_control_process_management_top_menu" 
+        action="df_action_internal_control_objectivestrategic_form" sequence="6"/>        
+    
+    </data>
+</openerp>

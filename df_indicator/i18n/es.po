@@ -1,0 +1,456 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_indicator
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2012-12-20 10:21+0000\n"
+"PO-Revision-Date: 2012-12-20 10:21+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: base
+#: model:ir.module.module,shortdesc:base.module_df_indicator
+msgid "INDICATOR"
+msgstr "INDICADORES"
+
+#. module: base
+#: model:ir.module.module,category:base.module_df_indicator
+msgid "Accounting & Finance"
+msgstr "Contabilidad y Finanzas"
+
+#. module: base
+#: model:ir.module.module,description:base.module_df_indicator
+msgid ""
+"Indicators Management\n"
+"======================\n"
+"The module allows to manage all the information related to the indicators used in other process areas such as:\n"
+"Budget, Procurement, Sales, Purchasing, Finance, Invoicing, Payroll and Accounting.\n"
+"\n"
+"Covers the following features:\n"
+"------------------------------------------------------------\n"
+"* Manage Indicators:\n"
+"  - Tree Indicators ranked by nature in Income and Expenses.\n"
+"  - Indicators Type: Normal and View.\n"
+"* Associate Indicators to Products:\n"
+"  - Allows associate each product with a income or outcome indicator in depending on whether the product can be sold or purchased respectively."
+msgstr ""
+"Gestión de Indicadores\n"
+"======================\n"
+"El módulo permite gestionar toda la información relativa a los indicadores usados en otras áreas de proceso como:\n"
+"Presupuesto, Contratación, Ventas, Compras, Finanzas, Facturación, Nómina y Contabilidad.\n"
+"\n"
+"Cubre las siguientes funcionalidades:\n"
+"------------------------------------------------------------\n"
+"* Gestionar Indicadores:\n"
+"  - Árbol de Indicadores clasificados según su naturaleza en Ingresos y Egresos.\n"
+"  - Tipos de Indicadores: Normal y Vista.\n"
+"* Asociar Indicadores a Productos:\n"
+"  - Permite asociar cada Producto con un Indicador de Ingreso o de Egreso en dependencia de si el Producto puede ser vendido o comprado respectivamente."
+
+#. module: df_indicator
+#: view:df.indicator:0
+#: field:df.indicator,controllable_budget:0
+#: report:df.indicator.report:0
+msgid "Controllable"
+msgstr "Controlable"
+
+#. module: df_indicator
+#: view:df.indicator:0
+#: model:ir.actions.act_window,name:df_indicator.df_action_indicator_click_tree
+#: model:ir.model,name:df_indicator.model_df_indicator
+msgid "Indicator"
+msgstr "Indicador"
+
+#. module: df_indicator
+#: constraint:df.indicator:0
+msgid "The indicator should be income or outcome"
+msgstr "El indicador debe ser de ingreso o egreso"
+
+#. module: df_indicator
+#: view:df.indicator:0
+msgid "Outcome indicators"
+msgstr "Indicadores de egreso"
+
+#. module: df_indicator
+#: model:ir.ui.menu,name:df_indicator.df_financial_indicator_tree_tree_item_menu
+msgid "Tree Indicators"
+msgstr "Árbol de Indicadores"
+
+#. module: df_indicator
+#: model:ir.module.category,name:df_indicator.module_category_indicators_management
+msgid "Indicators"
+msgstr "Indicadores"
+
+#. module: df_indicator
+#: view:df.indicator:0
+msgid "By indicators types"
+msgstr "Por tipos de indicadores"
+
+#. module: df_indicator
+#: view:df.indicator:0
+#: field:df.indicator,treasury:0
+msgid "Treasury"
+msgstr "Tesorería"
+
+#. module: df_indicator
+#: help:df.indicator,cash:0
+msgid "To be used in Cash"
+msgstr "Para ser usado en caja"
+
+#. module: df_indicator
+#: view:product.product:0
+msgid "Outcome indicator"
+msgstr "Indicador de egreso"
+
+#. module: df_indicator
+#: field:df.indicator,parent_left:0
+msgid "Parent Left"
+msgstr "Padre Izquierdo"
+
+#. module: df_indicator
+#: help:df.indicator,controllable_budget:0
+msgid "To warn when the execution of indicator exceeds the budget"
+msgstr "Para avisar cuando la ejecución del indicador excede lo presupuestado"
+
+#. module: df_indicator
+#: field:df.indicator,child_ids:0
+msgid "Child indicators"
+msgstr "Indicadores hijos"
+
+#. module: df_indicator
+#: view:df.indicator:0
+#: field:df.indicator,income:0
+#: report:df.indicator.report:0
+msgid "Income"
+msgstr "Ingreso"
+
+#. module: df_indicator
+#: view:df.indicator:0
+#: model:ir.actions.report.xml,name:df_indicator.df_indicator_report
+#: model:ir.ui.menu,name:df_indicator.df_financial_indicator_list_item_menu
+#: model:ir.ui.menu,name:df_indicator.df_financial_indicators_group_menu
+#: model:ir.ui.menu,name:df_indicator.df_indicator_top_menu
+#: view:product.product:0
+msgid "Indicators"
+msgstr "Indicadores"
+
+#. module: df_indicator
+#: view:df.indicator:0
+msgid "Extended Filter..."
+msgstr "Filtro Extendido..."
+
+#. module: df_indicator
+#: view:df.indicator:0
+msgid "Controllable indicators"
+msgstr "Indicadores controlables"
+
+#. module: df_indicator
+#: view:df.indicator:0
+#: field:df.indicator,type:0
+#: report:df.indicator.report:0
+msgid "Type"
+msgstr "Tipo"
+
+#. module: df_indicator
+#: help:df.indicator,active:0
+msgid "If the active field is set to False, it will allow you to hide the indicator without removing it."
+msgstr "Si el campo activo no está seleccionado permite ocultar el indicador sin tener que eliminarlo."
+
+#. module: df_indicator
+#: field:df.indicator,complete_name:0
+#: field:df.indicator,name:0
+#: report:df.indicator.report:0
+msgid "Name"
+msgstr "Nombre"
+
+#. module: df_indicator
+#: model:ir.model,name:df_indicator.model_product_product
+msgid "Product"
+msgstr "Producto"
+
+#. module: df_indicator
+#: constraint:df.indicator:0
+msgid "The code must be numeric"
+msgstr "El código debe ser numérico"
+
+#. module: df_indicator
+#: field:df.indicator,description:0
+msgid "Description"
+msgstr "Descripción"
+
+#. module: df_indicator
+#: view:product.product:0
+#: field:product.product,outcome_indicator_id:0
+#: help:product.product,outcome_indicator_id:0
+msgid "Outcome indicator"
+msgstr "Indicador de egreso"
+
+#. module: df_indicator
+#: help:product.product,outcome_indicator_id:0
+msgid "Concept representing a monetary expense"
+msgstr "Concepto que representa un gasto monetario"
+
+#. module: df_indicator
+#: selection:df.indicator,type:0
+msgid "Normal"
+msgstr "Normal"
+
+#. module: df_indicator
+#: help:df.indicator,parent_id:0
+msgid "Indicator parent"
+msgstr "Indicador padre"
+
+#. module: df_indicator
+#: field:df.indicator,parent_right:0
+msgid "Parent Right"
+msgstr "Padre derecho"
+
+#. module: df_indicator
+#: help:df.indicator,type:0
+msgid "Normal: The indicator is leaf, can not have children and can be associated with products and planned in the budget. View: The indicator is not leaf and can not be associated with products. Have children associated."
+msgstr "Normal: El indicador es hoja en el árbol, no puede tener hijos y puede ser asociado con productos y planificado en el presupuesto. Vista: No es hoja, es un indicador agrupador y no puede ser asociado con productos. Tiene indicadores hijos asociados."
+
+#. module: df_indicator
+#: view:product.product:0
+#: field:product.product,income_indicator_id:0
+#: help:product.product,income_indicator_id:0
+msgid "Income indicator"
+msgstr "Indicador de ingreso"
+
+#. module: df_indicator
+#: help:product.product,income_indicator_id:0
+msgid "Concept representing a monetary income"
+msgstr "Concepto que representa un ingreso monetario"
+
+#. module: df_indicator
+#: help:df.indicator,treasury:0
+msgid "To be used in Treasury"
+msgstr "Para ser usado en Tesorería"
+
+#. module: df_indicator
+#: view:df.indicator:0
+msgid "Tree indicators"
+msgstr "Árbol de indicadores"
+
+#. module: df_indicator
+#: help:df.indicator,name:0
+msgid "Indicator name"
+msgstr "Nombre del indicador"
+
+#. module: df_indicator
+#: report:df.indicator.report:0
+msgid "INDICATORS"
+msgstr "INDICADORES"
+
+#. module: df_indicator
+#: view:df.indicator:0
+msgid "Indicators used in bank"
+msgstr "Indicadores usados en banco"
+
+#. module: df_indicator
+#: view:df.indicator:0
+#: field:df.indicator,bank:0
+msgid "Bank"
+msgstr "Banco"
+
+#. module: df_indicator
+#: view:df.indicator:0
+msgid "Indicators used in cash"
+msgstr "Indicadores usados en caja"
+
+#. module: df_indicator
+#: view:df.indicator:0
+msgid "Indicators used in treasury"
+msgstr "Indicadores usados en tesorería"
+
+#. module: df_indicator
+#: field:df.indicator,level:0
+msgid "Level"
+msgstr "Nivel"
+
+#. module: df_indicator
+#: view:df.indicator:0
+msgid "Notes"
+msgstr "Notas"
+
+#. module: df_indicator
+#: view:df.indicator:0
+#: field:df.indicator,cash:0
+msgid "Cash"
+msgstr "Caja"
+
+#. module: df_indicator
+#: view:df.indicator:0
+msgid "Budget"
+msgstr "Presupuesto"
+
+#. module: df_indicator
+#: field:df.indicator,active:0
+#: report:df.indicator.report:0
+msgid "Active"
+msgstr "Activo"
+
+#. module: df_indicator
+#: model:ir.module.category,description:df_indicator.module_category_indicators_management
+msgid "Helps you handle your Indicators."
+msgstr "Permite la gestión de los Indicadores."
+
+#. module: df_indicator
+#: help:df.indicator,income:0
+msgid "Select whether the indicator is income"
+msgstr "Seleccione si el indicador es de ingreso"
+
+#. module: df_indicator
+#: help:df.indicator,bank:0
+msgid "To be used in Bank"
+msgstr "Para ser usado en Banco"
+
+#. module: df_indicator
+#: view:df.indicator:0
+msgid "Income indicators"
+msgstr "Indicadores de ingreso"
+
+#. module: df_indicator
+#: view:df.indicator:0
+msgid "Disabled indicators"
+msgstr "Indicadores inactivos"
+
+#. module: df_indicator
+#: view:df.indicator:0
+#: field:df.indicator,outcome:0
+#: report:df.indicator.report:0
+msgid "Outcome"
+msgstr "Egreso"
+
+#. module: df_indicator
+#: help:df.indicator,code:0
+msgid "Indicator code: Must be numeric and generally formed from parent indicator code"
+msgstr "Código del indicador: Debe ser numérico y generalmente se forma a partir del código del indicador padre"
+
+#. module: df_indicator
+#: view:df.indicator:0
+msgid "Finance"
+msgstr "Finanzas"
+
+#. module: df_indicator
+#: field:df.indicator,code:0
+#: report:df.indicator.report:0
+msgid "Code"
+msgstr "Código"
+
+#. module: df_indicator
+#: sql_constraint:df.indicator:0
+msgid "The indicator code must be unique per company."
+msgstr "El código del indicador debe ser único por compañía."
+
+#. module: df_indicator
+#: field:df.indicator,parent_id:0
+msgid "Parent"
+msgstr "Padre"
+
+#. module: df_indicator
+#: field:df.indicator,is_associated_products:0
+msgid "Is associated products"
+msgstr "Tiene productos asociados"
+
+#. module: df_indicator
+#: view:df.indicator:0
+msgid "Disabled"
+msgstr "Inactivo"
+
+#. module: df_indicator
+#: view:df.indicator:0
+msgid "Group by..."
+msgstr "Agrupar por..."
+
+#. module: df_indicator
+#: model:res.groups,name:df_indicator.df_group_indicator_manager
+msgid "Indicators Manager"
+msgstr "Gestor de Indicadores"
+
+#. module: df_indicator
+#: constraint:product.product:0
+msgid "Error: Invalid ean code"
+msgstr "Error: Código EAN erróneo"
+
+#. module: df_indicator
+#: model:res.groups,name:df_indicator.df_group_indicator_user
+msgid "User - Read only"
+msgstr "Usuario - Solo Lectura"
+
+#. module: df_indicator
+#: selection:df.indicator,type:0
+msgid "View"
+msgstr "Vista"
+
+#. module: df_indicator
+#: view:df.indicator:0
+#: field:df.indicator,income_product_ids:0
+#: field:df.indicator,outcome_product_ids:0
+msgid "Products"
+msgstr "Productos"
+
+#. module: df_indicator
+#: constraint:df.indicator:0
+msgid "Recursive relation"
+msgstr "Relación recursiva"
+
+#. module: df_indicator
+#: help:df.indicator,outcome:0
+msgid "Select whether the indicator is outcome"
+msgstr "Seleccione si el indicador es de egreso"
+
+#. module: df_indicator
+#: code:df_budget/df_indicator/df_indicator.py:265
+#, python-format
+msgid "Invalid Action"
+msgstr "Acción Inválida"
+
+#. module: df_indicator
+#: code:df_budget/df_indicator/df_indicator.py:266
+#, python-format
+msgid "Indicator cannot be deleted, is used in products"
+msgstr "El indicador no se puede eliminar, está siendo usado en productos"
+
+#. module: df_indicator
+#: code:df_budget/df_indicator/df_indicator.py:282
+#, python-format
+msgid "The indicator can not be of type "Normal": have children indicators"
+msgstr "El indicador no puede ser de tipo "Normal": tiene indicadores hijos"
+
+#. module: df_indicator
+#: code:df_budget/df_indicator/df_indicator.py:396
+#, python-format
+msgid "Indicator invalid, should be Income and the type "Normal""
+msgstr "Indicador inválido, debe ser de Ingreso y de tipo "Normal""
+
+#. module: df_indicator
+#: code:df_budget/df_indicator/df_indicator.py:416
+#, python-format
+msgid "Indicator invalid, should be Outcome and the type "Normal""
+msgstr "Indicador inválido, debe ser de Egreso y de tipo "Normal""
+
+#. module: df_indicator
+#: code:df_budget/df_indicator/df_indicator.py:371
+#, python-format
+msgid "Income/Outcome"
+msgstr "Ingreso/Egreso"
+
+#. module: df_indicator
+#: code:df_budget/df_indicator/df_indicator.py:368
+#, python-format
+msgid "Code"
+msgstr "Código"
+
+#. module: df_indicator
+#: code:df_budget/df_indicator/df_indicator.py:369
+#, python-format
+msgid "Parent"
+msgstr "Padre"

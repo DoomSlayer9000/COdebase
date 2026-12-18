@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<!-- Search Views -->
+		<record id="df_ir_attachment" model="ir.ui.view">
+			<field name="name">Mail Attachment</field>
+			<field name="model">ir.attachment</field>
+			<field name="inherit_id" ref="base.view_attachment_search" />
+			<field name="type">search</field>
+			<field name="priority">10</field>
+			<field name="arch" type="xml">
+				<xpath expr="//field[@name='type']" position="replace" />
+			</field>
+		</record>
+	</data>
+</openerp>

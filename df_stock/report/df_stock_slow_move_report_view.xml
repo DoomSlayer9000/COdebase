@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+	<report auto="False" id="df_stock_slow_move"
+			model="df.stock.slow.move.report" name="df.stock.slow.move"
+			rml="df_stock/report/df_stock_slow_move_report.rml"
+			header="False"
+			string="Slow Move"
+			multi="False" />
+	<record id="view_stock_slow_line_tree" model="ir.ui.view">
+        <field name="name">df.stock.slow.move.report.line.tree</field>
+        <field name="model">df.stock.slow.move.report.line</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Slow Move Inventories">
+                <field name="product_id"/>
+                <field name="warehouse_id"/>
+                <field name="last_move_date"/>
+                <field name="days_without_moves"/>
+           </tree>
+        </field>
+    </record>
+    <record id="view_stock_slow_line_form" model="ir.ui.view">
+        <field name="name">df.stock.slow.move.report.line.form</field>
+        <field name="model">df.stock.slow.move.report.line</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Slow Move Inventory">
+                <field name="product_id"/>
+                <field name="warehouse_id"/>
+                <field name="last_move_date"/>
+                <field name="days_without_moves"/>
+           </form>
+        </field>
+    </record>
+	<record id="view_stock_slow_form" model="ir.ui.view">
+        <field name="name">df.stock.slow.move.report.form</field>
+        <field name="model">df.stock.slow.move.report</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Slow Move Inventories">
+                <field colspan="4" name="line_ids" nolabel="1" readonly="1"/>
+           		<separator colspan="4"/>
+           		<group col="2" colspan="2">
+           			<button name="%(df_stock_slow_move)d" string="Print" type="action"  icon="gtk-print" />
+	           		<button icon="gtk-cancel" special="cancel" string="Close"/>
+           		</group>
+           	</form>
+        </field>
+    </record>
+    <record id="action_stock_slow_move_report" model="ir.actions.act_window">
+        <field name="name">Slow Move Inventories</field>
+        <field name="res_model">df.stock.slow.move.report</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    
+    <!-- Configurations -->
+     <record id="view_stock_slow_config_form" model="ir.ui.view">
+        <field name="name">df.stock.slow.move.report.config.form</field>
+        <field name="model">df.stock.slow.move.report.config</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Slow Move Inventories Configuration">
+            	<field name="name"/>
+            	<field name="company_id" groups="base.group_multi_company"/>
+            	<field name="warehouse_id"/>
+                <field name="days_without_moves"/>
+                <field name="active"/>
+                <notebook colspan="4">
+                        <page string="Product Categories to Ignore">
+                        	<field name="ignore_category_ids" nolabel="1"/>
+                        </page>
+                        <page string="Stock Move Types to Ignore">
+                        	<field name="ignore_move_type_ids" nolabel="1"/>
+                        </page>
+                </notebook>
+           </form>
+        </field>
+    </record>
+    <record id="view_stock_slow_config_tree" model="ir.ui.view">
+        <field name="name">df.stock.slow.move.report.config.tree</field>
+        <field name="model">df.stock.slow.move.report.config</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Slow Move Inventories Configurations">
+            	<field name="name"/>
+            	<field name="company_id" groups="base.group_multi_company"/>
+            	<field name="warehouse_id"/>
+                <field name="days_without_moves"/>
+           </tree>
+        </field>
+    </record>
+    <record id="view_stock_slow_config_search" model="ir.ui.view">
+        <field name="name">df.stock.slow.move.report.config.search</field>
+        <field name="model">df.stock.slow.move.report.config</field>
+        <field name="type">search</field>
+        <field name="arch" type="xml">
+            <search string="Slow Move Inventories Configurations">
+            	<field name="name"/>
+            	<field name="company_id" groups="base.group_multi_company"/>
+            	<field name="warehouse_id"/>
+                <field name="days_without_moves"/>
+           </search>
+        </field>
+    </record>
+    <record id="action_stock_slow_move_report_config" model="ir.actions.act_window">
+        <field name="res_model">df.stock.slow.move.report.config</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">form,tree</field>
+        <field name="view_id" ref="view_stock_slow_config_tree"/>
+        <field name="search_view_id" ref="view_stock_slow_config_search"/>
+    </record>
+    
+    
+    <menuitem action="action_stock_slow_move_report" id="menu_action_stock_slow_move_report" parent="stock.next_id_61" sequence="4" name="Slow Move Inventories"/>
+    
+    <menuitem name="Report Settings" id="df_stock_report_setting_item_menu" sequence="3" parent="stock.menu_stock_configuration"/>
+    <menuitem action="action_stock_slow_move_report_config" id="menu_stock_slow_move_config" parent="df_stock_report_setting_item_menu" sequence="1" name="Slow Move Inventories"/>
+</data>
+</openerp>

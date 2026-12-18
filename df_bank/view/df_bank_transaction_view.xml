@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+        <data><!-- 28 noviembre 4:45pm -->
+                <!-- Bank Transaction Statement Form -->
+                <record id="df_bank_transaction_form_view"
+                        model="ir.ui.view">
+                        <field name="name">account.bank.Transaction.line.form</field>
+                        <field name="model">account.bank.statement.line</field>
+                        <field name="inherit_id" ref="account_bank_statement_extensions.view_bank_statement_line_form" />
+                        <field name="type">form</field>
+                        <field name="arch" type="xml">
+                           	<xpath expr="//form[@string='Statement Line']" position="replace">
+                                <form colspan="2" col="6" string="Transaction">
+                                     <field name="name" string="Number of transaction" readonly="True"/>
+                                     <field name="ref" help="By default is the acronym for the category of document supporting the transaction,can be modified by the user."/>
+                                     <field name="client_or_supplier" invisible="True"/>
+                                     <field name="statement_date" readonly="True" />
+                                     <field name="document_category_id"  on_change="onchange_document_category(document_category_id,context)" context="{'bank':True}" />
+                                     <field name="nature" options='{"rosend":"1"}'/>
+                                     <field name="document_id" on_change="onchange_document(document_id,context)" required="1" attrs="{'readonly':[('document_category_id','==','')]}" context="{'doc_categ_id':document_category_id,'account':context.get('account',False),'nature':nature,'type':type,'date_ec': date,'dd_i':True}" domain="[('state','!=','processed'),('state','!=','bank_statement'),('type_id.id','=',document_category_id),('company_bank_account_id.id','=',context.get('account',0)),('id', 'not in', eval(parent.selected_document_ids or '[]'))]"/>
+                                     <field name="amount" readonly="True" options='{"rosend":"1"}'/>
+                                     <field name="type" options='{"rosend":"1"}'/>
+                                     <field name="date" readonly="context.get('date_ec',False)" options='{"rosend": "1"}' />
+                                     <field name="code" invisible ="1"/> 
+                                     <field name="lot" invisible ="1"/>
+                                     <field name="partner_id" invisible ="1"/>
+                                     <field name="returns_doc" on_change="onchange_returns(returns_doc,document_category_id)" invisible="1"/>                                                        
+                                     <separator colspan="6" string="Observation"/>
+                                     <field colspan="6" name="observation" nolabel="1" />
+                                     <field name="states" colspan="6" widget="statusbar" statusbar_colors='{"draft":"blue","transact":"blue","deposited":"blue","pendant":"blue","in traverse":"blue","expire":"blue","cancelled":"blue","returned":"blue"}'/>
+                              	</form>
+                        	</xpath>
+                        </field>
+                    </record>
+                <!-- End Bank Transaction Statement Form -->
+                <!-- Bank Transaction search-->
+                  <record id="view_bank_statement_line_search" model="ir.ui.view">
+              <field name="name">bank.statement.line.search</field>
+              <field name="model">account.bank.statement.line</field>
+              <field name="inherit_id" ref="account_bank_statement_extensions.view_bank_statement_line_filter" />
+              <field name="type">search</field>
+              <field name="arch" type="xml">
+                <xpath expr="//search[@string='Search Bank Transactions']" position="replace">
+                                <search string="Search Bank Transactions">
+                          <group col='6' colspan='4'>
+                            <filter name="debit" string="Debit" domain="[('amount','&gt;',0)]" icon="terp-folder-green" help="Debit Transactions."/>
+                            <filter name="credit" string="Credit" domain="[('amount','&lt;',0)]" icon="terp-folder-orange" help="Credit Transactions."/>
+                            <separator orientation="vertical"/>
+                              <field name="name" string="Number of transaction"/>
+                                  <field name="ref" />
+                                  <field name="observation"/>
+                          </group>
+                          <newline/>
+                        </search>      
+                </xpath>
+              </field>
+            </record>
+                <!--End Bank Transaction search-->
+               
+                <!-- Bank Transaction Statement Action -->
+                <record id="df_action_bank_transaction_form" model="ir.actions.act_window">
+                        <field name="name">Bank Transaction</field>
+                        <field name="res_model">account.bank.statement.line</field>
+                        <field name="view_type">form</field>
+                </record>
+                <!-- End Bank Transaction Statement Action -->
+
+        </data>
+</openerp>

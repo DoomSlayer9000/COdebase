@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>	
+		<record id="df_issue_service_order_base_activity_form_view" model="ir.ui.view">
+			<field name="name">df.issue.service.order.base.activity.form.view</field>
+			<field name="model">df.issue.service.order.base.activity</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Activity">
+					<group col="2" colspan="2">
+						<field name="date" select="1"/>
+						<field name="name" select="1" />
+						<field name="time_in_hours" select="1" />						
+					</group>
+					<group colspan="2" col="2">
+						<field name="channel_response_id" select="1" />					
+						<field name="solved" select="1" />	
+						<field name="done" select="1" />
+					</group>
+					<separator colspan="4" string="Description of work"/>
+                    <field name="comments" colspan="4" nolabel="1"/>
+				</form>
+			</field>
+		</record>
+
+		<!-- Issue Service Order Activity Tree -->
+		<record id="df_issue_service_order_base_activity_tree_view" model="ir.ui.view">
+			<field name="name">df.issue.service.order.base.activity.tree.view</field>
+			<field name="model">df.issue.service.order.base.activity</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Activities" >
+					<field name="date" />
+					<field name="solved" />
+					<field name="comments" string="Description of work"/>
+					<button name="" string="Become Article" type="object"
+                                    icon="gtk-convert" attrs="{'invisible': [('solved','=',0)]}"
+                                    help="Become the Activity into Article of the KB" />				
+				</tree>
+			</field>
+		</record>
+	</data>
+</openerp>

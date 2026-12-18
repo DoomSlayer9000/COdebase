@@ -1,0 +1,1056 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_budget_planning_area
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2013-03-26 15:19+0000\n"
+"PO-Revision-Date: 2013-03-26 15:19+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: base
+#: model:ir.module.module,shortdesc:base.module_df_budget_planning_area
+msgid "BUDGET INTEGRATION WITH OTHER AREAS"
+msgstr "INTEGRACIÓN DE PRESUPUESTO CON OTRAS AREAS"
+
+#. module: base
+#: model:ir.module.module,category:base.module_df_budget_planning_area
+msgid "BUDGET PLANNING"
+msgstr "PLANIFICACIÓN DE PRESUPUESTOS"
+
+#. module: base
+#: model:ir.module.module,description:base.module_df_budget_planning_area
+msgid ""
+"BUDGET INTEGRATION WITH OTHER AREAS\n"
+"======================================\n"
+"Module base for the integration of Budget Planning with areas:\n" 
+"Procurement, Purchases, Sales, Invoices, Finance, Payroll and Accounting.\n"
+"It allows get the real executed of budget from this areas.\n"
+"\n"
+"Covers the following features:\n"
+"------------------------------------------------------------\n"
+"* Get the real executed of budget from areas.\n"
+"* Create the Budget Plan from Real from areas.\n"
+"* Reports:\n"
+"  - Analytic Report for view Plan - Real by Indicators.\n"
+"  - Report in pdf format for view Plan - Real by Indicators for a month, a year, a quarter and all month.\n"
+msgstr ""
+"INTEGRACIÓN DE PRESUPUESTO CON OTRAS ÁREAS\n"
+"=============================================\n"
+"Módulo base para la integración de Presupuestos con las áreas:\n"
+"Contratación, Compras, Ventas, Facturación, Finanzas, Nómina y Contabilidad.\n"
+"El mismo permite obtener el real ejecutado del presupuesto desde cada una de estas áreas.\n"
+"\n"
+"Cubre las siguientes funcionalidades:\n"
+"-----------------------------------------------------------------\n"
+"* Obtener el real ejecutado del presupuesto desde las áreas.\n"
+"* Crear el Plan de Presupuesto a partir del Real desde las areas.\n"
+"* Reportes:\n"
+"  - Reporte Analítico para consultar y comparar Plan - Real por Indicadores.\n"
+"  - Reporte en formato pdf para consultar y comparar Plan - Real por Indicadores para un mes, un año, un trimestre y para todos los meses.\n"
+
+#. module: df_budget_planning_area
+#: model:ir.ui.menu,name:df_budget_planning_area.df_budget_plan_area_item_menu
+msgid "Budget Plan from areas"
+msgstr "Presupuesto desde las áreas"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator.report,indicator_id:0
+#: help:df.budget.plan.indicator.report,indicator_id:0
+#: report:df.budget.plan.real.area.annual.report:0
+#: report:df.budget.plan.real.area.month.report:0
+#: report:df.budget.plan.real.area.quarter.report:0
+#: report:df.budget.plan.real.area.report:0
+#: report:df.budget.plan.real.projected.report:0
+msgid "Indicator"
+msgstr "Indicador"
+
+#. module: df_budget_planning_area
+#: report:df.budget.plan.real.area.month.report:0
+#: report:df.budget.plan.real.area.quarter.report:0
+msgid "Annual Plan"
+msgstr "Plan Anual"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,real_second_quarter:0
+msgid "R. 2nd Quarter"
+msgstr "R. 2do Trimestre"
+
+#. module: df_budget_planning_area
+#: selection:df.budget.plan.real.area.wizard,quarter:0
+msgid "3er Quarter"
+msgstr "3er Trimestre"
+
+#. module: df_budget_planning_area
+#: view:df.budget.plan.indicator:0
+#: view:df.budget.plan.indicator.report:0
+msgid "P.ANNUAL"
+msgstr "P.ANUAL"
+
+#. module: df_budget_planning_area
+#: report:df.budget.plan.real.area.report:0
+msgid "Jan"
+msgstr "Ene"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,dev_third_quarter:0
+msgid "D. 3er Quarter"
+msgstr "D. 3er Trimestre"
+
+#. module: df_budget_planning_area
+#: report:df.budget.plan.real.projected.report:0
+msgid "Budget Projection"
+msgstr "Proyección del Presupuesto"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator.report,income:0
+msgid "Income"
+msgstr "Ingreso"
+
+#. module: df_budget_planning_area
+#: view:df.budget.plan.indicator:0
+#: view:df.budget.plan.indicator.report:0
+msgid "P.JAN"
+msgstr "P.ENE"
+
+#. module: df_budget_planning_area
+#: model:ir.actions.report.xml,name:df_budget_planning_area.df_budget_plan_real_area_quarter_report
+msgid "Budget approved - Real of execution for a quarter"
+msgstr "Presupuesto aprobado - Real ejecutado para un trimestre"
+
+#. module: df_budget_planning_area
+#: model:ir.actions.report.xml,name:df_budget_planning_area.df_budget_plan_real_area_month_report
+msgid "Budget approved - Real of execution for a month"
+msgstr "Presupuesto aprobado - Real ejecutado para un mes"
+
+#. module: df_budget_planning_area
+#: view:df.budget.plan.indicator:0
+#: view:df.budget.plan.indicator.report:0
+msgid "P.DEC"
+msgstr "P.DIC"
+
+#. module: df_budget_planning_area
+#: report:df.budget.plan.real.area.report:0
+msgid "Oct"
+msgstr "Oct"
+
+#. module: df_budget_planning_area
+#: report:df.budget.plan.real.area.report:0
+msgid "Dec"
+msgstr "Dic"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator.report,march:0
+#: selection:df.budget.plan.real.area.wizard,month:0
+#: code:df_budget_plan_real_area_month_report.py:6
+#, python-format
+msgid "March"
+msgstr "Marzo"
+
+#. module: df_budget_planning_area
+#: view:df.budget.plan.indicator:0
+#: view:df.budget.plan.indicator.report:0
+msgid "P.OCT"
+msgstr "P.OCT"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,real_august:0
+#: field:df.budget.plan.indicator.report,real_august:0
+msgid "R.AUG"
+msgstr "R.AGO"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator.report,company_id:0
+#: help:df.budget.plan.indicator.report,company_id:0
+msgid "Company"
+msgstr "Compañía"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,dev_december:0
+msgid "D.DEC"
+msgstr "D.DIC"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,dev_june:0
+msgid "D.JUN"
+msgstr "D.JUN"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,dev_july:0
+msgid "D.JUL"
+msgstr "D.JUL"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,real_total_annual:0
+#: field:df.budget.plan.indicator.report,real_total_annual:0
+msgid "R.ANNUAL"
+msgstr "R.ANUAL"
+
+#. module: df_budget_planning_area
+#: report:df.budget.plan.real.area.report:0
+msgid "D"
+msgstr "D"
+
+#. module: df_budget_planning_area
+#: selection:df.budget.plan.real.area.wizard,period:0
+msgid "Annual"
+msgstr "Anual"
+
+#. module: df_budget_planning_area
+#: model:ir.ui.menu,name:df_budget_planning_area.df_budget_plan_report
+msgid "Analysis"
+msgstr "Análisis"
+
+#. module: df_budget_planning_area
+#: model:ir.ui.menu,name:df_budget_planning_area.df_budget_plan_model_report
+msgid "Models"
+msgstr "Modelos"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,dev_fourth_quarter:0
+msgid "D. 4th Quarter"
+msgstr "D. 4to Trimestre"
+
+#. module: df_budget_planning_area
+#: report:df.budget.plan.real.area.report:0
+msgid "P"
+msgstr "P"
+
+#. module: df_budget_planning_area
+#: selection:df.budget.plan.real.area.wizard,quarter:0
+msgid "1st Quarter"
+msgstr "1er Trimestre"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.real.area.wizard,quarter:0
+msgid "Quarter"
+msgstr "Trimestre"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,real_december:0
+#: field:df.budget.plan.indicator.report,real_december:0
+msgid "R.DEC"
+msgstr "R.DIC"
+
+#. module: df_budget_planning_area
+#: view:df.budget.plan.real.projected.wizard:0
+#: model:ir.actions.act_window,name:df_budget_planning_area.df_action_plan_real_projected_wizard_form
+#: model:ir.model,name:df_budget_planning_area.model_df_budget_plan_real_projected_wizard
+msgid "Budget Projection"
+msgstr "Proyección del Presupuesto"
+
+#. module: df_budget_planning_area
+#: help:df.budget.plan.real.area.wizard,period:0
+msgid "Period to display in the report"
+msgstr "Período a mostrar en el informe"
+
+#. module: df_budget_planning_area
+#: help:df.budget.plan.indicator.report,controllable_budget:0
+msgid "To warn when the execution of indicator exceeds the budget"
+msgstr "Para avisar cuando la ejecución del indicador excede lo presupestado"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,dev_november:0
+msgid "D.NOV"
+msgstr "D.NOV"
+
+#. module: df_budget_planning_area
+#: model:ir.model,name:df_budget_planning_area.model_df_budget_plan_area
+msgid "Budget plan areas"
+msgstr "Plan de presupuesto areas"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator.report,controllable_budget:0
+msgid "Controllable"
+msgstr "Controlable"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.area.wizard,partner_id:0
+msgid "Customer/Provider"
+msgstr "Cliente/Proveedor"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.area.wizard,area:0
+#: field:df.budget.plan.real.area.wizard,area:0
+msgid "Area"
+msgstr "Área"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.area.wizard,year:0
+msgid "Year for real"
+msgstr "Año para el real"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.area.wizard,year_plan:0
+msgid "Year for plan"
+msgstr "Año para el plan"
+
+#. module: df_budget_planning_area
+#: view:df.budget.plan.area.wizard:0
+msgid "Create"
+msgstr "Crear"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,real_first_quarter:0
+msgid "R. 1st Quarter"
+msgstr "R. 1er Trimestre"
+
+#. module: df_budget_planning_area
+#: view:df.budget.plan.indicator:0
+#: view:df.budget.plan.indicator.report:0
+msgid "P.APR"
+msgstr "P.ABR"
+
+#. module: df_budget_planning_area
+#: help:df.budget.plan.area.wizard,partner_id:0
+msgid "Select whether the plan is for a customer or a supplier."
+msgstr "Seleccionar si el plan es para un cliente o un proveedor."
+
+#. module: df_budget_planning_area
+#: help:df.budget.plan.area.wizard,year:0
+msgid "Year for get real executed"
+msgstr "Año para el cual se va a obtener el real ejecutado"
+
+#. module: df_budget_planning_area
+#: help:df.budget.plan.area.wizard,year_plan:0
+msgid "Year for plan"
+msgstr "Año para el plan que se va a crear"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,dev_march:0
+msgid "D.MAR"
+msgstr "D.MAR"
+
+#. module: df_budget_planning_area
+#: view:df.budget.plan.real.area.wizard:0
+#: view:df.budget.plan.real.projected.wizard:0
+msgid "Print"
+msgstr "Imprimir"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,real_estimated:0
+msgid "R.ESTIMATED"
+msgstr "R.ESTIMADO"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,dev_may:0
+msgid "D.MAY"
+msgstr "D.MAY"
+
+#. module: df_budget_planning_area
+#: selection:df.budget.plan.real.area.wizard,period:0
+msgid "A quarter"
+msgstr "Un trimestre"
+
+#. module: df_budget_planning_area
+#: model:ir.actions.report.xml,name:df_budget_planning_area.df_budget_plan_real_area_report
+msgid "Budget approved - Real of execution"
+msgstr "Presupuesto aprobado - Real ejecutado"
+
+#. module: df_budget_planning_area
+#: report:df.budget.plan.real.area.annual.report:0
+#: report:df.budget.plan.real.area.month.report:0
+#: report:df.budget.plan.real.area.quarter.report:0
+#: report:df.budget.plan.real.area.report:0
+#: report:df.budget.plan.real.projected.report:0
+msgid "Year:"
+msgstr "Año:"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.area.wizard,analytic_account_id:0
+#: field:df.budget.plan.indicator.report,analytic_account_id:0
+#: model:ir.model.fields,field_description:df_budget_planning_area.field_df_budget_plan_area_wizard_analytic_account_id
+#: model:ir.model.fields,field_description:df_budget_planning_area.field_df_budget_plan_indicator_report_analytic_account_id
+msgid "Cost center"
+msgstr "Centro de costo"
+
+#. module: df_budget_planning_area
+#: model:ir.ui.menu,name:df_budget_planning_area.df_budget_plan_real_area_item_menu
+msgid "Execution of budget"
+msgstr "Ejecución del presupuesto"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,real_july:0
+#: field:df.budget.plan.indicator.report,real_july:0
+msgid "R.JUL"
+msgstr "R.JUL"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,real_june:0
+#: field:df.budget.plan.indicator.report,real_june:0
+msgid "R.JUN"
+msgstr "R.JUN"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,real_march:0
+#: field:df.budget.plan.indicator.report,real_march:0
+msgid "R.MAR"
+msgstr "R.MAR"
+
+#. module: df_budget_planning_area
+#: report:df.budget.plan.real.area.report:0
+msgid "Feb"
+msgstr "Feb"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator.report,july:0
+#: selection:df.budget.plan.real.area.wizard,month:0
+#: code:df_budget_plan_real_area_month_report.py:10
+#, python-format
+msgid "July"
+msgstr "Julio"
+
+#. module: df_budget_planning_area
+#: model:ir.actions.report.xml,name:df_budget_planning_area.df_budget_plan_real_area_annual_report
+msgid "Budget approved - Real of execution for a year"
+msgstr "Presupuesto aprobado - Real ejecutado para un año"
+
+#. module: df_budget_planning_area
+#: help:df.budget.plan.area.wizard,area:0
+#: help:df.budget.plan.real.area.wizard,area:0
+msgid "Area from which will get the real executed"
+msgstr "Area desde la que se va a obtener el real ejecutado"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,real_november:0
+#: field:df.budget.plan.indicator.report,real_november:0
+msgid "R.NOV"
+msgstr "R.NOV"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,dev_first_quarter:0
+msgid "D. 1st Quarter"
+msgstr "D. 1er Trimestre"
+
+#. module: df_budget_planning_area
+#: view:df.budget.plan.indicator:0
+#: view:df.budget.plan.indicator.report:0
+msgid "P.MAR"
+msgstr "P.MAR"
+
+#. module: df_budget_planning_area
+#: view:df.budget.plan.indicator:0
+#: view:df.budget.plan.indicator.report:0
+msgid "P.MAY"
+msgstr "P.MAY"
+
+#. module: df_budget_planning_area
+#: report:df.budget.plan.real.area.annual.report:0
+#: report:df.budget.plan.real.area.month.report:0
+#: report:df.budget.plan.real.area.quarter.report:0
+#: report:df.budget.plan.real.area.report:0
+msgid "Approved Budget – Real Executed"
+msgstr "Presupuesto Aprobado – Real Ejecutado"
+
+#. module: df_budget_planning_area
+#: report:df.budget.plan.real.area.report:0
+msgid "Apr"
+msgstr "Abr"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator.report,december:0
+#: selection:df.budget.plan.real.area.wizard,month:0
+#: code:df_budget_plan_real_area_month_report.py:16
+#, python-format
+msgid "December"
+msgstr "Diciembre"
+
+#. module: df_budget_planning_area
+#: view:df.budget.plan.area.wizard:0
+msgid "Enter the data required to obtain the real executed for create the Budget Plan."
+msgstr "Entre los datos requeridos para obtener el real ejecutado para crear el Plan de Presupuesto."
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.real.area.wizard,month:0
+msgid "Month"
+msgstr "Mes"
+
+#. module: df_budget_planning_area
+#: help:df.budget.plan.indicator.report,type:0
+msgid "Normal: The indicator is leaf, can not have children and can be associated with products and planned in the budget. View: The indicator is not leaf and can not be associated with products. Have children associated."
+msgstr "Normal: El indicador es hoja, no puede tener indicadores hijos y puede ser asociado con productos y planificado en el presupuesto. Vista: El indicador no es hoja y no puede ser asociado con productos. Puede tener indicadores hijos."
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,dev_january:0
+msgid "D.JAN"
+msgstr "D.ENE"
+
+#. module: df_budget_planning_area
+#: report:df.budget.plan.real.area.report:0
+msgid "Aug"
+msgstr "Ago"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator.report,june:0
+#: selection:df.budget.plan.real.area.wizard,month:0
+#: code:df_budget_plan_real_area_month_report.py:9
+#, python-format
+msgid "June"
+msgstr "Junio"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,real_february:0
+#: field:df.budget.plan.indicator.report,real_february:0
+msgid "R.FEB"
+msgstr "R.FEB"
+
+#. module: df_budget_planning_area
+#: report:df.budget.plan.real.area.annual.report:0
+#: report:df.budget.plan.real.area.month.report:0
+#: report:df.budget.plan.real.area.quarter.report:0
+#: report:df.budget.plan.real.area.report:0
+#: report:df.budget.plan.real.projected.report:0
+msgid "Budget Concept:"
+msgstr "Concepto Presupuestable:"
+
+#. module: df_budget_planning_area
+#: help:df.budget.plan.area.wizard,code:0
+msgid "Code that identifies the plan, must be unique and supports a alphanumeric character string."
+msgstr "Código que identifica al plan, debe ser único y admite una cadena de caracteres alfanuméricos."
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,real_third_quarter:0
+msgid "R. 3er Quarter"
+msgstr "R. 3er Trimestre"
+
+#. module: df_budget_planning_area
+#: report:df.budget.plan.real.area.annual.report:0
+#: report:df.budget.plan.real.area.month.report:0
+#: report:df.budget.plan.real.area.quarter.report:0
+#: report:df.budget.plan.real.area.report:0
+#: report:df.budget.plan.real.projected.report:0
+msgid "Currency:"
+msgstr "Moneda:"
+
+#. module: df_budget_planning_area
+#: view:df.budget.plan.indicator.report:0
+msgid "Real Executed"
+msgstr "Real Ejecutado"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,dev_total_annual:0
+msgid "D.ANNUAL"
+msgstr "D.ANUAL"
+
+#. module: df_budget_planning_area
+#: model:ir.model,name:df_budget_planning_area.model_df_budget_plan_area_wizard
+msgid "Budget plan from areas"
+msgstr "Presupuesto desde las áreas"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator.report,august:0
+#: selection:df.budget.plan.real.area.wizard,month:0
+#: code:df_budget_plan_real_area_month_report.py:11
+#, python-format
+msgid "August"
+msgstr "Agosto"
+
+#. module: df_budget_planning_area
+#: selection:df.budget.plan.indicator.report,type:0
+msgid "Normal"
+msgstr "Normal"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,dev_february:0
+msgid "D.FEB"
+msgstr "D.FEB"
+
+#. module: df_budget_planning_area
+#: report:df.budget.plan.real.area.report:0
+msgid "Jun"
+msgstr "Jun"
+
+#. module: df_budget_planning_area
+#: report:df.budget.plan.real.area.report:0
+msgid "Jul"
+msgstr "Jul"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator.report,parent_left:0
+msgid "Parent left"
+msgstr "Padre Izquierdo"
+
+#. module: df_budget_planning_area
+#: report:df.budget.plan.real.area.annual.report:0
+#: report:df.budget.plan.real.area.month.report:0
+#: report:df.budget.plan.real.area.quarter.report:0
+#: report:df.budget.plan.real.projected.report:0
+msgid "Plan"
+msgstr "Plan"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,real_may:0
+#: field:df.budget.plan.indicator.report,real_may:0
+msgid "R.MAY"
+msgstr "R.MAY"
+
+#. module: df_budget_planning_area
+#: help:df.budget.plan.real.area.wizard,month:0
+msgid "Month to display in the report"
+msgstr "Mes a mostrar en el informe"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator.report,november:0
+#: selection:df.budget.plan.real.area.wizard,month:0
+#: code:df_budget_plan_real_area_month_report.py:14
+#, python-format
+msgid "November"
+msgstr "Noviembre"
+
+#. module: df_budget_planning_area
+#: selection:df.budget.plan.indicator.report,type:0
+msgid "View"
+msgstr "Vista"
+
+#. module: df_budget_planning_area
+#: view:df.budget.plan.real.area.wizard:0
+#: model:ir.actions.act_window,name:df_budget_planning_area.df_action_plan_real_area_wizard_form
+msgid "Execution of budget"
+msgstr "Ejecución del presupuesto"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator.report,october:0
+#: selection:df.budget.plan.real.area.wizard,month:0
+#: code:df_budget_plan_real_area_month_report.py:13
+#, python-format
+msgid "October"
+msgstr "Octubre"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,dev_second_quarter:0
+msgid "D. 2nd Quarter"
+msgstr "D. 2do Trimestre"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator.report,january:0
+#: selection:df.budget.plan.real.area.wizard,month:0
+#: code:df_budget_plan_real_area_month_report.py:4
+#, python-format
+msgid "January"
+msgstr "Enero"
+
+#. module: df_budget_planning_area
+#: model:ir.model,name:df_budget_planning_area.model_df_budget_plan_real_area_wizard
+msgid "Wizard to launch and print Execution Reports"
+msgstr "Wizard para lanzar e imprimir los informes de ejecución del presupuesto"
+
+#. module: df_budget_planning_area
+#: selection:df.budget.plan.real.area.wizard,period:0
+msgid "All months"
+msgstr "Todos los meses"
+
+#. module: df_budget_planning_area
+#: report:df.budget.plan.real.area.report:0
+msgid "R"
+msgstr "R"
+
+#. module: df_budget_planning_area
+#: help:df.budget.plan.indicator.report,income:0
+msgid "Select whether the indicator is income"
+msgstr "Seleccione si el indicador es de ingreso"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator.report,outcome:0
+msgid "Outcome"
+msgstr "Egreso"
+
+#. module: df_budget_planning_area
+#: report:df.budget.plan.real.area.report:0
+msgid "Nov"
+msgstr "Nov"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.area.wizard,code:0
+msgid "Code"
+msgstr "Código"
+
+#. module: df_budget_planning_area
+#: view:df.budget.plan.indicator:0
+#: view:df.budget.plan.indicator.report:0
+msgid "P.JUN"
+msgstr "P.JUN"
+
+#. module: df_budget_planning_area
+#: view:df.budget.plan.indicator:0
+#: view:df.budget.plan.indicator.report:0
+msgid "P.JUL"
+msgstr "P.JUL"
+
+#. module: df_budget_planning_area
+#: report:df.budget.plan.real.area.report:0
+msgid "Sep"
+msgstr "Sep"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.real.area.wizard,period:0
+msgid "Period"
+msgstr "Período"
+
+#. module: df_budget_planning_area
+#: report:df.budget.plan.real.area.annual.report:0
+#: report:df.budget.plan.real.area.month.report:0
+#: report:df.budget.plan.real.area.quarter.report:0
+#: report:df.budget.plan.real.area.report:0
+#: report:df.budget.plan.real.projected.report:0
+msgid "MU:"
+msgstr "UM:"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator.report,september:0
+#: selection:df.budget.plan.real.area.wizard,month:0
+#: code:df_budget_plan_real_area_month_report.py:12
+#, python-format
+msgid "September"
+msgstr "Septiembre"
+
+#. module: df_budget_planning_area
+#: view:df.budget.plan.indicator:0
+#: view:df.budget.plan.indicator.report:0
+msgid "P.FEB"
+msgstr "P.FEB"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,real_september:0
+#: field:df.budget.plan.indicator.report,real_september:0
+msgid "R.SEP"
+msgstr "R.SEP"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,dev_april:0
+msgid "D.APR"
+msgstr "D.ABR"
+
+#. module: df_budget_planning_area
+#: view:df.budget.plan.area.wizard:0
+#: view:df.budget.plan.real.area.wizard:0
+#: view:df.budget.plan.real.projected.wizard:0
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: df_budget_planning_area
+#: report:df.budget.plan.real.projected.report:0
+msgid "Estimated"
+msgstr "Estimado"
+
+#. module: df_budget_planning_area
+#: view:df.budget.plan.indicator:0
+#: view:df.budget.plan.indicator.report:0
+msgid "P.NOV"
+msgstr "P.NOV"
+
+#. module: df_budget_planning_area
+#: selection:df.budget.plan.real.area.wizard,period:0
+msgid "A month"
+msgstr "Un mes"
+
+#. module: df_budget_planning_area
+#: view:df.budget.plan.real.area.wizard:0
+#: view:df.budget.plan.real.projected.wizard:0
+msgid "Enter the data required to filter the information"
+msgstr "Entre los datos requeridos para filtrar la información"
+
+#. module: df_budget_planning_area
+#: model:ir.model,name:df_budget_planning_area.model_df_budget_plan_indicator_report
+msgid "Analitic Report of Real Executed"
+msgstr "Reporte Analítico del Real Ejecutado"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,real_january:0
+#: field:df.budget.plan.indicator.report,real_january:0
+msgid "R.JAN"
+msgstr "R.ENE"
+
+#. module: df_budget_planning_area
+#: report:df.budget.plan.real.area.annual.report:0
+#: report:df.budget.plan.real.area.month.report:0
+#: report:df.budget.plan.real.area.quarter.report:0
+msgid "Deviation"
+msgstr "Desviación"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,dev_august:0
+msgid "D.AUG"
+msgstr "D.AGO"
+
+#. module: df_budget_planning_area
+#: report:df.budget.plan.real.area.report:0
+msgid "Mar"
+msgstr "Mar"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.area.wizard,currency:0
+#: field:df.budget.plan.indicator.report,currency_id:0
+#: help:df.budget.plan.indicator.report,currency_id:0
+#: field:df.budget.plan.real.area.wizard,currency:0
+#: field:df.budget.plan.real.projected.wizard,currency:0
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator.report,may:0
+#: report:df.budget.plan.real.area.report:0
+#: code:df_budget_plan_real_area_month_report.py:8
+#, python-format
+msgid "May"
+msgstr "May"
+
+#. module: df_budget_planning_area
+#: selection:df.budget.plan.real.area.wizard,month:0
+msgid "May"
+msgstr "Mayo"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator.report,type:0
+msgid "Type"
+msgstr "Tipo"
+
+#. module: df_budget_planning_area
+#: report:df.budget.plan.real.area.annual.report:0
+#: report:df.budget.plan.real.area.month.report:0
+#: report:df.budget.plan.real.area.quarter.report:0
+#: report:df.budget.plan.real.projected.report:0
+msgid "Real"
+msgstr "Real"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator.report,february:0
+#: selection:df.budget.plan.real.area.wizard,month:0
+#: code:df_budget_plan_real_area_month_report.py:5
+#, python-format
+msgid "February"
+msgstr "Febrero"
+
+#. module: df_budget_planning_area
+#: view:df.budget.plan.indicator:0
+#: model:ir.model,name:df_budget_planning_area.model_df_budget_plan_indicator
+msgid "Plan Indicators"
+msgstr "Indicadores"
+
+#. module: df_budget_planning_area
+#: help:df.budget.plan.real.area.wizard,quarter:0
+msgid "Quarter to display in the report"
+msgstr "Trimestre a mostrar en el informe"
+
+#. module: df_budget_planning_area
+#: selection:df.budget.plan.real.area.wizard,quarter:0
+msgid "2nd Quarter"
+msgstr "2do Trimestre"
+
+#. module: df_budget_planning_area
+#: view:df.budget.plan.indicator:0
+#: view:df.budget.plan.indicator.report:0
+msgid "P.AUG"
+msgstr "P.AGO"
+
+#. module: df_budget_planning_area
+#: view:df.budget.plan.indicator:0
+#: view:df.budget.plan.indicator.report:0
+msgid "P.SEP"
+msgstr "P.SEP"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator.report,april:0
+#: selection:df.budget.plan.real.area.wizard,month:0
+#: code:df_budget_plan_real_area_month_report.py:6
+#, python-format
+msgid "April"
+msgstr "Abril"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,dev_september:0
+msgid "D.SEP"
+msgstr "D.SEP"
+
+#. module: df_budget_planning_area
+#: view:df.budget.plan.area.wizard:0
+#: model:ir.actions.act_window,name:df_budget_planning_area.df_action_budget_plan_area_wizard_form
+msgid "Create Budget Plan From Areas"
+msgstr "Crear Plan de Presupuesto Desde las Áreas"
+
+#. module: df_budget_planning_area
+#: model:ir.actions.report.xml,name:df_budget_planning_area.df_budget_plan_real_projected_report
+msgid "Projection of budget"
+msgstr "Proyección del presupuesto"
+
+#. module: df_budget_planning_area
+#: selection:df.budget.plan.real.area.wizard,quarter:0
+msgid "4th Quarter"
+msgstr "4to Trimestre"
+
+#. module: df_budget_planning_area
+#: help:df.budget.plan.area.wizard,analytic_account_id:0
+msgid "Select whether the plan is for a cost center, are analytic accounts representing departments, projects or other structures within the company."
+msgstr "Seleccionar si el plan es para un centro de costo, son las cuentas analíticas que representan a los departamentos, proyectos u otras estructuras presupuestables dentro de la empresa que generan ingresos y gastos."
+
+#. module: df_budget_planning_area
+#: help:df.budget.plan.indicator.report,analytic_account_id:0
+msgid "Analytic accounts representing departments, projects or other structures within the company."
+msgstr "Cuentas analíticas que representan departamentos, proyectos u otras estructuras dentro de la empresa a las cuales se asocian los ingresos y gastos para posteriores análisis."
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,real_october:0
+#: field:df.budget.plan.indicator.report,real_october:0
+msgid "R.OCT"
+msgstr "R.OCT"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,real_april:0
+#: field:df.budget.plan.indicator.report,real_april:0
+msgid "R.APR"
+msgstr "R.ABR"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.area.wizard,year:0
+#: field:df.budget.plan.indicator.report,year:0
+#: help:df.budget.plan.indicator.report,year:0
+#: field:df.budget.plan.real.area.wizard,year:0
+msgid "Year"
+msgstr "Año"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator.report,partner_id:0
+#: help:df.budget.plan.indicator.report,partner_id:0
+msgid "Customer/Supplier"
+msgstr "Cliente/Proveedor"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,dev_october:0
+msgid "D.OCT"
+msgstr "D.OCT"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator,real_fourth_quarter:0
+msgid "R. 4th Quarter"
+msgstr "R. 4to Trimestre"
+
+#. module: df_budget_planning_area
+#: field:df.budget.plan.indicator.report,total_annual:0
+#: report:df.budget.plan.real.area.report:0
+msgid "Total"
+msgstr "Total"
+
+#. module: df_budget_planning_area
+#: help:df.budget.plan.indicator.report,outcome:0
+msgid "Select whether the indicator is outcome"
+msgstr "Seleccione si el indicador es de egreso"
+
+#. module: df_budget_planning_area
+#: code:df_budget_plan_real_area_wizard.py:102
+#, python-format
+msgid "No approved general budget plan for the company with this datas."
+msgstr "No existe un Plan de Presupuesto General aprobado para la compañía en correspondencia con esos datos."
+
+#. module: df_budget_planning_area
+#: code:df_budget_plan_real_projected_wizard.py:43
+#, python-format
+msgid "No approved general budget plan for the company in actual year and this currency"
+msgstr "No existe un Plan de Presupuesto General aprobado para la compañía en el año actual y en esa moneda"
+
+#. module: df_budget_planning_area
+#: code:df_budget_plan_real_area_wizard.py:103
+#, python-format
+msgid "ATTENTION:"
+msgstr "ATENCIÓN:"
+
+#. module: df_budget_planning_area
+#: code:df_budget_planning_area_wizard.py:79
+#, python-format
+msgid "Select at least one indicators."
+msgstr "Seleccione al menos un indicador."
+
+#. module: df_budget_planning_area
+#: code:df_budget_plan_real_area_quarter_report.py:36
+#, python-format
+msgid "1st Quarter"
+msgstr "1er Trimestre"
+
+#. module: df_budget_planning_area
+#: code:df_budget_plan_real_area_quarter_report.py:37
+#, python-format
+msgid "2nd Quarter"
+msgstr "2do Trimestre"
+
+#. module: df_budget_planning_area
+#: code:df_budget_plan_real_area_quarter_report.py:38
+#, python-format
+msgid "3er Quarter"
+msgstr "3er Trimestre"
+
+#. module: df_budget_planning_area
+#: code:df_budget_plan_real_area_quarter_report.py:39
+#, python-format
+msgid "4th Quarter"
+msgstr "4to Trimestre"
+
+#. module: df_budget_planning_area
+#: code:df_budget_plan_real_area_report.py:31
+#: code:df_budget_plan_real_area_quarter_report.py:32
+#: code:df_budget_plan_real_area_month_report.py:33
+#: code:df_budget_plan_real_area_annual_report.py:34
+#, python-format
+msgid "Contracting"
+msgstr "Contratación"
+
+#. module: df_budget_planning_area
+#: code:df_budget_plan_real_area_report.py:31
+#: code:df_budget_plan_real_area_quarter_report.py:32
+#: code:df_budget_plan_real_area_month_report.py:33
+#: code:df_budget_plan_real_area_annual_report.py:34
+#, python-format
+msgid "Finance"
+msgstr "Finanzas"
+
+#. module: df_budget_planning_area
+#: code:df_budget_plan_real_area_report.py:31
+#: code:df_budget_plan_real_area_quarter_report.py:32
+#: code:df_budget_plan_real_area_month_report.py:33
+#: code:df_budget_plan_real_area_annual_report.py:34
+#, python-format
+msgid "Invoicing"
+msgstr "Facturación"
+
+#. module: df_budget_planning_area
+#: code:df_budget_plan_real_area_report.py:31
+#: code:df_budget_plan_real_area_quarter_report.py:32
+#: code:df_budget_plan_real_area_month_report.py:33
+#: code:df_budget_plan_real_area_annual_report.py:34
+#, python-format
+msgid "Payroll"
+msgstr "Nómina"
+
+#. module: df_budget_planning_area
+#: code:df_budget_plan_real_area_report.py:31
+#: code:df_budget_plan_real_area_quarter_report.py:32
+#: code:df_budget_plan_real_area_month_report.py:33
+#: code:df_budget_plan_real_area_annual_report.py:34
+#, python-format
+msgid "Purchases"
+msgstr "Compras"
+
+#. module: df_budget_planning_area
+#: code:df_budget_plan_real_area_report.py:31
+#: code:df_budget_plan_real_area_quarter_report.py:32
+#: code:df_budget_plan_real_area_month_report.py:33
+#: code:df_budget_plan_real_area_annual_report.py:34
+#, python-format
+msgid "Sales"
+msgstr "Ventas"
+
+#. module: df_budget_planning_area
+#: code:df_budget_planning_area_wizard.py:53
+#, python-format
+msgid "The year is not valid, only supports 4-digit numbers. Ex. %d, %d."
+msgstr "El año no es válido, solo admite números de 4 dígitos. Ej. %d, %d."
+
+#. module: df_budget_planning_area
+#: code:df_budget_planning_area_wizard.py:34
+#, python-format
+msgid "Please select only one plan in Approved state."
+msgstr "Seleccione solo un plan que se encuentre en estado "Aprobado"."

@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<openerp>
+    <data>
+		
+		<!-- View to select the details lines from the contract to create the order -->
+		<record model="ir.ui.view" id="view_purchase_contract_relation_form">
+			<field name="name">df.purchasae.make.contract.relation.form</field>
+			<field name="model">df.purchase.make.contract.relation</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Create Contract Proform from Purchase">
+					<group col="8" colspan="4">
+						<separator  string="Contract Detail lines" colspan="4"/>
+						<field name="contract_lines_ids" colspan="8" nolabel="1" readonly="1">
+							<tree colors="blue:(((dif_line_amount &lt; 0) and (contract_line_quantity != 0)) or ((0 &lt; dif_line_amount) and (alert==0)) or ((0 &lt; dif_line_amount) and (alert &lt; 0)));red:(contract_line_quantity==0) and (contract_line_amount==0)">
+								<field name="product_id" colspan="2"/>
+                                <field name="contract_line_quantity" />
+								<field name="product_price" />
+								<field name="contract_line_amount" />
+								<field name="amount_total" />
+								<field name="dif_line_amount" />
+								<field name="status_message" />
+								<field name="alert" invisible="1" />
+							</tree>
+						</field>
+						<separator string="Purchase Detail lines" colspan="4"/>						
+						<field name="order_lines_ids" colspan="8" nolabel="1" >
+							<tree options='{"addable": null}' editable="bottom" colors="blue:(alert &lt; 0);red:(alert == 0)" >
+								<field name="product_id" />
+								<field name="line_quantity" />
+								<field name="purchase_line_quantity" on_change="onchange_line_quantity(purchase_line_quantity, product_price)"/>
+                               	<field name="line_amount" />
+								<field name="product_price" />
+								<field name="purchase_line_amount" />
+ 								<field name="alert_message" colspan="2"/>
+ 								<field name="alert" invisible="1" /> 
+							</tree>
+						</field>
+						<newline/>
+						<label string="" colspan="6" />
+                        <field name="inconsistencies" />
+						<button name="compute_advance_lines" string="Compute" type="object" icon="gtk-execute" />
+						<label string="" colspan="6" />
+<!-- 				<button type="object" name="action_reset_validate" icon="gtk-execute" string="Reset Detail Lines"/> -->
+						<button special="cancel" string="Cancel" icon="gtk-cancel" colspan="1"/>
+						<button name="action_validate" string="Apply" 
+						      attrs="{'readonly':[('inconsistencies','=',True)]}"
+						      type="object" icon="gtk-apply" 
+						      colspan="1"/>
+					</group>
+				</form>
+			</field>
+		</record>
+               
+	</data>
+</openerp>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+	<!--
+    =========================
+    Account inherit
+    =========================
+   -->
+        <delete model="ir.values" search="[('name','=','Partner reconciliation')]"/>
+
+        <menuitem
+            action="account.action_account_moves_all_a"
+            icon="STOCK_JUSTIFY_FILL"
+            id="df_menu_action_account_moves_all"
+            parent="account.menu_action_account_moves_all"
+            sequence="1"
+            groups="account.group_account_user"
+        />
+
+        <record id="account.action_account_moves_all_a" model="ir.actions.act_window">
+            <field name="name">Journal Itemss</field>
+            <field name="res_model">account.move.line</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{}</field>
+            <field name="search_view_id" ref="account.view_account_move_line_filter"/>
+            <field name="help">This view can be used by accountants in order to quickly record entries in OpenERP. If you want to record a supplier invoice, start by recording the line of the expense account. OpenERP will propose to you automatically the Tax related to this account and the counterpart "Account Payable".</field>
+        </record>
+
+        <record id="df_account_partner_reconcile_view" model="ir.ui.view">
+            <field name="name">Partner Reconcilation Process</field>
+            <field name="model">account.partner.reconcile.process</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="account.account_partner_reconcile_view" />
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='next_partner_id']" position="before">
+                    <field name="actual_partner_id" colspan="4"/>
+                </xpath>
+                <xpath expr="//field[@name='next_partner_id']" position="after">
+                    <notebook colspan="4">
+                        <page string="Journal Items asscociated to Actual Partner">
+                            <field colspan="4" name="move_line_ids" readonly="1" nolabel="1" height="250" widget="one2many_list">
+                                <tree colors="blue:state == 'draft';black:state == 'posted'" string="Journal Items">
+                                    <field name="ref"/>
+                                    <field name="invoice" invisible="1"/>
+                                    <field name="income_outcome_selected_account" invisible="1"/>
+                                    <field name="outcome_selected_account" invisible="1"/>
+                                    <field name="name"/>
+                                    <field name="partner_id" on_change="onchange_partner_id(False,partner_id,account_id,debit,credit,parent.date,parent.journal_id)"/>
+                                    <field name="account_id" domain="[('journal_id','=',parent.journal_id),('company_id', '=', parent.company_id)]" on_change="onchange_account_id(account_id)"/>
+                                    <field name="date_maturity"/>
+                                    <field name="debit" sum="Total Debit"/>
+                                    <field name="credit" sum="Total Credit"/>
+                                    <field name="analytic_account_id" domain="[('type', '!=', 'view')]" groups="analytic.group_analytic_accounting" attrs="{'required': [('outcome_selected_account','!=',False)]}"/>
+                                    <field name="indicator_id" groups="analytic.group_analytic_accounting" attrs="{'required': [('analytic_account_id','!=',False),('income_outcome_selected_account','!=',False)]}"/>
+                                    <field name="amount_currency" groups="base.group_extended"/>
+                                    <field name="currency_id" groups="base.group_extended"/>
+                                    <field name="tax_code_id"/>
+                                    <field name="tax_amount"/>
+                                    <field name="move_id"/>
+                                    <field name="state"/>
+                                    <field name="reconcile_id"/>
+                                    <field name="reconcile_partial_id" groups="base.group_extended"/>
+                                </tree>
+                            </field>
+                        </page>
+                     </notebook>
+                </xpath>
+                <xpath expr="//tree[@string='Journal Items']" position="attributes">
+                        <attribute name="options">{"deletable": false, "addable": null, "isClarkGable": false, "editable": false}</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="ir_actions_server_action_wizard_reconcile_partner_process" model="ir.actions.server">
+            <field name="type">ir.actions.server</field>
+            <field name="condition">True</field>
+            <field name="state">code</field>
+            <field name="model_id" ref="base.model_ir_actions_todo"/>
+            <field eval="5" name="sequence"/>
+            <field name="code">
+# check for actual partner to reconcile
+account_partner_reconcile_process_obj = self.pool.get('account.partner.reconcile.process')
+account_partner_reconcile_process_obj._check_actual_actual_partner_id(cr, uid, context=context)
+action_ids = []
+# fetch the act_window actions related to reconcile partner process
+# wizards during the configuration process
+ref = self.pool.get('ir.model.data').get_object_reference(cr, uid, 'account', 'action_account_partner_reconcile')
+if ref:
+    action_ids += [ref[1]]
+todo_ids = pool.get('ir.actions.todo').search(cr, uid, [('action_id', 'in', action_ids)], context=context)
+pool.get('ir.actions.todo').write(cr, uid, todo_ids, {'state':'open','type':'automatic'}, context=context)
+action = pool.get('res.config').next(cr, uid, [], context)
+            </field>
+            <field name="name">Reconcile Partner Process Wizard</field>
+        </record>
+
+        <record id="menu_account_partner_reconcile" model="ir.ui.menu">
+            <field name="name">Reconciliation: Go to Next Partner</field>
+            <field eval="2" name="sequence"/>
+            <field name="parent_id" ref="account.menu_action_account_moves_all"/>
+            <field name="action" ref="ir_actions_server_action_wizard_reconcile_partner_process"/>
+        </record>
+
+        <!--<record id="df_reconcile_category_accounting_configuration" model="ir.actions.todo.category">-->
+            <!--<field name="name">Reconcile Asistant</field>-->
+            <!--<field name="sequence">6</field>-->
+        <!--</record>-->
+
+         <record id="account_partner_reconcile" model="ir.actions.todo">
+            <field name="action_id" ref="account.action_account_partner_reconcile"/>
+            <field name="category_id" ref="account.category_accounting_configuration"/>
+            <field name="sequence">6</field>
+            <field name="state">done</field>
+            <field name="type">manual</field>
+        </record>
+
+       <!--<menuitem id="menu_account_partner_reconcile" groups="account.group_account_user"-->
+                  <!--parent="account.menu_action_account_moves_all" action="ir_actions_server_action_wizard_reconcile_partner_process" sequence="2"/>-->
+
+  	</data>
+</openerp>

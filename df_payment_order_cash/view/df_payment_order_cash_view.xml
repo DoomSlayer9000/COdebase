@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+        <record id="df_payment_request_cash_tree_view" model="ir.ui.view">
+            <field name="name">df.cash.payment.request.tree</field>
+            <field name="model">df.cash.payment.request</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Payment request" options='{"deletable": false,"addable": null,"modifiers":{"isClarkGable": [["state","=","draft"]]}}'>
+                    <field name='payment_request_id' string="Type"/>
+                    <field name='payment_request_number' string="Number" />
+                    <field name='emission_date' />
+                    <field name='reception_date' />
+                    <field name='bank_account_id' string="Bank account" />
+                    <field name='partner_id' />
+                    <field name='reimbursement_id' />
+                    <field name='amount' />
+                    <field name='state' />
+                </tree>
+            </field>
+        </record>
+
+        <record id="df_payment_request_cash_form_view" model="ir.ui.view">
+            <field name="name">df.cash.payment.request.form</field>
+            <field name="model">df.cash.payment.request</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Cash Payment request" options='{"action_buttons":false}'>
+                    <separator orientation="horizontal" string="General information" colspan="4" />
+                    <group col="8" colspan="4">
+                        <field name='company_id' on_change="onchange_company_id(company_id,context)" />
+                        <field name='payment_request_type_id' string="Type" on_change="onchange_payment_request_type_id(payment_request_type_id, company_id,context)"/>
+                        <field name='payment_request_number' string="Number" />
+                        <!--field name='emission_date' on_change="onchange_check_emission_date(emission_date,context)"/-->
+                        <field name='emission_date'/>
+                        <field name='reception_date' on_change="onchange_check_reception_date(emission_date, reception_date,context)"/> 
+                        <field name='bank_account_id' string="Bank account" />
+                        <field name='supplier_id' />
+                        <field name='payment_request_id' string="Reference request"/>
+                        <field name='reimbursement_id' readonly="1" widget="selection" context="{'partner_invisible':True,'company_invisible':True,'petty_payment_vouchers_invisible':False,'advanced_traveler_payment_invisible':False,'fund_type':['reimbursement'],'fund_state':'constituted','nature':'credit','type':'reimbursement','dl_r':1}" />
+                     </group>
+                    <separator orientation="horizontal" string="Amount" colspan="4" />
+                    <group colspan="4">
+                        <field name='amount' />
+                        <field name='letter_amount' widget="char"/>
+                    </group>
+                    <notebook colspan="4">
+                        <page string="Detail Lines" >
+                            <field name='detail_lines_ids' nolabel="1" colspan="4" readonly="1" view_mode='tree'>
+                                <tree >
+                                    <field name='reference' />
+                                    <field name='financial_id' readonly="1"/>
+                                    <field name='account_analytic_id' />
+                                    <field name='amount' />
+                                    <field name='state' />
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Observation">
+                            <field name='observations' nolabel="1"/>
+                        </page>
+                    </notebook>
+                    <newline />
+                    <group col="7" colspan="4">
+                        <field name='state' widget='statusbar' colspan="3"/>
+                        <group colspan="3">
+                            <button name="payment_request_open" type="object" 
+                                icon="gtk-open" string="Open" 
+                                states="draft,pending" 
+                                groups="df_payment_request.group_po_admin,df_payment_request.group_po_cashier,df_payment_request.group_po_commercial,df_payment_request.group_po_roster"
+                            />
+
+                        </group>
+                    </group>
+
+                </form>
+            </field>
+        </record>
+        <record id="view_payment_request_cash_search" model="ir.ui.view">
+            <field name="name">df.cash.payment.request.search</field>
+            <field name="model">df.cash.payment.request</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Pay Cycle">
+                        <field name='emission_date' />
+                        <field name='reception_date'/> 
+                        <field name='bank_account_id' string="Bank account" />
+                        <field name='supplier_id' />
+                        <field name='payment_request_id' string="Reference request"/>
+                </search>
+            </field>
+        </record>
+        
+	
+		<!-- Payment request Cash  Action -->
+		<record id="df_action_payment_request_cash_tree" model="ir.actions.act_window">
+			<field name="name">Cash Payment request</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.cash.payment.request</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+            <field name="view_id" ref="df_payment_request_cash_tree_view" />
+            <field name="search_view_id" ref="view_payment_request_cash_search"/>
+<!--			<field name="context">{'provenance':'df_cash'}</field>
+			<field name="domain">[('provenance','=','df_cash')]</field> -->
+		</record>
+		<!-- End Payment request Cash  Action -->
+			
+		<!-- Payment request Cash  Menu -->
+		<!--<menuitem id="df_payment_request_cash_item_menu" name="Cash Payment request"
+			parent="df_cash.df_cash_group_menu" 
+			action="df_action_payment_request_cash_tree"
+            /> -->
+		<!-- End Payment request Cash  Menu -->
+	</data>
+</openerp>

@@ -1,0 +1,12 @@
+import df_fully_depreciated_assets_report
+import df_listed_inventory_number_report
+import df_general_reparation_report
+import df_account_balances_subaccount_report
+import df_valuation_report
+import df_assets_transfers_report
+import df_high_and_low_report
+import df_asset_by_area_report
+import df_sub_ledger_report
+import df_asset_control_report
+import df_month_depreciation_register
+# import df_resp_by_area_report

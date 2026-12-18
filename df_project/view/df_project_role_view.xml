@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+	
+	    <!-- Search View-->
+	    <record model="ir.ui.view" id="df_project_role_search_form_view">
+	        <field name="name">df.project.role.search</field>
+	        <field name="model">df.project.role</field>
+	        <field name="type">search</field>
+	        <field name="arch" type="xml">
+	            <search string="Role">
+	            	<field name="name" string="Role Name"/>
+	            </search>
+	        </field>
+    	</record>
+    	
+    	<!-- Form View -->
+		<record model="ir.ui.view" id="df_project_role_form_view">
+			<field name="name">df.project.role.form</field>
+			<field name="model">df.project.role</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Role">
+					<field colspan="4" name="name" string="Role Name" required="True" />
+					<field colspan="4" name="authority" string="Authority" />
+					<field colspan="4" name="responsibility" string="Responsibility" />
+					<field colspan="4" name="competency" string="Competency" />
+				</form>
+			</field>
+		</record>
+		
+		<!-- Tree View -->
+		<record model="ir.ui.view" id="df_project_role_tree_view">
+			<field name="name">df.project.role.tree</field>
+			<field name="model">df.project.role</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Roles">
+                    <field name="name" string="Role Name" />
+                    <field name="authority" string="Authority" />
+					<field name="responsibility" string="Responsibility" />
+					<field name="competency" string="Competency" />
+                </tree>
+			</field>
+		</record>
+		
+		<!-- Action -->
+		<record model="ir.actions.act_window" id="df_project_role_action_view">
+			<field name="res_model">df.project.role</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="help">.</field>
+		</record>		
+
+		<!-- Menuitems -->
+	    
+		<menuitem id="menu_desoft_role" name="Roles" action="df_project_role_action_view" menu="Role" parent="project.menu_project_config_project" sequence="4"/>
+	
+
+	</data>
+</openerp>

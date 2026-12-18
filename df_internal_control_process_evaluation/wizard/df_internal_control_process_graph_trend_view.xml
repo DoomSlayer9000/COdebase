@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+    <data>
+        <record model="ir.ui.view" id="df_internal_control_subprocess_eval_graph_trend_wizard">
+            <field name="name">df.internal.control.process.graph.trend.wizard</field>
+            <field name="model">df.internal.control.process.graph.trend</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Trend Assessments">  
+                    <separator string="Choose Structure" colspan="4"/>
+                    <field name="state" nolabel="1" colspan="4"/>
+                    <group colspan="4" attrs="{'invisible':[('state', '=', '')]}">
+                        <field name="organizational_unit_id" widget="selection" attrs="{'invisible': [('state','!=','unit')]}"/>
+                        <field name="subprocess_id" widget="selection" attrs="{'invisible': [('state','!=','subprocess')]}"/>
+                        <field name="process_id" widget="selection" attrs="{'invisible': [('state','!=','process')]}"/>
+                    </group>
+                    <group colspan="4" attrs="{'invisible':[('state', '=', '')]}">
+                        <separator string="Type Evaluation Period" colspan="4"/>
+                        <field name="periodicity" nolabel="1" colspan="4" widget="selection"/>
+                        <group colspan="4" attrs="{'invisible':[('periodicity', '=', False)]}">
+                            <field name="start_date" colspan="2"/>
+                            <field name="end_date" colspan="2"/>
+                        </group>
+                    </group>
+                    <group colspan="4" col="6">
+                        <button icon="gtk-cancel" special="cancel" string="Cancel"/>
+                        <button name="execute" icon="gtk-ok"  string="Ok" type="object"/>
+                    </group>
+               </form>
+            </field>
+        </record>    		
+        
+        <record id="action_df_internal_control_subprocess_eval_graph_trend" model="ir.actions.act_window">
+	        <field name="name">Trend Assessments</field>
+	        <field name="res_model">df.internal.control.process.graph.trend</field>
+	        <field name="view_id" ref="df_internal_control_subprocess_eval_graph_trend_wizard"/>
+	        <field name="view_type">form</field>
+	        <field name="view_mode">form</field>
+	        <field name="target">new</field>
+	    </record>
+            
+        <menuitem id="df_internal_control_graph_trend_item_menu" 
+                  name="Trend Assessments" 
+                  parent="df_internal_control_base.df_internal_control_graphing_group_menu" 
+                  action="action_df_internal_control_subprocess_eval_graph_trend"/>
+    </data>
+</openerp>

@@ -1,0 +1,21 @@
+<openerp>
+    <data>
+	<!--
+    =========================
+    Account inherit
+    =========================
+    -->
+		<!--  Form     -->
+		<record id="df_account_unreconcile_view_form_inherit" model="ir.ui.view">
+		    <field name="name">df.account.unreconcile.view.form.inherit</field>
+			<field name="model">account.unreconcile</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="account.account_unreconcile_view" />
+			<field name="arch" type="xml">
+				 <data>
+		            <xpath expr="//image[@name='terp-referer']" position="replace"/>
+	            </data>
+            </field>
+        </record>
+  	</data>
+</openerp>

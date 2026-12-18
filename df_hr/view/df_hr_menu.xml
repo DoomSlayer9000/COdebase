@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	
+	    <!-- rewriting menus, adding approve_contract group-->
+        <menuitem id="hr.menu_hr_root" icon="terp-hr" name="Human Resources" sequence="35"
+            groups="base.group_hr_manager,base.group_hr_user,base.group_user,df_hr_base.group_hr_my_user,group_hr_approve_contract"/>            
+        <menuitem id="hr.menu_hr_main" parent="hr.menu_hr_root" name="Hiring" sequence="20"
+        	groups="base.group_hr_manager,base.group_hr_user,base.group_user,df_hr_base.group_hr_my_user,group_hr_approve_contract"/>    
+    	<delete model="ir.ui.menu" search="[('name','=','Contracts'),('parent_id','=','Hiring')]"/>
+        
+    	
+		<!-- Employees  -->
+		<menuitem name="Employees" id="df_hr_base.df_hr_base_employee_item_menu" action="df_hr_employee_action"  sequence="1" parent="hr.menu_hr_main" groups="base.group_hr_manager,base.group_hr_user,base.group_user,df_hr_base.group_hr_my_user,group_hr_approve_contract"/>
+		
+		<menuitem id="hr.menu_hr_configuration" name="Configuration" parent="hr.menu_hr_root" groups="base.group_hr_manager,base.group_hr_user" sequence="150"/>
+	    <menuitem id="df_hr_reporting_analysis_group_menu" parent="hr.menu_hr_reporting" name="Analysis" sequence="1" groups="base.group_hr_manager,base.group_hr_user"/> 
+       
+	    
+	    <!-- Employee in position by article 
+		    <menuitem name="Not hired Personel" id="df_hr_employee_candidate_item_menu" action="df_hr_employee_candidate_action"  sequence="0" parent="hr.menu_hr_main" groups="base.group_hr_manager,base.group_hr_user,base.group_user,group_hr_approve_contract"/>
+		
+		    <menuitem name="Employee in position by article" id="df_hr_employee_article_position_item_menu" action="df_hr_employee_article_position_action" parent="df_hr_base.df_hr_job_group_menu" sequence="4" groups="base.group_hr_manager,base.group_hr_user"/>
+	  
+	    	<menuitem name="Workstations" id="df_hr_workstations_item_menu" action="df_hr_workstation_action" parent="df_hr_base.df_hr_job_group_menu" sequence="5" groups="base.group_hr_manager,base.group_hr_user"/>
+		-->
+	</data>
+</openerp>

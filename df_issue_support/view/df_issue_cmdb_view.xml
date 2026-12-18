@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+
+		<!-- Issue CMDB Config Items Form -->
+		<record id="df_issue_cmdb_configitem_form_view" model="ir.ui.view">
+			<field name="name">df.issue.cmdb.configitem.form</field>
+			<field name="model">df.issue.cmdb.configitem</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Configuration Item on CMDB">
+					<group col="2" colspan="2">	
+					    <field name="company_id" />										
+						<field name="partner_ids" invisible="True"/>
+						<field name="partner_id" domain="[('id', 'in', eval(partner_ids))]" string="Client"/>
+						<field name="date_updated" />
+						<field name="product_ids" invisible="True"/>	
+                        <field name="product_id" colspan="2" domain="[('id', 'in', eval(product_ids))]"  />
+                        <field name="module_ids" invisible="True"/>	
+                        <field name="module_id" colspan="2"  domain="[('id', 'in', eval(module_ids))]" />
+                        <field name="version_ids" invisible="True"/>	
+                        <field name="version_id" colspan="2"  domain="[('id', 'in', eval(version_ids))]" />
+					</group>
+					<group colspan="2" col="2">
+						<field name="name" select="1" />
+						<field name="category" select="1" />
+						<field name="description"  /> 
+					</group>                          
+				</form>
+			</field>
+		</record>
+
+		<!-- Issue CMDB Configuration Items Search View -->
+		<record model="ir.ui.view" id="df_issue_cmdb_configitem_search_view">
+			<field name="name">df.issue.cmdb.configitem.search</field>
+			<field name="model">df.issue.cmdb.configitem</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Configuration Items">
+				    <filter icon="STOCK_NETWORK" string="Hardware" 
+                        name="hardware"
+                        domain="[('category','=','hardware')]"
+                        help="Hardware Category" />
+                    <filter icon="STOCK_FLOPPY" string="Software" 
+                        name="software"
+                        domain="[('category','=','software')]"
+                        help="Software Category" />
+                    <filter icon="terp-partner" string="Human Resource" 
+                        name="hardware"
+                        domain="[('category','=','human resource')]"
+                        help="Human Resource Category" />   
+                   <filter icon="terp-product" string="Asset" 
+                        name="asset"
+                        domain="[('category','=','asset')]"
+                        help="Asset Category" />               
+                    
+                    <field name="partner_id" widget="selection" string="Client" />
+					<field name="product_id" widget="selection" />
+					<field name="name" />
+					<field name="description" />
+					
+					<newline/>  
+					<group expand="0" string="Group By...">
+                        <filter string="Category" icon="terp-hr"
+                            domain="[]" help="Group by Category"
+                            context="{'group_by':'category'}" />
+                        <filter string="Client" icon="terp-partner"
+                            domain="[]" help="Group by Partner"
+                            context="{'group_by':'partner_id'}" />
+                        <filter string="Product" icon="terp-product"
+                            domain="[]" help="Group by Product"
+                            context="{'group_by':'product_id'}" />
+                    </group>
+				</search>
+			</field>
+		</record>
+		
+		<!-- Open Config Items Form Action -->
+		<record id="df_action_cmdb_configitem_tree" model="ir.actions.act_window">
+			<!-- <field name="name">Configuration Items </field> -->
+			<field name="res_model">df.issue.cmdb.configitem</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_issue_cmdb_configitem_search_view" />
+		</record>
+
+		<!-- Issue CMDB Config Items Tree -->
+		<record id="df_issue_cmdb_configitem_tree_view" model="ir.ui.view">
+			<field name="name">df.issue.cmdb.configitem.tree</field>
+			<field name="model">df.issue.cmdb.configitem</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Configuration Items on CMDB">
+					<field name="partner_id" />
+					<field name="date_updated" />							
+                    <field name="product_id" />					
+					<field name="name" />
+					<field name="category" />
+					<field name="description"  /> 
+				</tree>
+			</field>
+		</record>
+
+		<!-- CMDB Config Item Group Menu  -->
+		<menuitem name="CMDB" id="df_cmdb_configitem_group_menu"  parent="df_issue.df_issue_top_menu" sequence="3"/>
+        <!-- CMDB Config Item Menu Item -->
+        <menuitem name="Configuration Items" action="df_action_cmdb_configitem_tree" id="df_cmdb_configitem_item_menu" parent="df_cmdb_configitem_group_menu" sequence="0"/>
+      
+
+	</data>
+</openerp>

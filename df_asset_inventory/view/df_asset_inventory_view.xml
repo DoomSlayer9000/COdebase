@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="view_asset_inventory_filter" model="ir.ui.view">
+            <field name="name">df.asset.inventory.search</field>
+            <field name="model">df.asset.inventory</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Assets Fixed Physical Inventories">
+                    <filter string="Draft" icon="terp-document-new" domain="[('state','=','draft')]" help="Draft inventories"/>
+                    <filter string="Confirmed" icon="terp-folder-green" domain="[('state','=','confirm')]" help="Confirmed inventories"/>
+                    <!--<filter string="Done" icon="terp-folder-blue" domain="[('state','=','done')]" help="Done inventories"/>-->
+                    <!--<filter string="Cancelled" icon="gtk-cancel" domain="[('state','=','cancel')]" help="Cancelled inventories"/>-->
+                    <separator orientation="vertical"/>
+                    <group>
+                        <field name="name"/>
+                        <field name="date"/>
+                        <field name="area" /><!--widget="selection"-->
+                    </group>
+                    <newline/>
+                    <group expand="0" string="Group By..." >
+                        <filter string="State" icon="terp-stock_effects-object-colorize" context="{'group_by':'state'}"/>
+                        <filter string="Date" icon="terp-go-month" domain="[]" context="{'group_by':'date'}"/>
+                        <filter string="Area" icon="terp-go-home" domain="[]" context="{'group_by':'area'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="view_asset_inventory_tree" model="ir.ui.view">
+            <field name="model">df.asset.inventory</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Assets Fixed Physical Inventories">
+                    <field name="name"/>
+                    <field name="date"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="area"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_asset_inventory_form" model="ir.ui.view">
+            <field name="name">df.asset.inventory.form</field>
+            <field name="model">df.asset.inventory</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Asset Fixed Physical Inventory">
+                    <group colspan="4">
+                        <separator string="General Information" colspan="4" />
+                        <field name="company_id" colspan="4" widget="selection" groups="base.group_multi_company"/>
+                        <field name="name"/>
+                        <field name="date"/>
+                        <field name="area" options='{"nocreate": 1}' on_change="on_change_area(area,asset_inventory_line_id)"/>
+                    </group>
+                    <group colspan="4">
+                        <separator string="Additional Information" colspan="4"/>
+                        <field name="responsible" widget="selection" options='{"rosend": "1"}'/>
+                        <field name="employee_id" widget="selection"/>
+                    </group>
+                    <notebook colspan="4">
+                        <page string="Inventory Details">
+                            <field colspan="4" name="asset_inventory_line_id" nolabel="1" attrs="{'readonly':['|',('area','=',False),('state','!=','draft')]}">
+                                <tree string="Asset Fixed" editable="bottom" options='{"nocreate": 1}'>
+                                    <field name="asset_id" options='{"nocreate": "1"}' domain="[('area','=',parent.area)]" on_change="on_change_inventory_line(asset_id)"/><!--domain="[('type','&lt;&gt;','service'),('store_warehouse_id','=',parent.warehouse_id)]"-->
+                                            <!--on_change="on_change_product_id(parent.warehouse_id,product_id,parent.date)"-->
+
+                                    <field name="inventory_number" options='{"rosend": "1"}'/>
+                                    <field name="category_id" options='{"rosend": "1"}' />
+                                    <!--<field name="date_high" options='{"rosend": "1"}'/>-->
+                                    <field name="purchase_value" options='{"rosend": "1"}'/>
+                                    <field name="amount" options='{"rosend": "1"}'/>
+                                    <!--<field name="date_low" options='{"rosend": "1"}'/>-->
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Notes">
+                            <field name="note" nolabel="1" />
+                        </page>
+                    </notebook>
+                    <group col="12" colspan="9">
+                        <field name="state" widget="statusbar" statusbar_visible="draft,confirm,done,cancel"
+                               statusbar_colors='{"cancel":"darkred","done":"blue","confirm":"green"}'/>
+                        <button name="confirm" states="draft" string="Confirm" help="Confirm this physical inventory" type="object" icon="gtk-apply"/>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_asset_inventory_form" model="ir.actions.act_window">
+            <field name="res_model">df.asset.inventory</field>
+            <!--<field name="view_type">form</field>-->
+            <field name="view_id" ref="view_asset_inventory_tree"/>
+            <field name="search_view_id" ref="view_asset_inventory_filter" />
+        </record>
+
+        <menuitem action="action_asset_inventory_form" id="menu_action_asset_inventory_form" parent="account_asset.menu_finance_assets"  name="Asset Fixed Physical Inventories"/>
+    </data>
+</openerp>

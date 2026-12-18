@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>     
+<openerp>
+    <data>
+	    <record model="ir.ui.view" id="df_internal_control_option_evaluation_tree_view">
+	        <field name="name">df.internal.control.option.evaluation.tree</field>
+	        <field name="model">df.internal.control.option.evaluation</field>
+	        <field name="type">tree</field>
+	        <field name="arch" type="xml">
+	            <tree string="Options Evaluations">
+	                <field name="name"/>
+	                <field name="variable_evaluation_id"/>
+                    <field name="value"/>
+	            </tree>
+	        </field>
+	    </record>  
+
+	    <record model="ir.ui.view" id="df_internal_control_option_evaluation_form_view">
+	        <field name="name">df.internal.control.option.evaluation.form</field>
+	        <field name="model">df.internal.control.option.evaluation</field>
+	        <field name="type">form</field>
+	        <field name="arch" type="xml">
+	            <form string="Option Evaluation" options='{"duplicate":{"dont_create":1}, "exceptions":["name"]}'>
+	                <field name="name" colspan="4"/>
+	                <field name="value"/>
+	                <field name="variable_evaluation_id" 
+                           on_change="onchange_optionevaluation(variable_evaluation_id)" 
+                           required="not context.get('form',False)" invisible="context.get('form',False)"/>
+	                <field name="evaluation_weighting" invisible="context.get('form',False)"
+                           options='{"rosend": true}'/>
+	                <group colspan="4" attrs="{'invisible':[('variable_evaluation_id','=',0)]}">
+                        <separator string="Options Evaluations associated to Variable Evaluation" colspan="4"/>
+                        <field name="option_evaluation_ids" colspan="4" nolabel="1"/>
+                    </group>
+                    <separator string="Description" colspan="4"/>
+                    <field name="description" colspan="4" nolabel="1" widget="text_wiki"/>
+	            </form>
+	        </field>
+	    </record>
+	    
+	    <!-- Option Evaluation Search -->
+         <record model="ir.ui.view" id="df_internal_control_option_evaluation_search_view">
+            <field name="name">df.internal.control.option.evaluation.search</field>
+            <field name="model">df.internal.control.option.evaluation</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search>
+                    <group>
+                        <field name="name" string="Option Evaluation"/>                        
+                        <field name="variable_evaluation_id" string="Variable Evaluation"/>
+                        <field name="value"/>                       
+                    </group>
+                    <newline/>
+                    <group string="Group by ...">
+                        <group>
+                            <filter string="Variable Evaluation" icon="terp-stock_format-scientific" 
+                            domain="[]" context="{'group_by':'variable_evaluation_id'}" 
+                            help="Group to the option evaluation according the variable evaluation"/>
+                            <separator orientation="vertical"/>                            
+                        </group>                                                                                                                         
+                    </group>                                                      
+                </search>
+            </field>
+         </record>
+            
+	    <record model="ir.actions.act_window" id="df_action_internal_control_option_evaluation_form">                    
+	        <field name="res_model">df.internal.control.option.evaluation</field>          
+	        <field name="view_type">form</field>
+	        <field name="view_mode">tree,form</field>        
+            <field name="limit">20</field>        
+	    </record>
+
+        <menuitem id="df_internal_control_option_evaluation_item_menu" 
+                  name="Option Evaluation" 
+                  parent="df_internal_control_base.df_internal_control_evaluation_subprocess_evaluation_group_menu" 
+                  action="df_action_internal_control_option_evaluation_form"
+                  sequence="2"/>
+        
+    </data>
+</openerp>
+    

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="df_hr_holiday_board_action" model="ir.actions.act_window">
+            <field name="name">Current employees with holiday</field>
+            <field name="res_model">df.hr.holidays.vacation.request</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('date_start','&lt;=', time.strftime('%Y-%m-%d')),('date_end','&gt;=', time.strftime('%Y-%m-%d'))]</field>
+            <field name="view_id" ref="df_hr_holidays_vacation_request_board_tree"/>
+        </record>
+        
+        <record id="df_hr_max_days_accum_holi_action" model="ir.actions.act_window">
+            <field name="name">Employees with overpassed or about to overpass in the next month the maximum of days to accumulate for holidays</field>
+            <field name="res_model">df.hr.holidays.subsidiary.ledger</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>  
+            <field name="domain">[('is_overpassed_max_accum_holi','=',True)]</field>
+            <field name="view_id" ref="df_hr_max_days_accum_holi_tree"/>
+        </record>
+        
+        <record id="board_df_hr_holidays_form" model="ir.ui.view">
+	        <field name="name">board.df.hr.form</field>
+	        <field name="model">board.board</field>
+	        <field name="type">form</field>
+	        <field name="arch" type="xml">
+	            <form string="Holidays Board">
+	                <board style="1">
+	                   <column>
+	                        <!--  
+	                    	<action name="%(df_hr_holiday_board_action)d"
+									string="Current employees with holiday"/>
+							-->
+							<action name="%(df_hr_max_days_accum_holi_action)d"
+									string="Employees with overpassed or about to overpass in the next month the maximum of days to accumulate for holidays"/>
+					   </column>                        
+	                </board>
+	            </form>
+	        </field>
+        </record>
+               
+        <record id="df_hr_holidays_board" model="ir.actions.act_window">
+			<field name="res_model">board.board</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>			 
+			<field name="view_id" ref="board_df_hr_holidays_form" />
+		</record>
+        
+        <menuitem id="df_hr_holidays_board_item_menu" action="df_hr_holidays_board" parent="hr.menu_hr_dashboard" name="Holidays Board" sequence="6" groups="base.group_user,base.group_hr_manager"/>
+         
+    </data>
+</openerp>

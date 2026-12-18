@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+       <record id="df_issue_support_by_department_report_wizard" model="ir.ui.view">
+            <field name="name">Issue Register</field>
+            <field name="model">df.issue.support.by.department.report.wizard</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Report"  >
+                    <group col="2" colspan="2">                          
+                          <group col="1" colspan="1">
+                              <separator string="Company" colspan="2"/>
+                              <field name="company_id" nolabel="1" on_change="onchange_company(company_id)"/>
+                              <separator string="Departament" colspan="2"/>
+                              <field name="section_id" domain="[('company_id','=',company_id)]" nolabel="1"/>
+                              <separator string="Product" colspan="2"/>
+                              <field name="product_id" nolabel="1"/>                              
+                              <separator string="Initial Date" colspan="2"/>
+                              <field name="initial_date" nolabel="1"/> 
+                          </group> 
+                          <group col="1" colspan="1">
+                              <separator string="Client" colspan="2"/>
+                              <field name="partner_id" nolabel="1"/>
+                              <separator string="State" colspan="2"/>
+                              <field name="state" nolabel="1"/> 
+                              <separator string="End Date" colspan="2"/>
+                              <field name="end_date" nolabel="1"/>
+                          </group> 
+                                                                 	
+                        <separator string="" colspan="2"/>
+                       
+                        <group colspan="2" col="2">
+                            <button icon='gtk-cancel' special="cancel" string="Cancel" />
+                            <button name="print_report" string="Print Report" colspan="1" type="object" icon="gtk-print" />
+                        </group>
+                        
+                    </group>
+                </form>
+            </field>
+        </record>
+                     
+        <record id="df_action_issue_support_by_department_report_wizard" model="ir.actions.act_window">
+            <field name="name">Issue Register</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.issue.support.by.department.report.wizard</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="context">{'report_id':'df.issue.support.by.department.report'}</field>
+            <field name="view_id" ref="df_issue_support_by_department_report_wizard"/>
+        </record>
+                
+        <record id="df_action_issue_support_medium_solved_time_report_wizard" model="ir.actions.act_window">
+            <field name="name">Issue Support Medium Solved Time Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.issue.support.by.department.report.wizard</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="context">{'report_id':'df.issue.support.medium.solved.time.report'}</field>
+            <field name="view_id" ref="df_issue_support_by_department_report_wizard"/>
+        </record>       
+	</data>
+</openerp>

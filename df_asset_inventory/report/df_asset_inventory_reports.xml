@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <report auto="False" id="df_asset_report_inventory_mismatch"
+                model="df.asset.inventory"
+                name="inventory_mismatch"
+                rml="df_asset_inventory/report/df_asset_inventory_mismatch.rml"
+                string="Mismatch Physical Inventory"
+                header="False"
+                multi="True" />
+	
+	<report auto="False" id="df_asset_inventory_fixed"
+    		model="df.asset.inventory"
+    		name="list_by_area_fixed_asset"
+    		rml="df_asset_inventory/report/df_asset_fixed_inventory.rml"
+    		string="List for Physical Inventory of Fixed Asset"
+    		header="False"
+    		multi="True" />
+
+    	<report auto="False" id="df_asset_inventory_list_fixed"
+    		model="df.asset.inventory"
+    		name="asset_fixed_inventory_list"
+    		rml="df_asset_inventory/report/df_asset_fixed_inventory_list.rml"
+    		string="Asset Fixed Physical Inventory List"
+    		header="False"
+    		multi="True" />
+
+        <report auto="False" id="df_asset_planning_fixed_inventory"
+            model="df.asset.planning" name="df_asset_planning_fixed_inventory"
+            rml="df_asset_inventory/report/df_asset_planning_fixed_inventory.rml"
+            string="Planning of Fixed Inventory"
+            header="False"
+            multi="True"/>
+
+
+    </data>
+</openerp>

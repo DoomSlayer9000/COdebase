@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data noupdate="1">
+
+        <record id="seq_type_statement" model="ir.sequence.type">
+            <field name="name">Statement Sequences</field>
+            <field name="code">statement.sequence</field>
+        </record>
+
+        <record id="seq_statement_sequence" model="ir.sequence">
+            <field name="name">Statement Sequences</field>
+            <field name="code">statement.sequence</field>
+            <field name="padding">0</field>
+            <field name="prefix">%(year)s_</field>
+            
+        </record>
+        
+        <record id="seq_transaction" model="ir.sequence.type">
+            <field name="name">Transaction Sequences</field>
+            <field name="code">transaction.sequence</field>
+        </record>
+
+        <record id="seq_transaction1" model="ir.sequence">
+            <field name="name">Transaction Sequences</field>
+            <field name="code">transaction.sequence</field>
+            <field name="padding">0</field>
+        </record>
+<!-- 14 noviembre 5:00pm -->
+    </data>
+</openerp>

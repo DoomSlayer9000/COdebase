@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	
+	<record id="df_indicator_form_view" model="ir.ui.view">
+		<field name="name">df.budget.indicator.form.inherit.view</field>
+		<field name="model">df.indicator</field>
+		<field name="type">form</field>
+		<field name="inherit_id" ref="df_indicator.df_indicator_form_view" />
+		<field name="arch" type="xml">
+				<page string="Notes" position="before">
+					<page string="Budget">
+						<field name="controllable_budget"/>
+					</page>
+				</page>
+		</field>
+	</record>
+	
+	<record model="ir.ui.view" id="df_indicator_tree_view">
+		<field name="name">df.budget.indicator.tree.inherit.view</field>
+		<field name="model">df.indicator</field>
+		<field name="type">tree</field>
+		<field name="priority" eval="1"/>
+		<field name="inherit_id" ref="df_indicator.df_indicator_tree_view" />
+		<field name="arch" type="xml">
+				<field name="active" position="before">
+					<field name="controllable_budget"/>
+				</field>
+		</field>
+	</record>
+	
+	<record id="df_indicator_search_view" model="ir.ui.view">
+        <field name="name">df.budget.indicator.search.inherit.view</field>
+        <field name="model">df.indicator</field>
+        <field name="type">search</field>
+        <field name="inherit_id" ref="df_indicator.df_indicator_search_view" />
+        <field name="arch" type="xml">
+            		<filter string="Disabled" position="before">
+	                	<filter icon="terp-check" string="Controllable" help="Controllable indicators" domain="[('controllable_budget','=',True)]"/>
+	                	<separator orientation="vertical"/>
+	            	</filter>
+        </field>
+    </record>
+	
+	</data>
+</openerp> 

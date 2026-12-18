@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <!-- Possible Negative Manifestation Form -->		 
+            <record model="ir.ui.view" id="df_internal_control_possiblenemanif_tree_view">
+                <field name="name">df.internal.control.possiblenemanif.tree</field>
+                <field name="model">df.internal.control.possiblenemanif</field>
+                <field name="type">tree</field>
+                <field name="arch" type="xml">                   
+                    <tree string="Possible Negative Manifestations" editable="bottom">
+                        <field name="name" select="1"/>                                               
+                    </tree>                    
+                </field>
+            </record>
+         		
+        <!-- Actions -->                    
+            <record model="ir.actions.act_window" id="df_action_internal_control_possiblenemanif_form">                             
+                <field name="res_model">df.internal.control.possiblenemanif</field>		   
+                <field name="view_type">form</field>
+                <field name="view_mode">tree</field>     
+                <field name="limit">20</field>                          
+            </record>
+
+        <!-- Menus -->
+		<menuitem id="df_internal_control_process_management_possible_negative_manifestation_possiblenm_item_menu"
+                 name="Possible Negative Manifestation" 
+                 parent="df_internal_control_base.df_internal_control_process_management_top_menu" 
+                 action="df_action_internal_control_possiblenemanif_form" sequence="9"/>        
+    
+    </data>
+</openerp>
+ 

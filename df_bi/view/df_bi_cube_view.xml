@@ -1,0 +1,488 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+
+ 
+    # ------------------------------------------------------------------
+    # Schema
+    # ------------------------------------------------------------------
+
+    <record model="ir.ui.view" id="view_df_bi_schema_tree">
+        <field name="name">df.bi.schema.tree</field>
+        <field name="model">df.bi.schema</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Schemas">
+                <field name="name"/>
+                <field name="database_id"/>
+            </tree>
+        </field>
+    </record>
+    
+    <record model="ir.ui.view" id="view_df_bi_schema_form">
+        <field name="name">df.bi.schema.form</field>
+        <field name="model">df.bi.schema</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Schema">
+              <field name="name" select="1" colspan="2" options='{"regex":"^[a-zA-Zá-úüÁ-ÚÜ\\d][a-zA-Zá-úüÁ-ÚÜ\\-_\\ \\.\\d/]+$", "invalidMsg": "El campo no debe estar vacío ni contener caracteres extraños."}'/>
+              <field name="database_id" select="2" colspan="2"/>
+              <field name="note" colspan="4"/>
+            </form>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="action_df_bi_schema_form">
+        <field name="res_model">df.bi.schema</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>        
+    </record>
+
+    
+
+    # ------------------------------------------------------------------
+    # Cubes 
+    # ------------------------------------------------------------------
+
+    <record model="ir.ui.view" id="view_df_bi_cube_tree">
+        <field name="name">df.bi.cube.tree</field>
+        <field name="model">df.bi.cube</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Cubes">
+                <field name="name" select ="1"/>
+                <field name="schema_id" select ="1"/>            
+            </tree>
+        </field>
+    </record>
+    <!-- View for js invocation  -->
+    <record model="ir.ui.view" id="view_df_bi_cube_form">
+        <field name="name">df.bi.cube.form</field>
+        <field name="model">df.bi.cube</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Cube">
+                <field name="name" colspan="4" readonly="0" options='{"regex":"^[a-zA-Zá-úüÁ-ÚÜ\\d][a-zA-Zá-úüÁ-ÚÜ\\-_\\ \\.\\d/]+$", "invalidMsg": "El campo no debe estar vacío ni contener caracteres extraños."}'/>
+                <field name="schema_id" on_change="on_change_schema(schema_id)" readonly="1" options='{"rosend": "1"}'/>
+                <field name="fact_table" colspan = "2" domain = "[('hide', '=', False)]"/>
+                <newline/>                
+                <notebook colspan = "4">
+                <page string="Dimensions usages">
+                <field name="dimension_ids" colspan="4" nolabel="1">
+                	<tree>
+                		<field name="name"/>
+		                <field name="foreign_key"/>
+		                <field name="dimension"/>
+                	</tree>
+                </field>
+                </page>
+                <page string="Measures"> 
+                <field name="measure_ids" colspan="4" nolabel="1">
+                	<tree>
+                		<field name="name"/>
+                		<field name="cube_id"/>
+                	</tree>
+                </field>
+                </page>
+                </notebook>
+            </form>
+        </field>
+    </record>
+    
+    <!-- View for xml invocation  -->
+     <record model="ir.ui.view" id="view_df_bi_cube_form_xml_invocation">
+        <field name="name">df.bi.cube.form</field>
+        <field name="model">df.bi.cube</field>
+        <field name="type">form</field>
+        <field name="priority">1</field>
+        <field name="arch" type="xml">
+            <form string="Cube">
+                <field name="name" colspan="4" readonly="0" options='{"regex":"^[a-zA-Zá-úüÁ-ÚÜ\\d][a-zA-Zá-úüÁ-ÚÜ\\-_\\ \\.\\d/]+$", "invalidMsg": "El campo no debe estar vacío ni contener caracteres extraños."}'/>
+                <field name="schema_id" on_change="on_change_schema(schema_id)"/>
+                <field name="fact_table" colspan = "2" domain = "[('hide', '=', False)]"/>
+                <newline/>                
+                <notebook colspan = "4">
+                <page string="Dimensions usages">
+                <field name="dimension_ids" colspan="4" nolabel="1">
+                	<tree>
+                		<field name="name"/>
+		                <field name="foreign_key"/>
+		                <field name="dimension"/>
+                	</tree>
+                </field>
+                </page>
+                <page string="Measures"> 
+                <field name="measure_ids" colspan="4" nolabel="1">
+                	<tree>
+                		<field name="name"/>
+                		<field name="cube_id"/>
+                	</tree>
+                </field>
+                </page>
+                </notebook>
+            </form>
+        </field>
+    </record>
+    <record id="df_bi_cube_filter" model="ir.ui.view">
+            <field name="name">df.bi.cube.select</field>
+            <field name="model">df.bi.cube</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search>
+	                <field name="name"/>
+	                <field name="schema_id"/>    
+	                <newline/>
+                    <group expand="1" string="Group by...">
+                        <filter string="Schema" name="Esquema" icon="terp-stock_symbol-selection" domain="[]" context="{'group_by':'schema_id'}" />                                  
+                    </group>      
+                </search>
+            </field>
+        </record>
+    <record model="ir.actions.act_window" id="action_df_bi_cube_form">
+        <field name="res_model">df.bi.cube</field>
+        <field name="view_type">form</field>
+        <field name="context">{'js': False}</field>  
+    </record>
+
+
+    # ------------------------------------------------------------------
+    # Dimensions Usage
+    # ------------------------------------------------------------------
+
+    <record model="ir.ui.view" id="view_df_bi_dimension_usage_tree">
+        <field name="name">df.bi.dimension.usage.tree</field>
+        <field name="model">df.bi.dimension.usage</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Dimensions Usages">
+                <field name="name"/>
+                <field name="cube_id"/>
+                <field name="foreign_key"/>
+                <field name="dimension"/>                
+            </tree>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="view_df_bi_dimension_usage_form">
+        <field name="name">df.bi.dimension.usage.form</field>
+        <field name="model">df.bi.dimension.usage</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Dimension Usage">
+                <field name="name" select="1" colspan = "2" options='{"regex":"^[a-zA-Zá-úüÁ-ÚÜ\\d][a-zA-Zá-úüÁ-ÚÜ\\-_\\ \\.\\d/]+$", "invalidMsg": "El campo no debe estar vacío ni contener caracteres extraños."}'/>
+                <field name="cube_id" select="1" colspan = "2" on_change="onChangeCube(cube_id)" readonly="context.get('js',True)" options='{"rosend": "1"}'/>
+                <field name="foreign_key" colspan = "2"/>
+                <field name="dimension" colspan = "2" />
+            </form>
+        </field>
+    </record>
+    <record id="df_bi_usage_group" model="ir.ui.view">
+            <field name="name">df.bi.dimension.usage.select</field>
+            <field name="model">df.bi.dimension.usage</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search>
+                	<group expand="1">
+                       	 <field name="name"/>
+                       	 <field name="cube_id"/>                  
+                    </group>
+                    <newline/>
+                    <group expand="1" string="Group by...">
+                        <filter string="Dimension" name="Dimension" icon="terp-stock_symbol-selection" domain="[]" context="{'group_by':'dimension'}" />    
+                         <filter string="Cube" name="Cubo" icon="terp-stock_symbol-selection" domain="[]" context="{'group_by':'cube_id'}" />                        
+                    </group>
+                </search>
+            </field>
+        </record>
+    <record model="ir.actions.act_window" id="action_df_bi_dimension_usage_form">
+        <field name="res_model">df.bi.dimension.usage</field>
+        <field name="view_type">form</field>   
+        <field name="context">{'js': False}</field>     
+    </record>
+    
+     # ------------------------------------------------------------------
+    # Dimensions
+    # ------------------------------------------------------------------
+
+    <record model="ir.ui.view" id="view_df_bi_dimension_tree">
+        <field name="name">df.bi.dimension.tree</field>
+        <field name="model">df.bi.dimension</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Dimensions">
+                <field name="name"/>
+                <field name="table"/>
+                <field name="primary_key"/>
+            </tree>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="view_df_bi_dimension_form">
+        <field name="name">df.bi.dimension.form</field>
+        <field name="model">df.bi.dimension</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Dimension">
+                <field name="name" select="1" colspan = "2" options='{"regex":"^[a-zA-Zá-úüÁ-ÚÜ\\d][a-zA-Zá-úüÁ-ÚÜ\\-_\\ \\.\\d/]+$", "invalidMsg": "El campo no debe estar vacío ni contener caracteres extraños."}'/>
+                <field name="table" colspan = "2" domain = "[('hide', '=', False)]" on_change="onChangeTable(table)"/>
+                <field name="primary_key"/>
+                <separator colspan="4" string="Hierarchies"/>
+                <field name="hierarchy_ids" colspan="4" nolabel="1">
+                	<tree>
+                		<field name="name"/>
+                	</tree>
+                </field>
+            </form>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="action_df_bi_dimension_form">
+        <field name="res_model">df.bi.dimension</field>
+        <field name="view_type">form</field>
+    </record>
+    
+    
+
+    # ------------------------------------------------------------------
+    # Hierarchies
+    # ------------------------------------------------------------------
+	
+    <record model="ir.ui.view" id="view_df_bi_hierarchy_tree">
+        <field name="name">df.bi.hierarchy.tree</field>
+        <field name="model">df.bi.hierarchy</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Hierarchies">
+                <field name="name"/>
+                <field name="dimension_id"/>
+            </tree>
+        </field>
+    </record>   
+    <record model="ir.ui.view" id="view_df_bi_hierarchy_form">
+        <field name="name">df.bi.hierarchy.form</field>
+        <field name="model">df.bi.hierarchy</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Hierarchy">
+                <field name="name" select="1" options='{"regex":"^[a-zA-Zá-úüÁ-ÚÜ\\d][a-zA-Zá-úüÁ-ÚÜ\\-_\\ \\.\\d/]+$", "invalidMsg": "El campo no debe estar vacío ni contener caracteres extraños."}'/>
+                <field name="dimension_id" select="1" readonly="not context.get('xml',False)" options='{"rosend": "1"}'/>
+                <separator string="Levels" colspan="4"/>
+                <field name="level_ids" colspan="4" nolabel="1">
+                	<tree>
+                		<field name="name"/>
+		                <field name="label"/>                
+		                <field name="label_attribute" />
+                	</tree>
+                </field>
+            </form>
+        </field>
+    </record>    
+    <record id="df_bi_jeq_filter" model="ir.ui.view">
+            <field name="name">df.bi.hierarchy.select</field>
+            <field name="model">df.bi.hierarchy</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search>
+	                <field name="name"/>
+	                <field name="dimension_id"/>   
+                </search>
+            </field>
+        </record>
+    <record model="ir.actions.act_window" id="action_df_bi_hierarchy_form">
+        <field name="res_model">df.bi.hierarchy</field>
+        <field name="view_type">form</field>     
+        <field name="context">{'xml': True}</field>  
+    </record>
+
+
+    # ------------------------------------------------------------------
+    # Levels
+    # ------------------------------------------------------------------
+
+    <record model="ir.ui.view" id="view_df_bi_level_tree">
+        <field name="name">df.bi.level.tree</field>
+        <field name="model">df.bi.level</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Levels">
+                <field name="name"/>
+                <field name="hierarchy_id"/>
+                <field name="label"/>                
+                <field name="label_attribute" />
+            </tree>
+        </field>
+    </record>
+    <!-- View for js invocation  -->
+    <record model="ir.ui.view" id="view_df_bi_level_form">
+        <field name="name">df.bi.level.form</field>
+        <field name="model">df.bi.level</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Level"> 
+                <field name="name" select="1" colspan="4" />
+                <field name="hierarchy_id" select="1" readonly="not context.get('xml',False)" options='{"rosend": "1"}'/>
+                <field name="label" colspan = "2" options='{"regex":"^[a-zA-Zá-úüÁ-ÚÜ\\d][a-zA-Zá-úüÁ-ÚÜ\\-_\\ \\.\\d/]+$", "invalidMsg": "El campo no debe estar vacío ni contener caracteres extraños."}'/>
+                <field name="label_attribute" colspan = "2" />
+                <separator string="Attributes" colspan="4"/>
+                <field name="attribute" nolabel="1" colspan="4" context="{'level_id': active_id}">
+                	<tree string="Attribute" editable="bottom">
+                		<field name="name" select="1" options='{"regex":"^[a-zA-Z\\d][a-zA-Z_\\d/]+$", "invalidMsg": "El campo no debe estar vacío ni contener caracteres extraños."}'/>
+		                <field name="order" select="2"/>
+		                <field name="level_id" on_change="on_change_level(level_id,parent.hierarchy_id)" readonly="True" select="3"/>
+		                <field name="columns" select="4"/>
+                	</tree>
+                </field>
+            </form>
+       </field>
+    </record>
+    <!-- View for xml invocation  -->
+    <record model="ir.ui.view" id="view_df_bi_level_form_xml_invocation">
+        <field name="name">df.bi.level.form</field>
+        <field name="model">df.bi.level</field>
+         <field name="priority">1</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Level"> 
+                <field name="name" select="1" colspan="4" />
+                <field name="hierarchy_id" select="1"/>
+                <field name="label" colspan = "2" options='{"regex":"^[a-zA-Zá-úüÁ-ÚÜ\\d][a-zA-Zá-úüÁ-ÚÜ\\-_\\ \\.\\d/]+$", "invalidMsg": "El campo no debe estar vacío ni contener caracteres extraños."}'/>
+                <field name="label_attribute" colspan = "2" />
+                <separator string="Attributes" colspan="4"/>
+                <field name="attribute" nolabel="1" colspan="4" context="{'level_id': active_id}">
+                	<tree string="Attribute" editable="bottom">
+                		<field name="name" select="1" options='{"regex":"^[a-zA-Z\\d][a-zA-Z_\\d/]+$", "invalidMsg": "El campo no debe estar vacío ni contener caracteres extraños."}'/>
+		                <field name="order" select="2"/>
+		                <field name="level_id" on_change="on_change_level(level_id,parent.hierarchy_id)" readonly="True" select="3"/>
+		                <field name="columns" select="4"/>
+                	</tree>
+                </field>
+            </form>
+       </field>
+    </record>
+    <record id="df_bi_level_filter" model="ir.ui.view">
+            <field name="name">df.bi.level.select</field>
+            <field name="model">df.bi.level</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">               
+                	<search>
+	               		<field name="name"/>
+	                	<field name="hierarchy_id"/>   
+	                	<newline/>                
+                    	<group expand="1" string="Group by...">
+                    	    <filter string="Hierarchy" name="Hierarchy" icon="terp-stock_symbol-selection" domain="[]" context="{'group_by':'hierarchy_id'}" />                                  
+                   	 </group> 
+                </search>
+            </field>
+        </record>
+    <record model="ir.actions.act_window" id="action_df_bi_level_form">
+        <field name="res_model">df.bi.level</field>
+        <field name="view_type">form</field>        
+    </record>
+    
+     # ------------------------------------------------------------------
+    # Attributes
+    # ------------------------------------------------------------------
+
+    <record model="ir.ui.view" id="view_df_bi_attribute_tree">
+        <field name="name">df.bi.attribute.tree</field>
+        <field name="model">df.bi.attribute</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Attributes">  
+                <field name="name" select="1"/>
+                <field name="order" select="2"/>
+                <field name="level_id" select="3"/>
+                <field name="columns" select="4"/>
+            </tree>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="view_df_bi_attribute_form">
+        <field name="name">df.bi.attribute.form</field>
+        <field name="model">df.bi.attribute</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Attribute">
+            	<field name="name" select="1" options='{"regex":"^[a-zA-Z\\d][a-zA-Z_\\d/]+$", "invalidMsg": "El campo no debe estar vacío ni contener caracteres extraños."}'/>
+                <field name="order" select="2"/>
+                <field name="level_id"  on_change="on_change_level(level_id)" readonly="not context.get('xml',False)" options='{"rosend": "1"}'/>
+                <field name="columns" select="4"/>
+            </form>
+       </field>
+    </record>
+     <record id="df_bi_attr_filter" model="ir.ui.view">
+            <field name="name">df.bi.attribute.select</field>
+            <field name="model">df.bi.attribute</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search>
+	                <field name="name"/>
+	                <newline/>                
+                    <group expand="1" string="Group by...">
+                        <filter string="Level" name="level" icon="terp-stock_symbol-selection" domain="[]" context="{'group_by':'level_id'}" />     
+                        <filter string="Order" name="order" icon="terp-stock_symbol-selection" domain="[]" context="{'group_by':'order'}" />                                  
+                    </group>  	    
+                </search>
+            </field>
+        </record>
+    <record model="ir.actions.act_window" id="action_df_bi_attribute_form">
+        <field name="res_model">df.bi.attribute</field>
+        <field name="view_type">form</field>
+        <field name="context">{'xml': True}</field>
+    </record>
+
+
+    # ------------------------------------------------------------------
+    # Measure
+    # ------------------------------------------------------------------
+
+    <record model="ir.ui.view" id="view_df_bi_measure_tree">
+        <field name="name">df.bi.measure.tree</field>
+        <field name="model">df.bi.measure</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Measures">
+                <field name="name"/>
+                <field name="cube_id"/>
+            </tree>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="view_df_bi_measure_form">
+        <field name="name">df.bi.measure.form</field>
+        <field name="model">df.bi.measure</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Measure">
+                <field name="name" select="1" options='{"regex":"^[a-zA-Zá-úüÁ-ÚÜ\\d][a-zA-Zá-úüÁ-ÚÜ\\-_\\ \\.\\d/]+$", "invalidMsg": "El campo no debe estar vacío ni contener caracteres extraños."}'/>
+                <field name="cube_id" select="1" on_change="on_change_cube(cube_id)" readonly="not context.get('xml',False)" options='{"rosend": "1"}'/>
+                <newline/>
+                <group colspan="4">
+                <newline/>
+                <field name="value_column" select="1"/>
+                <field name="agregator" select="2"/>
+           		</group>
+            </form>
+            
+        </field>
+    </record>
+    <record id="df_bi_measure_filter" model="ir.ui.view">
+            <field name="name">df.bi.measure.select</field>
+            <field name="model">df.bi.measure</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search>
+	                <field name="name"/>
+                	<field name="cube_id"/>
+                	<newline/>
+                	<group expand="1" string="Group by...">
+                        <filter string="Cube" name="cube" icon="terp-stock_symbol-selection" domain="[]" context="{'group_by':'cube_id'}" />
+                    </group> 
+                </search>                
+                
+            </field>
+        </record>
+    <record model="ir.actions.act_window" id="action_df_bi_measure_form">
+        <field name="res_model">df.bi.measure</field>
+        <field name="view_type">form</field>
+        <field name="context">{'xml': True}</field>
+    </record>
+        
+
+</data>
+</openerp>
+

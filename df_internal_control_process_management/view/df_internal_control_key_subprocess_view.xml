@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<record model="ir.ui.view" id="df_internal_control_key_subprocess_tree_view">
+            <field name="name">df.internal.control.key.subprocess.tree</field>
+            <field name="model">df.internal.control.key.subprocess</field>
+            <field name="priority">16</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Key Subprocesses"
+                    options='{"deletable": false, "addable": null}'
+                    colors="green:is_key_subprocess == True; gray:is_key_subprocess == False">
+                    <field name="key_process_id" select="1"/>              
+                    <field name="subprocess_id" select="1"/>
+                    <field name="result_total"/>
+                    <field name="result_sum_impact"/>
+                    <field name="result_porcent_impact" widget="progressbar"/>
+                    <field name="is_key_subprocess" invisible="1"/>
+                </tree>
+            </field>
+        </record>
+        
+        <record model="ir.ui.view" id="df_internal_control_key_subprocess_form_view">
+            <field name="name">df.internal.control.key.subprocess.form</field>
+            <field name="model">df.internal.control.key.subprocess</field>
+            <field name="type">form</field>
+            <field name="priority">16</field>
+            <field name="arch" type="xml">
+                <form string="Key Subprocess" options='{"duplicate": false}'>
+                    <field name="key_process_id" 
+                            on_change="onchange_subprocess_domain(key_process_id)"
+                            invisible="context.get('form', False)"
+                            readonly="True"/>
+                    <field name="subprocess_id"
+                            domain="[('process_id', '=', process_id)]"
+                            options='{"nocreate": true, "noopen": true}'
+                            readonly="True"/>
+                    <group colspan="4" col="6">
+                        <field name="result_total"/>
+                        <field name="result_sum_impact"/>
+                        <field name="result_porcent_impact" widget="progressbar" 
+                        options='{"modifiers": {"color":{"green": [["is_key_subprocess", "&#61;", 1]], "gray": [["is_key_subprocess", "&#61;", 0]]}}}'/>
+                        <field name="process_id" invisible="1"/>
+                        <field name="is_key_subprocess" invisible="1"/>
+                    </group>
+                    <notebook colspan="4">
+                        <page string="Key Subprocess / Strategic Objective">
+                            <field name="key_subprocess_strategic_ids" colspan="4" nolabel="1">
+                                <tree editable="bottom"
+                                options='{"deletable": false, "addable": null}'>
+                                    <field name="objectivestrategic_id" readonly="True"/>
+                                    <field name="value" 
+                                        on_change="onchange_check_value(value)"/>                                                                       
+                                </tree>
+                                <form>
+                                    <field name="objectivestrategic_id"/>
+                                    <field name="value"/>                                                                       
+                                </form>
+                            </field>
+                        </page>                        
+                    </notebook>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="df_action_internal_control_key_subprocess_form">
+            <field name="res_model">df.internal.control.key.subprocess</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="df_internal_control_key_subprocess_tree_view"/>
+        </record>
+
+		<menuitem id="df_key_subprocess_item_menu"
+			name="Key Subprocess"
+			parent="df_internal_control_base.df_internal_control_process_management_top_menu"
+			action="df_action_internal_control_key_subprocess_form" sequence="11"/>
+	</data>
+</openerp>

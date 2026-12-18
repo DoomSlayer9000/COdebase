@@ -1,0 +1,22 @@
+<openerp>
+    <data>
+	
+    =========================
+    Account inherit
+    =========================
+
+		<!-- Tree -->
+		<record id="df_view_account_gain_loss_tree_inherit" model="ir.ui.view">
+            <field name="name">df.view.account.gain.loss.tree.inherit</field>
+            <field name="model">account.account</field>
+            <field name="type">tree</field>
+            <field name="inherit_id" ref="account.view_account_gain_loss_tree" />
+            <field name="arch" type="xml">
+                <xpath expr="//tree[@string='Unrealized Gains and losses']" position="attributes">
+                    <attribute name="options">{"deletable": false, "addable": null}</attribute>
+                </xpath>   
+            </field>
+        </record>
+        
+  	</data>
+</openerp>

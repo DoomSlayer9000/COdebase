@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<openerp>
+	<data>
+		<record id="df_payment_request_payroll_config_form" model="ir.ui.view">
+            <field name="name">df.payment.request.payroll.config.form</field>
+            <field name="model">df.payment.request.payroll.config</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+            	<form string="Payment Order">
+            	    <separator string="Payment Order" colspan="6"/>
+	                <group col="2" colspan="3">
+	                    <field name="title" select="1"/>
+	                    <field name="payment_request_type_id" select="0"/>
+	                    <field name="bank_account_id" select="0"
+                               domain="[('partner_id', '=', partner_company_id),('close_account', '=', False)]" context="{'companies':True}"
+                               options='{"nocreate": "1"}'/>
+                        <field name="partner_company_id"/>
+	                </group>
+	                <separator string="" colspan="6"/>
+	                <group col="4" colspan="3">
+	                    <field name="salary_rule_id" select="1"/>
+	                    <field name="supplier_id" select="1" on_change = "onchange_supplier(supplier_id, context)"/>
+	                    <field name="payroll_id" select="0"/>
+	                    <field name="supplier_bank_account_id" select="0" domain="[('partner_id','=', supplier_id)]"/>
+	                    <field name="financial_id" select="0"/>
+	                    <field name="is_by_employee" select="0"/>
+	                </group>
+	                <field name='partner_company_id' invisible='1' />
+                </form>
+            </field>
+        </record>
+        
+        <record id="df_payment_request_payroll_config_tree" model="ir.ui.view">
+			<field name="name">df.payment.request.payroll.config.tree</field>
+			<field name="model">df.payment.request.payroll.config</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Payment Orders">
+	            	<field name="title" />
+	                <field name="payroll_id" />
+	                <field name="salary_rule_id" />
+	                <field name="supplier_id" />
+	                <field name="bank_account_id" />
+				</tree>
+			</field>
+		</record>
+		
+		<record id="df_payment_request_payroll_config_action" model="ir.actions.act_window">
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.payment.request.payroll.config</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="df_payment_request_payroll_config_tree"/>
+        </record>
+
+		<menuitem id="menu_df_payment_request_payroll_config_view" action="df_payment_request_payroll_config_action"
+			parent="hr_payroll.payroll_configure" sequence="87" name="Payment Orders"/>
+	</data>
+</openerp>

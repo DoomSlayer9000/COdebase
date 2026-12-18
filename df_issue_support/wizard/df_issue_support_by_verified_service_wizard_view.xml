@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+       <record id="df_issue_support_by_verified_service_wizard_form_view" model="ir.ui.view">
+            <field name="name">Verified Issues</field>
+            <field name="model">df.issue.support.by.verified.service.wizard.form.view</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Report"  >
+                    <group col="2" colspan="2">     
+                          <field name="company_id"/>              
+                          <group col="1" colspan="1">
+                              <field name="initial_date"/> 
+                          </group> 
+                          <group col="1" colspan="1">
+                              <field name="end_date"/>
+                          </group> 
+                                                                 	
+                        <separator string="" colspan="2"/>
+                       
+                        <group colspan="2" col="2">
+                            <button icon='gtk-cancel' special="cancel" string="Cancel" />
+                            <button name="print_report" string="Print Report" colspan="1" type="object" icon="gtk-print" />
+                        </group>
+                        
+                    </group>
+                </form>
+            </field>
+        </record>
+        
+        <record id="df_action_issue_support_by_verified_service_wizard_form" model="ir.actions.act_window">
+            <field name="name">Verified Issues</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.issue.support.by.verified.service.wizard</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="context">{'report_id':'df.issue.support.by.verified.service.report'}</field>
+            <field name="view_id" ref="df_issue_support_by_verified_service_wizard_form_view"/>
+        </record>
+        
+        <record id="df_action_issue_support_channel_response_wizard" model="ir.actions.act_window">
+            <field name="name">Issue and Channel Response Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.issue.support.by.verified.service.wizard</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="context">{'report_id':'df.issue.support.channel.response.report'}</field>
+            <field name="view_id" ref="df_issue_support_by_verified_service_wizard_form_view"/>
+        </record>
+        
+        <record id="df_action_issue_support_solved_by_KB_wizard" model="ir.actions.act_window">
+            <field name="name">Issues Solved by KB Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.issue.support.by.verified.service.wizard</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="context">{'report_id':'df.issue.support.solved.by.KB.report'}</field>
+            <field name="view_id" ref="df_issue_support_by_verified_service_wizard_form_view"/>
+        </record>
+        
+        <record id="df_action_issue_support_planified_calls_wizard" model="ir.actions.act_window">
+            <field name="name">Phone Calls</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.issue.support.by.verified.service.wizard</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="context">{'report_id':'df.issue.support.planified.calls.report'}</field>
+            <field name="view_id" ref="df_issue_support_by_verified_service_wizard_form_view"/>
+        </record>
+	</data>
+</openerp>

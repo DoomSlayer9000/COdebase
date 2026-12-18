@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+
+    	<record id="df_purchase_order_picking_form_view" model="ir.ui.view">
+	    	<field name="name">purchase.order.picking.inherits2</field>
+		    <field name="model">purchase.order</field>
+		    <field name="type">form</field>
+		    <field name="inherit_id" ref="purchase.purchase_order_form"/>
+		    <field name="arch" type="xml">
+		    	<field name="invoice_ids" position="after" >
+		    		<separator string="Receptions" colspan="4"/>
+		    		<field colspan="4" name="picking_ids" groups="base.group_extended" nolabel="1"/>
+	    		</field>
+    		</field>
+		</record>  
+		
+    </data>
+</openerp>

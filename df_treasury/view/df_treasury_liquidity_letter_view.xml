@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+		<!-- Liquidity credit Customer Action -->
+		<record id="df_action_liquidity_letter_customer_tree" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.finance.document</field>
+			<field name="context" eval="{'type':'liquidity_letter','nature':'credit','pad_r':True,'dom_t':['liquidity_letter'],'dom_t_c':['check','transfer'],'customer':True,'not_adv':True}"/>
+			<field name="domain">[('type','=','liquidity_letter'),('nature','=','credit')]</field>
+		</record>
+        <record model="ir.actions.act_window.view" id="df_action_liquidity_letter_cust_tree">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_finance.df_finance_document_tree_view"/>
+            <field name="act_window_id" ref="df_action_liquidity_letter_customer_tree"/>
+        </record>
+        <record model="ir.actions.act_window.view" id="df_action_liquidity_letter_cust_form">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="df_finance.df_finance_document_form_view"/>
+            <field name="act_window_id" ref="df_action_liquidity_letter_customer_tree"/>
+        </record>
+		<!-- End Liquidity credit Customer Action -->
+
+		<!-- Liquidity credit Customer Menu 
+		<menuitem id="df_liquidity_letter_customer_item_menu" name="Liquidity credit"
+			parent="df_customers_payments_group_menu" action="df_action_liquidity_letter_customer_tree"
+			sequence="2" />
+		     End Liquidity credit Customer Menu -->
+		
+		<!-- Liquidity letter Supplier Action -->
+		<record id="df_action_liquidity_letter_supplier_tree" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.finance.document</field>
+			<field name="context" eval="{'type':'liquidity_letter','nature':'debit','pad_r': True,'dom_t':['liquidity_letter'],'dom_t_c':['check','transfer'],'supplier':True,'dd_r':True,'not_adv':True}"/>
+			<field name="domain">[('type','=','liquidity_letter'),('nature','=','debit')]</field>
+		</record>
+        <record model="ir.actions.act_window.view" id="df_action_liquidity_letter_sup_tree">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_finance.df_finance_document_tree_view"/>
+            <field name="act_window_id" ref="df_action_liquidity_letter_supplier_tree"/>
+        </record>
+        <record model="ir.actions.act_window.view" id="df_action_liquidity_letter_sup_form">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="df_finance.df_finance_document_form_view"/>
+            <field name="act_window_id" ref="df_action_liquidity_letter_supplier_tree"/>
+		</record>
+		<!-- End Liquidity letter Supplier Action -->
+
+		<!-- Liquidity letter Supplier Menu
+		<menuitem id="df_liquidity_supplier_item_menu" name="Liquidity letter"
+			parent="df_suppliers_payments_group_menu" action="df_action_liquidity_letter_supplier_tree"
+			sequence="2" />
+			 End Liquidity letter Supplier Menu -->
+	</data>
+</openerp>

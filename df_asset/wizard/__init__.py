@@ -1,0 +1,5 @@
+#import df_account_report_responsibility_act_wizard
+import df_initial_load_asset_wizard
+import df_close_initial_loading_asset
+import df_automatic_depreciation
+import df_asset_module_wizard

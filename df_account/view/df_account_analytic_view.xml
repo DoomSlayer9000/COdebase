@@ -1,0 +1,23 @@
+<openerp>
+    <data>
+	<!-- 
+    =====================================
+    Account Analytic Redefitinition
+    =====================================
+     -->
+        <record id="df_account_analytic_form_view_inherit" model="ir.ui.view">
+            <field name="name">df.account.analytic.form.inherit</field>
+            <field name="model">account.analytic.account</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="account.view_account_analytic_account_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="/form/notebook/page[@string='Account Data']/group[@name='contract']/field[@name='date_start']" position="attributes">
+                	<attribute name="on_change">onchange_date(date_start,date)</attribute>
+                </xpath>
+                <xpath expr="/form/notebook/page[@string='Account Data']/group[@name='contract']/field[@name='date']" position="attributes">
+                	<attribute name="on_change">onchange_date(date_start,date)</attribute>
+                </xpath>
+            </field>
+        </record>
+  	</data>
+</openerp>

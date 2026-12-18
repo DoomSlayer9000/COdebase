@@ -1,0 +1,325 @@
+<?xml version="1.0"?>
+<document filename="contract_annexe.pdf">
+  <template pageSize="(595.0,842.0)" title="Contract annexes" author="Fidel Jimenez Sanzano, Ismel Rabaza" allowSplitting="20">
+    <pageTemplate id="first">
+      <frame id="first" x1="57.0" y1="57.0" width="481" height="728"/>
+	  	<pageGraphics>
+			<fill color="black"/>
+			<stroke color="black"/>
+			<setFont name="DejaVu Sans" size="8"/>
+			<drawString x="1.0cm" y="28.3cm"> [[ formatLang(time.strftime("%Y-%m-%d"), date=True) ]]  [[ time.strftime("%H:%M") ]]</drawString>			
+			<setFont name="DejaVu Sans Bold" size="10"/>
+			<drawCentredString x="11.1cm" y="28.3cm">[[ company.partner_id.name ]]</drawCentredString>
+			<lines>1.0cm 28.1cm 20.1cm 28.1cm</lines>
+		</pageGraphics>
+    </pageTemplate>
+  </template>
+  <stylesheet>
+    <blockTableStyle id="Standard_Outline">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="Tabla1">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="Tabla2">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="Tabla3">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="Tabla4">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="Tabla5">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="Tabla6">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="Tabla7">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+	<blockTableStyle id="Tabla8">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+      <lineStyle kind="LINEBELOW" colorName="#000000" start="0,0" stop="0,0"/>
+      <lineStyle kind="LINEBELOW" colorName="#000000" start="0,-1" stop="0,-1"/>
+    </blockTableStyle>
+    <initialize>
+      <paraStyle name="all" alignment="justify"/>
+    </initialize>
+    <paraStyle name="P1" fontName="Helvetica" fontSize="10.0" leading="13" alignment="LEFT"/>
+    <paraStyle name="P2" fontName="Helvetica" fontSize="11.0" leading="14" alignment="CENTER"/>
+    <paraStyle name="P3" fontName="Helvetica" fontSize="11.0" leading="14" alignment="LEFT"/>
+    <paraStyle name="P4" fontName="Helvetica" fontSize="11.0" leading="14" alignment="LEFT"/>
+    <paraStyle name="P5" fontName="Helvetica"/>
+    <paraStyle name="P6" fontName="Helvetica" fontSize="9.0" leading="13" alignment="LEFT"/>
+    <paraStyle name="P7" fontName="Helvetica" alignment="CENTER"/>
+    <paraStyle name="P8" fontName="Helvetica-Bold" fontSize="9.0" leading="13" alignment="LEFT"/>
+    <paraStyle name="P9" fontName="Helvetica-Bold" fontSize="10.0" leading="13" alignment="RIGHT"/>
+    <paraStyle name="P10" fontName="Helvetica" fontSize="11.0" leading="14" alignment="LEFT"/>
+    <paraStyle name="P11" fontName="Helvetica" alignment="LEFT"/>
+    <paraStyle name="P12" fontName="Helvetica-Bold" alignment="CENTER"/>
+    <paraStyle name="P13" fontName="Helvetica" fontSize="10.0" leading="13" alignment="LEFT"/>
+    <paraStyle name="P14" fontName="Helvetica" fontSize="10.0" leading="13" alignment="LEFT"/>
+    <paraStyle name="P15" fontName="Helvetica-Bold" alignment="CENTER"/>
+	<paraStyle name="P16" fontName="Helvetica" fontSize="10.0" leading="13" alignment="LEFT" spaceBefore="4.0" spaceAfter="4.0"/>
+	<paraStyle name="P17" fontName="Helvetica" fontSize="10.0" leading="13" alignment="LEFT" spaceBefore="0.0" spaceAfter="2.0"/>
+    <paraStyle name="Standard" fontName="Helvetica"/>
+    <paraStyle name="Heading" fontName="Helvetica" fontSize="14.0" leading="17" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="Text body" fontName="Helvetica" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="List" fontName="Helvetica" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="Caption" fontName="Helvetica" fontSize="12.0" leading="15" spaceBefore="6.0" spaceAfter="6.0"/>
+    <paraStyle name="Index" fontName="Helvetica"/>
+    <paraStyle name="Table Contents" fontName="Helvetica"/>
+    <paraStyle name="Table Heading" fontName="Helvetica" alignment="CENTER"/>
+    <images/>
+  </stylesheet>
+  <story>  	
+    <para style="P15">MODIFICACIÓN DEL CONTRATO DE TRABAJO POLITICA DE EMPLEO.</para>
+    <para style="P15">ANEXO AL CONTRATO</para>
+    <para style="P15">CAPÍTULO I ARTÍCULO 3 RESOLUCIÓN 8/2005</para>
+	<para style="P16">
+      <font color="white"> </font>
+    </para>
+    <para style="P2">[[repeatIn(objects,'movement')]]</para>
+    <para style="P3"><font face="Helvetica">Nombre del trabajador: </font>[[ movement.employee_id.full_name ]]</para>
+    <para style="P4"><font face="Helvetica">No. Carné de Identidad: </font>[[ movement.employee_id.identification_id ]]</para>
+    <para style="P16">
+      <font color="white"> </font>
+    </para>
+    <para style="P10">La modificación al CONTRATO DE TRABAJO original está dado por:</para>
+    <para style="P16">
+      <font color="white"> </font>
+    </para>
+	
+    <para style="P10">a) [[ movement.motive_id.code=="00" and "_X__" or "____" ]] Por voluntad de las partes.</para>
+    <para style="P10">b) [[ movement.motive_id.code=="01" and "_X__" or "____" ]] Por cambio de ocupación o cargo.</para>
+    <para style="P10">c) [[ movement.motive_id.code=="02" and "_X__" or "____" ]] Por cambio en la naturaleza de la actividad.</para>
+    <para style="P10">d) [[ movement.motive_id.code=="03" and "_X__" or "____" ]] Por las estipulaciones en los contratos colectivo de trabajo.</para>
+    <para style="P10">e) [[ movement.motive_id.code=="04" and "_X__" or "____" ]] Por disposición legal. </para>
+    <para style="P10">f) [[ "_X__" if movement.motive_id.code=="05" or movement.motive_id.code=="06" else "____" ]] Por movimientos internos entre unidades. [[ movement.motive_id.code=="06" and "_X__" or "____" ]] Provisional [[ movement.motive_id.code=="05" and "_X__" or "____" ]] Permanente</para>
+    <para style="P10">g) [[ "_X__" if movement.motive_id.code=="07" or movement.motive_id.code=="08" else "____" ]] Por sanción laboral. [[ movement.motive_id.code=="08" and "_X__" or "____" ]] Provisional [[ movement.motive_id.code=="07" and "_X__" or "____" ]] Permanente</para>
+    <para style="P10">h) [[ movement.motive_id.code=="09" and "_X__" or "____" ]] Por vencimiento de la sanción laboral.</para>
+    <para style="P10">i) [[ movement.motive_id.code=="010" and "_X__" or "____" ]] Para rectificar errores cometidos en el movimiento anterior.</para>
+    <para style="P10">j) [[ "_X__" if movement.motive_id.code not in ["00","01","02","03","04","05","06","07","08","09","010"] else "____" ]] Otros (especificar).</para>
+    <para style="P17">
+      <font color="white"> </font>
+    </para>
+	<blockTable colWidths="482.0" style="Tabla8">
+      <tr>
+        <td>
+          <para style="P10"><font color="white">-</font>[[ movement.motive_id.code not in ["00","01","02","03","04","05","06","07","08","09","010"] and movement.motive_id.name[:75] ]]</para>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <para style="P10"><font color="white">-</font>[[ movement.motive_id.code not in ["00","01","02","03","04","05","06","07","08","09","010"] and movement.motive_id.name[75:] ]]</para>
+        </td>
+      </tr>
+    </blockTable>
+	<para style="P16">
+      <font color="white"> </font>
+    </para>
+    <para style="P16">
+      <font color="white"> </font>
+    </para>
+    <para style="P12">SITUACIÓN ACTUAL</para>
+
+    <blockTable colWidths="50,170.0,105.0,160.0" style="Tabla6">
+      <tr>
+        <td>
+          <para style="P8">Cargo:</para>
+        </td>
+        <td>
+          <para style="P6">[[ movement.position_id ]]</para>
+        </td>  
+        <td>
+          <para style="P8">Área de trabajo:</para>
+        </td>
+        <td>
+          <para style="P6">[[ movement.department_id ]]</para>
+        </td>
+      </tr>
+    </blockTable>    
+
+    <blockTable colWidths="145.0,144.0,92.0,102.0" style="Tabla1">
+      <tr>
+        <td>
+          <para style="P8">Categoría Ocupacional:</para>
+        </td>
+        <td>
+          <para style="P6">[[ movement.occupational_cat_id ]]</para>
+        </td>
+        <td>
+          <para style="P8">Grupo Escala:</para>
+        </td>
+        <td>
+          <para style="P6">[[ movement.salarial_group_id ]]</para>
+        </td>
+      </tr>
+    </blockTable>
+   
+    <blockTable colWidths="105.0,41.0,32.0,31.0,34.0,33.0,41.0,31.0,38.0,32.0,32.0,31.0" style="Tabla2">
+      <tr>
+        <td>
+          <para style="P8">Salario escala:</para>
+        </td>
+        <td>
+          <para style="P6">[[ movement.salary_scale ]]</para>
+        </td>
+        <td>
+          <para style="P8">Tec:</para>
+        </td>
+        <td>
+          <para style="P6">[[ get_other_payments(movement.other_payment_ids)['TECNICO'] ]] </para>
+        </td>
+        <td>
+          <para style="P8">CLA:</para>
+        </td>
+        <td>
+          <para style="P6">[[ get_other_payments(movement.other_payment_ids)['CLA'] ]] </para>
+        </td>
+        <td>
+          <para style="P8">CIES:</para>
+        </td>
+        <td>
+          <para style="P6"> [[ get_other_payments(movement.other_payment_ids)['CIES'] ]]   </para>
+        </td>
+        <td>
+          <para style="P8">HI:</para>
+        </td>
+        <td>
+          <para style="P6">[[ get_other_payments(movement.other_payment_ids)['HI'] ]] </para>
+        </td>
+        <td>
+          <para style="P8">Otros:</para>
+        </td>
+        <td>
+          <para style="P6">[[ get_other_payments(movement.other_payment_ids)['OTROS'] ]]  </para>
+        </td>
+      </tr>
+    </blockTable>
+   
+    <blockTable colWidths="120.0,31.0,30.0,41.0,33.0,24.0,71.0,33.0,74.0,23.0" style="Tabla3">
+      <tr>
+        <td>
+          <para style="P8">Maestría/Doctorado:</para>
+        </td>
+        <td>
+          <para style="P6"> [[ get_other_payments(movement.other_payment_ids)['MAESTRIA'] ]] </para>
+        </td>
+        <td>
+          <para style="P8">UP:</para>
+        </td>
+        <td>
+          <para style="P6">[[ get_other_payments(movement.other_payment_ids)['UP'] ]] </para>
+        </td>
+        <td>
+          <para style="P8">PE:</para>
+        </td>
+        <td>
+          <para style="P6">[[ get_other_payments(movement.other_payment_ids)['PE'] ]]  </para>
+        </td>
+		<td>
+          <para style="P8">Antigüedad:</para>
+        </td>
+        <td>
+          <para style="P6">[[ get_other_payments(movement.other_payment_ids)['ANTIGUEDAD'] ]]  </para>
+        </td>
+        <td>
+          <para style="P8">Salario Total:</para>
+        </td>
+        <td>
+          <para style="P6">[[ movement.total_salary ]]</para>
+        </td>
+      </tr>
+    </blockTable>
+    
+    <blockTable colWidths="100.0,40.0,100.0,40.0,202.0" style="Tabla4">
+      <tr>
+        <td>
+          <para style="P8">Jornada laboral:</para>
+        </td>
+        <td>
+          <para style="P6">[[ movement.employee_id.contract_id.work_time_daily ]]</para>
+        </td>
+        <td>
+          <para style="P8">Promedio mensual:</para>
+        </td>
+        <td>
+          <para style="P6">[[ movement.employee_id.work_time_month ]]</para>
+        </td>
+		<td>
+          <para style="P6"><font color="white"> </font></para>
+        </td>
+      </tr>
+    </blockTable>
+   
+    <blockTable colWidths="122.0,360.0" style="Tabla5">
+      <tr>
+        <td>
+          <para style="P8">Horario de trabajo:</para>
+        </td>
+        <td>
+          <para style="P6">[[ movement.working_hours_id ]]</para>
+        </td>
+      </tr>
+    </blockTable>
+    
+    <para style="P16">
+      <font color="white"> </font>
+    </para>
+    <para style="P5">Fecha del movimiento: a los  __[[datetime.strftime(datetime.strptime(movement.date,"%Y-%m-%d"),"%d")]]__  días del mes de  __[[datetime.strftime(datetime.strptime(movement.date,"%Y-%m-%d"),"%B")]]__  del  __[[datetime.strftime(datetime.strptime(movement.date,"%Y-%m-%d"),"%Y")]]__</para>
+    <para style="P16">
+      <font color="white"> </font>
+    </para>
+    <para style="P16">
+      <font color="white"> </font>
+    </para>
+	<para style="P16">
+      <font color="white"> </font>
+    </para>
+    <para style="P16">
+      <font color="white"> </font>
+    </para>
+	<para style="P16">
+      <font color="white"> </font>
+    </para>
+    <para style="P16">
+      <font color="white"> </font>
+    </para>
+	<para style="P16">
+      <font color="white"> </font>
+    </para>
+    <para style="P16">
+      <font color="white"> </font>
+    </para>	
+    <blockTable colWidths="241.0,241.0" style="Tabla7">
+      <tr>
+        <td>
+          <para style="P7">_______________________</para>
+        </td>
+        <td>
+          <para style="P7">_______________________</para>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <para style="P7">Administración</para>
+        </td>
+        <td>
+          <para style="P7">Trabajador</para>
+        </td>
+      </tr>
+    </blockTable>
+  </story>
+</document>

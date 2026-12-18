@@ -1,0 +1,746 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+	
+		<!-- Ingresos -->
+		
+		<record id="ind_ingresos" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id"></field>
+			<field name="parent_left">0</field>
+			<field name="parent_right">33</field>
+			<field name="code">9000</field>
+			<field name="name">INGRESOS</field>
+			<field name="income">True</field>
+			<field name="outcome"></field>
+			<field name="description">Comprenden los importes, por las entregas a clientes, de productos terminados, trabajos efectuados, servicios prestados y mercancías adquiridas para este fin. Asi como otros ingresos contemplado en los conceptos</field>
+		</record>
+		
+		<record id="ventas" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_ingresos"/>
+			<field name="parent_left">21</field>
+			<field name="parent_right">32</field>
+			<field name="code">901</field>
+			<field name="name">VENTAS</field>
+			<field name="description">Comprenden los importes, por las entregas a clientes, de productos terminados, trabajos efectuados, servicios prestados y mercancías adquiridas para este fin.</field>
+		</record>
+		<record id="ind_x_exp_bienes" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_ingresos"/>
+			<field name="parent_left">19</field>
+			<field name="parent_right">20</field>
+			<field name="code">914</field>
+			<field name="name">INGRESOS POR EXPORTACIÓN DE BIENES</field>
+			<field name="description">Comprenden los importes, por la venta de bienes al exterior y se analiza por el sistema armonizado de clasificación de productos (SACLAP) vigente en el país.</field>
+		</record>
+		<record id="ind_x_exp_servicios" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_ingresos"/>
+			<field name="parent_left">17</field>
+			<field name="parent_right">18</field>
+			<field name="code">915</field>
+			<field name="name">INGRESOS POR EXPORTACIÓN DE SERVICIOS</field>
+			<field name="description">Comprenden los importes, por los servicios prestados al exterior y se analiza por el Clasificador de Productos de Cuba (CPCU) vigente en el país.</field>
+		</record>
+		<record id="subvenciones" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_ingresos"/>
+			<field name="parent_left">15</field>
+			<field name="parent_right">16</field>
+			<field name="code">916</field>
+			<field name="name">SUBVENCIONES</field>
+			<field name="description">Se registra en estas cuentas el importe de las subvenciones que representan ingresos a recibir del Presupuesto del Estado por los conceptos aprobados en la legislación vigente.No incluye la Subvención por Pérdida</field>
+		</record>
+		<record id="ing_financiero" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_ingresos"/>
+			<field name="parent_left">13</field>
+			<field name="parent_right">14</field>
+			<field name="code">920</field>
+			<field name="name">INGRESOS FINANCIEROS</field>
+			<field name="description">Incluyen los ingresos relacionados con las operaciones financieras. Comprenden entre otros, conceptos tales como: intereses ganados, multas e indemnizaciones a terceros, ganancias por cambio de monedas en deudas y fluctuaciones de las tasas de cambio, ingresos por pronto despacho ganancias en negocios conjuntos con otras entidades extranjeras, dividendos ganados, recuperación de faltantes de bienes y cancelación de cuentas por pagar etc.</field>
+		</record>
+		<record id="ind_ing_estadia" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_ingresos"/>
+			<field name="parent_left">11</field>
+			<field name="parent_right">12</field>
+			<field name="code">926</field>
+			<field name="name">INGRESOS POR ESTADÍA (NAVIERAS Y OPERADORES)</field>
+			<field name="description">Se contabilizan en esta cuenta los ingresos devengados por las navieras y operadores por estadía como resultado de la facturación a los importadores.</field>
+		</record>
+		
+		<record id="ind_ing_x_recobro" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_ingresos"/>
+			<field name="parent_left">9</field>
+			<field name="parent_right">10</field>
+			<field name="code">928</field>
+			<field name="name">INGRESOS POR RECOBRO DE ESTADÍA (IMPORTADORES Y OTRAS ENTIDADES)</field>
+			<field name="description">Se contabilizan en esta cuenta los ingresos devengados por los importadores por la facturación que se realiza a otras entidades de la economía nacional o a los proveedores extranjeros, cuando los hechos o causas que ocasionan la estadía que se pagó a la naviera o al operador portuario y aéreo, no son imputables a la entidad importadora.</field>
+		</record>
+		<record id="ind_otros_ingresos" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_ingresos"/>
+			<field name="parent_left">7</field>
+			<field name="parent_right">8</field>
+			<field name="code">950</field>
+			<field name="name">OTROS INGRESOS</field>
+			<field name="description">Se registran en estas cuentas los ingresos que no corresponden a las actividades fundamentales de la entidad, no se incluyen directamente en su resultado, ni se consideran ingresos de años anteriores, ni ingresos financieros. Comprenden entre otros, conceptos tales como: ventas de alimentos encomedores y cafeterías, ventas de materias primas y materiales recuperados no deducibles del costo de producción, servicios y ventas a trabajadores, ingresos por arrendamiento de Activos Fijos Tangibles y otros ingresos obtenidos por servicios prestados a comunidades y bateyes, en correspondencia con los gastos que por estos conceptos asume la entidad.</field>
+		</record>
+		<record id="ind_ing_x_don_recibidas" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_ingresos"/>
+			<field name="parent_left">5</field>
+			<field name="parent_right">6</field>
+			<field name="code">953</field>
+			<field name="name">INGRESOS POR DONANCIONES RECIBIDAS</field>
+			<field name="description">Comprenden el importe de los recursos materiales y monetarios recibidos por la entidad proveniente de entidades nacionales o extranjeras, personas o gobiernos, organizaciones, sin obligación de pago.</field>
+		</record>
+		
+		<record id="ind_ing_devengados_act_pres" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_ingresos"/>
+			<field name="parent_left">3</field>
+			<field name="parent_right">4</field>
+			<field name="code">955</field>
+			<field name="name">INGRESOS DEVENGADOS-ACTIVIDAD PRESUPUESTADA</field>
+			<field name="description">INGRESOS DEVENGADOS-ACTIVIDAD PRESUPUESTADA</field>
+		</record>	
+		
+		<record id="ind_ing_devengados" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_ingresos"/>
+			<field name="parent_left">1</field>
+			<field name="parent_right">2</field>
+			<field name="code">956</field>
+			<field name="name">INGRESOS DEVENGADOS - PLAN TURQUINO</field>
+			<field name="description">INGRESOS DEVENGADOS - PLAN TURQUINO</field>
+		</record>
+			
+		<!-- Egresos -->
+		
+		<record id="ind_egr" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id"></field>
+			<field name="parent_left">34</field>
+			<field name="parent_right">161</field>
+			<field name="code">8000</field>
+			<field name="name">EGRESOS</field>
+			<field name="income"></field>
+			<field name="outcome">True</field>
+			<field name="description">Constituyen erogaciones de las actividades fundamentales financieras y otros conceptos</field>
+		</record>
+		<record id="ind_dev_y_rebajas" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_egr"/>
+			<field name="parent_left">159</field>
+			<field name="parent_right">160</field>
+			<field name="code">801</field>
+			<field name="name">DEVOLUCIONES Y REBAJAS EN VENTAS</field>
+			<field name="description">En estas cuentas se debitan los importes de las devoluciones efectuadas por los clientes de los productos terminados y mercancías vendidas, bien se originen por deficiencias de las mismas, incumplimientos de las especificaciones contractuales u otras causas aceptadas, que previamente fueron registrados en las cuentas de Ventas, así como las rebajas o bonificaciones concedidas a los clientes sobre las ventas.</field>
+		</record>
+		<record id="ind_imp_x_ventas" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_egr"/>
+			<field name="parent_left">157</field>
+			<field name="parent_right">158</field>
+			<field name="code">805</field>
+			<field name="name">IMPUESTO POR LAS VENTAS</field>
+			<field name="description">Comprenden los importes de los impuestos que se encuentran incluidos en los precios de las ventas que se efectúan, de acuerdo con las disposiciones financieras vigentes. Incluye los importes de recuperación aprobados al MINCIN.Se debitan por los impuestos cuyas obligaciones de pago se registran, al efectuarse las entregas.</field>
+		</record>
+		<record id="ind_costo_de_ventas" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_egr"/>
+			<field name="parent_left">155</field>
+			<field name="parent_right">156</field>
+			<field name="code">810</field>
+			<field name="name">COSTO DE VENTAS</field>
+			<field name="description">Incluyen los costos de las producciones terminadas, servicios prestados, trabajos ejecutados y mercancías vendidas, entregadas a los clientes. Los débitos a estas cuentas se efectúan a costo real, aunque durante el mes pueden registrarse las entregas a costo planificado o a precio fijo de registro, siempre que se efectúen los ajustes correspondientes al final del mes, para registrar dichos importes al costo real.</field>
+		</record>
+		<record id="ind_costo_x_exp_serv" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_egr"/>
+			<field name="parent_left">153</field>
+			<field name="parent_right">154</field>
+			<field name="code">818</field>
+			<field name="name">COSTO POR EXPORTACIÓN DE SERVICIOS</field>
+			<field name="description">Se registra en esta cuenta los importes del costo de la exportación de servicios. Los débitos a esta cuenta se efectúan a costo real, aunque durante el mes pueden registrarse las entregas a costo planificado o a precio fijo de registro, siempre que se efectúen los ajustes correspondientes al final del mes, para registrar dichos importes al costo real, siempre que se pueda determinar.</field>
+		</record>
+		<record id="ind_gasto_dist_venta" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_egr"/>
+			<field name="parent_left">151</field>
+			<field name="parent_right">152</field>
+			<field name="code">819</field>
+			<field name="name">GASTOS DE DISTRIBUCIÓN Y VENTAS</field>
+			<field name="description">Se registran en estas cuentas los gastos en que se incurran, relacionados con las actividades posteriores a la terminación del proceso productivo, destinados a garantizar el almacenamiento, entrega y distribución de la producción terminada, asumidos por la entidad y contenidos en el precio de venta. Los gastos registrados en estas cuentas deben analizarse en los elementos establecidos en los Sistemas de Costo de la entidad.</field>
+		</record>
+		<record id="ind_gasto_gral_admin" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_egr"/>
+			<field name="parent_left">149</field>
+			<field name="parent_right">150</field>
+			<field name="code">822</field>
+			<field name="name">GASTOS GENERALES Y DE ADMINISTRACIÓN</field>
+			<field name="description">Incluyen el importe de los gastos en que se incurre en las actividades de administración de la entidad (excluyendo los del personal de dirección vinculado a la producción) y aquellos que tienen un carácter general (protección, áreas verdes, etc.)</field>
+		</record>
+		<record id="ind_gasto_proy" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_egr"/>
+			<field name="parent_left">147</field>
+			<field name="parent_right">148</field>
+			<field name="code">825</field>
+			<field name="name">GASTOS DE PROYECTOS</field>
+			<field name="description">En estas cuentas se registran los gastos incurridos en las actividades de proyectos nacionales, ramales, territoriales, internacionales, etc. que se autofinancian., en las que no existe producción en proceso, ni se calculan costos por productos o servicios, tales como: actividades comerciales y de gastronomía, servicios de transportación (excepto marítimo), servicios de comunicaciones, alojamiento y recreación, entre otros.</field>
+		</record>
+		<record id="ind_gasto_oper" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_egr"/>
+			<field name="parent_left">145</field>
+			<field name="parent_right">146</field>
+			<field name="code">826</field>
+			<field name="name">GASTOS DE OPERACIÓN</field>
+			<field name="description">En estas cuentas se registran los gastos incurridos en el desarrollo de las actividades en las que no existe producción en proceso, ni se calculan costos por productos o servicios, tales como: actividades comerciales y de gastronomía, servicios de transportación (excepto marítimo), servicios de comunicaciones, alojamiento y recreación, entre otros. En el caso de las actividades comerciales y de gastronomía no se incluye en estas cuentas el costo de adquisición de los productos o mercancías comercializados, que se registran en las cuentas Costo de Ventas.</field>
+		</record>
+		<record id="ind_gasto_admon_osde" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_egr"/>
+			<field name="parent_left">143</field>
+			<field name="parent_right">144</field>
+			<field name="code">834</field>
+			<field name="name">GASTOS DE ADMINISTRACIÓN DE LA OSDE</field>
+			<field name="description">Incluye el importe de los gastos en que se incurre en la actividad de administración de la OSDE o Grupo Empresarial. Comprenden entre otros, conceptos tales como: gastos de la fuerza de trabajo, del personal de dirección de la OSDE, gastos en comisión de servicios, gastos de oficina (teléfonos, telégrafo, correos, consumo de materiales, electricidad, etc.), depreciación de los Activos Fijos Tangibles.</field>
+		</record>
+		<record id="ind_gasto_finan" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_egr"/>
+			<field name="parent_left">141</field>
+			<field name="parent_right">142</field>
+			<field name="code">835</field>
+			<field name="name">GASTOS FINANCIEROS</field>
+			<field name="description">Comprenden los gastos en que se incurran, relacionados con las operaciones financieras. Incluyen, entre otros, conceptos tales como: Gastos por intereses, comisiones bancarias, fluctuaciones de las tasas de cambio, multas, sanciones, morosidad e indemnizaciones, pago de pólizas de seguro, pérdidas por cambio de monedas en deudas, otras contribuciones de destino específico, descuentos por pronto pago, pagos por pronto despacho.</field>
+		</record>
+		<record id="ind_finan_entregado_osde" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_egr"/>
+			<field name="parent_left">139</field>
+			<field name="parent_right">140</field>
+			<field name="code">840</field>
+			<field name="name">FINANCIAMIENTO ENTREGADO A LA OSDE</field>
+			<field name="description">Comprende el aporte que realiza la empresa para contribuir al financiamiento de la OSDE. No se analiza por elementos del gasto. Sus saldos se cancelan al final del año, contra la cuenta Resultado</field>
+		</record>
+		<record id="ind_gasto_x_estadia" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_egr"/>
+			<field name="parent_left">137</field>
+			<field name="parent_right">138</field>
+			<field name="code">841</field>
+			<field name="name">GASTOS POR ESTADÍA - IMPORTADORES</field>
+			<field name="description">Este rango de cuentas será utilizado por las entidades importadoras para registrar los gastos originados por estadía de los buques y otros medios de transporte de acuerdo con los términos pactados para las operaciones de carga y descarga o por el sobre cumplimiento de éstos en beneficio del transportista, además de las demoras en la extracción de mercancías, el almacenaje después de los días libres de almacenaje y por otros conceptos que inciden en la demora en la extracción y devolución de contenedores, con independencia de su posibilidad de recobro por no ser responsabilidad del importador.</field>
+		</record>
+		<record id="ind_gasto_x_estadia_enti" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_egr"/>
+			<field name="parent_left">135</field>
+			<field name="parent_right">136</field>
+			<field name="code">843</field>
+			<field name="name">GASTOS POR ESTADÍA – OTRAS ENTIDADES</field>
+			<field name="description">Este rango de cuentas será utilizado por el resto de las entidades de la economía nacional para registrar los gastos originados por la facturación de los importadores, por la estadía de los buques y otros medios de transporte de acuerdo con los términos pactados para las operaciones de carga y descarga o por el sobre cumplimiento de éstos en beneficio del transportista, además de las demoras en la extracción de mercancías, el almacenaje después de los días libres de almacenaje y por otros conceptos que inciden en la demora en la extracción y devolución de contenedores.</field>
+		</record>
+		<record id="ind_otros_imp_tasa_contrib" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_egr"/>
+			<field name="parent_left">133</field>
+			<field name="parent_right">134</field>
+			<field name="code">855</field>
+			<field name="name">OTROS IMPUESTOS, TASAS Y CONTRIBUCIONES</field>
+			<field name="description">Se registran en estas cuentas los gastos que corresponden al impuesto sobre el uso de la fuerza de trabajo, la contribución a la seguridad social al corto y largo plazo, otros impuestos, tasas y contribuciones. Excluye el impuesto sobre las ventas y el impuesto sobre utilidades Sus saldos se cancelan al final del año, contra la cuenta Resultado.</field>
+		</record>
+		<record id="ind_otros_gastos_egr" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_egr"/>
+			<field name="parent_left">131</field>
+			<field name="parent_right">132</field>
+			<field name="code">865</field>
+			<field name="name">OTROS GASTOS</field>
+			<field name="description">Se registran en estas cuentas los gastos que no corresponden a las actividades fundamentales de la empresa, ni se consideran gastos financieros, pérdidas, faltantes, ni gastos de años anteriores. Comprenden entre otros, gastos por concepto de: comedores, cafeterías y actividades socio-culturales, servicios no industriales prestados a trabajadores, gastos de capacitación para que los trabajadores alcancen hasta el noveno grado, servicios a comunidades y bateyes asumidos por la entidad y mantenimiento y reparaciones corrientes de Activos Fijos Tangibles arrendados.</field>
+		</record>
+		<record id="ind_gastos_eventos" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_egr"/>
+			<field name="parent_left">129</field>
+			<field name="parent_right">130</field>
+			<field name="code">867</field>
+			<field name="name">GASTOS DE EVENTOS</field>
+			<field name="description">Se registran en estas cuentas los gastos asociados a los eventos aprobados en el Plan de la Economía. Comprende los gastos incurridos en la preparación, celebración de los eventos nacionales e internacionales los que se registran para cada evento por separado. No constituyen eventos nacionales las reuniones y otras actividades de la gestión administrativa.</field>
+		</record>
+		<record id="ind_gastos_corrientes" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_egr"/>
+			<field name="parent_left">35</field>
+			<field name="parent_right">128</field>
+			<field name="code">875</field>
+			<field name="name">GASTOS CORRIENTES</field>
+			<field name="description">Los elementos constituyen una agrupación genérica de subelementos, dentro de
+una misma partida, mientras que los subelementos constituyen los conceptos de
+gastos y transferencias más específicos con interés para la información,
+evaluación, control e insumo del recurso.</field>
+		</record>
+		<record id="ind_mat_prim_mat" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_gastos_corrientes"/>
+			<field name="parent_left">106</field>
+			<field name="parent_right">127</field>
+			<field name="code">87511</field>
+			<field name="name">MATERIAS PRIMAS Y MATERIALES</field>
+			<field name="description">Gastos corrientes asociados al insumo de materias primas y materiales necesarios para asegurar la actividad de la entidad Son Gastos asociados a la alimentación del consumo humano, animal, insumo de vestuarios y lencerías, materiales para la enseñanza, medicamentos, artículos de consumo, libros, revistas, materiales de oficina, útiles y herramientas y partes y piezas de repuestos.</field>
+		</record>
+		<record id="ind_alimentos" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_mat_prim_mat"/>
+			<field name="parent_left">125</field>
+			<field name="parent_right">126</field>
+			<field name="code">8751101</field>
+			<field name="name">Alimentos</field>
+			<field name="description">Gastos corrientes asociados al insumo de productos Alimenticios entregados para la oferta del servicio de alimentación. Incluyen entre otros: bebidas, productos agrícolas, merienda escolar, también incluye alimentos de consumo animal para aquellas unidades presupuestadas autorizadas al insumo de productos alimenticios y agropecuarios con destino a la alimentación de animales de corral, de trabajo o exhibición.</field>
+		</record>
+		<record id="ind_mat_const" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_mat_prim_mat"/>
+			<field name="parent_left">123</field>
+			<field name="parent_right">124</field>
+			<field name="code">8751102</field>
+			<field name="name">Materiales de la Construcción</field>
+			<field name="description">Gastos asociados al insumo de materiales en la construcción y reparación, como son: arena, cemento, cabillas, áridos, ladrillos, bloques, lozas, pintura, etc.</field>
+		</record>
+		<record id="ind_vest_lenceria" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_mat_prim_mat"/>
+			<field name="parent_left">121</field>
+			<field name="parent_right">122</field>
+			<field name="code">8751103</field>
+			<field name="name">Vestuario y Lencería</field>
+			<field name="description">Gastos asociados al insumo de vestuario, calzado y lencería.</field>
+		</record>
+		<record id="ind_mat_ensenanza" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_mat_prim_mat"/>
+			<field name="parent_left">119</field>
+			<field name="parent_right">120</field>
+			<field name="code">8751104</field>
+			<field name="name">Materiales para la Enseñanza</field>
+			<field name="description">Gastos corrientes asociados al insumo de los materiales y utensilios utilizados para impartir la enseñanza en cualquiera de los niveles educacionales: libros, libretas, cuadernos, folletos, lápices, gomas, bolígrafos, reglas, tizas, mapas, atlas, pizarras, pantallas, borradores y otros afines. Incluye los medios audiovisuales, juguetes y otros materiales de enseñanza, utilizados en los círculos infantiles, jardines de la infancia y escuelas especiales; así como otros materiales docentes como es el caso de los útiles, herramientas y materiales de laboratorios y talleres.</field>
+		</record>
+		<record id="ind_medic_mat_afines" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_mat_prim_mat"/>
+			<field name="parent_left">117</field>
+			<field name="parent_right">118</field>
+			<field name="code">8751105</field>
+			<field name="name">Medicamentos y Materiales Afines</field>
+			<field name="description">Gastos corrientes asociados al insumo de medicamentos, materiales de curación, materiales y animales de laboratorio y radiográficos, instrumental médico, estomatológico y veterinario, que se utilizan para la curación y profilaxis humana y veterinaria, así como en las investigaciones científicas.</field>
+		</record>
+		<record id="ind_mat_y_art_consumo" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_mat_prim_mat"/>
+			<field name="parent_left">115</field>
+			<field name="parent_right">116</field>
+			<field name="code">8751106</field>
+			<field name="name">Materiales y Artículos de Consumo</field>
+			<field name="description">Gastos corrientes asociados al insumo de los siguientes materiales: Papel de escritorio, papel de computación, materias primas y materiales, pintura, artículos de limpieza y aseo, materiales eléctricos, interruptores, lámparas y otros.</field>
+		</record>
+		<record id="ind_libro_y_libreta" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_mat_prim_mat"/>
+			<field name="parent_left">113</field>
+			<field name="parent_right">114</field>
+			<field name="code">8751107</field>
+			<field name="name">Libros y Revistas</field>
+			<field name="description">Gastos corrientes asociados al insumo o reposición de libros, periódicos, revistas, folletos, publicaciones y otros similares.</field>
+		</record>
+		<record id="ind_util_herramienta" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_mat_prim_mat"/>
+			<field name="parent_left">111</field>
+			<field name="parent_right">112</field>
+			<field name="code">8751108</field>
+			<field name="name">Útiles y Herramientas</field>
+			<field name="description">Gastos corrientes asociados al insumo de materiales y artículos de oficina que incluye entre otros: Útiles de escritorio y oficina, útiles y herramientas, utensilios de cocina y utensilios deportivos.</field>
+		</record>
+		<record id="ind_part_piez_respuesto" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_mat_prim_mat"/>
+			<field name="parent_left">109</field>
+			<field name="parent_right">110</field>
+			<field name="code">8751109</field>
+			<field name="name">Partes y Piezas de Repuestos</field>
+			<field name="description">Gastos corrientes asociados al insumo de piezas de repuestos y accesorios necesarios para el funcionamiento y mantenimiento del parque automotor y otros equipos.</field>
+		</record>
+		<record id="ind_otros_inv" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_mat_prim_mat"/>
+			<field name="parent_left">107</field>
+			<field name="parent_right">108</field>
+			<field name="code">8751110</field>
+			<field name="name">Otros Inventarios</field>
+			<field name="description">Representa el gasto en que incurre la entidad por el consumo de bienes no considerados en los elementos descritos con anterioridad</field>
+		</record>
+		<record id="ind_comb_y_lubric" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_gastos_corrientes"/>
+			<field name="parent_left">94</field>
+			<field name="parent_right">105</field>
+			<field name="code">87530</field>
+			<field name="name">Combustibles y Lubricantes</field>
+			<field name="description">Gastos corrientes asociados al consumo de combustibles y lubricantes, (gas manufacturado y licuado, gasolina, diesel y otros, lubricantes y aceites, leña y carbón).</field>
+		</record>
+		<record id="ind_gas" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_comb_y_lubric"/>
+			<field name="parent_left">103</field>
+			<field name="parent_right">104</field>
+			<field name="code">8753001</field>
+			<field name="name">Gas</field>
+			<field name="description">Gastos corrientes asociados al consumo de gas manufacturado y gas licuado
+			</field>
+		</record>
+		<record id="ind_combustible" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_comb_y_lubric"/>
+			<field name="parent_left">101</field>
+			<field name="parent_right">102</field>
+			<field name="code">8753002</field>
+			<field name="name">Combustibles</field>
+			<field name="description">Gastos corrientes asociados al consumo de gasolina, diesel y otros tipos de combustibles.</field>
+		</record>
+		<record id="ind_lubric_y_aceite" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_comb_y_lubric"/>
+			<field name="parent_left">99</field>
+			<field name="parent_right">100</field>
+			<field name="code">8753003</field>
+			<field name="name">Lubricantes y aceites</field>
+			<field name="description">Gastos corrientes asociados al consumo de lubricantes y aceites</field>
+		</record>
+		<record id="ind_lena" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_comb_y_lubric"/>
+			<field name="parent_left">97</field>
+			<field name="parent_right">98</field>
+			<field name="code">8753004</field>
+			<field name="name">Leña</field>
+			<field name="description">Gastos corrientes asociados al consumo de leña</field>
+		</record>
+			
+		<record id="ind_carbon" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_comb_y_lubric"/>
+			<field name="parent_left">95</field>
+			<field name="parent_right">96</field>
+			<field name="code">8753005</field>
+			<field name="name">Carbón</field>
+			<field name="description">Gastos corrientes asociados al consumo de carbón</field>
+		</record>
+				
+		<record id="ind_energia" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_gastos_corrientes"/>
+			<field name="parent_left">88</field>
+			<field name="parent_right">93</field>
+			<field name="code">87540</field>
+			<field name="name">Energía</field>
+			<field name="description">Gastos corrientes asociados al consumo directo de energía producida por cualquiera de las formas de generación</field>
+		</record>
+		<record id="ind_energia_electrica" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_energia"/>
+			<field name="parent_left">91</field>
+			<field name="parent_right">92</field>
+			<field name="code">8754001</field>
+			<field name="name">Energía Eléctrica</field>
+			<field name="description">Gastos corrientes asociados al consumo de energía eléctrica. Incluye los gastos asociados al Alumbrado Público que se devengan por las actividades de Servicios Comunales</field>
+		</record>
+		
+		<record id="ind_otras_forma_energia" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_energia"/>
+			<field name="parent_left">89</field>
+			<field name="parent_right">90</field>
+			<field name="code">8754002</field>
+			<field name="name">Otras forma de energía</field>
+			<field name="description">Gastos corrientes asociados al consume de energía por fuentes alternativas de generación.</field>
+		</record>
+		
+		<record id="ind_gastos_de_personal" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_gastos_corrientes"/>
+			<field name="parent_left">82</field>
+			<field name="parent_right">87</field>
+			<field name="code">87550</field>
+			<field name="name">Gastos de Personal</field>
+			<field name="description">Gastos corrientes asociados a las retribuciones de todo tipo al personal que contratan.</field>
+		</record>
+		
+		<record id="ind_salario" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_gastos_de_personal"/>
+			<field name="parent_left">85</field>
+			<field name="parent_right">86</field>
+			<field name="code">8755001</field>
+			<field name="name">Salario</field>
+			<field name="description">Gastos asociados a las remuneraciones, que de acuerdo con la legislación laboral y salarial vigente, recibe el trabajador contratado por tiempo determinado e indeterminado por concepto de Salario, de acuerdo con los sistemas de pagos aprobados para cada entidad, incluyendo además los siguientes: Otras retribuciones salariales a los trabajadores, remuneraciones a los graduados en el período de adiestramiento, licencias deportivas, estipendios, pago por el Decreto 91/81 y estimulación al personal</field>
+		</record>
+		
+		<record id="ind_acum_de_vacaciones" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_gastos_de_personal"/>
+			<field name="parent_left">83</field>
+			<field name="parent_right">84</field>
+			<field name="code">8755002</field>
+			<field name="name">Acumulación de Vacaciones</field>
+			<field name="description">Acumulación de Vacaciones: Gastos asociados a la acumulación mensual para el pago de vacaciones a los trabajadores contratados por tiempo determinado e indeterminado, de acuerdo con la legislación laboral vigente.</field>
+		</record>
+		
+		<record id="ind_deprec_y_amortizac" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_gastos_corrientes"/>
+			<field name="parent_left">76</field>
+			<field name="parent_right">81</field>
+			<field name="code">87570</field>
+			<field name="name">Depreciación y Amortización</field>
+			<field name="description">Incluye los gastos asociados con la Depreciación y Amortización de los activos fijos tangibles e intangibles respectivamente</field>
+		</record>
+		
+		<record id="ind_deprec_acti_fijo_tangibles" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_deprec_y_amortizac"/>
+			<field name="parent_left">79</field>
+			<field name="parent_right">80</field>
+			<field name="code">8757001</field>
+			<field name="name">Depreciación Activos Fijos Tangibles</field>
+			<field name="description">Gastos asociados a las remuneraciones, que de acuerdo con la legislación laboral y salarial vigente, recibe el trabajador contratado por tiempo determinado e indeterminado por concepto de Salario, de acuerdo con los sistemas de pagos aprobados para cada entidad, incluyendo además los siguientes: Otras retribuciones salariales a los trabajadores, remuneraciones a los graduados en el período de adiestramiento, licencias deportivas, estipendios, pago por el Decreto 91/81 y estimulación al personal</field>
+		</record>
+		
+		<record id="ind_amortiz_acti_fijo_tangibles" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_deprec_y_amortizac"/>
+			<field name="parent_left">77</field>
+			<field name="parent_right">78</field>
+			<field name="code">8757002</field>
+			<field name="name">Amortización de Activos Fijos Intangibles</field>
+			<field name="description">Gastos en que se incurren por la amortización de sus activos fijos intangibles, de acuerdo a la legislación financiera vigente.</field>
+		</record>
+		
+		<record id="ind_otros_gastos" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_gastos_corrientes"/>
+			<field name="parent_left">52</field>
+			<field name="parent_right">75</field>
+			<field name="code">87580</field>
+			<field name="name">Otros Gastos</field>
+			<field name="description">Gastos asociados a la adquisición de bienes y servicios para dar cumplimento a las actividades que tienen aprobadas en su objeto social, así como los pagos a que están obligadas legalmente u otros gastos imprescindibles para asegurar su funcionamiento.</field>
+		</record>
+		
+		<record id="ind_viaticos" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_otros_gastos"/>
+			<field name="parent_left">73</field>
+			<field name="parent_right">74</field>
+			<field name="code">8758001</field>
+			<field name="name">Viáticos</field>
+			<field name="description">Gastos corrientes en que incurre su personal cuando en funciones de trabajo viaja fuera de la localidad de residencia y al exterior del país, de acuerdo a lo que en materia de dietas establece la legislación financiera vigente que incluye entre otros los siguientes gastos: Alimentación, transportación, alojamiento y gastos de bolsillo.</field>
+		</record>
+		
+		<record id="ind_prestacion_a_trabajadores" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_otros_gastos"/>
+			<field name="parent_left">71</field>
+			<field name="parent_right">72</field>
+			<field name="code">8758002</field>
+			<field name="name">Prestación a Trabajadores</field>
+			<field name="description">Gasto corriente por las prestaciones entregadas a los trabajadores por los conceptos aprobados</field>
+		</record>
+		
+		<record id="ind_estipendio_a_estudiante" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_otros_gastos"/>
+			<field name="parent_left">69</field>
+			<field name="parent_right">70</field>
+			<field name="code">8758003</field>
+			<field name="name">Estipendio a Estudiantes</field>
+			<field name="description">Incluye los gastos correspondientes a los pagos de estipendio a los estudiantes que estén comprendido en las disposiciones legales vigentes, emitidas por el Ministerio de Educación y el Ministerio de Educación Superior, los importes de los estipendios en cada caso serán los establecidos en las disposiciones legales vigentes.</field>
+		</record>
+		
+		<record id="ind_otros_serv_de_mant_y_reparac_corriente" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_otros_gastos"/>
+			<field name="parent_left">67</field>
+			<field name="parent_right">68</field>
+			<field name="code">8758004</field>
+			<field name="name">Otros Servicios de Mantenimiento y Reparaciones Corrientes</field>
+			<field name="description">Gastos asociados a la contratación autorizada de servicios a personas naturales para garantizar el desarrollo de sus actividades en tanto no hay oferta asegurada por personas jurídicas, de acuerdo a lo que al respecto se establece por la legislación financiera vigente.</field>
+		</record>
+		
+		<record id="ind_serv_recib_de_persona_natural" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_otros_gastos"/>
+			<field name="parent_left">65</field>
+			<field name="parent_right">66</field>
+			<field name="code">8758005</field>
+			<field name="name">Servicios Recibidos de Personas Naturales</field>
+			<field name="description">Gastos asociados a la contratación autorizada de servicios a personas naturales para garantizar el desarrollo de sus actividades en tanto no hay oferta asegurada por personas jurídicas, de acuerdo a lo que al respecto se establece por la legislación financiera vigente.</field>
+		</record>
+		
+		<record id="ind_otros_serv_contrat" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_otros_gastos"/>
+			<field name="parent_left">63</field>
+			<field name="parent_right">64</field>
+			<field name="code">8758006</field>
+			<field name="name">Otros Servicios Contratados</field>
+			<field name="description">Gastos Corrientes asociados a la contratación de servicios tales como agua, teléfono, télex, fax, servicios gastronómicos, otros servicios de telecomunicaciones (contratación de otros servicios de telecomunicaciones como correo electrónico, Internet entre otros), Transportación (contratación de servicios de transporte de personal y de carga a entidades especializadas, talento artístico (contratación de artistas de cualquiera de las manifestaciones del arte a entidades especializadas) entre otros. </field>
+		</record>
+		
+		<record id="ind_serv_profesionales" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_otros_gastos"/>
+			<field name="parent_left">61</field>
+			<field name="parent_right">62</field>
+			<field name="code">8758007</field>
+			<field name="name">Servicios Profesionales</field>
+			<field name="description">Gastos corrientes asociados a la contratación de servicios que no se contemplan en el elemento anterior y que pueden analizarse por subelementos, como son los siguientes: Servicios Jurídicos: Gastos asociados a la contratación de servicios jurídicos especializados.
+Servicios de Contabilidad y Auditoría: Gastos asociados a la contratación de servicios de contabilidad y auditoría especializados. Servicios de Procesamiento de Datos: Gastos asociados a la contratación de servicios de procesamiento de información especializados.
+Servicios de Ingeniería y Arquitectónicos: Gastos asociados a la contratación de servicios de ingeniería y arquitectura especializados.
+Servicios de Capacitación: Gastos asociados a la contratación de servicios de capacitación especializados.
+Servicios de Lavandería y Tintorería: Gastos asociados a la contratación de servicios de lavandería y tintorería especializados.
+Servicios de Seguridad y Protección: Gastos asociados a la contratación de servicios de seguridad y protección especializados.
+Servicios de Impresión y Reproducción de Documentos: Son los Gastos asociados a la contratación de servicios para la impresión o reproducción de documentos y otros.Otros No Especificados Previamente: Gastos asociados a la contratación de servicios profesionales no nominalizados en las partidas anteriores.
+			</field>
+		</record>
+		
+		<record id="ind_otros_gastos_otros" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_otros_gastos"/>
+			<field name="parent_left">59</field>
+			<field name="parent_right">60</field>
+			<field name="code">8758008</field>
+			<field name="name">Otros Gastos</field>
+			<field name="description">Gastos corrientes asociados a otros gastos no nominalizados en los elementos anteriores. Que incluye entre otros: Gastos de almacenaje, efecto económico de innovaciones y racionalizaciones, compensación de vehículos vinculados e Indemnizaciones, pagos de derecho de autor y pagos de cuotas de inscripción en eventos nacionales e internacionales.</field>
+		</record>
+		
+		<record id="ind_repar_y_mant_vial" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_otros_gastos"/>
+			<field name="parent_left">57</field>
+			<field name="parent_right">58</field>
+			<field name="code">8758011</field>
+			<field name="name">Reparación y Mantenimiento de Viales</field>
+			<field name="description">Gastos asociados a la reparación y mantenimiento de viales, caminos, carreteras, etc.</field>
+		</record>
+		
+		<record id="ind_serv_mant_y_repar_construc" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_otros_gastos"/>
+			<field name="parent_left">55</field>
+			<field name="parent_right">56</field>
+			<field name="code">8758012</field>
+			<field name="name">Servicio de Mantenimiento y Reparación Constructivo</field>
+			<field name="description">Gastos asociados al pago de los servicios recibidos y contratados de mantenimientos y reparaciones de inmuebles.</field>
+		</record>
+		
+		<record id="ind_finan_otorgado_para_compra_de_mat_construc" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_otros_gastos"/>
+			<field name="parent_left">53</field>
+			<field name="parent_right">54</field>
+			<field name="code">8758013</field>
+			<field name="name">Financiamiento otorgado para compra de materiales de la  construcción.</field>
+			<field name="description">Incluye las asignaciones de financiamiento aprobadas a personas naturales para la compra de materiales de la construcción según la legislación.</field>
+		</record>
+		
+		<record id="ind_gasto_por_import_de_serv" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_gastos_corrientes"/>
+			<field name="parent_left">50</field>
+			<field name="parent_right">51</field>
+			<field name="code">87581</field>
+			<field name="name">Gastos por Importación de Servicios</field>
+			<field name="description">Gastos en que incurre la entidad por importación de servicios cuando se efectúa una transacción de servicios entre un Residente en la economía nacional y un no Residente, comprenden todos los servicios prestados por no residentes a residentes, es decir:
+• Servicios recibidos de las personas naturales o jurídicas radicadas fuera de la economía nacional;
+• Entidades que, aunque radican dentro del territorio nacional, no se consideran residentes; estas son embajadas, misiones diplomáticas y consulares e instituciones internacionales.
+			</field>
+		</record>
+		
+		<record id="ind_del_pres_de_la_segur_social" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_gastos_corrientes"/>
+			<field name="parent_left">44</field>
+			<field name="parent_right">49</field>
+			<field name="code">87582</field>
+			<field name="name">Del Presupuesto de la Seguridad Social</field>
+			<field name="description">Del Presupuesto de la Seguridad Social: Gastos corrientes en que incurre el Presupuesto de la Seguridad Social por el pago a sus beneficiarios de las pensiones por invalidez total o parcial, por edad, por muerte del trabajador, del pensionado o de otra persona de las protegidas y otros pagos establecidos por el régimen de seguridad social vigente.</field>
+		</record>
+		
+		<record id="ind_pensiones_corto_plazo" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_del_pres_de_la_segur_social"/>
+			<field name="parent_left">47</field>
+			<field name="parent_right">48</field>
+			<field name="code">8758201</field>
+			<field name="name">Pensiones a Corto Plazo</field>
+			<field name="description">Gastos destinados a cubrir temporalmente actividades de la Seguridad Social. Incluye los subsidios pagados a trabajadores enfermos de tuberculosis pulmonar, de acuerdo a la legislación vigente, la Seguridad Social a corto plazo del sector privado, las prestaciones económicas a la madre trabajadora según lo establecido en la legislación vigente, las pensiones por invalidez parcial, así como otros conceptos de gastos que se determinen de acuerdo a las legislaciones vigentes y que se les reintegra a los empleadores.</field>
+		</record>
+		
+		<record id="ind_pensiones_a_largo_plazo" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_del_pres_de_la_segur_social"/>
+			<field name="parent_left">45</field>
+			<field name="parent_right">46</field>
+			<field name="code">8758202</field>
+			<field name="name">Pensiones a Largo Plazo</field>
+			<field name="description">Gastos destinados a cubrir las pensiones y rentas vitalicias pagadas por la Seguridad Social</field>
+		</record>
+		
+	   <record id="ind_de_la_asist_social" model="df.indicator">
+			<field name="type">view</field>
+			<field name="parent_id" ref="ind_gastos_corrientes"/>
+			<field name="parent_left">36</field>
+			<field name="parent_right">43</field>
+			<field name="code">87583</field>
+			<field name="name">De la Asistencia Social</field>
+			<field name="description">Gastos corrientes en que incurren las unidades presupuestadas autorizadas para el pago de las prestaciones establecidas en el régimen vigente de la Asistencia Social.</field>
+		</record>
+		
+		<record id="ind_prestac_en_efectivo" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_de_la_asist_social"/>
+			<field name="parent_left">41</field>
+			<field name="parent_right">42</field>
+			<field name="code">8758301</field>
+			<field name="name">Prestaciones en Efectivo</field>
+			<field name="description">Gastos corrientes en que incurren las unidades presupuestadas autorizadas para el pago de las prestaciones en efectivo establecidas en el régimen vigente de la Asistencia Social.</field>
+		</record>
+		
+		<record id="ind_prestac_en_especies" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_de_la_asist_social"/>
+			<field name="parent_left">39</field>
+			<field name="parent_right">40</field>
+			<field name="code">8758302</field>
+			<field name="name">Prestaciones en Especies</field>
+			<field name="description">Gastos corrientes en que incurren las unidades presupuestadas autorizadas para la adquisición de las prestaciones en especies establecidas en el régimen vigente de la Asistencia Social.</field>
+		</record>
+		
+		<record id="ind_garant_de_ingreso" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ind_de_la_asist_social"/>
+			<field name="parent_left">37</field>
+			<field name="parent_right">38</field>
+			<field name="code">8758303</field>
+			<field name="name">Garantías de Ingreso</field>
+			<field name="description">Gastos corrientes en que incurren las unidades presupuestadas autorizadas para el pago de las garantías de ingreso a trabajadores, de acuerdo con lo establecido en la legislación vigente</field>
+		</record>
+	</data>
+</openerp>

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>	
+        <!-- Employees per Gender Report -->
+        <record id="df_hr_employee_per_gender_rpt_view_graph" model="ir.ui.view">
+			<field name="name">df.hr.employee.per.gender.rpt.view.graph</field>
+			<field name="model">df.hr.employee.per.gender.rpt</field>						
+			<field name="type">graph</field>	
+			<field name="arch" type="xml">			
+                <graph string="Employees per sex" type="pie">
+                	<field name="name" />
+                	<field name="quantity"/>                	
+                </graph>
+            </field>
+		</record>
+				
+		<record id="df_hr_employee_per_gender_rpt_view_tree" model="ir.ui.view">
+			<field name="name">df.hr.employee.per.gender.rpt.view.tree</field>
+			<field name="model">df.hr.employee.per.gender.rpt</field>						
+			<field name="type">tree</field>	
+			<field name="arch" type="xml">			
+                <tree string="Employees per sex">
+                	<field name="name" />
+                	<field name="quantity"/>                	
+                </tree>
+            </field>
+		</record> 
+		
+		<record id="df_hr_employee_per_gender_rpt_view_form" model="ir.ui.view">
+			<field name="name">df.hr.employee.per.gender.rpt.view.form</field>
+			<field name="model">df.hr.employee.per.gender.rpt</field>						
+			<field name="type">form</field>	
+			<field name="arch" type="xml">			
+                <form string="Employees per sex" options='{"deletable":false,"addable":null,"isClarkGable":false}'>
+                	<field name="name" />
+                	<field name="quantity"/>
+                	<newline/>
+                	<field name="employee_ids" nolabel="1" colspan="4">
+                	  <tree>
+                	       <field name="code" />
+                	  	   <field name="full_name" />
+                	  	   <field name="position_id" />
+                	  	   <field name="department_id" />
+                	  </tree>
+                	</field>
+                </form>
+            </field>
+		</record>
+		
+		
+		<!-- Employees per Skin Color Report -->
+        <record id="df_hr_employee_per_skin_color_rpt_view_graph" model="ir.ui.view">
+			<field name="name">df.hr.employee.per.skin.color.rpt.view.graph</field>
+			<field name="model">df.hr.employee.per.skin.color.rpt</field>						
+			<field name="type">graph</field>	
+			<field name="arch" type="xml">			
+                <graph string="Employees per skin color" type="bar">
+                	<field name="name"/> 
+                	<field name="quantity"/> 
+                	<field name="total"/>                	 
+                </graph>
+            </field>
+		</record>
+				
+		<record id="df_hr_employee_per_skin_color_rpt_view_tree" model="ir.ui.view">
+			<field name="name">df.hr.employee.per.skin.color.rpt.view.tree</field>
+			<field name="model">df.hr.employee.per.skin.color.rpt</field>						
+			<field name="type">tree</field>	
+			<field name="arch" type="xml">			
+                <tree string="Employees per skin color">
+                	<field name="name" />
+                	<field name="quantity"/>                	
+                </tree>
+            </field>
+		</record> 
+		
+		<record id="df_hr_employee_per_skin_color_rpt_view_form" model="ir.ui.view">
+			<field name="name">df.hr.employee.per.skin.color.rpt.view.form</field>
+			<field name="model">df.hr.employee.per.skin.color.rpt</field>						
+			<field name="type">form</field>	
+			<field name="arch" type="xml">			
+                <form string="Employees per skin color" options='{"deletable":false,"addable":null,"isClarkGable":false}'>
+                	<field name="name" />
+                	<field name="quantity"/>
+                	<newline/>
+                	<field name="employee_ids" nolabel="1" colspan="4">
+                	  <tree>
+                	       <field name="code" />
+                	  	   <field name="full_name" />
+                	  	   <field name="position_id" />
+                	  	   <field name="department_id" />
+                	  </tree>
+                	</field>                	 
+                </form>
+            </field>
+		</record>
+		
+		<record model="ir.ui.view" id="df_hr_base_employee_rpt_view_kanban">
+            <field name="name">df.hr.base.employee.rpt.view.kanban</field> 
+            <field name="model">df.hr.employee.today.birthday.rpt</field>
+            <field name="type">kanban</field>
+            <field name="arch" type="xml">
+               <kanban>
+               	   <templates>
+		                    <t t-name="kanban-box">
+		                        <div class="oe_employee_vignette">
+		                            <div class="oe_employee_image">
+		                                <a name="view_employee_details" string="View details" type="object">
+		                                   <img t-att-src="kanban_image('df.hr.employee.today.birthday.rpt', 'photo', record.id.value)" class="oe_employee_picture"/>        
+		                                </a>
+                 				    </div>
+		                            <div class="oe_employee_details">
+		                                <h4>
+		                                 <a name="view_employee_details" string="View details" type="object"><b><field name="name"/></b></a>
+                 						</h4>
+		                                <ul>
+		                                    <li t-if="record.position_id.raw_value">
+		                                    	<span t-if="record.lang.raw_value == 'es'">Cargo:<field t-if="record.lang.raw_value == 'en'" name="lang"/></span>
+                                            	<span t-if="record.lang.raw_value == 'en'">Position:<field t-if="record.lang.raw_value == 'es'" name="lang"/></span>
+                                            	<field name="position_id"/>
+                                            </li>
+		                                    <li t-if="record.department_id.raw_value">Dep: <field name="department_id"/></li> 
+		                              		<li t-if="record.mobile.raw_value">
+		                              			<span t-if="record.lang.raw_value == 'es'">Móvil:<field t-if="record.lang.raw_value == 'en'" name="lang"/></span>
+                                            	<span t-if="record.lang.raw_value == 'en'">Mobile:<field t-if="record.lang.raw_value == 'es'" name="lang"/></span>
+                                            	<field name="mobile"/></li>
+											<li t-if="record.work_email.raw_value"><a t-attf-href="mailto:#{record.work_email.value}"><field name="work_email"/></a></li> 
+										</ul>
+		                            </div>
+		                        </div>
+		                        <script>
+		                            $('.oe_employee_picture').load(function() { if($(this).width() > $(this).height()) { $(this).addClass('oe_employee_picture_wide') } });
+		                        </script>
+		                    </t>
+		              </templates>
+               </kanban>                 
+            </field>
+        </record>
+		
+		
+	</data>
+</openerp>

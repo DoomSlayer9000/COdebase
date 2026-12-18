@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data noupdate="0">
+    	<record id="base.group_hr_manager" model="res.groups">
+        	<field name="implied_ids" eval="[(4, ref('base.group_system')),(4, ref('base.group_sale_salesman'))]"/>
+    	</record>
+    	
+    	<record id="base.group_hr_user" model="res.groups">
+        	<field name="implied_ids" eval="[(4, ref('base.group_sale_salesman')),]"/>
+    	</record>
+    	
+		<!-- Redefining condition of base's access rule-->
+    	<record model="ir.rule" id="base.ir_values_default_rule">
+    		<field name="domain_force">['|', '&amp;', ('key', '=', 'default'), ('user_id', '=', user.id), '&amp;', '&amp;', '&amp;', ('model', '=', 'ir.ui.menu'), ('name', '=', 'Menuitem'), ('key', '=', 'action'), ('key2', '=', 'tree_but_open')]</field>
+    	</record>
+    	
+	</data>
+</openerp>

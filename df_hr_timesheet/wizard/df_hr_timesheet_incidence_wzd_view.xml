@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="df_hr_timesheet_incidence_wzd_view_form" model="ir.ui.view">
+            <field name="name">df.hr.timesheet.incidence.wzd.view.form</field>
+            <field name="model">df.hr.timesheet.incidence.wzd</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Incidence">
+                    <group colspan="4" col="8">
+                    	<field name="incidence_id" invisible='1'/>
+                    	<field name="employee_id" readonly='1' options='{"nocreate": true}'/>
+                    	<field name="attendance_id" invisible='1'/>
+                    	<field name="reason_code" invisible='1'/>
+                    	<field name="date" readonly='1'/>
+                    	<newline/>
+                    	<field name="show_quantity_hour" colspan="2" invisible="1"/>
+                    	<field name="reason_id" on_change="onchange_values(employee_id,reason_id,date,context)" domain="[('code','not in',['VAC','LM','CM','CAR','LSS','RSM'])]"/>
+                    	<field name="quantity_hour" widget="float_time" attrs="{'invisible':[('show_quantity_hour','=',False)]}"/>
+                    </group>
+                    <group colspan="4" col="6">
+                        <button icon="gtk-cancel" name = "cancel_incidence" string="Cancel" type="object" attrs="{'invisible':[('incidence_id','!=',False)]}" help="Cancel incidence"/>
+                        <button icon="terp-camera_test" string="Register incidence" name="add_incidence" type="object" context="{'reason_id':reason_id,'quantity_hour':quantity_hour,'attendance_id':attendance_id}" attrs="{'invisible':[('incidence_id','!=',False)]}" help="Register incidence to the employee"/>
+                   </group>
+               </form>
+            </field>
+        </record> 
+        
+             
+        
+        <record id="df_hr_timesheet_incidence_tree_wzd_view_form" model="ir.ui.view">
+            <field name="name">df.hr.timesheet.incidence.tree.wzd.view.form</field>
+            <field name="model">df.hr.timesheet.incidence.tree.wzd</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+             	<form string="Incidences">
+	               <field name="incidence_ids" nolabel="1" on_change="onchange_incidence(incidence_ids,context)" >
+	               	<tree string="" options='{"isClarkGable":true, "addable":null ,"selectable": true, "deletable": true}'>
+	                   	<field name="employee_id" options='{"nocreate": true}'/>
+	                   	<field name="attendance_id" invisible='1'/>
+	                   	<field name="date"/>
+	                   	<field name="reason_id"/>
+	                   	<field name="quantity_hour" widget="float_time"/>
+		       		</tree>
+	               </field>	                
+	               <newline/>
+	               <button icon="gtk-cancel" name = "close_tree" string="Close" type="object"/>
+	             </form>
+            </field>
+         </record>
+           
+    </data>
+</openerp>

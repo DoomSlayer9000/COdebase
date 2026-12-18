@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+            <record model="ir.ui.view" id="df_finance_document_line_update2_form">
+                <field name="name">df.finance.document.line.update2.form</field>
+                <field name="model">df.finance.document.line.update2</field>
+                <field name="type">form</field>
+                <field name="arch" type="xml">
+				<form string="Finance Document Line">
+					<group col="4" colspan="4">
+						<field name="fund_id" colspan="4" options='{"nocreate": 1}' domain="[('fund_type','in',['reimbursement', 'mixed']), ('fund_state','=',context.get('fund_state',' ')), ('currency_id','=',context.get('currency',' '))]"/>
+					</group>
+					<group col="4" colspan="4">
+						<field name="note" colspan="4" />
+					</group>
+					<group col="4">
+						<button name="update_financial_document_line" icon="gtk-ok" string="Update" type="object" colspan="2"/>
+					</group>
+				</form>
+                </field>
+            </record>
+
+	</data>
+</openerp>

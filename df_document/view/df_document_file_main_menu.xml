@@ -1,0 +1,75 @@
+<openerp>
+	<data>
+
+		<!--Eliminando los menu -->
+		<delete model="ir.ui.menu"
+			search="[('name','=','Shared Repository (FTP)'),('parent_id','=','Documents')]" />
+		<delete model="ir.ui.menu"
+			search="[('name','=','Documents'),('parent_id','=','Documents'),('parent_id.parent_id','=','Knowledge')]" />
+		<delete model="ir.ui.menu"
+			search="[('name','=','Documents'),('parent_id','=','Knowledge')]" />
+		<delete model="ir.ui.menu"
+			search="[('name','=','Storage Media'),('parent_id','=','Document Management'),('parent_id.parent_id','=','Configuration')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Directories')]" />
+		<delete model="ir.ui.menu"
+			search="[('name','=','Directories\' Structure'),('parent_id','=','Document Management')]" />
+		
+		<record id="menu_config_management_hide" model="ir.ui.menu.hider">
+			<field name="hidden_items" eval="[(6, 0, [ref('document.menu_document_management_configuration')])]" />
+		</record>
+		
+		<delete model="ir.values" search="[('name','=','Browse Files')]" />
+
+		<!--Menu's -->
+		<menuitem name="Knowledge" icon="terp-stock" id="knowledge.menu_document"
+			sequence="19" groups="base.group_system,base.group_document_user"
+			action="open_board_pending_documents" parent="base.menu_tools"/>			
+		
+		
+
+		<menuitem name="Support Documents" id="df_document_file_group_menu"
+			parent="knowledge.menu_document" sequence="0" />
+		<menuitem name="My Profile" action="df_action_support_information_tree"
+			sequence="0" id="df_document_file_my_profile_item_menu" parent="df_document_file_group_menu" />
+		<menuitem name="Search Documents" id="df_document_file_search_item_menu"
+			parent="df_document_file_group_menu" sequence="1"
+			action="df_action_document_file_search_tree" />
+		<menuitem name="Dossiers" id="df_directory_search_item_menu"
+			parent="df_document_file_group_menu" sequence="1"
+			action="df_action_directory_form" />
+
+		<delete model="ir.ui.menu"
+			search="[('name','=','Document Dashboard'),('parent_id','=','Dashboard'),('parent_id.parent_id','=','Reporting')]" />
+		<delete model="ir.ui.menu"
+			search="[('name','=','Statistics by User'),('parent_id','=','Dashboard'),('parent_id.parent_id','=','Reporting')]" />
+		<delete model="ir.ui.menu"
+			search="[('name','=','Dashboard'),('parent_id','=','Reporting'),('parent_id.parent_id','=','Knowledge')]" />
+		<delete model="ir.ui.menu"
+			search="[('name','=','Reporting'),('parent_id','=','Knowledge')]" />
+
+		<!-- Menu's Dashboard of Pending Support Documents -->
+
+		<menuitem parent="df_base.menu_left_df_reporting_tools" action="open_board_pending_documents"
+			name="Knowledge" sequence="0" id="df_document_management_report_menu"
+			icon="terp-graph" />
+			
+		<menuitem parent="df_document_management_report_menu" action="open_board_pending_documents"
+			name="Support Documents" sequence="0" id="menu_support_document"
+			icon="terp-graph" />
+
+		<!-- Menu's Dashboard of Statistics of Documents by User -->
+		<menuitem parent="df_document_management_report_menu" action="open_board_statistics_documents_user"
+			name="Statistics by User" sequence="5" id="menu_statistics_document_user"
+			icon="terp-graph" />
+
+		<menuitem parent="df_document_management_report_menu" action="open_board_statistics_documents_month"
+			name="Statistics by Month" sequence="5" id="menu_statistics_document_month"
+			icon="terp-graph" />
+
+		<!--<menuitem name="FTP" action="document_ftp.action_ftp_browse"
+			id="df_document_ftp_item_menu" parent="knowledge.menu_document_configuration"
+			sequence="3" />-->
+
+	</data>
+</openerp>
+

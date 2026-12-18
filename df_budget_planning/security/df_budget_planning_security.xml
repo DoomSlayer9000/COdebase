@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="0">
+		<record model="ir.module.category" id="module_category_budget_planning">
+			<field name="name">Budget</field>
+			<field name="description">Helps you handle your budget.</field>
+		</record>
+		<record id="df_group_budget_planning_user" model="res.groups">
+			<field name="name">User - Read only</field>
+			<field name="category_id" ref="module_category_budget_planning" />
+		</record>
+		<record id="df_group_budget_planning_manager" model="res.groups">
+			<field name="name">Budget Manager</field>
+			<field name="category_id" ref="module_category_budget_planning" />
+			<field name="implied_ids" eval="[(4, ref('df_group_budget_planning_user'))]" />
+		</record>
+		<record id="df_group_budget_planning_supervisor" model="res.groups">
+			<field name="name">Budget Supervisor</field>
+			<field name="category_id" ref="module_category_budget_planning" />
+			<field name="implied_ids" eval="[(4, ref('df_group_budget_planning_manager'))]" />
+		</record>
+
+		<record id="df_rule_budget_planning_user" model="ir.rule">
+			<field name="name">Company of User</field>
+			<field name="model_id" ref="model_df_budget_plan" />
+			<field eval="True" name="global" />
+			<field name="domain_force">['|',('company_id','=',False),('company_id','child_of',[user.company_id.id])]
+			</field>
+		</record>
+		
+		<record id="df_rule_budget_plan_historic_rejected" model="ir.rule">
+			<field name="name">Company of User</field>
+			<field name="model_id" ref="model_df_budget_plan_historic_rejected" />
+			<field eval="True" name="global" />
+			<field name="domain_force">['|',('company_id','=',False),('company_id','child_of',[user.company_id.id])]
+			</field>
+		</record>
+		
+		<record id="df_rule_budget_plan_historic_change_state" model="ir.rule">
+			<field name="name">Company of User</field>
+			<field name="model_id" ref="model_df_budget_plan_historic_change_state" />
+			<field eval="True" name="global" />
+			<field name="domain_force">['|',('company_id','=',False),('company_id','child_of',[user.company_id.id])]
+			</field>
+		</record>
+	
+	</data>
+</openerp>

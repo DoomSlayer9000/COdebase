@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+	# ------------------------------------------------------------------
+    # Viewer menu
+    # ------------------------------------------------------------------
+        
+    <menuitem name="Cubes viewer"  id="menu_df_bi_viewer"  parent="df_bi.menu_bi" groups="df_bi.group_bi_manager" />
+    
+    <record id="df_bi_viewer_web" model="ir.ui.menu"> 
+		<field name="name">Cubes viewer</field>
+		<field name="action" ref="df_bi_viewer_action"/> 
+	</record>
+    
+    <menuitem name="Cubes viewer"  id="df_bi_viewer_web"  parent="menu_df_bi_viewer" groups="df_bi.group_bi_manager"/>
+    <menuitem name="Widgets"  id="df_bi_widgets_management" parent="menu_df_bi_viewer" action="action_view_df_bi_widget_form" groups="df_bi.group_bi_manager"/>
+</data>
+</openerp>

@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<openerp>
+    <data>
+
+        <record model="ir.ui.view" id="crm_case_form_view_oppor_sale">
+            <field name="name">CRM - Opportunities - Quote Inherit - Sales</field>
+            <field name="model">crm.lead</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="sale_crm.crm_case_form_view_oppor"/>
+            <field name="arch" type="xml">
+            	<button string="Convert to Quote" position="after">
+					<field name="sale_order_ref" invisible="1" />
+            	</button>
+            	<field name="ref" position="attributes">
+<!-- 					<attribute name="on_change">onchange_ref(ref)</attribute> -->
+					<attribute name="attrs">{'readonly': ['|',('state','in',['cancel','done']),('sale_order_ref','=', True)]}</attribute>
+				</field>
+            	<button string="Convert to Quote" position="attributes">
+            		<attribute name="string">Convert to Offer</attribute>
+            		<attribute name="context">{'ref': ref,'ref2': ref2}</attribute>
+            		<attribute name="attrs">{'invisible': ['|', ('state','not in',['open','done']),('sale_order_ref','=', True)]}</attribute>
+        		</button>
+            </field>
+        </record>
+        
+        <record id="view_df_crm_sale_order_form_inherit" model="ir.ui.view">
+            <field name="name">Sale Offer</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+        		<field name="create_date" position="before">
+                    <field name="opportunity_id" invisible="1" />
+                </field>
+        	</field>
+        </record>
+        
+        <record id="action_df_sale_categ" model="ir.actions.act_window">
+            <field name="res_model">crm.case.categ</field>
+            <field name="view_type">form</field>
+            <field name="view_id" ref="crm.crm_case_categ_tree-view"/>
+            <field name="context" eval="{'object_id': ref('model_sale_order')}"/>
+            <field name="domain">[('object_id.model', '=', 'sale.order')]</field>
+            <field name="help">Create specific categories for sales</field>
+        </record>
+        
+        <menuitem action="action_df_sale_categ"
+            id="menu_df_sale_categ" name="Categories"
+            parent="base.menu_sale_config_sales" sequence="1"/>
+
+        <record id="view_df_sale_order_form_inherit" model="ir.ui.view">
+            <field name="name">Sale Order</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale_crm.sale_view_inherit123"/>
+            <field name="arch" type="xml">    
+                <field name="categ_id" position="attributes">
+                    <attribute name="domain">[('object_id.model', '=', 'sale.order')]</attribute>
+                    <attribute name="attrs">{'readonly':[('state','not in',['draft','manual'])]}</attribute>
+                </field>
+                <field name="section_id" position="attributes">
+                    <attribute name="attrs">{'readonly':[('state','not in',['draft','manual'])]}</attribute>
+                </field>
+            </field>
+        </record>
+        
+	</data>
+</openerp>

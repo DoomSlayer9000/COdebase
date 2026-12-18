@@ -1,0 +1,17 @@
+{
+    "name" : "Payment Order - Voucher",
+    "version" : "1.0",
+    "author" : "Desoft",
+    "category": 'DesoftERP - Payment Order-Voucher',
+    'complexity': "easy",
+    "description": """Payment Order Voucher Module""",
+    'website': 'http://www.desoft.cu',
+    'images' : [],
+    'init_xml': [],
+    "depends" : ['df_purchase_payment','df_payment_order_purchase'],
+    'update_xml': ['view/delete_advanced_payment_order_menu.xml'],
+    'demo_xml': [],
+    'test': [],
+    'installable': True,
+    'auto_install': True,
+}

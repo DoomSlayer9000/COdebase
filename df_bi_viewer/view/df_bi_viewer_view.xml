@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+	<record model="ir.actions.client" id="df_bi_viewer_action"> 
+		<field name="name">BI VIEWER</field> 
+		<field name="tag">df.bi.viewer.ui</field> 
+	</record>
+	<record model="ir.ui.view" id="view_df_bi_widget_tree">
+        <field name="name">df.bi.widget.tree</field>
+        <field name="model">df.bi.widget</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Widgets">
+               <field name="name" select = "1"/> 
+               <field name="category" select = "1"/>
+               <field name="type" select = "1"></field> 
+               <field name="schema_id" select = "1"></field>
+               <field name="cube_id" select = "1"></field>
+               <field name="description"></field>
+               <separator orientation="vertical"/>
+               <button icon="gtk-edit" string="Edit" name="edit_update" type="object" invisible="not context.get('xml',False)"/>
+            </tree>
+        </field>
+    </record>
+   <record model="ir.ui.view" id="view_df_bi_widget_form">
+        <field name="name">df.bi.widget.form</field>
+        <field name="model">df.bi.widget</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form>
+               <field name="name"/> 
+               <field name="category"/>
+               <field name="description" colspan="4"></field> 
+            </form>
+        </field>
+    </record>
+    <record id="df_bi_viewer_filter" model="ir.ui.view">
+            <field name="name">df.bi.widget.select</field>
+            <field name="model">df.bi.widget</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search>
+	                <field name="name"/>
+	                <field name="category"/>    
+	                <field name="type"/>    
+	                <field name="schema_id"/>    
+	                <field name="cube_id"/>
+	                <newline/>
+                    <group expand="1" string="Group by...">
+                        <filter string="Widget type" name="widget" icon="terp-stock_symbol-selection" domain="[]" context="{'group_by':'type'}" />                                  
+                    </group>      
+                </search>
+            </field>
+        </record>
+    <record model="ir.actions.act_window" id="action_view_df_bi_widget_form">
+        <field name="res_model">df.bi.widget</field>
+        <field name="view_mode">tree,form</field>  
+        <field name="context">{'xml': True}</field>            
+    </record>
+    
+	
+</data>
+</openerp>

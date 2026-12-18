@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <!-- Risk Form -->       
+         <record model="ir.ui.view" id="df_internal_control_risk_form_view">
+                <field name="name">df.internal.control.risk.form</field>
+                <field name="model">df.internal.control.risk</field>                
+                <field name="type">form</field>                
+                <field name="priority" eval="10"/>
+                <field name="arch" type="xml">    
+                    <form string="Risk" options='{"duplicate": false}'>
+                        <group colspan="4" col="6">
+							<field name="name" colspan="6" select="1"/>
+                        	<field name="type_risk_id" widget="selection"/>  
+                            <field name="date"/>
+                            <field name="indiscipline"/>
+        				</group>
+       					<separator colspan="6"/>                    	
+       					<group col="8">
+                            <field name="frequency_id" widget="selection" colspan="2" 
+                                   on_change="onchange_priotity_level_id(frequency_id, impact_id, level_detection_id)"/>                            
+	                        <field name="level_detection_id" widget="selection" colspan="2" 
+                                   on_change="onchange_priotity_level_id(frequency_id, impact_id, level_detection_id)"/>                
+    	                    <field name="impact_id" widget="selection" colspan="2" 
+                                   on_change="onchange_priotity_level_id(frequency_id, impact_id, level_detection_id)"/>
+                            <field name="priority_level_id" widget="selection" 
+                            		options='{"rosend":"1"}' colspan="2"/>
+                        </group>
+                        <newline/>
+                        <group col="6">
+                        	<field name="annual_frequency" colspan="2"
+                                   on_change="onchange_expected_loss(annual_frequency, estimated_loss)"/>                                                           
+                         	<field name="estimated_loss" colspan="2"
+                                   on_change="onchange_expected_loss(annual_frequency, estimated_loss)"/>
+                            <field name="expected_loss" options='{"rosend":"1"}' colspan="2"/>
+                        </group>
+                        <separator colspan="4"/>
+                        <notebook colspan="4">
+                        	<page string="Organizationals Units">
+                        		<field name="organizational_unit_ids" nolabel="1" colspan="4"
+                        			widget="many2many" options='{"nocreate": true}'
+                        			on_change="onchange_subprocess_domain(organizational_unit_ids)">
+                        		</field>
+                        	</page>
+                            <page string="Subprocesses">
+                                 <field name="subprocess_ids" nolabel="1" 
+                                        colspan="4" options='{"nocreate":true}'       
+                                        domain="[('id', 'in', eval(subprocess_domains))]"/>
+                                 <field name="subprocess_domains" invisible="1"/>                                                               
+                            </page>
+                            <page string="Activities">
+                                 <field name="activity_ids" nolabel="1" colspan="4"
+                                        options='{"nocreate":true}'/>  
+                            </page>
+                            <page string="Operations">
+                                 <field name="operation_ids" nolabel="1" colspan="4"
+                                        options='{"nocreate":true}'/>                                                              
+                            </page>
+                            <page string="Specific objectives">                            
+                                <field name="objectivespecific_ids" nolabel="1" colspan="4"
+                                       options='{"nocreate": true}'/>
+                            </page>
+                            <page string="Prevention plans">                            
+                                <field name="prevention_plan_ids" nolabel="1" 
+                                       colspan="4" context="{'form': 'risk'}"/>
+                            </page>
+                            <page string="Possible negative manifestations">                            
+                                <field name="possiblenemanif_ids" nolabel="1" colspan="4" 
+                                	options='{"nocreate": true}'/>
+                            </page>
+                            <page string="Source of risk">
+                                <field name="source_risk" widget="text_wiki" nolabel="1" colspan="4"/>
+                            </page>
+                            <page string="Description">                            
+                                <field name="description" widget="text_wiki" nolabel="1" colspan="4"/>
+                            </page>                           
+                        </notebook>
+                    </form>                                                           
+                </field>                        
+         </record>   
+         
+                 
+        <!-- Risk View -->
+            <record model="ir.ui.view" id="df_internal_control_risk_tree_view">
+                <field name="name">df.internal.control.risk.tree</field>
+                <field name="model">df.internal.control.risk</field>
+                <field name="type">tree</field>
+                <field name="priority" eval="10"/>
+                <field name="arch" type="xml">                   
+                    <tree string="Risks">
+                        <field name="name"/>
+                        <field name="type_risk_id"/>
+                        <!-- 
+                        <field name="organizational_unit_id"/>
+                        -->
+                        <field name="indiscipline"/>  
+                        <field name="historical" invisible="1"/>    
+                    </tree>                    
+                </field>
+            </record>
+            
+            <!-- Risk Search -->
+         <record model="ir.ui.view" id="df_internal_control_risk_search_view">
+            <field name="name">df.internal.control.risk.search</field>
+            <field name="model">df.internal.control.risk</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search>
+                    <group>
+                        <field name="name"/>
+                        <separator orientation="vertical"/>
+                        <field name="type_risk_id" widget="selection"/>
+                        <separator orientation="vertical"/>
+                        <!-- 
+                        <field name="organizational_unit_id"/>
+                        -->
+                    </group>
+                    <newline/>
+                    <group string="Group by ...">
+                        <group>
+                            <filter string="Type of risk" 
+                                    icon="STOCK_DIALOG_WARNING" domain="[]" 
+                                    context="{'group_by':'type_risk_id'}" 
+                                    help="Group to the risks according type of risk"/>
+                            <separator orientation="vertical"/>
+                            <!-- 
+                            <filter string="Organizational unit" icon="STOCK_HOME" domain="[]" 
+                                    context="{'group_by':'organizational_unit_id'}" 
+                                    help="Group to the risks according area"/>
+                            
+                            <separator orientation="vertical"/>
+                            -->
+                            <filter string="Illegatily" icon="terp-emblem-important" domain="[]" 
+                                    context="{'group_by':'indiscipline'}" 
+                                    help="Group to the risks according illegatity"/>
+                        </group>                                                                                                                         
+                    </group>                                                      
+                </search>
+            </field>
+         </record>      
+            
+                    
+        <!-- Actions -->                    
+            <record model="ir.actions.act_window" id="df_action_internal_control_risk_form">
+                <field name="res_model">df.internal.control.risk</field>           
+                <field name="view_type">form</field>               
+                <field name="view_mode">tree,form</field>                
+                <field name="search_view_id" ref="df_internal_control_risk_search_view"/>
+                <field name="view_id" ref="df_internal_control_risk_tree_view"/>
+                <field name="domain">[('historical', '=', False)]</field>                              
+            </record>
+            
+        <!-- Menus -->
+        <menuitem id="df_internal_control_risk_assessment_risk_item_menu" 
+                  name="Risk" 
+                  parent="df_internal_control_base.df_internal_control_risk_assessment_top_menu" 
+                  action="df_action_internal_control_risk_form"
+                  groups="df_internal_control_base.group_internal_control_manager,df_internal_control_base.group_internal_control_user"
+                  sequence="1"/>
+    
+    </data>
+</openerp>
+ 

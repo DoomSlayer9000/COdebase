@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>	
+	
+	    <!-- Issue Asset Form -->
+	    <record id="df_issue_asset_form_view_inherit" model="ir.ui.view">
+	      <field name="name">df.issue.asset.form.inherit</field>
+	      <field name="model">df.issue.asset</field>
+          <field name="inherit_id" ref="df_issue_problem.df_issue_asset_form_view" />
+	      <field name="arch" type="xml">
+              <xpath expr="field[@name='product_qty']" position="replace">
+                <!--   <field name="product_qty" attrs="{'readonly': [('type','!=','consu')]}" options='{"regex": "^(\\d+[\\-|\\ |\\.]{0,1})+\\d+$"}'/> -->
+                  <field name="product_qty" attrs="{'readonly': [('type','!=','consu')]}" />
+                  <field name="state"/>                       
+                  <field name="type" invisible="1"/>                      
+              </xpath>
+              <xpath expr="field[@name='product_req']" position="replace">
+                 <!--   <field name="product_req" attrs="{'readonly': [('state','!=','new')]}" options='{"regex": "^(\\d+[\\-|\\ |\\.]{0,1})+\\d+$"}'/>-->
+              <field name="product_req" attrs="{'readonly': [('state','!=','new')]}" />
+              </xpath>
+              <xpath expr="field[@name='name']" position="replace">
+                  <field name="name" on_change="onproduct_changed(name)" attrs="{'readonly': [('state','!=','new')]}"/>
+              </xpath>
+	      </field>
+	    </record>
+	    
+	    <!-- Issue Asset Tree -->
+	    <record id="df_issue_asset_tree_view_inherit" model="ir.ui.view">
+	      <field name="name">df.issue.asset.tree.inherit</field>
+	      <field name="model">df.issue.asset</field>
+          <field name="inherit_id" ref="df_issue_problem.df_issue_asset_tree_view" />
+	      <field name="arch" type="xml">
+              <field name="amount" position="before">
+                  <field name="type" invisible="1"/>                      
+                  <field name="state" />                      
+                  <button name="make_procurement" type="object" 
+                          context="{'product_id': id}" 
+                          string="Make Procurement" icon="gtk-media-forward"
+                          attrs="{'invisible': ['|', ('type','!=','product'), ('state','!=','new')]}"/>                              
+                  <button name="button_done" string="Done" icon="gtk-redo" 
+                          attrs="{'invisible': ['|', ('type','=','product'), ('state','!=','new')]}"/>
+              </field>
+	      </field>
+	    </record>
+	
+		<record id="df_issue_problem_form_view_inherit" model="ir.ui.view">
+            <field name="name">df.issue.problem.form.inherit</field>
+            <field name="model">df.issue.problem</field>
+            <field name="inherit_id" ref="df_issue_problem.df_issue_problem_form_view" />
+            <field name="arch" type="xml">
+            	<data>
+					<field name='material_resources' position="before">	
+ 					    <group colspan="4" col="3">
+                            <button name="%(df_issue_problem_procurement.df_action_issue_problem_procurement_wizard_form)d" type="action" 
+                                    context="{'problem_id': id}" string="Request" icon="gtk-media-forward" 
+                                    attrs="{'readonly': ['|', ('material_resources','=',False), ('state', '!=', 'active')]}"/>
+                             <group colspan="2"/>
+                        </group>		                        
+					</field>
+				</data>
+			</field>
+	    </record>
+	 </data>
+</openerp>

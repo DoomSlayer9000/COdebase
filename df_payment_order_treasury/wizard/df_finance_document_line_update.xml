@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+            <record model="ir.ui.view" id="df_finance_document_line_update_form">
+                <field name="name">df.finance.document.line.update.form</field>
+                <field name="model">df.finance.document.line.update</field>
+                <field name="type">form</field>
+                <field name="arch" type="xml">
+				<form string="Finance Document Line">
+					<group col="8" colspan="6">
+						<field name="indicator_id" colspan="2" readonly="1"/>
+						<field name="analytic_id" colspan="2" groups="analytic.group_analytic_accounting" readonly="1"/>
+						<field name="amount" colspan="2" options='{"regex": "^[\\d\\.\\,]+$"}' readonly="1"/>
+						<field name="concept_id" colspan="2" context="{'type_id':context.get('type_id',' '),'nature':context.get('nature',' '),'indicator_id':indicator_id}"/>
+						<field name="document_id" invisible="1"/>
+					</group>
+					<group col="6" colspan="6">
+						<field name="note" colspan="6" />
+					</group>
+					<group col="1">
+						<button name="update_financial_document_line" icon="gtk-ok" string="Update" type="object"/>
+					</group>
+				</form>
+                </field>
+            </record>
+
+	</data>
+</openerp>

@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+   <data>
+
+        <!--
+   		=====================
+   		Employee/Account
+   		=====================
+   		-->
+   		<record id="df_hr_timesheet_employee_account_view_tree" model="ir.ui.view">
+            <field name="name">df.hr.timesheet.employee.account.tree</field>
+            <field name="model">df.hr.timesheet.employee.account</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                   <tree string="Cost Center/Employees">
+                      <field name="account_id" select="1"/>
+                      <field name="date_start" select="1"/>
+                      <field name="date_end" select="1"/>
+                   </tree>
+            </field>
+        </record>
+
+        <record id="df_hr_timesheet_employee_account_view_form" model="ir.ui.view">
+            <field name="name">df.hr.timesheet.employee.account.form</field>
+            <field name="model">df.hr.timesheet.employee.account</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                   <form string="Cost Center/Employees">
+                      <group colspan="4" col="8">
+                    	<field name="account_id"  required="1" colspan="4"/>
+                    	<field name="date_start" required="1"/>
+                    	<field name="date_end" required="1"/>
+                    	<newline/>
+                        <separator string="Employees" colspan="8"/>
+                        <field name="employee_ids" colspan="8" nolabel="1" options='{"nocreate": true}'>
+                        	<tree>
+		                        <field name="code"/>
+		                        <field name="full_name"/>
+		                        <field name="position_id"/>
+		                        <field name="department_id"/>
+                   			</tree>
+                        </field>
+                      </group>
+                   </form>
+            </field>
+        </record>
+
+
+        <record id="df_hr_timesheet_employee_account_view_search" model="ir.ui.view">
+            <field name="name" >df.hr.timesheet.employee.account.search</field>
+            <field name="model">df.hr.timesheet.employee.account</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Cost Center/Employees">
+                    <field name="account_id"/>
+                    <field name="date_start"/>
+                    <field name="date_end"/>
+                </search>
+            </field>
+     	</record>
+
+        <record id="df_hr_timesheet_employee_account_action" model="ir.actions.act_window">
+            <field name="name">Cost Center/Employees</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.hr.timesheet.employee.account</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="df_hr_timesheet_employee_account_view_tree"/>
+        </record>
+
+        <menuitem id="df_hr_timesheet_employee_account_item_menu" parent="df_hr_timesheet_top_menu" name="Cost Center/Employees" action="df_hr_timesheet_employee_account_action" sequence="0" groups="base.group_hr_user"/>
+
+        <!-- INHERIT VIEWS DEPARTMENT -->
+        <record id="view_department_form_df1" model="ir.ui.view">
+            <field name="name">Edit department</field>
+            <field name="model">hr.department</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="df_hr_base.view_department_form_df" />
+            <field name="arch" type="xml">
+               <xpath expr="//field[@name='parent_id']" position="after">
+                    <field name="id" invisible="1"/>
+                    <field name="account_id" attrs="{'required':[('id','=',False)]}"/> <!-- attrs="{'readonly':[('id','!=',False)],'required':[('id','=',False)]}" -->
+               </xpath>
+            </field>
+        </record>
+
+        <record id="view_department_tree_inherit1" model="ir.ui.view">
+            <field name="name">Departments list</field>
+            <field name="model">hr.department</field>
+            <field name="type">tree</field>
+            <field name="inherit_id" ref="df_hr_base.view_department_tree_inherit"/>
+            <field name="arch" type="xml">
+               <xpath expr="//field[@name='category_id']" position="after">
+                    <field name="account_id"/>
+               </xpath>
+            </field>
+        </record>
+
+        <record id="view_department_filter_inherit1" model="ir.ui.view">
+            <field name="name">Departments search</field>
+            <field name="model">hr.department</field>
+            <field name="type">search</field>
+            <field name="inherit_id" ref="df_hr_base.view_department_filter_inherit" />
+            <field name="arch" type="xml">
+               <field name='manager_id' position="after">
+                    <field name="account_id"/>
+               </field>
+               <xpath expr="//filter[@string='Manager']" position="after">
+                    <separator orientation="vertical"/>
+	                <filter string="Cost Center"  icon="terp-dolar" context="{'group_by':'account_id'}" help="Group by Cost Center"/>
+	           </xpath>
+             </field>
+         </record>
+
+         <!-- INHERIT VIEWS EMPLOYEE -->
+         <record id="df_hr_employee_view_form_inherit1" model="ir.ui.view">
+			<field name="name">df.hr.employee.view.form.inherit1</field>
+			<field name="model">hr.employee</field>
+			<field name="type">form</field>
+			<field name="priority">20</field>
+			<field name="inherit_id" ref="df_hr.df_hr_employee_view_form_inherit" />
+			<field name="arch" type="xml">
+			   <xpath expr="//field[@name='working_schedule_id']" position="replace"/>
+               <xpath expr="//field[@name='direct_production']" position="after">
+                   <field name="nocturnal_pay" invisible="not context.get('pay_nocturnity',True)" />
+               </xpath>
+               <xpath expr="//field[@name='work_time_daily']" position="before">
+                   <field name="working_schedule_id" colspan="3"/>
+                   <field name="account_id" colspan="3"/>
+                   <newline/>
+			   </xpath>
+		   </field>
+        </record>
+
+        <record id="df_hr_employee_view_tree1" model="ir.ui.view">
+			<field name="name">Employees</field>
+			<field name="model">hr.employee</field>
+			<field name="type">tree</field>
+			<field name="priority">20</field>
+			<field name="inherit_id" ref="df_hr.df_hr_employee_view_tree" />
+			<field name="arch" type="xml">
+				<field name="department_id" position="after">
+					<field name="account_id" invisible="1" />
+				</field>
+			</field>
+		</record>
+
+        <record id="df_hr_employee_view_filter1" model="ir.ui.view">
+			<field name="name">Employees</field>
+			<field name="model">hr.employee</field>
+			<field name="type">search</field>
+			<field name="priority">20</field>
+			<field name="inherit_id" ref="df_hr.df_hr_employee_view_filter" />
+			<field name="arch" type="xml">
+				<xpath expr='//filter[@string="Department"]' position="after">
+					<filter string="Cost Center" icon="terp-dolar"
+						context="{'group_by':'account_id'}" help="Group by Cost Center"/>
+				</xpath>
+			</field>
+		</record>
+
+   </data>
+</openerp>

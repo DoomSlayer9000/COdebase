@@ -1,0 +1,2885 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_cash
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2013-11-13 14:30+0000\n"
+"PO-Revision-Date: 2013-11-13 14:30+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_count.py:808
+#, python-format
+msgid "Closing the fund "
+msgstr "Cerrando el fondo "
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:759
+#, python-format
+msgid "Approval date"
+msgstr "Fecha de Aprobación"
+
+#. module: df_cash
+#: selection:df.cash,cash_type:0
+#: selection:df.cash.count.details,cash_type:0
+msgid "Coins"
+msgstr "Monedas"
+
+#. module: df_cash
+#: sql_constraint:df.cash.fund:0
+msgid "The maximum amount is invalid!"
+msgstr "¡El importe máximo es inválido!"
+
+#. module: df_cash
+#: help:df.cash.fund,percent_minimum:0
+msgid "Percent minimum to request reimbursement"
+msgstr "Porciento mínimo para solicitar reembolso"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_deposit.py:40
+#: code:addons/df_cash/df_cash_income_receipt.py:32
+#: code:addons/df_cash/df_check_deposit.py:34
+#: code:addons/df_cash/df_check_income_receipt.py:37
+#: report:cash_document_report:0
+#: view:df.cash.document:0
+#, python-format
+msgid "Deposited"
+msgstr "Depositado"
+
+#. module: df_cash
+#: help:df.cash.count,total_box_values:0
+msgid "Total box value based on the total counted fund and the total counted other values"
+msgstr "El total de valores en caja esta calculado por el total de fondo arqueado y el total de otros valores."
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:956
+#, python-format
+msgid "You must select the deposit date and write the number of bank slip."
+msgstr "Ud debe seleccionar la fecha de depósito y escribir el número de slip bancario."
+
+#. module: df_cash
+#: help:df.cash.fund.cancel,indicator_id:0
+msgid "Financial indicator of the line"
+msgstr "Indicador financiero de la linea"
+
+#. module: df_cash
+#: field:df.cash.document,parent_cash_id:0
+msgid "Parent"
+msgstr "Padre"
+
+#. module: df_cash
+#: constraint:df.finance.document:0
+msgid "Error: All payment order´s suppliers                     must be equals than financial document´s partner."
+msgstr "Error: Todas las órdenes de pago tienen que tener el mismo proveedor que el documento financiero."
+
+#. module: df_cash
+#: constraint:df.finance.document:0
+msgid "Error: Have to exist at least one valid                     payment order detail line in the document."
+msgstr "Error: Tiene que existir al menos una línea de detalle de órden de pago válida en el documento."
+
+#. module: df_cash
+#: help:df.cash.count,total_fund_count:0
+msgid "Total amount counted in the box based on total amount cash box and total amount document value"
+msgstr "Importe total arqueado en la caja es calculado por el total de efectivo y el total de documentos de valor."
+
+#. module: df_cash
+#: help:df.cash.fund,type_:0
+msgid "Specification of the fund"
+msgstr "Especificación del fondo"
+
+#. module: df_cash
+#: help:df.cash.fund,currency_id:0
+msgid "Currency in which the cash fund operates"
+msgstr "Moneda en la cual opera el fondo de caja"
+
+#. module: df_cash
+#: field:df.cash.count,current_balance:0
+msgid "Current Balance"
+msgstr "Saldo actual"
+
+#. module: df_cash
+#: report:cash_count:0
+#: report:cash_document_report:0
+#: view:df.cash.document:0
+#: field:df.documents.value.details,amount_dv:0
+#: field:df.other.value.details,amount_ov:0
+msgid "Amount"
+msgstr "Importe"
+
+#. module: df_cash
+#: constraint:account.journal:0
+msgid "Configuration error! The currency chosen should be shared by the default accounts too."
+msgstr "¡Error de configuración! La moneda elegida debería ser también la misma en las cuentas por defecto"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:754
+#, python-format
+msgid "Date of preparation"
+msgstr "Fecha de elaboración"
+
+#. module: df_cash
+#: field:df.cash.document,guarded_by:0
+msgid "Guarded by"
+msgstr "Custodiado por"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Liquidated/Returned By:"
+msgstr "Liquidado/Devuelto Por:"
+
+#. module: df_cash
+#: field:df.cash.document,liquidation:0
+msgid "Liquidation"
+msgstr "Liquidación"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Reference"
+msgstr "Referencia"
+
+#. module: df_cash
+#: help:df.cash.document,real_days:0
+msgid "This is the amount of days it lasted the travel"
+msgstr "Cantidad de días que duró el viaje"
+
+#. module: df_cash
+#: constraint:hr.employee:0
+msgid "Select one profession as base"
+msgstr "Seleccione una profesión como base"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:768
+#, python-format
+msgid "Petty Payment Voucher"
+msgstr "Vale para pago menor"
+
+#. module: df_cash
+#: field:df.cash.fund,fund_type:0
+msgid "Fund type"
+msgstr "Tipo de fondo"
+
+#. module: df_cash
+#: field:df.cash.fund.cancel,analytic_id:0
+msgid "Analytic Account"
+msgstr "Cuenta Analítica"
+
+#. module: df_cash
+#: constraint:res.currency:0
+msgid "Error! Two or more rates with the same date"
+msgstr "Error: No pueden existir tasas de cambio con la misma fecha"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Partner"
+msgstr "Empresa"
+
+#. module: df_cash
+#: report:cash_count:0
+msgid "Total amount coins:"
+msgstr "Importe total de monedas:"
+
+#. module: df_cash
+#: report:cash_count:0
+msgid "Date:"
+msgstr "Fecha:"
+
+#. module: df_cash
+#: report:cash_document_report:0
+#: view:df.cash.close:0
+#: field:df.cash.close,period_id:0
+msgid "Period"
+msgstr "Período"
+
+#. module: df_cash
+#: report:cash_document_report:0
+#: field:df.cash.close,state:0
+#: field:df.cash.close.detail,state:0
+#: field:df.cash.count,state:0
+#: view:df.cash.document:0
+msgid "State"
+msgstr "Estado"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Due:"
+msgstr "Vencimiento:"
+
+#. module: df_cash
+#: code:addons/df_cash/df_advanced_traveler_payment.py:286
+#, python-format
+msgid "You have to select a valid delivery date."
+msgstr "Debe seleccionar una fecha de recepción válida."
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_close.py:479
+#: constraint:df.cash.close:0
+#, python-format
+msgid "The cash close should have detail lines."
+msgstr "El cierre de caja debe tener líneas de detalles."
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:584
+#: code:addons/df_cash/df_cash_document.py:673
+#, python-format
+msgid "Cash Deposits"
+msgstr "Depósito de efectivo"
+
+#. module: df_cash
+#: field:df.cash.fund.cancel,type_id:0
+msgid "Category document"
+msgstr "Categoría del documento"
+
+#. module: df_cash
+#: sql_constraint:df.cash.fund:0
+msgid "The approved amount is invalid!"
+msgstr "¡El importe aprobado es inválido!"
+
+#. module: df_cash
+#: help:df.cash.count,bills_dtls_ids:0
+msgid "Quantity of bills per type and the cash amount that it represent"
+msgstr "Cantidad de billetes por tipo y el importe presente en la caja."
+
+#. module: df_cash
+#: help:df.cash.document.line.update,amount_used:0
+#: help:df.finance.document.line,amount_used:0
+msgid "Amount used of advance"
+msgstr "Importe usado del anticipo"
+
+#. module: df_cash
+#: code:addons/df_cash/df_advanced_traveler_payment.py:275
+#, python-format
+msgid "You have to select a valid period."
+msgstr "Debe seleccionar un período válido."
+
+#. module: df_cash
+#: model:ir.actions.act_window,name:df_cash.df_action_check_deposit_form
+msgid "Check deposit"
+msgstr "Depósito de cheque"
+
+#. module: df_cash
+#: model:ir.model,name:df_cash.model_df_cash_document_line_update
+msgid "df.cash.document.line.update"
+msgstr "df.cash.document.line.update"
+
+#. module: df_cash
+#: report:cash_count:0
+msgid "Difference:"
+msgstr "Diferencia:"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:756
+#, python-format
+msgid "Date of preparation of the document"
+msgstr "Fecha de elaboración del documento."
+
+#. module: df_cash
+#: field:df.cash.count,cash_count_type:0
+msgid "Cash count type"
+msgstr "Tipo de arqueo"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Guarded By:"
+msgstr "Custodiado Por:"
+
+#. module: df_cash
+#: selection:df.cash.document,issued_for:0
+#: selection:df.cash.document,liquidated_by:0
+#: selection:df.cash.fund.cancel,delivered_by:0
+#: selection:df.cash.fund.cancel,received_by:0
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: df_cash
+#: field:df.cash.count,auditor:0
+msgid "Auditor"
+msgstr "Auditor"
+
+#. module: df_cash
+#: field:df.cash.document,estimated_days:0
+msgid "Estimated days"
+msgstr "Días estimados"
+
+#. module: df_cash
+#: field:df.documents.value.details,document_value_id:0
+msgid "Document Description"
+msgstr "Descripción del documento"
+
+#. module: df_cash
+#: help:df.cash.document,return_date:0
+msgid "Select the return date of the person for whom the advanced is issued."
+msgstr "Seleccione la fecha de retorno de la persona a la cual le fue emitido el anticipo."
+
+#. module: df_cash
+#: view:df.cash.fund:0
+msgid "Constitute"
+msgstr "Constituido"
+
+#. module: df_cash
+#: view:df.cash.document:0
+msgid "State date"
+msgstr "Fecha de estado"
+
+#. module: df_cash
+#: view:df.cash.document:0
+#: view:df.cash.document.line.update:0
+msgid "Cash Document Line"
+msgstr "Linea del documento de caja"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Emission Date:"
+msgstr "Emisión:"
+
+#. module: df_cash
+#: view:df.cash.close:0
+msgid "Search: Cash closes"
+msgstr "Buscar: Cierres de caja"
+
+#. module: df_cash
+#: constraint:account.move:0
+msgid "You can not create more than one move per period on centralized journal"
+msgstr "No puede crear más de un movimiento por período en un diario centralizado."
+
+#. module: df_cash
+#: field:df.cash.count,total_fund_count:0
+msgid "Total fund counted"
+msgstr "Total de fondo arqueado"
+
+#. module: df_cash
+#: sql_constraint:df.cash.fund:0
+msgid "The current balance is invalid!"
+msgstr "¡El saldo actual es inválido!"
+
+#. module: df_cash
+#: code:addons/df_cash/df_advanced_traveler_payment.py:56
+#: code:addons/df_cash/df_advanced_traveler_payment.py:430
+#: code:addons/df_cash/df_advanced_traveler_payment.py:458
+#: code:addons/df_cash/df_advanced_traveler_payment.py:486
+#, python-format
+msgid "The return date can not be before to departure date"
+msgstr "La fecha estimada de regreso no puede ser anterior a la fecha estimada de partida"
+
+#. module: df_cash
+#: help:df.cash.document,estimated_date_return:0
+msgid "Select the date which is expected to be the return of the person for whom the advanced is issued"
+msgstr "Seleccione la fecha estimada que se espera regrese la persona a la cual le fue emitido el anticipo."
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Departure Date:"
+msgstr "Fecha de Partida:"
+
+#. module: df_cash
+#: code:addons/df_cash/df_advanced_traveler_payment.py:283
+#, python-format
+msgid "You have to select a valid date of receipt."
+msgstr "Debe seleccionar una fecha de recepción válida."
+
+#. module: df_cash
+#: constraint:df.finance.document.line:0
+msgid "The amount of detail lines must be greater than zero."
+msgstr "El importe de las líneas de detalle debe ser mayor que cero."
+
+#. module: df_cash
+#: report:cash_count:0
+msgid "Cash fund:"
+msgstr "Fondo de caja:"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:761
+#, python-format
+msgid "Approval date of the document"
+msgstr "Fecha de aprobación del documento."
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:749
+#, python-format
+msgid "Approved by"
+msgstr "Aprobado por"
+
+#. module: df_cash
+#: sql_constraint:hr.employee:0
+msgid "The Id number must be unique!"
+msgstr "El número de identificación debe ser único."
+
+#. module: df_cash
+#: help:df.cash.fund.cancel,received_by:0
+msgid "Person who receives the document"
+msgstr "Persona que recibe el documento"
+
+#. module: df_cash
+#: report:cash_count:0
+msgid "Number:"
+msgstr "Número:"
+
+#. module: df_cash
+#: constraint:hr.employee:0
+msgid "Error ! You cannot create recursive Hierarchy of Employees."
+msgstr "¡Error! No se puede crear una jerarquía recursiva de empleados."
+
+#. module: df_cash
+#: constraint:df.finance.document:0
+msgid "Error! The due date cannot be before the emission date."
+msgstr "¡Error! La fecha de vencimiento no debe ser anterior a la fecha de emisión."
+
+#. module: df_cash
+#: report:cash_document_report:0
+#: view:df.cash.document:0
+msgid "Pending to Liquidate"
+msgstr "Pendiente por liquidar"
+
+#. module: df_cash
+#: view:df.cash.fund:0
+msgid "Reduce Fund"
+msgstr "Reducir Fondo"
+
+#. module: df_cash
+#: constraint:df.cash.document:0
+msgid "Error! The receipt date cannot be before the emission date and delivery date."
+msgstr "Error: La fecha de recepción no puede ser anterior a la fecha de emisión ni a la fecha de entrega."
+
+#. module: df_cash
+#: model:ir.model,name:df_cash.model_hr_employee
+msgid "Employee"
+msgstr "Empleado"
+
+#. module: df_cash
+#: field:df.cash.count,total_other_value:0
+msgid "Total amount other value"
+msgstr "Importe total de otros valores"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Si"
+msgstr "Si"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Processed"
+msgstr "Tramitado"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_count.py:1066
+#, python-format
+msgid "Please define a sequence on the journal!"
+msgstr "Por favor defina una secuencia para el diario."
+
+#. module: df_cash
+#: field:df.cash.count.details,amount:0
+msgid "Quantity"
+msgstr "Cantidad"
+
+#. module: df_cash
+#: constraint:df.finance.document:0
+msgid "Error! The bank accounts of the document and their children have to be in the same currency."
+msgstr "¡Error! Las cuentas bancarias de un documento y las subcuentas de estas deben tener la misma moneda."
+
+#. module: df_cash
+#: code:addons/df_cash/df_advanced_traveler_payment.py:375
+#: code:addons/df_cash/df_advanced_traveler_payment.py:377
+#, python-format
+msgid "You most select who return the advanced."
+msgstr "Debe seleccionar la persona que devolvió el anticipo."
+
+#. module: df_cash
+#: code:addons/df_cash/wizard/df_cash_fund_cancel.py:115
+#, python-format
+msgid "The reduce amount can not be less than the current balance."
+msgstr "El importe a reducir no debe ser menor que el importe actual."
+
+#. module: df_cash
+#: field:df.cash.document,bank_slip:0
+#: field:df.cash.fund.cancel,bank_slip:0
+msgid "Bank slip"
+msgstr "Slip bancario"
+
+#. module: df_cash
+#: help:df.cash.count,cash_count_date:0
+msgid "Date when the cash count was realized."
+msgstr "Fecha de cuando se realizó el arqueo."
+
+#. module: df_cash
+#: model:ir.actions.report.xml,name:df_cash.report_cash_document
+msgid "Report Print"
+msgstr "Imprimir Informe"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "In the Neighborhood:"
+msgstr "En el Vecindario:"
+
+#. module: df_cash
+#: model:ir.model,name:df_cash.model_df_cash_close_detail
+msgid "df.cash.close.detail"
+msgstr "df.cash.close.detail"
+
+#. module: df_cash
+#: code:addons/df_cash/df_advanced_traveler_payment.py:333
+#, python-format
+msgid "The days of lodging can not be more than the real days."
+msgstr "Los días de hospedaje no deben ser mayor que los días reales."
+
+#. module: df_cash
+#: constraint:df.finance.document:0
+msgid "Error! The cross-reference document exists"
+msgstr "¡Error! La referencia cruzada del documento ya ha sido asignada."
+
+#. module: df_cash
+#: field:account.period.close,read_time_stamp:0
+#: field:df.cash,read_time_stamp:0
+#: field:df.cash.close,read_time_stamp:0
+#: field:df.cash.close.detail,read_time_stamp:0
+#: field:df.cash.count,read_time_stamp:0
+#: field:df.cash.count.details,read_time_stamp:0
+#: field:df.cash.document,read_time_stamp:0
+#: field:df.cash.fund,read_time_stamp:0
+#: field:df.change.state.step,read_time_stamp:0
+#: field:df.documents.value.details,read_time_stamp:0
+#: field:df.other.value,read_time_stamp:0
+#: field:df.other.value.details,read_time_stamp:0
+msgid "unknown"
+msgstr "Desconocido"
+
+#. module: df_cash
+#: view:df.cash.fund:0
+#: model:ir.ui.menu,name:df_cash.df_cash_fund_item_menu
+msgid "Cash Funds"
+msgstr "Fondos de caja"
+
+#. module: df_cash
+#: sql_constraint:hr.employee:0
+msgid "The otherid must be unique!"
+msgstr "El número de solapín debe ser único."
+
+#. module: df_cash
+#: field:df.cash.document.line.update,document_line_id:0
+msgid "Automatically created field to link to parent df.finance.document.line.update"
+msgstr "Creada automáticamente la columna para enlazar con el padre df.finance.document.line.update"
+
+#. module: df_cash
+#: model:ir.ui.menu,name:df_cash.df_cash_talonary_item_menu
+msgid "Cash checkbooks"
+msgstr "Talonarios de caja"
+
+#. module: df_cash
+#: help:df.cash.document,settlement_date:0
+msgid "Select the date when the advanced was settled"
+msgstr "Fecha de cuando fue liquidado el anticipo o devuelto."
+
+#. module: df_cash
+#: field:df.cash.count,total_amount_coins:0
+msgid "Total amount coins"
+msgstr "Importe total de monedas"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_count.py:733
+#, python-format
+msgid "Opening the fund "
+msgstr "Abriendo el fondo "
+
+#. module: df_cash
+#: help:df.cash.close,period_id:0
+msgid "The period of the cash close."
+msgstr "El período del cierre de caja."
+
+#. module: df_cash
+#: field:df.cash.fund,fund_state:0
+msgid "Fund state"
+msgstr "Estado del fondo"
+
+#. module: df_cash
+#: model:ir.ui.menu,name:df_cash.df_petty_payment_voucher_item_menu
+msgid "Petty payments vouchers"
+msgstr "Vales para pagos menores"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_count.py:245
+#, python-format
+msgid "Missing"
+msgstr "Faltante"
+
+#. module: df_cash
+#: field:df.cash.fund,journal_id:0
+#: help:df.cash.fund,journal_id:0
+#: model:ir.model,name:df_cash.model_account_journal
+msgid "Journal"
+msgstr "Diario"
+
+#. module: df_cash
+#: help:df.cash.fund.cancel,emission_date:0
+msgid "Emission date of document"
+msgstr "Fecha de emisión del documento"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Date of Receipt:"
+msgstr "Fecha de Recepción:"
+
+#. module: df_cash
+#: field:df.cash.document,real_days:0
+msgid "Real days"
+msgstr "Días reales"
+
+#. module: df_cash
+#: help:df.cash.document,authorized_by:0
+msgid "Select the person who authorized the document"
+msgstr "Seleccione la persona que autorizó"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Expired"
+msgstr "Vencida"
+
+#. module: df_cash
+#: report:cash_document_report:0
+#: view:df.cash.document:0
+msgid "Notes"
+msgstr "Notas"
+
+#. module: df_cash
+#: constraint:df.cash.document:0
+msgid "Error! Must be at least one reference item in the check deposit."
+msgstr "Error: Debe tener por lo menos un recibo de ingreso de cheque referenciado en el depósito cheque."
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Code:"
+msgstr "Código:"
+
+#. module: df_cash
+#: help:df.cash.fund.cancel,company_id:0
+msgid "My company"
+msgstr "Compañía"
+
+#. module: df_cash
+#: help:df.cash.document,estimated_date_departure:0
+msgid "Select the date which is expected to be the departure of the person for whom the advanced is issued."
+msgstr "Seleccione la fecha en que se espera que sea la partida de la persona para la cual se otorga el anticipo."
+
+#. module: df_cash
+#: code:addons/df_cash/df_advanced_traveler_payment.py:321
+#, python-format
+msgid "You have to select the date which the advanced was settled."
+msgstr "Debe seleccionar la fecha con la cual el anticipo fue liquidado."
+
+#. module: df_cash
+#: field:df.cash.close.detail,cash_fund_id:0
+#: field:df.cash.count,fund_type_id:0
+msgid "Cash fund"
+msgstr "Fondo de caja"
+
+#. module: df_cash
+#: view:df.cash.document:0
+msgid "Finance documents"
+msgstr "Documento Financiero"
+
+#. module: df_cash
+#: view:df.cash.close:0
+#: field:df.cash.close.detail,cash_close_id:0
+#: model:ir.ui.menu,name:df_cash.df_cash_count_menu
+msgid "Cash close"
+msgstr "Cierre de caja"
+
+#. module: df_cash
+#: help:df.cash.count,cash_count_type:0
+msgid "Type of the realized cash count."
+msgstr "Tipo de arqueo realizado."
+
+#. module: df_cash
+#: field:df.cash.count,close_count:0
+msgid "Close count"
+msgstr "Arqueo cierre período"
+
+#. module: df_cash
+#: report:cash_count:0
+msgid "Total amount bills:"
+msgstr "Importe total de billetes:"
+
+#. module: df_cash
+#: field:df.cash.document,moves_ids:0
+msgid "Move's document"
+msgstr "Movimientos del documento"
+
+#. module: df_cash
+#: help:df.cash.document,bank_slip:0
+#: help:df.cash.fund.cancel,bank_slip:0
+msgid "Number of the deposit (bank slip) issued by the bank when you make a deposit."
+msgstr "Número del depósito (recibo bancario) emitido por el banco cuando usted hace un depósito."
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Emission Date"
+msgstr "Fecha de emisión"
+
+#. module: df_cash
+#: model:ir.model,name:df_cash.model_df_documents_value_details
+msgid "df.documents.value.details"
+msgstr "df.documents.value.details"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_fund.py:287
+#, python-format
+msgid "You can not delete this cash fund because it is associated with a cash document"
+msgstr "Usted no puede borrar este fondo de caja porque está asociado con un documento de caja"
+
+#. module: df_cash
+#: field:df.finance.document.line,income:0
+msgid "Income"
+msgstr "Ingreso"
+
+#. module: df_cash
+#: view:df.cash.count:0
+msgid "Calculate"
+msgstr "Calcular"
+
+#. module: df_cash
+#: constraint:df.indicator:0
+msgid "The code must be numeric"
+msgstr "El código debe ser numérico"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid ","
+msgstr ","
+
+#. module: df_cash
+#: help:df.cash.count,state_count:0
+msgid "State of the box based on the differences between the approved amount for the fund and the total fund counted amount in the box"
+msgstr "El estado de la caja esta basado en la diferencia entre el monto aprobado y el total de fondo arqueado."
+
+#. module: df_cash
+#: field:df.cash.close.detail,current_balance:0
+#: field:df.cash.fund,current_balance:0
+msgid "Current balance"
+msgstr "Saldo actual"
+
+#. module: df_cash
+#: constraint:df.finance.document:0
+msgid "Error! The bank accounts of the document and the cross_references have to be of different currencies."
+msgstr "¡Error! La cuenta bancaria de la compañía del documento y las de los documentos de referencias cruzadas deben tener diferentes monedas."
+
+#. module: df_cash
+#: constraint:df.cash.document:0
+msgid "Error ! The total amount can not exceed the maximum amount."
+msgstr "Error: El monto total no puede exceder el monto máximo."
+
+#. module: df_cash
+#: view:df.cash.document:0
+msgid "Cash Document Search"
+msgstr "Buscar: Documentos de caja"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:1329
+#, python-format
+msgid "All lines must be associated with an account."
+msgstr "Todas las líneas deben tener asociada una cuenta contable."
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Pretty Payments Vouchers"
+msgstr "Vale para pagos menores"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Due Date"
+msgstr "Fecha Vencimiento"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:590
+#: code:addons/df_cash/df_cash_document.py:679
+#, python-format
+msgid "Checks Incomes Receipts"
+msgstr "Recibo de ingreso de efectivo"
+
+#. module: df_cash
+#: code:addons/df_cash/df_petty_payment_voucher.py:115
+#, python-format
+msgid "At less one concept must have an used amount associated otherwise you have to return the advanced"
+msgstr "Al menos un concepto debe tener un importe usado o de otro modo usted debe devolver el anticipo."
+
+#. module: df_cash
+#: report:cash_count:0
+msgid "Total fund counted:"
+msgstr "Total de fondo arqueado:"
+
+#. module: df_cash
+#: field:df.cash.document,return_date:0
+msgid "Return date"
+msgstr "Fecha de retorno"
+
+#. module: df_cash
+#: sql_constraint:df.other.value:0
+msgid "Already exists that description !!"
+msgstr "Ya existe esta descripción."
+
+#. module: df_cash
+#: help:df.cash.document,estimated_days:0
+msgid "This is the amount of days it is estimated that it will last the travel"
+msgstr "Cantidad de días que se estima que va a durar el viaje."
+
+#. module: df_cash
+#: view:df.other.value:0
+msgid "Search: Others Values"
+msgstr "Buscar: Otros Valores"
+
+#. module: df_cash
+#: report:cash_count:0
+msgid "Cash count type:"
+msgstr "Tipo de arqueo:"
+
+#. module: df_cash
+#: help:df.cash.close.detail,cash_close_id:0
+msgid "The cash close."
+msgstr "El cierre de caja."
+
+#. module: df_cash
+#: help:df.cash.fund.cancel,reduce_fund:0
+msgid "Amount a reduce fund."
+msgstr "Importe a reducir del fondo"
+
+#. module: df_cash
+#: report:cash_count:0
+#: selection:df.cash.count,cash_count_type:0
+msgid "Internal"
+msgstr "Interno"
+
+#. module: df_cash
+#: constraint:df.finance.document:0
+msgid "Error! The receipt date cannot be before the emission date and delivery date and after due date."
+msgstr "¡Error! La fecha de recepción no debe ser menor que la fecha de emisión y la fecha de entrega, ni mayor que la fecha de vencimiento."
+
+#. module: df_cash
+#: help:df.cash.count,fund_type_id:0
+msgid "Cash fund that was counted."
+msgstr "Efectivo en fondo que se contó."
+
+#. module: df_cash
+#: code:addons/df_cash/df_other_value.py:59
+#, python-format
+msgid "You can not delete this other value because it is associated with a detail line of a cash count"
+msgstr "Usted no debe borrar este documento de otros valores porque está asociado con una línea de detalle de un arqueo."
+
+#. module: df_cash
+#: view:df.cash.close:0
+msgid "Filter by"
+msgstr "Filtrar por"
+
+#. module: df_cash
+#: view:df.cash.document:0
+#: view:df.finance.document:0
+msgid "Check"
+msgstr "Cheque"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:582
+#: code:addons/df_cash/df_cash_document.py:671
+#, python-format
+msgid "Pettys Payments Vouchers"
+msgstr "Vales para pagos menores"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_fund.py:291
+#, python-format
+msgid "You can not delete this cash fund because it is associated with a cash count"
+msgstr "Usted no debe borrar este fondo de caja porque está asociado con un arqueo"
+
+#. module: df_cash
+#: code:addons/df_cash/df_advanced_traveler_payment.py:337
+#, python-format
+msgid "At less one concept must have an used amount associated otherwise you have to return the advanced."
+msgstr "Al menos un concepto debe tener un importe usado o de otro modo ud debe devolver el anticipo."
+
+#. module: df_cash
+#: view:df.cash.document.line.update:0
+msgid "Save"
+msgstr "Guardar"
+
+#. module: df_cash
+#: field:df.cash.document,issued_for:0
+msgid "Issued for"
+msgstr "Emitido para"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:776
+#, python-format
+msgid "Check Deposit"
+msgstr "Depósito de cheque"
+
+#. module: df_cash
+#: field:df.cash.count,documents_value_dtls_ids:0
+msgid "Cash count document value"
+msgstr "Total de documentos de valor"
+
+#. module: df_cash
+#: report:cash_document_report:0
+#: field:df.cash.fund.cancel,emission_date:0
+msgid "Emission"
+msgstr "Emisión"
+
+#. module: df_cash
+#: model:ir.model,name:df_cash.model_df_cash_count
+msgid "df.cash.count"
+msgstr "df.cash.count"
+
+#. module: df_cash
+#: model:ir.ui.menu,name:df_cash.df_advanced_petty_payment_item_menu
+msgid "Advanceds petty payments"
+msgstr "Anticipos para pagos menores"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:851
+#, python-format
+msgid "Invalid action !"
+msgstr "¡Acción no válida!"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_close.py:424
+#, python-format
+msgid "Accounts' amount do not match with the parent amount."
+msgstr "El importe de las cuentas no cuadra con el importe de su padre."
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Cash Fund:"
+msgstr "Fondo de caja:"
+
+#. module: df_cash
+#: help:df.cash.count,approved_amount:0
+#: help:df.cash.fund,approved_amount:0
+msgid "Approved amount for the fund."
+msgstr "Importe aprobado para el fondo."
+
+#. module: df_cash
+#: code:addons/df_cash/df_advanced_traveler_payment.py:36
+#: code:addons/df_cash/df_cash_document.py:654
+#: code:addons/df_cash/df_cash_document.py:744
+#: code:addons/df_cash/df_petty_payment_voucher.py:36
+#: code:addons/df_cash/df_reimbursement.py:51
+#: report:cash_document_report:0
+#: view:df.cash.document:0
+#: view:df.cash.fund:0
+#: selection:df.cash.fund,fund_type:0
+#: model:ir.actions.act_window,name:df_cash.df_action_reimbursement_form
+#, python-format
+msgid "Reimbursement"
+msgstr "Reembolso"
+
+#. module: df_cash
+#: report:cash_count:0
+msgid "Auditor:"
+msgstr "Auditor:"
+
+#. module: df_cash
+#: field:df.cash.fund,currency_bills_dtls_ids:0
+msgid "Currency Bills"
+msgstr "Billetes de la moneda"
+
+#. module: df_cash
+#: code:addons/df_cash/df_advanced_traveler_payment.py:379
+#: code:addons/df_cash/df_advanced_traveler_payment.py:381
+#, python-format
+msgid "You most select the settlement date."
+msgstr "Debe seleccionar la fecha de liquidación"
+
+#. module: df_cash
+#: help:df.cash.count,current_balance:0
+msgid "Current Balance for the fund."
+msgstr "Saldo actual para el fondo."
+
+#. module: df_cash
+#: constraint:account.journal:0
+msgid "Can not create the journal                             account because the currency are incompatible"
+msgstr "No se puede crear la cuenta de diario porque las monedas son diferentes."
+
+#. module: df_cash
+#: view:df.cash.fund:0
+#: selection:df.cash.fund,fund_type:0
+msgid "Mixed"
+msgstr "Mixto"
+
+#. module: df_cash
+#: model:ir.model,name:df_cash.model_df_finance_document
+msgid "Base Document"
+msgstr "Documento base"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_fund.py:316
+#, python-format
+msgid "You can not cancel this cash fund because it is associated with documents in state pending for liquidate"
+msgstr "Usted no puede cancelar este fondo de caja porque está asociado con otro documento en estado pendiente por liquidar."
+
+#. module: df_cash
+#: help:df.cash.fund,description:0
+msgid "Name or description of the cash fund"
+msgstr "Nombre o descripción del fondo de caja"
+
+#. module: df_cash
+#: constraint:df.cash.document:0
+msgid "Error! Must be at least one reference item in the cash deposit."
+msgstr "Error: Debe tener por lo menos un recibo de ingreso de efectivo referenciado en el depósito efectivo."
+
+#. module: df_cash
+#: field:df.cash.fund,date_approval:0
+msgid "Date approval"
+msgstr "Fecha de aprobación"
+
+#. module: df_cash
+#: report:cash_document_report:0
+#: field:df.cash,currency_id:0
+#: field:df.cash.count.details,currency_id:0
+#: field:df.cash.document,currency:0
+#: view:df.cash.fund:0
+#: field:df.cash.fund,currency_id:0
+#: model:ir.model,name:df_cash.model_res_currency
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: df_cash
+#: model:ir.actions.report.xml,name:df_cash.report_cash_count
+msgid "Cash count report"
+msgstr "Reporte de arqueo"
+
+#. module: df_cash
+#: model:res.groups,name:df_cash.group_cash_user
+msgid "Cashier specialist"
+msgstr "Especialista de caja"
+
+#. module: df_cash
+#: report:cash_count:0
+msgid "Total amount cash box:"
+msgstr "Importe total de efectivo:"
+
+#. module: df_cash
+#: model:ir.ui.menu,name:df_cash.df_cash_income_receipt_item_menu
+msgid "Cash income receipt "
+msgstr "Recibos de ingresos de efectivo"
+
+#. module: df_cash
+#: sql_constraint:res.currency:0
+msgid "The currency code must be unique per company!"
+msgstr "El código de la moneda debe ser único por compañía."
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:960
+#, python-format
+msgid "The deposit date cannot be before the emission date."
+msgstr "La fecha de depósito no debe ser anterior a la fecha de emisión."
+
+#. module: df_cash
+#: field:df.cash.fund,currency_coins_dtls_ids:0
+msgid "Currency Coins"
+msgstr "Monedas de la moneda"
+
+#. module: df_cash
+#: constraint:df.finance.document:0
+msgid "Error! The sum of the amount of detail lines can not be greater than the amount of the financial document."
+msgstr "¡Error! La suma del importe de las líneas de detalle no debe ser mayor al importe del documento financiero."
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:576
+#: code:addons/df_cash/df_cash_document.py:665
+#: model:ir.ui.menu,name:df_cash.df_reimbursement_item_menu
+#, python-format
+msgid "Reimbursements"
+msgstr "Reembolsos"
+
+#. module: df_cash
+#: sql_constraint:df.cash:0
+#: sql_constraint:df.cash.count.details:0
+#: sql_constraint:df.cash.fund:0
+msgid "Already exists that description and currency!!!"
+msgstr "Ya existe esa descripción con esa moneda."
+
+#. module: df_cash
+#: view:df.cash.close:0
+#: field:df.cash.close,cash_close_detail_ids:0
+msgid "Funds"
+msgstr "Fondos"
+
+#. module: df_cash
+#: report:cash_document_report:0
+#: field:df.cash.count,cash_count_date:0
+msgid "Date"
+msgstr "Fecha"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Liquidation:"
+msgstr "Liquidación:"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:773
+#: report:cash_document_report:0
+#: view:df.cash.document:0
+#: field:df.cash.document,cash_income_receipt_ids:0
+#, python-format
+msgid "Cash Income Receipt"
+msgstr "Recibo de ingreso de efectivo"
+
+#. module: df_cash
+#: code:addons/df_cash/df_advanced_traveler_payment.py:292
+#: code:addons/df_cash/df_advanced_traveler_payment.py:337
+#: code:addons/df_cash/df_advanced_traveler_payment.py:383
+#: code:addons/df_cash/df_advanced_traveler_payment.py:385
+#, python-format
+msgid "Advanced should have concepts associated."
+msgstr "El anticipo debe tener conceptos asociados."
+
+#. module: df_cash
+#: model:ir.ui.menu,name:df_cash.df_check_deposit_item_menu
+msgid "Checks deposits"
+msgstr "Depósitos de cheques"
+
+#. module: df_cash
+#: field:df.cash.document,deposit_date:0
+#: field:df.cash.fund.cancel,deposit_date:0
+msgid "Deposit date"
+msgstr "Fecha de depósito"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_deposit.py:39
+#: code:addons/df_cash/df_cash_income_receipt.py:31
+#: code:addons/df_cash/df_check_deposit.py:33
+#: code:addons/df_cash/df_check_income_receipt.py:36
+#: report:cash_document_report:0
+#: view:df.cash.document:0
+#, python-format
+msgid "Pending to Deposit"
+msgstr "Pendiente por depositar"
+
+#. module: df_cash
+#: model:ir.model,name:df_cash.model_df_cash_fund_cancel
+msgid "df.cash.fund.cancel"
+msgstr "df.cash.fund.cancel"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Associated Expense Account"
+msgstr "Cuenta de Gasto Asociada"
+
+#. module: df_cash
+#: report:cash_document_report:0
+#: field:df.cash.fund,code:0
+msgid "Code"
+msgstr "Código"
+
+#. module: df_cash
+#: code:addons/df_cash/df_advanced_petty_payment.py:30
+#: code:addons/df_cash/df_advanced_traveler_payment.py:34
+#, python-format
+msgid "Pending to liquidate"
+msgstr "Pendiente por Liquidar"
+
+#. module: df_cash
+#: view:res.currency:0
+msgid "Inactive"
+msgstr "Inactiva"
+
+#. module: df_cash
+#: view:df.cash.document.line.update:0
+#: view:df.cash.fund:0
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: df_cash
+#: help:df.cash.count,cashier:0
+msgid "Person who guard the cash."
+msgstr "Persona que es el guardián de la caja."
+
+#. module: df_cash
+#: model:ir.actions.act_window,name:df_cash.df_action_cash_income_receipt_form
+msgid "Cash income receipt"
+msgstr "Recibo de ingreso de efectivo"
+
+#. module: df_cash
+#: field:df.cash.count,state_count:0
+msgid "Count state"
+msgstr "Estado del arqueo"
+
+#. module: df_cash
+#: report:cash_count:0
+#: view:df.cash.count:0
+msgid "CashBox"
+msgstr "Efectivo en caja"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_count.py:567
+#, python-format
+msgid "You cannot insert a new cash count because the is a cash count in draft state"
+msgstr "Usted no debe insertar nuevos arqueos porque hay un arqueo en estado borrador."
+
+#. module: df_cash
+#: code:addons/df_cash/df_advanced_traveler_payment.py:255
+#: code:addons/df_cash/df_advanced_traveler_payment.py:305
+#: code:addons/df_cash/df_advanced_traveler_payment.py:362
+#: code:addons/df_cash/df_advanced_traveler_payment.py:364
+#, python-format
+msgid "Dates are not chronologically correct."
+msgstr "La fechas no están cronológicamente correctas."
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Return Date:"
+msgstr "Fecha de Regreso:"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:779
+#: report:cash_document_report:0
+#: view:df.cash.document:0
+#: field:df.cash.document,check_income_receipt_ids:0
+#, python-format
+msgid "Check Income Receipt"
+msgstr "Recibo de ingreso de cheque"
+
+#. module: df_cash
+#: view:df.cash.count:0
+msgid "Cash Count"
+msgstr "Arqueo"
+
+#. module: df_cash
+#: code:addons/df_cash/df_petty_payment_voucher.py:35
+#: report:cash_document_report:0
+#: view:df.cash.document:0
+#, python-format
+msgid "Pending to Reimbursement"
+msgstr "Pendiente por Reembolsar"
+
+#. module: df_cash
+#: help:df.cash.document,fund_type_id:0
+msgid "Cash fund associated with the document"
+msgstr "Fondo de caja asociado con el documento"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Autorization Date:"
+msgstr "Fecha de Autorización:"
+
+#. module: df_cash
+#: field:df.cash.count,difference:0
+msgid "Difference"
+msgstr "Diferencia"
+
+#. module: df_cash
+#: model:ir.model,name:df_cash.model_df_cash
+#: model:ir.model,name:df_cash.model_df_cash_count_details
+msgid "Cash "
+msgstr "Caja"
+
+#. module: df_cash
+#: selection:df.cash.fund,type_:0
+msgid "Cash_"
+msgstr "Efectivo"
+
+#. module: df_cash
+#: help:df.cash.close.detail,cash_count_id:0
+msgid "The cash count for close the cash in the period."
+msgstr "Arqueo de cierre para cerrar la caja en este período."
+
+#. module: df_cash
+#: constraint:df.other.value:0
+msgid "The Other Value Description already exists!"
+msgstr "La descripción de otro valor ya existe."
+
+#. module: df_cash
+#: constraint:hr.employee:0
+msgid "The employee's code length is incorrect"
+msgstr "La longitud del código del empleado está incorrecta."
+
+#. module: df_cash
+#: code:addons/df_cash/df_advanced_traveler_payment.py:297
+#, python-format
+msgid "Concepts most have an associated amount."
+msgstr "Los conceptos deben tener importe."
+
+#. module: df_cash
+#: sql_constraint:df.indicator:0
+msgid "The code must be unique"
+msgstr "El código debe ser único."
+
+#. module: df_cash
+#: help:df.cash.document,deposit_date:0
+#: help:df.cash.fund.cancel,deposit_date:0
+msgid "Date on which the deposit is made at the bank"
+msgstr "Fecha en la que se realiza el depósito en el banco."
+
+#. module: df_cash
+#: sql_constraint:account.journal:0
+msgid "The name of the journal must be unique per company !"
+msgstr "¡El nombre del diario debe ser único por compañía!"
+
+#. module: df_cash
+#: report:cash_count:0
+#: view:df.cash.count:0
+msgid "Documents Value in Box"
+msgstr "Documentos de valor en caja"
+
+#. module: df_cash
+#: constraint:df.finance.document:0
+msgid "Error! A document cannot be referenced to the same"
+msgstr "¡Error! Un documento no se debe referenciar a sí mismo."
+
+#. module: df_cash
+#: field:df.cash.count,total_cash_box:0
+msgid "Total amount cash box"
+msgstr "Importe total de efectivo"
+
+#. module: df_cash
+#: help:df.cash.count,cash_count_details_ids:0
+msgid "Details of the cash count."
+msgstr "Detalles del arqueo."
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:578
+#: code:addons/df_cash/df_cash_document.py:667
+#, python-format
+msgid "Advanceds Travelers Payments"
+msgstr "Anticipos para gastos de viaje"
+
+#. module: df_cash
+#: view:res.currency:0
+msgid "Search: Currencys"
+msgstr "Buscar: Monedas"
+
+#. module: df_cash
+#: help:df.cash.document,liquidated_by:0
+msgid "Select the person who liquidated the advanced"
+msgstr "Seleccione la persona que va a liquidar el anticipo o lo va a devolver."
+
+#. module: df_cash
+#: report:cash_document_report:0
+#: field:df.cash.fund.cancel,indicator_id:0
+#: model:ir.model,name:df_cash.model_df_indicator
+msgid "Indicator"
+msgstr "Indicador"
+
+#. module: df_cash
+#: model:ir.actions.act_window,name:df_cash.df_action_petty_payment_voucher_form
+msgid "Petty payment voucher"
+msgstr "Vale para pago menor"
+
+#. module: df_cash
+#: help:df.other.value,description:0
+msgid "Other value description"
+msgstr "Descripción de otros valores"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Category:"
+msgstr "Categoría"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:751
+#, python-format
+msgid "Person approving the document"
+msgstr "Persona que aprueba el documento"
+
+#. module: df_cash
+#: code:addons/df_cash/df_advanced_traveler_payment.py:55
+#: code:addons/df_cash/df_advanced_traveler_payment.py:244
+#: code:addons/df_cash/df_advanced_traveler_payment.py:339
+#: code:addons/df_cash/df_advanced_traveler_payment.py:354
+#: code:addons/df_cash/df_advanced_traveler_payment.py:367
+#: code:addons/df_cash/df_advanced_traveler_payment.py:371
+#: code:addons/df_cash/df_advanced_traveler_payment.py:375
+#: code:addons/df_cash/df_advanced_traveler_payment.py:420
+#: code:addons/df_cash/df_advanced_traveler_payment.py:448
+#: code:addons/df_cash/df_advanced_traveler_payment.py:475
+#: code:addons/df_cash/df_advanced_traveler_payment.py:526
+#: code:addons/df_cash/df_advanced_traveler_payment.py:568
+#: code:addons/df_cash/df_advanced_traveler_payment.py:598
+#: code:addons/df_cash/df_cash_close.py:329
+#: code:addons/df_cash/df_cash_close.py:423
+#: code:addons/df_cash/df_cash_close.py:488
+#: code:addons/df_cash/df_cash_close.py:507
+#: code:addons/df_cash/df_cash_count.py:43
+#: code:addons/df_cash/df_cash_count.py:567
+#: code:addons/df_cash/df_cash_count.py:580
+#: code:addons/df_cash/df_cash_count.py:622
+#: code:addons/df_cash/df_cash_count.py:874
+#: code:addons/df_cash/df_cash_count.py:915
+#: code:addons/df_cash/df_cash_count.py:929
+#: code:addons/df_cash/df_cash_count.py:938
+#: code:addons/df_cash/df_cash_count.py:1155
+#: code:addons/df_cash/df_cash_count.py:1252
+#: code:addons/df_cash/df_cash_document.py:133
+#: code:addons/df_cash/df_cash_document.py:897
+#: code:addons/df_cash/df_cash_document.py:955
+#: code:addons/df_cash/df_cash_document.py:1023
+#: code:addons/df_cash/df_cash_document.py:1329
+#: code:addons/df_cash/df_cash_fund.py:149
+#: code:addons/df_cash/df_cash_fund.py:315
+#: code:addons/df_cash/df_petty_payment_voucher.py:106
+#: code:addons/df_cash/df_petty_payment_voucher.py:114
+#: code:addons/df_cash/wizard/df_cash_fund_cancel.py:115
+#, python-format
+msgid "Error"
+msgstr "Error"
+
+#. module: df_cash
+#: field:df.cash.count,total_box_values:0
+msgid "Total box values"
+msgstr "Total de valores en caja"
+
+#. module: df_cash
+#: view:df.cash.close:0
+#: field:df.cash.close,comments:0
+#: view:df.cash.fund:0
+#: field:df.cash.fund,comments:0
+msgid "Comments"
+msgstr "Comentarios"
+
+#. module: df_cash
+#: view:df.cash.fund:0
+msgid "Group By..."
+msgstr "Agrupar por..."
+
+#. module: df_cash
+#: code:addons/df_cash/df_advanced_traveler_payment.py:527
+#: code:addons/df_cash/df_advanced_traveler_payment.py:569
+#: code:addons/df_cash/df_advanced_traveler_payment.py:599
+#: code:addons/df_cash/df_cash_count.py:916
+#: code:addons/df_cash/df_cash_count.py:930
+#: code:addons/df_cash/df_cash_count.py:939
+#: code:addons/df_cash/df_cash_document.py:898
+#: code:addons/df_cash/df_cash_document.py:1024
+#, python-format
+msgid "This period is close"
+msgstr "El período está cerrado."
+
+#. module: df_cash
+#: constraint:hr.employee:0
+msgid "The type and expedite date of license types must be unique"
+msgstr "El tipo y la fecha en que se expiden los tipos de licencia deben ser únicos"
+
+#. module: df_cash
+#: field:df.cash.document,fund_cancel:0
+msgid "Fund Cancel"
+msgstr "Cancelar Fondo"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:747
+#, python-format
+msgid "Person who prepares the document"
+msgstr "Persona que elabora el documento."
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Diary"
+msgstr "Diario"
+
+#. module: df_cash
+#: field:df.cash.count,approved_amount:0
+msgid "Approved amount "
+msgstr "Importe aprobado"
+
+#. module: df_cash
+#: field:hr.employee,property_other_accounts_receivable_id:0
+msgid "Account"
+msgstr "Cuenta"
+
+#. module: df_cash
+#: help:df.cash.document,in_the_neighborhood:0
+msgid "Select whether the trip will take place inside of the locality boundaries"
+msgstr "Seleccione si el viaje se llevará a cabo dentro de los límites localidad."
+
+#. module: df_cash
+#: help:df.cash.count,documents_value_dtls_ids:0
+msgid "Counted documents and the cash amount that its represent."
+msgstr "Importe de los documentos contados."
+
+#. module: df_cash
+#: constraint:df.finance.document:0
+msgid "Error! The cross-reference document must have the same partner that the base document"
+msgstr "¡Error! El cliente/proveedor del documento referenciado debe ser el mismo que el del documento que lo referencia."
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Details Lines"
+msgstr "Líneas de Detalle"
+
+#. module: df_cash
+#: report:cash_count:0
+msgid "Approved amount:"
+msgstr "Monto aprobado:"
+
+#. module: df_cash
+#: constraint:hr.employee:0
+msgid "The employee's code and otherid must equals"
+msgstr "El código del empleado y su solapín deben ser iguales."
+
+#. module: df_cash
+#: field:df.cash.document,estimated_date_departure:0
+msgid "Estimate departure date"
+msgstr "Fecha estimada de partida"
+
+#. module: df_cash
+#: code:addons/df_cash/df_reimbursement.py:50
+#: report:cash_document_report:0
+#: view:df.cash.document:0
+#, python-format
+msgid "Pending to Confirm"
+msgstr "Pendiente por confirmar"
+
+#. module: df_cash
+#: help:df.cash.fund,code:0
+msgid "Code from identification number"
+msgstr "El código es un número identificativo."
+
+#. module: df_cash
+#: model:ir.model,name:df_cash.model_df_cash_close
+msgid "df.cash.close"
+msgstr "df.cash.close"
+
+#. module: df_cash
+#: code:addons/df_cash/df_advanced_traveler_payment.py:267
+#, python-format
+msgid "Selected creditor has an advanced petty payment pending to liquidate."
+msgstr "El crédito seleccionado tiene un anticipo para pagos menores pendiente por liquidar."
+
+#. module: df_cash
+#: constraint:hr.employee:0
+msgid "The company of employee must be in the allowed company of the user"
+msgstr "La compañía a la que pertenece el empleado debe estar entre las compañías asociadas al usuario."
+
+#. module: df_cash
+#: view:df.cash.count:0
+#: model:ir.ui.menu,name:df_cash.df_cash_count_item_menu
+msgid "Cash Counts"
+msgstr "Arqueos"
+
+#. module: df_cash
+#: help:df.cash.fund,resolutions:0
+msgid "Resolutions associated with cash fund in digital"
+msgstr "Resoluciones digitales asociadas con el fondo de caja"
+
+#. module: df_cash
+#: field:df.cash.fund.cancel,received_by:0
+msgid "Received by"
+msgstr "Recibido por"
+
+#. module: df_cash
+#: help:df.cash.fund.cancel,delivered_by:0
+msgid "Person delivering the document"
+msgstr "Persona que entrega el documento"
+
+#. module: df_cash
+#: field:df.cash,cash_type:0
+#: field:df.cash.count.details,cash_type:0
+msgid "Cash type"
+msgstr "Tipo de efectivo"
+
+#. module: df_cash
+#: help:df.cash.document,lodging_days:0
+msgid "Enter the number of days that was hosted the person for whom the advanced was issued"
+msgstr "Introduzca el número de días de hospedaje que tuvo la persona a la cual se le emitió el anticipo."
+
+#. module: df_cash
+#: field:df.cash.document.line.update,property_account_id:0
+#: field:df.finance.document.line,property_account_id:0
+msgid "Associated expense account"
+msgstr "Cuenta de Gasto Asociada"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_count.py:1065
+#: code:addons/df_cash/df_cash_document.py:959
+#, python-format
+msgid "Error !"
+msgstr "¡Error!"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Acronym"
+msgstr "Siglas"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_count.py:43
+#, python-format
+msgid "You cannot insert a new cash count before the last cash count inserted"
+msgstr "Usted no debe insertar un nuevo arqueo de caja antes del último arqueo de caja insertado."
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:588
+#: code:addons/df_cash/df_cash_document.py:677
+#, python-format
+msgid "Checks Deposits"
+msgstr "Depósitos de cheques"
+
+#. module: df_cash
+#: help:df.cash.count,coins_dtls_ids:0
+msgid "Quantity of coins per type and the cash amount that it represent."
+msgstr "Cantidad de monedas por tipo y el importe que están presente en la caja."
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "state"
+msgstr "estado"
+
+#. module: df_cash
+#: view:df.cash.document:0
+msgid "Detail Lines"
+msgstr "Lineas de detalle"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:586
+#: code:addons/df_cash/df_cash_document.py:675
+#, python-format
+msgid "Cash Incomes Receipts"
+msgstr "Recibos de ingreso de efectivo"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:770
+#: view:df.cash.fund.cancel:0
+#: model:ir.actions.act_window,name:df_cash.df_action_cash_deposit_form
+#, python-format
+msgid "Cash Deposit"
+msgstr "Depósito de efectivo"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_close.py:104
+#: selection:df.cash.close.detail,state:0
+#: selection:df.cash.fund,fund_state:0
+#, python-format
+msgid "Closed"
+msgstr "Cerrado"
+
+#. module: df_cash
+#: help:df.cash.count,number:0
+msgid "Sequential number to identify the cash count in a period."
+msgstr "Número consecutivo que identifica un arqueo en un período determinado."
+
+#. module: df_cash
+#: view:df.cash.close:0
+msgid "Cash closes"
+msgstr "Cierres de Caja"
+
+#. module: df_cash
+#: model:ir.ui.menu,name:df_cash.df_advanced_traveler_payment_item_menu
+msgid "Advanceds traveler payments"
+msgstr "Anticipos para gastos de viajes"
+
+#. module: df_cash
+#: constraint:hr.employee:0
+msgid "The employee can't be his own director or tutor"
+msgstr "El empleado no puede ser su propio jefe o tutor."
+
+#. module: df_cash
+#: field:df.cash.count,total_document_value:0
+msgid "Total amount document value"
+msgstr "Importe total de documentos de valor."
+
+#. module: df_cash
+#: constraint:df.cash.document:0
+msgid "Error! Must be at least one reference item in the reimbursement."
+msgstr "Error: Debe tener por lo menos un vale de pago menor o un anticipo para gastos de viaje referenciado en el reembolso."
+
+#. module: df_cash
+#: field:df.cash.document,estimated_date_return:0
+msgid "Estimate return date"
+msgstr "Fecha estimada de regreso"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_fund.py:300
+#, python-format
+msgid "To pass the state constitute must select a journal established."
+msgstr "Para pasar al estado constituido usted debe seleccionar el diario establecido."
+
+#. module: df_cash
+#: help:df.cash.document,departure_date:0
+msgid "Select the departure date of the person for whom the advanced is issued."
+msgstr "Seleccione la fecha de salida de la persona para la cual se expide el anticipo."
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_count.py:735
+#: code:addons/df_cash/df_cash_count.py:810
+#, python-format
+msgid " for the account "
+msgstr "para la cuenta "
+
+#. module: df_cash
+#: help:df.cash.count,close_count:0
+msgid "Select it if the cash count is a cash count to close a period."
+msgstr "Seleccione si el arqueo es un arqueo de caja para cerrar un período."
+
+#. module: df_cash
+#: view:df.cash.document:0
+msgid "States history"
+msgstr "Histórico de estados"
+
+#. module: df_cash
+#: constraint:hr.employee:0
+msgid "The employee's age must be greater or equal than 18"
+msgstr "La edad del empleado debe ser mayor o igual que 18."
+
+#. module: df_cash
+#: constraint:df.cash.document:0
+msgid "Error! Must be at least one reference item in the check income receipt."
+msgstr "Error: Debe tener por lo menos un cheque referenciado en el recibo de ingreso de cheque."
+
+#. module: df_cash
+#: field:df.cash.document,child_cash_ids:0
+msgid "Cash's child document"
+msgstr "Documentos hijos de caja"
+
+#. module: df_cash
+#: view:df.cash.fund:0
+msgid "Filter type payroll funds"
+msgstr "Filtro para los fondos de tipo nómina"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_config.py:40
+#, python-format
+msgid "You can not delete this currency because it is associated with a cash fund"
+msgstr "Usted no debe borrar esta moneda porque está asociado con un fondo de caja."
+
+#. module: df_cash
+#: help:df.cash.document,liquidation:0
+msgid "If checked means he wants to liquidate an advance"
+msgstr "Marque si quiere liquidar un anticipo."
+
+#. module: df_cash
+#: report:cash_count:0
+msgid "Total amount document value:"
+msgstr "Importe total de documentos de valor:"
+
+#. module: df_cash
+#: report:cash_count:0
+msgid "Yes"
+msgstr "Sí"
+
+#. module: df_cash
+#: help:df.cash.count,others_value_dtls_ids:0
+msgid "Other values counted and the cash amount that its represent"
+msgstr "Cantidad de otros valores contados"
+
+#. module: df_cash
+#: field:df.cash.count,total_amount_bills:0
+msgid "Total amount bills"
+msgstr "Importe total de billetes"
+
+#. module: df_cash
+#: selection:df.cash.fund,fund_state:0
+msgid "Constituted"
+msgstr "Constituido"
+
+#. module: df_cash
+#: model:ir.model,name:df_cash.model_df_finance_document_line
+msgid "Document line"
+msgstr "Línea del documento"
+
+#. module: df_cash
+#: field:df.cash.document,authorized_by:0
+msgid "Authorized by"
+msgstr "Autorizado por"
+
+#. module: df_cash
+#: help:df.cash.fund,maximum_amount:0
+msgid "Maximum amount to cover"
+msgstr "Importe máximo"
+
+#. module: df_cash
+#: field:df.cash.document,departure_date:0
+msgid "Departure date"
+msgstr "Fecha de partida"
+
+#. module: df_cash
+#: constraint:df.cash.document:0
+msgid "Error! Must be at least one detail line or one reference item in the petty payment voucher."
+msgstr "Error: Debe tener por lo menos una linea de detalles o un anticipo de pago menor referenciado en el vale de pago menor."
+
+#. module: df_cash
+#: help:df.cash.close,comments:0
+msgid "Comments about the close."
+msgstr "Comentarios sobre el cierre."
+
+#. module: df_cash
+#: constraint:res.currency:0
+msgid "Error! The accuracy can not be less than 0"
+msgstr "Error: La precisión de cálculo no puede ser menor que 0."
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_count.py:1252
+#, python-format
+msgid ""
+"You cannot delete a '\n"
+"#                        'currency detail"
+msgstr "Usted no debe borrar un detalle de moneda"
+
+#. module: df_cash
+#: view:res.currency:0
+msgid "Cash detail"
+msgstr "Detalle de efectivo"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Estimated Days:"
+msgstr "Días Estimados:"
+
+#. module: df_cash
+#: sql_constraint:df.cash.fund:0
+msgid "The percent minimum is invalid!"
+msgstr "El porciento mínimo es inválido."
+
+#. module: df_cash
+#: selection:df.cash.fund,type_:0
+msgid "Check_"
+msgstr "Cheque"
+
+#. module: df_cash
+#: field:df.cash.fund,approved_amount:0
+msgid "Approved amount"
+msgstr "Importe aprobado"
+
+#. module: df_cash
+#: help:df.cash.fund.cancel,type_id:0
+msgid "Category of the document"
+msgstr "Categoría del documento"
+
+#. module: df_cash
+#: view:res.currency:0
+msgid "Active"
+msgstr "Activa"
+
+#. module: df_cash
+#: view:df.cash.fund:0
+msgid "Search: Cash Funds"
+msgstr "Buscar: Fondos de caja"
+
+#. module: df_cash
+#: constraint:df.finance.document:0
+msgid "Error: All reception date´s payment order´s lines                     must be bigger than emmission date´s financial document."
+msgstr "Error: Todas las fechas de recepción de las órdenes de pagos deben ser mayor a la fecha de emisi{on del documento financiero."
+
+#. module: df_cash
+#: field:df.cash.count,others_value_dtls_ids:0
+msgid "Cash count other value"
+msgstr "Otros valores del arqueo"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Settlement/Return date:"
+msgstr "Fecha de Devolución:"
+
+#. module: df_cash
+#: model:ir.actions.act_window,name:df_cash.df_action_C_Check_tree
+msgid "Check "
+msgstr "Cheque "
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Letter Amount:"
+msgstr "Importe en Letras:"
+
+#. module: df_cash
+#: help:df.cash.count,total_amount_bills:0
+#: help:df.cash.count,total_amount_coins:0
+#: help:df.cash.count,total_document_value:0
+#: help:df.cash.count,total_other_value:0
+msgid "Total amount as calculated based on its details lines"
+msgstr "Importe total es calculado basado en las líneas de detalles"
+
+#. module: df_cash
+#: report:cash_count:0
+#: view:df.cash.count:0
+#: view:res.currency:0
+#: field:res.currency,currency_coins_dtls_ids:0
+msgid "Coins's Denominations"
+msgstr "Desglose de monedas"
+
+#. module: df_cash
+#: report:cash_document_report:0
+#: field:df.cash.count,number:0
+#: field:df.cash.count,number_string:0
+msgid "Number"
+msgstr "Número"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "To Review"
+msgstr "A revisar"
+
+#. module: df_cash
+#: model:ir.model,name:df_cash.model_df_change_state_step
+msgid "df.change.state.step"
+msgstr "Cambiar estado del documento"
+
+#. module: df_cash
+#: report:cash_count:0
+#: view:df.cash.count:0
+#: view:res.currency:0
+#: field:res.currency,currency_bills_dtls_ids:0
+msgid "Bills's Denominations"
+msgstr "Desglose de billetes"
+
+#. module: df_cash
+#: report:cash_count:0
+msgid "Count state:"
+msgstr "Estado del arqueo:"
+
+#. module: df_cash
+#: code:addons/df_cash/df_advanced_traveler_payment.py:289
+#, python-format
+msgid "You have to select a guarder."
+msgstr "Debe seleccionar un custodio para la caja."
+
+#. module: df_cash
+#: field:df.cash.document,lodging_days:0
+msgid "Lodging days"
+msgstr "Días de hospedaje"
+
+#. module: df_cash
+#: constraint:df.finance.document:0
+msgid "Error! The delevery date cannot be before the emission date and after due date."
+msgstr "¡Error! La fecha de entrega no debe ser anterior a la fecha de emisión, ni posterior a la fecha de vencimiento."
+
+#. module: df_cash
+#: view:df.cash.document:0
+msgid "General information"
+msgstr "Información general"
+
+#. module: df_cash
+#: field:df.cash.count,bills_dtls_ids:0
+msgid "Bills's denominations"
+msgstr "Desglose de billetes"
+
+#. module: df_cash
+#: constraint:hr.employee:0
+msgid "The employee's birthday must be less than today"
+msgstr "La fecha de nacimiento del empleado debe ser menor a la del día de hoy."
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Delivery Date:"
+msgstr "Fecha de Entrega:"
+
+#. module: df_cash
+#: code:addons/df_cash/df_advanced_petty_payment.py:32
+#: code:addons/df_cash/df_advanced_traveler_payment.py:37
+#: report:cash_document_report:0
+#: view:df.cash.document:0
+#, python-format
+msgid "Returned"
+msgstr "Devuelto"
+
+#. module: df_cash
+#: constraint:df.cash.document:0
+msgid "Error! Must be at least one detail line item in the cash document."
+msgstr "Error: Debe tener por lo menos un elemento de linea de detalle en el documento de caja."
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_close.py:330
+#, python-format
+msgid "You can not cancel or constitute a cash fund if the cash box is already closed for the period."
+msgstr "No puede cancelar o constituir fondos de caja si la caja ya ha sido cerrada para el período en curso."
+
+#. module: df_cash
+#: report:cash_count:0
+#: selection:df.cash.count,cash_count_type:0
+msgid "Systematic"
+msgstr "Sistemático"
+
+#. module: df_cash
+#: report:cash_count:0
+#: report:cash_document_report:0
+msgid "State:"
+msgstr "Estado:"
+
+#. module: df_cash
+#: report:cash_count:0
+#: view:df.cash.count:0
+msgid "Others Value in Box"
+msgstr "Otros valores en caja"
+
+#. module: df_cash
+#: report:cash_count:0
+msgid "Total box values:"
+msgstr "Total de valores en caja:"
+
+#. module: df_cash
+#: view:df.cash.fund:0
+msgid "Filter type reimbursement funds"
+msgstr "Filtro para los fondos de tipo reembolso"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Posted"
+msgstr "Asentado"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Amount:"
+msgstr "Importe:"
+
+#. module: df_cash
+#: sql_constraint:df.cash:0
+#: sql_constraint:df.cash.count.details:0
+msgid "The denomination is invalid!"
+msgstr "La denominación es inválida."
+
+#. module: df_cash
+#: field:df.cash.document,in_the_neighborhood:0
+msgid "In the neighborhood"
+msgstr "En la localidad"
+
+#. module: df_cash
+#: help:df.cash.fund.cancel,analytic_id:0
+msgid "Relation with the Analytic Account"
+msgstr "Relación con la cuenta analítica"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Issued For:"
+msgstr "Emitido Para:"
+
+#. module: df_cash
+#: code:addons/df_cash/df_advanced_traveler_payment.py:330
+#, python-format
+msgid "You have to select the return date."
+msgstr "Debe seleccionar la fecha de devolución."
+
+#. module: df_cash
+#: view:df.cash.document:0
+#: field:df.cash.fund,document_ids:0
+#: model:ir.actions.act_window,name:df_cash.df_action_cash_document_form
+#: model:ir.model,name:df_cash.model_df_cash_document
+msgid "Cash Document"
+msgstr "Documento de caja"
+
+#. module: df_cash
+#: sql_constraint:df.cash.fund:0
+msgid "The maximum amount can not be bigger than the approved amount!"
+msgstr "El importe máximo no puede ser mayor que el importe aprobado."
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Deposit Date:"
+msgstr "Fecha de Depósito:"
+
+#. module: df_cash
+#: help:df.cash.document,authorization_date:0
+msgid "Select the date it was authorized"
+msgstr "Seleccione la fecha en que fue autorizado"
+
+#. module: df_cash
+#: code:addons/df_cash/df_advanced_traveler_payment.py:277
+#, python-format
+msgid "Selected creditor has an advanced traveler payment pending to liquidate."
+msgstr "El crédito seleccionado tiene un anticipo para gastos de viaje en estado pendiente por liquidar."
+
+#. module: df_cash
+#: view:df.cash.count:0
+#: view:df.cash.document:0
+#: view:df.cash.fund:0
+msgid "Total"
+msgstr "Total"
+
+#. module: df_cash
+#: field:df.cash.count,coins_dtls_ids:0
+msgid "Coins's denominations"
+msgstr "Desglose de monedas"
+
+#. module: df_cash
+#: report:cash_count:0
+msgid "Document description"
+msgstr "Descripción del documento"
+
+#. module: df_cash
+#: constraint:hr.employee:0
+msgid "The employee's height is incorrect"
+msgstr "La altura del empleado está incorrecta"
+
+#. module: df_cash
+#: report:cash_count:0
+#: selection:df.cash.count,cash_count_type:0
+msgid "Surprise"
+msgstr "Sorpresivo"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Lodging Days:"
+msgstr "Días de Hospedaje:"
+
+#. module: df_cash
+#: help:df.cash.fund,current_balance:0
+msgid "Current balance calculated according to the documents associated with the cash fund"
+msgstr "El saldo actual es calculado acorde a los documentos asociados con el fondo de caja."
+
+#. module: df_cash
+#: model:ir.actions.act_window,name:df_cash.df_action_check_income_receipt_form
+msgid "Check income receipt"
+msgstr "Recibo de ingreso de cheques"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_config.py:168
+#, python-format
+msgid "You can not delete this concept \"
+msgstr "Usted no debe borrar esta operación debido a que está asociada con una línea de detalles de documento de caja."
+
+#. module: df_cash
+#: constraint:df.finance.document:0
+msgid "Error! The code must be unique."
+msgstr "¡Error! El código debe ser único."
+
+#. module: df_cash
+#: field:df.cash.document,authorization_date:0
+msgid "Authorization date"
+msgstr "Fecha de autorización"
+
+#. module: df_cash
+#: report:cash_document_report:0
+#: field:df.cash.fund,company_id:0
+#: field:df.cash.fund.cancel,company_id:0
+#: field:df.other.value,company_id:0
+#: help:df.other.value,company_id:0
+msgid "Company"
+msgstr "Compañía"
+
+#. module: df_cash
+#: help:df.cash.document,issued_for:0
+msgid "Person to whom the document is issued"
+msgstr "Persona a la que le fue emitido el documento."
+
+#. module: df_cash
+#: help:df.cash.count,total_cash_box:0
+msgid "Total amount as calculated based on bills amount and coins amount"
+msgstr "El monto total es calculado por el monto de billetes y el monto de monedas."
+
+#. module: df_cash
+#: help:df.cash.count,number_string:0
+msgid "Sequential number to identify the cash count in a period"
+msgstr "Número secuencial para identificar el arqueo en un período"
+
+#. module: df_cash
+#: constraint:hr.employee:0
+msgid "The employee's otherid length is incorrect"
+msgstr "La cantidad de dígitos del solapín del empleado está incorrecta."
+
+#. module: df_cash
+#: code:addons/df_cash/df_advanced_traveler_payment.py:327
+#, python-format
+msgid "You have to select the departure date."
+msgstr "Debe seleccionar la fecha de apertura."
+
+#. module: df_cash
+#: report:cash_document_report:0
+#: view:df.cash.document:0
+msgid "Petty Payment Voucher and Advanced Traveler Payment"
+msgstr "Vale de pagos menores y Anticipos para gastos de viajes"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:1270
+#, python-format
+msgid "Error!"
+msgstr "¡Error!"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:142
+#: report:cash_document_report:0
+#: view:df.cash.document:0
+#: selection:df.cash.fund,fund_state:0
+#, python-format
+msgid "Cancelled"
+msgstr "Cancelado"
+
+#. module: df_cash
+#: selection:df.cash,cash_type:0
+#: selection:df.cash.count.details,cash_type:0
+msgid "Bills"
+msgstr "Billetes"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_count.py:874
+#, python-format
+msgid "This fund was already counted in a date after this date"
+msgstr "Este fondo ya fue arqueado con una fecha posterior a esta fecha."
+
+#. module: df_cash
+#: model:ir.model,name:df_cash.model_account_period_close
+msgid "period close"
+msgstr "cierre período"
+
+#. module: df_cash
+#: view:df.cash.fund:0
+msgid "Filter type mixed funds"
+msgstr "Filtro para los fondos de tipo mixto"
+
+#. module: df_cash
+#: help:df.cash.fund,comments:0
+msgid "Comments associated cash fund"
+msgstr "Comentario asociado al fondo de caja"
+
+#. module: df_cash
+#: report:cash_count:0
+msgid "Cashier:"
+msgstr "Cajero:"
+
+#. module: df_cash
+#: constraint:df.indicator:0
+msgid "The indicator should be income or outcome"
+msgstr "El indicador debe ser de ingreso o egreso"
+
+#. module: df_cash
+#: report:cash_document_report:0
+#: field:df.cash.fund.cancel,concept_id:0
+msgid "Operation"
+msgstr "Operación"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:766
+#: report:cash_document_report:0
+#: view:df.cash.document:0
+#: field:df.cash.document,advanced_petty_payment_ids:0
+#, python-format
+msgid "Advanced Petty Payment"
+msgstr "Anticipo para pago menor"
+
+#. module: df_cash
+#: report:cash_count:0
+#: selection:df.cash.close,state:0
+#: selection:df.cash.count,state:0
+msgid "Confirmed"
+msgstr "Confirmado"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Lot"
+msgstr "Lote"
+
+#. module: df_cash
+#: view:df.cash.close:0
+#: view:df.cash.count:0
+msgid "Confirm"
+msgstr "Confirmar"
+
+#. module: df_cash
+#: sql_constraint:df.cash.fund:0
+msgid "The code already exists!!!"
+msgstr "¡El código ya existe!"
+
+#. module: df_cash
+#: code:addons/df_cash/df_petty_payment_voucher.py:107
+#, python-format
+msgid "Dates are not chronologically correct"
+msgstr "La fechas no están cronológicamente correctas."
+
+#. module: df_cash
+#: report:cash_document_report:0
+#: view:df.cash.document:0
+msgid "Liquidated"
+msgstr "Liquidado"
+
+#. module: df_cash
+#: constraint:df.cash.document:0
+msgid "Error! The delevery date cannot be before the emission date."
+msgstr "Error: La fecha de entrega no puede ser anterior a la fecha de emisión."
+
+#. module: df_cash
+#: selection:df.cash.close,state:0
+msgid "Valid"
+msgstr "Válido"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:764
+#: report:cash_document_report:0
+#, python-format
+msgid "Advanced Traveler Payment"
+msgstr "Anticipo para gasto de viaje"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_fund.py:149
+#, python-format
+msgid "The current balance fund is less than the amount to debit."
+msgstr "El importe actual del fondo es menor que el importe a débitar."
+
+#. module: df_cash
+#: model:ir.ui.menu,name:df_cash.df_cash_deposit_item_menu
+msgid "Cash deposit"
+msgstr "Depósitos de efectivo"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Autorized By:"
+msgstr "Autorizado Por:"
+
+#. module: df_cash
+#: help:df.cash.count,auditor:0
+msgid "Person who realized the cash count."
+msgstr "Persona que realiza el arqueo."
+
+#. module: df_cash
+#: report:cash_document_report:0
+#: model:ir.ui.menu,name:df_cash.df_cash_check_item_menu
+msgid "Checks"
+msgstr "Cheques"
+
+#. module: df_cash
+#: view:df.cash.close:0
+#: view:df.cash.close.detail:0
+msgid "Fund"
+msgstr "Fondo"
+
+#. module: df_cash
+#: sql_constraint:account.journal:0
+msgid "The code of the journal must be unique per company !"
+msgstr "¡El código del diario debe ser único por compañía!"
+
+#. module: df_cash
+#: constraint:df.finance.document:0
+msgid "Error! Must be at least one detail line item in the financial document."
+msgstr "¡Error! Debe haber al menos una línea de detalle en el documento financiero."
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Advanced Pretty Payment"
+msgstr "Anticipo para pagos menores"
+
+#. module: df_cash
+#: help:df.cash.close.detail,cash_fund_id:0
+msgid "The cash funds in the cash."
+msgstr "Los fondos de caja en la caja."
+
+#. module: df_cash
+#: constraint:hr.employee:0
+msgid "Url incorrect"
+msgstr "Valor incorrecto del campo Sitio Web: Url incorrecta"
+
+#. module: df_cash
+#: sql_constraint:df.cash.fund:0
+msgid "The percent minimum can not be bigger than 100!"
+msgstr "¡El porciento mínimo no puede ser mayor que 100!"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:647
+#: view:df.cash.fund:0
+#: selection:df.cash.fund,fund_type:0
+#: view:df.cash.fund.cancel:0
+#, python-format
+msgid "Deposit"
+msgstr "Depósito"
+
+#. module: df_cash
+#: view:df.other.value:0
+#: model:ir.ui.menu,name:df_cash.df_cash_other_value_item_menu
+msgid "Others Values"
+msgstr "Otros valores"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_count.py:241
+#, python-format
+msgid "Square"
+msgstr "Cuadrado"
+
+#. module: df_cash
+#: code:addons/df_cash/df_advanced_traveler_payment.py:318
+#, python-format
+msgid "You have to select who settled the advanced."
+msgstr "Debe seleccionar quien liquidó el anticipo."
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Estimated Return Date:"
+msgstr "Fecha Estimada de Regreso:"
+
+#. module: df_cash
+#: constraint:df.cash:0
+#: constraint:df.cash.count.details:0
+msgid "The Denomination is invalid"
+msgstr "La denominación es inválida"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:133
+#, python-format
+msgid "The due date cannot be before the emission date."
+msgstr "La fecha de vencimiento no debe ser anterior a la fecha de emisión."
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_close.py:353
+#, python-format
+msgid "The following funds are not confirmed for the cash close of this period:\n"
+""
+msgstr "El cierre de los siguientes fondos no está confirmado para el cierre de caja de este periodo:\n"
+""
+
+#. module: df_cash
+#: help:df.cash.count.details,subtotal:0
+msgid "Total amount as calculated based on hi's details lines"
+msgstr "Importe total es calculado basado en las líneas de detalles"
+
+#. module: df_cash
+#: help:df.cash.count,difference:0
+msgid "Differences between the approved amount for the fund and total fund counted amount in the box"
+msgstr "Diferencia entre el monto aprobado para el fondo y el total de fondo arqueado."
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_close.py:103
+#: selection:df.cash.close.detail,state:0
+#, python-format
+msgid "Opened"
+msgstr "Abierto"
+
+#. module: df_cash
+#: report:cash_count:0
+#: report:cash_document_report:0
+msgid "No"
+msgstr "No"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_count.py:580
+#: code:addons/df_cash/df_cash_count.py:622
+#, python-format
+msgid "This fund is already closed for the current period."
+msgstr "Este fondo ya está cerrado para este período."
+
+#. module: df_cash
+#: code:addons/df_cash/df_advanced_traveler_payment.py:345
+#, python-format
+msgid "At less one concept must have an used amount associated "
+msgstr "Al menos un concepto debe tener un monto usado asociado de otra manera debes de devolver el anticipo. "
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:141
+#: report:cash_count:0
+#: report:cash_document_report:0
+#: selection:df.cash.close,state:0
+#: selection:df.cash.count,state:0
+#: selection:df.cash.fund,fund_state:0
+#, python-format
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: df_cash
+#: help:df.cash.fund,fund_type:0
+msgid "Type of the cash fund"
+msgstr "Tipo de fondo"
+
+#. module: df_cash
+#: field:df.cash.fund,percent_minimum:0
+msgid "Percent minimum"
+msgstr "Porciento mínimo"
+
+#. module: df_cash
+#: model:ir.ui.menu,name:df_cash.df_cash_item_menu
+#: view:res.currency:0
+msgid "Cash details"
+msgstr "Detalles de efectivo"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Delivered By:"
+msgstr "Entregado Por:"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_config.py:191
+#, python-format
+msgid "You can not delete this indicator because it is associated with a concept"
+msgstr "Usted no debe borrar este indicador porque está asociado con un concepto."
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_config.py:39
+#: code:addons/df_cash/df_cash_config.py:167
+#: code:addons/df_cash/df_cash_config.py:190
+#: code:addons/df_cash/df_cash_fund.py:282
+#: code:addons/df_cash/df_cash_fund.py:286
+#: code:addons/df_cash/df_cash_fund.py:290
+#: code:addons/df_cash/df_cash_fund.py:299
+#: code:addons/df_cash/df_other_value.py:58
+#, python-format
+msgid "Warning"
+msgstr "Advertencia"
+
+#. module: df_cash
+#: field:df.cash.fund.cancel,delivered_by:0
+msgid "Delivered by"
+msgstr "Entregado por"
+
+#. module: df_cash
+#: field:df.cash.count,cashier:0
+msgid "Cashier"
+msgstr "Cajero"
+
+#. module: df_cash
+#: report:cash_count:0
+#: field:df.cash,denomination:0
+#: field:df.cash.count.details,denomination:0
+msgid "Denomination"
+msgstr "Denominación"
+
+#. module: df_cash
+#: report:cash_document_report:0
+#: field:df.cash.document.line.update,amount_used:0
+#: field:df.finance.document.line,amount_used:0
+msgid "Amount Used"
+msgstr "Importe usado"
+
+#. module: df_cash
+#: view:df.cash.document:0
+#: selection:df.cash.document,issued_for:0
+#: selection:df.cash.document,liquidated_by:0
+#: selection:df.cash.fund.cancel,delivered_by:0
+#: selection:df.cash.fund.cancel,received_by:0
+msgid "User"
+msgstr "Usuario"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_close.py:508
+#, python-format
+msgid "You can not delete a confirmed close."
+msgstr "Usted no debe borrar un cierre confirmado."
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_count.py:438
+#: constraint:df.cash.count:0
+#, python-format
+msgid "The period relative of the cash count date is not open."
+msgstr "El período relativo a la fecha del arqueo no está abierto."
+
+#. module: df_cash
+#: code:addons/df_cash/wizard/df_cash_document_line_update.py:52
+#, python-format
+msgid "Update Cash Document Line"
+msgstr "Actualizar la línea de detalle"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:1271
+#, python-format
+msgid "You must define the operation account."
+msgstr "Debe definir la cuenta asociada a la operación."
+
+#. module: df_cash
+#: constraint:df.finance.document:0
+msgid "Error! The emission date cannot be after today and before the open date of company bank account."
+msgstr "¡Error! La fecha de emisión no debe ser posterior a la fecha actual, ni anterior a la fecha de apertura de la cuenta bancaria de su compañía."
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Category Document"
+msgstr "Categoría"
+
+#. module: df_cash
+#: model:ir.model,name:df_cash.model_df_other_value_details
+msgid "df.other.value.details"
+msgstr "df.other.value.details"
+
+#. module: df_cash
+#: model:ir.actions.act_window,name:df_cash.df_action_advanced_petty_payment_form
+msgid "Advanced petty payment"
+msgstr "Anticipo para pago menor"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Received By:"
+msgstr "Recibido Por:"
+
+#. module: df_cash
+#: field:df.cash.document,payment_vouchers_ids:0
+msgid "Petty Payment Vouchers and Advanced Traveler Payment"
+msgstr "Vale para pagos menores y Anticipo para gastos de viaje"
+
+#. module: df_cash
+#: field:df.cash.document,settlement_date:0
+msgid "Settlement/Return date"
+msgstr "Fecha de liquidación/devolución"
+
+#. module: df_cash
+#: help:df.cash.document,guarded_by:0
+msgid "Select the person who will guard the advanced"
+msgstr "Seleccione la persona que va a ser el custodio del anticipo"
+
+#. module: df_cash
+#: help:df.cash.fund,company_id:0
+msgid "Name of entity that owns the cash fund"
+msgstr "Nombre de la empresa que es administradora del fondo de caja."
+
+#. module: df_cash
+#: field:df.finance.document.line,outcome:0
+msgid "Outcome"
+msgstr "Egreso"
+
+#. module: df_cash
+#: constraint:df.cash.document:0
+msgid "The deposit date can not be less than the emission date!"
+msgstr "La fecha de depósito no puede ser menor que la fecha de emisión."
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_count.py:243
+#, python-format
+msgid "Surplus"
+msgstr "Sobrante"
+
+#. module: df_cash
+#: field:df.cash.fund,type_:0
+msgid "Type"
+msgstr "Tipo"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Real Days:"
+msgstr "Días Reales:"
+
+#. module: df_cash
+#: field:df.finance.document,type_ref:0
+msgid "type"
+msgstr "tipo"
+
+#. module: df_cash
+#: constraint:df.finance.document:0
+msgid "Error: All payment order´s company bank accounts                     must be equals than financial document´s company                          bank account."
+msgstr "Error: Todas las cuentas bancarias de la empresa de la órden de pago deben ser igual a la cuenta bancaria de la compañía del documento financiero."
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Reviewed"
+msgstr "Revisado"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "General Information"
+msgstr "Información general"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:660
+#, python-format
+msgid "Voucher"
+msgstr "Vale"
+
+#. module: df_cash
+#: view:df.other.value:0
+#: model:ir.model,name:df_cash.model_df_other_value
+msgid "Other Value"
+msgstr "Otro valor"
+
+#. module: df_cash
+#: field:account.journal,cash_fund_ids:0
+#: report:cash_document_report:0
+#: field:df.cash.document,fund_type_id:0
+#: view:df.cash.fund:0
+#: model:ir.model,name:df_cash.model_df_cash_fund
+msgid "Cash Fund"
+msgstr "Fondo de Caja"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_close.py:489
+#, python-format
+msgid "Already exist a cash close for this period."
+msgstr "Ya existe un cierre de caja para este período."
+
+#. module: df_cash
+#: sql_constraint:hr.employee:0
+msgid "The Code must be unique!"
+msgstr "El código debe ser único."
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Estimated Departure Date:"
+msgstr "Fecha Estimada de Partida:"
+
+#. module: df_cash
+#: field:df.cash.close.detail,cash_count_id:0
+#: field:df.cash.count,cash_count_details_ids:0
+#: field:df.cash.count.details,cash_count_id:0
+msgid "Cash count"
+msgstr "Arqueo"
+
+#. module: df_cash
+#: help:res.currency,currency_bills_dtls_ids:0
+msgid "This is the denomination of the bills of the currency"
+msgstr "Desglose de los billetes y las monedas"
+
+#. module: df_cash
+#: field:df.cash.fund.cancel,company_bank_account_id:0
+msgid "Company Bank account"
+msgstr "Cuenta Bancaria"
+
+#. module: df_cash
+#: model:ir.actions.act_window,name:df_cash.df_action_advanced_traveler_payment_form
+msgid "Advanced traveler payment"
+msgstr "Anticipo para gasto de viaje"
+
+#. module: df_cash
+#: view:df.cash.document:0
+msgid "Observations"
+msgstr "Observaciones"
+
+#. module: df_cash
+#: help:df.cash.fund.cancel,company_bank_account_id:0
+msgid "My company bank account"
+msgstr "Cuenta bancaria de la compañía"
+
+#. module: df_cash
+#: report:cash_count:0
+#: field:df.cash.fund,description:0
+#: field:df.documents.value.details,cash_count_document_value_id:0
+#: field:df.other.value,description:0
+#: field:df.other.value.details,cash_count_other_value_id:0
+#: field:df.other.value.details,other_value_id:0
+msgid "Description"
+msgstr "Descripción"
+
+#. module: df_cash
+#: code:addons/df_cash/df_advanced_petty_payment.py:31
+#: code:addons/df_cash/df_advanced_traveler_payment.py:35
+#: report:cash_document_report:0
+#, python-format
+msgid "Liquidate"
+msgstr "Liquidar"
+
+#. module: df_cash
+#: view:df.cash.fund:0
+#: selection:df.cash.fund,fund_type:0
+msgid "Payroll"
+msgstr "Nómina"
+
+#. module: df_cash
+#: help:df.cash.fund,date_approval:0
+msgid "Date of approval of the cash fund"
+msgstr "Fecha en la que fue aprobado el fondo"
+
+#. module: df_cash
+#: help:df.cash.fund,fund_state:0
+msgid "State in which the cash fund"
+msgstr "Estado del fondo de caja"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:852
+#, python-format
+msgid "You can not delete the document in this state."
+msgstr "No se puede eliminar el documento en este estado."
+
+#. module: df_cash
+#: field:df.cash.document,liquidated_by:0
+msgid "Liquidated/Returned by"
+msgstr "Liquidado/Devuelto por"
+
+#. module: df_cash
+#: model:ir.ui.menu,name:df_cash.df_check_income_receipt_item_menu
+msgid "Checks income receipts"
+msgstr "Recibos de ingresos de cheques"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:580
+#: code:addons/df_cash/df_cash_document.py:669
+#, python-format
+msgid "Advanceds Pettys Payments"
+msgstr "Anticipo para pagos menores"
+
+#. module: df_cash
+#: field:df.cash.fund,maximum_amount:0
+msgid "Maximum amount"
+msgstr "Importe máximo"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_close.py:347
+#, python-format
+msgid "There is no cash close for this period"
+msgstr "No existe cierre de caja para este período"
+
+#. module: df_cash
+#: view:df.cash.document:0
+msgid "States History"
+msgstr "Histórico de estados"
+
+#. module: df_cash
+#: view:df.cash.document:0
+msgid "Edit"
+msgstr "Editar"
+
+#. module: df_cash
+#: field:df.cash.count.details,subtotal:0
+msgid "Total amount"
+msgstr "Importe total"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Bank Account"
+msgstr "Cuenta Bancaria"
+
+#. module: df_cash
+#: field:account.move,cash_id:0
+#: code:addons/df_cash/df_cash_close.py:559
+#: model:ir.ui.menu,name:df_cash.df_cash_configuration_group_menu
+#: model:ir.ui.menu,name:df_cash.df_cash_group_menu
+#, python-format
+msgid "Cash"
+msgstr "Caja"
+
+#. module: df_cash
+#: field:df.cash.document,document_id:0
+msgid "Financial document"
+msgstr "Documento financiero"
+
+#. module: df_cash
+#: report:cash_count:0
+msgid "Close count:"
+msgstr "Arqueo de cierre:"
+
+#. module: df_cash
+#: field:df.cash.fund,resolutions:0
+msgid "Resolutions"
+msgstr "Resoluciones"
+
+#. module: df_cash
+#: report:cash_document_report:0
+#: view:df.cash.document:0
+#: model:ir.model,name:df_cash.model_account_move
+msgid "Account Entry"
+msgstr "Asientos contables"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_document.py:745
+#, python-format
+msgid "Prepared by"
+msgstr "Elaborado por"
+
+#. module: df_cash
+#: report:cash_count:0
+msgid "Total amount other value:"
+msgstr "Importe total de otros valores:"
+
+#. module: df_cash
+#: constraint:df.finance.document:0
+msgid "Error! The person who receives the document must be different from the person who deliver."
+msgstr "¡Error! La persona que recibe el documento tiene que ser diferente a la persona que lo entrega."
+
+#. module: df_cash
+#: field:df.cash.fund.cancel,reduce_fund:0
+msgid "Reduce fund"
+msgstr "Reducir fondo"
+
+#. module: df_cash
+#: help:res.currency,currency_coins_dtls_ids:0
+msgid "This is the denomination of the coins of the currency"
+msgstr "Denominación de las monedas de la moneda"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Analityc Account"
+msgstr "Cuenta Analítica"
+
+#. module: df_cash
+#: report:cash_document_report:0
+msgid "Signature:"
+msgstr "Firma:"
+
+#. module: df_cash
+#: view:df.cash.fund:0
+msgid "Filter type deposit funds"
+msgstr "Filtro para los fondos de tipo depósito"
+
+#. module: df_cash
+#: constraint:df.indicator:0
+msgid "Recursive relation"
+msgstr "Relación recursiva"
+
+#. module: df_cash
+#: code:addons/df_cash/df_cash_close.py:559
+#, python-format
+msgid "Small Cash"
+msgstr "Caja"

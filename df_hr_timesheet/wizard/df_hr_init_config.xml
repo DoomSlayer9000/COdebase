@@ -1,0 +1,116 @@
+<openerp>
+	<data>
+
+		<record id="df_wizard_init_config_view_inherit_timesheet" model="ir.ui.view">
+			<field name="name">df.hr.init.config.form.inherit.timesheet</field>
+			<field name="model">df.hr.init.config</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="df_hr.df_wizard_init_config_view_inherit" />
+			<field name="arch" type="xml">
+				<data>
+					 <xpath expr='//field[@name="schedule_pay"]' position='after'>
+					    <newline />
+						<separator col="4" colspan="6" string="Extra Hours Treatment" />
+						<group colspan="6" col="6">
+							<field name="use_watches_control_attendance" />
+							<field name="pay_extra_hours" />
+							<field name="pay_nocturnity" />
+						</group>
+						<newline />
+						<group colspan="6" col="6"
+							attrs="{'invisible':[('pay_extra_hours','=',False)]}">
+							<separator colspan="6" string="About extra hours" />
+							<newline />
+							<field name="extra_hour_before" />
+							<field name="extra_hour_after" />
+							<field name="extra_hour_max" />
+						</group>
+						<newline />
+					    <group colspan="6" col="6"
+							attrs="{'invisible':[('use_watches_control_attendance','=',False)]}">
+							<separator colspan="6" string="Attendance Control Watches Configuration" />
+							<field name="watch_files_path" colspan="6"
+								attrs="{'required':[('use_watches_control_attendance','=',True)]}" />
+							<newline />
+							<separator colspan="6" string="Watches" />
+							<newline />
+							<field name="watch_ids" nolabel="1" colspan="6"
+								attrs="{'required':[('use_watches_control_attendance','=',True)]}" />
+						</group>
+					 </xpath>			
+				</data>
+			</field>
+		</record>		 		 
+
+		<record id="df_wizard_init_config_view2" model="ir.ui.view">
+			<field name="name">df.hr.init.config2.form</field>
+			<field name="model">df.hr.init.config2</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="base.res_config_view_base" />
+			<field name="arch" type="xml">
+				<data>
+					<form position="attributes">
+						<attribute name="string">Settings of Departments</attribute>
+					</form>
+					<separator string="title" position="replace">
+					</separator>
+					<xpath expr="//label[@string='description']" position="attributes">
+						<attribute name="string">This will configure center cost for each departments of your company</attribute>
+						<attribute name="width">150</attribute>
+					</xpath>
+					<xpath expr='//separator[@string="vsep"]' position='attributes'>
+						<attribute name='rowspan'>15</attribute>
+						<attribute name='string'></attribute>
+					</xpath>
+					<xpath expr="//button[@string='Cancel']" position="attributes">
+                        <attribute name="icon">gtk-cancel</attribute>
+                    </xpath>
+					<group string="res_config_contents" position="replace">
+						<group colspan="8" name="second">
+							<group colspan="4" col="8">
+								<separator colspan="4" string="Departments and Cost Centers" />
+								<newline />
+								<field name="relation_ids" nolabel="1" colspan="4" />
+							</group>
+						</group>
+					</group>
+				</data>
+			</field>
+		</record>
+		
+		<record id="action_df_wizard_init_config2" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.init.config2</field>
+			<field name="view_id" ref="df_wizard_init_config_view2" />
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="target">new</field>
+		</record>
+
+		<record id="df_hr_department_cost_center_rel_view_tree" model="ir.ui.view">
+			<field name="name">df.hr.department.cost.center.rel.view.tree</field>
+			<field name="model">df.hr.department.cost.center.rel</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree editable="bottom" options='{"deletable": false, "addable": null}'>
+					<field name="department_id" readonly="1" />
+					<field name="cost_center_id" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_department_cost_center_rel_view_form" model="ir.ui.view">
+			<field name="name">df.hr.department.cost.center.rel.view.form</field>
+			<field name="model">df.hr.department.cost.center.rel</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form>
+					<field name="department_id" options='{"nocreate": true}'
+						readonly="1" />
+					<field name="cost_center_id" />
+				</form>
+			</field>
+		</record>
+
+	</data>
+</openerp>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+
+        <!--el valor que se le ponga al name tiene que ser igual al report._(name)_  del parser para que pinche-->
+        <report id="report_df_asset_list1" model="account.asset.asset" name="resp_act"
+                string="Responsibility document" rml="df_asset/report/df_asset_report.rml"/>
+
+        <!--pincha-->
+        <report id="report_df_move" model="df.asset.move" name="df.move" string="Move Report"
+                rml="df_asset/report/df_move_report.rml"/>
+
+        <!--pincha -->
+        <report id="report_df_request" model="df.asset.request" name="request"
+                string="Request Report" rml="df_asset/report/df_request_report.rml"/>
+
+    </data>
+</openerp>

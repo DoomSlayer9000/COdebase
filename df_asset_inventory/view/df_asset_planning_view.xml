@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <!--
+                  Asset Planning
+        -->
+        <record model="ir.ui.view" id="view_asset_planning_form">
+            <field name="name">df.asset.planning.form</field>
+            <field name="model">df.asset.planning</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Asset Planning">
+                    <group colspan="4">
+                        <separator string="General Information" colspan="4"/>
+                        <field name="total_asset" readonly="1" options='{"rosend": true}'/>
+                        <field name="percent" on_change="on_change_porcent(total_asset,percent)"/>
+                        <field name="total_representation" readonly="1" options='{"rosend": true}'/>
+                        <field name="year" options='{"regex":"^[0-9]\\d\\d\\d$"}' on_change="on_change_year(year, context)"/>
+                        <!--<field name="fiscal_year_id" on_change="on_change_fiscal_year(fiscal_year_id,df_asset_planning_line_ids,check_general)" widget="selection"/>-->
+                        <field name="check_general" options='{"nocreate": true}'/>
+                        <field name="who_elaborate_planning" options='{"nocreate": true}'/>
+                        <field name="domain_planning" invisible="1"/>
+                    </group>
+                    <group colspan="4">
+                        <separator string="Approve information" colspan="4"/>
+                        <field name="who_revise_planning" widget="selection" options='{"nocreate": true}'/>
+                        <field name="who_approve_planning" widget="selection" options='{"nocreate": true}'/>
+                    </group>
+                    <notebook colspan="4">
+                        <page string="Monthly Planning">
+                            <field name="df_asset_planning_line_ids" on_change="on_change_planning_lines(df_asset_planning_line_ids,context)" nolabel="1" widget="one2many_list" attrs="{'readonly':['|',('total_representation','=',0),('state','!=','draft')]}">
+                                <tree string="Asset Planning" ><!--editable="bottom"-->
+                                    <field name="asset_planning_id" invisible="1"/>
+                                    <field name="month" options='{"nocreate": true}'/>
+                                    <field name="areas" />
+                                    <field name="total_asset_period" readonly="1" options='{"rosend": true}'/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                    <field name="state" readonly="1" colspan="2" widget="statusbar" statusbar_visible="draft,confirmed"
+                           statusbar_colors='{
+								"draft":"blue",
+								"confirmed":"green"}'/>
+                    <button name="confirm" string="Confirm" icon="gtk-apply" type="object" states="draft"/>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_asset_planning_tree">
+            <field name="name">df.asset.planning.tree</field>
+            <field name="model">df.asset.planning</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Asset Planning" ><!--options='{"modifiers": { "addable": [["state", "!=", "draft" ]] } }'-->
+                    <field name="year"/>
+                    <field name="total_asset"/>
+                    <field name="check_general"/>
+                    <!--<field name="percent"/>-->
+                    <field name="total_representation" />
+                    <field name="state" invisible="1"/>
+                    <field name="domain_planning" invisible="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_asset_planning_search" model="ir.ui.view">
+            <field name="name">df.asset.planning.search</field>
+            <field name="model">df.asset.planning</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Asset Planning">
+                    <field name="year"/>
+                </search>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_asset_planning">
+            <field name="name">Asset Planning</field>
+            <field name="res_model">df.asset.planning</field>
+            <!--<field name="limit">16</field>-->
+        </record>
+
+        <!--
+                 Asset planning Line
+       -->
+
+
+        <record model="ir.ui.view" id="view_asset_planning_line_form">
+            <field name="name">df.asset.planning.line.form</field>
+            <field name="model">df.asset.planning.line</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Asset Planning">
+                    <group colspan="4">
+                        <field name="month" required="1" on_change="on_change_period(month)"
+                               domain="[('id','!=',parent.check_general)]"
+                               options='{"nocreate": true}'/>
+                        <field name="total_asset_period" readonly="1" options='{"rosend": "1"}'/>
+                        <field name="areas" invisible="1"/>
+                        <!--<field name="economic_id"-->
+                               <!--domain="[('post_id.state','=','jecon'),('id','in',eval(econ_check))]"-->
+                    </group>
+                    <notebook colspan="4">
+                        <page string="Areas">
+                            <field name="planning_line_area_ids" on_change="on_change_total(planning_line_area_ids,areas)"
+                                   nolabel="1" widget="one2many_list" attrs="{'readonly':[('month','=',False)]}">
+                                <tree string="Period by areas" editable="bottom" >
+                                    <field name="asset_planning_area_id" invisible="1"  options='{"rosend": "1"}'/>
+                                    <field name="area" on_change="on_change_total_area(area)" options='{"nocreate": true}'/>
+                                    <field name="total_asset_area" readonly="1" options='{"rosend": "1"}' />
+                                    <field name="check_asset_area" />
+                                    <field name="checked_asset_area" options='{"rosend": "1"}' attrs="{'readonly': [('check_asset_area','=',0)]}" />
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </form>
+            </field>
+        </record>
+
+        <!--
+                 Areas
+       -->
+        <record model="ir.ui.view" id="area_line_tree_view">
+            <field name="name">df.asset.planning.line.area.form</field>
+            <field name="model">df.asset.planning.line.area</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <field name="asset_planning_area_id" invisible="1" />
+                <field name="area" />
+                <field name="total_asset_area" />
+                <field name="check_asset_area" />
+                <field name="checked_asset_area" />
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_asset_planning_line">
+            <field name="name">Asset Planning Monthly</field>
+            <field name="res_model">df.asset.planning.line</field>
+            <!--<field name="limit">16</field>-->
+        </record>
+
+
+
+        <!--<menuitem action="action_asset_planning" id="menu_action_asset_planning" parent="account_asset.menu_finance_config_assets" name="Assets Planning"/>-->
+        <menuitem action="action_asset_planning" id="menu_action_asset_planning" parent="account_asset.menu_finance_assets" name="Physical Inventory Planning"/>
+    </data>
+</openerp>

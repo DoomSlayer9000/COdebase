@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    
+        <!-- Holidays Upgrade Definitions -->
+        <record id="view_df_payroll_holidays_compute_list_view" model="ir.ui.view">
+            <field name="name">hr.payroll.holidays.compute.tree</field>
+            <field name="model">hr.payroll.holidays.compute</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Holidays upgrade compute definitions">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="is_for_days"/>
+                    <field name="rule_ids_names"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_df_payroll_holidays_compute_filter" model="ir.ui.view">
+            <field name="name">hr.payroll.holidays.compute.select</field>
+            <field name="model">hr.payroll.holidays.compute</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Holidays upgrade compute definitions">
+                    <group col="8" colspan="4">
+                        <field name="name"/>
+                        <field name="code"/>
+                        <!--  field name="is_for_days"/>
+                        <field name="rule_ids"/-->
+                    </group>
+                    <newline/>
+                </search>
+            </field>
+        </record>
+
+        <record id="view_df_employee_holidays_compute_form" model="ir.ui.view">
+            <field name="name">hr.payroll.holidays.compute.form</field>
+            <field name="model">hr.payroll.holidays.compute</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Holidays upgrade compute definition">
+                    <group col="6" colspan="6">
+                    	<field name="name" select="1"/>
+                    	<field name="code" select="1"/>
+                    	<field name="is_for_days" select="1"/>
+                    </group>
+                    <notebook colspan="4">
+                         <page string="Salary Rules">
+                           <field colspan="4" name="rule_ids" nolabel="1" domain="[('parent_rule_id','=',False)]">
+                             <tree string="Salary rules">
+                                <field name="name"/>
+                                <field name="code"/>
+                                <field name="category_id"/>
+                                <field name="sequence" groups="base.group_extended" invisible="1"/>
+                             </tree>
+                          </field>
+                         </page>
+                    </notebook>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_view_df_payroll_holidays_compute_list_form" model="ir.actions.act_window">
+            <field name="res_model">hr.payroll.holidays.compute</field>
+            <field name="view_type">form</field>
+            <field name="view_id" ref="view_df_payroll_holidays_compute_list_view"/>
+        </record>
+        <menuitem
+            id="menu_df_payroll_holidays_view"
+            action="action_view_df_payroll_holidays_compute_list_form"
+            parent="hr_payroll.payroll_configure"
+            sequence="05"
+            name="Holidays upgrade"
+        />
+        <!-- End Holidays Definitions -->
+    </data>
+</openerp>

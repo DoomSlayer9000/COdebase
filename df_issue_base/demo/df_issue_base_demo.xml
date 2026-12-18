@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<openerp>
+    <data noupdate="1">
+    
+       <record id="article_1" model="df.issue.article">
+            <field name="name">Artículo de prueba</field>
+            <field name="abstract">Resumen de prueba</field>
+            <field name="development">Desarrollo del artículo de prueba</field>
+            <field name="validated">1</field>
+            <field name="date" eval="time.strftime('%Y-%m-01 08:05:06')"/>
+        </record>
+        
+        <record id="response_1" model="df.issue.response">
+            <field name="name">Respuesta de prueba</field>
+            <field name="date" eval="time.strftime('%Y-%m-01 09:05:06')"/>
+        </record>
+
+        <record id="issue_1" model="df.issue.base">
+            <field eval="1" name="active"/>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="company_id" ref="df_issue.support_company"/>
+            <field name="priority">3</field>
+            <field name="state">done</field>
+            <field name="date" eval="time.strftime('%Y-%m-04 11:10:36')"/>
+            <field name="name">Salidero de agua</field>
+            <field name="channel_id">200000002</field>
+            <field name="reported_by">Ana Pérez</field>
+            <field name="department_id" ref="df_issue.dep_support"/>
+            <field name="response_ids" model="df.issue.response" search="[('name','=', 'Respuesta de prueba')]"/>
+            <field name="response_date" eval="time.strftime('%Y-%m-04 12:09:01')"/>
+           <field name="solution_date" eval="time.strftime('%Y-%m-04 12:15:10')"/>
+           <field eval="&quot;En la calle Independencia hay un salidero de agua, debido a la rotura de una tubería&quot;" name="description"/>
+        </record>
+        
+        <record id="issue_2" model="df.issue.base">
+            <field eval="1" name="active"/>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="company_id" ref="df_issue.support_company"/>
+            <field name="priority">2</field>
+            <field name="state">draft</field>
+            <field name="date" eval="time.strftime('%Y-%m-05 10:05:06')"/>
+            <field name="name">Rotura en contador de agua</field>
+            <field name="channel_id">200000001</field>
+            <field name="reported_by">Luis Enrique García</field>
+            <field name="department_id" ref="df_issue.dep_support"/>
+            <field eval="&quot;El contador de agua de su vivienda está dañado y no se realizan bien las lecturas por lo que le están cobrando más de lo que realmente consume&quot;" name="description"/>
+        </record>
+        
+            <record id="service_order_base_1" model="df.issue.base.service.order">
+            <field name="name">Respuesta dada por la Base de Conocimiento</field>
+            <field name="responsible_employee_id" ref="df_issue.support_employee"/>
+            <field name="so_result">solved</field>
+            <field name="issue_base_id" ref="issue_1"/>
+            <field name="comments">Respuesta dada por la Base de Conocimiento</field>
+            <field name="contact_date" eval="time.strftime('%Y-%m-04 12:09:01')"/>
+            <field name="date_end" eval="time.strftime('%Y-%m-04 12:15:10')"/>
+        </record>
+       </data>
+</openerp>

@@ -1,0 +1,1615 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_maintenance
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2014-09-16 09:02+0000\n"
+"PO-Revision-Date: 2014-09-16 09:02+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "Failure type:"
+msgstr "Tipo de Falla:"
+
+#. module: df_maintenance
+#: selection:df.maintenance.work.order,priority:0
+msgid "High"
+msgstr "Alta"
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+msgid "This allow to group by responsible employee of the Order"
+msgstr "Permite agrupar por el Responsable de la Orden de Trabajo"
+
+#. module: df_maintenance
+#: sql_constraint:df.maintenance.object.attribute:0
+msgid "The attribute of the maintenance object must be unique."
+msgstr "El atributo del objeto de mantenimiento debe ser único."
+
+#. module: df_maintenance
+#: sql_constraint:df.resource.category:0
+msgid "The name must be unique!."
+msgstr "El nombre debe ser único!"
+
+#. module: df_maintenance
+#: sql_constraint:df.maintenance.failure.type:0
+msgid "The name of the failure type must be unique per maintenance object category."
+msgstr "El nombre del tipo de falla debe ser único por objeto de mantenimiento."
+
+#. module: df_maintenance
+#: view:df.maintenance.object:0
+#: field:df.maintenance.object,comments:0
+#: view:df.maintenance.work.order:0
+msgid "Comments"
+msgstr "Observaciones"
+
+#. module: df_maintenance
+#: field:df.maintenance.work.order,nbr:0
+msgid "# of Cases"
+msgstr "# de Casos"
+
+#. module: df_maintenance
+#: view:df.downtime.report:0
+#: view:df.failure.cause.report:0
+#: view:df.failure.report:0
+#: view:df.maintenance.jobs.report:0
+#: view:df.maintenance.object:0
+#: view:df.maintenance.work.order:0
+#: view:df.materials.usage.report:0
+#: view:df.working.time.report:0
+msgid "Group By..."
+msgstr "Agrupar Por..."
+
+#. module: df_maintenance
+#: view:df.maintenance.jobs.report:0
+#: selection:df.maintenance.jobs.report,work_type:0
+#: selection:df.maintenance.work.order,work_type:0
+#: view:df.materials.usage.report:0
+#: selection:df.materials.usage.report,work_type:0
+#: view:df.working.time.report:0
+#: selection:df.working.time.report,work_type:0
+msgid "Upgrade"
+msgstr "Mejora"
+
+#. module: df_maintenance
+#: view:df.downtime.report:0
+#: view:df.failure.cause.report:0
+#: view:df.failure.report:0
+#: view:df.maintenance.jobs.report:0
+#: view:df.materials.usage.report:0
+#: view:df.working.time.report:0
+msgid "Group by company"
+msgstr "Agrupar por compañía"
+
+#. module: df_maintenance
+#: view:df.maintenance.object:0
+#: field:df.maintenance.object,attribute_ids:0
+msgid "Attributes"
+msgstr "Atributos"
+
+#. module: df_maintenance
+#: view:df.maintenance.object:0
+msgid "Department"
+msgstr "Departamento"
+
+#. module: df_maintenance
+#: view:df.maintenance.object:0
+#: view:df.maintenance.work.order:0
+msgid "This allow to group by Resource Category"
+msgstr "Permite agrupar por Categoría de Recurso"
+
+#. module: df_maintenance
+#: view:df.downtime.report:0
+#: view:df.failure.cause.report:0
+#: view:df.failure.report:0
+#: view:df.maintenance.jobs.report:0
+#: view:df.materials.usage.report:0
+#: view:df.working.time.report:0
+msgid "Until"
+msgstr "Hasta"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "Product Expenses:"
+msgstr "Gastos de Materiales:"
+
+#. module: df_maintenance
+#: code:addons/df_maintenance/df_maintenance_work_order.py:172
+#, python-format
+msgid "Notice"
+msgstr "Notice"
+
+#. module: df_maintenance
+#: selection:df.downtime.report,month:0
+#: selection:df.failure.cause.report,month:0
+#: selection:df.failure.report,month:0
+#: selection:df.maintenance.jobs.report,month:0
+#: selection:df.materials.usage.report,month:0
+#: selection:df.working.time.report,month:0
+msgid "March"
+msgstr "Marzo"
+
+#. module: df_maintenance
+#: model:ir.actions.act_window,name:df_maintenance.df_action_working_time_report_tree
+#: model:ir.ui.menu,name:df_maintenance.df_work_time_analysis_menu
+msgid "Worked Time Analysis"
+msgstr "Análisis de Tiempo Trabajado"
+
+#. module: df_maintenance
+#: view:df.downtime.report:0
+#: field:df.downtime.report,company_id:0
+#: view:df.failure.cause.report:0
+#: field:df.failure.cause.report,company_id:0
+#: view:df.failure.report:0
+#: field:df.failure.report,company_id:0
+#: view:df.maintenance.jobs.report:0
+#: field:df.maintenance.jobs.report,company_id:0
+#: view:df.maintenance.object:0
+#: view:df.materials.usage.report:0
+#: field:df.materials.usage.report,company_id:0
+#: view:df.working.time.report:0
+#: field:df.working.time.report,company_id:0
+msgid "Company"
+msgstr "Empresa"
+
+#. module: df_maintenance
+#: view:df.downtime.report:0
+#: view:df.failure.cause.report:0
+#: view:df.failure.report:0
+#: view:df.maintenance.jobs.report:0
+#: view:df.materials.usage.report:0
+#: view:df.working.time.report:0
+msgid "Search in current year"
+msgstr "Buscar en el año actual"
+
+#. module: df_maintenance
+#: model:ir.actions.act_window,name:df_maintenance.df_action_maintenance_form
+msgid "Maintenance Dashboard"
+msgstr "Tablero de Mantenimiento"
+
+#. module: df_maintenance
+#: view:df.working.time.report:0
+#: field:df.working.time.report,job_id:0
+msgid "Job"
+msgstr "Especialidad"
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+msgid "Other infomation"
+msgstr "Otra Información"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "Completion:"
+msgstr "Completada:"
+
+#. module: df_maintenance
+#: view:board.board:0
+msgid "Current Maintenance Work Orders by Responsible"
+msgstr "Órdenes de Trabajo Actuales por Responsable"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "4"
+msgstr "4"
+
+#. module: df_maintenance
+#: field:df.maintenance.object.attribute,object_id:0
+#: field:df.maintenance.object.product,object_id:0
+msgid "Maintenance object"
+msgstr "Objeto de Mantenimiento"
+
+#. module: df_maintenance
+#: view:df.downtime.report:0
+#: field:df.downtime.report,day:0
+#: view:df.failure.cause.report:0
+#: field:df.failure.cause.report,day:0
+#: view:df.failure.report:0
+#: field:df.failure.report,day:0
+#: view:df.maintenance.jobs.report:0
+#: field:df.maintenance.jobs.report,day:0
+#: view:df.materials.usage.report:0
+#: field:df.materials.usage.report,day:0
+#: view:df.working.time.report:0
+#: field:df.working.time.report,day:0
+msgid "Day"
+msgstr "Día"
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+msgid "Cancel Order"
+msgstr "Cancelar Orden"
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+msgid "This allow to cancel the work order"
+msgstr "Permite Cancelar la Orden de Trabajo"
+
+#. module: df_maintenance
+#: field:df.maintenance.jobs.report,total_amount:0
+msgid "Total Expenses Amount"
+msgstr "Importe Total de Gastos"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "End date:"
+msgstr "Fecha de Terminación:"
+
+#. module: df_maintenance
+#: model:ir.module.category,description:df_maintenance.module_category_maintenance
+msgid "It helps you to select the role you want to maintain users and you can have the privileges associated with each."
+msgstr "Le ayuda a seleccionar el rol que desea para los usuarios de mantenimiento y así podrá tener los privilegios asociados a cada uno de ellos."
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "Notes"
+msgstr "Notas"
+
+#. module: df_maintenance
+#: field:df.maintenance.object.attribute,value:0
+msgid "Value"
+msgstr "Valor"
+
+#. module: df_maintenance
+#: view:df.maintenance.jobs.report:0
+#: view:df.materials.usage.report:0
+msgid "Group by work type"
+msgstr "Agrupar por tipo de Trabajo"
+
+#. module: df_maintenance
+#: view:df.maintenance.failure.cause:0
+#: model:ir.ui.menu,name:df_maintenance.df_maintenance_failure_cause_item_menu
+msgid "Failure Causes"
+msgstr "Causas de Falla"
+
+#. module: df_maintenance
+#: code:addons/df_maintenance/df_maintenance_work_order.py:154
+#, python-format
+msgid "- Must enter a value to the start date field."
+msgstr "- Debe entrar la fecha de inicio."
+
+#. module: df_maintenance
+#: field:df.materials.usage.report,amount:0
+#: field:df.working.time.report,amount:0
+msgid "Amount"
+msgstr "Importe"
+
+#. module: df_maintenance
+#: view:df.maintenance.object:0
+#: view:df.maintenance.work.order:0
+msgid "Products"
+msgstr "Productos"
+
+#. module: df_maintenance
+#: sql_constraint:df.maintenance.object:0
+msgid "The resource must be associated with only one maintenance object."
+msgstr "El recurso solo puede estar asociado a un solo objeto de mantenimiento."
+
+#. module: df_maintenance
+#: selection:df.maintenance.work.order,state:0
+msgid "Cancelled"
+msgstr "Cancelado"
+
+#. module: df_maintenance
+#: model:ir.model,name:df_maintenance.model_df_downtime_report
+#: model:ir.model,name:df_maintenance.model_df_failure_report
+msgid "Failures"
+msgstr "Fallas"
+
+#. module: df_maintenance
+#: view:df.maintenance.jobs.report:0
+#: selection:df.maintenance.jobs.report,work_type:0
+#: selection:df.maintenance.work.order,work_type:0
+#: view:df.materials.usage.report:0
+#: selection:df.materials.usage.report,work_type:0
+#: view:df.working.time.report:0
+#: selection:df.working.time.report,work_type:0
+msgid "Preventive"
+msgstr "Preventivo"
+
+#. module: df_maintenance
+#: view:df.downtime.report:0
+#: view:df.failure.cause.report:0
+#: view:df.failure.report:0
+#: view:df.maintenance.jobs.report:0
+#: view:df.materials.usage.report:0
+msgid "Group by object category"
+msgstr "Agrupar por categoría de objeto"
+
+#. module: df_maintenance
+#: view:df.maintenance.jobs.report:0
+#: view:df.maintenance.work.order:0
+#: view:df.materials.usage.report:0
+msgid "Work Type"
+msgstr "Tipo de Trabajo"
+
+#. module: df_maintenance
+#: view:df.downtime.report:0
+#: model:ir.actions.act_window,name:df_maintenance.df_action_downtime_report_tree
+#: model:ir.ui.menu,name:df_maintenance.df_downtime_analysis_menu
+msgid "Downtime Analysis"
+msgstr "Análisis de Tiempos de Paro"
+
+#. module: df_maintenance
+#: model:ir.actions.act_window,name:df_maintenance.df_action_materials_usage_report_tree
+#: model:ir.ui.menu,name:df_maintenance.df_materials_usage_analysis_menu
+msgid "Materials Usage Analysis"
+msgstr "Análisis de Uso de Materiales"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "Verified By:"
+msgstr "Verificado por:"
+
+#. module: df_maintenance
+#: view:df.downtime.report:0
+#: view:df.failure.cause.report:0
+#: view:df.failure.report:0
+#: view:df.maintenance.jobs.report:0
+#: view:df.materials.usage.report:0
+#: view:df.working.time.report:0
+msgid "Group by month"
+msgstr "Agrupar por mes"
+
+#. module: df_maintenance
+#: view:df.maintenance.jobs.report:0
+#: view:df.materials.usage.report:0
+#: view:df.working.time.report:0
+msgid "Search in current month"
+msgstr "Buscar en el mes actual"
+
+#. module: df_maintenance
+#: view:df.maintenance.object:0
+msgid "Technical Record"
+msgstr "Expediente Técnico"
+
+#. module: df_maintenance
+#: view:df.maintenance.object:0
+msgid "This allow to group by Model"
+msgstr "Permite agrupar por Modelo"
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+msgid "Labor"
+msgstr "Mano de obra"
+
+#. module: df_maintenance
+#: sql_constraint:df.maintenance.failure.cause:0
+msgid "The name of the failure cause must be unique."
+msgstr "El nombre de la causa de falla debe ser único."
+
+#. module: df_maintenance
+#: view:df.maintenance.jobs.report:0
+msgid "Search Support Jobs"
+msgstr "Buscar Trabajos de Soporte"
+
+#. module: df_maintenance
+#: view:df.failure.report:0
+#: model:ir.actions.act_window,name:df_maintenance.df_action_failure_report_tree
+#: model:ir.ui.menu,name:df_maintenance.df_failure_analysis_item_menu
+msgid "Failure Analysis"
+msgstr "Análisis de Fallas"
+
+#. module: df_maintenance
+#: code:addons/df_maintenance/df_maintenance_work_order.py:156
+#, python-format
+msgid "- Must enter a value to the end date field."
+msgstr "- Debe entrar la fecha de terminación."
+
+#. module: df_maintenance
+#: view:df.downtime.report:0
+#: view:df.failure.cause.report:0
+#: view:df.failure.report:0
+#: view:df.maintenance.jobs.report:0
+#: view:df.materials.usage.report:0
+#: view:df.working.time.report:0
+msgid "From"
+msgstr "Desde"
+
+#. module: df_maintenance
+#: model:ir.module.category,name:df_maintenance.module_category_maintenance
+#: model:ir.ui.menu,name:df_maintenance.df_maintenance_group_menu
+msgid "Maintenance"
+msgstr "Mantenimiento"
+
+#. module: df_maintenance
+#: model:ir.ui.menu,name:df_maintenance.df_maintenance_configuration_object_group_menu
+#: model:ir.ui.menu,name:df_maintenance.df_maintenance_object_group_menu
+msgid "Maintenance Objects"
+msgstr "Objetos de Mantenimiento"
+
+#. module: df_maintenance
+#: model:ir.actions.act_window,help:df_maintenance.df_action_maintenance_expenses_report_tree
+msgid "Maintenance Expenses Analysis allows you to easily check and analyse the expenses caused by performed maintenance jobs."
+msgstr "Los análisis de los gastos de mantenimiento le permiten de forma sencilla, chequear y analizar los gastos causados por la ejecución de Trabajos de mantenimiento."
+
+#. module: df_maintenance
+#: field:df.maintenance.work.order,priority:0
+msgid "Priority"
+msgstr "Prioridad"
+
+#. module: df_maintenance
+#: field:df.maintenance.object,partner_id:0
+msgid "Supplier"
+msgstr "Proveedor"
+
+#. module: df_maintenance
+#: field:df.maintenance.object,serial_number:0
+msgid "Serial number"
+msgstr "Número de serie"
+
+#. module: df_maintenance
+#: sql_constraint:df.maintenance.object.product:0
+msgid "The product of the maintenance object must be unique."
+msgstr "El producto debe ser único por objeto de mantenimiento."
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+#: model:ir.ui.menu,name:df_maintenance.df_maintenance_work_order_item_menu
+msgid "Work Orders"
+msgstr "Órdenes de Trabajo"
+
+#. module: df_maintenance
+#: view:df.maintenance.object:0
+#: view:df.maintenance.work.order:0
+msgid "Location"
+msgstr "Localización"
+
+#. module: df_maintenance
+#: view:df.working.time.report:0
+#: field:df.working.time.report,employee_id:0
+msgid "Employee"
+msgstr "Empleado"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+#: view:df.maintenance.work.order:0
+#: field:df.maintenance.work.order,work_order_id:0
+#: field:df.materials.usage.report,order_id:0
+#: field:df.working.time.report,order_id:0
+#: model:ir.actions.report.xml,name:df_maintenance.report_maintenance_order
+#: model:ir.model,name:df_maintenance.model_df_maintenance_work_order
+msgid "Work Order"
+msgstr "Orden de Trabajo"
+
+#. module: df_maintenance
+#: field:df.downtime.report,perc:0
+#: field:df.failure.cause.report,perc:0
+#: field:df.failure.report,perc:0
+msgid "Percentage"
+msgstr "Porciento"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "Work type:"
+msgstr "Tipo de Trabajo:"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "Maintenance Object Data"
+msgstr "Datos del Objeto de Mantenimiento"
+
+#. module: df_maintenance
+#: field:df.failure.report,failure_type_id:0
+#: field:df.maintenance.work.order,failure_type_id:0
+msgid "Failure type"
+msgstr "Tipo de Falla"
+
+#. module: df_maintenance
+#: view:df.maintenance.jobs.report:0
+#: model:ir.actions.act_window,name:df_maintenance.df_action_maintenance_expenses_report_tree
+#: model:ir.ui.menu,name:df_maintenance.df_maintenance_expenses_analysis_item_menu
+msgid "Maintenance Expenses Analysis"
+msgstr "Análisis de Gastos de Mantenimiento"
+
+#. module: df_maintenance
+#: sql_constraint:df.maintenance.object:0
+msgid "The code of the maintenance object must be unique."
+msgstr "El código del objeto de mantenimiento debe ser único."
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+msgid "Open Work Orders"
+msgstr "Órdenes de Trabajo Abiertas"
+
+#. module: df_maintenance
+#: view:df.maintenance.object:0
+msgid "Trade mark"
+msgstr "Marca"
+
+#. module: df_maintenance
+#: field:df.maintenance.object.product,product_qty:0
+#: field:df.materials.usage.report,product_qty:0
+msgid "Product Qty"
+msgstr "Cantidad"
+
+#. module: df_maintenance
+#: view:df.maintenance.object:0
+msgid "Resource category"
+msgstr "Categoría del recurso"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "3"
+msgstr "3"
+
+#. module: df_maintenance
+#: field:df.downtime.report,downtime:0
+#: field:df.maintenance.work.order,downtime:0
+msgid "Downtime"
+msgstr "Tiempo de paro"
+
+#. module: df_maintenance
+#: selection:df.downtime.report,month:0
+#: selection:df.failure.cause.report,month:0
+#: selection:df.failure.report,month:0
+#: selection:df.maintenance.jobs.report,month:0
+#: selection:df.materials.usage.report,month:0
+#: selection:df.working.time.report,month:0
+msgid "July"
+msgstr "Julio"
+
+#. module: df_maintenance
+#: model:ir.ui.menu,name:df_maintenance.df_maintenance_configuration_group_menu
+msgid "Configuration"
+msgstr "Configuración"
+
+#. module: df_maintenance
+#: field:df.maintenance.jobs.report,work_type:0
+#: field:df.maintenance.work.order,work_type:0
+#: field:df.materials.usage.report,work_type:0
+#: field:df.working.time.report,work_type:0
+msgid "Work type"
+msgstr "Tipo de Trabajo"
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+#: field:df.maintenance.work.order,state:0
+msgid "State"
+msgstr "Estado"
+
+#. module: df_maintenance
+#: model:ir.actions.act_window,help:df_maintenance.df_action_maintenance_jobs_report_tree
+msgid "Maintenance Jobs Analysis allows you to easily check and analyse performed maintenance jobs."
+msgstr "Análisis de los Trabajos de Mantenimiento le permite de forma sencilla, chequear y analizar los Trabajos de mantenimiento efectuados."
+
+#. module: df_maintenance
+#: view:df.failure.cause.report:0
+#: view:df.maintenance.failure.cause:0
+msgid "Failure Cause"
+msgstr "Causa de Falla"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "Maintenance Object:"
+msgstr "Objeto de Mantenimiento:"
+
+#. module: df_maintenance
+#: field:df.maintenance.object,purchase_value:0
+msgid "Purchase value"
+msgstr "Precio de compra"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "Total Expenses:"
+msgstr "Total de Gastos:"
+
+#. module: df_maintenance
+#: code:addons/df_maintenance/df_maintenance_work_order.py:74
+#, python-format
+msgid "You can not delete this work order because it's not in draft state."
+msgstr "No puede eliminar la orden de Trabajo porque no se encuentra en estado borrador."
+
+#. module: df_maintenance
+#: model:ir.ui.menu,name:df_maintenance.df_maintenance_report_group_menu
+msgid "Reports"
+msgstr "Informes"
+
+#. module: df_maintenance
+#: view:df.maintenance.jobs.report:0
+msgid "Search Upgrade Jobs"
+msgstr "Buscar Trabajos de mejora"
+
+#. module: df_maintenance
+#: field:df.maintenance.jobs.report,labor_amount:0
+msgid "Human Resources Expenses"
+msgstr "Gastos por Recursos Humanos"
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+msgid "Work Orders by Type"
+msgstr "Órdenes de Trabajo por Tipo"
+
+#. module: df_maintenance
+#: view:df.maintenance.object:0
+msgid "Additional information"
+msgstr "Información adicional"
+
+#. module: df_maintenance
+#: field:df.failure.report,responsible_employee_id:0
+msgid "Responsible Employee"
+msgstr "Empleado Responsable"
+
+#. module: df_maintenance
+#: view:df.working.time.report:0
+msgid "Group by job"
+msgstr "Agrupar por especialidad"
+
+#. module: df_maintenance
+#: view:df.maintenance.jobs.report:0
+#: selection:df.maintenance.jobs.report,work_type:0
+#: selection:df.maintenance.work.order,work_type:0
+#: view:df.materials.usage.report:0
+#: selection:df.materials.usage.report,work_type:0
+#: view:df.working.time.report:0
+#: selection:df.working.time.report,work_type:0
+msgid "Corrective"
+msgstr "Correctivo"
+
+#. module: df_maintenance
+#: help:df.maintenance.work.order,work_type:0
+msgid "According the work type selection optional fields will be show in the work order."
+msgstr "De acuerdo al tipo de Trabajo seleccionado campos opcionales se mostrarán en la orden de Trabajo."
+
+#. module: df_maintenance
+#: selection:df.downtime.report,month:0
+#: selection:df.failure.cause.report,month:0
+#: selection:df.failure.report,month:0
+#: selection:df.maintenance.jobs.report,month:0
+#: selection:df.materials.usage.report,month:0
+#: selection:df.working.time.report,month:0
+msgid "September"
+msgstr "Septiembre"
+
+#. module: df_maintenance
+#: selection:df.downtime.report,month:0
+#: selection:df.failure.cause.report,month:0
+#: selection:df.failure.report,month:0
+#: selection:df.maintenance.jobs.report,month:0
+#: selection:df.materials.usage.report,month:0
+#: selection:df.working.time.report,month:0
+msgid "December"
+msgstr "Diciembre"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "WO No.:"
+msgstr "OT No.:"
+
+#. module: df_maintenance
+#: view:df.downtime.report:0
+#: field:df.downtime.report,month:0
+#: view:df.failure.cause.report:0
+#: field:df.failure.cause.report,month:0
+#: view:df.failure.report:0
+#: field:df.failure.report,month:0
+#: view:df.maintenance.jobs.report:0
+#: field:df.maintenance.jobs.report,month:0
+#: view:df.materials.usage.report:0
+#: field:df.materials.usage.report,month:0
+#: view:df.working.time.report:0
+#: field:df.working.time.report,month:0
+msgid "Month"
+msgstr "Mes"
+
+#. module: df_maintenance
+#: view:df.maintenance.object:0
+msgid "Purchase infomation"
+msgstr "Información de compra"
+
+#. module: df_maintenance
+#: view:df.maintenance.jobs.report:0
+#: view:df.materials.usage.report:0
+#: view:df.working.time.report:0
+msgid "Search preventive jobs"
+msgstr "Buscar Trabajos preventivos"
+
+#. module: df_maintenance
+#: code:addons/df_maintenance/df_maintenance_work_order.py:173
+#, python-format
+msgid "Setting this field will set the work order to a state pending for closure. You still will be able to edit final details before finally closing the order."
+msgstr "Si establece este campo usted todavía será capaz de editar los detalles finales antes de cerrar finalmente la orden."
+
+#. module: df_maintenance
+#: view:df.materials.usage.report:0
+#: view:df.working.time.report:0
+#: field:df.working.time.report,worked_time:0
+msgid "Worked Time"
+msgstr "Tiempo Trabajado"
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+msgid "This allow to open the work order"
+msgstr "Permite Abrir la Orden de Trabajo"
+
+#. module: df_maintenance
+#: view:df.maintenance.jobs.report:0
+msgid "Expenses Total"
+msgstr "Gastos Total"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "signing:"
+msgstr "Firma:"
+
+#. module: df_maintenance
+#: view:df.failure.report:0
+msgid "Failure Type"
+msgstr "Tipo de Falla"
+
+#. module: df_maintenance
+#: field:df.maintenance.jobs.report,insolvable:0
+#: selection:df.maintenance.work.order,completion:0
+msgid "Insolvable"
+msgstr "Sin solución"
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+msgid "Category"
+msgstr "Categoría"
+
+#. module: df_maintenance
+#: field:df.maintenance.work.order,completion:0
+msgid "Completion"
+msgstr "Terminación"
+
+#. module: df_maintenance
+#: code:addons/df_maintenance/df_maintenance_work_order.py:160
+#, python-format
+msgid "You cannot close work order [%s]."
+msgstr "No puede cerrar la orden de Trabajo [%s]."
+
+#. module: df_maintenance
+#: help:df.maintenance.object,warranty:0
+msgid "The period of warrany expresed in the number of months."
+msgstr "Expresa el período de garantía en meses."
+
+#. module: df_maintenance
+#: view:df.maintenance.object:0
+msgid "Search Maintenance Objects"
+msgstr "Buscar Objetos de Mantenimiento"
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+msgid "Closed Work Orders"
+msgstr "Órdenes de Trabajo Cerradas"
+
+#. module: df_maintenance
+#: view:df.maintenance.jobs.report:0
+#: selection:df.maintenance.jobs.report,work_type:0
+#: selection:df.maintenance.work.order,work_type:0
+#: view:df.materials.usage.report:0
+#: selection:df.materials.usage.report,work_type:0
+#: view:df.working.time.report:0
+#: selection:df.working.time.report,work_type:0
+msgid "Support"
+msgstr "Soporte"
+
+#. module: df_maintenance
+#: model:ir.actions.act_window,help:df_maintenance.df_action_failure_cause_report_tree
+msgid "Failure Cause Analysis allows you to easily check and analyse the causes of the failures that caused maintenance jobs to be done."
+msgstr "Failure Cause Analysis allows you to easily check and analyse the causes of the failures that caused maintenance jobs to be done."
+
+#. module: df_maintenance
+#: model:ir.ui.menu,name:df_maintenance.df_maintenance_object_category_item_menu
+msgid "Resource Categories"
+msgstr "Categorías de Recursos"
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+#: selection:df.maintenance.work.order,state:0
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: df_maintenance
+#: selection:df.maintenance.work.order,priority:0
+msgid "Low"
+msgstr "Baja"
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+#: selection:df.maintenance.work.order,state:0
+msgid "Closed"
+msgstr "Cerrado"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "Summary of expenses"
+msgstr "Sumario de gastos"
+
+#. module: df_maintenance
+#: field:df.maintenance.work.order,verified_employee_id:0
+msgid "Verified By"
+msgstr "Verificado Por"
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+msgid "This allow to group by Work Type"
+msgstr "Permite agrupar por Tipo de Trabajo"
+
+#. module: df_maintenance
+#: view:df.maintenance.object:0
+#: field:df.maintenance.work.order,local_id:0
+msgid "Local"
+msgstr "Local"
+
+#. module: df_maintenance
+#: model:ir.model,name:df_maintenance.model_df_maintenance_object_product
+msgid "Maintenance object products"
+msgstr "Productos del Objeto de Mantenimiento"
+
+#. module: df_maintenance
+#: model:ir.actions.act_window,help:df_maintenance.df_action_failure_report_tree
+msgid "Failure Analysis allows you to easily check and analyse the failures that caused maintenance jobs to be done."
+msgstr "El Análisis de Falla le permite de forma fácil analizar y chequear las fallas que causan los Trabajos de mantenimiento realizados."
+
+#. module: df_maintenance
+#: model:ir.ui.menu,name:df_maintenance.df_maintenance_work_group_menu
+msgid "Maintenance Work"
+msgstr "Trabajos de Mantenimiento"
+
+#. module: df_maintenance
+#: view:df.maintenance.object:0
+#: field:df.maintenance.object,product_ids:0
+msgid "Spare parts"
+msgstr "Piezas de repuesto"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "Location:"
+msgstr "Localización:"
+
+#. module: df_maintenance
+#: selection:df.downtime.report,month:0
+#: selection:df.failure.cause.report,month:0
+#: selection:df.failure.report,month:0
+#: selection:df.maintenance.jobs.report,month:0
+#: selection:df.materials.usage.report,month:0
+#: selection:df.working.time.report,month:0
+msgid "August"
+msgstr "Agosto"
+
+#. module: df_maintenance
+#: view:df.maintenance.jobs.report:0
+#: view:df.materials.usage.report:0
+#: view:df.working.time.report:0
+msgid "Search corrective jobs"
+msgstr "Buscar Trabajos correctivos"
+
+#. module: df_maintenance
+#: selection:df.maintenance.work.order,priority:0
+msgid "Normal"
+msgstr "Normal"
+
+#. module: df_maintenance
+#: view:df.maintenance.jobs.report:0
+#: view:df.materials.usage.report:0
+#: view:df.working.time.report:0
+msgid "Search support jobs"
+msgstr "Buscar Trabajos de soporte"
+
+#. module: df_maintenance
+#: selection:df.downtime.report,month:0
+#: selection:df.failure.cause.report,month:0
+#: selection:df.failure.report,month:0
+#: selection:df.maintenance.jobs.report,month:0
+#: selection:df.materials.usage.report,month:0
+#: selection:df.working.time.report,month:0
+msgid "June"
+msgstr "Junio"
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+msgid "This allow to group by Create Date"
+msgstr "Permite agrupar por Fecha de Emisión"
+
+#. module: df_maintenance
+#: sql_constraint:df.resource.category:0
+msgid "The code must be unique!."
+msgstr "¡El código debe ser único!"
+
+#. module: df_maintenance
+#: model:ir.model,name:df_maintenance.model_df_maintenance_jobs_report
+#: model:ir.model,name:df_maintenance.model_df_working_time_report
+msgid "Maintenance Expenses"
+msgstr "Gastos de Mantenimiento"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "2"
+msgstr "2"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "__ Unsolvable"
+msgstr "__ Sin solución"
+
+#. module: df_maintenance
+#: field:df.maintenance.object,active:0
+msgid "Active"
+msgstr "Activo"
+
+#. module: df_maintenance
+#: selection:df.downtime.report,month:0
+#: selection:df.failure.cause.report,month:0
+#: selection:df.failure.report,month:0
+#: selection:df.maintenance.jobs.report,month:0
+#: selection:df.materials.usage.report,month:0
+#: selection:df.working.time.report,month:0
+msgid "November"
+msgstr "Noviembre"
+
+#. module: df_maintenance
+#: view:df.downtime.report:0
+#: view:df.failure.cause.report:0
+#: view:df.failure.report:0
+#: view:df.maintenance.jobs.report:0
+#: view:df.materials.usage.report:0
+#: view:df.working.time.report:0
+msgid "Extended Filters..."
+msgstr "Filtros Extendidos..."
+
+#. module: df_maintenance
+#: view:df.materials.usage.report:0
+msgid "Group by product"
+msgstr "Agrupar por producto"
+
+#. module: df_maintenance
+#: field:df.maintenance.jobs.report,perc_expenses:0
+msgid "Expenses Percentage"
+msgstr "Porciento de Gastos"
+
+#. module: df_maintenance
+#: view:board.board:0
+msgid "Current Maintenance Work Orders by Work Type"
+msgstr "Órdenes de Trabajo Actuales por Tipo de Trabajo"
+
+#. module: df_maintenance
+#: selection:df.downtime.report,month:0
+#: selection:df.failure.cause.report,month:0
+#: selection:df.failure.report,month:0
+#: selection:df.maintenance.jobs.report,month:0
+#: selection:df.materials.usage.report,month:0
+#: selection:df.working.time.report,month:0
+msgid "October"
+msgstr "Octubre"
+
+#. module: df_maintenance
+#: model:ir.actions.act_window,help:df_maintenance.df_action_working_time_report_tree
+msgid "Worked Time Analysis allows you to easily check and analyse the time spent in maintenance jobs."
+msgstr "El Análisis del tiempo trabajado le permite verificar el tiempo empleado en Trabajos de mantenimiento."
+
+#. module: df_maintenance
+#: view:df.downtime.report:0
+#: view:df.failure.cause.report:0
+#: view:df.failure.report:0
+#: view:df.maintenance.jobs.report:0
+#: view:df.materials.usage.report:0
+#: view:df.working.time.report:0
+msgid "Group by year"
+msgstr "Agrupar por año"
+
+#. module: df_maintenance
+#: view:board.board:0
+#: model:ir.ui.menu,name:df_maintenance.df_maintenance_dashboard_item_menu
+msgid "Maintenance Board"
+msgstr "Tablero de Mantenimiento"
+
+#. module: df_maintenance
+#: selection:df.downtime.report,month:0
+#: selection:df.failure.cause.report,month:0
+#: selection:df.failure.report,month:0
+#: selection:df.maintenance.jobs.report,month:0
+#: selection:df.materials.usage.report,month:0
+#: selection:df.working.time.report,month:0
+msgid "January"
+msgstr "Enero"
+
+#. module: df_maintenance
+#: view:df.maintenance.jobs.report:0
+#: view:df.materials.usage.report:0
+#: view:df.working.time.report:0
+msgid "Search upgrade jobs"
+msgstr "Buscar Trabajos de mejoras"
+
+#. module: df_maintenance
+#: view:df.maintenance.object:0
+msgid "This allow to group by Local"
+msgstr "Permite agrupar por Local"
+
+#. module: df_maintenance
+#: model:ir.actions.act_window,help:df_maintenance.df_action_downtime_report_tree
+msgid "Downtime Analysis allows you to easily check and analyse the downtimes caused by maintenance jobs."
+msgstr "El Análisis de los tiempos de paro le permite verificar los tiempos de paro causados por los objetos de mantenimiento."
+
+#. module: df_maintenance
+#: view:df.failure.cause.report:0
+#: model:ir.actions.act_window,name:df_maintenance.df_action_failure_cause_report_tree
+#: model:ir.ui.menu,name:df_maintenance.df_failure_cause_analysis_item_menu
+msgid "Failure Causes Analysis"
+msgstr "Análisis de Causas de Falla"
+
+#. module: df_maintenance
+#: view:df.materials.usage.report:0
+#: model:ir.model,name:df_maintenance.model_df_materials_usage_report
+msgid "Materials Usage"
+msgstr "Uso de Materiales"
+
+#. module: df_maintenance
+#: field:df.downtime.report,object_category_id:0
+#: field:df.failure.cause.report,object_category_id:0
+#: field:df.failure.report,object_category_id:0
+#: field:df.maintenance.failure.type,object_category_id:0
+#: field:df.maintenance.jobs.report,object_category_id:0
+#: field:df.materials.usage.report,object_category_id:0
+#: field:df.working.time.report,object_category_id:0
+msgid "Object category"
+msgstr "Categoría de Objetos"
+
+#. module: df_maintenance
+#: view:df.downtime.report:0
+#: view:df.failure.cause.report:0
+#: view:df.failure.report:0
+#: view:df.maintenance.jobs.report:0
+#: view:df.materials.usage.report:0
+msgid "Group by object"
+msgstr "Agrupar por objeto"
+
+#. module: df_maintenance
+#: field:df.maintenance.object,starting_date:0
+msgid "Starting date"
+msgstr "Fecha de puesta en marcha"
+
+#. module: df_maintenance
+#: field:df.failure.cause.report,qty:0
+#: field:df.failure.report,qty:0
+msgid "Quantity"
+msgstr "Cantidad de Fallas"
+
+#. module: df_maintenance
+#: field:df.maintenance.object,code:0
+msgid "Code"
+msgstr "Código"
+
+#. module: df_maintenance
+#: view:df.failure.cause.report:0
+msgid "Failure Causes Graph"
+msgstr "Failure Causes Graph"
+
+#. module: df_maintenance
+#: code:addons/df_maintenance/df_maintenance_object.py:70
+#, python-format
+msgid "The starting date cannot be earlier to purchase date."
+msgstr "La fecha de puesta en marcha no puede ser anterior a la fecha de compra."
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "Seq. No."
+msgstr "Sec. No."
+
+#. module: df_maintenance
+#: field:df.maintenance.object.attribute,name:0
+msgid "Attribute"
+msgstr "Atributo"
+
+#. module: df_maintenance
+#: view:board.board:0
+msgid "Current Maintenance Work Orders"
+msgstr "Órdenes de Trabajo Actuales"
+
+#. module: df_maintenance
+#: view:df.downtime.report:0
+#: view:df.failure.cause.report:0
+#: view:df.failure.report:0
+#: view:df.maintenance.jobs.report:0
+#: view:df.materials.usage.report:0
+#: view:df.working.time.report:0
+msgid "Search in last month"
+msgstr "Buscar en el mes anterior"
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+msgid "This allow to group by Maintenance Object"
+msgstr "Permite agrupar por Objeto de Mantenimiento"
+
+#. module: df_maintenance
+#: model:ir.actions.act_window,help:df_maintenance.df_action_maintenance_object_tree
+msgid "You must create a Technical Record (only one) for each Resource that you are going to maintain."
+msgstr "Debe crear un Expediente Técnico (solo uno) por cada Recurso que se le valla a efectuar un mantenimento."
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "Done"
+msgstr "Realizado"
+
+#. module: df_maintenance
+#: model:ir.actions.act_window,help:df_maintenance.df_action_materials_usage_report_tree
+msgid "Materials Usage Analysis allows you to easily check and analyse the quantity and amount of material used in maintenance jobs."
+msgstr "El Análisis del Uso de materiales permite chequear de una manera sencilla el uso de materiales en los Trabajos de mantenimiento."
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+#: selection:df.maintenance.work.order,state:0
+msgid "Open"
+msgstr "Abierto"
+
+#. module: df_maintenance
+#: view:df.downtime.report:0
+#: view:df.failure.cause.report:0
+#: view:df.failure.report:0
+#: view:df.maintenance.jobs.report:0
+#: view:df.materials.usage.report:0
+#: view:df.working.time.report:0
+msgid "Group by day"
+msgstr "Agrupar por día"
+
+#. module: df_maintenance
+#: model:ir.model,name:df_maintenance.model_df_resource_category
+msgid "resource_category"
+msgstr "resource_category"
+
+#. module: df_maintenance
+#: view:df.failure.report:0
+msgid "Group by failure type"
+msgstr "Agrupar por tipo de falla"
+
+#. module: df_maintenance
+#: model:ir.model,name:df_maintenance.model_df_failure_cause_report
+msgid "Failures Causes"
+msgstr "Failures Causes"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "Start date:"
+msgstr "Fecha de Inicio:"
+
+#. module: df_maintenance
+#: field:df.maintenance.object,purchase_date:0
+msgid "Purchase Date"
+msgstr "Fecha de Compra"
+
+#. module: df_maintenance
+#: view:df.downtime.report:0
+#: view:df.failure.cause.report:0
+#: view:df.failure.report:0
+#: view:df.maintenance.jobs.report:0
+#: view:df.materials.usage.report:0
+msgid "Object Category"
+msgstr "Categoría del Objeto"
+
+#. module: df_maintenance
+#: field:df.maintenance.jobs.report,unfinished:0
+#: selection:df.maintenance.work.order,completion:0
+msgid "Unfinished"
+msgstr "Incompleta"
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+msgid "Amounts"
+msgstr "Importes"
+
+#. module: df_maintenance
+#: view:df.working.time.report:0
+msgid "Group by employee"
+msgstr "Agrupar por empleado"
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+msgid "Responsible"
+msgstr "Responsable"
+
+#. module: df_maintenance
+#: code:addons/df_maintenance/df_maintenance_work_order.py:73
+#, python-format
+msgid "Invalid action."
+msgstr "Acción inválida."
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+msgid "Print Work Order"
+msgstr "Imprimir Orden de Trabajo"
+
+#. module: df_maintenance
+#: view:df.maintenance.object:0
+#: view:df.maintenance.work.order:0
+msgid "General information"
+msgstr "Información general"
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+msgid "Search Work Orders"
+msgstr "Buscar Órdenes de Trabajo"
+
+#. module: df_maintenance
+#: view:df.downtime.report:0
+#: view:df.failure.cause.report:0
+#: view:df.failure.report:0
+msgid "Search in  current month"
+msgstr "Buscar en el mes actual"
+
+#. module: df_maintenance
+#: model:ir.actions.act_window,help:df_maintenance.df_action_maintenance_work_order_tree
+msgid "Work orders allow you to manage and control the maintenance works. Should it become out of order or broken resources also includes performing routine maintenance and for some support or upgrade (Corrective, Preventive, Support, Upgrade)."
+msgstr "Las Ordenes de Trabajo permiten gestionar y controlar los Trabajos de mantenimiento. Pueden surgir por roturas o equipos defectuosos además permiten ejecutar mantenimientos de rutina o de soporte o mejora (Correctivo, Preventivo, Soporte ,Mejora)."
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "Made by:"
+msgstr "Realizado por:"
+
+#. module: df_maintenance
+#: view:df.maintenance.object:0
+msgid "This allow to group by Trade Mark"
+msgstr "Permite agrupar por Marca"
+
+#. module: df_maintenance
+#: field:df.maintenance.jobs.report,perc_quantity:0
+msgid "Job Percentage"
+msgstr "Porciento de Trabajo"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+#: view:df.maintenance.work.order:0
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: df_maintenance
+#: field:df.maintenance.object.product,product_id:0
+#: view:df.maintenance.work.order:0
+#: view:df.materials.usage.report:0
+#: field:df.materials.usage.report,product_id:0
+msgid "Product"
+msgstr "Producto"
+
+#. module: df_maintenance
+#: field:df.maintenance.object,description:0
+msgid "Description"
+msgstr "Descripción"
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+msgid "Draft Work Orders"
+msgstr "Órdenes de Trabajo en estado Borrador"
+
+#. module: df_maintenance
+#: selection:df.downtime.report,month:0
+#: selection:df.failure.cause.report,month:0
+#: selection:df.failure.report,month:0
+#: selection:df.maintenance.jobs.report,month:0
+#: selection:df.materials.usage.report,month:0
+#: selection:df.working.time.report,month:0
+msgid "May"
+msgstr "Mayo"
+
+#. module: df_maintenance
+#: view:df.maintenance.jobs.report:0
+#: model:ir.actions.act_window,name:df_maintenance.df_action_maintenance_jobs_report_tree
+#: model:ir.ui.menu,name:df_maintenance.df_maintenance_jobs_analysis_item_menu
+msgid "Maintenance Jobs Analysis"
+msgstr "Análisis de Trabajos de Mantenimiento"
+
+#. module: df_maintenance
+#: field:df.maintenance.jobs.report,product_amount:0
+msgid "Product Expenses"
+msgstr "Gastos por Productos"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "1"
+msgstr "1"
+
+#. module: df_maintenance
+#: view:df.resource.category:0
+#: field:df.resource.category,failure_type_ids:0
+#: model:ir.model,name:df_maintenance.model_df_maintenance_failure_type
+msgid "Failure types"
+msgstr "Tipos de Fallas"
+
+#. module: df_maintenance
+#: field:df.maintenance.jobs.report,finished:0
+#: selection:df.maintenance.work.order,completion:0
+msgid "Finished"
+msgstr "Terminado"
+
+#. module: df_maintenance
+#: field:df.maintenance.object.product,uom_id:0
+#: field:df.materials.usage.report,product_uom:0
+msgid "Product UOM"
+msgstr "UDM"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "5"
+msgstr "5"
+
+#. module: df_maintenance
+#: field:df.maintenance.work.order,hours:0
+msgid "Time Spent"
+msgstr "Tiempo dedicado"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "Labor Expenses:"
+msgstr "Gastos de Mano de Obra:"
+
+#. module: df_maintenance
+#: view:df.maintenance.jobs.report:0
+#: field:df.maintenance.jobs.report,quantity:0
+msgid "Job Quantity"
+msgstr "Cantidad de Trabajo"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "Failure cause:"
+msgstr "Causas de Falla:"
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+msgid "Failure information"
+msgstr "Información de falla"
+
+#. module: df_maintenance
+#: field:df.maintenance.jobs.report,date:0
+#: field:df.materials.usage.report,end_date:0
+#: field:df.working.time.report,end_date:0
+msgid "Order Termination Date"
+msgstr "Fecha de Terminación de la Orden"
+
+#. module: df_maintenance
+#: model:res.groups,name:df_maintenance.group_maintenance_user
+msgid "Maintenance Technician"
+msgstr "Técnico de Mantenimiento"
+
+#. module: df_maintenance
+#: selection:df.downtime.report,month:0
+#: selection:df.failure.cause.report,month:0
+#: selection:df.failure.report,month:0
+#: selection:df.maintenance.jobs.report,month:0
+#: selection:df.materials.usage.report,month:0
+#: selection:df.working.time.report,month:0
+msgid "February"
+msgstr "Febrero"
+
+#. module: df_maintenance
+#: field:df.maintenance.object,resource2_id:0
+msgid "Resource"
+msgstr "Recurso"
+
+#. module: df_maintenance
+#: field:df.maintenance.failure.cause,name:0
+#: field:df.maintenance.failure.type,name:0
+msgid "Name"
+msgstr "Nombre"
+
+#. module: df_maintenance
+#: field:df.maintenance.work.order,category_tool_id:0
+msgid "Resource Category"
+msgstr "Categoría de Recurso"
+
+#. module: df_maintenance
+#: field:df.materials.usage.report,start_date:0
+#: field:df.working.time.report,start_date:0
+msgid "Order Start Date"
+msgstr "Fecha de Inicio de la Orden"
+
+#. module: df_maintenance
+#: field:df.maintenance.jobs.report,responsible_employee_id:0
+#: field:df.materials.usage.report,responsible_employee_id:0
+#: field:df.working.time.report,responsible_employee_id:0
+msgid "Assigned Employee"
+msgstr "Empleado Responsable"
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+msgid "Employees"
+msgstr "Empleados"
+
+#. module: df_maintenance
+#: view:df.downtime.report:0
+#: field:df.downtime.report,name:0
+#: view:df.failure.cause.report:0
+#: field:df.failure.cause.report,name:0
+#: view:df.failure.report:0
+#: field:df.failure.report,name:0
+#: view:df.maintenance.jobs.report:0
+#: field:df.maintenance.jobs.report,name:0
+#: view:df.materials.usage.report:0
+#: field:df.materials.usage.report,name:0
+#: view:df.working.time.report:0
+#: field:df.working.time.report,name:0
+msgid "Year"
+msgstr "Año"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "Downtime:"
+msgstr "Tiempo de Paro:"
+
+#. module: df_maintenance
+#: view:df.downtime.report:0
+#: view:df.failure.cause.report:0
+#: view:df.failure.report:0
+#: view:df.maintenance.jobs.report:0
+#: view:df.materials.usage.report:0
+#: view:df.working.time.report:0
+msgid "Month-1"
+msgstr "Mes-1"
+
+#. module: df_maintenance
+#: selection:df.downtime.report,month:0
+#: selection:df.failure.cause.report,month:0
+#: selection:df.failure.report,month:0
+#: selection:df.maintenance.jobs.report,month:0
+#: selection:df.materials.usage.report,month:0
+#: selection:df.working.time.report,month:0
+msgid "April"
+msgstr "Abril"
+
+#. module: df_maintenance
+#: code:addons/df_maintenance/df_maintenance_work_order.py:158
+#, python-format
+msgid "- Must select a value for the completion field."
+msgstr "- Debe seleccionar el valor del campo Terminación."
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "Activity"
+msgstr "Actividad"
+
+#. module: df_maintenance
+#: view:df.maintenance.object:0
+msgid "This allow to group by Department"
+msgstr "Permite agrupar por Departamento"
+
+#. module: df_maintenance
+#: view:df.maintenance.object:0
+#: field:df.maintenance.object,model:0
+msgid "Model"
+msgstr "Modelo"
+
+#. module: df_maintenance
+#: view:df.downtime.report:0
+#: field:df.downtime.report,object_id:0
+#: view:df.failure.cause.report:0
+#: field:df.failure.cause.report,object_id:0
+#: view:df.failure.report:0
+#: field:df.failure.report,object_id:0
+#: view:df.maintenance.jobs.report:0
+#: field:df.maintenance.jobs.report,object_id:0
+#: view:df.maintenance.work.order:0
+#: field:df.maintenance.work.order,object_id:0
+#: view:df.materials.usage.report:0
+#: field:df.materials.usage.report,object_id:0
+#: field:df.working.time.report,object_id:0
+#: model:ir.model,name:df_maintenance.model_df_maintenance_object
+msgid "Maintenance Object"
+msgstr "Objeto de Mantenimiento"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "Create Date:"
+msgstr "Fecha de Creación:"
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+msgid "This allow to group by State of the Order"
+msgstr "Permite agrupar por el Estado de la Orden de Trabajo"
+
+#. module: df_maintenance
+#: field:df.failure.cause.report,failure_cause_id:0
+#: field:df.maintenance.work.order,failure_cause_id:0
+msgid "Failure cause"
+msgstr "Causa de Falla"
+
+#. module: df_maintenance
+#: view:df.downtime.report:0
+#: view:df.failure.cause.report:0
+#: view:df.failure.report:0
+#: view:df.maintenance.jobs.report:0
+#: view:df.materials.usage.report:0
+#: view:df.working.time.report:0
+msgid "Total"
+msgstr "Total"
+
+#. module: df_maintenance
+#: model:ir.model,name:df_maintenance.model_df_maintenance_object_attribute
+msgid "Maintenance object attributes"
+msgstr "Atributos del Objeto de Mantenimiento"
+
+#. module: df_maintenance
+#: view:df.maintenance.jobs.report:0
+msgid "Search Corrective Jobs"
+msgstr "Buscar Trabajos Correctivos"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "__ Finished"
+msgstr "__ Terminado"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "Time Spent:"
+msgstr "Tiempo dedicado:"
+
+#. module: df_maintenance
+#: field:df.downtime.report,date:0
+#: field:df.failure.cause.report,date:0
+#: field:df.failure.report,date:0
+msgid "Failure Date"
+msgstr "Fecha de falla"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "space"
+msgstr "space"
+
+#. module: df_maintenance
+#: field:df.maintenance.object,warranty:0
+msgid "Warranty period"
+msgstr "Tiempo de garantía"
+
+#. module: df_maintenance
+#: model:res.groups,name:df_maintenance.group_maintenance_planner
+msgid "Maintenance Planner"
+msgstr "Planificador de Mantenimiento"
+
+#. module: df_maintenance
+#: model:ir.model,name:df_maintenance.model_df_maintenance_failure_cause
+msgid "Failure causes"
+msgstr "Causas de Fallas"
+
+#. module: df_maintenance
+#: view:df.failure.cause.report:0
+msgid "Group by failure cause"
+msgstr "Agrupar por Causa de Falla"
+
+#. module: df_maintenance
+#: view:df.maintenance.jobs.report:0
+msgid "Search Preventive Jobs"
+msgstr "Buscar Trabajos preventivos"
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+msgid "Create Date"
+msgstr "Fecha de Emisión"
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+msgid "This allow closing the work order"
+msgstr "Permite Cerrar la Orden de Trabajo"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "__ Unfinished"
+msgstr "__ Incompleto"
+
+#. module: df_maintenance
+#: view:df.maintenance.object:0
+#: model:ir.ui.menu,name:df_maintenance.df_maintenance_technical_record_item_menu
+msgid "Technical Records"
+msgstr "Expedientes Técnicos"
+
+#. module: df_maintenance
+#: report:Maintenance_Work_Order:0
+msgid "Responsible Employee:"
+msgstr "Empleado Responsable:"
+
+#. module: df_maintenance
+#: view:df.maintenance.work.order:0
+msgid "This allow print Work Order"
+msgstr "Permite imprimir la Orden de Trabajo"
+

@@ -1,0 +1,121 @@
+<?xml version="1.0"?>
+<openerp>
+    <data noupdate="1">
+       
+       <record id="contract_type" model="df.contract_config.contract_type">
+            <field name="name">Soporte</field>
+       </record>
+       
+        <record id="contract_config" model="df.issue.configuration">
+            <field name="contract_type_id" ref="contract_type"/>
+       </record>
+        
+       <record id="contract_1" model="df.contract">
+            <field name="name">Contrato de Soporte</field>
+            <field name="partner_id" ref="df_issue.support_partner"/>
+            <!--<field name="company_id" ref="df_issue.support_company2"/>  -->
+            <field name="partner_address_id" ref="df_issue.partner_address"/>
+            <field name="contract_type_id" ref="contract_type"/>
+            <field name="filing_date" eval="time.strftime('2013-%m-01')"/>
+            <field name="validity_date" eval="time.strftime('2014-%m-01')"/>
+            <field name="current_date" eval="time.strftime('2014-%m-01')"/>
+            <field name="state">draft</field>
+            <field name="pricelist_id">200000001</field>
+            <field name="sales">True</field>
+        </record>
+        
+       <record id="contract_detail_line_product" model="product.product">
+            <field name="name">Versat</field>
+            <field name="name_template">Versat</field>
+            <field name="active">True</field>
+       </record>
+        
+       <record id="contract_detail_line" model="df.contract.detail_line">
+            <field name="name">Versat</field>
+            <field name="description">Versat</field>
+            <field name="price">1</field>
+            <field name="currency_id" ref="df_base.res_currency_CUP"/>
+            <field name="amount">1</field>
+            <field name="quantity">1</field>
+            <field name="max_response_time">72</field>
+            <field name="line_id" ref="contract_1"/>
+            <field name="line_product" ref="contract_detail_line_product"/>
+       </record>
+        
+       <record id="article_1" model="df.issue.support.article">
+            <field name="name">Artículo de prueba</field>
+            <field name="abstract">Resumen de prueba</field>
+            <field name="development">Desarrollo del artículo de prueba</field>
+            <field name="validated">1</field>
+            <field name="date" eval="time.strftime('%Y-%m-01 08:05:06')"/>
+        </record>
+        
+        <record id="response_1" model="df.issue.support.response">
+            <field name="name">Respuesta de prueba</field>
+            <field name="date" eval="time.strftime('%Y-%m-01 09:05:06')"/>
+        </record>
+        
+         <delete model="df.issue.configuration" search="[('id','=','200000001')]" />
+         
+          <record id="issue_1" model="df.issue.support">
+            <field eval="1" name="active"/>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="company_id" ref="df_issue.support_company"/>
+            <field name="priority">3</field>
+            <field name="priority_support">low</field>
+            <field name="state">done</field>
+            <field name="date" eval="time.strftime('%Y-%m-04 11:10:36')"/>
+            <field name="name">Problema en Módulo Nóminas</field>
+            <field name="channel_id">200000002</field>
+            <field name="reported_by">Ana Pérez</field>
+            <field name="department_id" ref="df_issue.dep_support"/>
+            <field name="partner_support_id" ref="df_issue.support_partner"/>
+            <field name="partner_address_id" ref="df_issue.partner_address"/>
+            <field name="product_id" ref="contract_detail_line_product"/>
+            <field name="partner_id" ref="df_issue.support_partner"/>
+           <field name="response_ids" model="df.issue.support.response" search="[('name','=', 'Respuesta de prueba')]"/>
+           <field name="response_date" eval="time.strftime('%Y-%m-04 12:09:01')"/>
+           <field name="solution_date" eval="time.strftime('%Y-%m-04 12:15:10')"/>
+           <field eval="&quot;No deja confirmar la nómina&quot;" name="description"/>
+        </record> 
+       
+       <record id="service_order_support_1" model="df.issue.support.service.order">
+            <field name="name">Respuesta dada por la Base de Conocimiento</field>
+            <field name="responsible_employee_id" ref="df_issue.support_employee"/>
+            <field name="so_result">solved</field>
+            <field name="issue_support_id" ref="issue_1"/>
+            <field name="comments">Respuesta dada por la Base de Conocimiento</field>
+            <field name="contact_date" eval="time.strftime('%Y-%m-04 12:09:01')"/>
+            <field name="date_end" eval="time.strftime('%Y-%m-04 12:15:10')"/>
+        </record>
+        
+        <record id="verification_1" model="df.issue.service.verification">
+            <field name="name">1</field>
+            <field name="date" eval="time.strftime('%Y-%m-06 08:05:06')"/>
+            <field name="service_order_id" ref="service_order_support_1"/>
+            <field name="partner_id">200000047</field>
+            <field name="partner_address_id" ref="df_issue.partner_address"/>
+            <field name="according">1</field>
+            <field name="comments">Estamos muy conformes con el trabajo realizado pues ha sido eficiente y con calidad.</field>
+        </record>
+        
+        <record id="visit_1" model="df.issue.visits.planned">
+            <field name="name">Visita Planificada</field>
+            <field name="partner_id" ref="df_issue.support_partner"/>
+            <field name="product_id" ref="contract_detail_line_product"/>
+            <field name="date_planned" eval="time.strftime('%Y-%m-30 09:05:06')"/>
+            <field name="responsible_employee_id" ref="df_issue.support_employee"/>
+            <field name="state">not held</field>
+        </record>
+        
+        <record id="phonecall_1" model="df.issue.phonecalls.planned">
+            <field name="name">Llamada Planificada</field>
+            <field name="partner_id" ref="df_issue.support_partner"/>
+            <field name="partner_address_id" ref="df_issue.partner_address"/>
+            <field name="date" eval="time.strftime('%Y-%m-30 09:05:06')"/>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="state">open</field>
+        </record>
+        
+       </data>
+</openerp>

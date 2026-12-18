@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    
+    <!-- 
+        ========== 
+        Meter Readings Views
+        ========== 
+    -->
+        <record id="df_reading_record_history_form_view" model="ir.ui.view">
+            <field name="name">reading.record.history.wizard</field>
+            <field name="model">df.reading.record.history</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form>
+                     <group col="16" colspan="8" string=""> 
+                       <group col="2" colspan="8"> 
+                            <field name="resource_id" readonly="True"/> 
+                       </group> 
+                       <group colspan="1" col="1"> 
+                       </group> 
+                       <group col="2" colspan="2"> 
+                            <field name="uom_id" colspan="2" readonly="True"/> 
+                      </group> 
+                      <group colspan="1" col="1"> 
+                      </group> 
+                      <group col="2" colspan="4"> 
+                           <field name="average_value" readonly="True"/> 
+                     </group> 
+                  </group>
+                     <field name="history_ids" nolabel="1" colspan="4"/>
+                     <separator string="" colspan="4"/> 
+	                 <group colspan="4" col="4"> 
+	                      <group colspan="3" col="1"> 
+	                      </group>
+	                      <button icon="terp-check" special="cancel" string="_OK"/> 
+	                 </group> 
+                </form>
+            </field>
+        </record>
+        
+        <record id="df_action_reading_record_history_form" model="ir.actions.act_window">
+            <field name="name">Meter Reading History</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.reading.record.history</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="df_reading_record_history_form_view"/>
+            <field name="target">new</field>
+        </record>
+
+    </data>
+</openerp>

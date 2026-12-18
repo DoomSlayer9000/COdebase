@@ -1,0 +1,174 @@
+﻿<?xml version="1.0" ?>
+<openerp>
+    <data>
+	
+	<!-- Search View -->
+		<record id="view_notify_options_filter" model="ir.ui.view">
+			<field name="name">notify.options.list.select</field>
+			<field name="model">df.notify.options</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Search Scheduled sending">
+					<group col="10" colspan="4">
+						<filter icon="terp-check" string="In use" domain="[('to_use','=','TRUE')]" 
+						help="This button allow to users show only the scheduled sending that is in use by task programmer."/>
+						<field name="notify_name" string="Name" />
+						<field name="init_date" string="Init date" />
+					</group>
+					<newline />
+					<group expand="0" string="Group by" colspan="4">
+						<filter string="Frequence" icon="terp-gnome-cpu-frequency-applet+" 
+							domain="[]" context="{'group_by':'frequence'}" help="This button allow, group by frequence the scheduled sending. Example: minutes, hours, days, etc." />
+					</group>
+				</search>
+			</field>
+		</record>
+	
+	
+		<!-- Form View -->
+		<record model="ir.ui.view" id="view_notify_options_type_form">
+			<field name="name">notify.options.type.form</field>
+			<field name="model">df.notify.options</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Scheduled sending">
+					<field name="notify_name" string="Name" select="1"/>
+					<field name="frequence" string="Frequence"/>
+					<field name="interval_frequence" string="Interval" />
+					<field name="init_date" string="Init date"/>
+					<field name="to_use" string="In use"/>
+					<separator string="Attachments and receivers" colspan="4"/>
+					<notebook colspan="5">
+						<page string="Reports to send">
+							<field name="report_ids" nolabel="1" options='{"nocreate": true}' >
+								<tree string="Report xml" options='{"nocreate": true, "deletable": true, "isClarkGable": false, "selectable": false}'>
+									<field name="name"/>
+									<field name="model"/>
+									<field name="type"/>
+									<field name="report_name"/>
+									<field name="report_type"/>
+									<field name="attachment"/>
+								</tree>
+							</field>
+						</page>
+						<page string="Internal receivers">
+							<field name="internal_user_ids" nolabel="1" options='{"nocreate": true}'>
+								<tree string="Users" options='{"nocreate": true, "deletable": true, "isClarkGable": false, "selectable": false}'>
+									<field name="name" string="Name"/>
+									<field name="user_email" string="Email"/>
+								</tree>
+							</field>
+						</page>
+						<page string="External receivers">
+							<field name="external_user_ids" nolabel="1">
+								<tree string="External users" options='{"deletable": true, "isClarkGable": false, "selectable": false}'>
+									<field name="name"/>
+									<field name="email_address"/>
+								</tree>
+							</field>
+						</page>
+					</notebook>
+				</form>
+			</field>
+		</record>
+		
+		
+		<!-- Tree View -->
+		<record model="ir.ui.view" id="view_notify_options_type_tree">
+			<field name="name">notify.options.type.tree</field>
+			<field name="model">df.notify.options</field>
+			<field name="type">tree</field>           
+			<field name="arch" type="xml">
+				<tree string="Scheduled sendings">
+					<field name="notify_name" string="Name"/>
+					<field name="frequence" string="Frequency of execution"  />
+					<field name="interval_frequence" string="Interval" />
+					<field name="init_date" string="Init date"/>
+					<field name="to_use" string="In use"/>
+				</tree>
+			</field>
+		</record>
+		
+		
+		<!-- External Users Tree View -->
+		<record model="ir.ui.view" id="view_external_users_type_tree">
+			<field name="name">external.users.type.tree</field>
+			<field name="model">df.users.notify</field>
+			<field name="type">tree</field>           
+			<field name="arch" type="xml">
+				<tree string="External users">
+                    <field name="name"/>
+                    <field name="email_address"/>
+				</tree>
+			</field>
+		</record>
+		
+		
+		<!-- External User Form View -->
+		<record model="ir.ui.view" id="view_external_users_type_form">
+			<field name="name">external.users.type.form</field>
+			<field name="model">df.users.notify</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="External user">					
+					<group col="4" colspan="4">
+						<field name="name" string="Name" colspan="2"/>
+						<field name="email_address" string="Email address" colspan="2"/>
+					</group>
+				</form>
+			</field>
+		</record>
+		
+		<!-- Internal Users Tree View 
+		<record model="ir.ui.view" id="view_internal_users_type_tree">
+			<field name="name">internal.users.type.tree</field>
+			<field name="model">res.users</field>
+			<field name="type">tree</field>           
+			<field name="inherit_id" ref="base.view_users_tree"/>
+			<field name="arch" type="xml"> 
+				<xpath expr="/tree/field[@name='name']" position="replace"> 
+					<field name="name" string="Name"/> 
+				</xpath>
+				<xpath expr="/tree/field[@name='name']" position="after"> 
+					<field name="user_email" string="Email"/> 
+				</xpath>
+				<xpath expr="/tree/field[@name='login']" position="replace"> 
+					<field name="user_email" invisible="1"/> 
+				</xpath>
+				<xpath expr="/tree/field[@name='context_lang']" position="replace"> 
+					<field name="context_lang" invisible="1"/> 
+				</xpath>
+				<xpath expr="/tree/field[@name='date']" position="replace"> 
+					<field name="date" invisible="1"/> 
+				</xpath>
+			</field>
+		</record> -->
+		
+		<!-- Internal Users Form View -->
+		<record model="ir.ui.view" id="view_internal_users_type_form">
+			<field name="name">internal.users.type.form</field>
+			<field name="model">res.users</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="base.view_users_form"/>
+			<field name="arch" type="xml">
+						<xpath expr="/form/notebook/page/group/group/field[@name='user_email']" position="replace"> 
+							<field name="user_email" required="1" string="Email"/> 
+						</xpath>
+						<xpath expr="/form/group/field[@name='new_password']" position="replace"> 
+							<field name="new_password" string="Set password" password="True" attrs="{'required': [('id','=',False)]}"/>							
+						</xpath>
+						<xpath expr="/form/notebook/page/group/group/separator[@string='Email Preferences']" position="replace"> 
+							<separator string="Email Preferences" colspan="2"/>						
+						</xpath>
+			</field>
+		</record>
+		
+		<!-- Action -->
+	    <record model="ir.actions.act_window" id="scheduled_reports_sending_action">	       
+	        <field name="res_model">df.notify.options</field>
+	        <field name="view_type">form</field>
+	        <field name="view_mode">tree,form</field>       
+	    </record>
+
+	</data>
+</openerp>

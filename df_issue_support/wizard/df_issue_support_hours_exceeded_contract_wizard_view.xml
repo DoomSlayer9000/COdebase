@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+       <record id="df_issue_support_hours_exceeded_contract_wizard_form_view" model="ir.ui.view">
+            <field name="name">Issue Support by Channel</field>
+            <field name="model">df.issue.support.hours.exceeded.contract.wizard</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Report"  >
+                    <group col="2" colspan="2">
+                          <group col="1" colspan="1">
+                              <field name="company_id"  /> 
+                          </group>
+                          <group col="1" colspan="1">
+                              <field name="period"  /> 
+                          </group>
+                          <group col="1" colspan="1">
+                              <field name="month" attrs="{'invisible':[('period','==', 'annual')]}"/> 
+                          </group> 
+                                                                 	
+                        <separator string="" colspan="2"/>
+                       
+                        <group colspan="2" col="2">
+                            <button icon='gtk-cancel' special="cancel" string="Cancel" />
+                            <button name="print_report" string="Print Report" colspan="1" type="object" icon="gtk-print" />
+                        </group>
+                        
+                    </group>
+                </form>
+            </field>
+        </record>
+        
+        <record id="df_action_issue_support_hours_exceeded_contract_wizard_form" model="ir.actions.act_window">
+            <field name="name">Hours Exceeded the contract</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.issue.support.hours.exceeded.contract.wizard</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="view_id" ref="df_issue_support_hours_exceeded_contract_wizard_form_view"/>
+        </record>
+	</data>
+</openerp>

@@ -1,0 +1,283 @@
+<?xml version="1.0"?>
+<openerp>
+	<data>
+
+		<!-- Credit letter Action -->
+		<record id="df_action_credit_letter_tree" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.treasury.credit.letter</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="context" eval="{'type': 'credit_letter', 'nature': 'debit'}" />
+			<field name="domain">[('type','=','credit_letter'),('nature','=','debit'),('parent_id','=',None)]</field>
+		</record>
+
+		<!-- Step0 re_schedule action -->
+		<record id="df_action_re_schedule" model="ir.actions.act_window">
+			<field name="name">Select shipment date</field>
+			<field name="res_model">df.treasury.reschedule.step0</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="context">{'selected_credit_letter_id':active_id}</field>
+			<field name="target">new</field>
+		</record>
+
+		<!-- Term Form View -->
+		<record model="ir.ui.view" id="df_term_form_view">
+			<field name="name">df.treasury.term.form</field>
+			<field name="model">df.treasury.term</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Term">
+					<field name="payment_percent" />
+					<field name="number_days" />
+					<field name="term_date" />
+					<field name="debt" />
+					<field name="amount" />
+					<field name="interest_amount" />
+					<field name="total_amount" />
+				</form>
+			</field>
+		</record>
+
+		<!-- Term Tree View -->
+		<record model="ir.ui.view" id="df_term_tree_view">
+			<field name="name">df.treasury.term.tree</field>
+			<field name="model">df.treasury.term</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Terms">
+					<field name="payment_percent" />
+					<field name="number_days" />
+					<field name="term_date" />
+					<field name="debt" />
+					<field name="amount" sum="Principal" />
+					<field name="interest_amount" sum="Interest" />
+					<field name="total_amount" sum="Total" />
+				</tree>
+			</field>
+		</record>
+
+		<!-- Shipment Form View -->
+		<record model="ir.ui.view" id="df_shipment_form_view">
+			<field name="name">df.treasury.shipment.form</field>
+			<field name="model">df.treasury.shipment</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Shipment">
+					<group col="6" colspan="4">
+						<field name="bl" />
+						<field name="bl_date" />
+						<field name="amount" invisible="1" />
+						<field name="interest_amount" invisible="1" />
+						<field name="total_amount" invisible="1" />
+					</group>
+					<group colspan="4">
+						<field name="terms_ids" nolabel="1" />
+					</group>
+				</form>
+			</field>
+		</record>
+
+		<!-- Shipment Tree View -->
+		<record model="ir.ui.view" id="df_shipment_tree_view">
+			<field name="name">df.treasury.shipment.tree</field>
+			<field name="model">df.treasury.shipment</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Shipments" options='{"addable":null, "deletable":null, "selectable":null}'>
+					<field name="bl" />
+					<field name="bl_date" readonly="1" />
+					<field name="amount" readonly="1" />
+					<field name="interest_amount" readonly="1" />
+					<field name="total_amount" readonly="1" />
+				</tree>
+			</field>
+		</record>
+
+		<!-- Credit letter Search View -->
+		<record id="df_credit_letter_search_view" model="ir.ui.view">
+			<field name="name">df.credit.letter.search</field>
+			<field name="model">df.treasury.credit.letter</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Search: Credit letters ">
+					<group>
+						<field name="company_id" widget="selection" groups="base.group_multi_company"/>
+						<field name="company_bank_account_id" string="Company bank account" widget="selection" />
+						<field name="type_id" string="Category" widget="selection" />
+						<field name="code" />
+						<field name="lot" />
+						<field name="partner_id" string="Supplier" widget="selection"/>
+						<field name="emission_date" string="Emission"/>
+						<newline/>
+						<field name="amount" string="Total amount" />
+						<field name="state" />
+						<field name="due_date" string="Due"/>
+					</group>
+				</search>
+			</field>
+		</record>
+
+		<!-- Credit letter Tree View -->
+		<record id="df_credit_letter_tree_view" model="ir.ui.view">
+			<field name="name">df.credit.letter.tree</field>
+			<field name="model">df.treasury.credit.letter</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Credit letters">
+					<field name="hidden_btn_pend_signature" invisible="True" />
+					<field name="parent_id" invisible="True"/>
+					<field name="credit_letter_ids" invisible="True"/>
+					<field name="company_id" groups="base.group_multi_company"/>
+					<field name="company_bank_account_id" />
+					<field name="acronym" />
+					<field name="code" />
+					<field name="lot" />
+					<field name="partner_id" string="Supplier" />
+					<field name="emission_date" string="Emission"/>
+					<field name="due_date" string="Due"/>
+					<field name="amount_without_interest" string="Principal" sum="Principal"/>
+					<field name="interest_percent" />
+					<field name="interest_amount" string="Interest" />
+					<field name="total_show_amount" string="Total amount" sum="Total amount" />
+					<field name="payed_amount" />
+					<field name="not_payed_amount" />
+					<field name="distributing" />
+					<field name="state" string="State" />
+					<button name="credit_letter_pend_signature" string="Pending of Signature" attrs="{'invisible':['|', ('credit_letter_ids','=', False), ('hidden_btn_pend_signature','=', True)]}" type="object" icon="gtk-edit"/>
+				</tree>
+			</field>
+		</record>
+
+		<!-- Credit letter Form View -->
+		<record id="df_credit_letter_form_view" model="ir.ui.view">
+			<field name="name">df.treasury.credit_letter.form</field>
+			<field name="model">df.treasury.credit.letter</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Credit letter">
+					<group col="8" colspan="6">
+						<field name="currency_id" invisible="True" />
+						<field name="partner_company_id" invisible="True" />
+						<field name="hidden_btn_pending" invisible="True" />
+						<field name="hidden_btn_pend_signature" invisible="True" />
+						<field name="show_delete_schedule" invisible="True" />
+						<field name="show_payment_schedule" invisible="True" />
+						<field name="parent_id" invisible="True" />
+						<field name="document_id" invisible="True" required="False" />
+						<separator orientation="horizontal" string="General information" colspan="6" />
+						<group col="8" colspan="6" attrs="{'readonly':[('parent_id','!=',False)]}">
+							<field name="company_id" attrs="{'readonly':['|', ('credit_letter_ids','!=',False), ('state','!=','draft')]}" groups="base.group_multi_company" on_change="onchange_company(company_id, context)"/>
+							<field name="company_bank_account_id" domain="[('partner_id','=',partner_company_id),('close_account','=',False)]" attrs="{'readonly':['|', ('credit_letter_ids','!=',False), ('state','!=','draft')]}"  required="True" context="{'companies': True}" on_change="onchange_company_bank_account(company_bank_account_id, partner_company_id, context)" />
+							<field name="type_id" attrs="{'readonly':['|', ('credit_letter_ids','!=',False), ('state','!=','draft')]}" string="Category" domain="[('type','=',context.get('type',' ')), ('nature','=',context.get('nature',' '))]" context="{'type':context.get('type',' '), 'nature':context.get('nature',' '), 'action_invisible':True}" />
+							<field name="code" attrs="{'readonly':['|', ('credit_letter_ids','!=',False), ('state','!=','draft')]}" required="True" />
+							<field name="emission_date" attrs="{'readonly':['|', ('credit_letter_ids','!=',False), ('state','!=','draft')]}" on_change="onchange_emission_date(emission_date,context)" />
+							<field name="due_date" attrs="{'readonly':['|', ('credit_letter_ids','!=',False), ('state','!=','draft')]}" required="True" on_change="onchange_cl_due_date(emission_date,due_date,context)"/>
+							<field name="lot" attrs="{'readonly':['|', ('credit_letter_ids','!=',False), ('state','!=','draft')]}" />
+							<field name="company_country" string="Country" options='{"rosend": "1"}' />
+							<field name="interest_percent" required="True" attrs="{'readonly':['|',('credit_letter_ids','!=',False),('state','!=','draft')]}" />
+						</group>
+						<separator orientation="horizontal" string="Supplier information" colspan="6" />
+						<group col="8" colspan="6">
+							<field name="partner_id" domain="[('id', '!=', partner_company_id),('supplier', '=', True)]" attrs="{'readonly':['|', ('credit_letter_ids','!=',False), ('state','!=','draft')]}" string="Name" context="{'supplier':True}" required="True" on_change="onchange_partner(partner_id,context)" />
+							<field name="partner_bank_account_id" domain="[('partner_id', '=', partner_id),('close_account', '=', False)]" attrs="{'readonly':['|', ('credit_letter_ids','!=',False), ('state','!=','draft')]}" string="Bank account" context="{'supplier':True}" required="True" on_change="onchange_partner_bank_account(partner_id,partner_bank_account_id,context)"/>
+							<field name="partner_country" string="Country" options='{"rosend": "1"}' />										
+						</group>
+						<separator orientation="horizontal" string="Amount" colspan="6" />
+						<group col="6" colspan="6" >
+							<field name="amount_without_interest" colspan="2" options='{"rosend": "1"}' string="Principal" attrs="{'readonly':['|', ('credit_letter_ids','!=',False), ('state','!=','draft')]}" on_change="onchange_principal(total_interest_amount,amount_without_interest,company_bank_account_id,context)" />
+							<field name="total_interest_amount" colspan="2" options='{"rosend": "1"}' string="Interest" readonly="True" attrs="{'invisible':[('parent_id','!=',False)]}" />
+							<field name="interest_amount" colspan="2" string="Interest" options='{"rosend": "1"}' readonly="True" attrs="{'invisible':[('parent_id','=',False)]}" />
+						</group>
+						<group col="4" colspan="6" >
+							<field name="total_show_amount" string="Total amount" options='{"rosend": "1"}' readonly="True"  />
+							<field name="distributing" options='{"rosend": "1"}' />
+						</group>
+						<group col="8" colspan="6">
+							<field name="letter_amount" colspan="6" widget="char" options='{"rosend": "1"}'/>
+						</group>
+						<separator orientation="horizontal" string="Execution schedule" colspan="6" />
+						<group col="8" colspan="6" attrs="{'invisible':[('parent_id','!=',False)]}">
+							<button name="delete_schedule" attrs="{'readonly':[('show_delete_schedule','=',True)]}" string="Delete schedule" type="object" icon="gtk-execute"
+								confirm="This action will delete the shipments and terms asociates to this credit letter. Do you want to proceed?" />
+							<button name="%(df_action_re_schedule)d" string="Re schedule" type="action" attrs="{'readonly':[('show_delete_schedule','=',True)]}" />
+							<button name="%(df_action_credit_letter)d" string="Payment schedule" type="action" attrs="{'readonly':[('show_payment_schedule','=',False)]}" context="{'cc_emis_date': emission_date}"/>
+						</group>
+					</group>
+					<notebook colspan="4" >
+						<page string="Detail Lines">
+							<field name="line_ids" widget="one2many" attrs="{'readonly':['|', ('state', 'in', ['pending']),('parent_id','=',False)]}" mode="tree,form" nolabel="1" colspan="4"
+								context="{'type_id':context.get('type',' '), 'nature':context.get('nature',' '), 'cat_doc_id':type_id, 'ta_cl':total_show_amount, 'not_adv':True}" on_change="onchange_line_ids(line_ids,total_show_amount,context)" />
+						</page>
+						<page string="Account Entry">
+							<field name="move_ids" widget="one2many" mode="tree,form" nolabel="1" colspan="4"/>
+						</page>
+						<page string="Shipments" attrs="{'invisible':[('parent_id','!=',False)]}">
+							<field name="shipments_ids" widget="one2many" mode="tree" nolabel="1" colspan="4" />
+						</page>
+						<page string="Terms" attrs="{'invisible':[('parent_id','!=',False)]}">
+							<field name="parent_id" attrs="{'invisible':1}" />
+							<field name="credit_letter_ids" nolabel="1" colspan="4" mode="tree" on_change="onchange_terms(credit_letter_ids)"
+								context="{'cb_comp':company_bank_account_id,'pr':partner_id,'cb_pr':partner_bank_account_id,'type':context.get('type',' '),'nature':context.get('nature',' '),'payment':True}">
+								<tree string="Credit letters" options='{"addable":null, "deletable":null, "selectable":null}'>
+									<field name="hidden_btn_processed" invisible="True" />
+									<field name="hidden_btn_returned" invisible="True" />
+									<field name="hidden_btn_pending" invisible="True" />
+									<field name="line_ids" invisible="True"/>
+									<field name="parent_id" invisible="True" />
+									<field name="code" />
+									<field name="partner_id" string="Supplier" />
+									<field name="due_date" string="Due"/>
+									<field name="amount_without_interest" string="Principal" />
+									<field name="interest_percent" />
+									<field name="interest_amount" string="Interest" />
+									<field name="total_show_amount" string="Total amount" />
+									<field name="distributing" />
+									<field name="state"/>
+									<button name="credit_letter_pending" string="Pending" attrs="{'invisible':[('hidden_btn_pending', '=', True)]}" type="object" icon="gtk-find-and-replace"/>
+									<button name="credit_letter_processed" string="Processed" attrs="{'invisible':[('hidden_btn_processed', '=', True)]}" type="object" icon="gtk-redo" />
+									<button name="credit_letter_returned" string="Returned" attrs="{'invisible':[('hidden_btn_returned', '=', True)]}" type="object" icon="gtk-undo" />
+								</tree>
+							</field>
+						</page>
+						<page string="Others" attrs="{'invisible':[('parent_id','!=',False)]}">
+							<group col="4" colspan="2">
+								<field name="delivered_by" />
+								<field name="delivery_date" />
+								<field name="received_by" />
+								<field name="date_of_receipt" />
+							</group>
+							<group col="2" colspan="1">
+								<field name="reconcile" invisible="True"/>
+							</group>
+						</page>
+						<page string="States History" groups="base.group_extended">
+							<field name="state_historic_ids" colspan="4" nolabel="1" mode="tree" attrs="{'readonly': True}">
+								<tree string="States history">
+									<field name="state" string="State" />
+									<field name="state_date" string="State date" />
+									<field name="user_name" string="User" />
+									<field name="observations" string="Observations" />
+								</tree>
+							</field>
+						</page>
+						<page string="Notes">
+							<field name="description" nolabel="1" colspan="4" />
+						</page>
+					</notebook>
+					<group col="4">
+						<field name="state" invisible="True" />
+						<field name="status_bar" widget="statusbar" />
+						<button name="credit_letter_pend_signature" string="Pending of Signature" attrs="{'invisible':['|','|', ('credit_letter_ids','=', False), ('hidden_btn_pend_signature', '=', True), ('parent_id','!=', False)]}" type="object" icon="gtk-edit"/>
+						<button name="credit_letter_pending" string="Pending" attrs="{'invisible':['|', '|', ('document_id', '=', False), ('hidden_btn_pending','=',True), ('parent_id','!=',False)]}" type="object" icon="gtk-find-and-replace"/>
+					</group>
+				</form>
+			</field>
+		</record>
+
+		<!-- Credit letter Menu -->
+		<menuitem id="df_treasury_credit_letter_item_menu" name="Credit letter" parent="df_suppliers_payments_group_menu" action="df_action_credit_letter_tree" sequence="3" />
+
+	</data>
+</openerp>

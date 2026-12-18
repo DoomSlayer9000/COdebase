@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data noupdate="0">
+
+    <!-- record id="group_df_base_system_configuration" model="res.groups">
+        <field name="name">Administration / System Configuration</field>
+      <field name="implied_ids" eval="[(4, ref('base.group_partner_manager')), (4, ref('base.group_user'))]"/> >
+    </record>
+	<record id="user_df_system_configuration" model="res.users">
+        <field name="name">Administrador del sistema</field>
+        <field name="login">Administrador</field>
+        <field name="new_password">admin</field>
+        <field name="groups_id" eval="[(6,0,[ ref('group_df_base_system_configuration')])]"/>
+    </record-->
+    
+    <!-- Remove link to group -->
+    <record model="res.groups" id="base.group_system">
+        <field name="name">Configuration</field>
+        <field name="implied_ids" eval="[(3, ref('base.group_erp_manager'))]"/>
+    </record>
+    
+    <!-- Set accesses to menu -->
+    <!--record model="ir.ui.menu" id="base.menu_config">
+        <field name="groups_id" eval="[(6,0, [ ref('base.group_erp_manager')])]"/>
+    </record-->
+    
+    <record model="ir.ui.menu" id="base.menu_res_company_global">
+        <field name="groups_id" eval="[(6,0, [ ref('base.group_system')])]"/>
+    </record>
+    
+    <record model="ir.ui.menu" id="menu_left_df_localization_config">
+        <field name="groups_id" eval="[(6,0, [ ref('base.group_system')])]"/>
+    </record>
+    
+    <record model="ir.ui.menu" id="base.menu_management">
+        <field name="groups_id" eval="[(6,0, [ ref('base.group_erp_manager')])]"/>
+    </record>
+    
+    <record model="ir.ui.menu" id="base.next_id_5">
+        <field name="groups_id" eval="[(6,0, [ ref('base.group_erp_manager')])]"/>
+    </record>
+    
+    <record model="ir.ui.menu" id="base.publisher_warranty">
+        <field name="groups_id" eval="[(6,0, [ ref('base.group_erp_manager')])]"/>
+    </record>
+    
+    <record model="ir.ui.menu" id="base.menu_security">
+        <field name="groups_id" eval="[(6,0, [ ref('base.group_erp_manager')])]"/>
+    </record>
+    
+    <record model="ir.ui.menu" id="base.menu_custom">
+        <field name="groups_id" eval="[(6,0, [ ref('base.group_erp_manager')])]"/>
+    </record>
+    
+    <record model="ir.ui.menu" id="base.menu_reporting">
+        <field name="groups_id" eval="[(6,0, [ ref('base.group_erp_manager')])]"/>
+    </record>
+    
+    <record model="ir.ui.menu" id="base.menu_translation">
+        <field name="groups_id" eval="[(6,0, [ ref('base.group_erp_manager')])]"/>
+    </record>    
+        
+    <record id="bank_account_rule" model="ir.rule">
+        <field name="name">Bank Account</field>
+        <field ref="model_res_partner_bank" name="model_id"/>
+        <field eval="True" name="global"/>
+        <field name="domain_force">['|',('company_id','=',False),('company_id','child_of',[user.company_id.id])]</field>
+    </record>
+    
+    <record model="ir.rule" id="base.res_company_rule">
+        <field name="domain_force">['|',('id','child_of',[user.company_id.id]),('parent_id','=',False)]</field>    
+    </record>    
+    
+    
+</data>
+</openerp>

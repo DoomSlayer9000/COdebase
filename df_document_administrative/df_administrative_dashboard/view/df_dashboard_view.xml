@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+ <openerp>
+     <data>
+     	<!--Dashboards and menus of pending administratives documents -->
+ 	<!-- ************************************************************************ -->
+     	<!-- Form Dashboard of Pending Administratives Documents-->
+         <record model="ir.ui.view" id="board_pending_admin_documents_form">
+            <field name="name">board.documents.form</field>
+             <field name="model">board.board</field>
+             <field name="type">form</field>
+             <field name="arch" type="xml">
+              <form string="Pending Documents Board">
+                	 <separator string="Board Administrative Documents Pending" colspan="1"/>
+              		 <newline/>
+                     <board style="1">
+                        <column >
+                        		<action string="Graphic of Pending Administrative Documents"
+                                name="%(action_view_administrative_document_graph)d"
+                                view_mode="graph"/>
+                        		<action string="Table of Pending Administrative Documents"
+                                name="%(action_view_administrative_document_tree)d"
+                                view_mode="tree"/>
+                        </column>
+                     </board>
+              </form>
+            </field>
+        </record>
+         
+        <!-- Actions Dashboard of Administratives Documents-->
+        <record model="ir.actions.act_window" id="open_board_pending_admin_documents">
+            <field name="name">Statistics of Pending Documents</field>
+            <field name="res_model">board.board</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="board_pending_admin_documents_form"/>
+        </record>
+        
+        <!-- Menu's Dashboard of Administratives Documents-->
+		 <menuitem
+            parent="df_document.df_document_management_report_menu"
+            action="open_board_pending_admin_documents"
+            name="Administrative Documents"
+            sequence="0"
+            id="menu_administrative_document"
+            icon="terp-graph"/>
+
+     </data>
+ </openerp>

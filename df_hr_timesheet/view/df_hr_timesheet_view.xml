@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+   <data>
+        
+        <!-- Deleting dashboards -->
+        <delete model="ir.ui.view" search="[('name','=','board.hr.timesheet.sheet.form')]"/>        
+        <delete model="ir.ui.view" search="[('name','=','hr.timesheet.employee.extd_form')]"/> 
+        <delete model="ir.ui.view" search="[('name','=','hr.employee.form1')]"/> 
+        
+        <!-- 
+   		=====================
+   		Attendance Cause
+   		=====================
+   		-->
+   		<record id="df_hr_classifier_attendance_reason_view_tree" model="ir.ui.view">
+            <field name="name">df.hr.action.reason.tree</field>
+            <field name="model">hr.action.reason</field>
+            <field name="inherit_id" ref = "hr_attendance.view_attendance_reason"/>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Attendance reasons" position="replace">
+                   <tree string="Attendance causes">
+                      <field name="code"/> 
+                      <field name="name"/>
+                      <field name="type"/>
+                      <field name="to_be_pay"/>
+                   </tree>
+                </tree>
+            </field>
+        </record>        
+       
+        <record id="df_hr_classifier_attendance_reason_view_form" model="ir.ui.view">
+            <field name="name">hr.action.reason.form</field>
+            <field name="model">hr.action.reason</field>
+            <field name="inherit_id" ref = "hr_attendance.edit_attendance_reason"/>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Define attendance reason" position = "replace">
+                     <form string="Attendance Cause">
+                       <field colspan="2" name="code"/>
+                       <field colspan="2" name="name"/>
+                       <newline/>
+                       <field colspan="2" name="type"/>
+                       <field colspan="2" name="to_be_pay"/>
+                     </form>
+                </form>
+            </field>
+        </record>
+        
+        <record id="df_hr_classifier_attendance_reason_view_search" model="ir.ui.view">
+            <field name="name" >df.hr.action.reason.search</field>
+            <field name="model">hr.action.reason</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Attendance Causes">  
+                    <filter string="Deduct" icon="gtk-yes" domain="[('type','=','deduct')]"/>
+                    <filter string="No Deduct" icon="gtk-no" domain="[('type','=','no_deduct')]"/>
+                    <separator orientation="vertical"/>
+                    <filter string="To be pay" icon="kanban-apply" domain="[('to_be_pay','=',True)]"/>
+                    <filter string="Not to be pay" icon="kanban-stop" domain="[('to_be_pay','=',False)]"/>
+                    <field name="name"/>   
+                    <newline/>
+                    <group expand="1" string="Group By...">
+	                    <filter string="Type" icon="terp-stock_symbol-selection" context="{'group_by':'type'}"/>
+	                   	<filter string="To be pay" icon="kanban-apply" context="{'group_by':'to_be_pay'}"/>
+	                </group>                                                                          
+                </search>
+            </field>
+     	</record>
+        
+        
+        <record id="df_hr_classifier_attendance_reason_action" model="ir.actions.act_window">
+            <field name="name">Attendance Causes</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">hr.action.reason</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="df_hr_classifier_attendance_reason_view_tree"/>
+        </record>
+   		
+        <!-- 
+        ======================
+        Incidence
+        ======================
+        -->
+         
+        <record id="df_hr_timesheet_incidence_view_tree" model="ir.ui.view">
+            <field name="name">df.hr.timesheet.incidence.tree</field>
+            <field name="model">df.hr.timesheet.incidence</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Incidence List" options='{"isClarkGable": false, "deletable": false, "addable": false}'>
+                    <field name="employee_id" selection="1" />  
+                    <field name="reason_id" selection="1"/>   
+                    <field name="date" selection="1"/>   
+                    <field name="quantity_hour" selection="1"/>                                                                              
+                </tree>
+            </field>
+     	</record>
+     	
+     	<record id="df_hr_timesheet_incidence_view_form" model="ir.ui.view">
+            <field name="name">df.hr.timesheet.incidence.form</field>
+            <field name="model">df.hr.timesheet.incidence</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Incidence" options='{"editable": false, "deletable": false, "addable": false}'>
+                    <field name="employee_id" on_change="onchange_values(employee_id,reason_id,date)" readonly="True" options='{"nocreate": true}'/> 
+                    <field name="reason_code" invisible="1" readonly="True"/>  
+                    <field name="reason_id" on_change="onchange_values(employee_id,reason_id,date)" domain="[('code','not in',('LM','RSM','CM','CAR'))]" readonly="True"/>   
+                    <field name="date" on_change="onchange_values(employee_id,reason_id,date)" readonly="True"/>   
+                    <field name="quantity_hour" widget="float_time" options='{"rosend":"1"}'  attrs="{'invisible':[('reason_code','in', ('VAC','LM','RSM','CM','CAR','MM1','MM2','IL','MA','IL60','LSS','S70'))]}" readonly="True"/> 
+	            </form>
+            </field>
+     	</record>
+     	
+     	
+     	<record id="df_hr_timesheet_incidence_view_search" model="ir.ui.view">
+            <field name="name" >df.hr.timesheet.incidence.search</field>
+            <field name="model">df.hr.timesheet.incidence</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Incidences"> 
+                    <filter string="Holidays" icon="terp-go-today" domain="[('reason_id.name','=','Vacaciones')]"/>
+		            <filter string="Maternity Licence" icon="STOCK_HOME" domain="[('reason_id.name','=','Licencia de Maternidad')]"/>
+		            <filter string="Medical Certificate" icon="STOCK_NO" domain="[('reason_id.name','=','Certificado Médico')]"/>
+		            <filter string="To be pay" icon="kanban-apply" domain="[('reason_id.to_be_pay','=',True)]"/>
+		            <newline/>
+                    <field name="employee_id"/>  
+                    <field name="reason_id" widget="selection" filter_domain="[('reason_id','=',self)]"/>
+                    <field name="date"/>   
+                    <field name="quantity_hour"/>
+                    <newline/>
+                    <group expand="1" string="Group By...">
+                   		<filter string="Employee" name = "employee" icon="terp-personal" context="{'group_by':'employee_id'}"/>
+	                    <filter string="Reason" icon="terp-stock_symbol-selection" context="{'group_by':'reason_id'}"/>
+	                    <filter string="Date" icon="stock_calendar" context="{'group_by':'date'}"/>
+	                </group>     
+                </search>
+            </field>
+     	</record>      	  	
+        
+     	<record id="df_hr_timesheet_incidence_action" model="ir.actions.act_window">
+            <field name="name">Incidences</field>
+            <field name="res_model">df.hr.timesheet.incidence</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'all':True,'search_default_employee':1}</field>
+            <field name="domain">[('date', '&lt;=', (datetime.date.today()).strftime('%Y-%m-%d')),'|',('employee_id.active', '=', False),('employee_id.active', '=', True)]</field>
+            <field name="view_id" ref="df_hr_timesheet_incidence_view_tree"/>
+            <field name="search_view_id" ref="df_hr_timesheet_incidence_view_search"/>
+            <field name="limit">10</field>
+        </record> 
+                
+        <!-- 
+        ======================
+        Extra Hours
+        ======================
+        -->
+        <record id="df_hr_timesheet_extra_hour_view_form" model="ir.ui.view">
+            <field name="name">df.hr.extra.hour.form</field>
+            <field name="model">df.hr.extra.hour</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Extra hour" options='{"editable": false, "deletable": false, "addable": false}'>
+                    <field name="employee_id" readonly="True" options='{"nocreate": true}'/> 
+                    <field name="date" readonly="True"/>   
+                    <field name="hours_to_be_pay" widget="float_time" readonly="True"/> 
+	                <field name="quantity_hour" widget="float_time" readonly="True"/> 
+	            </form>
+            </field>
+     	</record>
+     	
+     	<record id="df_hr_timesheet_extra_hour_view_tree" model="ir.ui.view">
+            <field name="name">df.hr.extra.hour.tree</field>
+            <field name="model">df.hr.extra.hour</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Extra hour" options='{"isClarkGable": false, "deletable": false, "addable": false}'>
+                    <field name="employee_id" readonly="True"/> 
+                    <field name="date" readonly="True"/>
+	                <field name="quantity_hour" widget="float_time" readonly="True"/>
+                    <field name="hours_to_be_pay" widget="float_time" readonly="True"/>
+	            </tree>
+            </field>
+     	</record>     	
+     	
+     	<record id="df_hr_timesheet_extra_hour_view_search" model="ir.ui.view">
+            <field name="name" >df.hr.extra.hour.search</field>
+            <field name="model">df.hr.extra.hour</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Extra hours"> 
+                    <field name="employee_id"/>  
+                    <field name="date"/>
+                    <newline/>
+                    <group expand="1" string="Group By...">
+                   		<filter string="Employee" name = "employee" icon="terp-personal" context="{'group_by':'employee_id'}"/>
+	                    <filter string="Date" icon="stock_calendar" context="{'group_by':'date'}"/>
+	                </group>
+                </search>
+            </field>
+     	</record>      	  	
+        
+     	<record id="df_hr_timesheet_extra_hour_action" model="ir.actions.act_window">
+            <field name="name">Extra hours</field>
+            <field name="res_model">df.hr.extra.hour</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'all':True,'search_default_employee':1}</field>
+            <field name="domain">[('date', '&lt;=', (datetime.date.today()).strftime('%Y-%m-%d')),'|',('employee_id.active', '=', False),('employee_id.active', '=', True)]</field>
+            <field name="view_id" ref="df_hr_timesheet_extra_hour_view_tree"/>
+            <field name="search_view_id" ref="df_hr_timesheet_extra_hour_view_search"/>
+            <field name="limit">10</field>
+        </record> 
+        
+        <!-- 
+        ======================
+        Nocturnal reports
+        ======================
+        -->
+        <record id="df_hr_timesheet_nocturnal_report_view_form" model="ir.ui.view">
+            <field name="name">df.hr.nocturnal.report.form</field>
+            <field name="model">df.hr.nocturnal.report</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Nocturnal report" options='{"editable": false, "deletable": false, "addable": false}'>
+                    <field name="employee_id" readonly="True" options='{"nocreate": true}'/> 
+                    <field name="date" readonly="True"/>   
+                    <field name="nocturnal_rank_id" readonly="True"/> 
+	                <field name="quantity_hour" widget="float_time" readonly="True"/>
+	                <field name="attendance_id" invisible="1"/>  
+	            </form>
+            </field>
+     	</record>
+     	
+     	<record id="df_hr_timesheet_nocturnal_report_view_tree" model="ir.ui.view">
+            <field name="name">df.hr.nocturnal.report.tree</field>
+            <field name="model">df.hr.nocturnal.report</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Nocturnal report" options='{"isClarkGable": false, "deletable": false, "addable": false}'>
+                    <field name="employee_id" readonly="True"/> 
+                    <field name="date" readonly="True"/>   
+                    <field name="nocturnal_rank_id" readonly="True"/> 
+	                <field name="quantity_hour" widget="float_time" readonly="True"/>
+	            </tree>
+            </field>
+     	</record>
+     	
+     	<record id="df_hr_timesheet_nocturnal_report_view_search" model="ir.ui.view">
+            <field name="name" >df.hr.nocturnal.report.search</field>
+            <field name="model">df.hr.nocturnal.report</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Nocturnal report"> 
+                    <field name="employee_id"/>  
+                    <field name="date"/>  
+                    <field name="nocturnal_rank_id" widget="selection"/>
+                    <newline/>
+		            <group expand="1" string="Group By...">
+                   		<filter string="Employee" name = "employee" icon="terp-personal" context="{'group_by':'employee_id'}"/>
+	                    <filter string="Date" icon="stock_calendar" context="{'group_by':'date'}"/>
+	                    <filter string="Nocturnality Rank" icon="terp-calendar" context="{'group_by':'nocturnal_rank_id'}"/>
+	                </group>
+                </search>
+            </field>
+     	</record>      	  	
+        
+     	<record id="df_hr_timesheet_nocturnal_report_action" model="ir.actions.act_window">
+            <field name="name">Nocturnal reports</field>
+            <field name="res_model">df.hr.nocturnal.report</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'all':True,'search_default_employee':1}</field>
+            <field name="domain">[('date', '&lt;=', (datetime.date.today()).strftime('%Y-%m-%d')),'|',('employee_id.active', '=', False),('employee_id.active', '=', True)]</field>
+            <field name="view_id" ref="df_hr_timesheet_nocturnal_report_view_tree"/>
+            <field name="search_view_id" ref="df_hr_timesheet_nocturnal_report_view_search"/>
+            <field name="limit">10</field>
+         </record> 
+        
+		<!-- 
+		====================
+		Attendances
+		====================   
+		-->
+		<record id="df_hr_timesheet_attendance_view_search" model="ir.ui.view">
+		    <field name="name" >df.hr.timesheet.attendance.search</field>
+		    <field name="model">df.hr.timesheet.attendance</field>
+		    <field name="type">search</field>
+		    <field name="arch" type="xml">
+		        <search string="Attendance report">                    
+                    <filter string="Absence" icon="terp-emblem-important" domain="[('incidence_ids.reason_id.code','in',['AI','AA'])]" help="Show attendances with absence inicidence"/>
+                    <filter string="Leaving before time" icon="terp-emblem-important" domain="[('incidence_ids.reason_id.code','in',['SAI','SAJ'])]" help="Show attendances with leaving before time inicidence"/>
+                    <filter string="Late arrival" icon="terp-emblem-important" domain="[('incidence_ids.reason_id.code','in',['LLTJ','LLTI'])]" help="Show attendances with late arrival inicidence"/>                      
+                    <!--cut from here-->
+                    <filter string="Leaving without mark" icon="terp-emblem-important" domain="[('out_mark_id','=',False)]" help="Show attendances without out mark"/>
+                    <!--to here-->
+                    <newline/>
+		            <field name="employee_id"/>  
+		            <field name="date"/>
+		            <field name="account_id"/>
+		            <newline/>
+		            <group expand="1" string="Group By...">
+                   		<filter string="Employee" name = "employee" icon="terp-personal" context="{'group_by':'employee_id'}"/>
+	                    <filter string="Date" icon="stock_calendar" context="{'group_by':'date'}"/>
+	                </group>
+		        </search>
+		    </field>
+		</record>      	
+        
+        <record id="df_hr_timesheet_attendance_view_form" model="ir.ui.view">
+			<field name="name">df.hr.timesheet.attendance.form</field>
+			<field name="model">df.hr.timesheet.attendance</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Attendance" options='{"editable": false, "deletable": false, "addable": false}'>
+					<field name="employee_id" readonly="True" options='{"nocreate": true}'/>
+					<field name="date" readonly="True"/>
+					<field name="shift_id" readonly="True"/>
+	               	<field name="account_id" readonly="True"/>	 
+					<field name="contract_id" invisible="1"/>
+					<field name="worked_time" widget="float_time" readonly="True"/>
+				</form>
+			</field>
+		</record>
+		
+		<record id="df_hr_timesheet_attendance_view_tree" model="ir.ui.view">
+			<field name="name">df.hr.timesheet.attendance.tree</field>
+			<field name="model">df.hr.timesheet.attendance</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Attendance" options='{"isClarkGable": false, "deletable": false, "addable": false}'>
+					<field name="employee_id"/>
+					<field name="date_info" invisible="1"/>
+					<field name="date"/>
+					<field name="shift_id"/>
+					<field name="account_id"/>
+					<field name="shift_work_time" widget="float_time" invisible="1"/>					
+	               	<field name="incidences"/>
+	               	<field name="worked_time" widget="float_time"/>
+				</tree>
+			</field>
+		</record>
+        
+        <record id="df_hr_timesheet_attendance_report_action" model="ir.actions.act_window">
+            <field name="res_model">df.hr.timesheet.attendance</field>
+            <field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+            <field name="view_id" ref="df_hr_timesheet_attendance_view_tree"/>
+            <field name="search_view_id" ref="df_hr_timesheet_attendance_view_search"/>
+            <field name="context">{'all':True,'search_default_employee':1}</field>
+            <field name="domain">[('date', '&lt;=', (datetime.date.today()).strftime('%Y-%m-%d')),'|',('employee_id.active', '=', False),('employee_id.active', '=', True)]</field>
+            <field name="limit">10</field>
+        </record> 
+  
+		<!-- 
+		====================
+		Resource Calendar
+		====================   
+		-->  
+		<record id="df_hr_resource_calendar_timesheet_view_form" model="ir.ui.view">
+		      <field name="name">df.hr.resource.calendar.timesheet.form</field>
+		      <field name="model">resource.calendar</field>
+		      <field name="type">form</field>
+		      <field name="inherit_id" ref="df_hr.df_hr_resource_calendar_view_form"/>
+		      <field name="arch" type="xml">               
+       		   <field name="type" position="replace">
+       		   		<newline/>
+					<field colspan="2" name="type" on_change="on_change_type(type,context)" invisible="not context.get('use_watch',False)"/>
+       		   		<field colspan="2" name="watch_id" attrs="{'invisible':[('type','!=','m')],'required':[('type','=','m')]}" options='{"nocreate":true,"noopen":true}'/>
+       		   </field>
+       		  </field>
+		</record>
+		
+		<record id="df_hr_resource_calendar_timesheet_view_tree" model="ir.ui.view">
+		      <field name="name">df.hr.resource.calendar.timesheet.tree</field>
+		      <field name="model">resource.calendar</field>
+		      <field name="inherit_id" ref="df_hr.df_hr_resource_calendar_view_tree"/>
+		      <field name="type">tree</field>
+		      <field name="arch" type="xml">
+		      		<field name="date_start" position="after">
+		      		   <field name="type" invisible="not context.get('use_watch',False)"/>
+		               <field name="watch_id" invisible="1"/>
+					</field>
+		      </field>
+		</record>
+		  
+		<record id="df_hr_resource_calendar_timesheet_view_search" model="ir.ui.view">
+		      <field name="name">df.hr.resource.calendar.timesheet.search</field>
+		      <field name="model">resource.calendar</field>
+		      <field name="type">search</field>
+		      <field name="inherit_id" ref="df_hr.df_hr_resource_calendar_view_search"/>
+		      <field name="arch" type="xml">
+	      		<search string="Working Schedules" position="replace">                     
+	                <search string="Working Schedules">
+	                	 <field name="name"/>
+		                 <field name="date_start"/>
+		                 <newline/>
+		                 <!--cut from here-->
+		                 <group string="Filter By Type" expand="1">
+			                 <filter name="type" domain="[('type','=','f')]" icon="STOCK_JUSTIFY_CENTER" string="Free" help="Free working schedule"/>
+			                 <filter name="type" domain="[('type','=','m')]" icon="STOCK_INDEX" string="Marking" help="Marking working schedule(In case the company has electronic watches to control attendances)."/>
+		                 </group>
+		                 <newline/>
+		                 <group string="Group By" expand="1">		                     
+		                     <filter context="{'group_by':'watch_id'}" string="Watch" icon="terp-gnome-cpu-frequency-applet+" help="Watches for attendance control"/>
+		                     <filter string="Type" icon="terp-camera_test" context="{'group_by':'type'}" help="Types of working schedules"/>
+		                 </group>         
+		                 <!--to here-->                                           
+	               	</search>                                                     
+	            </search>
+		      </field>
+		</record>
+			
+   </data>
+</openerp> 

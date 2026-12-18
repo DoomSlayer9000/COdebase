@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    	<!-- Bank Cash Fund search-->
+		  <record id="df_cash_fund_search_view" model="ir.ui.view">
+	      <field name="name">cash.fund.search</field>
+	      <field name="model">df.cash.fund</field>
+	      <field name="type">search</field>
+	      <field name="arch" type="xml">
+				<search string="Search: Cash Funds">
+		          <group col='6' colspan='4'>
+		            <filter name="reimbursement" string="Reimbursement" help="Filter type reimbursement funds" domain="[('fund_type','=','reimbursement')]" icon="gtk-remove" />
+		            <filter name="deposit" string="Deposit" help="Filter type deposit funds" domain="[('fund_type','=','deposit')]" icon="gtk-add" />
+		            <filter name="mixed" string="Mixed" help="Filter type mixed funds" domain="[('fund_type','=','mixed')]" icon="gtk-execute" />
+		            <filter name="payroll" string="Payroll" help="Filter type payroll funds" domain="[('fund_type','=','payroll')]" icon="gtk-execute" />
+		            <field name="code" />
+		          </group>
+		          <newline/>
+		          <group expand="0" string="Group By...">
+                    <filter string="Currency" icon="terp-dolar" domain="[]" context="{'group_by':'currency_id'}"/>
+                  </group>
+		        </search>
+	      </field>
+	    </record>
+   		<!--End Cash Fund search-->
+    	
+    	<!-- Cash Fund Form -->
+        <record id="df_cash_fund_form_view" model="ir.ui.view">
+            <field name="name">cash.fund.form</field>
+            <field name="model">df.cash.fund</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+				<form string="Cash Fund">
+				       <field name="code" 
+				            attrs="{'readonly':[('fund_state','!=','draft')]}"/>
+					   <field name="description"
+					        attrs="{'readonly':[('fund_state','!=','draft'),('edit','=',False)]}"/>
+                       <field name="currency_id" 
+                            attrs="{'readonly':[('fund_state','!=','draft'),('edit','=',False)]}"/>
+                       <field name="document_ids" invisible="1"/>
+                       <field name="fund_type" 
+                       		on_change="onchange_approved_amount(approved_amount,fund_type)"
+                       		attrs="{'readonly':['|',('document_ids','!=',False),('fund_state','!=','draft')]}"/>
+                       <field name="type_" 
+                       		attrs="{'invisible':[('fund_type','not in',['deposit','mixed'])], 'readonly':[('fund_state','!=','draft'),('edit','=',False)], 'required':[('fund_type','in',['deposit','mixed'])],}"/>
+                       <field name="approved_amount"
+                            attrs="{'readonly':['|',('fund_type','not in',['reimbursement','mixed']),('fund_state','!=','draft')], 'required':[('fund_type','=','reimbursement')]}"
+                            on_change="onchange_approved_amount(approved_amount,fund_type)"/>
+                       <field name="maximum_amount" 
+                            attrs="{'readonly':['|',('fund_type','not in',['reimbursement','mixed']),('fund_state','!=','draft')]}" />
+                       <field name="percent_minimum" 
+                           attrs="{'readonly':['|',('fund_type','not in',['reimbursement','mixed']),('fund_state','!=','draft')]}" />
+					   <field name="date_approval" 
+					       attrs="{'readonly':[('fund_state','!=','draft'),('edit','=',False)]}"/>
+					   <field name="current_balance" />
+					   <field name="journal_id" 
+					          domain="[('cash_fund_ids','=',False),('type','=','cash'),'|',('currency','=',currency_id),('currency','=',False)]"
+					          attrs="{'readonly':['|',('currency_id','=',False),('fund_state','!=','draft'),('edit','=',False)]}"
+					          on_change="onchange_journal(journal_id,currency_id)"/>
+					   <field name="resolutions" colspan="4"
+					       attrs="{'readonly':[('fund_state','!=','draft'),('edit','=',False)]}"/>
+					   <separator string="Comments" colspan="4"/>
+					   <field name="comments" nolabel="1" colspan="4"
+					       attrs="{'readonly':[('fund_state','!=','draft'),('edit','=',False)]}"/>
+					   <group col="6" colspan="4">  
+		                    <field name="fund_state" widget="statusbar"/>
+		                    <button string="Constitute" name="Change_To_Constituted" attrs="{'invisible':[('fund_state','not in',['draft'])]}" type="object" icon="gtk-apply"/>
+		                    <button name="Reduce_Fund" string="Reduce Fund" attrs="{'invisible':[('fund_state','not in',['constituted'])]}" type="object" icon="gtk-remove"/>
+		                    <button name="Change_To_Cancel" string="Cancel" attrs="{'invisible':[('fund_state','not in',['constituted'])]}" type="object" icon="gtk-cancel"/>
+		               </group>
+		               <field name="edit" invisible="True"/>
+				</form>
+			</field>
+        </record>
+        <!-- End Cash Fund Form -->
+        
+        <!-- Cash Fund Tree -->
+		<record id="df_cash_fund_tree_view" model="ir.ui.view">
+            <field name="name">cash.fund.tree</field>
+            <field name="model">df.cash.fund</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+				<tree string="Cash Funds">
+					<field name="code" select='1'/>
+                    <field name="description" />
+                    <field name="date_approval" />
+                    <field name="fund_type" />
+                    <field name="type_" invisible="1"/>
+                    <field name="currency_id" />
+                    <field name="fund_state" />
+                    <field name="approved_amount" sum="Total"/>
+                    <field name="current_balance" sum="Total"/>
+				</tree>
+			</field>
+        </record>
+        <!-- End Cash Fund Tree -->
+
+		<!-- Cash Fund Action -->
+		<record id="df_action_cash_fund_form" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.cash.fund</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+		</record>
+		<!-- End Cash Fund Action -->
+		
+		<!-- Cash Fund Menu-->
+		<menuitem id="df_cash_fund_item_menu" 
+			name="Cash Funds"
+			parent="df_cash_configuration_group_menu" 
+			action="df_action_cash_fund_form" 
+			sequence="0" />
+		<!-- End Cash Fund Menu -->
+    </data>
+</openerp>

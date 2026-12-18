@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+
+        <record model="ir.ui.view" id="view_asset_asset_report_tree2">
+            <field name="name">df.sub.ledger.equipment.report.tree</field>
+            <field name="model">df.sub.ledger.equipment.report</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Sub-ledger Equip Analysis"
+                      options='{"deletable": false, "addable": null,"selectable":false,"isClarkGable":false}'>
+                    <field name="sequence" invisible="1"/>
+                    <field name="name" invisible="1"/>
+                    <field name="operation_name"/>
+                    <field name="asset_id"/>
+                    <field name="nbr" /><!--sum="# of Sub_ledger Lines"-->
+                    <field name="initial_value"/>
+                    <field name="now_value"/>
+                    <!--<field name="year_depreciation_tax"/>
+                    <field name="amount_depreciation_month"/>
+                    <field name="amount_depreciation_accum" sum="amount_depreciation_accum"/>-->
+                    <field name="inventory_number"/>
+                    <field name="category_id" invisible="1"/>
+                    <field name="country"/>
+                    <field name="model"/>
+                    <field name="type"/>
+                    <field name="mark"/>
+                    <field name="chapa"/>
+                    <field name="serial_number"/>
+                    <field name="tonnage"/>
+                    <field name="chassis_number"/>
+                    <field name="manufacture_date"/>
+                    <field name="number_motor"/>
+                    <field name="power"/>
+                    <field name="fuel_type"/>
+                    <field name="date"/>
+                    <field name="code"/>
+                    <field name="company"/>
+                    <field name="space_add"/>
+                    <field name="account_analytic_id" invisible="1"/>
+                    <field name="area_id" invisible="1"/>
+                    <field name="receiver_name" invisible="1"/>
+                </tree>
+            </field>
+        </record>
+        <record id="view_equip_report_search" model="ir.ui.view">
+            <field name="name">df.sub.ledger.equipment.report.search</field>
+            <field name="model">df.sub.ledger.equipment.report</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Sub-ledger Equip Analysis" options='{"searchable": false, "clearable": false}'>
+                    <group expand="1" string="Group By...">
+                        <filter string="Asset" name="asset_id" context="{'group_by':'asset_id'}"/>
+                        <separator orientation="vertical"/>
+                        <filter string="Move category" name="operation_name" icon="terp-stock_symbol-selection"
+                                context="{'group_by':'operation_name'}"/>
+                        <separator orientation="vertical"/>
+                        <filter string="Country" name="country" icon="terp-stock_symbol-selection"
+                                context="{'group_by':'country'}"/>
+                        <separator orientation="vertical"/>
+                        <filter string="Asset area" name="area_id" context="{'group_by':'area_id'}"/>
+                        <separator orientation="vertical"/>
+                        <filter string="Responsible" name="receiver_name" context="{'group_by':'receiver_name'}"/>
+                        <separator orientation="vertical"/>
+                        <filter string="Analytic account" name="account_analytic_id" context="{'group_by':'account_analytic_id'}"/>
+                    </group>
+                    <newline/>
+                </search>
+            </field>
+        </record>
+        <record model="ir.actions.act_window" id="df_action_asset_equip_report">
+            <field name="name">Sub-ledger Equip Analysis</field>
+            <field name="res_model">df.sub.ledger.equipment.report</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_equip_report_search"/>
+            <field name="context">{'search_default_asset_id':1, 'group_by':[], 'group_by_no_leaf':0}</field>
+        </record>
+
+
+    </data>
+</openerp>

@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<openerp>
+    <data>
+        <!-- Invoice Payment Reconcile Form -->
+        <record id="df_document_pay_reconcile_view" model="ir.ui.view">
+            <field name="name">df.finance.document.pay.reconcile.form</field>
+            <field name="inherit_id" ref="df_finance.df_finance_document_form_view" />
+            <field name="model">df.finance.document</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <field name="advanced" position="after">
+                    <field name='residual' invisible="1" />
+                    <button name="reconcile_payment" 
+                        string='Invoice to pay'
+                        type="object" 
+                        icon="terp-dolar_ok!"
+                        />
+<!--
+                    <button name="reconcile_payment" 
+                        string='Invoice to pay'
+                        type="object" 
+                        icon="terp-dolar_ok!"
+                        attrs="{'invisible':['!',('residual','&gt;', 0)]}"
+                        />
+-->                        
+                </field>
+            </field>
+        </record>
+        <!-- End Invoice Payment Reconcile Form -->
+    </data>
+</openerp>

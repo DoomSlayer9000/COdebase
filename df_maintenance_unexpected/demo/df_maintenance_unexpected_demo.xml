@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>    
+    <data noupdate="0">   
+        
+        <!-- df.maintenance.request -->
+        <record id="df_maintenance_request_340000001" model="df.maintenance.request">
+			<field name="description_request">Dejo de funcionar la PC luego de un apagon</field>
+			<field name="work_type">corrective</field>
+			<field name="state">assigned</field>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000001"/>
+			<field name="priority">normal</field>
+			<field name="request_number">2013/00001</field>
+			<field name="solicited_by" ref="df_hr_base.employee_rrcruz"/>
+		</record>
+        
+        <record id="df_maintenance_request_340000002" model="df.maintenance.request">
+			<field name="description_request">Tiene ruidos en el motor de arranque</field>
+			<field name="work_type">corrective</field>
+			<field name="state">assigned</field>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000002"/>
+			<field name="priority">normal</field>
+			<field name="request_number">2013/00002</field>
+			<field name="solicited_by" ref="df_hr_base.employee_mmbl"/>
+		</record>
+		
+		<record id="df_maintenance_request_340000003" model="df.maintenance.request">
+			<field name="description_request">Esta presentando problemas en el disco duro</field>
+			<field name="work_type">corrective</field>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000001"/>
+			<field name="priority">normal</field>
+			<field name="request_number">2013/00003</field>
+			<field name="solicited_by" ref="df_hr_base.employee_mmbl"/>
+		</record>
+		
+		<record id="df_maintenance_request_340000004" model="df.maintenance.request">
+			<field name="description_request">Tiene problemas con el carburador</field>
+			<field name="work_type">corrective</field>
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000003"/>
+			<field name="priority">normal</field>
+			<field name="request_number">2013/00004</field>
+			<field name="state">attended</field>
+			<field name="solicited_by" ref="df_hr_base.employee_rrcruz"/>
+		</record>
+		
+		<!-- df.work_order -->
+		<record id="df_work_order_340000006" model="df.work.order"/>					
+				
+		<record id="df_work_order_340000007" model="df.work.order"/>					
+		
+		
+		<!-- df.maintenance.order -->
+		<record id="df_maintenance_work_order_340000006" model="df.maintenance.work.order">
+			<field name="failure_type_id" ref="df_maintenance.df_maintenance_failure_type_340000003"/>
+			<field name="completion">finished</field>
+			<field name="work_type">corrective</field>	
+			<field name="work_order_id" ref="df_work_order_340000006"/>			
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000001"/>
+			<field name="failure_cause_id" ref="df_maintenance.df_maintenance_failure_cause_340000002"/>
+			<field name="priority">normal</field>
+			<field name="request_id" ref="df_maintenance_request_340000001"/>
+		</record>
+		
+		<record id="df_maintenance_work_order_340000008" model="df.maintenance.work.order">
+			<field name="work_type">corrective</field>			
+			<field name="object_id" ref="df_maintenance.df_maintenance_object_340000002"/>
+			<field name="priority">normal</field>
+			<field name="work_order_id" ref="df_work_order_340000007"/>	
+			<field name="request_id" ref="df_maintenance_request_340000002"/>
+		</record>
+		
+		<workflow action="button_open" model="df.maintenance.work.order" ref="df_maintenance_work_order_340000006"/>
+		<workflow action="button_open" model="df.maintenance.work.order" ref="df_maintenance_work_order_340000008"/>
+		
+	</data>
+</openerp>

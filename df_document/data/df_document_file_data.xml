@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+		
+		<record model="document.storage" id="df_document_storage_default">
+			<field name="name">File</field>
+			<field name="type">filestore</field>
+			<field name="user_id" ref="base.user_root"/>
+		</record>
+		<function model="ir.attachment" name="_df_attach_parent_id"/>
+		
+		<delete model="ir.actions.todo" search="[('action_id','=', ref('document_ftp.action_config_auto_directory'))]" />
+		
+		<delete model="document.directory"
+			search="[('name','=','Projects')]" />
+		<delete model="document.directory"
+			search="[('name','=','Quotations')]" />
+		<delete model="document.directory"
+			search="[('name','=','All Sales Order')]" />
+		<delete model="document.directory"
+			search="[('name','=','Sales Order')]" />
+		<delete model="document.directory"
+			search="[('name','=','Products')]" />
+		<delete model="document.directory"
+			search="[('name','=','Personal Folders')]" />
+		<delete model="document.directory"
+			search="[('name','=','Partners')]" />
+		<delete model="document.directory"
+			search="[('name','=','Partners by Category')]" />
+		<delete model="document.directory"
+			search="[('name','=','Admin Folder')]" />
+		<delete model="document.directory"
+			search="[('name','=','Documents')]" />		
+		
+		<delete model="document.storage" search="[('name','=', 'Database storage')]" />
+		
+
+	</data>
+</openerp>

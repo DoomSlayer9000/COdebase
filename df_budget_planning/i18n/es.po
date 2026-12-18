@@ -1,0 +1,1813 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_budget_planning
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2013-02-05 07:31+0000\n"
+"PO-Revision-Date: 2013-02-05 07:31+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+
+#. module: base
+#: model:ir.module.module,shortdesc:base.module_df_budget_planning
+msgid "BUDGET PLANNING"
+msgstr "PLANIFICACIÓN DE PRESUPUESTOS"
+
+#. module: base
+#: model:ir.module.module,category:base.module_df_budget_planning
+msgid "BUDGET PLANNING"
+msgstr "PLANIFICACIÓN DE PRESUPUESTOS"
+
+#. module: base
+#: model:ir.module.module,description:base.module_df_budget_planning
+msgid ""
+"BUDGET PLANNING\n"
+"=================\n"
+"The module allows to manage the Budget Planning of the company.\n"
+"Can create Budget Plans of cost centers, customers and suppliers and company generally.\n"
+"The General Budget Plan of the company can be formed from the grouping of budgets of cost centers.\n"
+"\n"
+"Covers the following features:\n"
+"------------------------------------------------------------\n"
+"* Manage Budget Plan:\n"
+"  - Creation of Budget Plan by groups of Indicators(sales, purchases, etc.) for cost centers, customers and suppliers.\n"
+"  - The Budget Plan can be annual or monthly.\n"
+"  - State of Budget Plan: Model, Draft, Displayed, Approved, Rejected.\n"
+"  - Breakdown of Budget Plan.\n"
+"  - Form a plan from the grouping of other plans.\n"
+"  - Readjustment Plan.\n"
+"* Manage General Budget Plan:\n"
+"  - Creation of General Budget Plan of the company from the grouping of approved plans.\n"
+"  - No Consolidated: Group the plans(by group of Indicators) of self company.\n"
+"  - State of General Budget Plan: Model, Draft, Displayed, Approved, Rejected.\n"
+"  - Readjustment Plan.\n"
+"* Historic of states changes:\n"
+"  - Enables tracking of state changes for Plans.\n"
+"  - Who makes the change and at what time.\n"
+"* Historic of rejected plans:\n"
+"  - In rejecting or readjust a plan a copy is saved in the history.\n"
+"  - Allows restore a plan from the copy that was saved to reset or reject.\n"
+"* Export Budget Plan\n"
+"* Import Budget Plan\n"
+"* Reports:\n"
+"  - Budget\n"
+"  - Tight budget\n"
+"  - Disaggregated budget by quarter\n"
+"* Dashboard that show approved budget for the company.\n"
+msgstr ""
+"PLANIFICACIÓN DE PRESUPUESTOS\n"
+"=================================\n"
+"El módulo permite gestionar la Planificación del Presupuesto de la empresa.\n"
+"Puede crear Planes de Presupuesto de los centros de costos, clientes y proveedores y de la empresa de forma general.\n"
+"El Plan de Presupuesto General de la empresa puede ser formado a partir de la agrupación de los presupuestos de los centros de costo.\n"
+"\n"
+"Cubre las siguientes funcionalidades:\n"
+"-----------------------------------------------------------------\n"
+"* Gestionar Plan de Presupuesto:\n"
+"  - Elaboración del Plan de Presupuesto por grupos de Indicadores(ventas, compras, etc.) de los centros de costos, clientes y proveedores.\n"
+"  - El Plan de Presupuesto puede ser anual o mensual.\n"
+"  - Estados del Plan de Presupuesto: Modelo, Borrador, Presentado, Aprobado, Rechazado.\n"
+"  - Desagregación del Plan de Presupuesto.\n"
+"  - Formar un plan a partir de la agrupación de otros planes.\n"
+"  - Reajuste de Plan.\n"
+"* Gestionar Plan de Presupuesto General:\n"
+"  - Elaboración del Presupuesto General de la empresa a partir de la agrupación de los planes aprobados.\n"
+"  - No Consolidado: Agrupa los planes(por grupos de indicadores) de la propia empresa.\n"
+"  - Estados del Plan de Presupuesto General: Modelo, Borrador, Presentado, Aprobado, Rechazado.\n"
+"  - Reajuste de Plan.\n"
+"* Histórico de cambios de estado:\n"
+"  - Permite llevar un registro de los cambios de estado por los que va pasando un Plan.\n"
+"  - Dice quien realiza el cambio y en que momento.\n"
+"* Histórico de planes rechazados:\n"
+"  - Al rechazar o reajustar un plan se guarda una copia del mismo en el histórico.\n"
+"  - Posibilita restaurar un plan a partir de la copia que se guardó al reajustar o rechazar.\n"
+"* Exportar Plan de Presupuesto\n"
+"* Importar Plan de Presupuesto\n"
+"* Reportes:\n"
+"  - Presupuesto\n"
+"  - Presupuesto ajustado\n"
+"  - Presupuesto desagregado por trimestre\n"
+"* Tablero que muestra el presupuesto aprobado para la compañía.\n"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: report:df.budget.plan.disaggregated.by.quarter.report:0
+#: view:df.budget.plan.historic.rejected:0
+#: field:df.budget.plan.historic.rejected.indicator,indicator_id:0
+#: report:df.budget.plan.income.expense.report:0
+#: report:df.budget.plan.income.expense.tight.report:0
+#: view:df.budget.plan.indicator:0
+#: field:df.budget.plan.indicator,indicator_id:0
+#: field:df.budget.plan.indicator,indicator_name:0
+#: field:df.budget.plan,indicator_id:0
+msgid "Indicator"
+msgstr "Indicador"
+
+#. module: df_budget_planning
+#: field:df.budget.plan.import,errors:0
+msgid "Errors"
+msgstr "Errores"
+
+#. module: df_budget_planning
+#: model:ir.actions.report.xml,name:df_budget_planning.df_budget_plan_disaggregated_by_quarter_report
+msgid "Disaggregated budget by quarter"
+msgstr "Presupuesto desagregado por trimestre"
+
+#. module: df_budget_planning
+#: report:df.budget.plan.income.expense.tight.report:0
+msgid "Incomes"
+msgstr "Ingresos"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: selection:df.budget.plan,period:0
+#: view:df.budget.plan.historic.rejected:0
+#: selection:df.budget.plan.historic.rejected,period:0
+#: code:df_budget_planning.py:121
+msgid "Monthly"
+msgstr "Mensual"
+
+#. module: df_budget_planning
+#: view:df.budget.plan.historic.change.state:0
+#: help:df.budget.plan.historic.change.state,user_id:0
+msgid "User changes state plan"
+msgstr "Usuario que cambió el estado del plan"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+msgid "Budget Plans in state: Approved"
+msgstr "Planes de Presupuesto en estado: Aprobado"
+
+#. module: df_budget_planning
+#: help:df.budget.plan.historic.change.state,datetime:0
+msgid "Date and time of the state change"
+msgstr "Fecha y hora del cambio de estado"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: view:df.budget.plan.historic.change.state:0
+#: view:df.budget.plan.historic.rejected:0
+msgid "Group By..."
+msgstr "Agrupar Por..."
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: field:df.budget.plan,disaggregate:0
+#: report:df.budget.plan.disaggregated.by.quarter.report:0
+#: view:df.budget.plan.historic.rejected:0
+msgid "Disaggregated"
+msgstr "Desagregado"
+
+#. module: df_budget_planning
+#: field:df.budget.plan.indicator,income:0
+msgid "Income"
+msgstr "Ingreso"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: view:df.budget.plan.historic.rejected:0
+msgid "Extended Filter..."
+msgstr "Filtro Extendido..."
+
+#. module: df_budget_planning
+#: help:df.budget.plan.indicator,second_quarter:0
+msgid "Plan of 2nd Quarter"
+msgstr "Plan del 2do Trimestre"
+
+#. module: df_budget_planning
+#: help:df.budget.plan.historic.rejected.indicator,december:0
+#: help:df.budget.plan.indicator,december:0
+msgid "Budget of december month"
+msgstr "Presupuesto del mes de diciembre"
+
+#. module: df_budget_planning
+#: field:df.budget.plan.indicator,level_plan:0
+msgid "Type of plan"
+msgstr "Tipo de plan"
+
+#. module: df_budget_planning
+#: help:df.budget.plan.restore.historic.rejected,code:0
+msgid "New Code"
+msgstr "Nuevo Código"
+
+#. module: df_budget_planning
+#: field:df.budget.plan.indicator,outcome:0
+msgid "Outcome"
+msgstr "Egreso"
+
+#. module: df_budget_planning
+#: field:df.budget.plan.historic.rejected.indicator,march:0
+#: field:df.budget.plan.indicator,march:0
+msgid "March"
+msgstr "Marzo"
+
+#. module: df_budget_planning
+#: selection:df.budget.plan,measuring_unit:0
+#: selection:df.budget.plan.historic.rejected,measuring_unit:0
+msgid "$"
+msgstr "$"
+
+#. module: df_budget_planning
+#: selection:df.budget.plan,measuring_unit:0
+#: selection:df.budget.plan.historic.rejected,measuring_unit:0
+msgid "Thousands of $"
+msgstr "Miles de $"
+
+#. module: df_budget_planning
+#: selection:df.budget.plan,measuring_unit:0
+#: selection:df.budget.plan.historic.rejected,measuring_unit:0
+msgid "Millions of $"
+msgstr "Millones de $"
+
+#. module: df_budget_planning
+#: help:df.budget.plan,tight:0
+#: help:df.budget.plan.historic.rejected,tight:0
+msgid "A tight plan only has generic indicators and no tight can have all indicators"
+msgstr "Un plan ajustado solo puede tener indicadores de primer nivel y uno no ajustado puede tener todos los indicadores"
+
+#. module: df_budget_planning
+#: help:df.budget.plan.historic.rejected.indicator,march:0
+#: help:df.budget.plan.indicator,march:0
+msgid "Budget of march month"
+msgstr "Presupuesto del mes de marzo"
+
+#. module: df_budget_planning
+#: field:df.budget.plan,company_id:0
+#: field:df.budget.plan.historic.change.state,company_id:0
+#: field:df.budget.plan.historic.rejected,company_id:0
+#: field:df.budget.plan.indicator,company_id:0
+msgid "Company"
+msgstr "Compañía"
+
+#. module: df_budget_planning
+#: help:df.budget.plan,period:0
+#: help:df.budget.plan.historic.rejected,period:0
+msgid "Monthly: budget is planned by indicators in each of the months of the year. Annual: The budget is planned annually."
+msgstr "Mensual: Se planifica presupuesto por indicadores en cada uno de los meses del año. Anual: Se planifica presupuesto por indicadores anualmente."
+
+#. module: df_budget_planning
+#: field:df.budget.plan.import,state:0
+#: field:df.budget.plan.restore.historic.rejected,state:0
+msgid "state"
+msgstr "estado"
+
+#. module: df_budget_planning
+#: help:df.budget.plan.historic.rejected.indicator,august:0
+#: help:df.budget.plan.indicator,august:0
+msgid "Budget of august month"
+msgstr "Presupuesto del mes de agosto"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: view:df.budget.plan.historic.change.state:0
+msgid "State: Model"
+msgstr "Estado: Modelo"
+
+#. module: df_budget_planning
+#: selection:df.budget.plan.import,state:0
+msgid "init"
+msgstr "inicio"
+
+#. module: df_budget_planning
+#: view:df.budget.plan.historic.rejected:0
+msgid "My plans rejected"
+msgstr "Mis planes rechazados"
+
+#. module: df_budget_planning
+#: report:df.budget.plan.income.expense.report:0
+#: report:df.budget.plan.income.expense.tight.report:0
+msgid "Nov"
+msgstr "Nov"
+
+#. module: df_budget_planning
+#: help:df.budget.plan.historic.rejected,datetime:0
+msgid "Date and time that the plan is rejected"
+msgstr "Fecha y hora en la que el plan fue rechazado"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: selection:df.budget.plan,state:0
+#: view:df.budget.plan.historic.change.state:0
+#: selection:df.budget.plan.historic.change.state,state:0
+msgid "Approved"
+msgstr "Aprobado"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+msgid "Budget Plans in state: Draft"
+msgstr "Planes de Presupuesto en estado: Borrador"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: selection:df.budget.plan,level:0
+#: view:df.budget.plan.historic.change.state:0
+#: field:df.budget.plan.historic.change.state,plan_id:0
+#: help:df.budget.plan.historic.change.state,plan_id:0
+#: view:df.budget.plan.historic.rejected:0
+#: selection:df.budget.plan.historic.rejected,level:0
+#: field:df.budget.plan.historic.rejected,plan_id:0
+#: field:df.budget.plan.indicator,plan_id:0
+#: model:ir.model,name:df_budget_planning.model_df_budget_plan
+#: model:ir.ui.menu,name:df_budget_planning.df_budget_plan_item_menu
+msgid "Budget Plan"
+msgstr "Plan de Presupuesto"
+
+#. module: df_budget_planning
+#: view:df.budget.plan.historic.rejected:0
+msgid "Rejected General Budget Plans"
+msgstr "Planes de Presupuesto General Rechazados"
+
+#. module: df_budget_planning
+#: field:df.budget.plan.historic.rejected.indicator,type:0
+#: field:df.budget.plan.indicator,level:0
+#: field:df.budget.plan.indicator,type:0
+msgid "Type of indicator"
+msgstr "Tipo de indicador"
+
+#. module: df_budget_planning
+#: help:df.budget.plan.historic.rejected.indicator,october:0
+#: help:df.budget.plan.indicator,october:0
+msgid "Budget of october month"
+msgstr "Presupuesto del mes de octubre"
+
+#. module: df_budget_planning
+#: view:df.budget.plan.import:0
+msgid "Ok"
+msgstr "Ok"
+
+#. module: df_budget_planning
+#: help:df.budget.plan,description:0
+#: help:df.budget.plan.historic.rejected,description:0
+msgid "Description of budget plan."
+msgstr "Descripción del plan de presupuesto."
+
+#. module: df_budget_planning
+#: field:df.budget.plan.export,module_filename:0
+#: view:df.budget.plan.import:0
+msgid "File name"
+msgstr "Nombre del fichero"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: selection:df.budget.plan,period:0
+#: view:df.budget.plan.historic.rejected:0
+#: selection:df.budget.plan.historic.rejected,period:0
+#: code:df_budget_planning.py:121
+msgid "Annual"
+msgstr "Anual"
+
+#. module: df_budget_planning
+#: help:df.budget.plan.historic.rejected.indicator,total_annual:0
+#: help:df.budget.plan.indicator,total_annual:0
+msgid "Budget annual"
+msgstr "Presupuesto anual"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: selection:df.budget.plan,level:0
+#: view:df.budget.plan.historic.change.state:0
+#: view:df.budget.plan.historic.rejected:0
+#: selection:df.budget.plan.historic.rejected,level:0
+#: model:ir.ui.menu,name:df_budget_planning.df_general_budget_plan_item_menu
+msgid "General Budget Plan"
+msgstr "Plan de Presupuesto General"
+
+#. module: df_budget_planning
+#: field:df.budget.plan.indicator,first_quarter:0
+msgid "1st Quarter"
+msgstr "1er Trimestre"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+msgid "Readjust"
+msgstr "Reajustar"
+
+#. module: df_budget_planning
+#: report:df.budget.plan.disaggregated.by.quarter.report:0
+msgid "Quarter"
+msgstr "Trimestre"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+msgid "Display"
+msgstr "Presentar"
+
+#. module: df_budget_planning
+#: report:df.budget.plan.disaggregated.by.quarter.report:0
+#: report:df.budget.plan.income.expense.report:0
+#: report:df.budget.plan.income.expense.tight.report:0
+#: field:df.budget.plan.indicator,total_annual:0
+msgid "Total"
+msgstr "Total"
+
+#. module: df_budget_planning
+#: report:df.budget.plan.income.expense.report:0
+#: report:df.budget.plan.income.expense.tight.report:0
+msgid "Jan"
+msgstr "Ene"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: help:df.budget.plan,year:0
+#: view:df.budget.plan.historic.rejected:0
+#: help:df.budget.plan.historic.rejected,year:0
+msgid "Year of budget plan."
+msgstr "Año del plan de presupuesto."
+
+#. module: df_budget_planning
+#: view:df.budget.plan.import:0
+msgid "Select a plan file to import."
+msgstr "Seleccione el fichero del plan para importar."
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: view:df.budget.plan.historic.rejected:0
+msgid "Disaggregated Budget Plans"
+msgstr "Planes de Presupuesto Desagregados"
+
+#. module: df_budget_planning
+#: report:df.budget.plan.income.expense.report:0
+#: report:df.budget.plan.income.expense.tight.report:0
+msgid "Sep"
+msgstr "Sep"
+
+#. module: df_budget_planning
+#: view:df.budget.plan.restore.historic.rejected:0
+#: model:ir.actions.act_window,name:df_budget_planning.df_budget_plan_restore_historic_rejected_wizard
+msgid "Restore a plan from the historic of rejected plans"
+msgstr "Restaurar el plan desde el histórico de planes rechazados"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: view:df.budget.plan.historic.change.state:0
+msgid "General Budget Plans"
+msgstr "Planes Generales de Presupuesto"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: view:df.budget.plan.historic.rejected:0
+msgid "Bunched Budget Plans"
+msgstr "Planes de Presupuesto Agrupados"
+
+#. module: df_budget_planning
+#: help:df.budget.plan.historic.rejected.indicator,september:0
+#: help:df.budget.plan.indicator,september:0
+msgid "Budget of september month"
+msgstr "Presupuesto del mes de septiembre"
+
+#. module: df_budget_planning
+#: selection:df.budget.plan.import,state:0
+msgid "done"
+msgstr "hecho"
+
+#. module: df_budget_planning
+#: view:df.budget.plan.historic.rejected:0
+msgid "Code of budget plan."
+msgstr "Código del plan de presupuesto."
+
+#. module: df_budget_planning
+#: report:df.budget.plan.income.expense.tight.report:0
+msgid "Tight"
+msgstr "Ajustado"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+msgid "Budget Plans in state: Rejected"
+msgstr "Planes de Presupuesto en estado: Rechazado"
+
+#. module: df_budget_planning
+#: field:df.budget.plan,partner_id:0
+#: field:df.budget.plan.historic.rejected,partner_id:0
+msgid "Customer/Provider"
+msgstr "Cliente/Proveedor"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+msgid "Reject"
+msgstr "Rechazar"
+
+#. module: df_budget_planning
+#: model:ir.model,name:df_budget_planning.model_df_budget_plan_restore_historic_rejected
+msgid "Restore Budget Plan rejected"
+msgstr "Restaurar Plan de Presupuesto rechachazado"
+
+#. module: df_budget_planning
+#: model:ir.ui.menu,name:df_budget_planning.df_budget_planning_group_menu
+msgid "Budget Planning"
+msgstr "Planificación de Presupuesto"
+
+#. module: df_budget_planning
+#: model:ir.module.category,name:df_budget_planning.module_category_budget_planning
+msgid "Budget"
+msgstr "Presupuestos"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: field:df.budget.plan,state:0
+#: field:df.budget.plan.historic.change.state,state:0
+#: help:df.budget.plan.historic.change.state,state:0
+#: field:df.budget.plan.indicator,state:0
+msgid "State"
+msgstr "Estado"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: view:df.budget.plan.historic.change.state:0
+msgid "State: Draft"
+msgstr "Estado: Borrador"
+
+#. module: df_budget_planning
+#: help:df.budget.plan,partner_id:0
+#: help:df.budget.plan.historic.rejected,partner_id:0
+msgid "Select whether the plan is for a customer or a supplier."
+msgstr "Seleccionar si el plan es para un cliente o un proveedor."
+
+#. module: df_budget_planning
+#: view:df.budget.plan.import:0
+msgid "Import"
+msgstr "Importar"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: field:df.budget.plan,indicator_ids:0
+#: help:df.budget.plan,indicator_ids:0
+#: field:df.budget.plan,plan_indicator_ids:0
+#: help:df.budget.plan,plan_indicator_ids:0
+#: view:df.budget.plan.historic.rejected:0
+#: field:df.budget.plan.historic.rejected,historic_indicator_ids:0
+#: help:df.budget.plan.historic.rejected,historic_indicator_ids:0
+#: field:df.budget.plan.historic.rejected,historic_plan_indicator_ids:0
+#: view:df.budget.plan.indicator:0
+msgid "Indicators"
+msgstr "Indicadores"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: help:df.budget.plan,entity:0
+#: help:df.budget.plan.historic.change.state,entity:0
+#: view:df.budget.plan.historic.rejected:0
+#: help:df.budget.plan.historic.rejected,entity:0
+msgid "Budget concept: Company, cost center or client / supplier that owns the budget."
+msgstr "Concepto presupuestable: Compañía, centro de costo o cliente/proveedor al cual pertenece el presupuesto."
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: field:df.budget.plan,level:0
+#: field:df.budget.plan.historic.change.state,plan_level:0
+#: field:df.budget.plan.historic.change.state,plan_level_dec:0
+#: field:df.budget.plan.historic.rejected,level:0
+msgid "Type"
+msgstr "Tipo"
+
+#. module: df_budget_planning
+#: view:df.budget.plan.historic.change.state:0
+msgid "State Changes"
+msgstr "Cambios de Estado"
+
+#. module: df_budget_planning
+#: report:df.budget.plan.disaggregated.by.quarter.report:0
+msgid "3rd"
+msgstr "3er"
+
+#. module: df_budget_planning
+#: model:ir.ui.menu,name:df_budget_planning.df_budget_plan_historic_rejected_menu
+msgid "Historic of rejected plans"
+msgstr "Histórico de planes rechazados"
+
+#. module: df_budget_planning
+#: model:ir.ui.menu,name:df_budget_planning.df_budget_reporting_group_menu
+msgid "Budgets"
+msgstr "Presupuestos"
+
+#. module: df_budget_planning
+#: model:ir.module.category,description:df_budget_planning.module_category_budget_planning
+msgid "Helps you handle your budget."
+msgstr "Ayuda para manejar tu presupuesto."
+
+#. module: df_budget_planning
+#: field:df.budget.plan,analytic_account_id:0
+#: field:df.budget.plan.historic.rejected,analytic_account_id:0
+msgid "Cost center"
+msgstr "Centro de costo"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: selection:df.budget.plan,state:0
+#: view:df.budget.plan.historic.change.state:0
+#: selection:df.budget.plan.historic.change.state,state:0
+msgid "Rejected"
+msgstr "Rechazado"
+
+#. module: df_budget_planning
+#: report:df.budget.plan.income.expense.report:0
+#: report:df.budget.plan.income.expense.tight.report:0
+msgid "Oct"
+msgstr "Oct"
+
+#. module: df_budget_planning
+#: help:df.budget.plan.historic.rejected.indicator,february:0
+#: help:df.budget.plan.indicator,february:0
+msgid "Budget of february month"
+msgstr "Presupuesto del mes de febrero"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: help:df.budget.plan,state:0
+msgid "States of budget plan."
+msgstr "Estados del plan de presupuesto."
+
+#. module: df_budget_planning
+#: field:df.budget.plan.historic.rejected.indicator,july:0
+#: field:df.budget.plan.indicator,july:0
+msgid "July"
+msgstr "Julio"
+
+#. module: df_budget_planning
+#: report:df.budget.plan.disaggregated.by.quarter.report:0
+#: report:df.budget.plan.income.expense.report:0
+#: report:df.budget.plan.income.expense.tight.report:0
+msgid "Code:"
+msgstr "Código:"
+
+#. module: df_budget_planning
+#: view:board.board:0
+msgid "Budget Dashboard"
+msgstr "Tablero de Presupuesto"
+
+#. module: df_budget_planning
+#: view:df.budget.plan.historic.change.state:0
+#: help:df.budget.plan.historic.change.state,code:0
+msgid "Code of Plan"
+msgstr "Código del Plan"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+msgid "Budget Plans in state: Model"
+msgstr "Planes de Presupuesto en estado: Modelo"
+
+#. module: df_budget_planning
+#: view:df.budget.plan.historic.rejected:0
+#: help:df.budget.plan.historic.rejected,user_id:0
+msgid "User rejects the plan"
+msgstr "Usuario que rechazó el plan"
+
+#. module: df_budget_planning
+#: view:board.board:0
+msgid "Approved budget"
+msgstr "Presupuesto aprobado"
+
+#. module: df_budget_planning
+#: help:df.budget.plan,child_ids:0
+msgid "Child plans"
+msgstr "Planes hijos"
+
+#. module: df_budget_planning
+#: view:df.budget.plan.export:0
+msgid "The file plan is created."
+msgstr "El fichero del plan fue creado."
+
+#. module: df_budget_planning
+#: model:ir.model,name:df_budget_planning.model_df_budget_plan_historic_change_state
+msgid "Change State Historic"
+msgstr "Histórico de Cambios de Estado"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: field:df.budget.plan,entity:0
+#: field:df.budget.plan.historic.change.state,entity:0
+#: view:df.budget.plan.historic.rejected:0
+#: field:df.budget.plan.historic.rejected,entity:0
+msgid "Concept"
+msgstr "Concepto"
+
+#. module: df_budget_planning
+#: report:df.budget.plan.income.expense.report:0
+#: report:df.budget.plan.income.expense.tight.report:0
+msgid "Apr"
+msgstr "Abr"
+
+#. module: df_budget_planning
+#: field:df.budget.plan.historic.rejected.indicator,december:0
+#: field:df.budget.plan.historic.rejected.indicator,total_annual:0
+#: field:df.budget.plan.indicator,december:0
+msgid "December"
+msgstr "Diciembre"
+
+#. module: df_budget_planning
+#: help:df.budget.plan.indicator,fourth_quarter:0
+msgid "Plan of 4th Quarter"
+msgstr "Plan de 4to Trimestre"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: selection:df.budget.plan,state:0
+#: view:df.budget.plan.historic.change.state:0
+#: selection:df.budget.plan.historic.change.state,state:0
+msgid "Displayed"
+msgstr "Presentado"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: field:df.budget.plan,historic_change_state_ids:0
+msgid "Changes of state"
+msgstr "Cambios de estado"
+
+#. module: df_budget_planning
+#: report:df.budget.plan.income.expense.tight.report:0
+msgid "MU"
+msgstr "UM"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: field:df.budget.plan,currency:0
+#: view:df.budget.plan.historic.rejected:0
+#: field:df.budget.plan.historic.rejected,currency:0
+#: field:df.budget.plan.indicator,currency_id:0
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: df_budget_planning
+#: model:ir.model,name:df_budget_planning.model_df_budget_plan_import
+msgid "Import planification"
+msgstr "Importar planificación"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: view:df.budget.plan.historic.rejected:0
+msgid "Budget Plans with period: Annual"
+msgstr "Planes de Presupuesto con periodo: Anual"
+
+#. module: df_budget_planning
+#: report:df.budget.plan.disaggregated.by.quarter.report:0
+msgid "Accumulated"
+msgstr "Acumulado"
+
+#. module: df_budget_planning
+#: help:df.budget.plan,company_id:0
+#: help:df.budget.plan.historic.rejected,company_id:0
+msgid "Company for the plan, is always the company of user who is logged."
+msgstr "Empresa para la cual se crea el plan, siempre es la empresa del usuario que está logueado."
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: view:df.budget.plan.historic.change.state:0
+msgid "State: Displayed"
+msgstr "Estado: Presentado"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+msgid "Bunch"
+msgstr "Agrupar"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: view:df.budget.plan.historic.change.state:0
+msgid "State: Rejected"
+msgstr "Estado: Rechazado"
+
+#. module: df_budget_planning
+#: report:df.budget.plan.income.expense.report:0
+#: report:df.budget.plan.income.expense.tight.report:0
+msgid "Feb"
+msgstr "Feb"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+msgid "Calculate"
+msgstr "Calcular"
+
+#. module: df_budget_planning
+#: report:df.budget.plan.income.expense.report:0
+#: report:df.budget.plan.income.expense.tight.report:0
+msgid "Aug"
+msgstr "Ago"
+
+#. module: df_budget_planning
+#: view:df.budget.plan.historic.rejected:0
+msgid "Rejected Budget Plans"
+msgstr "Planes de Presupuesto Rechazados"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+msgid "Rejecteds"
+msgstr "Rechazados"
+
+#. module: df_budget_planning
+#: field:df.budget.plan.historic.rejected.indicator,june:0
+#: field:df.budget.plan.indicator,june:0
+msgid "June"
+msgstr "Junio"
+
+#. module: df_budget_planning
+#: view:df.budget.plan.import:0
+msgid "File plan file successfully imported!"
+msgstr "El fichero del plan fue importado satisfactoriamente!"
+
+#. module: df_budget_planning
+#: report:df.budget.plan.disaggregated.by.quarter.report:0
+msgid "2nd"
+msgstr "2do"
+
+#. module: df_budget_planning
+#: report:df.budget.plan.disaggregated.by.quarter.report:0
+#: report:df.budget.plan.income.expense.report:0
+#: report:df.budget.plan.income.expense.tight.report:0
+msgid "Budget Concept:"
+msgstr "Concepto Presupuestable:"
+
+#. module: df_budget_planning
+#: field:df.budget.plan.historic.rejected.indicator,plan_historic_rejected_id:0
+msgid "Rejected Plan"
+msgstr "Plan Rechazado"
+
+#. module: df_budget_planning
+#: help:df.budget.plan,code:0
+#: help:df.budget.plan.historic.rejected,code:0
+msgid "Code that identifies the plan, must be unique and supports a alphanumeric character string."
+msgstr "Código que identifica al plan, debe ser único y admite una cadena de caracteres alfanuméricos."
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: selection:df.budget.plan,state:0
+#: view:df.budget.plan.historic.change.state:0
+#: selection:df.budget.plan.historic.change.state,state:0
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: df_budget_planning
+#: report:df.budget.plan.disaggregated.by.quarter.report:0
+msgid "1st"
+msgstr "1er"
+
+#. module: df_budget_planning
+#: report:df.budget.plan.disaggregated.by.quarter.report:0
+#: report:df.budget.plan.income.expense.report:0
+#: report:df.budget.plan.income.expense.tight.report:0
+msgid "Currency:"
+msgstr "Moneda:"
+
+#. module: df_budget_planning
+#: field:df.budget.plan.historic.rejected,disaggregate:0
+msgid "Disaggregate"
+msgstr "Desagregado"
+
+#. module: df_budget_planning
+#: help:df.budget.plan,bunched:0
+#: help:df.budget.plan.historic.rejected,bunched:0
+msgid "Indicates whether the plan has grouped the sons plans. When sons plans are grouped the budget of plan is formed by the summation of the sons plans."
+msgstr "Indica si el plan tiene agrupados a los planes hijos, cuando se agrupan los planes hijos el presupuesto del plan se forma a partir de la sumatoria del de los planes hijos."
+
+#. module: df_budget_planning
+#: view:df.budget.plan.historic.change.state:0
+msgid "State Change"
+msgstr "Cambio de Estado"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: view:df.budget.plan.historic.rejected:0
+msgid "Base Currency"
+msgstr "Moneda Base"
+
+#. module: df_budget_planning
+#: field:df.budget.plan.historic.rejected.indicator,august:0
+#: field:df.budget.plan.indicator,august:0
+msgid "August"
+msgstr "Agosto"
+
+#. module: df_budget_planning
+#: model:ir.ui.menu,name:df_budget_planning.df_budget_plan_historic_change_state_menu
+msgid "Historic of state changes"
+msgstr "Histórico de cambios de estado"
+
+#. module: df_budget_planning
+#: field:df.budget.plan,domain_indicator_planificable:0
+#: field:df.budget.plan,domain_plans:0
+#: field:df.budget.plan.indicator,editable:0
+#: field:df.budget.plan.indicator,editable_total:0
+#: field:df.budget.plan.indicator,is_base_currency:0
+#: field:df.budget.plan.indicator,is_current_user_company:0
+msgid "unknown"
+msgstr "desconocido"
+
+#. module: df_budget_planning
+#: report:df.budget.plan.income.expense.report:0
+#: report:df.budget.plan.income.expense.tight.report:0
+msgid "Jun"
+msgstr "Jun"
+
+#. module: df_budget_planning
+#: report:df.budget.plan.income.expense.report:0
+#: report:df.budget.plan.income.expense.tight.report:0
+msgid "Jul"
+msgstr "Jul"
+
+#. module: df_budget_planning
+#: field:df.budget.plan.import,module_file:0
+msgid "Planification File"
+msgstr "Fichero de Planificación"
+
+#. module: df_budget_planning
+#: selection:df.budget.plan.import,state:0
+msgid "plan_exists"
+msgstr "plan_existe"
+
+#. module: df_budget_planning
+#: view:df.budget.plan.historic.change.state:0
+msgid "Plan"
+msgstr "Plan"
+
+#. module: df_budget_planning
+#: field:df.budget.plan,measuring_unit:0
+#: field:df.budget.plan.historic.rejected,measuring_unit:0
+#: field:df.budget.plan.indicator,measuring_unit:0
+msgid "Measuring unit"
+msgstr "Unidad de medida"
+
+#. module: df_budget_planning
+#: field:df.budget.plan.historic.change.state,datetime:0
+#: field:df.budget.plan.historic.rejected,datetime:0
+msgid "Date"
+msgstr "Fecha"
+
+#. module: df_budget_planning
+#: field:df.budget.plan.historic.rejected.indicator,november:0
+#: field:df.budget.plan.indicator,november:0
+msgid "November"
+msgstr "Noviembre"
+
+#. module: df_budget_planning
+#: help:df.budget.plan.indicator,first_quarter:0
+msgid "Plan of 1st Quarter"
+msgstr "Plan del 1er Trimestre"
+
+#. module: df_budget_planning
+#: report:df.budget.plan.disaggregated.by.quarter.report:0
+#: report:df.budget.plan.income.expense.report:0
+#: report:df.budget.plan.income.expense.tight.report:0
+msgid "Period:"
+msgstr "Período:"
+
+#. module: df_budget_planning
+#: view:df.budget.plan.historic.change.state:0
+#: field:df.budget.plan.historic.change.state,user_id:0
+#: view:df.budget.plan.historic.rejected:0
+#: field:df.budget.plan.historic.rejected,user_id:0
+msgid "User"
+msgstr "Usuario"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: view:df.budget.plan.historic.rejected:0
+msgid "Tight Budget Plans"
+msgstr "Planes de Presupuesto Ajustados"
+
+#. module: df_budget_planning
+#: field:df.budget.plan.historic.rejected.indicator,october:0
+#: field:df.budget.plan.indicator,october:0
+msgid "October"
+msgstr "Octubre"
+
+#. module: df_budget_planning
+#: field:df.budget.plan,historic_plan_ids:0
+#: help:df.budget.plan,historic_plan_ids:0
+msgid "Historics Plans"
+msgstr "Histórico de Planes"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: view:df.budget.plan.historic.rejected:0
+#: view:df.budget.plan.restore.historic.rejected:0
+#: selection:df.budget.plan.restore.historic.rejected,state:0
+msgid "Restore"
+msgstr "Restaurar"
+
+#. module: df_budget_planning
+#: field:df.budget.plan.historic.rejected.indicator,january:0
+#: field:df.budget.plan.indicator,january:0
+msgid "January"
+msgstr "Enero"
+
+#. module: df_budget_planning
+#: help:df.budget.plan,disaggregate:0
+#: help:df.budget.plan.historic.rejected,disaggregate:0
+msgid "In an disaggregated plan begins to be budgeted for the first level indicators, whose budget is disaggregated in the last level indicators. In an not disaggregated the budget of last level indicators consolidates or group at higher levels, is the reverse process."
+msgstr "En un plan desagregado se comienza a presupuestar por los indicadores de primer nivel, cuyo presupuesto se desagrega en los indicadores del último nivel. En uno no desagregado el presupuesto de los indicadores del último nivel se consolida o agrupa en los niveles superiores, es el proceso inverso."
+
+#. module: df_budget_planning
+#: help:df.budget.plan.historic.rejected.indicator,june:0
+#: help:df.budget.plan.indicator,june:0
+msgid "Budget of june month"
+msgstr "Presupuesto del mes de junio"
+
+#. module: df_budget_planning
+#: help:df.budget.plan,level:0
+#: help:df.budget.plan.historic.change.state,plan_level_dec:0
+#: help:df.budget.plan.historic.rejected,level:0
+msgid "Type: Budget Plan or General Budget Plan"
+msgstr "Tipo: Plan de Presupuesto o Plan de Presupuesto General"
+
+#. module: df_budget_planning
+#: selection:df.budget.plan.import,state:0
+msgid "plan_error"
+msgstr "plan_error"
+
+#. module: df_budget_planning
+#: help:df.budget.plan,measuring_unit:0
+#: help:df.budget.plan.historic.rejected,measuring_unit:0
+msgid "Measuring unit in which the budget says."
+msgstr "Unidad de medida en la cual se expresa el presupuesto."
+
+#. module: df_budget_planning
+#: model:ir.ui.menu,name:df_budget_planning.df_budget_dashboard_item_menu
+msgid "Dashboard"
+msgstr "Tablero"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: view:df.budget.plan.historic.change.state:0
+msgid "State: Approved"
+msgstr "Estado: Aprobado"
+
+#. module: df_budget_planning
+#: report:df.budget.plan.income.expense.report:0
+#: report:df.budget.plan.income.expense.tight.report:0
+msgid "Dec"
+msgstr "Dic"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: view:df.budget.plan.historic.rejected:0
+msgid "General Data"
+msgstr "Datos Generales"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: help:df.budget.plan,currency:0
+#: view:df.budget.plan.historic.rejected:0
+#: help:df.budget.plan.historic.rejected,currency:0
+msgid "Currency of budget plan."
+msgstr "Moneda del plan de presupuesto."
+
+#. module: df_budget_planning
+#: help:df.budget.plan.historic.rejected.indicator,november:0
+#: help:df.budget.plan.indicator,november:0
+msgid "Budget of november month"
+msgstr "Presupuesto del mes de noviembre"
+
+#. module: df_budget_planning
+#: field:df.budget.plan,code:0
+#: view:df.budget.plan.historic.change.state:0
+#: field:df.budget.plan.historic.change.state,code:0
+#: view:df.budget.plan.historic.rejected:0
+#: field:df.budget.plan.historic.rejected,code:0
+#: field:df.budget.plan.restore.historic.rejected,code:0
+msgid "Code"
+msgstr "Código"
+
+#. module: df_budget_planning
+#: sql_constraint:df.budget.plan:0
+msgid "The plan code must be unique per company."
+msgstr "El código del plan debe ser único por compañía."
+
+#. module: df_budget_planning
+#: help:df.budget.plan.historic.rejected.indicator,january:0
+#: help:df.budget.plan.indicator,january:0
+msgid "Budget of january month"
+msgstr "Presupuesto del mes de enero"
+
+#. module: df_budget_planning
+#: field:df.budget.plan,period:0
+#: field:df.budget.plan.historic.rejected,period:0
+msgid "Period"
+msgstr "Período"
+
+#. module: df_budget_planning
+#: report:df.budget.plan.disaggregated.by.quarter.report:0
+#: report:df.budget.plan.income.expense.report:0
+#: report:df.budget.plan.income.expense.tight.report:0
+msgid "MU:"
+msgstr "UM:"
+
+#. module: df_budget_planning
+#: field:df.budget.plan.historic.rejected.indicator,september:0
+#: field:df.budget.plan.indicator,september:0
+msgid "September"
+msgstr "Septiembre"
+
+#. module: df_budget_planning
+#: view:df.budget.plan.import:0
+#: view:df.budget.plan.restore.historic.rejected:0
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: df_budget_planning
+#: view:df.budget.plan.export:0
+#: view:df.budget.plan.import:0
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: df_budget_planning
+#: model:ir.actions.act_window,name:df_budget_planning.df_action_budget_plan_import_form
+msgid "Import plan"
+msgstr "Importar plan"
+
+#. module: df_budget_planning
+#: help:df.budget.plan,indicator_id:0
+msgid "Indicator to filter"
+msgstr "Indicador a filtrar"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: field:df.budget.plan,bunched:0
+#: view:df.budget.plan.historic.rejected:0
+#: field:df.budget.plan.historic.rejected,bunched:0
+#: field:df.budget.plan.indicator,bunched:0
+msgid "Bunched"
+msgstr "Agrupado"
+
+#. module: df_budget_planning
+#: model:ir.ui.menu,name:df_budget_planning.df_import_budget_plan_item_menu
+msgid "Import Budget Plan"
+msgstr "Importar Plan de Presupuesto"
+
+#. module: df_budget_planning
+#: model:ir.actions.report.xml,name:df_budget_planning.df_budget_plan_income_expense_report
+msgid "Budget"
+msgstr "Presupuesto"
+
+#. module: df_budget_planning
+#: model:ir.model,name:df_budget_planning.model_df_budget_plan_historic_rejected
+msgid "Historic Rejected Plan"
+msgstr "Histórico de Planes Rechazados"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: model:ir.ui.menu,name:df_budget_planning.df_budget_plan_historic_menu
+msgid "Historics"
+msgstr "Históricos"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: view:df.budget.plan.historic.rejected:0
+msgid "Budget Plans with period: Monthly"
+msgstr "Planes de Presupuesto con periodo: Mensual"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+msgid "Budget Plans in state: Displayed"
+msgstr "Planes de Presupuesto en estado: Presentado"
+
+#. module: df_budget_planning
+#: view:df.budget.plan.import:0
+msgid "Back"
+msgstr "Atrás"
+
+#. module: df_budget_planning
+#: field:df.budget.plan.indicator,parent_left:0
+msgid "Parent Left"
+msgstr "Padre Izquierdo"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: field:df.budget.plan,tight:0
+#: view:df.budget.plan.historic.rejected:0
+#: field:df.budget.plan.historic.rejected,tight:0
+#: code:df_budget_planning.py:76
+msgid "Tight"
+msgstr "Ajustado"
+
+#. module: df_budget_planning
+#: help:df.budget.plan.historic.rejected.indicator,may:0
+#: help:df.budget.plan.indicator,may:0
+msgid "Budget of may month"
+msgstr "Presupuesto del mes de mayo"
+
+#. module: df_budget_planning
+#: model:ir.model,name:df_budget_planning.model_df_budget_plan_export
+msgid "Export planification"
+msgstr "Exportar planificación"
+
+#. module: df_budget_planning
+#: help:df.budget.plan,historic_change_state_ids:0
+msgid "Historic of changes of state"
+msgstr "Histórico de cambios de estado"
+
+#. module: df_budget_planning
+#: view:df.budget.plan.import:0
+msgid "There is a plan with the same code. Override any way?"
+msgstr "Existe un plan con el mismo código. ¿Sobrescribir de todas formas?"
+
+#. module: df_budget_planning
+#: help:df.budget.plan.indicator,third_quarter:0
+msgid "Plan of 3er Quarter"
+msgstr "Plan del 3er Trimestre"
+
+#. module: df_budget_planning
+#: report:df.budget.plan.income.expense.report:0
+#: report:df.budget.plan.income.expense.tight.report:0
+msgid "Mar"
+msgstr "Mar"
+
+#. module: df_budget_planning
+#: field:df.budget.plan,description:0
+#: field:df.budget.plan.historic.rejected,description:0
+msgid "Description"
+msgstr "Descripción"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: field:df.budget.plan,child_ids:0
+msgid "Child Plans"
+msgstr "Planes Hijos"
+
+#. module: df_budget_planning
+#: field:df.budget.plan.historic.rejected.indicator,may:0
+#: report:df.budget.plan.income.expense.report:0
+#: report:df.budget.plan.income.expense.tight.report:0
+#: field:df.budget.plan.indicator,may:0
+msgid "May"
+msgstr "May"
+
+#. module: df_budget_planning
+#: view:df.budget.plan.import:0
+msgid "There were some error(s) in the process. Check The following error(s) list for more details."
+msgstr "Hubo algunos error(es) en el proceso. Revise la siguiente lista de error(es) para más detalles."
+
+#. module: df_budget_planning
+#: report:df.budget.plan.disaggregated.by.quarter.report:0
+#: report:df.budget.plan.income.expense.report:0
+#: report:df.budget.plan.income.expense.tight.report:0
+msgid "State:"
+msgstr "Estado:"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: view:df.budget.plan.historic.rejected:0
+msgid "Notes"
+msgstr "Notas"
+
+#. module: df_budget_planning
+#: model:res.groups,name:df_budget_planning.df_group_budget_planning_user
+msgid "User - Read only"
+msgstr "Usuario - Solo lectura"
+
+#. module: df_budget_planning
+#: field:df.budget.plan.historic.rejected.indicator,february:0
+#: field:df.budget.plan.indicator,february:0
+msgid "February"
+msgstr "Febrero"
+
+#. module: df_budget_planning
+#: help:df.budget.plan.historic.rejected,historic_plan_indicator_ids:0
+#: model:ir.model,name:df_budget_planning.model_df_budget_plan_historic_rejected_indicator
+#: model:ir.model,name:df_budget_planning.model_df_budget_plan_indicator
+msgid "Plan Indicators"
+msgstr "Indicadores del Plan"
+
+#. module: df_budget_planning
+#: view:df.budget.plan.restore.historic.rejected:0
+msgid "Enter the new code for the plan"
+msgstr "Entre el nuevo código para el plan"
+
+#. module: df_budget_planning
+#: field:df.budget.plan.indicator,second_quarter:0
+msgid "2nd Quarter"
+msgstr "2do Trimestre"
+
+#. module: df_budget_planning
+#: field:df.budget.plan.historic.rejected.indicator,april:0
+#: field:df.budget.plan.indicator,april:0
+msgid "April"
+msgstr "Abril"
+
+#. module: df_budget_planning
+#: report:df.budget.plan.disaggregated.by.quarter.report:0
+msgid "4th"
+msgstr "4to"
+
+#. module: df_budget_planning
+#: view:df.budget.plan.historic.rejected:0
+msgid "Concept"
+msgstr "Concepto"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: selection:df.budget.plan,state:0
+#: view:df.budget.plan.historic.change.state:0
+#: selection:df.budget.plan.historic.change.state,state:0
+msgid "Model"
+msgstr "Modelo"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+msgid "Approve"
+msgstr "Aprobar"
+
+#. module: df_budget_planning
+#: view:df.budget.plan.historic.rejected:0
+msgid "Rejected Budget Plan"
+msgstr "Plan de Presupuesto Rechazado"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+msgid "Plans"
+msgstr "Planes"
+
+#. module: df_budget_planning
+#: help:df.budget.plan.historic.rejected.indicator,april:0
+#: help:df.budget.plan.indicator,april:0
+msgid "Budget of april month"
+msgstr "Presupuesto del mes de abril"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: view:df.budget.plan.historic.change.state:0
+msgid "Budget Plans"
+msgstr "Planes de Presupuesto"
+
+#. module: df_budget_planning
+#: report:df.budget.plan.disaggregated.by.quarter.report:0
+#: report:df.budget.plan.income.expense.report:0
+#: report:df.budget.plan.income.expense.tight.report:0
+msgid "Year:"
+msgstr "Año:"
+
+#. module: df_budget_planning
+#: help:df.budget.plan.historic.rejected.indicator,july:0
+#: help:df.budget.plan.indicator,july:0
+msgid "Budget of july month"
+msgstr "Presupuesto del mes de julio"
+
+#. module: df_budget_planning
+#: field:df.budget.plan.indicator,fourth_quarter:0
+msgid "4th Quarter"
+msgstr "4to Trimestre"
+
+#. module: df_budget_planning
+#: view:df.budget.plan.export:0
+#: model:ir.actions.act_window,name:df_budget_planning.df_action_budget_plan_export_form
+msgid "Export plan"
+msgstr "Exportar plan"
+
+#. module: df_budget_planning
+#: field:df.budget.plan,parent_ids:0
+#: help:df.budget.plan,parent_ids:0
+msgid "Parent Plans"
+msgstr "Planes Padres"
+
+#. module: df_budget_planning
+#: report:df.budget.plan.income.expense.tight.report:0
+msgid "Expenses"
+msgstr "Gastos"
+
+#. module: df_budget_planning
+#: help:df.budget.plan,analytic_account_id:0
+#: help:df.budget.plan.historic.rejected,analytic_account_id:0
+msgid "Select whether the plan is for a cost center, are analytic accounts representing departments, projects or other structures within the company."
+msgstr "Seleccionar si el plan es para un centro de costo, son las cuentas analíticas que representan a los departamentos, proyectos u otras estructuras presupuestables dentro de la empresa."
+
+#. module: df_budget_planning
+#: model:res.groups,name:df_budget_planning.df_group_budget_planning_manager
+msgid "Budget Manager"
+msgstr "Gestor de Presupuestos"
+
+#. module: df_budget_planning
+#: model:res.groups,name:df_budget_planning.df_group_budget_planning_supervisor
+msgid "Budget Supervisor"
+msgstr "Supervisor de Presupuestos"
+
+#. module: df_budget_planning
+#: field:df.budget.plan.export,module_file:0
+msgid "File"
+msgstr "Fichero"
+
+#. module: df_budget_planning
+#: view:df.budget.plan:0
+#: field:df.budget.plan,year:0
+#: view:df.budget.plan.historic.rejected:0
+#: field:df.budget.plan.historic.rejected,year:0
+#: field:df.budget.plan.indicator,year:0
+msgid "Year"
+msgstr "Año"
+
+#. module: df_budget_planning
+#: view:df.budget.plan.historic.change.state:0
+msgid "My state changes"
+msgstr "Mis cambios de estado"
+
+#. module: df_budget_planning
+#: model:ir.actions.report.xml,name:df_budget_planning.df_budget_plan_income_expense_tight_report
+msgid "Tight budget"
+msgstr "Presupuesto ajustado"
+
+#. module: df_budget_planning
+#: model:ir.ui.menu,name:df_budget_planning.df_budget_planning_dashboard_item_menu
+#: model:ir.ui.menu,name:df_budget_planning.df_budget_reporting_group_menu
+#: model:ir.ui.menu,name:df_budget_planning.df_budget_top_menu
+msgid "Budgets"
+msgstr "Presupuestos"
+
+#. module: df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_planning.py:44
+#, python-format
+msgid "ATTENTION:"
+msgstr "ATENCIÓN:"
+
+#. module: df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_planning.py:24
+#, python-format
+msgid "The year is not valid, only supports 4-digit numbers. Ex. %d, %d."
+msgstr "El año no es válido, solo admite números de 4 dígitos. Ej. %d, %d."
+
+#. module: df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_planning.py:29
+#, python-format
+msgid "Can not change the year because must be equal to the plans that include to this."
+msgstr "No se puede cambiar el año porque debe ser igual al de los planes que incluyen a este."
+
+#. module: df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_planning.py:49
+#, python-format
+msgid "Can not change the currency because must be equal to the plans that include to this."
+msgstr "No se puede cambiar la moneda porque debe ser igual a la de los planes que incluyen a este."
+
+#. module: df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_planning.py:70
+#, python-format
+msgid "Can not change the tight field value because must be equal to the plans that include to this."
+msgstr "No se puede cambiar el valor del campo ajustado porque debe ser igual al de los planes que incluyen a este."
+
+#. module: df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_planning.py:105
+#, python-format
+msgid "Can not change the period because must be equal to the plans that include to this."
+msgstr "No se puede cambiar el periodo porque debe ser igual al de los planes que incluyen a este."
+
+#. module: df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_planning.py:186
+#, python-format
+msgid "Indicator %s : %s %.2f \n"
+msgstr "Indicador %s : %s %.2f \n"
+
+#. module: df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_planning.py:208
+#, python-format
+msgid "The indicators exceed the value in:\n %s"
+msgstr "El indicador excede el valor en:\n %s"
+
+#. module: df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_planning.py:286
+#, python-format
+msgid "Select at least one indicators."
+msgstr "Seleccione al menos un indicador."
+
+#. module: df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_planning.py:698
+#, python-format
+msgid "Can not display the plan because there is another approved or displayed general plan with the same currency and year for this company."
+msgstr "No se puede presentar el plan porque existe otro plan general aprobado o presentado con el mismo año y moneda para esta compañía."
+
+#. module: df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_planning.py:748
+#, python-format
+msgid "The following indicators are already planned in other plan in presented or approved state:\n"
+msgstr "Los indicadores siguientes ya están planificados en otro plan en estado Presentado o Aprobado:\n"
+
+#. module: df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_planning.py:781
+#, python-format
+msgid "Plan at least one indicator."
+msgstr "Planifique al menos un indicador."
+
+#. module: df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_planning.py:828
+#, python-format
+msgid "The Indicator %s in %s %s in %.2f \n"
+msgstr "El Indicador %s en %s %s en %.2f \n"
+
+#. module: df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_planning.py:831
+#, python-format
+msgid "exeed"
+msgstr "excede"
+
+#. module: df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_planning.py:831
+#, python-format
+msgid "disaggregate exeed"
+msgstr "la desagregación excede"
+
+#. module: df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_planning.py:835
+#, python-format
+msgid "Not right disaggregate:\n"
+msgstr "Desagregación incorrecta:\n"
+
+#. module: df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_planning.py:870
+#, python-format
+msgid "First you must readjust the plans that include to this."
+msgstr "Primero usted debe reajustar los planes que incluyen a este."
+
+#. module: df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_planning.py:952
+#, python-format
+msgid "The plan can not be eliminated in this state."
+msgstr "El plan no se puede eliminar en este estado."
+
+#. module: df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_planning.py:1203
+#, python-format
+msgid "The value must be greater or equal to zero"
+msgstr "El valor debe ser igual o mayor que cero"
+
+#. module: df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_planning.py:1273
+#, python-format
+msgid "\n The Months %s exceeded the budget in %.2f"
+msgstr "\n El mes %s excede el presupuesto en %.2f"
+
+#. module: df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_planning.py:915
+#, python-format
+msgid "\n The %s exceeded the budget in %.2f"
+msgstr "\n El %s excede el presupuesto en %.2f"
+
+#. module df_budget_planning
+#: code:df_budget/f_budget_planning/df_budget_plan_export_import.py:190
+#, python-format
+msgid "Please select only one plan to export."
+msgstr "Por favor, seleccione solo un plan a exportar."
+
+#. module df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_plan_export_import.py:181
+#, python-format
+msgid "Please select only a plan in model, draft or displayed state."
+msgstr "Por favor, seleccione solo un plan en estado de modelo, borrador o presentado."
+
+#. module df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_plan_export_import.py:354
+#, python-format
+msgid "Company not found: %s"
+msgstr "Compañia no encontrada: %s"
+
+#. module df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_plan_export_import.py:361
+#, python-format
+msgid "Currency not found: %s"
+msgstr "Moneda no encontrada: %s"
+
+#. module df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_plan_export_import.py:392
+#, python-format
+msgid "Indicator not found: %s"
+msgstr "Indicador no encontrado: %s"
+
+#. module df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_plan_export_import.py:420
+#, python-format
+msgid "Partner not found: %s"
+msgstr "Socio no encontrado: %s"
+
+#. module df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_plan_export_import.py:486
+#, python-format
+msgid "Please select a file to import."
+msgstr "Por favor, seleccione un fichero a importar."
+
+#. module df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_plan_export_import.py:495
+#, python-format
+msgid "The file is not a plan in valid format."
+msgstr "El fichero no es un plan en formato válido."
+
+#. module df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_plan_export_import.py:518
+#, python-format
+msgid "There is another plan with the same code (%s) and has been approved or refused."
+msgstr "Existe un plan con el mismo código (%s) y ha sido aprobado o rechazado."
+
+#. module df_budget_planning
+#: code:df_budget/df_budget_planning/df_budget_plan_export_import.py:375
+#, python-format
+msgid "Analityc account not found: %s"
+msgstr "No se encontró cuenta analítica: %s"
+
+#. module df_budget_planning
+#: code:df_budget_plan_income_expense_report.py:36
+#: code:df_budget_planning_historic.py:41
+#, python-format
+msgid "Budget Plan"
+msgstr "Plan de Presupuesto"
+
+#. module df_budget_planning
+#: code:df_budget_plan_income_expense_report.py:37
+#: code:df_budget_planning_historic.py:41
+#, python-format
+msgid "General Budget Plan"
+msgstr "Plan de Presupuesto General"
+
+#. module df_budget_planning
+#: code:df_budget_plan_income_expense_report.py:43
+#, python-format
+msgid "Model"
+msgstr "Modelo"
+
+#. module df_budget_planning
+#: code:df_budget_plan_income_expense_report.py:44
+#, python-format
+msgid "Draft"
+msgstr "Borrador"
+
+#. module df_budget_planning
+#: code:df_budget_plan_income_expense_report.py:45
+#, python-format
+msgid "Displayed"
+msgstr "Presentado"
+
+#. module df_budget_planning
+#: code:df_budget_plan_income_expense_report.py:46
+#, python-format
+msgid "Approved"
+msgstr "Aprobado"
+
+#. module df_budget_planning
+#: code:df_budget_plan_income_expense_report.py:47
+#, python-format
+msgid "Rejected"
+msgstr "Rechazado"
+
+#. module df_budget_planning
+#: code:df_budget_plan_income_expense_report.py:26
+#, python-format
+msgid "Thousands of $"
+msgstr "Miles de $"
+
+#. module df_budget_planning
+#: code:df_budget_plan_income_expense_report.py:27
+#, python-format
+msgid "Millions of $"
+msgstr "Millones de $"
+
+#. module df_budget_planning
+#: code:df_budget_plan_income_expense_report.py:28
+#, python-format
+msgid "$"
+msgstr "$"
+
+#. module df_budget_planning
+#: code:df_budget_planning.py:1377
+#, python-format
+msgid "january"
+msgstr "enero"
+
+#. module df_budget_planning
+#: code:df_budget_planning.py:1377
+#, python-format
+msgid "february"
+msgstr "febrero"
+
+#. module df_budget_planning
+#: code:df_budget_planning.py:1377
+#, python-format
+msgid "march"
+msgstr "marzo"
+
+#. module df_budget_planning
+#: code:df_budget_planning.py:1377
+#, python-format
+msgid "april"
+msgstr "abril"
+
+#. module df_budget_planning
+#: code:df_budget_planning.py:1377
+#, python-format
+msgid "may"
+msgstr "mayo"
+
+#. module df_budget_planning
+#: code:df_budget_planning.py:1377
+#, python-format
+msgid "june"
+msgstr "junio"
+
+#. module df_budget_planning
+#: code:df_budget_planning.py:1377
+#, python-format
+msgid "july"
+msgstr "julio"
+
+#. module df_budget_planning
+#: code:df_budget_planning.py:1377
+#, python-format
+msgid "august"
+msgstr "agosto"
+
+#. module df_budget_planning
+#: code:df_budget_planning.py:1377
+#, python-format
+msgid "september"
+msgstr "septiembre"
+
+#. module df_budget_planning
+#: code:df_budget_planning.py:1377
+#, python-format
+msgid "october"
+msgstr "octubre"
+
+#. module df_budget_planning
+#: code:df_budget_planning.py:1377
+#, python-format
+msgid "november"
+msgstr "noviembre"
+
+#. module df_budget_planning
+#: code:df_budget_planning.py:1377
+#, python-format
+msgid "december"
+msgstr "diciembre"
+
+#. module df_budget_planning
+#: code:df_budget_planning.py:1377
+#, python-format
+msgid "total_annual"
+msgstr "total anual"
+
+#. module df_budget_planning
+#: code:df_budget_plan_income_expense_tight_report.py:5
+#, python-format
+msgid "Tight Budget Plan"
+msgstr "Plan de Presupuesto Ajustado"
+
+#. module df_budget_planning
+#: code:df_budget_plan_income_expense_tight_report.py:6
+#, python-format
+msgid "Tight General Budget Plan"
+msgstr "Plan de Presupuesto General Ajustado"
+
+#. module df_budget_planning
+#: code:df_budget_plan_disaggregated_by_quarter_report.py:5
+#, python-format
+msgid "Budget Plan disaggregated by quarter"
+msgstr "Plan de Presupuesto desagregado por trimestre"
+
+#. module df_budget_planning
+#: code:df_budget_plan_disaggregated_by_quarter_report.py:6
+#, python-format
+msgid "General Budget Plan disaggregated by quarter"
+msgstr "Plan de Presupuesto General desagregado por trimestre"
+
+#. module df_budget_planning
+#: code:df_budget_planning.py:878
+#, python-format
+msgid "Must select and group the children plans before display."
+msgstr "Debe seleccionar y agrupar los planes hijos antes de presentar."
+
+#. module df_budget_planning
+#: code:df_budget_planning.py:880
+#, python-format
+msgid "Must group the children plans before display."
+msgstr "Debe agrupar los planes hijos antes de presentar."
+
+#. module df_budget_planning
+#: code:df_budget_planning.py:154
+#, python-format
+msgid "Only can group plans in estate approved."
+msgstr "Solo puede agrupar planes en estado aprobado."
+
+#. module df_budget_planning
+#: code:df_budget_plan_restore_historic_rejected.py:22
+#, python-format
+msgid "There is already a plan with the code: %s"
+msgstr "Ya existe un plan con el código: %s"
+
+#. module df_budget_planning
+#: code:df_budget_planning.py:1211
+#, python-format
+msgid "Import plan"
+msgstr "Importar plan"
+
+#. openerp-web
+#: addons/df_base_web/static/src/js/utils.js:12
+msgid "Import plan"
+msgstr "Importar plan"
+
+#. module df_budget_planning
+#: code:df_budget_planning.py:259
+#, python-format
+msgid "Only can group plans of same type of budget concept:\n- All plans must be for cost centers or all plans must be for the company."
+msgstr "Solo puede agrupar planes de un mismo tipo de concepto presupuestable:\n- Todos los planes a agrupar deben ser para centros de costo o todos deben ser para la compañía."
+
+#. module df_budget_planning
+#: code:df_budget_planning.py:1525
+#, python-format
+msgid "The value can't less than consolidated of the childs plans in this month, that is: %d %s"
+msgstr "El valor no puede ser menor que el consolidado de los planes hijos en este mes, el cual es de: %d %s"

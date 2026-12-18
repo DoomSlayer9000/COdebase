@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+    <record id="df_internal_control_consult_measurement_plan_tree_view" model="ir.ui.view">
+        <field name="name">df.internal.control.consult.measurement.plan.tree</field>
+        <field name="model">df.internal.control.consult.measurement.plan</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Plans measures" 
+                  options='{"deletable": false, "addable": false, "selectable": true, "editable": false, "isClarkGable": false}'>
+                 <field name="name"/>
+                 <field name="id_plan_evaluation_subprocess"/>
+                 <field name="control_entity"/>
+                 <field name="date"/>                 
+                 <field name="subprocess_id"/>
+                 <field name="process_id"/>
+                 <field name="organizational_unit_id"/>
+             </tree>
+        </field>
+    </record>
+    
+	<record id="df_internal_control_consult_measurement_plan_search_view" model="ir.ui.view">
+        <field name="name">df.internal.control.consult.measurement.plan.search</field>
+        <field name="model">df.internal.control.consult.measurement.plan</field>
+        <field name="type">search</field>
+        <field name="arch" type="xml">
+            <search string="Plans measures">
+              <group>                   
+                   <field name="name"/>
+                   <separator orientation="vertical"/>
+                   <field name="id_plan_evaluation_subprocess"/>
+                   <separator orientation="vertical"/>
+                   <field name="control_entity"/>
+                   <separator orientation="vertical"/>
+                   <field name="date"/>
+                   <separator orientation="vertical"/>                   
+                   <field name="subprocess_id" widget="selection"/>
+                   <separator orientation="vertical"/>
+                   <field name="process_id" widget="selection"/>
+                   <separator orientation="vertical"/>
+                   <field name="organizational_unit_id" widget="selection"/>
+                </group>
+                <newline/>
+                <group expand="1" string="Group by...">
+                    <filter string="Plan Evaluation Subprocess" name="plan_evaluation_subprocess" icon="terp-gnome-cpu-frequency-applet+" context="{'group_by':'id_plan_evaluation_subprocess'}" help="Group by plan evaluation subprocess"/>
+                    <separator orientation="vertical"/>
+                    <filter string="Control Entity" name="control_entity" icon="stock_person" context="{'group_by':'control_entity'}" help="Group by control entity"/>
+                    <separator orientation="vertical"/>                    
+                    <filter string="Subprocess" name="sub_process" icon="STOCK_EXECUTE" context="{'group_by':'subprocess_id'}" help="Group by subprocess"/>
+                    <separator orientation="vertical"/>
+                    <filter string="Process" name="process" icon="STOCK_EXECUTE" context="{'group_by':'process_id'}" help="Group by process"/>
+                    <separator orientation="vertical"/>
+                    <filter string="Organizational Unit" name="organizational_unit" icon="STOCK_HOME" context="{'group_by':'organizational_unit_id'}" help="Group by Organizational Unit"/>
+                    <separator orientation="vertical"/>
+                </group>                
+            </search>
+        </field>
+    </record>
+    
+    <record id="df_action_internal_control_consult_measurement_plan_tree" model="ir.actions.act_window">
+        <field name="res_model">df.internal.control.consult.measurement.plan</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree</field>
+        <field name="search_view_id" ref="df_internal_control_consult_measurement_plan_search_view"/>
+        <field name="limit">20</field>
+     </record>
+
+    <menuitem id="df_internal_control_consult_measurement_plan_item_menu" 
+              name="Plan Measures" 
+              parent="df_internal_control_base.df_internal_control_analysis_group_menu" 
+              action="df_action_internal_control_consult_measurement_plan_tree"
+              sequence="18"/>
+
+</data>
+</openerp>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+<t t-extend="Database.CreateDB">
+   <t t-jquery="input[name=create_admin_pwd]" >
+    this.attr('matches_password_rule','is_strong'); 
+   </t>
+</t>
+
+<t t-name="Login">
+  <div class="login">
+    <div class="bottom"> </div>
+    <div class="login_error_message">Invalid username or password</div>
+    <div class="multi_login_error_message">There is another active session for this user</div>
+    <div class="pane">
+      <div id="logo"><img src='/web/static/src/img/logo2.png'/></div>
+      <form action="" method="post">
+        <div class="dbpane" >
+          Database:
+          <input name="db" t-att-value="widget.selected_db || ''"/>
+        </div>
+        <ul>
+          <li>Username</li>
+          <li><input type="text" name="login" t-att-value="widget.selected_login || ''" autofocus="autofocus"/></li>
+          <li>Password</li>
+          <li><input type="password" name="password" t-att-value="widget.selected_password || ''"/></li>
+          <li><button name="submit">Log in</button></li>
+        </ul>
+      </form>
+      <div class="footer">
+        <a href="#" id="oe-db-config">Manage Databases</a> |
+        <a href="http://www.openerp.com">Powered by <span class="openerp">OpenERP</span></a>
+      </div>
+    </div>
+  </div>
+</t>
+
+</templates> 

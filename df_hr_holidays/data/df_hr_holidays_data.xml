@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data noupdate="1">
+        
+        <function model="df.hr.init.config" name="_update_installer" />
+	    
+        <!-- 
+	 	=================================
+        Cron planning-request
+        =================================
+        -->
+        
+        <record id="cron_update_status" model="ir.cron">
+            <field name="name">Crear solicitud desde planificacion</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="doall">True</field>
+            <field name="model">df.hr.holidays.vacation.planning</field>
+            <field name="function">_create_request</field>     
+        </record>
+        
+        <function model="df.hr.holidays.installer" name="_create_functions_for_holidays" />
+        <function model="df.hr.holidays.subsidiary.ledger" name="register_initial_charge" />
+        
+		
+    </data>
+</openerp>
+    

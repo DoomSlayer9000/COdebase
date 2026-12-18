@@ -1,0 +1,47 @@
+<openerp>
+	<data>
+
+		<record id="view_crm_make_contract" model="ir.ui.view">
+			<field name="name">crm.make.contract.form</field>
+			<field name="model">df.crm.make.contract</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Create Contract">
+					<group colspan="4" col="8">
+						<field name="contract_type" colspan="2"/>
+						<field name="partner_id" colspan="2" on_change="onchange_partner(partner_id)"/>
+						<field name="partner_address_id" invisible ="1"/>
+						
+						
+						<newline/>
+						<field name="parent_contract" 
+						attrs="{'invisible':[('contract_type','!=','supplement')],'required':[('contract_type','==','supplement')]}"
+						domain="[('type','in',['contract','fcontract']),('sales','=',True),
+								('state','in',['active'])]" colspan="2" widget="selection"></field>
+						<label string="" colspan="6" ></label>
+						
+					</group>
+					<newline />
+					<separator colspan="4" />
+					<group colspan="4" col="4">
+						<label string="" colspan="2" />
+						<button special="cancel" string="Cancel" icon="gtk-cancel" />
+						<button name="makeContract" string="Create and Edit Contract" type="object"
+							icon='gtk-go-forward' />
+					</group>
+				</form>
+			</field>
+		</record>
+
+		<!-- Action that launch the wizard to create a contract from this oportunity -->
+
+		<record id="action_crm_make_contract" model="ir.actions.act_window">
+			<field name="name">Create Contract from Oportunity</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.crm.make.contract</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="target">new</field>
+		</record>
+	</data>
+</openerp>

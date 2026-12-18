@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<openerp>
+    <data>        
+        <record id=" df_account_general_ledger" model="ir.ui.view">
+            <field name="name">General Ledger Report</field>
+            <field name="model">df_account.report.general.ledger</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+	            <form string="Report Options">
+	                  <field name="chart_account_id" widget='selection' on_change="onchange_chart_id(chart_account_id, context)" />
+                   <field name="company_id" invisible="1"/>
+                   <field name="fiscalyear_id" domain="[('company_id','=',company_id)]"/>
+                  
+              	   <field name="display_account" on_change="onchange_display_account(display_account)" /> 
+             	   <field name="sortby"/>
+                   <field name="target_move"/>
+                   <field name="levels_count" />
+                       <notebook tabpos="up" colspan="4">
+                            <page string="Filters" name="filters">
+                                <field name="filter" on_change="onchange_filter(filter, fiscalyear_id)" colspan="4"/>
+                                    <separator string="Dates" colspan="4"/>
+                                    <field name="date_from" attrs="{'readonly':[('filter', '!=', 'filter_date')], 'required':[('filter', '=', 'filter_date')]}" colspan="4"/>
+                                    <field name="date_to" attrs="{'readonly':[('filter', '!=', 'filter_date')], 'required':[('filter', '=', 'filter_date')]}"  colspan="4"/>
+                                    <separator string="Periods"  colspan="4"/>
+                                    <field name="period_from" domain="[('fiscalyear_id', '=', fiscalyear_id)]" attrs="{'readonly':[('filter','!=','filter_period')], 'required':[('filter', '=', 'filter_period')]}" colspan="4"/>
+                                    <field name="period_to" domain="[('fiscalyear_id', '=', fiscalyear_id)]" attrs="{'readonly':[('filter','!=','filter_period')], 'required':[('filter', '=', 'filter_period')]}" colspan="4"/>
+                           			                          
+                            </page>
+                            <page string="Journals" name="journal_ids">
+                                <field name="journal_ids" colspan="4" nolabel="1"/>
+                            </page>
+                            <page string="Accounts" name="account_ids" attrs="{'invisible':[('display_account','!=','specific_accounts')]}">
+                                <field name="account_ids" colspan="4" nolabel="1"  attrs="{'required':[('display_account','=','specific_accounts')]}"/>                                
+                            </page>
+                        </notebook>
+                    <separator colspan="4"/>
+                    <group col="4" colspan="4">
+                        <button icon="gtk-cancel" special="cancel" string="Cancel" colspan="2"/>
+                        <button icon="gtk-print" name="check_report" string="Print" type="object" colspan="2" default_focus="1" />
+                    </group>
+	            </form>
+            </field>
+        </record>
+
+ 		<record id="action_df_general_ledger_menu" model="ir.actions.act_window">
+			<field name="name">General Ledger Report</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df_account.report.general.ledger</field>
+			<field name="view_type">form</field>
+			<field name="view_id" ref=" df_account_general_ledger" />
+			<field name="target">new</field>
+		</record>
+		
+ 		<menuitem
+            icon="STOCK_PRINT"
+            name="General Ledger"
+            parent="account.final_accounting_reports"
+            action="action_df_general_ledger_menu"
+            id="menu_general_ledger2"
+           />
+    </data>
+</openerp>

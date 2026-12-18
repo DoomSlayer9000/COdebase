@@ -1,0 +1,148 @@
+<?xml version="1.0" ?>
+<openerp>
+<data>
+
+	<!--Pay period Workflow definition-->
+	<record model="workflow" id="wkf_prepayroll_pay_period">
+     	<field name="name">df.hr.pay.period.wkf</field>
+        <field name="osv">df.hr.pay.period</field>
+        <field name="on_create">True</field>
+    </record>
+	
+	<!---Pay period Workflow activity-->
+    <record model="workflow.activity" id="act_pay_period_open">
+        <field name="wkf_id" ref="wkf_prepayroll_pay_period" />
+        <field name="flow_start">True</field>
+        <field name="name">open</field>
+        <field name="split_mode">OR</field>
+        <field name="kind">function</field>
+        <field name="action">open()</field>
+    </record>      
+    <record model="workflow.activity" id="act_pay_period_calculate">
+        <field name="wkf_id" ref="wkf_prepayroll_pay_period" />
+        <field name="name">calculate</field>
+        <field name="split_mode">OR</field>
+        <field name="kind">function</field>
+        <field name="action">calculate()</field>
+    </record>
+    <record model="workflow.activity" id="act_pay_period_line">
+        <field name="wkf_id" ref="wkf_prepayroll_pay_period" />
+        <field name="name">line</field>
+        <field name="kind">function</field>
+        <field name="action">close_and_new()</field>
+    </record>    
+    <record model="workflow.activity" id="act_pay_period_close">
+        <field name="wkf_id" ref="wkf_prepayroll_pay_period" />
+        <field name="name">close</field>
+        <field name="flow_stop">True</field>
+        <field name="kind">stopall</field>
+    </record> 
+        
+    <!--Pay period workflow transition-->     	
+	<record model="workflow.transition" id="wt_pay_period_calculate">
+		<field name="act_from" ref="act_pay_period_open" />
+		<field name="act_to" ref="act_pay_period_calculate" />
+		<field name="signal">calculate</field>
+		<field name="group_id" ref="base.group_hr_user" />
+	</record>		
+	<record model="workflow.transition" id="wt_pay_period_open_line">
+		<field name="act_from" ref="act_pay_period_open" />
+		<field name="act_to" ref="act_pay_period_line" />
+		<field name="signal">close</field>
+		<field name="group_id" ref="base.group_hr_user" />
+	</record>
+    <record model="workflow.transition" id="wt_pay_period_open">
+		<field name="act_from" ref="act_pay_period_calculate" />
+		<field name="act_to" ref="act_pay_period_open" />
+		<field name="signal">open</field>
+		<field name="group_id" ref="base.group_hr_user" />
+	</record>
+	<record model="workflow.transition" id="wt_pay_period_line">
+		<field name="act_from" ref="act_pay_period_calculate" />
+		<field name="act_to" ref="act_pay_period_line" />
+		<field name="signal">close</field>
+		<field name="group_id" ref="base.group_hr_user" />
+	</record>
+	<record model="workflow.transition" id="wt_pay_period_close">
+		<field name="act_from" ref="act_pay_period_line" />
+		<field name="act_to" ref="act_pay_period_close" />
+	</record>	
+	
+	
+    <!--Prepayroll Workflow definition -->
+    <record model="workflow" id="wkf_prepayroll">
+     	<field name="name">df.hr.prepayroll.wkf</field>
+        <field name="osv">df.hr.prepayroll</field>
+        <field name="on_create">True</field>
+    </record>
+    
+	<!---Prepayroll Workflow activity-->
+    <record model="workflow.activity" id="act_prepayroll_create">
+        <field name="wkf_id" ref="wkf_prepayroll" />
+        <field name="flow_start">True</field>
+        <field name="name">create</field>
+        <field name="split_mode">OR</field>
+        <field name="kind">function</field>
+        <field name="action">write({'state':'created'})</field>
+    </record>
+    <record model="workflow.activity" id="act_prepayroll_cancel">
+        <field name="wkf_id" ref="wkf_prepayroll" />
+        <field name="name">cancel</field>
+        <field name="kind">function</field>
+        <field name="action">write({'state':'canceled'})</field>
+    </record>
+    <record model="workflow.activity" id="act_prepayroll_approve">
+        <field name="wkf_id" ref="wkf_prepayroll" />
+        <field name="split_mode">OR</field>
+        <field name="name">approve</field>
+        <field name="kind">function</field>
+        <field name="action">write({'state':'approved'})</field>
+    </record>       
+    <record model="workflow.activity" id="act_prepayroll_line">
+        <field name="wkf_id" ref="wkf_prepayroll" />
+        <field name="name">line</field>
+        <field name="kind">function</field>
+        <field name="action">write({'state':'closed'})</field>
+    </record>	
+	<record model="workflow.activity" id="act_prepayroll_close">
+        <field name="wkf_id" ref="wkf_prepayroll" />
+        <field name="name">close</field>
+        <field name="flow_stop">True</field>
+        <field name="kind">stopall</field>
+    </record>
+    
+    <!--Prepayroll workflow transition-->           
+    <record model="workflow.transition" id="wt_prepayroll_approve">
+        <field name="act_from" ref="act_prepayroll_create" />
+        <field name="act_to" ref="act_prepayroll_approve"/>
+        <field name="signal">approve</field>
+        <field name="group_id" ref="base.group_hr_user"/> 
+    </record> 
+    <record model="workflow.transition" id="wt_prepayroll_cancel">
+        <field name="act_from" ref="act_prepayroll_create"/>
+        <field name="act_to" ref="act_prepayroll_cancel"/>
+        <field name="signal">cancel</field>
+        <field name="group_id" ref="base.group_hr_user"/> 
+    </record>
+    
+    <record model="workflow.transition" id="wt_prepayroll_line">
+        <field name="act_from" ref="act_prepayroll_approve" />
+        <field name="act_to" ref="act_prepayroll_line"/>
+        <field name="signal">close</field>
+        <field name="group_id" ref="base.group_hr_user"/> 
+    </record>
+    
+     <record model="workflow.transition" id="wt_prepayroll_rewrite">
+        <field name="act_from" ref="act_prepayroll_approve"/>
+        <field name="act_to" ref="act_prepayroll_cancel"/>
+        <field name="signal">cancel</field>
+        <field name="group_id" ref="base.group_hr_user"/> 
+    </record>
+        
+    <record model="workflow.transition" id="wt_prepayroll_close">
+        <field name="act_from" ref="act_prepayroll_line" />
+        <field name="act_to" ref="act_prepayroll_close"/>
+    </record>
+   
+</data>
+</openerp>

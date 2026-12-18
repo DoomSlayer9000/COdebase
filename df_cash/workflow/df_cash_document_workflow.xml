@@ -1,0 +1,154 @@
+<?xml version="1.0"?>
+<openerp>
+    <data>
+        <record model="workflow" id="df_cash_document_workflow">
+            <field name="name">cash.documento.wkf</field>
+            <field name="osv">df.cash.document</field>
+            <field name="on_create">True</field>
+        </record>
+ 
+		<!-- **********     BEGIN ACTIVITY   ********* -->    
+		<record model="workflow.activity" id="act_doc_draft">				<!--	DRAFT - Default	-->   
+            <field name="wkf_id" ref="df_cash_document_workflow" />
+            <field name="flow_start">True</field>
+            <field name="name">doc_draft</field>
+            <field name="kind">function</field>
+            <field name="action">doc_draft()</field>
+            <field name="flow_start">True</field>
+        </record>
+        <record model="workflow.activity" id="act_doc_pend_reimbursement">	<!--	Pending to Reimbursement	--> 
+            <field name="wkf_id" ref="df_cash_document_workflow" />
+            <field name="name">doc_pend_reimbursement</field>
+            <field name="kind">function</field>
+            <field name="action">doc_pend_reimbursement()</field>
+        </record>
+        <record model="workflow.activity" id="act_doc_pend_deposit">		<!--	Pending to Deposit	-->
+			<field name="wkf_id" ref="df_cash_document_workflow" />
+			<field name="name">doc_pend_deposit</field>
+			<field name="kind">function</field>
+			<field name="action">doc_pend_deposit()</field>
+		</record>
+		<record model="workflow.activity" id="act_doc_pend_confirm">		<!--	Pending to Confirm	-->
+			<field name="wkf_id" ref="df_cash_document_workflow" />
+			<field name="name">doc_pend_confirm</field>
+			<field name="kind">function</field>
+			<field name="action">doc_pend_confirm()</field>
+		</record>
+		<record model="workflow.activity" id="act_doc_pend_liquidate">		<!--	Pending to Liquidate	-->
+			<field name="wkf_id" ref="df_cash_document_workflow" />
+			<field name="name">doc_pend_liquidate</field>
+			<field name="kind">function</field>
+			<field name="action">doc_pend_liquidate()</field>
+		</record>
+        <record model="workflow.activity" id="act_doc_reimbursement">		<!--	Reimbursement	--> 
+            <field name="wkf_id" ref="df_cash_document_workflow" />
+            <field name="name">doc_reimbursement</field>
+            <field name="kind">function</field>
+            <field name="action">doc_reimbursement()</field>
+            <field name="flow_stop">True</field>
+        </record>
+        <record model="workflow.activity" id="act_doc_deposit">				<!--	Deposited	--> 
+            <field name="wkf_id" ref="df_cash_document_workflow" />
+            <field name="name">doc_deposit</field>
+            <field name="kind">function</field>
+            <field name="action">doc_deposit()</field>
+            <field name="flow_stop">True</field>
+        </record>
+        <record model="workflow.activity" id="act_doc_returned">			<!--	Returned	--> 
+            <field name="wkf_id" ref="df_cash_document_workflow" />
+            <field name="name">doc_return</field>
+            <field name="kind">function</field>
+            <field name="action">doc_return()</field>
+            <field name="flow_stop">True</field>
+        </record>
+        <record model="workflow.activity" id="act_doc_liquidated">			<!--	Liquidated	--> 
+            <field name="wkf_id" ref="df_cash_document_workflow" />
+            <field name="name">doc_liquidate</field>
+            <field name="kind">function</field>
+            <field name="action">doc_liquidate()</field>
+            <field name="flow_stop">True</field>
+        </record>
+        <record model="workflow.activity" id="act_doc_cancel">				<!--	Cancelado	--> 
+            <field name="wkf_id" ref="df_cash_document_workflow" />
+            <field name="name">doc_cancel</field>
+            <field name="kind">function</field>
+            <field name="action">doc_cancel()</field>
+            <field name="flow_stop">True</field>
+        </record>        
+		<!-- *********  END ACTIVITY  ********* -->
+
+		<!-- **********  BEGIN TRANSITIONS  ********* -->
+		<record model="workflow.transition" id="draft_to_pend_reimbursement"><!--	DRAFT - Default					--> 
+            <field name="act_from" ref="act_doc_draft" />					<!--			to 						--> 
+            <field name="act_to" ref="act_doc_pend_reimbursement" />	    <!--			Pending to Reimbursement--> 
+            <field name="signal">doc_pend_reimbursement</field>
+        </record>
+        <record model="workflow.transition" id="draft_to_pend_deposit">		<!--	DRAFT - Default					--> 
+            <field name="act_from" ref="act_doc_draft" />					<!--			to 						--> 
+            <field name="act_to" ref="act_doc_pend_deposit" />	    		<!--			Pending to Deposit      --> 
+            <field name="signal">doc_pend_deposit</field>
+        </record>
+        <record model="workflow.transition" id="draft_to_pend_confirm">		<!--	DRAFT - Default					--> 
+            <field name="act_from" ref="act_doc_draft" />					<!--			to 						--> 
+            <field name="act_to" ref="act_doc_pend_confirm" />	    		<!--			Pending to Confirm      --> 
+            <field name="signal">doc_pend_confirm</field>
+        </record>
+        <record model="workflow.transition" id="draft_to_pend_liquidate">	<!--	DRAFT - Default					--> 
+            <field name="act_from" ref="act_doc_draft" />					<!--			to 						--> 
+            <field name="act_to" ref="act_doc_pend_liquidate" />	    	<!--			Pending to Liquidate    --> 
+            <field name="signal">doc_pend_liquidate</field>
+        </record>
+        <record model="workflow.transition" id="t1pend_reimbursement">		<!--	Pending to Reimbursement		--> 
+            <field name="act_from" ref="act_doc_pend_reimbursement" />		<!--			to 						--> 
+            <field name="act_to" ref="act_doc_reimbursement" />	    		<!--			Reimbursement			--> 
+            <field name="signal">doc_reimbursement</field>
+        </record>
+        <record model="workflow.transition" id="t1pend_confirm">			<!--	Pending to Confirm				--> 
+            <field name="act_from" ref="act_doc_pend_confirm" />			<!--			to 						--> 
+            <field name="act_to" ref="act_doc_reimbursement" />	    		<!--			Reimbursement			--> 
+            <field name="signal">doc_reimbursement</field>
+        </record>
+        <record model="workflow.transition" id="t1pend_deposit">			<!--	Pending to Deposit				--> 
+            <field name="act_from" ref="act_doc_pend_deposit" />			<!--			to 						--> 
+            <field name="act_to" ref="act_doc_deposit" />	    			<!--			Deposited				--> 
+            <field name="signal">doc_deposit</field>
+        </record>
+        <record model="workflow.transition" id="t1pend_liquidate">			<!--	Pending to Liquidate			--> 
+            <field name="act_from" ref="act_doc_pend_liquidate" />			<!--			to 						--> 
+            <field name="act_to" ref="act_doc_liquidated" />	    		<!--			Liquidated				--> 
+            <field name="signal">doc_liquidate</field>
+        </record>
+        <record model="workflow.transition" id="t2pend_liquidate">			<!--	Pending to Liquidate			--> 
+            <field name="act_from" ref="act_doc_pend_liquidate" />			<!--			to 						--> 
+            <field name="act_to" ref="act_doc_returned" />	    			<!--			Returned				--> 
+            <field name="signal">doc_return</field>
+            <field name="condition">advanced_returned_precondition()</field>
+        </record>
+        <record model="workflow.transition" id="t1liquidate">               <!--    Liquidate                       --> 
+            <field name="act_from" ref="act_doc_liquidated" />              <!--            to                      --> 
+            <field name="act_to" ref="act_doc_reimbursement" />             <!--            Reimbursement           --> 
+            <field name="signal">doc_reimbursement</field>
+        </record>
+        <record model="workflow.transition" id="t2pend_deposit">			<!--	Pending to Deposit				--> 
+            <field name="act_from" ref="act_doc_pend_deposit" />			<!--			to 						--> 
+            <field name="act_to" ref="act_doc_cancel" />					<!--			Cancel				 	--> 
+            <field name="signal">doc_cancel</field>
+        </record> 
+        <record model="workflow.transition" id="t2pend_confirm">			<!--	Pending to Confirm				--> 
+            <field name="act_from" ref="act_doc_pend_confirm" />			<!--			to 						--> 
+            <field name="act_to" ref="act_doc_cancel" />					<!--			Cancel				 	--> 
+            <field name="signal">doc_cancel</field>
+        </record>
+        <record model="workflow.transition" id="t2pend_reimbursement">		<!--	Pending to Reimbursement		--> 
+            <field name="act_from" ref="act_doc_pend_reimbursement" />		<!--			to 						--> 
+            <field name="act_to" ref="act_doc_cancel" />					<!--			Cancel				 	--> 
+            <field name="signal">doc_cancel</field>
+        </record>
+        <record model="workflow.transition" id="draft_to_cancel">			<!--	DRAFT - Default					--> 
+            <field name="act_from" ref="act_doc_draft" />					<!--			to 						--> 
+            <field name="act_to" ref="act_doc_cancel" />					<!--			Cancel				 	--> 
+            <field name="signal">doc_cancel</field>
+        </record>              
+		<!-- ********** END TRANSITIONS ********* -->
+    </data>
+</openerp>

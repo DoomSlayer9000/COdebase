@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <!--   -->
+
+		<record id="df_magnetic_card_report_existence_form_view" model="ir.ui.view">
+            <field name="name">Existence</field>
+            <field name="model">df.magnetic.card.report.existence</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Report">
+                    <group col="4" colspan="4">
+                        <separator string="Select" colspan="4"/>
+                        <field name="group"/>
+                        <separator string="" colspan="4"/>
+                        <label string="" colspan="2"/>
+                        <group colspan="2" col="2">
+                            <button icon='gtk-cancel' special="cancel"
+                                    string="Cancel" />
+                            <button name="print_report" string="Print Report"
+                                    colspan="1" type="object" icon="gtk-print" />
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="df_action_magnetic_card_report_existence_form" model="ir.actions.act_window">
+        	<field name="name">Existence</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.magnetic.card.report.existence</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+
+	</data>
+</openerp>

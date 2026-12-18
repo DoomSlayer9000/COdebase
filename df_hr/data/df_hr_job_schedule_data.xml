@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data noupdate="1">
+         
+       <!-- SHIFTS -->
+       <record id="franco" model="resource.calendar.attendance">
+            <field name="name">FRANCO</field>   
+            <field name="hour_from">0.0</field>
+            <field name="hour_to">0.0</field> 
+            <field name="rest_time">0.0</field>    
+            <field name="time_out">0</field>      
+       </record> 
+       
+       <record id="calendar_attendance_mon1" model="resource.calendar.attendance">
+            <field name="name">TURNO DE LUNES</field>   
+            <field name="hour_from">8.0</field>
+            <field name="rest_time">12.0</field> 
+            <field name="hour_to">16.5</field>    
+            <field name="time_out">0.5</field>      
+       </record> 
+       
+       <record id="calendar_attendance_mon2" model="resource.calendar.attendance">
+            <field name="name">TURNO DE MARTES</field>   
+            <field name="hour_from">8.0</field>
+            <field name="hour_to">16.5</field> 
+            <field name="rest_time">12.0</field>    
+            <field name="time_out">0.5</field>      
+       </record> 
+       
+       <record id="calendar_attendance_mon3" model="resource.calendar.attendance">
+            <field name="name">TURNO DE MIERCOLES</field>   
+            <field name="hour_from">8.0</field>
+            <field name="hour_to">16.5</field> 
+            <field name="rest_time">12.0</field>     
+            <field name="time_out">0.5</field>      
+       </record>
+       
+       <record id="calendar_attendance_mon4" model="resource.calendar.attendance">
+            <field name="name">TURNO DE JUEVES</field>   
+            <field name="hour_from">8.0</field>
+            <field name="hour_to">16.5</field>  
+            <field name="rest_time">12.0</field>    
+            <field name="time_out">0.5</field>      
+       </record>
+       
+       <record id="calendar_attendance_mon5" model="resource.calendar.attendance">
+            <field name="name">TURNO DE VIERNES</field>   
+            <field name="hour_from">8.0</field>
+            <field name="hour_to">16.5</field>   
+            <field name="rest_time">12.0</field>   
+            <field name="time_out">0.5</field>      
+       </record>
+       
+       <record id="calendar_attendance_mon6" model="resource.calendar.attendance">
+            <field name="name">TURNO DE SABADO</field>   
+            <field name="hour_from">8.0</field>
+            <field name="hour_to">12.00</field> 
+            <field name="rest_time">12.0</field>    
+            <field name="time_out">0.0</field>      
+       </record>
+       
+       <!-- Horario Laboral de desoft -->
+		<record id="monday" model="df.hr.horary.shift">
+			<field name="shift_id" ref="calendar_attendance_mon1" />
+			<field name="order">1</field>
+		</record>
+		
+		<record id="tuesday" model="df.hr.horary.shift">
+			<field name="shift_id" ref="calendar_attendance_mon2" />
+			<field name="order">2</field>
+		</record>
+		
+		<record id="wednesday" model="df.hr.horary.shift">
+			<field name="shift_id" ref="calendar_attendance_mon3" />
+			<field name="order">3</field>
+		</record>
+		
+		<record id="thursday" model="df.hr.horary.shift">
+			<field name="shift_id" ref="calendar_attendance_mon4" />
+			<field name="order">4</field>
+		</record>
+		
+		<record id="friday" model="df.hr.horary.shift">
+			<field name="shift_id" ref="calendar_attendance_mon5" />
+			<field name="order">5</field>
+		</record>
+		
+		<record id="saturday" model="df.hr.horary.shift">
+			<field name="shift_id" ref="calendar_attendance_mon6" />
+			<field name="order">6</field>
+		</record>
+		
+		<record id="sunday" model="df.hr.horary.shift">
+			<field name="shift_id" ref="franco" />
+			<field name="order">7</field>
+		</record>
+       
+          
+        <record id="horary_monday_saturday" model="resource.calendar">
+			<field name="name">Horario de Lunes a Sabado</field>
+			<field eval="[(6, 0, [ref('monday'), ref('tuesday'), ref('wednesday'), ref('thursday'), ref('friday'), ref('saturday'), ref('sunday')])]"
+				name="shift_ids" />
+	    </record>
+	   	   	    
+	     
+    </data>
+</openerp>

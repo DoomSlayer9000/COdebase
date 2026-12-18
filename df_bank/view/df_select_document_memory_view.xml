@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp><!-- 28 noviembre 4:45pm -->
+	<data>
+   		<!-- bank select document memory document Form -->
+        <record id="df_bank_select_document_memory_form_view" model="ir.ui.view">
+            <field name="name">df.bank.select.document.memory.form</field>
+            <field name="model">df.bank.select.document.memory</field>
+            <field name="type">form</field>
+            <field eval="1" name="priority"/>
+            <field name="arch" type="xml">
+               <form string = "Documents">
+               		 <group colspan="4" >
+                    	<!-- <field name="document_ids" nolabel = "1" colspan = "4" domain="[('type_id.type_id.type', 'not in', ['banking_commission','surcharge','adjustment','automated_payments','automated_charges]),('id', 'in', eval(document_id_select)),('emission_date', '&lt;=',date ),'|',('company_bank_account_id.id', '=',account_id ),('company_bank_account_id.parent_id', '=',account_id )]" options='{"nocreate": true}' context="{'bank':True}" /> -->
+                    	<field name="document_ids" widget="many2many" nolabel="1" colspan="4" domain="[('id', 'in', eval(document_id_select)),('state', '!=', 'bank_statement')]"  context="{'bank':True,'date_ec': context.get('date_ec', False)}">
+                    		<tree string="Documents">
+								<field name="company_bank_account_id" />
+								<field name="acronym"/>
+								<field name="code"/>
+								<field name="lot"/>
+								<field name="partner_id" />
+								<field name="emission_date"/>
+								<field name="due_date"/>
+								<field name="nature_aux"/>
+								<field name="amount" sum="Total"/>
+								<field name="state"/>
+                    		</tree>
+                    	 </field>	
+                    	<field name="account_id" nolabel = "1" invisible = "1"/>
+                    	<field name="document_id_select" nolabel = "1" invisible = "1"/>
+                    	<field name="date" nolabel = "1" invisible = "1"/>
+                    	<field name="confirmed" nolabel = "1" invisible = "1"/>
+                    </group>
+               		<group colspan="4" >
+                    	<separator colspan="4" />                    	
+                    	<button name="confirm" string="Confirm" type="object" icon="gtk-apply" context="{'memory':True}"/><!--context="{'date_ec': context.get('date_ec', False)}"-->
+                    	<button special="cancel" string="Cancel" icon="gtk-cancel"/>
+                    </group>
+               </form>
+            </field>
+        </record>
+        <!-- End bank select document memory Document  Form -->
+	</data>
+</openerp>

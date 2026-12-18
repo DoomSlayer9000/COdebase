@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+
+
+	<data noupdate="1">
+
+		<record id="df_hr_base.employee_sucel" model="hr.employee">
+			<field name="evaluator_id" ref="df_hr_base.employee_mmbl"/>			
+		</record>
+		
+	<!--df.hr.evaluation.ordinal.domain -->
+		<record id="ord_dom_c" model="df.hr.evaluation.ordinal.domain">
+			<field name="name">02</field>
+			<field name="description">Compromiso</field>			
+		</record>
+		<record id="c1" model="df.hr.evaluation.domain.value">
+			<field name="name">Siempre dispuesto</field>
+			<field name="domain_id" ref="ord_dom_c" />
+		</record>
+		<record id="c2" model="df.hr.evaluation.domain.value">
+			<field name="name">En ocaciones dispuesto</field>
+			<field name="domain_id" ref="ord_dom_c" />
+		</record>
+		<record id="c3" model="df.hr.evaluation.domain.value">
+			<field name="name">Nunca dispuesto</field>
+			<field name="domain_id" ref="ord_dom_c" />
+		</record>
+	
+		
+	<!--df.hr.evaluation.model.evaluation MODELO PERSONAL NO DIRECTIVO -->
+		<record id="model_no_directivo" model="df.hr.evaluation.model.evaluation">
+			<field name="name">100</field>
+			<field name="description">modelo personal no directivo</field>
+			<field name="maximum_value">60</field>	
+			<field name="state">done</field>			
+		</record>
+<!--Indicadores MODELO PERSONAL NO DIRECTIVO -->
+			<record id="ind_001" model="df.hr.evaluation.model.evaluation.indicator">
+				<field name="model_evaluation_id" ref="model_no_directivo"/>
+				<field name="name">100</field>
+				<field name="description">Cumplimiento de objetivos y tareas personales</field>				
+				<field name="type_indicator">resume</field>				
+			</record>
+				<record id="ind_011" model="df.hr.evaluation.model.evaluation.indicator">
+					<field name="model_evaluation_id" ref="model_no_directivo"/>
+					<field name="parent_id" ref="ind_001"/>
+					<field name="name">101</field>
+					<field name="description">Traducción del módulo de evaluación</field>				
+					<field name="type_indicator">calculated</field>
+					<field name="maximum_value">6</field>
+				</record>
+				<record id="ind_012" model="df.hr.evaluation.model.evaluation.indicator">
+					<field name="model_evaluation_id" ref="model_no_directivo"/>
+					<field name="parent_id" ref="ind_001"/>
+					<field name="name">102</field>
+					<field name="description">Aplicar reglas de seguridad del módulo de evaluación</field>				
+					<field name="type_indicator">calculated</field>
+					<field name="maximum_value">8</field>
+				</record>
+				<record id="ind_013" model="df.hr.evaluation.model.evaluation.indicator">
+					<field name="model_evaluation_id" ref="model_no_directivo"/>
+					<field name="parent_id" ref="ind_001"/>
+					<field name="name">103</field>
+					<field name="description">Manual de usuario módulo de evaluación</field>			
+					<field name="type_indicator">calculated</field>
+					<field name="maximum_value">8</field>
+				</record>
+				<record id="ind_014" model="df.hr.evaluation.model.evaluation.indicator">
+					<field name="model_evaluation_id" ref="model_no_directivo"/>
+					<field name="parent_id" ref="ind_001"/>
+					<field name="name">104</field>
+					<field name="description">Integración correctamente del módulo de evaluación</field>				
+					<field name="type_indicator">calculated</field>
+					<field name="maximum_value">8</field>
+				</record>
+			<record id="ind_002" model="df.hr.evaluation.model.evaluation.indicator">
+				<field name="model_evaluation_id" ref="model_no_directivo"/>
+				<field name="name">200</field>
+				<field name="description">Realización del trabajo con eficiencia y calidad</field>				
+				<field name="type_indicator">calculated</field>
+				<field name="maximum_value">20</field>
+			</record>
+			<record id="ind_003" model="df.hr.evaluation.model.evaluation.indicator">
+				<field name="model_evaluation_id" ref="model_no_directivo"/>
+				<field name="name">300</field>
+				<field name="description">Disciplina y cumplimiento de las normas de seguridad social y salud en el trabajo</field>				
+				<field name="type_indicator">calculated</field>	
+				<field name="maximum_value">5</field>
+			</record>
+			<record id="ind_004" model="df.hr.evaluation.model.evaluation.indicator">
+				<field name="model_evaluation_id" ref="model_no_directivo"/>
+				<field name="name">400</field>
+				<field name="description">Compromiso con la empresa</field>				
+				<field name="type_indicator">calculated</field>	
+				<field name="maximum_value">5</field>
+				<field name="data_type">ordinal</field>
+				<field name="domain_id" ref="ord_dom_c"/>
+			</record>
+			
+<!-- df.hr.evaluation.ordinal.value.indicator -->
+		<record id="dom_val_1" model="df.hr.evaluation.ordinal.value.indicator">
+			<field name="value">5</field>
+			<field name="domain_value_id" ref="c1" />
+			<field name="indicator_id" ref="ind_004" />
+		</record>
+		<record id="dom_val_2" model="df.hr.evaluation.ordinal.value.indicator">
+			<field name="value">2</field>
+			<field name="domain_value_id" ref="c2" />
+			<field name="indicator_id" ref="ind_004" />
+		</record>
+		<record id="dom_val_3" model="df.hr.evaluation.ordinal.value.indicator">
+			<field name="value">0</field>
+			<field name="domain_value_id" ref="c3" />
+			<field name="indicator_id" ref="ind_004" />
+		</record>
+	<!--Ratings MODELO PERSONAL NO DIRECTIVO -->
+		<record id="rat000" model="df.hr.evaluation.model.rating">
+			<field name="model_id" ref="model_no_directivo"/>
+			<field name="name">No evaluado</field>
+			<field name="left">-1.0</field>
+			<field name="sign">&lt;=</field>
+			<field name="rigth">0.0</field>
+		</record>
+		<record id="rat001" model="df.hr.evaluation.model.rating">
+			<field name="model_id" ref="model_no_directivo"/>
+			<field name="name">Mal</field>
+			<field name="left">0.1</field>
+			<field name="sign">&lt;=</field>
+			<field name="rigth">30</field>
+		</record>
+		<record id="rat002" model="df.hr.evaluation.model.rating">
+			<field name="model_id" ref="model_no_directivo"/>
+			<field name="name">Regular</field>
+			<field name="left">31</field>
+			<field name="sign">&lt;=</field>
+			<field name="rigth">40</field>
+		</record>
+		<record id="rat003" model="df.hr.evaluation.model.rating">
+			<field name="model_id" ref="model_no_directivo"/>
+			<field name="name">Bien</field>
+			<field name="left">41</field>
+			<field name="sign">&lt;=</field>
+			<field name="rigth">50</field>
+		</record>
+		<record id="rat004" model="df.hr.evaluation.model.rating">
+			<field name="model_id" ref="model_no_directivo"/>
+			<field name="name">Excelente</field>
+			<field name="left">51</field>
+			<field name="sign">&lt;=</field>
+			<field name="rigth">60</field>
+		</record>
+	<!-- MODELO DE EVALUACION PERSONAL DIRECTIVO -->
+		<record id="model_directivo" model="df.hr.evaluation.model.evaluation">
+			<field name="name">200</field>
+			<field name="description">Modelo personal directivo</field>
+			<field name="maximum_value">60</field>
+			<field name="state">done</field>	
+		</record>
+			<record id="ind_d100" model="df.hr.evaluation.model.evaluation.indicator">
+				<field name="model_evaluation_id" ref="model_directivo"/>
+				<field name="name">D100</field>
+				<field name="description">Cumplimiento de objetivos, funciones y tareas personales</field>				
+				<field name="type_indicator">resume</field>
+				
+			</record>
+				<record id="ind_d101" model="df.hr.evaluation.model.evaluation.indicator">
+					<field name="model_evaluation_id" ref="model_directivo"/>
+					<field name="parent_id" ref="ind_d100"/>
+					<field name="name">D101</field>
+					<field name="description">Cumplimiento de objetivos, funciones y tareas personales</field>				
+					<field name="type_indicator">calculated</field>
+					<field name="maximum_value">15</field>
+				</record>
+				<record id="ind_d102" model="df.hr.evaluation.model.evaluation.indicator">
+					<field name="model_evaluation_id" ref="model_directivo"/>
+					<field name="parent_id" ref="ind_d100"/>
+					<field name="name">D102</field>
+					<field name="description">Eficiencia y eficacia en el cumplimiento de las tareas</field>				
+					<field name="type_indicator">calculated</field>
+					<field name="maximum_value">10</field>
+				</record>
+				<record id="ind_d103" model="df.hr.evaluation.model.evaluation.indicator">
+					<field name="model_evaluation_id" ref="model_directivo"/>
+					<field name="parent_id" ref="ind_d100"/>
+					<field name="name">D103</field>
+					<field name="description">Resultados satisfactorios en controles y auditorias</field>				
+					<field name="type_indicator">calculated</field>
+					<field name="maximum_value">10</field>
+				</record>
+				<record id="ind_d104" model="df.hr.evaluation.model.evaluation.indicator">
+					<field name="model_evaluation_id" ref="model_directivo"/>
+					<field name="parent_id" ref="ind_d100"/>
+					<field name="name">D104</field>
+					<field name="description">Iniciativa y creatividad</field>				
+					<field name="type_indicator">calculated</field>
+					<field name="maximum_value">5</field>
+				</record>
+			<record id="ind_d200" model="df.hr.evaluation.model.evaluation.indicator">
+				<field name="model_evaluation_id" ref="model_directivo"/>
+				<field name="name">D200</field>
+				<field name="description">Estilo de dirección</field>				
+				<field name="type_indicator">resume</field>
+				
+			</record>
+				<record id="ind_d201" model="df.hr.evaluation.model.evaluation.indicator">
+					<field name="model_evaluation_id" ref="model_directivo"/>
+					<field name="parent_id" ref="ind_d200"/>
+					<field name="name">D201</field>
+					<field name="description">Capacidad de dirección</field>				
+					<field name="type_indicator">calculated</field>
+					<field name="maximum_value">10</field>
+				</record>
+				<record id="ind_d202" model="df.hr.evaluation.model.evaluation.indicator">
+					<field name="model_evaluation_id" ref="model_directivo"/>
+					<field name="parent_id" ref="ind_d200"/>
+					<field name="name">D203</field>
+					<field name="description">Preparación de reservas y sustitutos</field>				
+					<field name="type_indicator">calculated</field>
+					<field name="maximum_value">5</field>
+				</record>
+				<record id="ind_d203" model="df.hr.evaluation.model.evaluation.indicator">
+					<field name="model_evaluation_id" ref="model_directivo"/>
+					<field name="parent_id" ref="ind_d200"/>
+					<field name="name">D203</field>
+					<field name="description">Actitud ante la preparación y la autosuperación</field>				
+					<field name="type_indicator">calculated</field>
+					<field name="maximum_value">5</field>
+				</record>
+			<!--Ratings MODELO PERSONAL DIRECTIVO -->
+			<record id="rat009" model="df.hr.evaluation.model.rating">
+				<field name="model_id" ref="model_directivo"/>
+				<field name="name">No evaluado</field>
+				<field name="left">-1.0</field>
+				<field name="sign">&lt;=</field>
+				<field name="rigth">0.0</field>
+			</record>
+			<record id="rat005" model="df.hr.evaluation.model.rating">
+				<field name="model_id" ref="model_directivo"/>
+				<field name="name">Mal</field>
+				<field name="left">0.1</field>
+				<field name="sign">&lt;=</field>
+				<field name="rigth">30</field>
+			</record>
+			<record id="rat006" model="df.hr.evaluation.model.rating">
+				<field name="model_id" ref="model_directivo"/>
+				<field name="name">Regular</field>
+				<field name="left">31</field>
+				<field name="sign">&lt;=</field>
+				<field name="rigth">40</field>
+			</record>
+			<record id="rat007" model="df.hr.evaluation.model.rating">
+				<field name="model_id" ref="model_directivo"/>
+				<field name="name">Bien</field>
+				<field name="left">41</field>
+				<field name="sign">&lt;=</field>
+				<field name="rigth">50</field>
+			</record>
+			<record id="rat008" model="df.hr.evaluation.model.rating">
+				<field name="model_id" ref="model_directivo"/>
+				<field name="name">Excelente</field>
+				<field name="left">51</field>
+				<field name="sign">&lt;=</field>
+				<field name="rigth">60</field>
+			</record>
+<!-- 	PLAN DE EVALUACION -->
+
+	<record id="hr_evaluation.hr_evaluation_plan_managersevaluationplan0" model="hr_evaluation.plan">
+            <field eval="1" name="active"/>
+            <field eval="1" name="month_next"/>
+            <field name="name">Plan mensual personal no directivo</field>
+            <field eval="1" name="month_first"/>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="model_evaluation_id" ref="model_no_directivo"/>
+            <field name="employee_ids" eval="[	(4,ref('hr.employee_fp')),
+            									(4,ref('hr.employee_vad')),
+            									(4,ref('df_hr_base.employee_sucel')),
+            									(4,ref('df_hr_base.employee_rrcruz')),
+            									(4,ref('df_hr_base.employee_mmbl'))]"/>
+        </record>
+        <record id="hr_evaluation_plan_directivo" model="hr_evaluation.plan">
+            <field eval="1" name="active"/>
+            <field eval="1" name="month_next"/>
+            <field name="name">Plan mensual personal directivo</field>
+            <field eval="1" name="month_first"/>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="model_evaluation_id" ref="model_directivo"/>
+        </record>
+  
+	</data>
+</openerp>

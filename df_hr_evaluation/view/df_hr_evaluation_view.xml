@@ -1,0 +1,739 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		#==============================================================================
+		# RE-CODING BY fidel@hlg.desoft.cu
+		# ON feb 26, 2013
+		#==============================================================================
+	<!-- Employee ADD-->
+
+	<record id="df_hr_evaluation_employee_form_inherit" model="ir.ui.view">
+            <field name="name">hr.hr.employee.view.form</field>
+            <field name="model">hr.employee</field>
+            <field name="priority">20</field>
+            <field name="inherit_id" ref="hr_evaluation.hr_hr_employee_view_form"/>
+            <field name="arch" type="xml">
+              <data>
+               		<field name="evaluation_plan_id" position="replace"/>
+               		<field name="evaluation_date" position="replace"/>
+
+               		<page string="Appraisal" position="inside">
+
+               			<separator string="Evaluations" colspan="2"/>
+               			<separator string="Plans" colspan="2"/>
+					 	<field name="evaluation_ids" colspan="2" nolabel="1">
+							<tree>
+						 		<field name="date"/>
+						 		<field name="period_id"/>
+						 		<field name="total_evaluation"/>
+						 	</tree>
+						</field>
+						<field name="plan_ids" nolabel="1"  colspan="2"/>
+
+               		</page>
+               		<page string="Appraisal" position="attributes">
+               			<attribute name="attrs">{'invisible':[('status','in',['not_hired','in_hiring'])]}</attribute>
+               		</page>
+
+              </data>
+            </field>
+        </record>
+
+
+
+		<!-- EVALUATION ADD -->
+		<record id="df_hr_evaluation_evaluation_form_inherit" model="ir.ui.view">
+			<field name="name">hr_evaluation.evaluation.form.inherit</field>
+			<field name="model">hr_evaluation.evaluation</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="hr_evaluation.view_hr_evaluation_form" />
+			<field name="arch" type="xml">
+				<data>
+				<!--  <form position="attributes">
+				    <attribute name="options">{"modifiers": {"readonly": [["user_edit", "=", true]]}}</attribute>
+                </form>-->
+
+					<field name="employee_id" on_change="onchange_employee_id(employee_id)"
+						position="replace">
+
+						<field name="employee_id" on_change="onchange_employee(employee_id)"
+							domain="[('status','=','hired')]" attrs="{'readonly':[('evaluated_indicator_ids','!=',False)],}" options='{"nocreate": true}' />
+					</field>
+					<field name="plan_id" position="replace">
+						<group colspan="2" col="6">
+							<field name="plan_id" on_change="onchange_plan(plan_id)"
+								colspan="4" attrs="{'readonly':[('evaluated_indicator_ids','!=',False)],}" />
+							<button name="load_evaluation_indicator" string="Load"
+								type="object" icon="gtk-execute"
+								help="Load indicators acording the evaluation model of the selected plan."
+								attrs="{'invisible':[('evaluated_indicator_ids','!=',False)],}" />
+						</group>
+
+					</field>
+					<field name="progress" position="replace"/>
+					<field name="date" position="after">
+						<field name="period_id" invisible="1" />
+					</field>
+
+					<field name="rating"
+						attrs="{'readonly':[('state','&lt;&gt;','progress')],'required':[('state','=','progress')]}"
+						position="replace">
+						<field name="rating_id" attrs="{'invisible':[('rating_id','=',False)],}" />
+						<field name="total_evaluation" />
+					</field>
+
+					<page string="Appraisal" position="replace">
+						<page string="Appraisal">
+							<group colspan="4" col="8">
+								<!-- on_change="onchange_indicator(evaluated_indicator_ids)" -->
+								<field name="evaluated_indicator_ids" nolabel="1" colspan="4"
+									attrs="{'readonly':[('state','=','done')]}" mode="tree,form">
+									<tree string="Indicators evaluated" options='{"addable":null}'>
+										<field name="indicator_id" />
+										<field name="indicator_observation" />
+										<field name="max_value" invisible="1" />
+										<field name="value_char" string="Value" />
+										<field name="value" invisible="1" />
+										<field name="value_percent" widget="progressbar" />
+									</tree>
+									<form string="Indicators evaluated" options='{"addable":null}'>
+										<field name="data_type" invisible="1" />
+										<field name="indicator_id" colspan="2" readonly="1" />
+										<newline />
+										<field name="max_value"
+											attrs="{'invisible':[('data_type','=','ordinal')]}" />
+										<field name="value_float"
+											attrs="{'invisible':[('data_type','=','ordinal')]}"
+											on_change="onchange_value_float(value_float)" />
+										<field name="value_combo" colspan="2"
+											domain="[('indicator_id','=',indicator_id)]" on_change="onchange_value(value_combo)"
+											attrs="{'invisible':[('data_type','!=','ordinal')]}" />
+										<field name="value_char" invisible="1" />
+										<field name="value" invisible="1" />
+
+										<separator string="Indicator observations" colspan="4" />
+										<field name="indicator_observation" nolabel="1" colspan="4" />
+
+									</form>
+								</field>
+							</group>
+						</page>
+					</page>
+
+					<page string="Internal Notes" position="replace">
+						<page string="Evaluator Notes" position="replace">
+							<field name="note_action" colspan="4" nolabel="1"
+								attrs="{'readonly':['|',('evaluator_edit','=',False),('state','=','done')],}" />
+							<field name="evaluator_id" readonly='True' />
+							<field name="evaluator_user_id" readonly='True' />
+							<field name="evaluator_edit" readonly='True' invisible="1" />
+						</page>
+					</page>
+					<page string="Public Notes" position="replace" />
+
+					<field name="state" widget="statusbar" statusbar_visible="draft,progress,wait,done"
+						statusbar_colors='{"progress":"blue"}' position="replace">
+						<field name="state" widget="statusbar" statusbar_visible="draft,progress,done"
+							statusbar_colors='{"progress":"blue"}' />
+					</field>
+					<button name="button_plan_in_progress" string="Start Appraisal"
+						states="draft" type="object" icon="gtk-execute" position="replace">
+						<button name="button_plan_in_progress" string="Evaluator opinion"
+							states="draft" type="object" groups="base.group_hr_manager,base.group_hr_user"
+							icon="gtk-execute" />
+					</button>
+
+					<button name="button_final_validation" string="Validate Appraisal"
+						states="wait" type="object"
+						icon="gtk-go-forward" position="replace" />
+
+					<button name="button_cancel" string="Cancel" states="draft,wait,progress"
+						type="object" icon="gtk-cancel" position="replace">
+						<button name="button_cancel" string="Cancel" states="draft,wait,progress"
+							type="object" groups="base.group_hr_manager,base.group_hr_user"
+							icon="gtk-cancel" />
+					</button>
+					<button name="button_done" string="Done" states="progress"
+						type="object" icon="gtk-jump-to">
+						<button name="button_done" string="Done" states="progress"
+							type="object" groups="base.group_hr_manager,base.group_hr_user"
+							icon="gtk-jump-to" />
+					</button>
+
+				</data>
+			</field>
+		</record>
+
+		<record id="df_hr_evaluation_evaluation_tree_inherit" model="ir.ui.view">
+			<field name="name">hr_evaluation.evaluation.tree.inherit</field>
+			<field name="model">hr_evaluation.evaluation</field>
+			<field name="type">tree</field>
+			<field name="inherit_id" ref="hr_evaluation.view_hr_evaluation_tree" />
+
+			<field name="arch" type="xml">
+				<data>
+					<field name="rating" position="replace">
+						<field name="rating_id" />
+						<field name="period_id" />
+						<field name="total_evaluation" />
+
+						<field name="evaluator_id" invisible="1" />
+						<field name="departament_id" />
+					</field>
+					<field name="state" position="after">
+						<button name="button_plan_in_progress" string="Evaluator opinion"
+							states="draft" type="object" groups="base.group_hr_manager,base.group_hr_user"
+							icon="gtk-execute" />
+
+						<button name="button_cancel" string="Cancel" states="draft,wait,progress"
+							type="object" groups="base.group_hr_manager,base.group_hr_user"
+							icon="gtk-cancel" />
+
+						<button name="button_done" string="Done" states="progress"
+							type="object" groups="base.group_hr_manager,base.group_hr_user"
+							icon="gtk-jump-to" />
+					</field>
+				</data>
+			</field>
+		</record>
+
+		<record id="df_hr_evaluation_evaluation_search_inherit" model="ir.ui.view">
+			<field name="name">hr_evaluation.evaluation.search.inherit</field>
+			<field name="model">hr_evaluation.evaluation</field>
+			<field name="type">search</field>
+			<field name="inherit_id" ref="hr_evaluation.evaluation_search" />
+			<field name="arch" type="xml">
+				<data>
+					<filter icon="terp-check" string="Pending" domain="[('state','=','wait')]"
+						help="Appraisal that are in Plan In Progress state" position="replace" />
+
+					<filter icon="terp-camera_test" string="In progress"
+						domain="[('state','=','progress')]" help="Appraisal that are in waiting appreciation state"
+						position="replace">
+
+						<filter icon="terp-document-new" string="Draft"
+							domain="[('state','=','draft')]" help="All Draft Employee Evaluation." />
+						<filter icon="gtk-go-forward" string="Evaluator"
+							domain="[('state','=','progress')]" help="All Employee Evaluation in Evaluator opinion state." />
+
+						<filter icon="terp-camera_test" string="Done"
+							domain="[('state','=','done')]" help="All Done Employee Evaluation." />
+						<filter icon="gtk-cancel" string="Cancelled" domain="[('state','=','cancel')]"
+							help="All Cancelled Employee Evaluation." />
+
+
+
+					</filter>
+					<field name="employee_id" position="replace">
+						<field name="departament_id" />
+					</field>
+					<field name="plan_id" widget="selection" position="replace" />
+
+					<group expand='0' string='Group by...' position="before">
+						<newline />
+						<group expand='0' string='Other filters...'>
+							<field name="employee_id" />
+							<field name="plan_id" widget="selection" />
+							<field name="total_evaluation" />
+						</group>
+						<newline />
+					</group>
+
+					<filter string='Employee' icon="terp-personal" domain="[]"
+						context="{'group_by' : 'employee_id'}" position="after">
+						<filter string='Evaluator' icon="terp-personal+" domain="[]"
+							context="{'group_by' : 'evaluator_id'}" groups="base.group_hr_manager,base.group_hr_user" />
+					</filter>
+					<filter string='State' icon="terp-stock_effects-object-colorize"
+						domain="[]" context="{'group_by' : 'state'}" position="after">
+						<filter string='Appreciation' icon="star-on" domain="[]"
+							context="{'group_by' : 'rating_id'}" />
+					</filter>
+				</data>
+			</field>
+		</record>
+
+
+	<!-- EVALUATORS --><!-- EVALUATORS --><!-- EVALUATORS --><!-- EVALUATORS --><!-- EVALUATORS -->
+         <record id="df_hr_evaluation_evaluator_view_tree" model="ir.ui.view">
+            <field name="name">hr.employee.tree</field>
+            <field name="model">hr.employee</field>
+            <field name="type">tree</field>
+            <field name="priority">20</field>
+            <field name="field_parent">evaluated_ids</field>
+            <field name="arch" type="xml">
+                <tree string="Evaluators structure">
+                    <field name="name"/>
+                    <field name="department_id"/>
+                    <field name="job_id"/>
+                </tree>
+            </field>
+        </record>
+
+		<record id="df_hr_evaluation_evaluators_action" model="ir.actions.act_window">
+            <field name="name">Evaluators structure</field>
+            <field name="res_model">hr.employee</field>
+            <field name="view_type">tree</field>
+            <field name="view_id" ref="df_hr_evaluation_evaluator_view_tree"/>
+            <field name="domain">[('evaluator_id','=',False)]</field>
+           
+        </record>
+
+
+<!-- PLANS ADD --><!-- PLANS ADD --><!-- PLANS ADD --><!-- PLANS ADD -->
+		<record id="df_hr_evaluation_plan_tree_inherit" model="ir.ui.view">
+			<field name="name">hr_evaluation.plan.tree.inherit</field>
+			<field name="model">hr_evaluation.plan</field>
+			<field name="type">tree</field>
+			<field name="inherit_id" ref="hr_evaluation.view_hr_evaluation_plan_tree" />
+			<field name="arch" type="xml">
+				<data>
+					<field name="month_first" position="replace" />
+					<field name="month_next" position="after">
+						<field name="active" invisible="1" />
+						<field name="model_evaluation_id" />
+					</field>
+				</data>
+			</field>
+		</record>
+
+		<record id="df_hr_evaluation_plan_form_inherit" model="ir.ui.view">
+			<field name="name">hr_evaluation.plan.form.inherit</field>
+			<field name="model">hr_evaluation.plan</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="hr_evaluation.view_hr_evaluation_plan_form" />
+			<field name="arch" type="xml">
+				<data>
+					<field name="month_first" position="replace" />
+					<field name="month_next" position="replace">
+						<field name="model_evaluation_id" domain="[('state','=','done')]" />
+					</field>
+					<field name="active" position="before">
+						<field name="month_next" />
+						<field name="run_day" attrs="{'readonly':[('phase_ids','!=',False)],}" />
+
+					</field>
+					<page string="Appraisal Phases" position="replace">
+						<page string="Employees">
+							<field name="employee_ids" nolabel="1" options='{"nocreate": true}'
+								domain="[('status','=','hired')]" colspan="4" >
+								<tree string="Employees" options='{"nocreate": true}'>
+									<field name="code" />
+									<field name="full_name" />
+									<field name="position_id" />
+									<field name="department_id" />
+								</tree>
+							</field>
+							<button name="run_this_plan" string="Run" type="object"
+								icon="gtk-go-forward" help="Run plan now! Dont wait the schedule task."
+								confirm="Do you want run the plan now?" colspan="2"
+								groups="base.group_hr_manager,base.group_hr_user" />
+						</page>
+						<page string="Evaluation period">
+							<field name="phase_ids" nolabel="1" colspan="4">
+
+								<tree string="Periods" editable="bottom">
+									<field name="sequence" readonly="1" />
+									<field name="name" />
+									<field name="start_date" readonly="1" />
+									<field name="end_date" readonly="1" />
+								</tree>
+								<!-- <form string="Periods"> <field name="sequence"/> <field name="name"/>
+									<field name="start_date"/> <field name="end_date"/> </form> -->
+							</field>
+						</page>
+
+					</page>
+
+				</data>
+			</field>
+		</record>
+
+		<record id="df_hr_evaluation_plan_search_inherit" model="ir.ui.view">
+			<field name="name">hr_evaluation.plan.search.inherit</field>
+			<field name="model">hr_evaluation.plan</field>
+			<field name="type">search</field>
+			<field name="inherit_id" ref="hr_evaluation.view_hr_evaluation_plan_search" />
+			<field name="arch" type="xml">
+				<data>
+					<group position="replace">
+						<filter icon="star-on" domain="[('active','=',True)]" name="active"
+							string="Active" help="All Active Evaluation Plans." />
+						<filter icon="star-off" domain="[('active','=',False)]"
+							name="active" string="Inactive" help="All Inactive Evaluation Plans." />
+						<field name="name" />
+						<field name="model_evaluation_id" domain="[('state','=','done')]" />
+						<field name="employee_ids" />
+					</group>
+					<group expand="0" string="Group By..." groups="base.group_multi_company"
+						position="replace">
+						<group expand="0" string="Group By...">
+							<filter string="Active" icon="star-on" domain="[]"
+								context="{'group_by':'active'}" help="Group By Active State." />
+							<filter string="Model" icon="gtk-paste" domain="[]"
+								context="{'group_by':'model_evaluation_id'}" help="Group By Evaluation Model." />
+							<filter string="Periodicity" icon="terp-project" domain="[]"
+								context="{'group_by':'month_next'}" help="Group By Periodicity." />
+						</group>
+					</group>
+				</data>
+			</field>
+		</record>
+		
+	<!-- HR EVALUATION PERIODS (PLAN PHASES) -->
+		<record id="df_hr_evaluation_plan_phase_form_inherit" model="ir.ui.view">
+			<field name="name">hr_evaluation.plan.phase.form.inherit</field>
+			<field name="model">hr_evaluation.plan.phase</field>
+			<field name="type">search</field>
+			<field name="inherit_id" ref="hr_evaluation.view_hr_evaluation_plan_phase_form" />
+			<field name="arch" type="xml">
+				<data>
+					<form string="Appraisal Plan Phases" position="replace">
+						<form string="Appraisal Plan Phases">
+							<field name="name"/>
+							<field name="start_date"/>
+							<field name="end_date"/>
+							<field name="model_evaluation_id"/>
+						</form>
+					</form>
+				</data>
+			</field>
+		</record>
+
+		<!-- EVALUATION MODEL -->
+		<record id="df_hr_evaluation_model_evaluation_view_search"
+			model="ir.ui.view">
+			<field name="name">Models evaluation search</field>
+			<field name="model">df.hr.evaluation.model.evaluation</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Evaluation Models">
+					<filter icon="terp-document-new" string="Draft" name="filter_new"
+						domain="[('state','=','draft')]" help="All Draft Evaluation Models." />
+					<filter icon="terp-camera_test" string="Approved" name="filter_done"
+						domain="[('state','=','done')]" help="All Done Evaluation Models." />
+					<field name="name" />
+					<field name="maximum_value" />
+					<field name="value_ids" widget="selection" />
+					<newline />
+					<group expand="0" string="Group By...">
+						<filter string="State" icon="terp-stock_symbol-selection"
+							domain="[]" context="{'group_by':'state'}" help="Group by State." />
+
+					</group>
+				</search>
+			</field>
+		</record>
+
+		<record id="df_hr_evaluation_model_evaluation_view_tree" model="ir.ui.view">
+			<field name="name">Models evaluation</field>
+			<field name="model">df.hr.evaluation.model.evaluation</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Evaluation Models">
+					<field name="name" />
+					<field name="description" />
+					<field name="maximum_value" />
+					<field name="state" />
+					<button name="case_done" string="Approve" states="draft"
+						type="object" icon="terp-camera_test" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_evaluation_model_evaluation_view_form" model="ir.ui.view">
+			<field name="name">Model evaluation</field>
+			<field name="model">df.hr.evaluation.model.evaluation</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Model evaluation">
+					<field name="name"
+						options='{"regex":"^[a-zA-Zá-úüÁ-ÚÜ\\d][a-zA-Zá-úüÁ-ÚÜ\\-_\\ \\.\\d/]+$", "msgRegex": "It should not contain special characters"}'
+						attrs="{'readonly':[('state','=','done')]}" />
+					<field name="description"
+						options='{"regex":"^[a-zA-Zá-úüÁ-ÚÜ\\d][a-zA-Zá-úüÁ-ÚÜ\\-_\\ \\.\\d/]+$", "msgRegex": "It should not contain special characters"}'
+						attrs="{'readonly':[('state','=','done')]}" />
+					<field name="maximum_value" options='{"regex":"^[0-9]+[0-9,]*$"}'
+						attrs="{'readonly':[('state','=','done')]}" />
+
+					<notebook colspan="8">
+						<page string="Indicators">
+							<field name="value_ids" nolabel="1" colspan="4"
+								context="{'model_evaluation_id':active_id}" attrs="{'readonly':[('state','=','done')]}" />
+						</page>
+						<page string="Ratings">
+							<field name="rating_ids" nolabel="1" colspan="4"
+								attrs="{'readonly':[('state','=','done')]}">
+								<tree editable="bottom">
+									<field name="left" />
+									<field name="sign" />
+									<field name="rigth" />
+									<field name="name" />
+								</tree>
+							</field>
+						</page>
+						<page string="Observations">
+							<field name="observations" nolabel="1" colspan="4"
+								attrs="{'readonly':[('state','=','done')]}" />
+						</page>
+
+					</notebook>
+					<group col="8" colspan="4">
+						<field name="state" widget="statusbar" statusbar_visible="draft,done"
+							statusbar_colors='{"draft":"blue","open":"green","done":"red"}'
+							colspan="2" />
+						<button name="case_done" string="Approve" states="draft"
+							type="object" icon="terp-camera_test" />
+						<button name="case_distribution" string="Uniform distribution"
+							states="draft" type="object"
+							confirm="Desea distribuir los valores de los indicadores uniformemente? Los valores anteriores se perderán."
+							icon="terp-stock_effects-object-colorize" />
+					</group>
+				</form>
+			</field>
+		</record>
+
+		<record id="df_hr_evaluation_model_evaluation_action" model="ir.actions.act_window">
+			<field name="res_model">df.hr.evaluation.model.evaluation</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="search_view_id" ref="df_hr_evaluation_model_evaluation_view_search" />
+		</record>
+
+		<!-- Model Evaluation indicator -->
+
+		<record id="df_hr_evaluation_model_evaluation_indicator_view_tree"
+			model="ir.ui.view">
+			<field name="name">df.hr.evaluation.model.evaluation.indicator.view.tree
+			</field>
+			<field name="model">df.hr.evaluation.model.evaluation.indicator</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<!-- colors="blue:type_indicator=='resume'"color="parent_id" -->
+				<tree string="Indicators List" colors="blue:type_indicator=='resume'">
+					<!-- <field name="parent_id"/> -->
+					<field name="full_code" invisible="1" />
+					<field name="name" />
+					<field name="description" />
+					<field name="type_indicator" />
+					<field name="data_type" invisible="1" />
+					<!-- <field name="function_value"/> -->
+					<field name="maximum_value" />
+
+					<!--sum="Total" <field name="probability" widget="progressbar" avg="Avg.
+						of Probability"/> -->
+					<!-- <field name="value_char" /> -->
+
+					<field name="observations_indicator" invisible="1" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_evaluation_model_evaluation_indicator_view_form"
+			model="ir.ui.view">
+			<field name="name">df.hr.evaluation.model.evaluation.indicator.view.form
+			</field>
+			<field name="model">df.hr.evaluation.model.evaluation.indicator</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Indicator">
+					<field name="parent_id"
+						attrs="{'invisible' : [('type_indicator', '=', 'resume')]}"
+						domain="[('type_indicator', '=', 'resume'),('model_evaluation_id','=', model_evaluation_id)]" options='{"nocreate": "1"}'/>
+					<field name="name" />
+					<field name="full_code" invisible="1" />
+					<field name="description" />
+					<field name="type_indicator" />
+
+
+					<field name="data_type"
+						attrs="{'invisible' : [('type_indicator', '=', 'resume')],'required' : [('type_indicator', '=', 'calculated')]}" />
+					<!--options='{"regex":"^[0-9]+[0-9,]*$"}' on_change="onchange_maximum_value(maximum_value)" -->
+					<field name="maximum_value" options='{"regex":"^[0-9]+[0-9.]*$"}'
+						attrs="{'invisible' : [('type_indicator', '=', 'resume')],'required' : [('type_indicator', '=', 'calculated')]}" />
+					<!-- <field name="value_char" /> -->
+					<field name="critical_value" options='{"regex":"^[0-9]+[0-9.]*$"}'
+						attrs="{'invisible' : [('type_indicator', '=', 'resume')],'required' : [('type_indicator', '=', 'calculated')]}" />
+
+
+					<field name="observations_indicator" colspan="4" />
+
+					<newline />
+					<field name="domain_id"
+						attrs="{'invisible':['|',('data_type','!=', 'ordinal'),('type_indicator', '=', 'resume')]}" />
+					<field name="ordinal_ids" nolabel="1" colspan="4"
+						attrs="{'invisible':['|',('data_type','!=', 'ordinal'),('type_indicator', '=', 'resume')]}"
+						context="{'dom_id': domain_id}">
+						<tree>
+							<field name="domain_value_id" />
+							<field name="value" />
+						</tree>
+						<form>
+							<field name="domain_value_id"
+								domain="[('domain_id','=',context.get('dom_id',False))]" />
+							<field name="value" />
+						</form>
+					</field>
+
+				</form>
+			</field>
+		</record>
+
+
+	<!-- MANAGERS --><!-- Employees Hierarchy --><!-- MANAGERS --><!-- Employees Hierarchy -->
+	
+		<record id="df_hr_employees_hierarchy_view_tree" model="ir.ui.view">
+            <field name="name">hr.employee.tree2</field>
+            <field name="model">hr.employee</field>
+            <field name="type">tree</field>
+            <field name="priority">20</field>	
+            <field name="field_parent">child_ids</field>
+            <field name="arch" type="xml">
+                <tree string="Employees Hierarchy">
+                    <field name="name"/>
+                    <field name="department_id"/>
+                    <field name="job_id"/>
+                </tree>
+            </field>
+        </record>
+
+		<record id="df_hr_employees_hierarchy_action" model="ir.actions.act_window">
+            <field name="name">Employees Hierarchy</field>
+            <field name="res_model">hr.employee</field>
+            <field name="view_type">tree</field>
+            <field name="view_id" ref="df_hr_employees_hierarchy_view_tree"/> 
+            <field name="domain">[('parent_id','=',False)]</field>           
+        </record>
+	
+
+		#==============================================================================
+		# END
+		# RE-CODING 14/03/2013
+		#==============================================================================
+
+
+
+		<!-- Ordinal Domain -->
+		<record id="df_hr_evaluation_ordinal_domain_view_tree" model="ir.ui.view">
+			<field name="name">Ordinal domains</field>
+			<field name="model">df.hr.evaluation.ordinal.domain</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Ordinal domains">
+					<field name="name"
+						options='{"regex":"^[a-zA-Zá-úüÁ-ÚÜ\\d][a-zA-Zá-úüÁ-ÚÜ\\-_\\ \\.\\d/]+$", "msgRegex": "It should not contain special characters"}' />
+					<field name="description"
+						options='{"regex":"^[a-zA-Zá-úüÁ-ÚÜ\\d][a-zA-Zá-úüÁ-ÚÜ\\-_\\ \\.\\d/]+$", "msgRegex": "It should not contain special characters"}' />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_evaluation_ordinal_domain_view_search" model="ir.ui.view">
+			<field name="name">Ordinal domains search</field>
+			<field name="model">df.hr.evaluation.ordinal.domain</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Ordinal domains">
+					<field name="name" />
+				</search>
+			</field>
+		</record>
+
+		<record id="df_hr_evaluation_ordinal_domain_view_form" model="ir.ui.view">
+			<field name="name">Ordinal domain</field>
+			<field name="model">df.hr.evaluation.ordinal.domain</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Ordinal domain">
+					<field name="name" colspan="2" />
+					<field name="description" colspan="2" />
+					<field name="value_ids" nolabel="1" colspan="4">
+						<tree editable="bottom">
+							<field name="name" string="Values" />
+						</tree>
+						<form string="Domain value">
+							<field name="name" string="Values" />
+							<field name="domain_id" />
+						</form>
+					</field>
+				</form>
+			</field>
+		</record>
+
+		<record id="df_hr_evaluation_ordinal_domain_action" model="ir.actions.act_window">
+			<field name="res_model">df.hr.evaluation.ordinal.domain</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="search_view_id" ref="df_hr_evaluation_ordinal_domain_view_search" />
+		</record>
+		<!-- Domain Values -->
+		<record id="df_hr_evaluation_domain_value_view_tree" model="ir.ui.view">
+			<field name="name">df.hr.evaluation.domain.value.view.tree</field>
+			<field name="model">df.hr.evaluation.domain.value</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Domain value list">
+					<field name="name" />
+					<field name="domain_id" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_evaluation_domain_value_view_form" model="ir.ui.view">
+			<field name="name">df.hr.evaluation.domain.value.view.form</field>
+			<field name="model">df.hr.evaluation.domain.value</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Domain value">
+					<field name="name" />
+					<field name="domain_id" />
+				</form>
+			</field>
+		</record>
+
+		<!-- Show list values ordinal domain -->
+		<record id="df_hr_evaluation_ordinal_value_indicator_view_tree"
+			model="ir.ui.view">
+			<field name="name">df.hr.evaluation.ordinal.value.indicator.view.tree
+			</field>
+			<field name="model">df.hr.evaluation.ordinal.value.indicator</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Ordinal domain list">
+					<field name="domain_value_id" />
+					<field name="value" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_evaluation_ordinal_value_indicator_view_form"
+			model="ir.ui.view">
+			<field name="name">df.hr.evaluation.ordinal.value.indicator.view.form
+			</field>
+			<field name="model">df.hr.evaluation.ordinal.value.indicator</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Ordinal domain list">
+					<field name="domain_value_id" />
+					<field name="value" />
+				</form>
+			</field>
+		</record>
+
+		<record id="df_hr_evaluation_ordinal_value_indicator_action"
+			model="ir.actions.act_window">
+			<field name="name">Model Evaluation Indicator Ordinal Domain</field>
+			<field name="res_model">df.hr.evaluation.ordinal.value.indicator</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id"
+				ref="df_hr_evaluation_ordinal_value_indicator_view_tree" />
+		</record>
+
+		<!-- Evaluation Delete!!!! df_hr_evaluation_evaluation_view_search df_hr_evaluation_evaluation_view_tree
+			df_hr_evaluation_evaluation_view_form df_hr_evaluation_evaluation_action
+			df_hr_evaluation_period_view_search df_hr_evaluation_period_view_tree df_hr_evaluation_period_view_form
+			df_hr_evaluation_period_action -->
+
+	</data>
+</openerp>

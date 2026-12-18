@@ -1,0 +1,21 @@
+<openerp>
+	<data>
+		<record model="ir.ui.view" id="view_contract_finance_form">
+            <field name="name">Contract Finance Inherit</field>
+            <field name="model">df.contract</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="df_contract.view_contract_proform_form"/>
+            <field name="arch" type="xml">
+            	<field name="payment_instrument" position="replace"/>
+	                <field name="bank_ids" position="after">
+	                	<separator string="Payment Instrument" colspan="4" col="4" />
+	                    <field name="payment_instrument" nolabel="1" colspan="4"
+	                    	required="1"
+	                    	context="{'purchases':context.get('purchases',False),'sales':context.get('sales',False), 'type':context.get('type',' '), 'nature':context.get('nature',' '), 'action_invisible':True}"
+	                    	attrs="{'readonly':[('state','in',['active','approval','done','proform','cancel'])]}"
+	                     />
+	                </field>
+	           </field>
+        </record>
+	</data>
+</openerp>

@@ -1,0 +1,165 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_budget_planning_account
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2013-09-23 12:08+0000\n"
+"PO-Revision-Date: 2013-09-23 12:08+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: base
+#: model:ir.module.module,shortdesc:base.module_df_budget_planning_account
+msgid "Budget Planning - Accounting"
+msgstr "Presupuestos - Contabilidad"
+
+#. module: base
+#: model:ir.module.module,category:base.module_df_budget_planning_account
+msgid "Indicators and Planning"
+msgstr "Indicadores y Planificación"
+
+#. module: base
+#: model:ir.module.module,description:base.module_df_budget_planning_account
+msgid "Module for integration between Budget and Accounting. It allows get the real executed by Accounting."
+msgstr "Módulo para la integración entre Presupuestos y Contabilidad. El mismo permite obtener el real ejecutado del presupuesto desde contabilidad."
+
+#. module: df_budget_planning_account
+#: model:ir.actions.act_window,name:df_budget_planning_account.df_action_real_accounting_report
+msgid "Execution from Accounting"
+msgstr "Ejecución desde Contabilidad"
+
+#. module: df_budget_planning_account
+#: model:ir.ui.menu,name:df_budget_planning_account.df_budget_real_accounting_report_item_menu
+msgid "Execution accounting"
+msgstr "Ejecución contabilidad"
+
+#. module: df_budget_planning_account
+#: model:ir.model,name:df_budget_planning_account.model_df_budget_plan_accounting
+msgid "Budget Accounting"
+msgstr "Presupuesto Contabilidad"
+
+#. module: df_budget_planning_account
+#: code:df_budget_planning_account.py:11
+#, python-format
+msgid "Accounting"
+msgstr "Contabilidad"
+
+#. module: df_budget_planning_account
+#: model:ir.ui.menu,name:df_budget_planning_account.df_budget_plan_real_projected_item_menu
+msgid "Budget projection"
+msgstr "Proyección del presupuesto"
+
+#. module: df_budget_planning_account
+#: report:df_account_financial_accounting_bp_report:0
+msgid "Balance"
+msgstr "Saldo"
+
+#. module: df_budget_planning_account
+#: field:df_account.financial.accounting.report,enable_plan:0
+msgid "Enable Plan Column"
+msgstr "Mostrar Columna Plan"
+
+#. module: df_budget_planning_account
+#: field:df.indicator,require_budget_planning_indicator:0
+msgid "Budget Plans Control"
+msgstr "Contol del Plan de Presupuesto"
+
+#. module: df_budget_planning_account
+#: help:df.indicator,require_budget_planning_indicator:0
+msgid ""
+"Select this option if he wishes to analyze the total balance correlated "
+"to the indicator and/or in the event that the analytical account be selected, "
+"from the Budget Plan."
+msgstr ""
+"Seleccione esta opción si desea analizar el saldo total asociado al indicador "
+"y/o en caso que se seleccione la cuenta analítica, "
+"con respecto al Plan de Presupuesto."
+
+#. module: df_budget_planning_account
+#: view:df.indicator:0
+msgid "Budget Plans Control"
+msgstr "Contol del Plan de Presupuesto"
+
+#. module: df_budget_planning_account
+#: view:df.indicator:0
+msgid "Budget Control"
+msgstr "Control del Presupuesto"
+
+#. module: df_budget_planning_account
+#: view:df.indicator:0
+msgid "Budget" help="Analyze the total balance correlated to the indicator and in the event that the analytical account be  selected, in the nature of indicator from the Budget Plan."
+msgstr "Analiza el saldo total asociado al indicador y/o en caso que se seleccione la cuenta analítica, con respecto al Plan de Presupuesto."
+
+#. module: df_budget_planning_account
+#: code:df_budget_planning_account/df_account_move_line_accounting_bg.py:0
+msgid 'Can not create the accounting entry!\n The operation to '
+'carry out goes against the nature of the indicator : "%s".\n'
+'Please check of operation.'
+msgstr '¡No puede crear la entrada en la contabilidad!\n La '
+'operación a realizar va en contra de la naturaleza del indicador: "%s".'
+'Por favor revise la operación.'
+
+#. module: df_budget_planning_account
+#: code:df_budget_planning_account/df_account_move_line_accounting_bg.py:0
+msgid 'Can not create the accounting entry!\n The operation to '
+'be performed is against planning on the indicator: "%s".\n'
+'Please check of operation.'
+msgstr '¡No puede crear la entrada en la contabilidad!\n La operación '
+'que va a realizar va en contra de la planificación realizada al indicador: "%s".'
+'Por favor revise la operación.'
+
+#. module: df_budget_planning_account
+#: view:account.journal:0
+msgid "Budget Plans Control"
+msgstr "Contol del Plan de Presupuesto"
+
+#. module: df_budget_planning_account
+#: field:account.journal,require_budget_planning_indicator_income:0
+msgid "Indicator of type Income"
+msgstr "Indicador de Tipo Ingreso"
+
+#. module: df_budget_planning_account
+#: field:account.journal,require_budget_planning_indicator_outcome:0
+msgid "Indicator of type Outcome"
+msgstr "Indicador de Tipo Egreso"
+
+#. module: df_budget_planning_account
+#: help:account.journal,require_budget_planning_indicator_income:0
+msgid ""
+"Select this option if he wishes to analyze the total balance correlated "
+"to the indicator and in the event that the analytical account be  selected, "
+"in the nature of type: 'Income' from the Budget Plan."
+msgstr ""
+"Seleccione esta opción si desea analizar el saldo total asociado al indicador "
+"y en caso que se seleccione la cuenta analítica, en la naturaleza de tipo: 'Ingreso' "
+"con respecto al Plan de Presupuesto."
+
+#. module: df_budget_planning_account
+#: help:account.journal,require_budget_planning_indicator_outcome:0
+msgid ""
+"Select this option if he wishes to analyze the total balance correlated "
+"to the indicator and in the event that the analytical account be  selected, "
+"in the nature of type: 'Outcome' from the Budget Plan."
+msgstr ""
+"Seleccione esta opción si desea analizar el saldo total asociado al indicador "
+"y en caso que se seleccione la cuenta analítica, en la naturaleza de tipo: 'Egreso' "
+"con respecto al Plan de Presupuesto."
+
+#. module: df_budget_planning_account
+#: code:df_budget_planning.py:61
+#, python-format
+msgid "You can not delete the following indicators of the plan, are being used in accounting operations related with the execution of plan:\n"
+msgstr "No puede quitar los siguientes indicadores, están siendo usados en operaciones contables relacionadas con la ejecución del plan:\n"
+
+#. module: df_budget_planning_account
+#: code:df_budget_planning.py:129
+#, python-format
+msgid "The value must be greater or equal to the execution in this month for that budget concept, that is: %d %s"
+msgstr "El valor debe ser mayor o igual a la ejecución existente en este mes para este concepto presupuestable, la cual es de: %d %s"

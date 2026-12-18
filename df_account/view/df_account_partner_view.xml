@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    	<record id="df_view_partner_property_form_inherit" model="ir.ui.view">
+            <field name="name">df.res.partner.property.form.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="type">form</field>
+            <field name="priority">3</field>
+            <field name="inherit_id" ref="account.view_partner_property_form"/>
+            <field name="arch" type="xml">
+            	<field name="bank_ids" position="replace">
+            		<field name="is_company"></field>
+            		<field colspan="4" name="bank_ids" nolabel="1" context="{'companies': is_company}">
+<!--             			<form string="Bank account" > -->
+<!-- 							<field name="create_date" invisible="1" /> -->
+<!-- 							<field name="company_list" invisible="1" /> -->
+<!-- 							<field name="descendants" invisible="1"/> -->
+<!-- 							<group colspan="2" col="2"> -->
+<!-- 								<field name="holder" required="1" options='{"regex": "^[a-zA-ZáéíóúüÁÉÍÓÚÜ\\-_\\ \\.\\d]+$"}'/> -->
+<!-- 								<field name="denomination" required="1" options='{"regex": "^[a-zA-ZáéíóúüÁÉÍÓÚÜ\\-_\\ \\.\\d]+$"}'/> -->
+<!-- 								<field name="active" select="1"/> -->
+<!-- 							</group> -->
+<!-- 							<group colspan="2" col="2"> -->
+<!-- 								<field name="currency" required="1" /> -->
+<!-- 								<field name="bank_bic" string="IBAN Code"  -->
+<!-- 									options='{"regex": "^(\\d+[\\-|\\ |\\.]{0,1})+\\d+$"}'/> -->
+<!-- 								<field name="acc_number" string="Account Code" required="1" -->
+<!-- 									options='{"regex": "^(\\d{0,40})$"}' /> -->
+<!-- 							</group> -->
+<!-- 							<notebook  colspan="8"> -->
+<!-- 								<page string="Information about the bank agency"> -->
+<!-- 									<group name="bank"> -->
+<!-- 										<group colspan="2" col="2"> -->
+<!-- 					                        <field name="bank"/>	 -->
+<!-- 										</group>	 -->
+<!-- 									</group> -->
+<!-- 								</page> -->
+<!-- 								<page string="Subject"> -->
+<!-- 									<field name="subject" colspan="4" size="10" nolabel="1"/> -->
+<!-- 								</page>	 -->
+<!-- 							</notebook> -->
+<!-- 						</form> -->
+            			<tree string="Bank Details">
+                            <field name="sequence" invisible="1"/>
+                            <field name="acc_number"/>
+                            <field name="holder" />
+							<field name="denomination" />
+							<field name="bank" />
+							<field name="currency" />
+                        </tree>
+            		</field>
+            	</field>
+            </field>
+        </record>
+    </data>
+</openerp>

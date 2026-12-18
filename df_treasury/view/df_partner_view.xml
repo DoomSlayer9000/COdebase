@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+		<record id="df_account_view_partner_property_form_inherit_inherit" model="ir.ui.view">
+            <field name="name">df.account.res.partner.property.form.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="type">form</field>
+            <field name="priority">4</field>
+            <field name="inherit_id" ref="account.view_partner_property_form"/>
+            <field name="arch" type="xml">
+            	<page string="Accounting" position="attributes">
+            		<attribute name="attrs">{'invisible': [('customer', '=', False),('supplier', '=', False),('employee', '=', False)]}</attribute>
+            	</page>
+                <xpath expr="//field[@name='property_account_long_term_receivable']" position="before">
+                	<field name="property_account_various_receivable" attrs="{'invisible': [('customer', '=', False)]}"/>
+                </xpath>
+                <xpath expr="//field[@name='property_account_long_term_payable']"  position="before">
+                	<field name="property_account_various_payable" attrs="{'invisible': [('supplier', '=', False)]}"/>
+                </xpath>
+            </field>
+        </record>
+		<record id="df_account_view_res_partner_reconcile_inherit_inherit" model="ir.ui.view">
+            <field name="name">df.account.view.res.partner.reconcile.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="type">form</field>
+            <field name="priority">3</field>
+            <field name="inherit_id" ref="account.view_res_partner_reconcile"/>
+            <field name="arch" type="xml">
+                <field name="last_reconciliation_date" position="attributes">
+                	<attribute name="attrs">{'invisible': [('customer', '=', False)]}</attribute>
+                </field>
+            </field>
+        </record>
+    </data>
+</openerp>

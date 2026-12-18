@@ -1,0 +1,29 @@
+<openerp>
+	<data>
+
+		<record model="ir.ui.view" id="view_invoice_finance__supplier_form">
+			<field name="name">Invoice Finance Supplier</field>
+			<field name="model">account.invoice</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="df_invoice.df_invoice_supplier_form" />
+			<field name="arch" type="xml">
+				<field name="payment_instrument"
+					attrs="{'readonly':[('state','in',['open','paid','cancel'])]}" 
+					on_change="onchange_contract(contract_id,partner_id,currency_id,context)" />
+			</field>
+		</record>
+
+		<record model="ir.ui.view" id="view_invoice_finance__customer_form">
+			<field name="name">Invoice Finance Customer</field>
+			<field name="model">account.invoice</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="df_invoice.df_invoice_form" />
+			<field name="arch" type="xml">
+				<field name="payment_instrument"
+					attrs="{'readonly':[('state','in',['open','paid','cancel'])]}" 
+					on_change="onchange_contract(contract_id,partner_id,currency_id,context)" />
+			</field>
+		</record>
+
+	</data>
+</openerp>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <!-- Deductions Update -->
+        
+		<record id="view_df_payroll_deductions_list_view" model="ir.ui.view">
+            <field name="name">hr.payroll.deductions.tree</field>
+            <field name="model">hr.payroll.deductions</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Employee Deductions">
+				    <field name="employee_id"/>
+				    <field name="deduction_type_id"/>                    
+                    <field name="amount_cash"/>
+                    <field name="available_amount"/>                    
+                </tree>
+            </field>
+        </record>
+        
+        <record id="view_df_payroll_deductions_filter" model="ir.ui.view">
+            <field name="name">hr.payroll.deductions.select</field>
+            <field name="model">hr.payroll.deductions</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Employee Deductions">
+                    <group col="8" colspan="4">
+  				        <field name="employee_id"/>
+				    	<field name="deduction_type_id"/>                    
+                    	<field name="amount_cash"/>
+                    	<field name="available_amount"/>                    
+                    </group>
+                    <newline/>
+                </search>
+            </field>
+        </record>
+
+        <record id="view_df_employee_deductions_form" model="ir.ui.view">
+            <field name="name">hr.payroll.deductions.form</field>
+            <field name="model">hr.payroll.deductions</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Employee Deduction">
+				    	<field name="employee_id"/>
+				    	<field name="deduction_type_id"/>                    
+                    	<field name="amount_cash"/>
+                    	<field name="available_amount"/>                    
+                </form>
+            </field>
+        </record>
+
+        <record id="action_view_df_payroll_deductions_list_form" model="ir.actions.act_window">
+            <field name="res_model">hr.payroll.deductions</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="view_df_payroll_deductions_list_view"/>
+        </record>
+        <menuitem
+            id="menu_df_payroll_deductions_view"
+            action="action_view_df_payroll_deductions_list_form"
+            parent="hr_payroll.menu_hr_root_payroll"
+            sequence="10"
+            name="Deductions Update"
+        />
+
+        <!-- End Deductions Update -->
+        
+    </data>
+</openerp>

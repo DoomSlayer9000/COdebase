@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+		<!-- Transfer Customer Action -->
+		<record id="df_action_transfer_customer_tree" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.finance.document</field>
+			<field name="context" eval="{'type':'transfer','nature':'credit','pad_r':True,'dom_t':['check','transfer','change_letter','be_payment','liquidity_letter'],'dom_t_c':['check','transfer'],'customer':True,'adv_i':True,'t_i':False}"/>
+			<field name="domain">[('type','=','transfer'),('nature','=','credit')]</field>
+		</record>
+        <record model="ir.actions.act_window.view" id="df_action_transfer_cust_tree">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_finance.df_finance_document_tree_view"/>
+            <field name="act_window_id" ref="df_action_transfer_customer_tree"/>
+        </record>
+        <record model="ir.actions.act_window.view" id="df_action_transfer_cust_form">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="df_finance.df_finance_document_form_view"/>
+            <field name="act_window_id" ref="df_action_transfer_customer_tree"/>
+        </record>
+		<!-- End Transfer Customer Action -->
+
+		<!-- Transfer Customer Menu -->
+		<menuitem id="df_transfer_customer_item_menu" name="Transfer"
+			parent="df_customers_payments_group_menu" action="df_action_transfer_customer_tree"
+			sequence="2" />
+		<!-- End Transfer Customer Menu -->
+		
+		<!-- Transfer Supplier Action -->
+		<record id="df_action_transfer_supplier_tree" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.finance.document</field>
+			<field name="context" eval="{'type':'transfer','nature':'debit','pad_r':True,'dom_t':['check','transfer','change_letter','be_payment','liquidity_letter'],'dom_t_c':['check','transfer'],'supplier':True,'dd_r':True,'adv_i':True,'t_i':False}"/>
+			<field name="domain">[('type','=','transfer'),('nature','=','debit')]</field>
+		</record>
+        <record model="ir.actions.act_window.view" id="df_action_transfer_sup_tree">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_finance.df_finance_document_tree_view"/>
+            <field name="act_window_id" ref="df_action_transfer_supplier_tree"/>
+        </record>
+        <record model="ir.actions.act_window.view" id="df_action_transfer_sup_form">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="df_finance.df_finance_document_form_view"/>
+            <field name="act_window_id" ref="df_action_transfer_supplier_tree"/>
+		</record>
+		<!-- End Transfer Supplier Action -->
+
+		<!-- Transfer Supplier Menu -->
+		<menuitem id="df_transfer_supplier_item_menu" name="Transfer"
+			parent="df_suppliers_payments_group_menu" action="df_action_transfer_supplier_tree"
+			sequence="2" />
+		<!-- End Transfer Supplier Menu -->
+		
+		<!-- Form -->
+		<record id="df_finance_document_form_view_inherit" model="ir.ui.view">
+			<field name="name">finance.document.form.inherit</field>
+    		<field name="model">df.finance.document</field>
+    		<field eval="5" name="priority" />
+			<field name="inherit_id" ref="df_finance.df_finance_document_form_view"/>
+			<field eval="5" name="priority" />
+			<field name="arch" type="xml">
+	        	<xpath expr="//form[@string='Finance Document']/group/field[@name='company_country']" position="after">
+	            	<field name="internal_transfer" invisible="context.get('t_i',True)" on_change="onchange_company_data2(company_id, company_bank_account_id, internal_transfer, context)" />
+	            </xpath>
+	            <!-- <xpath expr="//form[@string='Finance Document']/group/field[@name='partner_id']" position="after">
+	            	<field name="partner_name" attrs="{'invisible': [('internal_transfer','=',False)]}"/>
+	            </xpath>
+	            <xpath expr="//form[@string='Finance Document']/group/field[@name='company_bank_account_id']" position="replace">
+	            	<field name="company_bank_account_id" on_change="onchange_company_data2(company_id,company_bank_account_id, internal_transfer, context)" required="1" context="{'companies':True}" readonly="context.get('account',False)"/>
+	            </xpath> -->
+	            <xpath expr="//form[@string='Finance Document']/notebook/page[@string='Detail Lines']/field[@name='line_ids']" position="replace">
+	            	<field name="line_ids" widget="one2many" mode="tree,form" nolabel="1" colspan="4" required="context.get('ld_r',False)" context="{'type_id':context.get('type',' '),'nature':context.get('nature',' '),'cat_doc_id':type_id,'partner_id':partner_id,'internal_transfer':internal_transfer,'op_r':context.get('op_r',True),'not_adv':context.get('not_adv',False),'not_fund':context.get('not_fund',False)}" on_change="onchange_test_amount(line_ids,context)"/>
+	            </xpath>
+	            <!-- <xpath expr="//form[@string='Finance Document']/group/field[@name='partner_bank_account_id']" position="replace">
+	            	<field string="Bank account" name="partner_bank_account_id" invisible="context.get('pbaid_i',False)" attrs="{'required': [('partner_account', '=', True)]}" on_change="onchange_partner_bank_account_data(partner_id,company_id,partner_bank_account_id, internal_transfer, context)" context="{'supplier':context.get('supplier', False), 'customer':context.get('customer', False)}"/>
+	            </xpath> -->
+	            <xpath expr="//form[@string='Finance Document']/group/field[@name='partner_id']" position="attributes">
+	            	<attribute name="context">{'supplier':context.get('supplier', False), 'customer':context.get('customer', False), 'internal_transfer': internal_transfer}</attribute>
+	            </xpath> 
+	            
+	        </field>
+		</record>
+		<!-- End Form -->
+	</data>
+</openerp>

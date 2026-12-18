@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <!-- General Objective View -->
+            <record model="ir.ui.view" id="df_internal_control_historical_objectivegeneral_tree_view">
+                <field name="name">df.internal.control.historical.objectivegeneral.tree</field>
+                <field name="model">df.internal.control.objectivegeneral</field>
+                <field name="type">tree</field>
+                <field name="arch" type="xml">                   
+                    <tree string="Historical general objectives"
+                    options='{"deletable": false, "addable": null, "selectable": true, "editable": false, "isClarkGable": false}'>
+                        <field name="name" select="1"/>
+                    </tree>                    
+                </field>
+            </record>       
+            
+        <!-- Actions -->                    
+            <record model="ir.actions.act_window" id="df_action_internal_control_historical_objectivegeneral_form">                             
+                <field name="res_model">df.internal.control.objectivegeneral</field>           
+                <field name="view_type">form</field>
+                <field name="view_mode">tree</field>
+                <field name="limit">20</field>       
+                <field name="domain">[('historical', '=', True)]</field>                                  
+            </record>
+
+        <!-- Menus -->
+        <menuitem id="df_internal_control_process_management_process_historical_objective_objectivegeneral_item_menu" 
+        name="Historical General Objective" 
+        parent="df_internal_control_base.df_internal_control_analysis_group_menu" 
+        action="df_action_internal_control_historical_objectivegeneral_form" 
+        sequence="4"/>        
+    
+    </data>
+</openerp>
+ 

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+		<!-- Open Service Verification Form Action -->
+				
+		<record model="ir.actions.act_window" id="df_action_issue_service_verification_tree">
+		<!-- 	<field name="name">Service Verifications</field> -->
+			<field name="res_model">df.issue.service.verification</field>
+		 	<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field> 
+			<field name="domain">[]</field>
+		</record>
+		
+		
+		<!-- Issue Verification Service Form -->
+		<record id="issue_service_verification_form_view" model="ir.ui.view">
+			<field name="name">df.issue.service.verification.form</field>
+			<field name="model">df.issue.service.verification</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Service Verification">
+					<group col="2" colspan="2">											
+						<field name="name" />
+						<field name="order_ids" invisible="True"/>
+						<field name="service_order_id"  domain="[('id', 'not in', eval(order_ids)),('so_result','=','solved')]" on_change="onchange_service_order(service_order_id)" options='{"nocreate": true}'/>
+						<!--<field name="partner_id" colspan="2"  invisible="True" on_change="onchange_partner_id(partner_id, position_id)" />
+						<field name="partner_address_id" on_change="onchange_partner_address_id(partner_address_id, position_id)"  />-->
+						<field name="partner_id" colspan="2"  invisible="True"  />
+						<field name="partner_address_id" />	
+						<field name="responsible_employee_id" />
+											
+					</group>
+					<group colspan="2" col="2">
+						<field name="date" select="1" />
+						<field name="according" select="1" />
+						<field name="position_id" select="1" readonly="True" options='{"rosend": "1"}'/>  
+					</group>    
+					<separator colspan="4" string="Comments"/>
+                    <field name="comments" colspan="4" nolabel="1" />
+                    <separator colspan="4"/>                        
+				</form>
+			</field>
+		</record>
+
+		<!-- Service Verification Search View -->
+		<record model="ir.ui.view" id="issue_service_verification_search_view">
+			<field name="name">df.issue.service.verification.search</field>
+			<field name="model">df.issue.service.verification</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Service Verifications">
+					<filter icon="terp-camera_test"
+                        string="According"
+                        domain="[('according','=',True)]"
+                        help="Show according verification"
+                    />
+                    <filter icon="gtk-cancel"
+                        string="Not According"
+                        domain="[('according','=',False)]"
+                        help="Show not according verification"
+                    />
+					<field name="name" />
+					<field name="service_order_id" select="1"  widget="selection"/>
+					<field name="responsible_employee_id" select="1"  widget="selection" />
+					<newline/>
+					<group expand="0" string="Group By...">
+						<filter string="According" icon="terp-camera_test"
+                            domain="[]" help="Goup by according verification"
+                            context="{'group_by':'according'}" />
+                    </group>
+				</search>
+			</field>
+		</record>
+		
+
+		<!-- Issue Verification Service Tree -->
+		<record id="issue_service_verification_tree_view" model="ir.ui.view">
+			<field name="name">df.issue.service.verification.tree</field>
+			<field name="model">df.issue.service.verification</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree  string="Service Verifications">
+					<field name="name" />
+					<field name="date" />
+					<field name="service_order_id" />
+					<field name="according" />
+					<field name="responsible_employee_id" />
+					<field name="comments" />
+					
+				</tree>
+			</field>
+		</record>
+
+		<!-- Issue Service Verification Group Menu --> 
+		<!--  <menuitem name="Issue Service Verification" id="issue_service_menu" parent="menu_management_issue"  sequence="5"/>--> 
+        <!-- Issue Service Verification Menu Item-->
+        <menuitem name="Service Verifications" action="df_action_issue_service_verification_tree" id="df_issue_service_verification_item_menu" parent="df_issue_support_group_menu" sequence="4" />
+	     
+	</data>
+</openerp>

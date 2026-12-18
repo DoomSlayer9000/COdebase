@@ -1,0 +1,531 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data noupdate="1">
+    <!-- Unidades de medida -->
+   	<record id="product_uom_categ_vol" model="product.uom.categ">
+		<field name="name">Volume / Capacity</field>
+	</record>
+	<record id="product_uom_cc" model="product.uom">
+           <field name="category_id" ref="product_uom_categ_vol"/>
+           <field name="name">mL</field>
+           <field name="factor" eval="1000000"/>
+           <field name="rounding" eval="1.000"></field>
+           <field name="uom_type">smaller</field>
+    </record>
+	<record id="product_uom_lit" model="product.uom">
+           <field name="category_id" ref="product_uom_categ_vol"/>
+           <field name="name">L</field>
+           <field name="factor" eval="1000"/>
+           <field name="rounding" eval="0.001"></field>
+           <field name="uom_type">smaller</field>
+    </record>
+	<record id="product_uom_m3" model="product.uom">
+	    <field name="category_id" ref="product_uom_categ_vol"/>
+	    <field name="name">m³</field>
+	    <field name="factor" eval="1"/>
+	    <field name="rounding" eval="0.000001"></field>
+	</record>
+	<record id="product_uom_lb_uk" model="product.uom">
+	    <field name="category_id" ref="product.product_uom_categ_kgm"/>
+	    <field name="name">lb(UK,US)</field>
+	    <field name="factor" eval="2.204622621849"/>
+	    <field name="rounding" eval="0.001"></field>
+	    <field name="uom_type">smaller</field>
+	</record>
+	<record id="product_uom_lb_es" model="product.uom">
+	    <field name="category_id" ref="product.product_uom_categ_kgm"/>
+	    <field name="name">lb(esp)</field>
+	    <field name="factor" eval="2.173473623811"/>
+	    <field name="rounding" eval="0.001"></field>
+	    <field name="uom_type">smaller</field>
+	</record>
+	<record id="product_uom_categ_area" model="product.uom.categ">
+		<field name="name">Area / Surface</field>
+	</record>
+	<record id="product_uom_m2" model="product.uom">
+           <field name="category_id" ref="product_uom_categ_area"/>
+           <field name="name">m²</field>
+           <field name="factor" eval="1"/>
+           <field name="rounding" eval="0.001"></field>
+    </record>    
+    <record id="product_uom_area" model="product.uom">
+           <field name="category_id" ref="product_uom_categ_area"/>
+           <field name="name">a</field>
+           <field name="factor" eval="0.01"/>
+           <field name="rounding" eval="0.001"></field>
+           <field name="uom_type">bigger</field>
+    </record>
+        <record id="product_uom_ha" model="product.uom">
+           <field name="category_id" ref="product_uom_categ_area"/>
+           <field name="name">ha</field>
+           <field name="factor" eval="0.00001"/>
+           <field name="rounding" eval="0.001"></field>
+           <field name="uom_type">bigger</field>
+    </record>
+    
+    <!-- End Unidades de medida -->
+    
+    <!-- Decimal Precision -->
+     <record forcecreate="True" id="decimal_internal_price" model="decimal.precision">
+            <field name="name">Internal Price</field>
+            <field name="digits" eval="6"/>
+     </record>
+    <!-- End Decimal Precision -->
+    <!-- Location type -->
+         <record id="loc_type_supplier" model="df.location.type">
+         	<field name="name">Supplier Location</field>
+            <field name="code">supplier</field>
+         </record>
+         
+         <record id="loc_type_view" model="df.location.type">
+         	<field name="name">View</field>
+            <field name="code">view</field>
+         </record>
+         
+         <record id="loc_type_internal" model="df.location.type">
+         	<field name="name">Internal Location</field>
+            <field name="code">internal</field>
+         </record>
+         
+         <record id="loc_type_customer" model="df.location.type">
+         	<field name="name">Customer Location</field>
+            <field name="code">customer</field>
+         </record>
+         
+         <record id="loc_type_inventory" model="df.location.type">
+         	<field name="name">Inventory</field>
+            <field name="code">inventory</field>
+         </record>
+         
+         <record id="loc_type_procurement" model="df.location.type">
+         	<field name="name">Procurement</field>
+            <field name="code">procurement</field>
+         </record>
+         
+         <record id="loc_type_production" model="df.location.type">
+         	<field name="name">Production</field>
+            <field name="code">production</field>
+         </record>
+         
+         <record id="loc_type_transit" model="df.location.type">
+         	<field name="name">Transit Location for Inter-Companies Transfers</field>
+            <field name="code">transit</field>
+         </record>
+         <!-- End location type -->
+         
+        <!-- Stock Location -->
+        <!-- Stock Location Heredados -->
+        <record id="stock.stock_location_locations" model="stock.location">
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        <record id="stock.stock_location_locations_partner" model="stock.location">
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        <record id="stock.stock_location_locations_virtual" model="stock.location">
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        <record id="stock.stock_location_scrapped" model="stock.location">
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="stock.location_inventory" model="stock.location">
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        <record id="stock.location_procurement" model="stock.location">
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        <record id="stock.location_production" model="stock.location">
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        <record id="stock.stock_location_suppliers" model="stock.location">
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        <record id="stock.stock_location_customers" model="stock.location">
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <!-- Stock Location nuevos -->
+        <record id="stock_location_initial_load" model="stock.location">
+            <field name="name">Initial Load</field>
+            <field name="usage">inventory</field>
+            <field eval="NULL" name="company_id" />
+            <field name="company_id" ref="base.main_company"/>
+            <field name="location_id" 
+            	ref="stock.stock_location_locations_virtual"/>
+        </record>
+        
+        <record id="stock_location_inventory_transfer" model="stock.location">
+            <field name="name">Inventory Transfer</field>
+            <field name="usage">inventory</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="location_id" 
+            	ref="stock.stock_location_locations_virtual"/>
+        </record>
+        <record id="stock_location_expenses" model="stock.location">
+            <field name="name">Expenses</field>
+            <field name="usage">production</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="location_id" 
+            	ref="stock.stock_location_locations_virtual"/>
+        </record>
+        <record id="stock_location_incomes" model="stock.location">
+            <field name="name">Incomes</field>
+            <field name="usage">production</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="location_id" 
+            	ref="stock.stock_location_locations_virtual"/>
+        </record>
+        <record id="stock_location_revaluation" model="stock.location">
+            <field name="name">Revaluation</field>
+            <field name="usage">inventory</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="location_id" 
+            	ref="stock.stock_location_locations_virtual"/>
+        </record>
+        <record id="stock_location_surplus" model="stock.location">
+            <field name="name">Surplus</field>
+            <field name="usage">inventory</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="location_id" 
+            	ref="stock.stock_location_locations_virtual"/>
+        </record>        
+        <!-- Resource:ir.sequence -->
+        
+        <record id="seq_type_df_stock_move" model="ir.sequence.type">
+            <field name="name">Stock Documents</field>
+            <field name="code">df.stock.doc.seq</field>
+        </record>
+        <record id="seq_1" model="ir.sequence">
+            <field name="name">Informes de recepción</field>
+            <field name="code">df.stock.doc.seq</field>
+            <field name="prefix">IR-%(year)s</field>
+            <field name="padding">6</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <record id="seq_2" model="ir.sequence">
+            <field name="name">Vales de salida</field>
+            <field name="code">df.stock.doc.seq</field>
+            <field name="prefix">VS-%(year)s</field>
+            <field name="padding">6</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record> 
+        
+        <record id="seq_3" model="ir.sequence">
+            <field name="name">Carga Inicial de Inventarios</field>
+            <field name="code">df.stock.doc.seq</field>
+            <field name="prefix">CI-%(year)s</field>
+            <field name="padding">6</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <record id="seq_4" model="ir.sequence">
+            <field name="name">Transferencias recibidas</field>
+            <field name="code">df.stock.doc.seq</field>
+            <field name="prefix">TR-%(year)s</field>
+            <field name="padding">6</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <record id="seq_5" model="ir.sequence">
+            <field name="name">Transferencias enviadas</field>
+            <field name="code">df.stock.doc.seq</field>
+            <field name="prefix">TE-%(year)s</field>
+            <field name="padding">6</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <record id="seq_6" model="ir.sequence">
+            <field name="name">Entregas de productos terminados</field>
+            <field name="code">df.stock.doc.seq</field>
+            <field name="prefix">EPT-%(year)s</field>
+            <field name="padding">6</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <record id="seq_7" model="ir.sequence">
+            <field name="name">Vales de devolución</field>
+            <field name="code">df.stock.doc.seq</field>
+            <field name="prefix">DEV-%(year)s</field>
+            <field name="padding">6</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <record id="seq_8" model="ir.sequence">
+            <field name="name">Ajustes de inventarios</field>
+            <field name="code">df.stock.doc.seq</field>
+            <field name="prefix">AJU-%(year)s</field>
+            <field name="padding">6</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <record id="seq_9" model="ir.sequence">
+            <field name="name">Despachos</field>
+            <field name="code">df.stock.doc.seq</field>
+            <field name="prefix">DES-%(year)s</field>
+            <field name="padding">6</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <record id="seq_10" model="ir.sequence">
+            <field name="name">Devoluciones a proveedor</field>
+            <field name="code">df.stock.doc.seq</field>
+            <field name="prefix">DEP-%(year)s</field>
+            <field name="padding">6</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_11" model="ir.sequence">
+            <field name="name">Movimientos Internos</field>
+            <field name="code">df.stock.doc.seq</field>
+            <field name="prefix">MovINT-%(year)s</field>
+            <field name="padding">6</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+               
+        <!-- Resource: df.stock.move.type -->
+        
+        <record id="mov_0" model="df.stock.move.type">
+        	<field name="name">Carga Inicial</field>
+        	<field name="title">CARGA INICIAL</field>
+		<field name="type">in</field>
+		<field eval="False" name="auto_price" />
+		<field eval="True" name="initial_load" />
+		<field eval="True" name="requires_receiver" />
+        	<field name="sequence_id" ref="seq_3"/>
+        	<field name="location_config">fixed</field>
+        	<field name="location_id" ref="stock_location_initial_load"/>
+        </record>
+                
+        <record id="mov_1" model="df.stock.move.type">
+        	<field name="name">Compras a proveedores</field>
+        	<field name="title">INFORME DE RECEPCIÓN</field>
+		<field name="type">in</field>
+		<field eval="False" name="auto_price" />
+        	<field name="invoice_config">creates_manual_invoice</field>
+			<field eval="True" name="requires_receiver" />
+			<field eval="True" name="requires_transporter" />
+        	<field name="location_config">children</field>        	
+        	<field name="sequence_id" ref="seq_1"/>
+		<field name="location_id" ref="stock.stock_location_suppliers"/>
+        </record>
+        
+        <record id="mov_2" model="df.stock.move.type">
+        	<field name="name">Recepción desde almacén</field>
+        	<field name="title">TRANSFERENCIA RECIBIDA DESDE ALMACÉN</field>
+			<field name="type">in</field>
+			<field eval="False" name="auto_price" />
+			<field eval="True" name="automatic_process" />
+        	<field eval="True" name="requires_receiver" />
+        	<field eval="True" name="requires_remote_warehouse" />        	
+        	<field name="sequence_id" ref="seq_4"/>
+		<field name="location_id" ref="stock_location_inventory_transfer"/>
+        </record>
+        
+        <record id="mov_3" model="df.stock.move.type">
+        	<field name="name">Recepción desde unidad</field>
+        	<field name="title">TRANSFERENCIA RECIBIDA DESDE UNIDAD</field>
+		<field name="type">in</field>
+		<field eval="False" name="auto_price" />
+		<field eval="True" name="requires_receiver" />
+        	<field eval="True" name="requires_remote_company" />
+        	<field name="sequence_id" ref="seq_4"/>
+		<field name="location_id" ref="stock_location_inventory_transfer"/>
+        </record>
+        
+        <record id="mov_4" model="df.stock.move.type">
+        	<field name="name">Recepción de producción terminada</field>
+        	<field name="title">ENTREGA DE PRODUCTOS TERMINADOS AL ALMACEN</field>
+		<field name="type">in</field>
+		<field eval="False" name="auto_price" />
+		<field eval="True" name="requires_receiver" />
+        	<field eval="True" name="requires_remote_cost_center" />
+        	<field name="sequence_id" ref="seq_6"/>
+		<field name="location_id" ref="stock.location_production"/>
+        </record>
+        <record id="mov_5" model="df.stock.move.type">
+        	<field name="name">Devolución desde proceso productivo</field>
+        	<field name="title">VALE DE DEVOLUCIÓN</field>
+		<field name="type">in</field>
+		<field eval="False" name="auto_price" />
+		<field eval="True" name="requires_receiver" />
+        	<field eval="True" name="requires_remote_cost_center" />
+        	<field name="sequence_id" ref="seq_7"/>
+		<field name="location_id" ref="stock.location_production"/>
+        </record>
+        
+        <record id="mov_6" model="df.stock.move.type">
+        	<field name="name">Devolución desde proceso no productivo</field>
+        	<field name="title">VALE DE DEVOLUCIÓN</field>
+		<field name="type">in</field>
+		<field eval="False" name="auto_price" />
+		<field eval="True" name="requires_receiver" />
+        	<field eval="True" name="requires_remote_cost_center" />
+        	<field name="sequence_id" ref="seq_7"/>
+		<field name="location_id" ref="stock_location_expenses"/>
+        </record>
+        
+        <record id="mov_7" model="df.stock.move.type">
+        	<field eval="True" name="requires_receiver" />
+		<field name="name">Ajuste de inventario (Sobrantes)</field>
+		<field name="title">AJUSTE DE INVENTARIO POR SOBRANTES</field>
+		<field name="type">in</field>
+		<field eval="True" name="auto_price" />
+		<field eval="True" name="is_adjustment" />
+		<field eval="True" name="requires_receiver" />
+        	<field name="sequence_id" ref="seq_8"/>
+		<field name="location_id" ref="stock_location_surplus"/>
+        </record>
+        
+        <record id="mov_8" model="df.stock.move.type">
+        	<field name="name">Aumento de precios</field>
+        	<field name="title">AJUSTE DE INVENTARIO POR AUMENTO DE PRECIOS</field>
+		<field name="type">in</field>
+		<field eval="False" name="auto_price" />
+		<field eval="True" name="zero_quantity" />
+		<field eval="True" name="is_adjustment" />
+        	<field name="sequence_id" ref="seq_8"/>
+		<field name="location_id" ref="stock_location_revaluation"/>
+        </record>  
+        
+
+
+        <record id="mov_9" model="df.stock.move.type">
+        	<field name="name">Venta a terceros</field>
+        	<field name="title">DESPACHO</field>
+			<field name="type">out</field>
+			<field eval="True" name="auto_price" />
+			<field eval="False" name="zero_quantity" />
+			<field eval="True" name="requires_external_receiver" />
+			<field eval="True" name="requires_deliverer" />
+			<field eval="True" name="requires_transporter" />
+	        <field name="invoice_config">requires_invoice_closed</field>
+	        <field name="sequence_id" ref="seq_9"/>
+			<field name="location_id" ref="stock.stock_location_customers"/>
+        </record>
+
+        <record id="mov_11" model="df.stock.move.type">
+        	<field name="name">Devolución de mercancía a proveedor</field>
+        	<field name="title">DEVOLUCIÓN A PROVEEDOR</field>
+		<field name="type">out</field>
+		<field eval="False" name="auto_price" />
+		<field eval="True" name="requires_external_receiver" />
+		<field eval="True" name="requires_deliverer" />
+		<field name="invoice_config">not_invoice</field>
+		<field name="location_config">children</field>
+		<field name="sequence_id" ref="seq_10"/>
+		<field name="location_id" ref="stock.stock_location_suppliers"/>
+        </record> 
+        
+        <record id="mov_12" model="df.stock.move.type">
+        	<field name="name">Salida para almacén</field>
+        	<field name="title">TRANSFERENCIA EMITIDA A ALMACÉN</field>
+		<field name="type">out</field>
+		<field eval="True" name="auto_price" />
+		<field eval="True" name="requires_receiver" />
+		<field eval="True" name="requires_deliverer" />
+		<field eval="True" name="requires_remote_warehouse" />        	
+		<field name="sequence_id" ref="seq_5"/>
+		<field name="location_id" ref="stock_location_inventory_transfer"/>
+        </record> 
+         
+        <record id="mov_13" model="df.stock.move.type">
+        	<field name="name">Salida para unidad</field>
+        	<field name="title">TRANSFERENCIA EMITIDA A UNIDAD</field>
+		<field name="type">out</field>
+		<field eval="True" name="auto_price" />
+		<field eval="True" name="requires_receiver" />
+		<field eval="True" name="requires_deliverer" />
+		<field eval="True" name="requires_remote_company" />
+		<field name="sequence_id" ref="seq_5"/>
+		<field name="location_id" ref="stock_location_inventory_transfer"/>
+        </record>
+        
+        <record id="mov_14" model="df.stock.move.type">
+        	<field name="name">Salida para proceso productivo</field>
+        	<field name="title">VALE DE SALIDA</field>
+		<field name="type">out</field>
+		<field eval="True" name="auto_price" />
+		<field eval="True" name="requires_receiver" />
+		<field eval="True" name="requires_deliverer" />
+		<field eval="True" name="requires_remote_cost_center" />
+		<field name="sequence_id" ref="seq_2"/>
+		<field name="location_id" ref="stock.location_production"/>
+        </record>
+              
+        <record id="mov_15" model="df.stock.move.type">
+        	<field name="name">Salida para proceso no productivo</field>
+        	<field name="title">VALE DE SALIDA</field>
+		<field name="type">out</field> 
+		<field eval="True" name="auto_price" />
+		<field eval="True" name="requires_receiver" />
+		<field eval="True" name="requires_deliverer" />           
+		<field eval="True" name="requires_remote_cost_center" />
+		<field name="sequence_id" ref="seq_2"/>
+		<field name="location_id" ref="stock_location_expenses"/>
+        </record>
+        
+        <record id="mov_16" model="df.stock.move.type">
+        	<field name="name">Ajuste de inventario (Faltantes)</field>
+        	<field name="title">AJUSTE DE INVENTARIO POR FALTANTE</field>
+		<field name="type">out</field>
+		<field eval="True" name="auto_price" />
+		<field eval="True" name="is_adjustment" />
+		<field eval="True" name="requires_deliverer" />
+		<field name="sequence_id" ref="seq_8"/>
+		<field name="location_id" ref="stock.location_inventory"/>
+        </record>
+        
+         <record id="mov_17" model="df.stock.move.type">
+        	<field name="name">Ajuste de inventario (Pérdidas)</field>
+        	<field name="title">AJUSTE DE INVENTARIO POR PÉRDIDA</field>
+		<field name="type">out</field>
+		<field eval="True" name="auto_price" />
+		<field eval="True" name="is_adjustment" />
+		<field eval="True" name="requires_deliverer" />
+		<field name="sequence_id" ref="seq_8"/>
+		<field name="location_id" ref="stock.stock_location_scrapped"/>
+        </record>
+        <record id="mov_18" model="df.stock.move.type">
+        	<field name="name">Ajuste de inventario (Mermas dentro de la norma)</field>
+        	<field name="title">AJUSTE DE INVENTARIO POR MERMA</field>
+		<field name="type">out</field>
+		<field eval="True" name="auto_price" />
+		<field eval="True" name="is_adjustment" />
+		<field eval="True" name="requires_deliverer" />
+		<field name="sequence_id" ref="seq_8"/>
+		<field name="location_id" ref="stock_location_expenses"/>
+        </record>
+                 
+        <record id="mov_20" model="df.stock.move.type">
+        	<field name="name">Disminición de precios</field>
+        	<field name="title">AJUSTE DE INVENTARIO POR DISMINUCIÓN DE PRECIOS</field>
+		<field name="type">out</field>
+		<field eval="False" name="auto_price" />
+		<field eval="True" name="is_adjustment" />
+		<field name="sequence_id" ref="seq_8"/>
+		<field name="zero_quantity">True</field>
+		<field name="location_id" ref="stock_location_revaluation"/>
+        </record>
+
+        <record id="mov_21" model="df.stock.move.type">
+        	<field name="name">Movimientos Internos</field>
+        	<field name="title">MOVIMIENTOS INTERNOS</field>
+		<field name="type">out</field>
+		<field eval="True" name="auto_price" />
+		<field name="sequence_id" ref="seq_11"/>
+		<field name="location_id" ref="stock.stock_location_locations"/>
+        </record>
+    </data>
+</openerp>

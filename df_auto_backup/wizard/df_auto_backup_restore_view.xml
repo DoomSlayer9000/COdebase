@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<openerp>
+	<data>
+		<record model="ir.ui.view" id="view_restore_form">
+			<field name="name">Database Restore</field>
+			<field name="model">df.auto.backup.restore</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Database Restore">
+					<group colspan="4" col="8">
+						<group colspan="1">
+							<field name="config_logo" widget="image" width="220"
+								height="130" nolabel="1" colspan="1" />
+							<newline />
+							<label colspan="4" width="220"
+								string="This wizard helps you restore the database auto backup to a new database. After restore the database, this one will be available in the login interface." />
+							<label colspan="4" width="220" />
+							<label colspan="4" width="220"
+								string="Please be patient, this operation may take a few minutes (depending on the number of modules installed in the backup)..." />
+							<field name="state" invisible="1" />
+						</group>
+						<separator orientation="vertical" colspan="1" rowspan="12" />
+						<group colspan="6">
+							<separator string="Restore New Database"
+								colspan="4" />
+							<group states="init" colspan="4">
+								<field name="name" colspan="4"/>
+							</group>
+							<group states="done" colspan="4">
+								<label
+									string="The selected backup has been successfully restored. You must logout and login in the restored database to view the changes."
+									colspan="4" />
+							</group>
+						</group>
+					</group>
+					<group colspan="8" col="8" states="init">
+						<separator string="" colspan="8" />
+						<label colspan="6" width="220" />
+						<button special="cancel" string="Cancel" icon="gtk-cancel"
+							colspan="1" />
+						<button name="restore" string="Restore" type="object"
+							icon="gtk-revert-to-saved" colspan="1" />
+					</group>
+					<group colspan="8" col="8" states="done">
+						<separator string="" colspan="8" />
+						<label colspan="7" width="220" />
+						<button special="cancel" string="Close" icon="gtk-ok" />
+					</group>
+				</form>
+			</field>
+		</record>        
+	</data>
+</openerp>

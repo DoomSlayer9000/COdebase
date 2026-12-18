@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+    <!--Created on August, 2013 - author: ann -->
+    <data>
+    	   <record model="ir.ui.view" id="df_finance_report_wizard_form_view">
+                <field name="name">df.finance.report.wizard.form</field>
+                <field name="model">df.finance.report.wizard</field>
+                <field name="type">form</field>
+                <field name="arch" type="xml">
+                  <form string="Print Finance Report">
+                         <group>
+                             <field name="report_template"/>
+                             <label string="" colspan='4' />
+                         </group>
+						 <newline/>
+                         <separator string="Filters" />
+                         <newline/>
+						 <notebook>
+				                 <page string="Generals">
+				                              <field name="currency_id" widget="selection" on_change="on_change_currency(currency_id)"/> 
+					                           <field name="type_id" attrs="{'readonly': [('report_template','!=','df_finance_multi_query')]}"/>
+				                               <field name="partner_id" attrs="{'readonly': [('report_template','!=','df_finance_multi_query')]}"/> 
+				                               <field name="analytic_id" attrs="{'readonly': [('report_template','not in',['df_finance_multi_query','df_finance_submayor'])]}"/>
+				                               <field name="indicator_id" widget="selection" attrs="{'readonly': [('report_template','!=','df_finance_multi_query')]}"/>
+				                               <field name="state" attrs="{'required': [('report_template','=','df_finance_multi_query')], 'readonly': [('report_template','!=','df_finance_multi_query')]}" /> 
+				                               <field name="emission_date_min" attrs="{'readonly':['|',('state','=','transit'), ('report_template','=','df_finance_last_statement')]}"/> 
+							                   <field name="emission_date_max" attrs="{'readonly': [('report_template','=','df_finance_last_statement')]}" /> 
+				                 </page>
+								 <page string="Bank Accounts">
+										<field name="bank_account_dummy_ids" invisible="1"/>
+										<field name="company_bank_account_ids" options="{&quot;nocreate&quot;: true, &quot;isClarkGable&quot;: false, &quot;deletable&quot;: true}" domain="[('id','in', eval(bank_account_dummy_ids))]" nolabel="1">
+											<tree options="{&quot;nocreate&quot;: true, &quot;isClarkGable&quot;: false}"> 
+												<field name="acc_number"/>
+												<field name="holder"/>
+                                                <field name="bank"/>
+											</tree>
+										</field>             
+								</page> 
+								<page string="Analytic Accounts" attrs = "{'invisible': [('report_template','!=', 'df_finance_carrying_indicator')]}" >
+									<field name="analytic_account_dummy_ids" invisible="1"/>
+									<field name="analytic_account_ids" options="{&quot;nocreate&quot;: true, &quot;isClarkGable&quot;: false, &quot;deletable&quot;: true}" domain="[('id','in', eval(analytic_account_dummy_ids))]" nolabel="1">
+											<tree options="{&quot;nocreate&quot;: true, &quot;isClarkGable&quot;: false}"> 
+												<field name="name"/>
+												<field name="code"/>
+                                                <field name="type"/>
+											</tree>									
+								   </field> 
+								</page>
+								 <page string="Details" attrs = "{'invisible':['|', '&amp;', ('report_template','in',[False,'df_finance_submayor']),('state','!=','issued'),('type_id','!=', False) ]}">
+								   
+								   <!-- Only appear in view for df_finance_multi_query-->
+								   <group attrs="{'invisible': [('report_template','!=','df_finance_multi_query')]}">
+								   	<field name="no_cancelled" attrs="{'invisible':[('state','!=','issued')]}"/>  
+								    <newline/>
+								    <field name="detail_credit_debit" attrs="{'invisible':[('type_id','!=',False)]}"/>
+								    <label string="" colspan='4' />
+								   </group>
+
+								   <!-- Only appear in a view for df_finance_last_balance and df_finance_last_statement -->
+								   <group attrs = "{'invisible': [('report_template','not in', ['df_finance_last_balance','df_finance_last_statement'])]}">
+								   		<!-- Only appear in view for df_finance_last_balance-->
+								   		<field name="group_by"/>
+								   		<field name="no_show_balance_zero" attrs = "{'invisible': [('report_template','!=','df_finance_last_balance')]}"/>			
+								   		<label string="" colspan='2' />
+								   </group>	
+								   
+								   <!-- Only appear in view for df_finance_last_statement-->
+
+								   <group attrs = "{'invisible': [('report_template','!=','df_finance_last_statement')]}">	
+								   	   <field name="show_cancel"/>
+								   	   <newline/>
+								   	   <field name="calculate_surcharge_transit"/>
+								   	   <field name="percent_surcharge" attrs = "{'readonly': [('calculate_surcharge_transit','=',False)]}"/>
+								   </group>
+		
+								   
+								   <!-- Only appear in view for df_finance_carrying_indicator-->
+								   <group attrs = "{'invisible': [('report_template','!=','df_finance_carrying_indicator')]}" >
+								   		<field name="detail_analytic_account"/>
+								   		<newline/>
+								   		<field name="detail_flow" attrs="{'required':[('report_template','=','df_finance_carrying_indicator')]}" />
+								   		<label string="" colspan='4' />
+								   </group>
+								   
+ 								   <newline/>
+								   <newline/>
+								</page> 
+								<page string="Approval">
+									<group>
+										<separator string = "Notes"/>
+										<newline/>
+										<field name="notes" nolabel="1"/>
+									</group>
+								</page>      
+							</notebook> 
+							<newline/>			
+							<separator/>
+							<newline/>
+							<group col="6"> 
+									<label string=" " colspan="4"/> 
+									<button icon="gtk-cancel" special="cancel" string="Cancel"/> 
+									 <button name="print_report" string="Print" type="object" icon="gtk-print"/> 
+								</group> 
+					</form>
+                </field>
+            </record>
+            
+            <record id="df_finance_wizard_export_form" model="ir.ui.view">
+            <field name="name">df.finance.wizard.report.export</field>
+            <field name="model">df.finance.wizard.report.export</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Export Report">
+                	<group colspan="4">
+                        <group colspan="4">
+                            <separator string="Export done" colspan="4"/>
+                            <field name="file_name" invisible="1"/>
+                            <field name="data" nolabel="1" readonly="1" filename="file_name" colspan="4"/>
+                        </group>
+                    </group>
+                    <group colspan="8" col="8">
+                        <separator string="" colspan="8"/>
+                        <button icon="gtk-close" name="act_destroy"  string="_Close" type="object"/>
+                    </group>
+                </form>
+            </field>
+        </record>
+    
+ <!-- The Action-->
+            <record model="ir.actions.act_window" id="df_finance_report_wizard_action">
+                <field name="name">Finance Report</field>
+                <field name="type">ir.actions.act_window</field>
+                <field name="res_model">df.finance.report.wizard</field>
+                <field name="view_type">form</field>
+                <field name="view_mode">form</field>
+                <field name="view_id" ref="df_finance_report_wizard_form_view"/>
+                <field name="target">new</field>
+            </record>
+
+			<menuitem id="object_name_menu" name="Finance Reports" parent="df_general_report_group_menu" action="df_finance_report_wizard_action"/>
+
+    </data>
+</openerp>

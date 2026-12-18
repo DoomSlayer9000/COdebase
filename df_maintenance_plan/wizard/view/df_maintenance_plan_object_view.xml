@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+		<record id="df_maintenance_plan_objects_form_view" model="ir.ui.view">
+            <field name="name">Select objects</field>
+            <field name="model">df.maintenance.plan.objects</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Select objects to plan">
+                    <group colspan="4" col="4"> 
+                    	<field name="selection_type"/> 
+                    	<group colspan="2" col="2"/> 
+                    </group>                   
+                    <field name="object_category_ids" invisible="1"/>
+                    <field colspan="4" name="object_ids" options='{"nocreate": true}' nolabel="1" attrs="{'invisible': [('selection_type','=','all')]}"
+                           domain="[('category_tool_id.id','in', eval(object_category_ids)),('maintenance_template_id', '!=', False)]"/> 
+                    <group colspan="4" col="5"> 
+                        <separator string="" colspan="4"/>  
+                        <group colspan="2" col="2"/>                     
+                        <button icon="STOCK_GO_FORWARD" string="Plan" name="create_plan" type="object" context="{'object_category_ids':eval(object_category_ids)}"/>
+                        <button special="cancel" string="Close" icon="gtk-cancel"/> 
+                    </group>                   
+                 </form>
+            </field>
+        </record>
+        
+        <record id="df_action_maintenance_plan_object_form" model="ir.actions.act_window">
+            <field name="name">Select objects to plan</field>        
+            <field name="res_model">df.maintenance.plan.objects</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>        
+        
+    </data>
+</openerp>

@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data noupdate="False">
+        
+		<!-- REGLAS SALARIALES -->
+		
+		<!-- VALORES FIJOS -->
+		
+		<record id="hr_rule_basic_horbase190" model="hr.salary.rule">
+            <field name="name">Horas base sueldista</field>
+            <field name="sequence" eval="1"/>
+            <field name="code">horbase_sueld</field>
+            <field name="appears_on_payslip" eval="False"/>
+            <field name="category_id" ref="hr_rule_category_FIJOS"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">fix</field>
+            <field name="amount_fix">190.6</field>
+        </record>
+        
+        <record id="hr_rule_basic_horlabdia" model="hr.salary.rule">
+            <field name="name">Horas laborables por día</field>
+            <field name="sequence" eval="1"/>
+            <field name="code">horlabdia</field>
+            <field name="appears_on_payslip" eval="False"/>
+            <field name="category_id" ref="hr_rule_category_FIJOS"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">fix</field>
+            <field name="amount_fix">7.95</field>
+        </record>
+        
+        <record id="hr_rule_basic_maxvacdia" model="hr.salary.rule">
+            <field name="name">Máximo vacaciones días</field>
+            <field name="sequence" eval="1"/>
+            <field name="code">maximo_vacdias</field>
+            <field name="appears_on_payslip" eval="False"/>
+            <field name="category_id" ref="hr_rule_category_FIJOS"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">fix</field>
+            <field name="amount_fix">2.18</field>
+        </record>
+        
+        <record id="hr_rule_basic_porcientoft" model="hr.salary.rule">
+            <field name="name">Porciento fuerza de trabajo</field>
+            <field name="sequence" eval="1"/>
+            <field name="code">porciento_ft</field>
+            <field name="appears_on_payslip" eval="False"/>
+            <field name="category_id" ref="hr_rule_category_FIJOS"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">fix</field>
+            <field name="amount_fix">20.00</field>
+        </record>
+        
+        <record id="hr_rule_basic_porcientovac" model="hr.salary.rule">
+            <field name="name">Porciento para vacaciones</field>
+            <field name="sequence" eval="1"/>
+            <field name="code">porciento_vac</field>
+            <field name="appears_on_payslip" eval="False"/>
+            <field name="category_id" ref="hr_rule_category_FIJOS"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">fix</field>
+            <field name="amount_fix">9.09</field>
+        </record>
+        
+        <record id="hr_rule_basic_porcientoss" model="hr.salary.rule">
+            <field name="name">Porciento seguridad social</field>
+            <field name="sequence" eval="1"/>
+            <field name="code">porciento_ss</field>
+            <field name="appears_on_payslip" eval="False"/>
+            <field name="category_id" ref="hr_rule_category_FIJOS"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">fix</field>
+            <field name="amount_fix">14.00</field>
+        </record>
+
+		<record id="hr_rule_basic_valorcero" model="hr.salary.rule">
+            <field name="name">Valor cero</field>
+            <field name="sequence" eval="1"/>
+            <field name="code">cero</field>
+            <field name="appears_on_payslip" eval="False"/>
+            <field name="category_id" ref="hr_rule_category_FIJOS"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">fix</field>
+            <field name="amount_fix">0.00</field>
+        </record>
+        
+        <record id="hr_rule_basic_porc_est" model="hr.salary.rule">
+            <field name="name">Porciento para aplicar a la estimulación</field>
+            <field name="sequence" eval="1"/>
+            <field name="code">porc_est</field>
+            <field name="appears_on_payslip" eval="False"/>
+            <field name="category_id" ref="hr_rule_category_FIJOS"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">fix</field>
+            <field name="amount_fix">30</field>
+        </record>
+        
+        <record id="hr_rule_fix_veinte" model="hr.salary.rule">
+            <field name="name">Valor veinte</field>
+            <field name="sequence" eval="1"/>
+            <field name="code">veinte</field>
+            <field name="appears_on_payslip" eval="False"/>
+            <field name="category_id" ref="hr_rule_category_FIJOS"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">fix</field>
+            <field name="amount_fix">20.00</field>
+        </record>
+	    
+        <!-- CODIGO PYTHON -->
+		
+		<record id="hr_rule_salariobasico" model="hr.salary.rule">
+            <field name="name">Salario Básico</field>
+            <field name="sequence" eval="10"/>
+            <field name="code">salario_basico</field>
+            <field name="category_id" ref="hr_payroll.BASIC"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = worked_day.basic_salary * worked_day.number_of_hours / horbase_sueld</field>
+        </record>
+        
+        <record id="hr_rule_otrossalarios" model="hr.salary.rule">
+            <field name="name">Otros salarios</field>
+            <field name="sequence" eval="10"/>
+            <field name="code">otros_salarios</field>
+            <field name="category_id" ref="hr_payroll.BASIC"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = (worked_day.total_salary - worked_day.basic_salary) * worked_day.number_of_hours / horbase_sueld</field>
+        </record>
+        
+        <record id="hr_rule_movilizacion_menos_10dias" model="hr.salary.rule">
+            <field name="name">Movilización militar menos de diez dias sueldista</field>
+            <field name="sequence" eval="10"/>
+            <field name="code">mov_menos_10dias</field>
+            <field name="category_id" ref="hr_payroll.BASIC"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">h_mov10 = reasons_to_pay['MM1']
+result = h_mov10 * contract.wage / horbase_sueld</field>
+        </record>
+        
+        <record id="hr_rule_movilizacion_mas_10dias" model="hr.salary.rule">
+            <field name="name">Movilización militar mas de diez dias sueldista</field>
+            <field name="sequence" eval="10"/>
+            <field name="code">mov_mas_10dias</field>
+            <field name="category_id" ref="hr_payroll.BASIC"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">h_mov10 = reasons_to_pay['MM2']
+result = h_mov10 * contract.wage / horbase_sueld</field>
+        </record>
+		        
+		<record id="hr_rule_acumvacimp" model="hr.salary.rule">
+            <field name="name">Acumulado vacaciones importe</field>
+            <field name="sequence" eval="12"/>
+            <field name="code">acum_vacimp</field>
+            <field name="category_id" ref="hr_payroll.BASIC"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = (salario_basico + otros_salarios + mov_menos_10dias + mov_mas_10dias) * porciento_vac / 100</field>
+        </record>		        		
+        
+        <record id="hr_rule_acumvacdias" model="hr.salary.rule">
+            <field name="name">Acumulado vacaciones días</field>
+            <field name="sequence" eval="12"/>
+            <field name="code">acum_vacdias</field>
+            <field name="category_id" ref="hr_payroll.BASIC"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">h_mov_menos10 = reasons_to_pay['MM1']
+h_mov_mas10 = reasons_to_pay['MM2']
+acumula = (worked_day.number_of_hours + h_mov_menos10 + h_mov_mas10) /  horlabdia * porciento_vac / 100
+result = maximo_vacdias if acumula > maximo_vacdias else acumula</field>
+        </record>
+        
+        <record id="hr_rule_contribucionft" model="hr.salary.rule">
+            <field name="name">Contribución fuerza de trabajo</field>
+            <field name="sequence" eval="15"/>
+            <field name="code">contribucion_ft</field>
+            <field name="appears_on_payslip" eval="False"/>
+            <field name="category_id" ref="hr_payroll.BASIC"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = (salario_basico + otros_salarios + acum_vacimp) * porciento_ft / 100</field>
+        </record>
+        		
+		<record id="hr_rule_contribucionss" model="hr.salary.rule">
+            <field name="name">Contribución seguridad social</field>
+            <field name="sequence" eval="15"/>
+            <field name="code">contribucion_ss</field>
+            <field name="appears_on_payslip" eval="False"/>
+            <field name="category_id" ref="hr_payroll.BASIC"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result =  (salario_basico + otros_salarios + acum_vacimp) * porciento_ss / 100</field>
+        </record>
+        
+        <record id="hr_rule_descuentopension" model="hr.salary.rule">
+            <field name="name">Descuento de pensión</field>
+            <field name="sequence" eval="20"/>
+            <field name="code">descuento_pension</field>
+            <field name="category_id" ref="hr_payroll.DED"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">descuento =  deductions and deductions['pension'] and deductions['pension'].amount_cash or 0.00
+result = descuento if devengado_bruto >= descuento else 0.00</field>
+        </record>
+        
+        <record id="hr_rule_descuentocredito" model="hr.salary.rule">
+            <field name="name">Descuento crédito</field>
+            <field name="sequence" eval="20"/>
+            <field name="code">descuento_credito</field>
+            <field name="category_id" ref="hr_payroll.DED"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">descuento =  deductions and deductions['credito'] and deductions['credito'].amount_cash or 0.00
+saldo =  deductions and deductions['credito'] and deductions['credito'].available_amount or 0.00
+
+descontar = descuento if saldo > descuento else saldo
+monto = devengado_bruto - descuento_pension
+
+result = descontar if monto >= descontar else 0.00</field>
+        </record>
+        
+        <record id="hr_rule_sub_vacdias" model="hr.salary.rule">
+            <field name="name">Submayor de vacaciones dias</field>
+            <field name="sequence" eval="5"/>
+            <field name="code">sub_vacdias</field>
+            <field name="category_id" ref="hr_rule_category_FIJOS"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = holidays.days_accrued</field>
+        </record>
+        
+        <record id="hr_rule_sub_vacimp" model="hr.salary.rule">
+            <field name="name">Submayor de vacaciones importe</field>
+            <field name="sequence" eval="5"/>
+            <field name="code">sub_vacimp</field>
+            <field name="category_id" ref="hr_rule_category_FIJOS"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = holidays.amounts_accrued</field>
+        </record>
+        
+        <record id="hr_rule_disf_vacdias" model="hr.salary.rule">
+            <field name="name">Vacaciones a disfrutar dias</field>
+            <field name="sequence" eval="5"/>
+            <field name="code">disf_vacdias</field>
+            <field name="category_id" ref="hr_rule_category_FIJOS"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = worked_day.holiday_days</field>
+        </record>
+        
+        <record id="hr_rule_disf_vacimp" model="hr.salary.rule">
+            <field name="name">Vacaciones a disfrutar importe</field>
+            <field name="sequence" eval="13"/>
+            <field name="code">disf_vacimp</field>
+            <field name="category_id" ref="hr_payroll.GROSS"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">denom = sub_vacdias + acum_vacdias
+if denom != 0.00:
+    result = ( sub_vacimp + acum_vacimp ) / denom * disf_vacdias
+else:
+    result = 0.0</field>
+        </record>
+        
+        <record id="hr_rule_devengadobruto" model="hr.salary.rule">
+            <field name="name">Devengado bruto</field>
+            <field name="sequence" eval="15"/>
+            <field name="code">devengado_bruto</field>
+            <field name="category_id" ref="hr_payroll.GROSS"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = salario_basico + otros_salarios + disf_vacimp + mov_menos_10dias + mov_mas_10dias</field>
+        </record>
+        
+        <record id="hr_rule_sub_acum_vacdias" model="hr.salary.rule">
+            <field name="name">Submayor de vacaciones acumulado dias</field>
+            <field name="sequence" eval="23"/>
+            <field name="code">sub_acum_vacdias</field>
+            <field name="category_id" ref="hr_payroll.NET"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = sub_vacdias + acum_vacdias - disf_vacdias</field>
+        </record>
+        
+        <record id="hr_rule_sub_acum_vacimp" model="hr.salary.rule">
+            <field name="name">Submayor de vacaciones acumulado importe</field>
+            <field name="sequence" eval="23"/>
+            <field name="code">sub_acum_vacimp</field>
+            <field name="category_id" ref="hr_payroll.NET"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = sub_vacimp + acum_vacimp - disf_vacimp</field>
+        </record>
+        
+        <record id="hr_rule_neto" model="hr.salary.rule">
+            <field name="name">Neto a cobrar</field>
+            <field name="sequence" eval="25"/>
+            <field name="code">neto</field>
+            <field name="category_id" ref="hr_payroll.NET"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = devengado_bruto - descuento_pension - descuento_credito</field>
+        </record>
+        
+        <record id="hr_rule_subdev" model="hr.salary.rule">
+            <field name="name">Devengado bruto para estimulación</field>
+            <field name="sequence" eval="20"/>
+            <field name="code">r_subdev</field>
+            <field name="category_id" ref="hr_payroll.GROSS"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">v_dev = subtotal.get('subdev',False)
+result = v_dev if v_dev else 0</field>
+        </record>
+        
+        <record id="hr_rule_neto_est" model="hr.salary.rule">
+            <field name="name">Neto estimulación en CUP</field>
+            <field name="sequence" eval="30"/>
+            <field name="code">neto_est</field>
+            <field name="category_id" ref="hr_payroll.NET"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = r_subdev * porc_est / 100</field>
+        </record>
+        
+    	<!-- ESTRUCTURAS SALARIALES -->
+		
+		<!-- SUELDISTA -->
+	    
+	    <record id="df_hr_prepayroll.structure_base_sueldista" model="hr.payroll.structure">
+            <field name="rule_ids" eval="[(6, 0, [ref('hr_rule_basic_horbase190'),ref('hr_rule_basic_horlabdia'),ref('hr_rule_basic_maxvacdia'),
+            						     		  ref('hr_rule_basic_porcientoft'),ref('hr_rule_basic_porcientovac'),ref('hr_rule_basic_porcientoss'),
+            									  ref('hr_rule_basic_valorcero'), ref('hr_rule_salariobasico'),ref('hr_rule_otrossalarios'),
+            									  ref('hr_rule_acumvacimp'),ref('hr_rule_acumvacdias'),ref('hr_rule_contribucionft'),ref('hr_rule_contribucionss'),
+                                                  ref('hr_rule_devengadobruto'), ref('hr_rule_descuentopension'),ref('hr_rule_descuentocredito'),ref('hr_rule_neto'),
+                                                  ref('hr_rule_sub_vacdias'), ref('hr_rule_sub_vacimp'),ref('hr_rule_disf_vacdias'),ref('hr_rule_disf_vacimp'),
+                                                  ref('hr_rule_basic_porc_est'), ref('hr_rule_subdev'),ref('hr_rule_neto_est'),
+                                                  ref('hr_rule_sub_acum_vacdias'),ref('hr_rule_sub_acum_vacimp'),
+                                                  ref('hr_rule_fix_veinte'),
+                                                  ref('hr_rule_movilizacion_menos_10dias'),ref('hr_rule_movilizacion_mas_10dias'),
+                                                  ])]"/>
+        </record>
+	    
+	    <!-- ADIESTRADOS -->
+	    
+	    <record id="df_hr_prepayroll.structure_base_adiestrados" model="hr.payroll.structure">
+            <field name="rule_ids" eval="[(6, 0, [ref('hr_rule_basic_horbase190'),ref('hr_rule_basic_horlabdia'),ref('hr_rule_basic_maxvacdia'),
+            						     		  ref('hr_rule_basic_porcientoft'),ref('hr_rule_basic_porcientovac'),ref('hr_rule_basic_porcientoss'),
+            									  ref('hr_rule_basic_valorcero'), ref('hr_rule_salariobasico'),ref('hr_rule_otrossalarios'),
+            									  ref('hr_rule_acumvacimp'),ref('hr_rule_acumvacdias'),ref('hr_rule_contribucionft'),ref('hr_rule_contribucionss'),
+                                                  ref('hr_rule_devengadobruto'), ref('hr_rule_descuentopension'),ref('hr_rule_descuentocredito'),ref('hr_rule_neto'),
+                                                  ref('hr_rule_sub_vacdias'), ref('hr_rule_sub_vacimp'),ref('hr_rule_disf_vacdias'),ref('hr_rule_disf_vacimp'),
+                                                  ref('hr_rule_basic_porc_est'), ref('hr_rule_subdev'),ref('hr_rule_neto_est'),
+                                                  ref('hr_rule_sub_acum_vacdias'),ref('hr_rule_sub_acum_vacimp'),
+                                                  ref('hr_rule_fix_veinte'),
+                                                  ref('hr_rule_movilizacion_menos_10dias'),ref('hr_rule_movilizacion_mas_10dias'),
+                                                   ])]"/>
+        </record>
+	    
+	    <!-- NÓMINAS -->
+		
+		<!-- SALARIO -->
+	    
+	    <record id="payroll_salario" model="hr.payroll">
+            <field name="code">nomsal</field>
+            <field name="name">Salario</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="rule_ids" eval="[(6, 0, [ref('hr_rule_basic_horbase190'),ref('hr_rule_basic_horlabdia'),ref('hr_rule_basic_maxvacdia'),
+            									  ref('hr_rule_basic_porcientoft'),ref('hr_rule_basic_porcientovac'),ref('hr_rule_basic_porcientoss'),
+            									  ref('hr_rule_basic_valorcero'), ref('hr_rule_salariobasico'),ref('hr_rule_otrossalarios'),
+            									  ref('hr_rule_acumvacimp'),ref('hr_rule_acumvacdias'),ref('hr_rule_contribucionft'),ref('hr_rule_contribucionss'),
+                                                  ref('hr_rule_devengadobruto'), ref('hr_rule_descuentopension'),ref('hr_rule_descuentocredito'),ref('hr_rule_neto'),
+                                                  ref('hr_rule_sub_vacdias'), ref('hr_rule_sub_vacimp'),ref('hr_rule_disf_vacdias'),ref('hr_rule_disf_vacimp'),
+                                                  ref('hr_rule_sub_acum_vacdias'),ref('hr_rule_sub_acum_vacimp'),
+                                                  ref('hr_rule_fix_veinte'),
+                                                  ref('hr_rule_movilizacion_menos_10dias'),ref('hr_rule_movilizacion_mas_10dias')
+                                                  ])]"/>
+        </record>
+        
+        <!-- ESTIMULACION EN CUP -->
+        
+        <record id="payroll_estimulacion_cup" model="hr.payroll">
+            <field name="code">nomest</field>
+            <field name="name">Estimulación en Moneda Nacional</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="rule_ids" eval="[(6, 0, [ref('hr_rule_basic_porc_est'), ref('hr_rule_subdev'),ref('hr_rule_neto_est') ])]"/>
+        </record>
+        
+        <!-- TIPOS DE RETENCIONES -->
+		
+		<!-- USAN REGLA SALARIAL -->
+	
+		<record id="hr_payroll_deduction_type_credito" model="hr.payroll.deduction.type">
+            <field name="name">Créditos Bancarios</field>
+            <field name="code">credito</field>
+            <field name="update_submayor" eval="True"/>
+            <field name="rule_id" eval="ref('hr_rule_descuentocredito')"/>
+        </record>
+	
+		<!-- NO USAN REGLA SALARIAL -->
+		
+		<record id="hr_payroll_deduction_type_pension" model="hr.payroll.deduction.type">
+            <field name="name">Pensión alimenticia</field>
+            <field name="code">pension</field>
+            <field name="update_submayor" eval="False"/>
+        </record>
+	    
+	    <!-- ACTUALIZACION DE VACACIONES -->
+		
+		<record id="holidays_acumuladias" model="hr.payroll.holidays.compute">
+            <field name="name">Acumulado vacaciones días</field>
+            <field name="code">acumula_dias</field>
+            <field name="is_for_days" eval="True"/>
+            <field name="rule_ids" eval="[(6, 0, [ref('hr_rule_acumvacdias'),])]"/>
+        </record>
+        
+        <record id="holidays_acumulaimporte" model="hr.payroll.holidays.compute">
+            <field name="name">Acumulado vacaciones importe</field>
+            <field name="code">acumula_importe</field>
+            <field name="is_for_days" eval="False"/>
+            <field name="rule_ids" eval="[(6, 0, [ref('hr_rule_acumvacimp'),])]"/>
+        </record>
+        
+        <!-- DEFINICIONES DE SUBTOTALES -->
+		
+		<record id="subtotal_dev_bruto" model="hr.payroll.subtotal.type">
+            <field name="name">Subtotal devengado por empleado</field>
+            <field name="code">subdev</field>
+            <field name="payroll_compute_id" eval="ref('payroll_estimulacion_cup')"/>
+            <field name="payroll_source_id" eval="ref('payroll_salario')"/>
+            <field name="rule_id" eval="ref('hr_rule_devengadobruto')"/>
+            <field name="field_name" eval="'id'"/>
+        </record>
+	</data>
+</openerp>

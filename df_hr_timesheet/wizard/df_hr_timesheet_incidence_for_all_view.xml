@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="df_hr_timesheet_incidence_for_all_view_form" model="ir.ui.view">
+            <field name="name">df.hr.timesheet.incidence.for.all.form</field>
+            <field name="model">df.hr.timesheet.incidence.for.all</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Register incidence">
+                	<separator colspan="4" string="Incidence"/>
+                    <group colspan="4" col="8">                    	
+                    	<field name="reason_id" colspan="2" on_change="onchange_values(reason_id,context)" domain="[('code','not in',['VAC','LM','CM','CAR','LSS','RSM'])]"/>
+                    	<field name="quantity_hour" colspan="2" widget="float_time"  options='{"rosend":"1"}'  attrs="{'invisible':[('show_quantity_hour','=',False)]}"/>
+                    	<field name="show_quantity_hour" colspan="2" invisible="1"/>
+                    	<field name="rank_dates" colspan="2"/>
+                    	<newline/>
+                    	<field name="date" colspan="2" attrs="{'invisible':[('rank_dates','=',True)]}"/>
+                    	<field name="start_date" colspan="2" attrs="{'invisible':[('rank_dates','=',False)]}"/>
+                    	<field name="end_date" colspan="2" options='{"greaterThan": "start_date"}' attrs="{'invisible':[('rank_dates','=',False)]}"/>
+                    </group>
+                    <group colspan="4" col="2">
+	                    <separator colspan="4" string="Employees"/>
+	                    <field name="employee_ids" colspan="2" nolabel= "1" options='{"nocreate": true}'>
+	                    	<tree>
+		                        <field name="code"/> 
+		                        <field name="full_name"/>
+		                        <field name="position_id"/>
+		                        <field name="department_id"/>
+                   			</tree>
+	                    </field>	                    
+	                </group>                    
+                    <separator colspan="4"/>
+                    <group colspan="4" col="6">
+                        <button icon="gtk-cancel" string="Cancel" name="cancel" type="object" help="Cancel incidence"/>
+                        <button icon="terp-camera_test" string="Register" help="Register incidence to the employees" name="register_incidence_for_all" type="object" invisible ="not context.get('menu_option',False)"/>
+                        <button icon="terp-camera_test" string="Remove" help="Remove incidence to the employees" name="remove_incidence_for_all" type="object" invisible ="context.get('menu_option',False)"/>
+                   </group>
+               </form>
+            </field>
+        </record>      
+        
+        <record id="df_hr_timesheet_incidence_for_all_action" model="ir.actions.act_window">
+           <field name="name">Register Grouping Incidence</field>
+           <field name="res_model">df.hr.timesheet.incidence.for.all</field>
+           <field name="view_type">form</field>
+           <field name="view_mode">tree,form</field>
+           <field name="view_id" ref="df_hr_timesheet_incidence_for_all_view_form"/>
+           <field name="target">new</field>
+           <field name="context">{'menu_option':True}</field>
+        </record>
+
+        <!--     
+        <menuitem  name="Register incidence" action="df_hr_timesheet_incidence_for_all_action" id="df_hr_timesheet_incidence_for_all_menu_item"
+            parent="df_hr_timesheet_top_menu" sequence="2" groups="base.group_hr_user"/>
+        -->
+        
+        <record id="df_hr_timesheet_incidence_for_all_remove_action" model="ir.actions.act_window">
+           <field name="name">Remove Grouping Incidence</field>
+           <field name="res_model">df.hr.timesheet.incidence.for.all</field>
+           <field name="view_type">form</field>
+           <field name="view_mode">tree,form</field>
+           <field name="view_id" ref="df_hr_timesheet_incidence_for_all_view_form"/>
+           <field name="target">new</field>
+           <field name="context">{'menu_option':False}</field>
+        </record>
+
+        <!--   
+        <menuitem  name="Remove incidence" action="df_hr_timesheet_incidence_for_all_remove_action" id="df_hr_timesheet_incidence_for_all_remove_menu_item"
+            parent="df_hr_timesheet_top_menu" sequence="3" groups="base.group_hr_user" />    
+        -->    
+      
+    </data>
+</openerp>

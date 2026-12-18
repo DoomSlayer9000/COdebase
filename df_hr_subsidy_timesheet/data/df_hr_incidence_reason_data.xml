@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data noupdate="1">
+        <!--  
+        =================================
+        Attendance Causes  
+        =================================
+        -->
+        
+        <record id="cm" model="hr.action.reason">
+            <field name="name">Certificado médico</field>
+            <field name="code">CM</field>
+            <field name="type">deduct</field>
+            <field name="is_domain">True</field>
+            <field name="to_be_pay" eval="True"/>    
+        </record>
+        
+        <record id="car" model="hr.action.reason">
+            <field name="name">Carencia de certificado médico</field>
+            <field name="code">CAR</field>
+            <field name="type">deduct</field>
+            <field name="is_domain">True</field> 
+            <field name="to_be_pay" eval="False"/>   
+        </record>
+        
+        <record id="lm" model="hr.action.reason">
+            <field name="name">Licencia de maternidad</field>
+            <field name="code">LM</field>
+            <field name="type">deduct</field>
+            <field name="is_domain">True</field> 
+            <field name="to_be_pay" eval="True"/>  
+        </record> 
+        
+        <record id="rsm" model="hr.action.reason">
+            <field name="name">Resolución de maternidad</field>
+            <field name="code">RSM</field>
+            <field name="type">deduct</field>
+            <field name="is_domain">True</field>
+            <field name="to_be_pay" eval="True"/>    
+        </record> 
+        
+        <record id="lss" model="hr.action.reason">
+            <field name="name">Licencia sin sueldo</field>
+            <field name="code">LSS</field>
+            <field name="type">deduct</field>
+            <field name="is_domain">True</field>
+            <field name="to_be_pay" eval="False"/>   
+        </record>
+        
+                
+    </data>
+</openerp>

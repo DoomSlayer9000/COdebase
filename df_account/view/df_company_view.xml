@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="df_view_company_inherit_1_form" model="ir.ui.view">
+            <field name="name">df.account.company.form.inherit</field>
+            <field name="inherit_id" ref="df_base.df_view_company_form"/>
+            <field name="model">res.company</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                
+                <field name="currency_id" position="attributes">
+                    <attribute name="on_change">onchange_currency_id(currency_id)</attribute>
+                </field>
+                
+                <xpath expr="//page[@string='Configuration']" position="inside">
+                        <separator string="Accounting Information" colspan="4"/>
+                        <field name="property_profit_account" />
+                        <field name="property_loss_account" />
+                        <field name="property_excess_account" />
+                        <field name="property_missing_account" />
+                        <newline/>
+                        <group colspan="4" col="4">
+                            <separator string="Accounting Entries Restrictions Control" colspan="4"/>
+                            <field name="has_account_move_all_control"/>
+                        </group>
+                </xpath>
+                <xpath expr="//page[@string='Configuration']" position="attributes">
+                	<attribute name="invisible">0</attribute>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</openerp>

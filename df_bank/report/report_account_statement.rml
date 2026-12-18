@@ -1,0 +1,471 @@
+<document filename="test.pdf">
+  <template pageSize="(595.0,842.0)" title="Test" author="Martin Simon" allowSplitting="20">
+    <pageTemplate id="first">
+      <frame id="first" x1="28.0" y1="28.0" width="539" height="786"/>
+    </pageTemplate>
+  </template>
+  <stylesheet>
+    <blockTableStyle id="Standard_Outline">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="Table_Partner_Address">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="Table_Invoice_General_Header">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+      <lineStyle kind="LINEBEFORE" colorName="#000000" start="0,0" stop="0,-1"/>
+      <lineStyle kind="LINEABOVE" colorName="#000000" start="0,0" stop="0,0"/>
+      <lineStyle kind="LINEBELOW" colorName="#000000" start="0,-1" stop="0,-1"/>
+      <lineStyle kind="LINEBEFORE" colorName="#000000" start="1,0" stop="1,-1"/>
+      <lineStyle kind="LINEABOVE" colorName="#000000" start="1,0" stop="1,0"/>
+      <lineStyle kind="LINEBELOW" colorName="#000000" start="1,-1" stop="1,-1"/>
+      <lineStyle kind="LINEBEFORE" colorName="#000000" start="2,0" stop="2,-1"/>
+      <lineStyle kind="LINEAFTER" colorName="#000000" start="2,0" stop="2,-1"/>
+      <lineStyle kind="LINEABOVE" colorName="#000000" start="2,0" stop="2,0"/>
+      <lineStyle kind="LINEBELOW" colorName="#000000" start="2,-1" stop="2,-1"/>
+      <lineStyle kind="LINEBEFORE" colorName="#000000" start="3,0" stop="3,-1"/>
+      <lineStyle kind="LINEAFTER" colorName="#000000" start="3,0" stop="3,-1"/>
+      <lineStyle kind="LINEABOVE" colorName="#000000" start="3,0" stop="3,0"/>
+      <lineStyle kind="LINEBELOW" colorName="#000000" start="3,-1" stop="3,-1"/>
+    </blockTableStyle>
+    <blockTableStyle id="DetailLinesTable">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+      <lineStyle kind="GRID" colorName="black"/>
+      <blockBackground colorName="#cccccc" start="0,0" stop="0,0"/>
+      <blockBackground colorName="#cccccc" start="1,0" stop="1,0"/>
+      <blockBackground colorName="#cccccc" start="2,0" stop="2,0"/>
+      <blockBackground colorName="#cccccc" start="3,0" stop="3,0"/>
+      <blockBackground colorName="#cccccc" start="4,0" stop="4,0"/>
+      <blockBackground colorName="#cccccc" start="5,0" stop="5,0"/>
+    </blockTableStyle>
+    <blockTableStyle id="ChecksTable">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+      <lineStyle kind="GRID" colorName="black"/>
+      <blockBackground colorName="#cccccc" start="0,0" stop="0,0"/>
+      <blockBackground colorName="#cccccc" start="1,0" stop="1,0"/>
+      <blockBackground colorName="#cccccc" start="2,0" stop="2,0"/>
+      <blockBackground colorName="#cccccc" start="3,0" stop="3,0"/>
+      <blockBackground colorName="#cccccc" start="4,0" stop="4,0"/>
+      <blockBackground colorName="#cccccc" start="5,0" stop="5,0"/>
+      <blockBackground colorName="#cccccc" start="6,0" stop="6,0"/>
+      <blockBackground colorName="#cccccc" start="7,0" stop="7,0"/>
+      <blockBackground colorName="#cccccc" start="8,0" stop="8,0"/>
+    </blockTableStyle>
+    
+    <blockTableStyle id="StatementAccountTransactionTable">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+      <lineStyle kind="GRID" colorName="black"/>
+      <blockBackground colorName="#cccccc" start="0,0" stop="10,0"/>
+    </blockTableStyle>
+    
+     <blockTableStyle id="StatementAccountTransactionDataTable">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+      <lineStyle kind="GRID" colorName="black"/>
+    </blockTableStyle>
+    
+    <blockTableStyle id="StatementAccountCommonTable">
+      <lineStyle kind="GRID" colorName="black"/>
+      <blockBackground colorName="#cccccc" start="0,0" stop="0,0"/>
+      <blockBackground colorName="#cccccc" start="0,1" stop="0,1"/>
+      <blockBackground colorName="#cccccc" start="0,2" stop="0,2"/>
+      <blockBackground colorName="#cccccc" start="0,3" stop="0,3"/>
+      <blockBackground colorName="#cccccc" start="0,4" stop="0,4"/>
+      <blockBackground colorName="#cccccc" start="0,5" stop="0,5"/>
+      <blockBackground colorName="#cccccc" start="0,6" stop="0,6"/>
+      <blockBackground colorName="#cccccc" start="0,7" stop="0,7"/>
+      <blockBackground colorName="#cccccc" start="0,8" stop="0,8"/>
+      <blockBackground colorName="#cccccc" start="0,9" stop="0,9"/>
+      
+      <blockBackground colorName="#cccccc" start="2,0" stop="2,0"/>
+      <blockBackground colorName="#cccccc" start="2,1" stop="2,1"/>
+      <blockBackground colorName="#cccccc" start="2,2" stop="2,2"/>
+      <blockBackground colorName="#cccccc" start="2,3" stop="2,3"/>
+      <blockBackground colorName="#cccccc" start="2,4" stop="2,4"/>
+      <blockBackground colorName="#cccccc" start="2,5" stop="2,5"/>
+      <blockBackground colorName="#cccccc" start="2,6" stop="2,6"/>
+      <blockBackground colorName="#cccccc" start="2,7" stop="2,7"/>
+      <blockBackground colorName="#cccccc" start="2,8" stop="2,8"/>
+      <blockBackground colorName="#cccccc" start="2,9" stop="2,9"/>
+    </blockTableStyle>
+    
+    <blockTableStyle id="StatementAccountCommon2Table">
+      <lineStyle kind="GRID" colorName="black"/>
+      <blockBackground colorName="#cccccc" start="0,0" stop="0,0"/>
+      <blockBackground colorName="#cccccc" start="0,1" stop="0,1"/>
+    </blockTableStyle>
+    
+    
+    
+    <blockTableStyle id="AsientosContablesTable">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+      <lineStyle kind="GRID" colorName="black"/>
+      <blockBackground colorName="#cccccc" start="0,0" stop="0,0"/>
+      <blockBackground colorName="#cccccc" start="1,0" stop="1,0"/>
+      <blockBackground colorName="#cccccc" start="2,0" stop="2,0"/>
+      <blockBackground colorName="#cccccc" start="3,0" stop="3,0"/>
+      <blockBackground colorName="#cccccc" start="4,0" stop="4,0"/>
+      <blockBackground colorName="#cccccc" start="5,0" stop="5,0"/>
+      <blockBackground colorName="#cccccc" start="6,0" stop="6,0"/>
+      <blockBackground colorName="#cccccc" start="7,0" stop="7,0"/>
+      <blockBackground colorName="#cccccc" start="8,0" stop="8,0"/>
+    </blockTableStyle>
+    
+    <blockTableStyle id="AnticipoPagosMenoresTable">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+      <lineStyle kind="GRID" colorName="black"/>
+      <blockBackground colorName="#cccccc" start="0,0" stop="0,0"/>
+      <blockBackground colorName="#cccccc" start="1,0" stop="1,0"/>
+      <blockBackground colorName="#cccccc" start="2,0" stop="2,0"/>
+      <blockBackground colorName="#cccccc" start="3,0" stop="3,0"/>
+      <blockBackground colorName="#cccccc" start="4,0" stop="4,0"/>
+      <blockBackground colorName="#cccccc" start="5,0" stop="5,0"/>
+      <blockBackground colorName="#cccccc" start="6,0" stop="6,0"/>
+    </blockTableStyle>
+    
+    <blockTableStyle id="AnticipoPagosMenoresTable2">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+      <lineStyle kind="GRID" colorName="black"/>
+      <blockBackground colorName="#cccccc" start="0,0" stop="0,0"/>
+      <blockBackground colorName="#cccccc" start="1,0" stop="1,0"/>
+      <blockBackground colorName="#cccccc" start="2,0" stop="2,0"/>
+      <blockBackground colorName="#cccccc" start="3,0" stop="3,0"/>
+      <blockBackground colorName="#cccccc" start="4,0" stop="4,0"/>
+      <blockBackground colorName="#cccccc" start="5,0" stop="5,0"/>
+      <blockBackground colorName="#cccccc" start="6,0" stop="6,0"/>
+    </blockTableStyle>
+    
+    <blockTableStyle id="Table_General_Detail_Content">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+      <lineStyle kind="LINEBEFORE" colorName="#e6e6e6" start="0,0" stop="0,-1"/>
+      <lineStyle kind="LINEABOVE" colorName="#e6e6e6" start="0,0" stop="0,0"/>
+      <lineStyle kind="LINEBELOW" colorName="#e6e6e6" start="0,-1" stop="0,-1"/>
+      <lineStyle kind="LINEBEFORE" colorName="#e6e6e6" start="1,0" stop="1,-1"/>
+      <lineStyle kind="LINEABOVE" colorName="#e6e6e6" start="1,0" stop="1,0"/>
+      <lineStyle kind="LINEBELOW" colorName="#e6e6e6" start="1,-1" stop="1,-1"/>
+      <lineStyle kind="LINEBEFORE" colorName="#e6e6e6" start="2,0" stop="2,-1"/>
+      <lineStyle kind="LINEAFTER" colorName="#e6e6e6" start="2,0" stop="2,-1"/>
+      <lineStyle kind="LINEABOVE" colorName="#e6e6e6" start="2,0" stop="2,0"/>
+      <lineStyle kind="LINEBELOW" colorName="#e6e6e6" start="2,-1" stop="2,-1"/>
+      <lineStyle kind="LINEBEFORE" colorName="#e6e6e6" start="3,0" stop="3,-1"/>
+      <lineStyle kind="LINEAFTER" colorName="#e6e6e6" start="3,0" stop="3,-1"/>
+      <lineStyle kind="LINEABOVE" colorName="#e6e6e6" start="3,0" stop="3,0"/>
+      <lineStyle kind="LINEBELOW" colorName="#e6e6e6" start="3,-1" stop="3,-1"/>
+    </blockTableStyle>
+    <blockTableStyle id="Table7">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+      <lineStyle kind="LINEBELOW" colorName="#000000" start="0,-1" stop="0,-1"/>
+      <lineStyle kind="LINEBELOW" colorName="#000000" start="1,-1" stop="1,-1"/>
+      <lineStyle kind="LINEBELOW" colorName="#000000" start="2,-1" stop="2,-1"/>
+      <lineStyle kind="LINEBELOW" colorName="#000000" start="3,-1" stop="3,-1"/>
+      <lineStyle kind="LINEBELOW" colorName="#000000" start="4,-1" stop="4,-1"/>
+      <lineStyle kind="LINEBELOW" colorName="#000000" start="5,-1" stop="5,-1"/>
+    </blockTableStyle>
+    <blockTableStyle id="Table8">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+      <lineStyle kind="LINEBELOW" colorName="#e6e6e6" start="0,-1" stop="0,-1"/>
+      <lineStyle kind="LINEBELOW" colorName="#e6e6e6" start="1,-1" stop="1,-1"/>
+      <lineStyle kind="LINEBELOW" colorName="#e6e6e6" start="2,-1" stop="2,-1"/>
+      <lineStyle kind="LINEBELOW" colorName="#e6e6e6" start="3,-1" stop="3,-1"/>
+      <lineStyle kind="LINEBELOW" colorName="#e6e6e6" start="4,-1" stop="4,-1"/>
+      <lineStyle kind="LINEBELOW" colorName="#e6e6e6" start="5,-1" stop="5,-1"/>
+    </blockTableStyle>
+    <blockTableStyle id="Table10">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+      <lineStyle kind="LINEABOVE" colorName="#000000" start="1,0" stop="1,0"/>
+      <lineStyle kind="LINEABOVE" colorName="#000000" start="2,0" stop="2,0"/>
+      <lineStyle kind="LINEABOVE" colorName="#000000" start="1,2" stop="1,2"/>
+      <lineStyle kind="LINEABOVE" colorName="#000000" start="2,2" stop="2,2"/>
+    </blockTableStyle>
+    <blockTableStyle id="Table9">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+      <lineStyle kind="LINEBELOW" colorName="#000000" start="0,-1" stop="0,-1"/>
+      <lineStyle kind="LINEBELOW" colorName="#000000" start="1,-1" stop="1,-1"/>
+      <lineStyle kind="LINEBELOW" colorName="#000000" start="2,-1" stop="2,-1"/>
+    </blockTableStyle>
+    <blockTableStyle id="Table2">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+      <lineStyle kind="LINEBELOW" colorName="#e6e6e6" start="0,-1" stop="0,-1"/>
+      <lineStyle kind="LINEBELOW" colorName="#e6e6e6" start="1,-1" stop="1,-1"/>
+      <lineStyle kind="LINEBELOW" colorName="#e6e6e6" start="2,-1" stop="2,-1"/>
+    </blockTableStyle>
+    <blockTableStyle id="Table1">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <initialize>
+      <paraStyle name="all" alignment="justify"/>
+    </initialize>
+    <paraStyle name="Standard" fontName="Helvetica"/>
+    <paraStyle name="List" fontName="Helvetica" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="Table Contents" fontName="Helvetica" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="Table Heading" fontName="Helvetica" alignment="CENTER" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="Caption" fontName="Helvetica" fontSize="10.0" leading="13" spaceBefore="6.0" spaceAfter="6.0"/>
+    <paraStyle name="Index" fontName="Helvetica"/>
+    <paraStyle name="Heading" fontName="Helvetica" fontSize="15.0" leading="19" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="terp_header" fontName="Helvetica-Bold" fontSize="12.0" leading="15" alignment="LEFT" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="terp_default_8" rightIndent="0.0" leftIndent="0.0" fontName="Helvetica" fontSize="8.0" leading="10" alignment="LEFT" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="Footer" fontName="Helvetica"/>
+    <paraStyle name="Horizontal Line" fontName="Helvetica" fontSize="6.0" leading="8" spaceBefore="0.0" spaceAfter="14.0"/>
+    <paraStyle name="Heading 9" fontName="Helvetica-Bold" fontSize="75%" leading="NaN" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="terp_tblheader_General" fontName="Helvetica-Bold" fontSize="8.0" leading="10" alignment="LEFT" spaceBefore="6.0" spaceAfter="6.0"/>
+    <paraStyle name="terp_tblheader_Details" fontName="Helvetica-Bold" fontSize="9.0" leading="11" alignment="LEFT" spaceBefore="6.0" spaceAfter="6.0"/>
+    <paraStyle name="terp_default_Bold_8" rightIndent="0.0" leftIndent="0.0" fontName="Helvetica-Bold" fontSize="8.0" leading="10" alignment="LEFT" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="terp_tblheader_General_Centre" fontName="Helvetica-Bold" fontSize="8.0" leading="10" alignment="CENTER" spaceBefore="6.0" spaceAfter="6.0"/>
+    <paraStyle name="terp_tblheader_General_Right" fontName="Helvetica-Bold" fontSize="8.0" leading="10" alignment="RIGHT" spaceBefore="6.0" spaceAfter="6.0"/>
+    <paraStyle name="terp_tblheader_Details_Centre" fontName="Helvetica-Bold" fontSize="9.0" leading="11" alignment="CENTER" spaceBefore="6.0" spaceAfter="6.0"/>
+    <paraStyle name="terp_tblheader_Details_Right" fontName="Helvetica-Bold" fontSize="9.0" leading="11" alignment="RIGHT" spaceBefore="6.0" spaceAfter="6.0"/>
+    <paraStyle name="terp_default_Right_8" rightIndent="0.0" leftIndent="0.0" fontName="Helvetica" fontSize="8.0" leading="10" alignment="RIGHT" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="terp_default_Centre_8" rightIndent="0.0" leftIndent="0.0" fontName="Helvetica" fontSize="8.0" leading="10" alignment="CENTER" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="terp_header_Right" fontName="Helvetica-Bold" fontSize="15.0" leading="19" alignment="LEFT" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="terp_header_Centre" fontName="Helvetica-Bold" fontSize="12.0" leading="15" alignment="CENTER" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="terp_default_address" rightIndent="0.0" leftIndent="0.0" fontName="Helvetica" fontSize="10.0" leading="13" alignment="LEFT" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="terp_default_9" rightIndent="0.0" leftIndent="0.0" fontName="Helvetica" fontSize="9.0" leading="11" alignment="LEFT" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="terp_default_Bold_9" rightIndent="0.0" leftIndent="-3.0" fontName="Helvetica-Bold" fontSize="9.0" leading="11" alignment="LEFT" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="terp_default_Centre_9" rightIndent="0.0" leftIndent="0.0" fontName="Helvetica" fontSize="9.0" leading="11" alignment="CENTER" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="terp_default_Right_9" rightIndent="0.0" leftIndent="0.0" fontName="Helvetica" fontSize="9.0" leading="11" alignment="RIGHT" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="terp_default_Bold_Right_9" rightIndent="0.0" leftIndent="-3.0" fontName="Helvetica-Bold" fontSize="9.0" leading="11" alignment="RIGHT" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="terp_default_2" rightIndent="0.0" leftIndent="0.0" fontName="Helvetica" fontSize="2.0" leading="3" alignment="LEFT" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="terp_default_White_2" rightIndent="0.0" leftIndent="0.0" fontName="Helvetica" fontSize="2.0" leading="3" alignment="LEFT" spaceBefore="0.0" spaceAfter="0.0" textColor="#ffffff"/>
+    <paraStyle name="terp_default_Note" rightIndent="0.0" leftIndent="9.0" fontName="Helvetica-Oblique" fontSize="8.0" leading="10" alignment="LEFT" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="Table" fontName="Helvetica" fontSize="10.0" leading="13" spaceBefore="6.0" spaceAfter="6.0"/>
+    <paraStyle name="User Index 10" rightIndent="0.0" leftIndent="127.0" fontName="Helvetica"/>
+    <paraStyle name="Preformatted Text" fontName="Helvetica" fontSize="10.0" leading="13" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="H1" fontName="Helvetica" fontSize="13.0" leading="13" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="H1_center" fontName="Helvetica" fontSize="13.0" leading="13" spaceBefore="0.2" spaceAfter="0.2" alignment="CENTER"/>
+    <paraStyle name="H2" fontName="Helvetica" fontSize="11.0" leading="13" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="H2_II" fontName="Helvetica" fontSize="11.0" leading="13" spaceBefore="3.0" spaceAfter="0.0"/>
+    <paraStyle name="title" fontName="Helvetica-Bold" fontSize="8.0" leading="13" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="title_right" fontName="Helvetica-Bold" fontSize="8.0" leading="13" spaceBefore="0.0" spaceAfter="0.0" alignment="RIGHT"/>
+    <paraStyle name="title_right1" fontName="Helvetica-Bold" fontSize="8.0" leading="7" spaceBefore="0.0" spaceAfter="0.0" alignment="RIGHT"/>
+    <paraStyle name="title_center" fontName="Helvetica-Bold" fontSize="8.0" leading="13" spaceBefore="0.0" spaceAfter="0.0" alignment="CENTER"/>
+    <paraStyle name="Text body" fontName="Helvetica" spaceBefore="0.0" fontSize="8.00" spaceAfter="6.0"/>
+    <paraStyle name="Text body1" fontName="Helvetica" spaceBefore="0.0" fontSize="8.00" spaceAfter="0.0" leading="7"/>
+    <paraStyle name="Text body_center" fontName="Helvetica" spaceBefore="0.0" fontSize="8.00" spaceAfter="6.0" alignment="CENTER"/>
+    <paraStyle name="content" fontName="Helvetica" fontSize="8.0" leading="13" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="line_separator" kind="GRID" colorName="black" leading="13" spaceAfter="5.0"  />
+    
+    <images/>
+  </stylesheet>
+  <images/>
+  <story>
+   <pto>
+   
+   <para style="H1_center">Account Statement</para>
+   <para style="line_separator">_______________________________________________________________________________________________</para>
+   <para>[[ repeatIn(objects,'o') ]]</para>
+   
+   <blockTable colWidths="600.0">
+   	<tr>
+   		<td>
+        	<blockTable  colWidths="84.0,  130.0,  89.0,  70.0, 90.0, 100.0">
+            	<tr>
+        			<td><para style="title_right1">Bank Account:</para></td>
+        			<td> <para style="Text body1">[[ (o.account_select.acc_number +'-'+ o.account_select.currency.name +'-'+ o.account_select.denomination or '-')  ]] </para></td>
+      			</tr>
+			    <tr>
+			        <td><para style="title_right1">Agency:</para></td>
+			        <td> <para style="Text body1">[[ (o.agency_account or '-')  ]] </para></td>
+			    </tr>
+			     <tr>
+        			<td><para style="title_right1">Period:</para></td>
+        			<td> <para style="Text body1">[[ (o.period_id.name or '-')  ]] </para></td>
+        			<td><para style="title_right1">Journal:</para></td>
+        			<td> <para style="Text body1">[[ (o.journal_id.name or '-')  ]] </para></td>
+      			</tr>
+      			
+      			 <tr>
+        			<td><para style="title_right1">Emission Date:</para></td>
+        			<td> <para style="Text body1">[[ (o.date_statement or '-')  ]] </para></td>
+        			<td><para style="title_right1">Statement Number:</para></td>
+        			<td> <para style="Text body1">[[ (o.statement_number or '-')  ]] </para></td>
+        			<td><para style="title_right1">Reference:</para></td>
+        			<td> <para style="Text body1">[[ (o.reference or '-')  ]] </para></td>
+      			</tr>
+      			
+      			<tr>
+        			<td><para style="title_right1">Open Balance Book:</para></td>
+        			<td> <para style="Text body1">[[ o.account_select.open_balance_book or '-' ]] </para></td>
+        			<td><para style="title_right1">Balance Start Bank:</para></td>
+        			<td> <para style="Text body1">[[ (o.balance_start or '-')  ]] </para></td>
+      			</tr>
+      
+     
+   
+            </blockTable>
+   
+   		</td>
+   	</tr>
+   	<tr>
+	   	<td>
+	   		<para style="line_separator">_______________________________________________________________________________________________</para>
+	   	</td>
+   	</tr>
+   	<tr>
+   		<td>
+   			<blockTable style="StatementAccountTransactionTable" colWidths="48.0, 54.0, 47.0, 95.0, 95.0, 95.0, 25.0, 35.0, 35.0"> 
+		       <tr>
+				   <td><para style="title_center">Reference</para></td>
+				   <td><para style="title_center">Number of document</para></td>
+				   <td><para style="title_center">Date of Issue</para></td>
+			       <td><para style="title_center">Partner</para></td>
+			       <td><para style="title_center">Indicator</para></td>
+			       <td><para style="title_center">Analytic Account</para></td>
+			       <td><para style="title_center">Nat.</para></td>
+			       <td><para style="title_center">Amount</para></td>
+			       <td><para style="title_center">Balance</para></td>
+			   </tr>   
+   
+   			</blockTable>
+   			<section>
+   			
+    			<para>[[ repeatIn(o.line_ids,'transct') ]]</para>
+   				<para>[[ calculate_saldo(transct.document_id.line_ids, o.balance_start, transct.nature) ]]</para>
+    			<section>
+					<para>[[ repeatIn(transct.document_id.line_ids,'line') ]]</para>
+   						<blockTable style="StatementAccountTransactionDataTable" colWidths="48.0, 54.0, 47.0, 95.0, 95.0, 95.0, 25.0, 35.0, 35.0">
+						      <tr>
+								   <td>
+								   <para style="Text body_center">[[ (get_counter() != 0 and removeParentNode('para'))]] [[(transct.ref or '-')]] </para>
+								   <para style="Text body_center">[[ (get_counter() == 0 and removeParentNode('para'))]] [['']] </para>  
+								   
+								   </td>
+								   
+								   
+							       <td>
+							       <para style="Text body_center">[[ (get_counter() != 0 and removeParentNode('para'))]] [[ (transct.code or '-')]]</para>
+							       <para style="Text body_center">[[ (get_counter() == 0 and removeParentNode('para'))]] [['']] </para>
+							       </td>
+							       
+								   <td>
+								   <para style="Text body_center">[[ (get_counter() != 0 and removeParentNode('para'))]] [[ (transct.date or '-')  ]] </para>
+								   <para style="Text body_center">[[ (get_counter() == 0 and removeParentNode('para'))]] [['']] </para>
+								   
+								   </td>
+							       <td>
+							       <para style="Text body_center">[[ (get_counter() != 0 and removeParentNode('para'))]] [[ (transct.partner_id.name or '-')  ]]</para>
+							       <para style="Text body_center">[[ (get_counter() == 0 and removeParentNode('para'))]] [['']] </para>
+							       </td>
+							       
+							       
+							       <td><para style="Text body_center">[[ (line.indicator_id.name or '-')]]</para></td>
+							       <td><para style="Text body_center">[[ (transct.analytic_account_id.name or '-')  ]]</para></td>
+							       <td>
+							       
+							       <para style="Text body_center">[[ (transct.nature != 'credit' and removeParentNode('para')) ]]Cr</para>
+							       <para style="Text body_center">[[ (transct.nature == 'credit' and removeParentNode('para')) ]]Db</para>
+							       
+							       </td> 
+							       <td><para style="Text body_center">[[ (line.amount or '-')  ]]</para></td> 
+							       <td><para style="Text body_center">[[ line.saldo ]]</para></td>
+							   </tr>
+   
+   						</blockTable>
+   						<para>[[ counter() ]]</para>
+   				</section>
+   				<para>[[ initial_counter() ]]</para>
+   			</section>
+   			<para>[[ clear_aux() ]]</para>
+   		</td>
+   	</tr>
+   	
+   	<tr>
+	   	<td>
+	   		<para style="line_separator">_______________________________________________________________________________________________</para>
+	   	</td>
+   	</tr>
+   	
+   	<tr>
+	   	<td>
+        	<blockTable colWidths="95.0,  100.0,  95.0,  100.0, 90.0, 100.0">
+        		<tr>
+        			<td><para style="title_right1">Total Credits:</para></td>
+        			<td> <para style="Text body1">[[ (o.total_credits or '-')  ]] </para></td>
+        			<td><para style="title_right1">Total Debits: </para></td>
+        			<td> <para style="Text body1">[[ (o.total_debits or '-')  ]] </para></td>
+        			<td><para style="title_right1">Total Surcharge:</para></td>
+        			<td> <para style="Text body1">[[ (o.total_surcharge or '-')  ]] </para></td>
+      			</tr>
+      			
+      			<tr>
+        			<td><para style="Text body1">[['']]</para></td>
+        			<td><para style="Text body1">[['']]</para></td>
+        			<td><para style="Text body1">[['']]</para></td>
+        			<td><para style="Text body1">[['']]</para></td>
+        			<td><para style="title_right1">Balance end bank:</para></td>
+        			<td> <para style="Text body1">[[ (o.balance_end_bank or '-')  ]] </para></td>
+      			</tr>
+      			
+      			<tr>
+        			<td><para style="title_right1">In transit income:</para></td>
+        			<td> <para style="Text body1">[[ (o.in_transit_income or '-')  ]] </para></td>
+        			<td><para style="title_right1">In transit expenses:</para></td>
+        			<td> <para style="Text body1">[[ (o.in_transit_expenses or '-')  ]] </para></td>
+        			<td><para style="title_right1">Ending Balance Book:</para></td>
+        			<td> <para style="Text body1">[[ (o.ending_balance_book or '-')  ]] </para></td>
+      			</tr>
+      			
+      			<tr>
+        			<td><para style="title_right1">Credits indebit:</para></td>
+        			<td> <para style="Text body1">[[ (o.credits_indebit or '-')  ]] </para></td>
+        			<td><para style="title_right1">Dedits indebit:</para></td>
+        			<td> <para style="Text body1">[[ (o.dedits_indebit  or '-')  ]] </para></td>
+      			</tr>
+        	
+        	</blockTable>
+	   	</td>
+   	</tr>
+   	
+   	
+   	
+   	<tr>
+	   	<td>
+	   		<para style="line_separator">_______________________________________________________________________________________________</para>
+	   	</td>
+   	</tr>
+   	
+   	<tr>
+	   	<td>
+              <blockTable style="StatementAccountCommon2Table" colWidths="70.0,459.0">
+                 <tr>
+                   <td><para style="title_right">Realized by:</para></td>
+                   <td> <para style="Text body">[[ (o.realized_by_id.full_name  or '-')  ]]</para></td>
+                 </tr>
+                 <tr>
+                   <td><para style="title_right">Approved by:</para></td>
+                   <td><para style="Text body">[[ (o.approved_by_id.full_name  or '-')  ]]</para></td>
+                 </tr>
+              </blockTable >
+   			<para style="line_separator">_______________________________________________________________________________________________</para>             
+   			<blockTable colWidths="500.0">
+         		<tr>
+           			<td><para style="title">Observations:</para></td>
+         		</tr>
+         		<tr>
+           			<td> <para style="Text body">[[ (o.observations or '-')  ]] </para></td>
+         		</tr>
+      		</blockTable>
+	   	
+   		</td>
+   	</tr>
+   	
+   </blockTable >
+   </pto> 
+  </story>
+</document>
+

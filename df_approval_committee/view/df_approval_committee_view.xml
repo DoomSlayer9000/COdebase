@@ -1,0 +1,372 @@
+<?xml version="1.0"?>
+<openerp>
+	<data>
+		<!-- Approval Committee Act List Form -->
+		<record model="ir.ui.view" id="approval_committee_act_list">
+			<field name="name">df.approval.committee.act.list</field>
+			<field name="model">df.approval.committee.act</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Approval Committee Acts" toolbar="1"
+					colors="red:state=='pending';green:state in ('done')">
+					<field name="number_" select="1" />
+					<field name="document_type" select="1" />
+					<!-- <field name="responsible_id" select="1" /> <field name="responsible_job_id" 
+						select="1" /> -->
+					<field name="emission_date" select="1" />
+					<field name="creation_date" select="1" />
+					<field name="approved" select="1" />
+					<field name="state" select="1" />
+					<button name="action_open" string="Open" states="draft,pending"
+						type="object" attrs="{'readonly':[('state','=','done')]}" icon="gtk-go-forward" />
+					<button name="action_pending" string="Pending" states="open"
+						type="object" attrs="{'readonly':[('state','=','done')]}" icon="gtk-media-pause" />
+					<button name="action_done" string="Done" states="open"
+						attrs="{'readonly':[('approved','=',False)]}" type="object" icon="terp-camera_test" />
+				</tree>
+			</field>
+		</record>
+
+		<!-- Approval Committee Act Search Form -->
+		<record model="ir.ui.view" id="approval_committee_act_search">
+			<field name="name">df.approval.committee.act.search</field>
+			<field name="model">df.approval.committee.act</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Approval Committee Act">
+					<!-- <group col="4" colspan="1"> -->
+					<filter icon="terp-check" string="Current" name="current"
+						help="Draft and Open Acts" domain="[('state','in',('draft','open'))]" />
+					<filter icon="terp-gnome-cpu-frequency-applet+" string="Open"	
+						name="open" help="Open Acts" domain="[('state','=','open')]" />
+					<filter icon="terp-gtk-media-pause" string="Pending" name="pending"
+						help="Pending Acts" domain="[('state','=','pending')]" />
+					<filter icon="terp-camera_test" string="Done" name="done"
+						help="Done Acts" domain="[('state','=','done')]" />
+
+					<separator orientation="vertical" />
+					<!-- <newline /> -->
+					<filter icon="gtk-paste" string="Un Approved" name="unapproved"
+						help="Approval Committee Acts not approved yet" domain="[('approved', '=', False)]" />
+					<filter icon="gtk-paste-v" string="Approved" name="approved"
+						help="Approval Committee Act that are approved" domain="[('approved', '=', True)]" />
+					<field name="number_" select="1" />
+					<field name="document_type" select="1" />
+					<!-- <field name="responsible_id" select="1" /> -->
+					<field name="emission_date" select="1" />
+				</search>
+			</field>
+		</record>
+
+		<!-- Approval Committee Act Form -->
+		<record model="ir.ui.view" id="approval_committee_act_form">
+			<field name="name">df.approval.committee.act.form</field>
+			<field name="model">df.approval.committee.act</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Approval Committee Act">
+					<group colspan="4" col="8">
+						<field name="document_type"
+							on_change="onchange_document_type(document_type, emission_date)"
+							attrs="{'readonly':[('state','in',['done','open'])]}" colspan="3" />
+						<field name="number_" select="1"
+							attrs="{'readonly':[('state','in',['done','open'])]}" colspan="3" />
+						<newline />
+						<field name="responsible_id" select="1"
+							on_change="onchange_responsible(responsible_id, responsible_job_id)"
+							attrs="{'readonly':[('state','in',['done','open'])]}" colspan="3" />
+						<field name="responsible_job_id" select="1"
+							on_change="onchange_responsible_job(responsible_id, responsible_job_id)"
+							attrs="{'readonly':[('state','in',['done','open'])]}" colspan="3" />
+						<newline />
+						<field name="emission_date" attrs="{'readonly':[('state','in',['done','open'])]}"
+							colspan="3" />
+						<field name="creation_date" readonly="2" colspan="3" />
+						<field name="approved" readonly="1" colspan="2" />
+						<field name="document_pending_state" invisible="1"
+							context="{'document_type': document_type}" />
+					</group>
+					<notebook colspan="4">
+						<page string="Agreements">
+							<field name="agreement_ids" nolabel="1" colspan="4"
+								attrs="{'readonly':['|',('state','in',['done','open']),('document_type','=',False)]}"
+								context="{'document_type':document_type, 'pending_state': document_pending_state, 'approve_member_ids': approve_member_ids}">
+								<tree string="Agreements">
+									<field name="number_" />
+									<field name="document_type" invisible="0"
+										eval="parent.document_type" />
+									<field name="document_id" />
+									<field name="description" />
+									<field name="approved" readonly="1" />
+									<button string="Detail" name="detail" icon="gtk-zoom-in"
+										type="object" />
+								</tree>
+								<form string="Agreements">
+									<field name="number_" colspan="1" />
+									<field name="document_id" colspan="1" options='{"nocreate":true,"noopen":true}' />
+									<field name="document_type" invisible="0"
+										eval="parent.document_type" readonly="1" options='{"rosend": "1"}' />
+									<field name="approved" colspan="1" />
+									<separator string="Description " colspan="4" />
+									<field name="description" colspan="4" nolabel="1" />
+									<separator string="Agreemment Approvals" colspan="4" />
+									<field name="approve_member_ids" nolabel="1" colspan="4"
+										readonly="1">
+										<tree>
+											<field name="document_type" invisible="1"
+												eval="parent.document_type" />
+											<field name="member_id" />
+											<field name="member_job_id" />
+											<field name="reviewed_date" />
+											<field name="approved_date" />
+											<field name="approved" />
+											<field name='commend' />
+										</tree>
+									</field>
+								</form>
+							</field>
+						</page>
+						<page string="Approval Committee Members">
+							<field name="approve_member_ids" colspan="1" nolabel="1"
+								attrs="{'readonly':[('state','in',['done','open'])]}" context="{'document_type':document_type}">
+								<tree string="Approvers" editable="bottom">
+									<field name="document_type" invisible="1"
+										eval="parent.document_type" />
+									<field name="member_approve_level" />
+									<field name="member_id"
+										on_change="onchange_member_user(member_id, member_job_id)"
+										options='{"nocreate":true}' />
+									<field name="member_job_id"
+										on_change="onchange_member_job(member_id, member_job_id, document_type)"
+										options='{"nocreate":true}' />
+									<field name="reviewed" readonly="1" />
+									<field name="approved" readonly="1" />
+								</tree>
+								<form string="Approvers">
+									<field name="document_type" invisible="1"
+										eval="parent.document_type" />
+									<field name="member_approve_level" />
+									<field name="member_id"
+										on_change="onchange_member_user(member_id, member_job_id)"
+										options='{"nocreate":true}' />
+									<field name="member_job_id"
+										on_change="onchange_member_job(member_id, member_job_id, document_type)"
+										options='{"nocreate":true}' />
+									<field name="reviewed" readonly="1" />
+									<field name="approved" readonly="1" />
+								</form>
+							</field>
+							<!-- <field name="notify_member_ids" colspan="1" nolabel="1" attrs="{'readonly':[('state','in',['done','open'])]}" 
+								context="{'document_type':document_type}"> <tree string="Notifiers" editable="bottom"> 
+								<field name="document_type" invisible="1" eval="parent.document_type" /> 
+								<field name="member_id" on_change="onchange_member_user(member_id, member_job_id)" 
+								/> <field name="member_job_id" on_change="onchange_member_job(member_id, 
+								member_job_id, document_type)" /> </tree> <form string="Notifiers"> <field 
+								name="document_type" invisible="1" eval="parent.document_type" /> <field 
+								name="member_id" on_change="onchange_member_user(member_id, member_job_id)" 
+								/> <field name="member_job_id" on_change="onchange_member_job(member_id, 
+								member_job_id, document_type)" /> </form> </field> -->
+						</page>
+						<page string="Description">
+							<field name="description" nolabel="1" colspan="4"
+								attrs="{'readonly':[('state','in',['done','open'])]}" />
+						</page>
+					</notebook>
+					<group col="8" colspan="4">
+						<field name="state" widget="statusbar" statusbar_visible="draft,open,done"
+							statusbar_colors='{"pending":"red", "done": "green"}' />
+						<button name="action_open" string="Open" states="draft,pending"
+							type="object" attrs="{'readonly':[('state','=','done')]}" icon="gtk-go-forward" />
+						<button name="action_pending" string="Pending" states="open"
+							type="object" attrs="{'readonly':[('state','=','done')]}" icon="gtk-media-pause" />
+						<button name="action_done" string="Done" states="open"
+							type="object" attrs="{'readonly':[('approved','=',False)]}" icon="terp-camera_test" />
+					</group>
+				</form>
+			</field>
+		</record>
+
+
+		<!-- Approval Committee Act action -->
+		<record model="ir.actions.act_window" id="action_approval_committee_act">
+			<field name="name">Approval Acts</field>
+			<field name="res_model">df.approval.committee.act</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="approval_committee_act_list" />
+			<field name="search_view_id" ref="approval_committee_act_search" />
+			<field name="context">{"search_default_current":1}</field>
+			<field name="help">Manage your company's approval committee act where
+				proform document are approved.</field>
+		</record>
+
+		<!-- Approve Level Search View of Approval Committee Act -->
+		<record model="ir.ui.view" id="act_approve_search_view">
+			<field name="name">df.approval.committee.act.approve.search</field>
+			<field name="model">df.approval.committee.act.approve</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Act to Approve">
+					<group col="4" colspan="1">
+						<filter icon="gtk-paste" string="Un Reviewed" name="unrevieweds"
+							help="Un approved Acts that are not viewed or reviewed yet"
+							domain="[('reviewed','=',False)]" />
+						<filter icon="gtk-paste-v" string="Reviewed" name="revieweds"
+							help="Un approved Acts that are viewed or reviewed" domain="[('reviewed','=',True)]" />
+					</group>
+					<group>
+						<field name="act_number" />
+						<field name="document_type" />
+						<!-- <field name="act_responsible_id" /> -->
+						<field name="reviewed_date" />
+					</group>
+					<newline />
+					<group expand="0" string="Group By...">
+						<filter string="Document Type" icon="terp-partner" domain="[]"
+							context="{'group_by':'document_type'}" />
+					</group>
+				</search>
+			</field>
+		</record>
+
+		<!-- Approve Level Tree View of Approval Committee Act -->
+		<record id="act_approve_tree_view" model="ir.ui.view">
+			<field name="name">df.approval.committee.act.approve.tree</field>
+			<field name="model">df.approval.committee.act.approve</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Acts to Approve"
+					options='{"deletable": false, "addable": null, "isClarkGable": false}'>
+					<field name="act_number" />
+					<field name="document_type" invisible="0" />
+					<field name="act_year" />
+					<!-- <field name="act_responsible_id"/> <field name="act_responsible_job_id"/> -->
+					<field name="reviewed" />
+					<field name="reviewed_date" />
+					<!-- <field name="approved"/> <field name="approved_date"/> -->
+					<button string="Review &amp; Approve" name="approve" icon="gtk-edit"
+						type="object" />
+				</tree>
+			</field>
+		</record>
+
+
+		<!-- Approve Level Action of Approval Committee Act -->
+		<record id="act_to_approve_action" model="ir.actions.act_window">
+			<field name="name">Approval Committee Acts to Approve</field>
+			<field name="res_model">df.approval.committee.act.approve</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree</field>
+			<field name="search_view_id" ref="act_approve_search_view" />
+			<!-- Revisar este domain -->
+			<field name="domain">[('approved','=',False),
+				('member_id.resource_id.user_id','=',uid), ('act_id.state', '=',
+				'open')]</field>
+			<field name="help">Approve and/or review pending Acts.</field>
+		</record>
+
+		<!-- Approve Level Search View of Approval Committee Act Agreement -->
+		<record model="ir.ui.view" id="act_agreement_approve_search_view">
+			<field name="name">df.approval.committee.agreement.approve.search
+			</field>
+			<field name="model">df.approval.committee.agreement.approve</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Agreement to Approve">
+					<group col="4" colspan="1">
+						<filter icon="gtk-paste" string="Un Reviewed" name="unrevieweds"
+							help="Un approved Agreements that are not viewed or reviewed yet"
+							domain="[('reviewed','=',False)]" />
+						<filter icon="gtk-paste-v" string="Reviewed" name="revieweds"
+							help="Un approved Agreements that are viewed or reviewed" domain="[('reviewed','=',True)]" />
+					</group>
+					<group>
+						<field name="agreement_number" select="1" />
+						<field name="act_number" select="1" />
+						<field name="reviewed_date" />
+					</group>
+				</search>
+			</field>
+		</record>
+
+		<!-- Approve Level Tree View of Approval Committee Act Agreement -->
+		<record id="act_agreement_approve_tree_view" model="ir.ui.view">
+			<field name="name">df.approval.committee.agreement.approve.tree
+			</field>
+			<field name="model">df.approval.committee.agreement.approve</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Agreements to Approve"
+					options='{"deletable": false, "addable": null, "isClarkGable": false}'>
+					<field name="related_document_type" invisible="0" />
+					<field name="related_document_id" />
+					<field name="is_approvable" invisible="1" />
+					<field name="act_year" />
+					<field name="act_number" />
+					<field name="agreement_number" />
+					<!-- <field name="act_responsible_id"/> <field name="act_responsible_job_id"/> -->
+					<field name="reviewed" />
+					<field name="reviewed_date" />
+					<!-- <field name="approved"/> <field name="approved_date"/> -->
+					<button string="Review &amp; Approve" name="approve" icon="gtk-edit"
+						type="object" />
+					<button string="Detail" name="detail" icon="gtk-zoom-in"
+						type="object" />
+				</tree>
+			</field>
+		</record>
+
+		<!-- Approve Level Action of Approval Committee Act Agreement -->
+		<record id="act_agreement_to_approve_action" model="ir.actions.act_window">
+			<field name="name">Approval Committee Act Agreements to Approve
+			</field>
+			<field name="res_model">df.approval.committee.agreement.approve</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree</field>
+			<field name="search_view_id" ref="act_agreement_approve_search_view" />
+			<!-- Revisar el domain -->
+			<field name="domain">[('approved','=',False),
+				('member_id.resource_id.user_id','=',uid),
+				('agreement_id.act_id.state', '=', 'open'),
+				('is_approvable','=',True)]</field>
+			<field name="help">Approve and/or review pending Agreements.</field>
+		</record>
+		
+		<record id="df_document_agreement_tree" model="ir.ui.view">
+			<field name="name">df.document.approval.agreement.tree</field>
+			<field name="model">df.approval.committee.agreement</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Agreements"
+					options='{"deletable": false, "addable": null, "isClarkGable": false}'>
+					<field name="act_year" />
+					<field name="act_number" />
+					<field name="number_" />
+					<field name="approved_level" />
+					<field name="approved" />
+					<button string="Detail" name="show_detail" icon="gtk-zoom-in"
+						type="object" />
+				</tree>
+			</field>
+		</record>
+		
+		<record id="df_document_agreement_form" model="ir.ui.view">
+			<field name="name">df.approval.committee.agreement.form</field>
+			<field name="model">df.approval.committee.agreement</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Agreement">
+					<group colspan="4" col="4">
+						<field name="act_year" colspan="2"/>
+						<field name="act_number" colspan="2"/>
+						<field name="number_" colspan="2"/>
+						<field name="approved" colspan="2"/>
+						<field name="approved_level" colspan="2"/>
+					</group>
+				</form>
+			</field>
+		</record>
+		
+	</data>
+</openerp>
+

@@ -1,0 +1,324 @@
+<?xml version="1.0"?>
+<document filename="Prenómina.pdf">
+  <template pageSize="(842.0,595.0)" title="Prenómina" author="Desoft Hlg" allowSplitting="20">
+    <pageTemplate id="first">
+      <frame id="first" x1="57.0" y1="57.0" width="728" height="440"/>
+      <pageGraphics>		
+		<setFont name="DejaVu Sans Bold" size="13"/>
+		<drawRightString x="170" y="550">[[ company.partner_id.name ]]</drawRightString>
+		<fill color="black"/>
+		<setFont name="Helvetica" size="13"/>
+		<drawRightString x="800" y="550">SC-4-05</drawRightString>		
+		<fill color="#198a8a"/>		
+		<setFont name="Helvetica" size="13"/>
+		<drawRightString x="145" y="525">PRENÓMINA</drawRightString>
+		<fill color="black"/>
+        	<stroke color="black"/>
+        	<setFont name="DejaVu Sans" size="10"/>
+		<drawString x="702" y="525"> [[ formatLang(time.strftime("%Y-%m-%d"), date=True) ]]  [[ time.strftime("%H:%M") ]]</drawString>		
+		<fill color="black"/>
+        	<stroke color="black"/>
+        	<setFont name="DejaVu Sans" size="10"/>
+                <drawString x="65" y="505">Desde: [[ prepayroll.pay_period_id.start_date ]] Hasta: [[ prepayroll.pay_period_id.end_date ]]</drawString>
+                <stroke color="#000000"/> 
+                <lines>65 500 800 500</lines>
+		<drawString x="65" y="60">Elabora: ____________________  Revisa y Aprueba: ______________________  Recibido en Nóminas por:_______________________  Número:______ </drawString>
+	      <drawCentredString x="440" y="40">Página: <pageNumber/></drawCentredString> 
+        </pageGraphics>	
+    </pageTemplate>
+  </template>
+  <stylesheet>
+    <blockTableStyle id="Standard_Outline">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="Tabla1">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="Tabla2">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="Tabla3">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="Tabla4">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <initialize>
+      <paraStyle name="all" alignment="justify"/>
+    </initialize>
+    <paraStyle name="P1" fontName="Helvetica"/>
+    <paraStyle name="P2" fontName="Helvetica" fontSize="9.0" leading="11" alignment="CENTER"/>
+    <paraStyle name="P3" fontName="Helvetica" fontSize="9.0" leading="11" alignment="CENTER"/>
+    <paraStyle name="P4" fontName="Helvetica" fontSize="9.0" leading="11" alignment="CENTER"/>
+    <paraStyle name="P5" fontName="Helvetica" fontSize="9.0" leading="11" alignment="CENTER"/>
+    <paraStyle name="P6" fontName="Helvetica" fontSize="9.0" leading="11" alignment="CENTER"/>
+    <paraStyle name="P7" fontName="Helvetica" fontSize="9.0" leading="11" alignment="CENTER"/>
+    <paraStyle name="P8" fontName="Helvetica" fontSize="9.0" leading="11" alignment="CENTER"/>
+    <paraStyle name="P9" fontName="Helvetica" fontSize="9.0" leading="11" alignment="CENTER"/>
+    <paraStyle name="P10" fontName="Helvetica" fontSize="9.0" leading="11" alignment="CENTER"/>
+    <paraStyle name="P11" fontName="Helvetica-Bold" fontSize="9.0" leading="11" alignment="JUSTIFY" textColor="#000000"/>
+    <paraStyle name="P12" fontName="Helvetica" alignment="JUSTIFY"/>
+    <paraStyle name="P13" fontName="Helvetica" alignment="JUSTIFY"/>
+    <paraStyle name="P14" fontName="Helvetica" alignment="JUSTIFY"/>
+    <paraStyle name="P15" fontName="Helvetica" fontSize="13.0" leading="16" alignment="JUSTIFY"/>
+    <paraStyle name="P16" fontName="Helvetica" fontSize="13.0" leading="16" alignment="JUSTIFY"/>
+    <paraStyle name="P17" fontName="Helvetica" fontSize="13.0" leading="16"/>
+    <paraStyle name="P18" fontName="Helvetica" alignment="CENTER"/>
+    <paraStyle name="P19" fontName="Helvetica" alignment="CENTER"/>
+    <paraStyle name="P20" fontName="Helvetica" alignment="CENTER"/>
+    <paraStyle name="P21" fontName="Helvetica" alignment="CENTER"/>
+    <paraStyle name="P22" fontName="Helvetica"/>
+    <paraStyle name="P23" fontName="Helvetica"/>
+    <paraStyle name="P24" fontName="Helvetica"/>
+    <paraStyle name="P25" fontName="Helvetica" alignment="JUSTIFY"/>
+    <paraStyle name="P26" fontName="Helvetica" fontSize="12.0" leading="15" alignment="JUSTIFY"/>
+    <paraStyle name="P27" fontName="Helvetica" fontSize="9.0" leading="11" alignment="CENTER" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="P28" fontName="Helvetica" fontSize="9.0" leading="11" alignment="CENTER" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="P29" fontName="Helvetica" fontSize="9.0" leading="11" alignment="CENTER" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="P30" fontName="Helvetica" fontSize="9.0" leading="11" alignment="CENTER" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="P31" fontName="Helvetica" alignment="JUSTIFY"/>
+    <paraStyle name="P32" fontName="Helvetica" fontSize="9.0" leading="11" alignment="CENTER"/>
+    <paraStyle name="P33" fontName="Helvetica" fontSize="9.0" leading="11" alignment="CENTER"/>
+    <paraStyle name="P34" fontName="Helvetica" fontSize="9.0" leading="11" alignment="CENTER"/>
+    <paraStyle name="P35" fontName="Helvetica" fontSize="9.0" leading="11" alignment="CENTER"/>
+    <paraStyle name="Standard" fontName="Helvetica"/>
+    <paraStyle name="Header" fontName="Helvetica" fontSize="14.0" leading="17" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="Text body" fontName="Helvetica" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="List" fontName="Helvetica" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="Caption" fontName="Helvetica" fontSize="12.0" leading="15" spaceBefore="6.0" spaceAfter="6.0"/>
+    <paraStyle name="Index" fontName="Helvetica"/>
+    <paraStyle name="Table Contents" fontName="Helvetica"/>
+    <paraStyle name="Table Heading" fontName="Helvetica" alignment="CENTER"/>
+    <paraStyle name="Footer" fontName="Helvetica"/>
+    <images/>
+  </stylesheet>
+  <story>
+    <para style="Standard">[[ repeatIn(objects,'prepayroll') ]]</para>
+    <blockTable colWidths="729.0" style="Tabla1">
+      <tr>
+        <td>
+          <para style="P31">
+            <font face="Helvetica" size="13.0">[[ repeatIn(prepayroll.department_ids,'department_ids') ]]</font>
+            <font face="Helvetica" size="13.0"> Departamento</font>
+            <font face="Helvetica" size="13.0">: </font>
+            <font face="Helvetica" size="13.0">[[ department_ids.complete_name ]]</font>
+          </para>
+          <para style="P31">___________________________________________________________________________________________________________________________________________________</para>
+          <para style="Standard">
+            <font color="white"> </font>
+          </para>
+          <blockTable colWidths="32.0,74.0,136.0,38.0,43.0,39.0,44.0,38.0,35.0,49.0,39.0,44.0,67.0,43.0" style="Tabla2">
+            <tr>
+              <td>
+                <para style="P6">Cód</para>
+              </td>
+              <td>
+                <para style="P6">CI</para>
+              </td>
+              <td>
+                <para style="P6">Nombre y Apellidos </para>
+                <para style="P6"><font face="Helvetica">(</font>Categ. Ocup.<font face="Helvetica">)</font></para>
+              </td>
+              <td>
+                <para style="P6">H.Trab</para>
+              </td>
+              <td>
+                <para style="P6">H.N.Trab</para>
+              </td>
+              <td>
+                <para style="P6">Impunt</para>
+              </td>
+              <td>
+                <para style="P6">Sab. al 70%</para>
+              </td>
+              <td>
+                <para style="P6">Días Vac.</para>
+              </td>
+              <td>
+                <para style="P30">Horas</para>
+                <para style="P10">Certif.</para>
+              </td>
+              <td>
+                <para style="P21">
+                  <font face="Helvetica" size="9.0">Hrs. Lic. </font>
+                  <font face="Helvetica" size="9.0">Matern.</font>
+                </para>
+              </td>
+              <td>
+                <para style="P6">Hrs. Resol.</para>
+              </td>
+              <td>
+                <para style="P21">
+                  <font face="Helvetica" size="9.0">Hrs. </font>
+                  <font face="Helvetica" size="9.0">Interr.</font>
+                </para>
+              </td>
+              <td>
+                <para style="P6">Otro Tpo a Pagar</para>
+              </td>
+              <td>
+                <para style="P21">
+                  <font face="Helvetica" size="9.0">Hrs. </font>
+                  <font face="Helvetica" size="9.0">Extras</font>
+                </para>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <para style="P6">[[ repeatIn(get_employees(cr,uid,prepayroll.id,department_ids.id),'emp_ids') ]]</para>
+                <para style="P6">[[ get_employee_value(cr,uid,emp_ids,'employee_code_id')['employee_code_id'] ]]</para>
+              </td>
+              <td>
+                <para style="P6">[[ get_employee_value(cr,uid,emp_ids,'employee_ci_id')['employee_ci_id'] ]]</para>
+              </td>
+              <td>
+                <para style="P6">[[ get_employee_value(cr,uid,emp_ids,'employee_id')['employee_id'] ]]</para>
+              </td>
+              <td>
+                <para style="P6">[[ get_employee_value(cr,uid,emp_ids,'number_of_hours')['number_of_hours'] ]]</para>
+              </td>
+              <td>
+                <para style="P6">[[ get_employee_value(cr,uid,emp_ids,'not_worked_hours')['not_worked_hours'] ]]</para>
+              </td>
+              <td>
+                <para style="P6">[[ get_employee_value(cr,uid,emp_ids,'unpunctualitys_hours')['unpunctualitys_hours'] ]]</para>
+              </td>
+              <td>
+                <para style="P35">[[ get_employee_value(cr,uid,emp_ids,'saturday_70')['saturday_70'] ]]</para>
+              </td>
+              <td>
+                <para style="P35">[[ get_employee_value(cr,uid,emp_ids,'holiday_days')['holiday_days'] ]]</para>
+              </td>
+              <td>
+                <para style="P35">[[ get_employee_value(cr,uid,emp_ids,'medical_certificate')['medical_certificate'] ]]</para>
+              </td>
+              <td>
+                <para style="P35">[[ get_employee_value(cr,uid,emp_ids,'license')['license'] ]]</para>
+              </td>
+              <td>
+                <para style="P35">[[ get_employee_value(cr,uid,emp_ids,'resolution')['resolution'] ]]</para>
+              </td>
+              <td>
+                <para style="P35">[[ get_employee_value(cr,uid,emp_ids,'interruptions')['interruptions'] ]]</para>
+              </td>
+              <td>
+                <para style="P35">[[ get_employee_value(cr,uid,emp_ids,'other_time_to_pay')['other_time_to_pay'] ]]</para>
+              </td>
+              <td>
+                <para style="P35">[[ get_employee_value(cr,uid,emp_ids,'extra_hours')['extra_hours'] ]]</para>
+              </td>
+            </tr>
+          </blockTable>
+          <para style="P24">
+            <font color="white"> </font>
+          </para>
+          <blockTable colWidths="241.0,38.0,42.0,40.0,44.0,38.0,35.0,50.0,39.0,45.0,66.0,44.0" style="Tabla3">
+            <tr>
+              <td>
+                <para style="P25">
+                  <font face="Helvetica">Total por </font>
+                  <font face="Helvetica">departamento</font>
+                  <font face="Helvetica">:</font>
+                </para>
+              </td>
+              <td>
+                <para style="P6">[[ get_amount_department(cr,uid,prepayroll.id,department_ids.id,'number_of_hours')['number_of_hours'] ]]</para>
+              </td>
+              <td>
+                <para style="P6">[[ get_amount_department(cr,uid,prepayroll.id,department_ids.id,'not_worked_hours')['not_worked_hours'] ]]</para>
+              </td>
+              <td>
+                <para style="P6">[[ get_amount_department(cr,uid,prepayroll.id,department_ids.id,'unpunctualitys_hours')['unpunctualitys_hours'] ]]</para>
+              </td>
+              <td>
+                <para style="P6">[[ get_amount_department(cr,uid,prepayroll.id,department_ids.id,'saturday_70')['saturday_70'] ]]</para>
+              </td>
+              <td>
+                <para style="P6">[[ get_amount_department(cr,uid,prepayroll.id,department_ids.id,'holiday_days')['holiday_days'] ]]</para>
+              </td>
+              <td>
+                <para style="P6">[[ get_amount_department(cr,uid,prepayroll.id,department_ids.id,'medical_certificate')['medical_certificate'] ]]</para>
+              </td>
+              <td>
+                <para style="P6">[[ get_amount_department(cr,uid,prepayroll.id,department_ids.id,'license')['license'] ]]</para>
+              </td>
+              <td>
+                <para style="P6">[[ get_amount_department(cr,uid,prepayroll.id,department_ids.id,'resolution')['resolution'] ]]</para>
+              </td>
+              <td>
+                <para style="P6">[[ get_amount_department(cr,uid,prepayroll.id,department_ids.id,'interruptions')['interruptions'] ]]</para>
+              </td>
+              <td>
+                <para style="P6">[[ get_amount_department(cr,uid,prepayroll.id,department_ids.id,'other_time_to_pay')['other_time_to_pay'] ]]</para>
+              </td>
+              <td>
+                <para style="P6">[[ get_amount_department(cr,uid,prepayroll.id,department_ids.id,'extra_hours')['extra_hours'] ]]</para>
+              </td>
+            </tr>
+          </blockTable>
+          <para style="P17">
+            <font color="white"> </font>
+          </para>
+        </td>
+      </tr>
+    </blockTable>
+    <blockTable colWidths="241.0,37.0,42.0,40.0,44.0,38.0,35.0,50.0,39.0,45.0,66.0,44.0" style="Tabla4">
+      <tr>
+        <td>
+          <para style="P26">
+            <font face="Helvetica">Total </font>
+            <font face="Helvetica">general</font>
+            <font face="Helvetica">:</font>
+          </para>
+        </td>
+        <td>
+          <para style="P2">[[ totales['number_of_hours'] ]]</para>
+        </td>
+        <td>
+          <para style="P3">[[ totales['not_worked_hours'] ]]</para>
+        </td>
+        <td>
+          <para style="P3">[[ totales['unpunctualitys_hours'] ]]</para>
+        </td>
+        <td>
+          <para style="P3">[[ totales['saturday_70'] ]]</para>
+        </td>
+        <td>
+          <para style="P3">[[ totales['holiday_days'] ]]</para>
+        </td>
+        <td>
+          <para style="P3">[[ totales['medical_certificate'] ]]</para>
+        </td>
+        <td>
+          <para style="P3">[[ totales['license'] ]]</para>
+        </td>
+        <td>
+          <para style="P3">[[ totales['resolution'] ]]</para>
+        </td>
+        <td>
+          <para style="P2">[[ totales['interruptions'] ]]</para>
+        </td>
+        <td>
+          <para style="P2">[[ totales['other_time_to_pay'] ]]</para>
+        </td>
+        <td>
+          <para style="P2">[[ totales['extra_hours'] ]]</para>
+        </td>
+      </tr>
+    </blockTable>
+    <para style="P11">
+      <font color="white"> </font>
+    </para>
+    <para style="Table Contents">
+      <font face="Helvetica" size="10.0"/>
+    </para>
+    <para style="P23">
+      <font color="white"> </font>
+    </para>
+  </story>
+</document>

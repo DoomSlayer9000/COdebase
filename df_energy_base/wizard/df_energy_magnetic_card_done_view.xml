@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+
+    <!--   Wizard para cerrar carga inicial en las tarjetas -->
+
+		<record id="df_magnetic_card_done_form_view" model="ir.ui.view">
+		      <field name="name">Closing period</field>
+		      <field name="model">df.magnetic.card.done</field>
+		      <field name="type">form</field>
+		      <field name="arch" type="xml">
+				<form string="Insurance that you wish to close period it?">
+                    <separator string="Insurance that you wish to close period it?" colspan="4"/>
+				    <field name="month"/>
+				    <field name="age" options='{"regex": "[0-9]"}'/>
+				    <field name="insurance"/>
+                    <separator colspan="4"/>
+                    <group col="2" colspan="4">
+                         <button icon="gtk-cancel" special="cancel" string="Close"/>
+                         <button name="confirm" string="Confirm"  type="object"  icon="gtk-ok"/>
+                    </group>
+				</form>
+		      </field>
+    	</record>
+
+        <record id="df_action_magnetic_card_done_form" model="ir.actions.act_window">
+			<field name="name">Closing period</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.magnetic.card.done</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="target">new</field>
+		</record>
+
+</data>
+</openerp>

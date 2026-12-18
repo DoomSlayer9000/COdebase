@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>  
+
+		<!-- ====================== Employee Working Trajectory ====================== -->
+		<record id="df_hr_employee_working_trajectory_form" model="ir.ui.view">
+			<field name="name">df.hr.employee.working.trajectory.form</field>
+			<field name="model">df.hr.employee.working.trajectory</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Working Trajectory">
+					<field name="employee_id"/>
+					<newline/>
+					<field name="date_start" options='{"lessThan": "date_end", "le": "1"}' />
+					<field name="date_end" options='{"lessThan": "0", "le": "1"}' />
+					<newline/>
+					<field name="job" />
+					<field name="entity" />
+				    <newline/>		
+					<field name="change" />
+					<field name="function" />
+				</form>
+			</field>
+		</record>
+		
+		<record id="df_hr_employee_working_trajectory_tree" model="ir.ui.view">
+			<field name="name">df.hr.employee.working.trajectory.tree</field>
+			<field name="model">df.hr.employee.working.trajectory</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree editable="bottom">
+					<field name="date_start" options='{"lessThan": "date_end", "le": "1"}' />
+					<field name="date_end" options='{"lessThan": "0", "le": "1"}' />
+					<field name="job" />
+					<field name="entity" />
+					<field name="change" />
+					<field name="function" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_employee_working_trajectory_action" model="ir.actions.act_window">
+			<field name="name">Working Trajectory</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.employee.working.trajectory</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="domain">[('employee_id.active','=',True)]</field>
+			<field name="view_id" ref="df_hr_employee_working_trajectory_tree" />
+		</record>
+
+		<!-- ====================== Employee Outward Voyage ====================== -->
+		<record id="df_hr_employee_outward_voyage_tree" model="ir.ui.view">
+			<field name="name">df.hr.employee.outward.voyage.tree</field>
+			<field name="model">df.hr.employee.outward.voyage</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree editable="bottom">
+					<field name="country_id" />
+					<field name="date_start" options='{"lessThan": "date_end", "le": "1"}' />
+					<field name="date_end" options='{"lessThan": "0", "le": "1"}' />
+					<field name="motive" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_employee_outward_voyage_action" model="ir.actions.act_window">
+			<field name="name">Outward Voyage</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.employee.outward.voyage</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_hr_employee_outward_voyage_tree" />
+		</record>
+
+		<!-- ====================== Employee Award ====================== -->
+		<record id="df_hr_employee_award_tree" model="ir.ui.view">
+			<field name="name">df.hr.employee.award.tree</field>
+			<field name="model">df.hr.employee.award</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree editable="bottom">
+					<field name="award_id" />
+					<field name="date" options='{"lessThan": "0", "le": "1"}' />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_employee_award_action" model="ir.actions.act_window">
+			<field name="name">Awards</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.employee.award</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_hr_employee_award_tree" />
+		</record>
+
+		<!-- ====================== Employee Family ====================== -->
+
+		<record id="df_hr_employee_family_tree" model="ir.ui.view">
+			<field name="name">df.hr.employee.kinship.tree</field>
+			<field name="model">df.hr.employee.kinship</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree editable="bottom">
+					<field name="name" />
+					<field name="birthday" options='{"lessThan": "0", "le": "1"}' />
+					<field name="gender" />
+					<field name="relative_id" />
+					<field name="connivance" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_employee_family_action" model="ir.actions.act_window">
+			<field name="name">Family</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.employee.kinship</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_hr_employee_family_tree" />
+		</record>
+
+		<!-- ====================== Employee Professions ====================== -->
+		<record id="df_hr_employee_profession_tree" model="ir.ui.view">
+			<field name="name">Professions</field>
+			<field name="model">df.hr.employee.profession</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree>
+					<field name="academic_title_id" />
+					<field name="academic_degree_id" />
+					<field name="place" />
+					<field name="date_start" />
+					<field name="date_end" />
+					<field name="base_title" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_employee_profession_action" model="ir.actions.act_window">
+			<!--<field name="name">Professions</field> -->
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.employee.profession</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_hr_employee_profession_tree" />
+		</record>
+
+		<!-- ====================== Employee in position by article ====================== -->
+		<record id="df_hr_employee_article_position_view_tree" model="ir.ui.view">
+			<field name="name">Employee in position by article</field>
+			<field name="model">df.hr.employee.article.position</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Employee in position by article">
+					<field name="employee_id" />
+					<field name="position_id" />
+					<field name="article_id" />
+					<field name="date_start" />
+					<field name="date_end" />
+					<field name="observations" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_employee_article_position_view_form" model="ir.ui.view">
+			<field name="name">Employee in position by article</field>
+			<field name="model">df.hr.employee.article.position</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Employee in position by article">
+					<group colspan="2" col="6">
+						<field name="employee_id" colspan="1"
+							on_change="onchange_position(employee_id)" options='{"nocreate": true}'/>
+						<field name="position_id" colspan="1" />
+						<field name="article_id" colspan="1" />
+						<newline />
+						<field name="date_start" colspan="3" />
+						<field name="date_end" colspan="3" />
+						<newline />
+						<field name="observations" colspan="6" />
+					</group>
+				</form>
+			</field>
+		</record>
+
+		<record id="df_hr_employee_article_position_view_search" model="ir.ui.view">
+			<field name="name">Employee in position by article</field>
+			<field name="model">df.hr.employee.article.position</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Employee in position by article">
+					<field name="employee_id" widget="selection" />
+					<field name="position_id" />
+					<field name="date_start" />
+					<field name="date_end" />
+					<newline />
+					<group expand="1" string="Group by...">
+						<filter string="Employee" icon="terp-personal" domain="[]"
+							context="{'group_by':'employee_id'}" help='Groups the fields in the list view for each employee.' />
+						<filter string="Position" icon="STOCK_INDEX" domain="[]"
+							context="{'group_by':'position_id'}" help='Groups the fields in the list view for position.' />
+						<filter string="Resoluteness or articles" icon="gtk-paste"
+							domain="[]" context="{'group_by':'article_id'}"
+							help='Groups the fields in the list view by article.' />
+					</group>
+				</search>
+			</field>
+		</record>
+
+		<record id="df_hr_employee_article_position_action" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.employee.article.position</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="domain">[('employee_id.active','=',True)]</field>
+			<field name="view_id" ref="df_hr_employee_article_position_view_tree" />
+		</record>
+		 
+		
+	</data>
+</openerp>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="df_account_board_account_form_inherit" model="ir.ui.view">
+            <field name="name">df_account.board.account.form.inherit</field>
+            <field name="model">board.board</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="account.board_account_form"/>
+            <field name="arch" type="xml">
+           		<xpath expr="//form/board/column/action[@string='Draft Customer Invoices']" position="attributes">
+            		<attribute name="invisible">1</attribute>
+	            </xpath>
+	            <xpath expr="//form/board/column/action[@string='Treasury']" position="attributes">
+            		<attribute name="invisible">1</attribute>
+	            </xpath> 
+            </field>
+        </record>
+    </data>
+</openerp>

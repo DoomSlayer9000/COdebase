@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="df_hr_holidays_cancel_contract_wzd_view_form" model="ir.ui.view">
+            <field name="name">df.hr.holidays.cancel.contract.wzd.view.form</field>
+            <field name="model">df.hr.holidays.cancel.contract.wzd</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Notification">
+                    <group colspan="4" col="8">
+	                    <label string="The employee has accumulated vacations"/>
+		                <newline/>
+		                <label string="Do you want to pay these vacations in the current period?"/>
+	                    <separator colspan="8"/>	                
+	                </group>
+                    <group colspan="4" col="8">
+                        <button icon="gtk-cancel" string="No" name="cancel" type="object"/>
+			            <button icon="gtk-go-forward" string="Yes" name="accept" type="object"/>
+			        </group>
+               </form>
+            </field>
+        </record> 
+        
+    </data>
+</openerp>

@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<openerp>
+    <data>
+    
+    	<!-- Workflow del load -->
+        <record model="workflow" id="df_energy_magnetic_card_transfer_dependence_wkf">
+			<field name="name">df.magnetic.card.transfer.dependence.wkf</field>
+			<field name="osv">df.magnetic.card.transfer.dependence</field>
+			<field name="on_create">True</field>
+		</record>
+			       
+		<record model="workflow.activity" id="df_energy_magnetic_card_transfer_dependence_act_new">
+			<field name="wkf_id" ref="df_energy_magnetic_card_transfer_dependence_wkf"/>
+			<field name="flow_start">True</field>
+			<field name="name">new</field>
+			<field name="kind">function</field>
+			<field name="action">transfer_dependence_new()</field>
+		</record>        
+        
+        <record model="workflow.activity" id="df_energy_magnetic_card_transfer_dependence_act_close">
+			<field name="wkf_id" ref="df_energy_magnetic_card_transfer_dependence_wkf" />
+			<field name="name">close</field>
+			<field name="kind">function</field>
+			<field name="action">transfer_dependence_close()</field>
+		</record>
+		
+		<!-- Workflow transitions -->
+		
+		<record model="workflow.transition" id="df_energy_magnetic_card_transfer_dependence_in_t1">
+			<field name="act_from" ref="df_energy_magnetic_card_transfer_dependence_act_new" />
+			<field name="act_to" ref="df_energy_magnetic_card_transfer_dependence_act_close" />
+			<field name="signal">df_magnetic_card_transfer_dependence_btn_close</field>
+		</record>
+		
+		<!-- Fin Workflow -->					
+    </data>
+</openerp>

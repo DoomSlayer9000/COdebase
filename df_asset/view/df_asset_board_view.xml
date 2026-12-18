@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+
+        <record id="action_asset_board" model="ir.actions.act_window">
+            <field name="name">Asset moves</field>
+            <field name="res_model">df.asset.move</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('state','=','confirmed')]</field>
+            <field name="view_id" ref="df_asset.view_asset_move_tree"/>
+        </record>
+
+        <record id="board_account_asset_asset_form" model="ir.ui.view">
+            <field name="name">account.asset.asset.form1</field>
+            <field name="model">board.board</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Asset Dashboard">
+                    <board style="1">
+                        <column>
+                            <action name="%(action_asset_board)d" string="Asset moves" creatable="true"/>
+                        </column>
+                    </board>
+                </form>
+            </field>
+        </record>
+
+        <record id="open_board_asset" model="ir.actions.act_window">
+            <field name="name">Asset Dashboard</field>
+            <field name="res_model">board.board</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="board_account_asset_asset_form"/>
+        </record>
+
+        <!--<menuitem id="menu_dashboard_asset" name="Dashboard" />-->
+        <!--<menuitem action="open_board_asset" icon="terp-graph"  id="menu_board_asset" parent="menu_dashboard_asset" sequence="1"/>-->
+        <!--<menuitem id="menu_assets" name="Assets Fixed" action="open_board_asset"/>-->
+
+    </data>
+</openerp>

@@ -1,0 +1,21 @@
+<openerp>
+    <data>
+	<!--
+    =========================
+    Account inherit
+    =========================
+    -->
+		<!--  Form     -->
+		<record id="df_validate_account_move_line_view_form_inherit" model="ir.ui.view">
+		    <field name="name">df.validate.account.move.line.view.form.inherit</field>
+			<field name="model">validate.account.move.lines</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="account.validate_account_move_line_view" />
+			<field name="arch" type="xml">
+				 <data>
+		            <xpath expr="//image[@name='terp-referer']" position="replace"/>
+	            </data>
+            </field>
+        </record>
+  	</data>
+</openerp>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+    <data>
+
+        <!-- edit view -->
+        <record id="view_notify_form" model="ir.ui.view">
+            <field name="name">df.approval.committee.notify.form</field>
+            <field name="model">df.approval.committee.notify</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Notify">
+                    <field name="member_id" select="1" on_change="onchange_member_user(member_id, member_job_id)"/>
+                    <field name="member_job_id" select="1" on_change="onchange_member_job(member_id, member_job_id)" />
+                    <field name="document_type" select="1" colspan="4"/>
+                </form>
+            </field>
+        </record>
+
+        <!-- search view -->
+        <record id="view_notify_search" model="ir.ui.view">
+            <field name="name">df.approval.committee.notify.search</field>
+            <field name="model">df.approval.committee.notify</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Notify">
+                    <field name="member_id" select="1" widget="selection" on_change="onchange_member_user(member_id, member_job_id)" />
+                    <field name="member_job_id" string="Job" widget="selection" on_change="onchange_member_job(member_id, member_job_id)" />
+                    <field name="document_type" select="1"/>
+                </search>
+            </field>
+        </record>
+        
+        <!-- list view -->
+        <record id="view_notify_list" model="ir.ui.view">
+            <field name="name">df.approval.committee.notify.list</field>
+            <field name="model">df.approval.committee.notify</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Notifies" toolbar="1">
+                    <field name="member_id" />
+                    <field name="member_job_id" />
+                    <field name="document_type"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- action -->
+        <record id="action_notify_form" model="ir.actions.act_window">
+            <field name="name">notifies</field>
+            <field name="res_model">df.approval.committee.notify</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_notify_list"/>
+            <field name="search_view_id" ref="view_notify_search"/>
+            <field name="help">Define your company's employees that must be notified per document type updates.</field>
+        </record>
+
+        <menuitem name="Notifiers" parent="configuration_lateral_menu" id="configuration_lateral_menu_notifications" action="action_notify_form" sequence="42"/>
+        
+    </data>
+</openerp>

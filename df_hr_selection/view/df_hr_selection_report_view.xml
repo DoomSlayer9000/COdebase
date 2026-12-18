@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+	<!-- MODIFICACION DE LA VISTA TREE REPORT RECRUITMENT ANALISIS  DF_HR_RECRUITMENT--> 
+    	<record model="ir.ui.view" id="df_hr_selection_report_view">
+		    <field name="name">hr.recruitment.report.tree.inherit</field>
+		    <field name="model">hr.recruitment.report</field>
+		    <field name="type">tree</field>
+		    <field name="inherit_id" ref="df_hr_recruitment.df_hr_recruitment_report_view"/>		    
+		    <field name="arch" type="xml">
+		    <data>	
+			  <field name="title_id" invisible="1" position="after">
+			  	<field name="process_id" invisible="1"/>
+			  </field>
+			   <field name="recl_source_id" invisible="1" position="after">
+			  	<field name="score" />
+			  </field>
+		    </data>
+		    </field>
+    	</record> 
+  	<!-- MODIFICACION DE LA VISTA SEARCH REPORT RECRUITMENT ANALISIS --> 
+    	<record model="ir.ui.view" id="df_hr_selection_report_search_view">
+		    <field name="name">hr.recruitment.report.search.inherit</field>
+		    <field name="model">hr.recruitment.report</field>
+		    <field name="type">search</field>
+		    <field name="inherit_id" ref="df_hr_recruitment.df_hr_recruitment_report_search_view"/>		    
+		    <field name="arch" type="xml">
+		    <data>	
+                <filter string="Source" name="source" icon="terp-face-plain" domain="[]" context="{'group_by':'recl_source_id'}" position="after">
+                	<filter string="Proceso" icon="terp-rating-rated" domain="[]" context="{'group_by':'process_id'}" />
+                </filter>               			
+		    </data>
+		    </field>
+    	</record> 
+</data>
+</openerp>

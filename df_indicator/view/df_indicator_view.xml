@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	<!--	
+	=======================
+	Indicator
+	=======================	
+	-->	
+		
+	<!--	Form View	-->
+	<record model="ir.ui.view" id="df_indicator_form_view">
+		<field name="name">df.indicator.form.view</field>
+		<field name="model">df.indicator</field>
+		<field name="type">form</field>
+		<field name="priority" eval="2"/>
+		<field name="arch" type="xml">
+			<form string="Indicator" col="4">
+				<field name="type" colspan="2" select="1" required="True" on_change="onchange_type(type,context)"/>
+				<field name="parent_id" colspan="2" on_change="onchange_parent(parent_id,context)" domain="[('type','=','view')]" attrs="{'required':[('type','=','normal')]}"/>
+				<field name="code" colspan="2" required="True"/>
+				<field name="name"  colspan="2" required="True" />
+				<field name="income" attrs="{ 'readonly':['|',('parent_id','!=', ''),('outcome','=', True)]}"/>
+				<field name="outcome" attrs="{'readonly':['|',('parent_id','!=', ''),('income','=', True)]}"/>
+				<field name="active"/>
+				<field name="is_associated_products" invisible="1"/>
+				<notebook colspan="4">
+						<page string="Products" attrs="{'invisible':[('is_associated_products','=',False)]}">
+							<field name="income_product_ids" colspan="4" nolabel="1" readonly="1" attrs="{'invisible':[('outcome','=',True)]}">
+								<tree string="Products">
+                    				<field name="default_code"/>
+                    				<field name="name"/>
+                    				<field name="categ_id" invisible="1"/>
+                    				<field name="uom_id" string="UoM"/>
+                    				<field name="type"/>
+                    				<field name="sale_ok"/>
+                        			<field name="purchase_ok"/>
+                    			</tree>
+                    			<form string="Product">
+                    				<field name="default_code"/>
+                    				<field name="name"/>
+                    				<field name="type"/>
+                    				<field name="sale_ok"/>
+                        			<field name="purchase_ok"/>
+                    			</form>
+							</field>
+							<field name="outcome_product_ids" colspan="4" nolabel="1" readonly="1" attrs="{'invisible':[('income','=',True)]}">
+								<tree string="Products">
+                    				<field name="default_code"/>
+                    				<field name="name"/>
+                    				<field name="categ_id" invisible="1"/>
+                    				<field name="uom_id" string="UoM"/>
+                    				<field name="type"/>
+                    				<field name="sale_ok"/>
+                        			<field name="purchase_ok"/>
+                    			</tree>
+                    			<form string="Product">
+                    				<field name="default_code"/>
+                    				<field name="name"/>
+                    				<field name="type"/>
+                    				<field name="sale_ok"/>
+                        			<field name="purchase_ok"/>
+                    			</form>
+							</field>
+						</page>
+						<page string="Notes">
+							<field name="description" colspan="4" nolabel="1"/>
+						</page>
+				</notebook>
+			</form>
+		</field>
+	</record>
+		
+	<!--	List View	-->
+	<record model="ir.ui.view" id="df_indicator_tree_view">
+		<field name="name">df.indicator.tree.view</field>
+		<field name="model">df.indicator</field>
+		<field name="type">tree</field>
+		<field name="priority" eval="1"/>
+		<field name="arch" type="xml">
+			<tree string="Indicators" colors="blue:type == 'view';">
+				<field name="type"/>
+				<field name="code"/>
+				<field name="complete_name"/>
+				<field name="income"/>
+				<field name="outcome"/>
+				<field name="active"/>
+				<field name="parent_id" invisible="1"/>
+				<field name="level" invisible="1"/>
+			</tree>
+		</field>
+	</record>
+	
+	<!--	List View detail	-->
+	<record model="ir.ui.view" id="df_indicator_tree_detail_view">
+		<field name="name">df.indicator.tree.detail.view</field>
+		<field name="model">df.indicator</field>
+		<field name="type">tree</field>
+		<field name="priority" eval="1"/>
+		<field name="arch" type="xml">
+			<tree string="Indicators" colors="blue:type == 'view';" options='{"isClarkGable": false, "deletable": false, "addable": false, "selectable": false}'>
+				<field name="type"/>
+				<field name="code"/>
+				<field name="complete_name"/>
+				<field name="income"/>
+				<field name="outcome"/>
+				<field name="active"/>
+				<field name="parent_id" invisible="1"/>
+				<field name="level" invisible="1"/>
+			</tree>
+		</field>
+	</record>
+	
+	<!--	Tree View	-->
+	<record id="df_indicator_tree_tree_view" model="ir.ui.view">
+	        <field name="name">df.indicator.tree.tree.view</field>
+	        <field name="model">df.indicator</field>
+	        <field name="type">tree</field>
+	        <field name="field_parent">child_ids</field>
+	        <field name="arch" type="xml">
+	            <tree string="Tree indicators" colors="blue:type == 'view';">
+					<field name="name"/>
+					<field name="type" invisible="1"/>
+	            </tree>
+	        </field>
+	 </record>
+    
+	 <!-- search view -->
+    <record id="df_indicator_search_view" model="ir.ui.view">
+        <field name="name">df.indicator.search.view</field>
+        <field name="model">df.indicator</field>
+        <field name="type">search</field>
+        <field name="arch" type="xml">
+            <search string="Indicators">
+            	<field name="type"/>
+            	<field name="code"/>
+                <field name="name"/>
+            	<field name="parent_id"/>
+            	<newline/>
+            	<group expand="0" string="Extended Filter...">
+            		<filter icon="gtk-go-back" string="Income" help="Income indicators" domain="[('income','=',True)]" context="{'income':True}"/>
+	                <filter icon="gtk-go-forward" string="Outcome" help="Outcome indicators" domain="[('outcome','=',True)]" context="{'outcome':True}"/>
+	                <separator orientation="vertical"/>
+					<filter name="active" string="Disabled" domain="[('active','=',False)]"
+						help="Disabled indicators" icon="terp-camera_test" />
+				</group>
+                <newline/>
+                <group expand="0" string="Group by..." col="4" colspan="4">
+                    <filter icon="terp-stock_symbol-selection" string="Type" help="By indicators types" context="{'group_by':'type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    
+    <!--	Tree Action	-->
+    <record id="df_action_indicator_tree_tree" model="ir.actions.act_window">
+        <field name="res_model">df.indicator</field>
+        <field name="view_type">tree</field>
+        <field name="view_id" ref="df_indicator_tree_tree_view"/>
+        <field name="domain">[('parent_id','=',False)]</field>
+    </record>	
+    
+	<!--	Default	Action	-->
+	<record model="ir.actions.act_window" id="df_action_indicator_tree">
+		<field name="res_model">df.indicator</field>
+		<field name="view_type">form</field>
+		<field name="view_mode">tree,form</field>
+		<field name="view_id" ref="df_indicator_tree_view"/>
+		<field name="search_view_id" ref="df_indicator_search_view" />
+	</record>
+	
+	<!-- Action click to indicator in the tree -->
+	<record id="df_action_indicator_click_tree" model="ir.actions.act_window">
+		<field name="res_model">df.indicator</field>
+		<field name="view_type">form</field>
+		<field name="view_mode">tree,form</field>
+		<field name="name">Indicator</field>
+		<field name="domain">[('id','=', active_id)]</field>
+		<field name="view_id" ref="df_indicator_tree_detail_view"/>
+		<field name="target">new</field>
+	</record>
+
+	<record id="df_value_action_indicator_click_tree" model="ir.values">
+		<field eval="'tree_but_open'" name="key2" />
+		<field eval="'df.indicator'" name="model" />
+		<field name="name">Indicators</field>
+		<field eval="'ir.actions.act_window,%d'%df_action_indicator_click_tree" name="value" />
+	</record>
+	
+	<!--	
+	=======================
+	Extend Product
+	=======================	
+	-->	
+	
+	<record id="product_normal_form_view" model="ir.ui.view">
+		<field name="name">df.indicator.product.normal.form.inherit.view</field>
+		<field name="model">product.product</field>
+		<field name="type">form</field>
+		<field name="inherit_id" ref="product.product_normal_form_view" />
+		<field name="arch" type="xml">
+			<notebook position="inside">
+				<page string="Indicators">
+					<group name="indicator">
+						<separator string="Income indicator" colspan="2" />
+						<separator string="Outcome indicator" colspan="2" />
+						<field name="income_indicator_id" on_change="onchange_income_indicator(income_indicator_id,context)" attrs="{'readonly':[('sale_ok','=',0)]}" domain="[('income','=',True),('type','=','normal')]"/>
+						<field name="outcome_indicator_id" on_change="onchange_outcome_indicator(outcome_indicator_id,context)" attrs="{'readonly':[('purchase_ok','=',0)]}" domain="[('outcome','=',True),('type','=','normal')]"/>
+					</group>
+				</page>
+			</notebook>
+		</field>
+	</record>
+
+	</data>
+</openerp> 

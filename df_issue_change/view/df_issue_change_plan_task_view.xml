@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+  <data>
+		<!-- Issue Change Plan Form -->
+		<record id="df_issue_change_plan_task_form_view" model="ir.ui.view">
+			<field name="name">df.issue.change.plan.task.form</field>
+			<field name="model">df.issue.change.plan.task</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Issue Change Plan Task">
+					<group colspan="4" col="4">
+						<field name="name" select="1" required='True' />
+                        <field name="start_date" required='True' />
+                        <field name="description" required='True' />
+                        <field name="finish_date" required='True' /> 
+					</group>                          
+				</form>
+			</field>
+		</record>
+
+		<!-- Issue Change Plan Task Tree -->
+		<record id="df_issue_change_plan_task_tree_view" model="ir.ui.view">
+			<field name="name">df.issue.change.plan.task.tree</field>
+			<field name="model">df.issue.change.plan.task</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Tasks">
+					<field name="name" select="1"/>
+					<field name="description" />
+                    <field name="start_date" />
+                    <field name="finish_date" />
+                        			
+				</tree>
+			</field>
+		</record>
+		
+		<record id="df_issue_change_plan_gantt_view" model="ir.ui.view">
+            <field name="name">df.issue.change.plan</field>
+            <field name="model">df.issue.change.plan.task</field>
+            <field name="type">gantt</field>
+            <field name="arch" type="xml">
+                <gantt date_start="start_date" date_stop="finish_date" string="Tasks" default_group_by="plan_id">
+                </gantt>
+            </field>
+        </record>
+				
+		<!-- Open Issue Change Plan Action -->
+		<record id="df_action_issue_change_plan_task_tree" model="ir.actions.act_window">
+			<field name="name">Issue Change Plan Task</field>
+			<field name="res_model">df.issue.change.plan.task</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form, gantt</field>
+			<field name="view_id" ref="df_issue_change_plan_task_tree_view" />
+		</record>
+     
+</data>
+</openerp>

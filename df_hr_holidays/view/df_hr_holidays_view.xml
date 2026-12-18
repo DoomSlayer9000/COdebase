@@ -1,0 +1,596 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+       <data>
+
+        <!-- ==================== Holidays Subsidiary Ledger Wizard==================== -->
+		<record id="df_hr_holidays_subsidiary_ledger_wzd_view_form" model="ir.ui.view">
+			<field name="name">df.hr.holidays.subsidiary.ledger.wzd.view.form</field>
+			<field name="model">df.hr.holidays.subsidiary.ledger.wzd</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+			    <form string="Adjust Values">
+				   	<field name="crosstab_ids" nolabel="1" select="1" colspan="4">
+				   		<tree string="Adjust" editable="bottom">
+				   		    <field name="employee_id" options='{"nocreate": true}' on_change="onchange_employee(employee_id,contract_id,context)"/>
+							<field name="contract_id" options='{"nocreate": true}' on_change="onchange_employee(employee_id,contract_id,context)"/>
+							<field name="days_months" on_change = "onchange_days_months(days_months,employee_id,context)" sum="Accumulated Days"/>
+							<field name="amounts_months" sum="Accumulated Amount" invisible="1"/>
+							<field name="create_by_function" invisible = "1"/>
+							<field name="create_by" domain="[('id','in',eval(create_by_function))]" options='{"nocreate": true}' required="1"/>
+						</tree>
+		  		    </field>
+		            <newline/>
+		            <button special="cancel" string="Cancel" icon="gtk-cancel" />
+		            <button name="adjust_values" string="Accept" type="object"
+		                icon="gtk-apply"/>
+			    </form>
+			</field>
+		</record>
+
+       <!--  ==================== Call for subsidiary ledger employee Tree View  ==================== -->
+
+		<record model="ir.ui.view" id="df_hr_holidays_subsidiary_ledger_employee_view_tree">
+        	<field name="name">df.hr.holidays.subsidiary.ledger.employee.view.tree</field>
+            <field name="model">df.hr.holidays.subsidiary.ledger.employee</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+             	<tree string="Subsidiary ledger" colors="green: show_btn1 == True; red: show_btn2 == True" options='{"deletable":false,"addable":false,"isClarkGable":false,"editable":false,"custom_actions": [{"model": "df.hr.holidays.subsidiary.ledger.employee", "method": "subsidiary_ledger_adjusting", "args": [], "label": "Adjust Values"}]}'>
+                	<field name="employee_id"/>
+                	<field name="contract_id"/>
+                	<field name="total_days_months"/>
+        	        <field name="total_amounts_months" invisible="1"/>
+        	        <field name="payed_done" invisible="1" />    
+        	        <field name="show_btn1" invisible="1" />        	        
+        	        <field name="show_btn2" invisible="1" />        	        
+        	        <button string="Pay vacations in the period" name="pay_vacations" type="object" icon="terp-check" attrs="{'invisible':[('show_btn1','=',False)]}"/>
+					<button string="Not pay vacations in the period" name="not_pay_vacations" type="object" icon="gtk-cancel" attrs="{'invisible':[('show_btn2','=',False)]}"/>
+				</tree>
+            </field>
+        </record>
+
+        <!--  ==================== Call for subsidiary ledger employee Form View  ==================== -->
+
+        <record id="df_hr_holidays_subsidiary_ledger_employee_view_form" model="ir.ui.view">
+			<field name="name">df.hr.holidays.subsidiary.ledger.employee.view.form</field>
+			<field name="model">df.hr.holidays.subsidiary.ledger.employee</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Subsidiary ledger" options='{"deletable":false,"addable":false,"isClarkGable":false,"editable":false}'>
+					<group colspan="2" col="6" string="Employee">
+						<field name="employee_id" colspan="2" nolabel="1" readonly = "1"/>
+	        	        <field name="contract_id" colspan="2" nolabel="1" readonly = "1"/>
+	        	        <newline/>
+	        	        <field name="total_days_months"/>
+	        	        <field name="total_amounts_months" invisible="1"/>
+	        	        <field name="company_id" readonly="1" widget="selection" groups="base.group_multi_company,base.group_extended"/>
+	        	        <newline/>
+	        	        <field name="show_btn1" invisible="1" />        	        
+	        	        <field name="show_btn2" invisible="1" />        	        
+	        	        <button string="Pay vacations in the period" name="pay_vacations" type="object" icon="terp-check" attrs="{'invisible':[('show_btn1','=',False)]}"/>
+						<button string="Not pay vacations in the period" name="not_pay_vacations" type="object" icon="gtk-cancel" attrs="{'invisible':[('show_btn2','=',False)]}"/>
+				    </group>
+				   	<separator string="Operations" colspan="4"/>
+				   	<field name="subsidiary_ledger"  nolabel="1" readonly = "1" colspan="4">
+				   		<tree string="Operations">
+		                    <field name="annotation_date"/>
+		                    <field name="operation"/>
+		                    <field name="days_months"/>
+		                    <field name="amounts_months" invisible="1"/>
+		                    <field name="days_accrued" invisible="1"/>
+		                    <field name="amounts_accrued" invisible="1"/>
+				   		</tree>
+				   	</field>
+				</form>
+			</field>
+		</record>
+
+		<!--  ====================  Call for subsidiary ledger employee Search View ==================== -->
+
+    	<record model="ir.ui.view" id="df_hr_holidays_subsidiary_ledger_employee_search_view">
+        	<field name="name">df.hr.holidays.subsidiary.ledger.employee.search.view</field>
+        	<field name="model">df.hr.holidays.subsidiary.ledger.employee</field>
+        	<field name="type">search</field>
+        	<field name="arch" type="xml">
+            	<search string="Subsidiary ledger">
+            	    <filter string="Current Employees" name="vac_payed" icon="terp-personal-" domain="[('payed_done','=',False)]" help="Employees with their accumulated holidays" />
+            	    <field name="employee_id"/>
+            	    <field name="company_id" groups="base.group_multi_company,base.group_extended"/>
+	        	</search>
+        	</field>
+	    </record>
+
+		<!--  ====================  Call for subsidiary ledger employee Action ==================== -->
+		<record id="df_hr_holidays_subsidiary_ledger_employee_action" model="ir.actions.act_window">
+			<field name="res_model">df.hr.holidays.subsidiary.ledger.employee</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="domain">[('payed_done','=',False),'|',('employee_id.active','=',True),('employee_id.active','=',False)]</field>
+			<field name="context">{'all':True,"search_default_vac_payed":1}</field>
+			<field name="limit">10</field>
+			<field name="view_id" eval="df_hr_holidays_subsidiary_ledger_employee_view_tree"/>
+		</record>
+
+        <!--  ==================== Call for subsidiary ledger consultation Tree View  ==================== -->
+
+		<record model="ir.ui.view" id="df_hr_holidays_subsidiary_ledger_consultation_view_tree">
+        	<field name="name">df.hr.holidays.subsidiary.ledger.view.tree</field>
+            <field name="model">df.hr.holidays.subsidiary.ledger</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+             	<tree string="Operations" options='{"deletable":false,"addable":false,"isClarkGable":false}'>
+                	<field name="name"/>
+                    <field name="days_months"/>
+                    <field name="amounts_months" invisible="1"/>
+                    <field name="days_accrued"/>
+                    <field name="amounts_accrued" invisible="1"/>
+                    <field name="payroll_number" invisible="1" />
+                    <field name="operation" invisible="1" />
+                    <field name="subsidiary_ledger_employee_id" invisible="1" />
+                </tree>
+            </field>
+        </record>
+
+         <!--  ==================== Call for subsidiary ledger consultation Form View  ==================== -->
+
+		<record model="ir.ui.view" id="df_hr_holidays_subsidiary_ledger_consultation_view_form">
+        	<field name="name">df.hr.holidays.subsidiary.ledger.view.form</field>
+            <field name="model">df.hr.holidays.subsidiary.ledger</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+             	<form string="Operations" options='{"deletable":false,"addable":false,"isClarkGable":false}'>
+                	<field name="name"/>
+                    <field name="days_months"/>
+                    <field name="amounts_months" invisible="1"/>
+                    <field name="days_accrued" invisible="1"/>
+                    <field name="amounts_accrued" invisible="1"/>
+                    <field name="payroll_number" invisible="1"/>
+                    <field name="subsidiary_ledger_employee_id" invisible="1" />
+                    <field name="state"/>
+                    <field name="operation" invisible = "True"/>
+                    <field name="create_by" attrs="{'invisible':[('operation','!=','adjust')]}"/>
+                </form>
+            </field>
+        </record>
+
+        <!--  ====================  Call for subsidiary ledger consultation Search View ==================== -->
+
+    	<record model="ir.ui.view" id="df_hr_holidays_subsidiary_ledger_consultation_search_view">
+        	<field name="name">df.hr.holidays.subsidiary.ledger.show.initial.charge.search.view</field>
+        	<field name="model">df.hr.holidays.subsidiary.ledger</field>
+        	<field name="type">search</field>
+        	<field name="arch" type="xml">
+            	<search string="Operations">
+	            	<filter icon="terp-document-new" string="Initial Charge" name="filter_Initial"
+	                   domain="[('operation','=','initial')]"
+	                   help="All Initial Charge" />
+	               <filter icon="terp-camera_test" string="Automatic Charge" name="filter_Automatic"
+	                   domain="[('operation','=','automatic')]"
+	                   help="All Automatic operation"  />
+	               <filter icon="gtk-media-stop" string="Transfer" name="filter_transfer"
+	                   domain="[('operation','=','transfer')]"
+	                   help="Transfer" />
+
+	               	<separator orientation="vertical"/>
+	            	<field name="subsidiary_ledger_employee_id"/>
+	            	<newline/>
+            		<group expand="0" string="Group By...">
+	            		<filter string="Payroll" icon="terp-gtk-select-all" context="{'group_by':'payroll_number'}"/>
+	 					<filter string="operation" icon="terp-stock_effects-object-colorize" context="{'group_by':'operation'}"/>
+                    </group>
+            	</search>
+        	</field>
+	    </record>
+
+        <!--  ==================== Call for subsidiary ledger Action ==================== -->
+
+        <record model="ir.actions.act_window" id="df_hr_holidays_subsidiary_ledger_action">
+            <field name="name">Operations</field>
+            <field name="res_model">df.hr.holidays.subsidiary.ledger</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_hr_holidays_subsidiary_ledger_consultation_view_tree"/>
+            <field name="search_view_id" ref="df_hr_holidays_subsidiary_ledger_consultation_search_view"/>
+        </record>
+
+        <!--  ==================== Call for subsidiary ledger initial charge Tree View ==================== -->
+
+       	<record model="ir.ui.view" id="df_hr_holidays_subsidiary_ledger_initial_charge_view_tree">
+	        	<field name="name">df.hr.holidays.subsidiary.ledger.show.initial.charge.view.tree</field>
+	            <field name="model">df.hr.holidays.subsidiary.ledger</field>
+	            <field name="type">tree</field>
+	            <field name="arch" type="xml">
+	             	<tree string="Initial charge" editable="bottom" options='{"deletable":false,"addable":false, "custom_actions": [{"model": "df.hr.holidays.subsidiary.ledger", "method": "close_initial_charge", "args": [], "label": "Close initial charge"}]}' colors = "blue: state == 'created'; green: state == 'approved'">
+	                	<field name="name" readonly="True"/>
+	                	<field name="contract_name" readonly="True"/>
+	                	<field name="days_months" default_focus="1" on_change="onchange_days_months(days_months,operation,employee_id,context)" sum="Total"/>
+	                    <field name="amounts_months" invisible="1"/>
+	                    <field name="payroll_number" invisible="1"/>
+	                    <field name="operation" invisible="1"/>
+	                    <field name="state" select="1" invisible="1" readonly = "True"/>
+	                    <field name="show_register" invisible = "1"/>
+	                    <field name="subsidiary_ledger_employee_id" invisible="1" />
+                        <button name="subsidiary_ledger_close" string="Approve"
+	                            	type="object" icon="gtk-apply" groups="base.group_hr_user" attrs="{'invisible':[('state','=','approved')]}"/>
+	                </tree>
+	            </field>
+        </record>
+
+	    <!--  ==================== Call for subsidiary ledger consultation Search View ==================== -->
+
+    	<record model="ir.ui.view" id="df_hr_holidays_subsidiary_ledger_initial_search_view">
+        	<field name="name">df.hr.holidays.subsidiary.ledger.show.initial.charge.search.view</field>
+        	<field name="model">df.hr.holidays.subsidiary.ledger</field>
+        	<field name="type">search</field>
+        	<field name="arch" type="xml">
+           	<search string="Subsidiary Ledger">
+           		<field name="name"/>
+           	</search>
+          </field>
+        </record>
+
+
+       <!--  ==================== Call for subsidiary ledger initial charge Action ==================== -->
+
+	   <record model="ir.actions.act_window" id="df_hr_holidays_subsidiary_ledger_show_initial_charge_action">
+	           <field name="name">Initial charge</field>
+	           <field name="res_model">df.hr.holidays.subsidiary.ledger</field>
+	           <field name="view_type">form</field>
+	           <field name="view_mode">tree</field>
+	           <field name="domain">[('show_register','=',True),'|',('subsidiary_ledger_employee_id.employee_id.active','=',True),('subsidiary_ledger_employee_id.employee_id.active','=',False)]</field>
+			   <field name="view_id" ref="df_hr_holidays_subsidiary_ledger_initial_charge_view_tree"/>
+	           <field name="search_view_id" ref="df_hr_holidays_subsidiary_ledger_initial_search_view"/>
+	    </record>
+
+	    <!--  ==================== Employees with overpassed or about to overpass in the next month the maximum of days to accumulate for holidays  ==================== -->
+
+        <record model="ir.ui.view" id="df_hr_max_days_accum_holi_tree">
+	        	<field name="name">df.hr.max.days.accum.holi.tree</field>
+	            <field name="model">df.hr.holidays.subsidiary.ledger</field>
+            	<field name="type">tree</field>
+            	<field name="arch" type="xml">
+                	<tree string="Holiday">
+	                    <field name="name"/>
+	                    <field name="is_overpassed_max_accum_holi" invisible="True"/>
+                	</tree>
+            </field>
+     	</record>
+     	        
+    	<!-- Call for Vacation planning Tree View
+    	=========================================== -->
+       	<record model="ir.ui.view" id="df_hr_holidays_vacation_planning_view_tree">
+	        	<field name="name">df.hr.holidays.vacation.planning.view.tree</field>
+	            <field name="model">df.hr.holidays.vacation.planning</field>
+	            <field name="type">tree</field>
+	            <field name="arch" type="xml">
+	             	<tree string="vacation planning List" colors = "blue: state == 'draft'; blue: state == 'confirm'; green: state == 'approved'; red: state == 'refuse'">
+	                    <field name="employee_id" readonly="True"/>
+	                	<field name="accumulated_days" />
+	                    <field name="date_start"/>
+	                    <field name="date_end"/>
+	                    <field name="business_days"/>
+	                    <field name="remaining_days"/>
+	                    <field name="approve_by"/>
+	                    <field name="state" select="1"/>
+	                    <button name="holidays_planning_confirm" string="Confirm plan"
+	                            					 type="object" colspan="2" attrs="{'invisible':[('state','!=','draft')]}"
+	                           						 icon="gtk-apply"/>
+	                    <button name="holidays_planning_approved" string="Approve plan"
+	                            					 type="object" colspan="2" attrs="{'invisible':[('state','!=','confirm')]}"
+	                           						 icon="gtk-apply"
+	                           						 groups="df_hr_holidays.group_df_hr_approve_vacation"/>
+	                    <button name="holidays_planning_refuse" string="Refuse plan"
+	                            					 type="object" colspan="2" attrs="{'invisible':[('state','!=','confirm')]}"
+	                           						 icon="gtk-no"
+	                           						 groups="df_hr_holidays.group_df_hr_approve_vacation"/>
+	                    <button name="holidays_planning_draft" string="Set to draft"
+	                            					 type="object" colspan="2" attrs="{'invisible':[('state','!=','refuse')]}"
+	                           						 icon="gtk-convert" groups="base.group_hr_manager,df_hr_holidays.group_df_hr_approve_vacation"/>
+	                </tree>
+	            </field>
+        </record>
+
+    	<!-- Call for Vacation planning Form View 
+    	=========================================== -->
+       	<record model="ir.ui.view" id="df_hr_holidays_vacation_planning_view_form">
+	        	<field name="name">df.hr.holidays.vacation.planning.view.form</field>
+	            <field name="model">df.hr.holidays.vacation.planning</field>
+	            <field name="type">form</field>
+	            <field name="arch" type="xml">
+	             	<form string="vacation planning List" >
+	                    <field name="employee_id" on_change="onchange_employee(employee_id,date_start,date_end,context)"
+	                    						  attrs="{'readonly':[('state','!=','draft')]}"
+	            								  domain="[('id','in',eval(employee_function))]" options='{"nocreate": true}'/>
+
+	                	<field name="accumulated_days"/>
+	                    <field name="date_start" default_focus="1" on_change="onchange_date_start(employee_id, date_start)"  attrs="{'readonly':[('state','!=','draft')]}"/>
+	                    <field name="date_end" on_change="onchange_date_end(date_start,date_end,employee_id,accumulated_days,days_to_discount)"  attrs="{'readonly':[('state','!=','draft')]}"/>
+	                    <field name="business_days"/>
+	                    <field name="days_to_discount"/>
+	                    <field name="remaining_days"/>
+						<field name="approve_by" attrs="{'invisible':[('state','!=','confirm')]}" domain="[('id','in',eval(approved_by_function))]" options='{"rosend":"1","nocreate":true}'/>
+			            <field name="employee_function" invisible="1"/>
+	                    <field name="approved_by_function" invisible="1"/>
+	                    <separator string="State" colspan="4"/>
+			        	<field name="state" colspan="1" widget="statusbar" statusbar_visible="draft,confirm" statusbar_colors='{"draft":"blue","confirm":"blue","approved":"green","refuse":"red"}'/>
+	                    <newline/>
+	                    <group colspan="2" col="6">
+		                    <button name="holidays_planning_confirm" string="Confirm plan"
+		                            					 type="object" colspan="2" states="draft"
+		                           						 icon="gtk-yes"/>
+		                    <button name="holidays_planning_approved" string="Approve plan"
+		                            					 type="object" colspan="2"
+		                           						 icon="terp-check" attrs="{'invisible':[('state','!=','confirm')]}"
+		                           						 groups="df_hr_holidays.group_df_hr_approve_vacation"/>
+		                    <button name="holidays_planning_refuse" string="Refuse plan"
+		                            					 type="object" colspan="2"
+		                           						 icon="gtk-no" attrs="{'invisible':[('state','!=','confirm')]}"
+		                           						 groups="df_hr_holidays.group_df_hr_approve_vacation"/>
+		                    <button name="holidays_planning_draft" string="Set to draft"
+		                            					 type="object" colspan="2" states="refuse"
+		                           						 icon="gtk-convert" groups="base.group_hr_manager,df_hr_holidays.group_df_hr_approve_vacation"/>
+		               </group>
+	                </form>
+	            </field>
+        </record>
+
+	    <!-- Call for holiday vacation planning Search View 
+	    ====================================================-->
+    	<record model="ir.ui.view" id="df_hr_holidays_vacation_planning_search_view">
+        	<field name="name">"df.hr.holidays.vacation.planning.search.view"</field>
+        	<field name="model">df.hr.holidays.vacation.planning</field>
+        	<field name="type">search</field>
+        	<field name="arch" type="xml">
+            	<search string="Create">
+	            	<filter icon="gtk-convert" string="New" name="New"
+	                   domain="[('state','=','draft')]"
+	                   help="Vacation planning new" />
+	                <filter icon="gtk-yes" string="Confirm" name="Confirm"
+	                   domain="[('state','=','confirm')]"
+	                   help="Vacation planning confirm"/>
+	                <filter icon="terp-check" string="Approved" name="Approved"
+	                   domain="[('state','=','approved')]"
+	                   help="Vacation planning approved"/>
+	                <filter icon="gtk-no" string="Refuse" name="Refuse"
+	                   domain="[('state','=','refuse')]"
+	                   help="Vacation planning refuse"/>
+	               	<newline/>
+	            	<field name="employee_id"/>
+	            	<field name="approve_by"/>
+	            	<newline/>
+	            	<group expand="0" string="Group By...">
+	            		<filter string="employee" icon="terp-personal" context="{'group_by':'employee_id'}"/>
+	 					<filter string="state" icon="terp-stock_effects-object-colorize" context="{'group_by':'state'}"/>
+	                </group>
+            	</search>
+        	</field>
+	    	</record>
+
+        <!-- Call for vacation planning Action 
+        ======================================-->
+        <record model="ir.actions.act_window" id="df_hr_holidays_vacation_planning_action">
+	            <field name="name">Vacation planning</field>
+	            <field name="res_model">df.hr.holidays.vacation.planning</field>
+	            <field name="view_type">form</field>
+	            <field name="view_mode">tree,form</field>
+	            <field name="view_id" ref="df_hr_holidays_vacation_planning_view_tree"/>
+	     </record>
+	   
+    	<!-- Call for Vacation request Tree View 
+    	===========================================-->
+       	<record model="ir.ui.view" id="df_hr_holidays_vacation_request_view_tree">
+	        	<field name="name">df.hr.holidays.vacation.request.view.tree</field>
+	            <field name="model">df.hr.holidays.vacation.request</field>
+	            <field name="type">tree</field>
+	            <field name="arch" type="xml">
+	             	<tree string="Vacation Request List" colors = "blue: state == 'draft';blue: state == 'confirm';blue: state == 'validate1'; green: state == 'validate'; green: state == 'paid'; red: state == 'closed'; red: state == 'refuse'">
+	                    <field name="employee_id" readonly="True" on_change="onchange_employee(employee_id)"/>
+	                	<field name="accumulated_days"/>
+	                	<field name="approve_by1" />
+	                	<field name="approve_by2" attrs="{'invisible':['|',('state','!=','validate1'),('type','!=','unp')]}"/>
+	                    <field name="date_start"/>
+	                    <field name="date_end"/>
+			            <field name="state" select="1"/>
+			             <field name="type" invisible="True"/>
+		                <button string="Refuse" name="refuse"
+		                						type="workflow"
+		                						icon="gtk-no" attrs="{'invisible':[('state','!=','confirm'),('state','!=','validate1')]}"
+		                						groups="df_hr_holidays.group_df_hr_approve_vacation"/>
+	                    <button string="Confirm" name="confirm" states="draft"
+	                    						type="workflow"
+	                    						icon="gtk-yes"/>
+	                    <button string="Approve" name="validate"
+	                    						type="workflow"
+	                    						icon="gtk-apply" attrs="{'invisible':[('state','!=','confirm')]}"
+	                    						groups="df_hr_holidays.group_df_hr_approve_vacation"/>
+	                    <button string="Approved" name="second_validate"
+	                    						type="workflow"
+	                    						icon="gtk-apply" attrs="{'invisible':[('state','!=','validate1')]}"
+	                    						groups="df_hr_holidays.group_df_hr_approve_vacation"/>
+	                    <button string="Set to Draft" name="set_to_draft" states="refuse"
+	                    						type="object"
+	                    						icon="gtk-convert"
+	                    						groups="base.group_hr_manager,df_hr_holidays.group_df_hr_approve_vacation"/>
+	                    <button string="Closed" name="holidays_request_closed" states="paid"
+	                    						type="object"
+	                    						icon="gtk-no"
+	                    						groups="base.group_hr_manager"/>
+     					<button string="Print" name="holidays_request_print" states="validate,paid,closed"
+     											type="object"
+     											icon="gtk-print"
+     											groups="base.group_hr_manager"/>
+	                </tree>
+	            </field>
+        </record>
+
+        <!-- Current employees with holiday  
+        ===================================-->
+        <record model="ir.ui.view" id="df_hr_holidays_vacation_request_board_tree">
+	        	<field name="name">df.hr.holidays.vacation.request.board.tree</field>
+	            <field name="model">df.hr.holidays.vacation.request</field>
+            	<field name="type">tree</field>
+            	<field name="arch" type="xml">
+                	<tree string="Holiday">
+	                    <field name="employee_id"/>
+	                    <field name="date_start"/>
+	                    <field name="date_end"/>
+                	</tree>
+            </field>
+     	</record>
+
+        <!-- Call for Vacation request Form View 
+    	===========================================-->
+        <record model="ir.ui.view" id="df_hr_holidays_vacation_request_view_form">
+	        <field name="name">df.hr.holidays.vacation.request.view.form</field>
+	           <field name="model">df.hr.holidays.vacation.request</field>
+	           <field name="type">form</field>
+	           <field name="arch" type="xml">
+	                <form string="Vacation Request Form" >
+	                	<field name="employee_id" on_change="onchange_date_end(employee_id,date_start,date_end,company_id,context)"
+	                							  attrs="{'readonly':[('state','!=','draft')]}"
+	            								  domain="[('id','in',eval(employee_function))]" options='{"nocreate": true}'/>
+	                	<field name="type" attrs="{'readonly':[('state','!=','draft'),('state','!=','confirm')]}"/>
+	                	<field name="date_start" on_change= "onchange_dates(reporting_date,date_start,date_end,employee_id,context)" attrs="{'readonly':[('state','!=','draft')]}"/>
+	                    <field name="date_end" on_change= "onchange_date_end(employee_id,date_start,date_end,company_id,context)" attrs="{'readonly':[('state','!=','draft')]}" options='{"greaterThan": "date_start","ge": "1"}'/>
+  	                    <field name="reporting_date" attrs="{'readonly':[('state','!=','draft')]}"/>
+  	                    <field name="accumulated_days"/>
+  	                    <field name="business_days"/>
+  	                    <field name="remaining_days"/>
+  	                    <field name="days_to_discount"/>
+  	                    <field name="to_enjoy" attrs="{'invisible':[('type','!=','pla')]}"/>
+  	                    <field name="employee_function" invisible="1"/>
+	                    <field name="approved_by_function" invisible="1"/>
+	                    <field name="approve_by1" attrs="{'invisible':[('state','!=','confirm')]}" options='{"rosend":"1","nocreate":true}' domain="[('id','in',eval(approved_by_function))]" />
+                        <field name="approve_by2" attrs="{'invisible':['|',('state','!=','validate1'),('type','!=','unp')]}" options='{"rosend":"1","nocreate":true}' domain="[('id','in',eval(approved_by_function))]"/>
+                        <field name="paid" attrs="{'readonly':[('state','!=','validate'),('state','!=','paid')]}" on_change= "onchange_state_paid(paid,context)"/>
+	                    <field name="company_id" invisible="1"/>
+	                    <field name="user_id" invisible="1"/>
+	                    <separator string="State" colspan="4"/>
+	                    <field name="state" widget="statusbar" statusbar_visible="draft,confirm,validate" statusbar_colors='{"confirm":"blue","validate1":"blue","validate":"green","refuse":"red","closed":"red"}' colspan="2"/>
+	                    <separator string="Action to perform" colspan="4"/>
+	                    <group colspan="2" col="6">
+                                <button string="Refuse" name="refuse"
+		                						type="workflow"
+		                						icon="gtk-no" attrs="{'invisible':[('state','!=','confirm'),('state','!=','validate1')]}"
+		                						groups="df_hr_holidays.group_df_hr_approve_vacation"/>
+			                    <button string="Confirm" name="confirm" states="draft"
+			                    						type="workflow"
+			                    						icon="gtk-yes"/>
+			                    <button string="Approve" name="validate"
+			                    						type="workflow"
+			                    						icon="gtk-apply" attrs="{'invisible':[('state','!=','confirm')]}"
+			                    						groups="df_hr_holidays.group_df_hr_approve_vacation"/>
+			                    <button string="Approved" name="second_validate"
+			                    						type="workflow"
+			                    						icon="gtk-apply" attrs="{'invisible':[('state','!=','validate1')]}"
+			                    						groups="df_hr_holidays.group_df_hr_approve_vacation"/>
+			                    <button string="Set to Draft" name="set_to_draft" states="refuse"
+			                    						type="object"
+			                    						icon="gtk-convert"
+			                    						groups="base.group_hr_manager,df_hr_holidays.group_df_hr_approve_vacation"/>
+			                    <button string="Closed" name="holidays_request_closed" states="paid"
+			                    						type="object"
+			                    						icon="gtk-no"
+			                    						groups="base.group_hr_manager"/>
+                        </group>
+                        <group colspan="2">
+                        	<button string="Print" name="holidays_request_print" states="validate,paid,closed" type="object" icon="gtk-print" groups="base.group_hr_manager"/>
+                        </group>
+	               </form>
+	            </field>
+        </record>
+
+        <!-- Call for holiday vacation request Search View 
+        ==================================================-->
+        <record model="ir.ui.view" id="df_hr_holidays_vacation_request_view_search">
+	        <field name="name">df.hr.holidays.vacation.request.view.search</field>
+	           <field name="model">df.hr.holidays.vacation.request</field>
+	           <field name="type">search</field>
+	           <field name="arch" type="xml">
+            	<search string="Create">
+            	<filter icon="gtk-convert" string="New" name="new"
+                   domain="[('state','=','draft')]"
+                   help="Vacation planning new" />
+               <filter icon="gtk-yes" string="Confirm" name="Confirm"
+                   domain="[('state','=','confirm')]"
+                   help="Vacation request confirm"  />
+               <filter icon="terp-check" string="Approved" name="Approved"
+                   domain="[('state','=','validate')]"
+                   help="Vacation request approved"  />
+               <filter icon="gtk-no" string="Refuse" name="Refuse"
+                   domain="[('state','=','refuse')]"
+                   help="Vacation request refuse"  />
+               	<newline/>
+	               <field name="employee_id"/>
+	               <field name="approve_by1"/>
+	               <field name="approve_by2"/>
+	               <field name="type"/>
+            	<newline/>
+           		<group expand="0" string="Group By...">
+            		<filter string="employee" icon="terp-personal" context="{'group_by':'employee_id'}"/>
+ 					<filter string="state" icon="terp-stock_effects-object-colorize" context="{'group_by':'state'}"/>
+ 					<filter string="request type" icon="STOCK_INDEX" context="{'group_by':'type'}"/>
+                </group>
+            	</search>
+
+	           </field>
+        </record>
+
+        <!-- Call for holiday vacation request Action
+        ==============================================-->
+        <record model="ir.actions.act_window" id="df_hr_holidays_vacation_request_action">
+	            <field name="name">Vacation Requests</field>
+	            <field name="res_model">df.hr.holidays.vacation.request</field>
+	            <field name="view_type">form</field>
+	            <field name="view_mode">tree,form</field>
+	            <field name="view_id" ref="df_hr_holidays_vacation_request_view_tree"/>
+	     </record>
+
+	     <!-- RES.COMPANY FORM VIEW INHERIT
+	     ==================================-->
+	     <record id="df_hr_holidays_company_view_form" model="ir.ui.view">
+			<field name="name">Company</field>
+			<field name="model">res.company</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="df_hr_base.df_hr_base_company_view_form"/>
+			<field name="arch" type="xml">
+				<xpath expr="//field[@name='formula_p2_calculation']" position="after">
+				    <newline/>
+				    <separator colspan="8" string ="About holidays"/>
+				    <field name="max_days_accum_holi"/>
+				</xpath>
+			</field>
+		 </record>
+
+         <!-- HR.EMPLOYEE SEARCH VIEW INHERIT
+         =====================================-->   
+		 <record id="df_hr_employee_view_filter_inhetir" model="ir.ui.view">
+			<field name="name">df.hr.hr.employee.inherit</field>
+			<field name="model">hr.employee</field>
+			<field name="type">search</field>
+			<field name="priority">20</field>
+			<field name="inherit_id" ref="df_hr.df_hr_employee_view_filter" />
+			<field name="arch" type="xml">
+				<xpath expr='//filter[@string="Trained Employees"]' position="after">
+					<separator orientation="vertical"/>
+					<filter string="On Holidays" icon="stock_person"
+							domain="[('status','=','on_holidays')]" help="Show employees currently on holidays" />
+				</xpath>
+			</field>
+		</record>
+		
+		<!-- HR.CONTRACT FORM VIEW INHERIT
+		=====================================-->   
+		<record id="df_hr_contract_view_form_inhetir" model="ir.ui.view">
+			<field name="name">df.hr.contract.view.form.inhetir</field>
+			<field name="model">hr.contract</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="df_hr.df_hr_contract_view_form" />
+			<field name="arch" type="xml">
+				<xpath expr='//field[@name="date_end"]' position="after">
+					<field name="accumulate_holidays" attrs="{'invisible':[('contract_code','=','1')],'readonly':[('state','!=','draft')]}"/>
+				</xpath>
+			</field>
+		</record>
+
+       </data>
+</openerp>

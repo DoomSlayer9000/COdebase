@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<record id="stock_picking_inherit_sale" model="ir.ui.view">
+            <field name="name">stock.picking.form</field>
+            <field name="model">stock.picking</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="df_stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <field name="location_id" position="before">
+                    <field name="sale_id" readonly="1"
+                    attrs="{'invisible':[('sale_id','=',False)]}"
+                    />
+                </field>
+            </field>
+        </record>
+	</data>
+</openerp>

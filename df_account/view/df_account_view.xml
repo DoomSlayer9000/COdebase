@@ -1,0 +1,113 @@
+<openerp>
+    <data>
+	<!--
+    =========================
+    Account inherit
+    =========================
+   -->
+		<!--  Form     -->   
+		<record id="df_view_account_form_inherit" model="ir.ui.view">
+		    <field name="name">df.account.form.inherit</field>
+			<field name="model">account.account</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="account.view_account_form" />
+			<field name="arch" type="xml">
+				 <data>
+		            <xpath expr="//field[@name='company_id']" position="replace">
+                    </xpath>
+		            <xpath expr="//field[@name='user_type']" position="after">
+                        <field name="nature" select="1"/>
+                    </xpath>
+                    <xpath expr="//field[@name='nature']" position="after">
+		            <field name="company_id"/>
+		            <field name="level" invisible="1"/>
+		            <field name="format_id" select="1"  domain="[('state','!=','incomplete')]" attrs="{'readonly':[('level','>',1)]}" on_change="onchange_user_code(user_code, parent_id, format_id, context)"/>
+                    </xpath>
+		            <xpath expr="//field[@name='code']" position="before">
+                        <field name="user_code" on_change="onchange_user_code(user_code, parent_id, format_id, context)"/>
+                    </xpath>
+                    <xpath expr="//field[@name='code']" position="replace">
+                        <field name="code" select="1" attrs="{'readonly':True}" options='{"rosend": "1"}'/>
+                    </xpath>
+		            <xpath expr="//field[@name='type']" position="replace">
+                        <field name="type" on_change="onchange_type(type, parent_id, context)" select="1"/>
+                    </xpath>                     
+		            <xpath expr="//field[@name='parent_id']" position="replace">
+                        <field name="parent_id" on_change="onchange_parent_id(user_code, parent_id, context)"/>
+                    </xpath>
+                     <xpath expr="//field[@name='active']" position="after">
+                        <field name="without_balance" attrs="{'readonly': False}"/>
+                    </xpath>
+                    <notebook colspan="4">
+	                    <page string="Journal Items">
+	                    	<field name="account_move_line_ids" colspan="4" nolabel="1" readonly="1">
+		                    	 <tree colors="red:state == 'draft';black:state == 'valid'" string="Journal Items">
+				                    <field name="date"/>
+				                    <field name="period_id"/>
+				                    <field name="move_id"/>
+				                    <field name="ref"/>
+				                    <field name="invoice" invisible="1"/>
+				                    <field name="name"/>
+				                    <field name="partner_id" on_change="onchange_partner_id(move_id, partner_id, account_id, debit, credit, date, journal_id, context)"/>
+				                    <field name="account_id" domain="[('journal_id','=',journal_id), ('company_id', '=', company_id)]"/>
+				                    <field name="journal_id"/>
+				                    <field name="debit" sum="Total debit"/>
+				                    <field name="credit" sum="Total credit"/>
+				                    <field name="account_tax_id" groups="base.group_extended"/>
+				                    <field name="analytic_account_id" groups="analytic.group_analytic_accounting" domain="[('parent_id','!=',False)]"/>
+				                    <field name="amount_currency" groups="base.group_extended" attrs="{'readonly':[('state','=','valid')]}"/>
+				                    <field name="currency_id" groups="base.group_extended" attrs="{'readonly':[('state','=','valid')]}"/>
+				                    <field name="reconcile_partial_id" groups="base.group_extended"/>
+				                    <field name="reconcile_id"/>
+				                    <field name="state"/>
+				                </tree>
+	                    	</field>
+	                    	<field name="balance"/>
+	                    </page>
+	                </notebook>
+	            </data>
+            </field>
+       	</record>
+
+		<!-- Tree -->
+		<record id="df_view_account_list" model="ir.ui.view">
+            <field name="name">df.account.account.list</field>
+            <field name="model">account.account</field>
+            <field name="type">tree</field>
+            <field name="inherit_id" ref="account.view_account_list" />
+            <field name="field_parent">child_id</field>
+            <field name="arch" type="xml">
+            <tree string="Chart of accounts" position="replace" >
+            	<tree colors="blue:type == 'view';
+            				black:type in ('other','receivable','payable','consolidation', 'result');
+            				gray:type == 'closed';
+            				red:type == 'expense';
+            				green:type == 'income'" string="Chart of accounts" toolbar="1" >
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="parent_id" invisible="1"/>
+                    <field name="user_type" invisible="1"/>
+                    <field name="debit"/>
+                    <field name="credit"/>
+                    <field name="balance"/>
+                    <field name="balance_post"/>
+                    <field name="type"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="nature"/>
+                    <field name="company_currency_id"/>
+                    <field name="currency_id"/>
+                </tree>
+            </tree>
+             <xpath expr="//field[@name='currency_id']" position="after">
+                    <field name="without_balance"/>
+            </xpath>
+            </field>
+        </record>
+        
+        <menuitem id="account.menu_finance" name="Accounting" sequence="30"/>
+        
+	  	<menuitem id="account.menu_finance_accounting" 
+					name="Accounting Information" 
+    				parent="account.menu_finance_configuration"/>
+  	</data>
+</openerp>

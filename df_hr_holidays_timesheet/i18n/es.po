@@ -1,0 +1,77 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_hr_holidays_timesheet
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2013-10-09 19:00+0000\n"
+"PO-Revision-Date: 2013-11-07 15:18-0500\n"
+"Last-Translator: Fidel Jimenez Sanzano <fidel@hlg.desoft.cu>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+
+#. module: base
+#: model:ir.module.module,shortdesc:base.module_df_hr_holidays_timesheet
+msgid "Holidays & Timesheet"
+msgstr "Vacaciones & Control del Tiempo Trabajado"
+
+#. module: df_hr_holidays_timesheet
+#: constraint:df.hr.holidays.vacation.request:0
+msgid "The record could not be added because the employee already has a vacation request in this date range."
+msgstr "El registro no pudo ser añadido debido a que el empleado ya tiene una solicitud de vacaciones en este rango de fecha."
+
+#. module: df_hr_holidays_timesheet
+#: constraint:df.hr.timesheet.incidence:0
+msgid "You can not create or modify this incidence because in the selected date the employee is one the following states:[ On Holidays,Maternity License,Medical Certificate,Call Up,Interrupted]"
+msgstr "No puede crear o modificar la incidencia porque en la fecha seleccionada el empleado se encuentra en uno de los siguientes estados: [Vacaciones, Licencia de maternidad, Certificado médico, Movilización militar, Interrupto]"
+
+#. module: df_hr_holidays_timesheet
+#: constraint:df.hr.timesheet.incidence:0
+msgid "The incidence must be unique per day."
+msgstr "La incidencia debe ser única por día."
+
+#. module: df_hr_holidays_timesheet
+#: model:ir.model,name:df_hr_holidays_timesheet.model_df_hr_holidays_vacation_request
+msgid "Vacation request"
+msgstr "Solicitud de vacaciones"
+
+#. module: df_hr_holidays_timesheet
+#: constraint:df.hr.holidays.vacation.request:0
+msgid "The number of remaining days must be greater or equal 0 !"
+msgstr "El número de días restantes debe ser mayor o igual que cero !"
+
+#. module: df_hr_holidays_timesheet
+#: constraint:df.hr.timesheet.incidence:0
+msgid "You must select a Saturday as day of the week."
+msgstr "La fecha debe corresponder a un sábado como día de la semana."
+
+#. module: df_hr_holidays_timesheet
+#: constraint:df.hr.holidays.vacation.request:0
+msgid "Reporting date is not valid"
+msgstr "La fecha de reporte no es válida"
+
+#. module: df_hr_holidays_timesheet
+#: constraint:df.hr.holidays.vacation.request:0
+msgid "The employee has not accumulated days to request vacations!"
+msgstr "El empleado no tiene días de vacaciones acumulados para solicitar!"
+
+#. module: df_hr_holidays_timesheet
+#: constraint:df.hr.holidays.vacation.request:0
+msgid "'Error! The start date be after the end date of the last pay period close."
+msgstr "'Error! La fecha de inicio debe ser posterior a la fecha fin del 'ultimo periodo cerrado."
+
+#. module: df_hr_holidays_timesheet
+#: constraint:df.hr.timesheet.incidence:0
+msgid "The time of incidence must not be greater than the working time."
+msgstr "El tiempo de las incidencias no debe ser mayor que el tiempo de trabajo."
+
+#. module: df_hr_holidays_timesheet
+#: model:ir.model,name:df_hr_holidays_timesheet.model_df_hr_timesheet_incidence
+msgid "Incidences"
+msgstr "Incidencias"
+

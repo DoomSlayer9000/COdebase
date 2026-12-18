@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+	
+		<!-- Ingresos -->
+		
+		<record id="ind_formacion" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ventas" />
+			<field name="parent_left">30</field>
+			<field name="parent_right">31</field>
+			<field name="code">90101</field>
+			<field name="name">Formación</field>
+			<field name="description">Formación</field>
+		</record>
+		<record id="ind_seg_informatica" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ventas" />
+			<field name="parent_left">28</field>
+			<field name="parent_right">29</field>
+			<field name="code">90102</field>
+			<field name="name">Seguridad informática</field>
+			<field name="description">Seguridad informática</field>
+		</record>
+		<record id="ind_ventas_y_negocios" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ventas" />
+			<field name="parent_left">26</field>
+			<field name="parent_right">27</field>
+			<field name="code">90103</field>
+			<field name="name">Ventas y negocios</field>
+			<field name="description">Ventas y negocios</field>
+		</record>
+		<record id="ind_consult_informatica" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ventas" />
+			<field name="parent_left">24</field>
+			<field name="parent_right">25</field>
+			<field name="code">90104</field>
+			<field name="name">Consultoría informática</field>
+			<field name="description">Consultoría informática</field>
+		</record>
+		<record id="ind_servicios_especializados" model="df.indicator">
+			<field name="type">normal</field>
+			<field name="parent_id" ref="ventas" />
+			<field name="parent_left">22</field>
+			<field name="parent_right">23</field>
+			<field name="code">90105</field>
+			<field name="name">Servicios especializados</field>
+			<field name="description">Servicios especializados</field>
+		</record>
+	</data>
+</openerp>

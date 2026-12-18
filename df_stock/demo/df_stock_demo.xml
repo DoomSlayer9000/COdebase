@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+		<!-- Resource: stock.location -->
+		<record id="stock_location_00" model="stock.location">
+			<field name="name">Almacén central</field>
+			<field name="usage">internal</field>
+			<field name="location_id" ref="stock.stock_location_stock" />
+            <field name="company_id" ref="base.main_company"/>
+		</record>
+
+        <record id="stock_location_03" model="stock.location">
+			<field name="name">Mercancías para la venta</field>
+			<field name="usage">internal</field>
+			<field name="location_id" ref="stock_location_00" />
+            <field name="company_id" ref="base.main_company"/>
+		</record>
+    
+		<record id="stock_location_01" model="stock.location">
+			<field name="name">Almacén de mercancías para la venta</field>
+			<field name="usage">internal</field>
+			<field name="location_id" ref="stock.stock_location_stock" />
+            <field name="company_id" ref="base.main_company"/>
+		</record>
+		
+		<record id="stock_location_02" model="stock.location">
+			<field name="name">Almacén de víveres</field>
+			<field name="usage">internal</field>
+			<field name="location_id" ref="stock.stock_location_stock" />
+            <field name="company_id" ref="base.main_company"/>
+		</record>
+		<!-- End of Resource: stock.location -->
+		
+		
+		<!-- Resource: stock.warehouse -->
+		<record id="stock.warehouse0" model="stock.warehouse">
+			<field name="code">01</field>
+			<field name="name">Almacén central</field>
+			<field name="lot_input_id" ref="stock_location_00"/>
+	        <field name="lot_stock_id" ref="stock_location_00"/>
+	        <field name="lot_output_id" ref="stock.stock_location_output"/>
+		</record>		
+		<record id="warehouse01" model="stock.warehouse">
+			<field name="code">02</field>
+			<field name="name">Almacén de mercancías para la venta</field>
+			<field name="lot_input_id" ref="stock_location_01"/>
+			<field name="lot_stock_id" ref="stock_location_01"/>
+			<field name="lot_output_id" ref="stock.stock_location_output"/>
+		</record>
+		<record id="warehouse02" model="stock.warehouse">
+			<field name="code">03</field>
+			<field name="name">Almacén de víveres</field>
+			<field name="lot_input_id" ref="stock_location_02"/>
+			<field name="lot_stock_id" ref="stock_location_02"/>
+			<field name="lot_output_id" ref="stock.stock_location_output"/>
+		</record>
+		<!-- End of Resource: stock.warehouse -->
+		
+		<!-- Resource: product.category -->
+		<record id="cat01" model="product.category">
+			<field name="parent_id" ref="product.cat0" />
+			<field name="name">Materias primas y materiales</field>
+            <field name="company_id" ref="base.main_company"/>
+		</record>
+		<record id="cat02" model="product.category">
+			<field name="parent_id" ref="product.cat0" />
+			<field name="name">Combustibles y lubricantes</field>
+            <field name="company_id" ref="base.main_company"/>
+		</record>
+		<record id="cat03" model="product.category">
+			<field name="parent_id" ref="product.cat0" />
+			<field name="name">Partes y piezas de repuesto</field>
+            <field name="company_id" ref="base.main_company"/>
+		</record>
+		<record id="cat04" model="product.category">
+			<field name="parent_id" ref="product.cat0" />
+			<field name="name">Envases y embalajes</field>
+            <field name="company_id" ref="base.main_company"/>
+		</record>
+		<record id="cat05" model="product.category">
+			<field name="parent_id" ref="product.cat0" />
+			<field name="name">Útiles y herramientas</field>
+            <field name="company_id" ref="base.main_company"/>
+		</record>
+		<record id="cat06" model="product.category">
+			<field name="parent_id" ref="product.cat0" />
+			<field name="name">Producción terminada</field>
+            <field name="company_id" ref="base.main_company"/>
+		</record>
+		<record id="cat07" model="product.category">
+			<field name="parent_id" ref="product.cat0" />
+			<field name="name">Mercancías para la venta</field>
+            <field name="company_id" ref="base.main_company"/>
+		</record>
+		<record id="cat08" model="product.category">
+			<field name="parent_id" ref="product.cat0" />
+			<field name="name">Medicamentos</field>
+            <field name="company_id" ref="base.main_company"/>
+		</record>
+		<record id="cat09" model="product.category">
+			<field name="parent_id" ref="product.cat0" />
+			<field name="name">Base material de estudio</field>
+            <field name="company_id" ref="base.main_company"/>
+		</record>
+		<record id="cat10" model="product.category">
+			<field name="parent_id" ref="product.cat0" />
+			<field name="name">Vestuario y lencería</field>
+            <field name="company_id" ref="base.main_company"/>
+		</record>
+		<record id="cat11" model="product.category">
+			<field name="parent_id" ref="product.cat0" />
+			<field name="name">Alimentos</field>
+            <field name="company_id" ref="base.main_company"/>
+		</record>
+		<record id="cat12" model="product.category">
+			<field name="parent_id" ref="product.cat0" />
+			<field name="name">Inventarios de mercancías de importación</field>
+            <field name="company_id" ref="base.main_company"/>
+		</record>
+		<record id="cat13" model="product.category">
+			<field name="parent_id" ref="product.cat0" />
+			<field name="name">Inventarios de mercancías de exportación</field>
+            <field name="company_id" ref="base.main_company"/>
+		</record>
+		<!-- 
+		<record id="cat14" model="product.category">
+			<field name="parent_id" ref="product.cat0" />
+			<field name="name">Producción auxiliar en proceso</field>
+		</record>
+		 -->
+		<record id="cat15" model="product.category">
+			<field name="parent_id" ref="product.cat0" />
+			<field name="name">Otros inventarios</field>
+            <field name="company_id" ref="base.main_company"/>
+		</record>
+		<record id="cat16" model="product.category">
+			<field name="parent_id" ref="product.cat0" />
+			<field name="name">Inventarios ociosos</field>
+            <field name="company_id" ref="base.main_company"/>
+		</record>
+		<record id="cat17" model="product.category">
+			<field name="parent_id" ref="product.cat0" />
+			<field name="name">Inventarios de lento movimiento</field>
+            <field name="company_id" ref="base.main_company"/>
+		</record>
+		<!-- End of Resource: product.category -->
+		
+		
+		
+		<!-- Resource: product.ul -->
+		<record id="product_ul_box" model="product.ul">
+			<field name="name">Caja 20x20x40</field>
+			<field name="type">box</field>
+		</record>
+		<record id="product_ul_big_box" model="product.ul">
+			<field name="name">Caja 30x40x60</field>
+			<field name="type">box</field>
+		</record>
+		<!-- End of Resource: product.ul -->
+		
+		<!-- Resource: product.product -->
+        <!-- Resource: product.product  de la categoria materias primas y materiales-->
+        <record id="product01" model="product.product">
+            <field name="list_price">81.00</field>
+            <field name="default_code">1001</field>
+            <field name="uom_id" ref="product.product_uom_unit" />
+            <field name="uom_po_id" ref="product.product_uom_unit" />
+            <field name="type">product</field>
+            <field name="name">Cabilla de acero 3/8" de 9 m</field>
+            <field name="categ_id" ref="cat01" />
+        </record>
+        <record id="product02" model="product.product">
+            <field name="list_price">105.00</field>
+            <field name="default_code">1002</field>
+            <field name="uom_id" ref="product.product_uom_unit" />
+            <field name="uom_po_id" ref="product.product_uom_unit" />
+            <field name="type">product</field>
+            <field name="name">Cemento Portland P350 saco de 42.5 Kg</field>
+            <field name="categ_id" ref="cat01" />
+        </record>
+        <record id="product03" model="product.product">
+            <field name="list_price">200.00</field>
+            <field name="default_code">1003</field>
+            <field name="uom_id" ref="df_stock.product_uom_m3" />
+            <field name="uom_po_id" ref="df_stock.product_uom_m3" />
+            <field name="type">product</field>
+            <field name="name">Arena lavada a granel</field>
+            <field name="categ_id" ref="cat01" />
+        </record>
+        <record id="product04" model="product.product">
+            <field name="list_price">5.00</field>
+            <field name="default_code">1004</field>
+            <field name="uom_id" ref="product.product_uom_unit" />
+            <field name="uom_po_id" ref="product.product_uom_unit" />
+            <field name="type">product</field>
+            <field name="name">Bloque de hormigón 10x20x30 cm</field>
+            <field name="categ_id" ref="cat01" />
+        </record>
+        <!-- End of Resource: product.product  de la categoria materias primas y materiales-->
+
+        <!-- Resource: product.product de la categoria combustibles y lubricantes-->
+        <record id="product05" model="product.product">
+            <field name="list_price">2000.00</field>
+            <field name="default_code">2001</field>
+            <field name="uom_id" ref="product.product_uom_unit" />
+            <field name="uom_po_id" ref="product.product_uom_unit" />
+            <field name="type">product</field>
+            <field name="name">Botella de acetileno de 50 Kg</field>
+            <field name="categ_id" ref="cat02" />
+        </record>
+        <record id="product06" model="product.product">
+            <field name="list_price">12.00</field>
+            <field name="default_code">2002</field>
+            <field name="uom_id" ref="product_uom_lit" />
+            <field name="uom_po_id" ref="product_uom_lit" />
+            <field name="type">product</field>
+            <field name="name">Aceite motor WT40</field>
+            <field name="categ_id" ref="cat02" />
+        </record>
+        <record id="product07" model="product.product">
+            <field name="list_price">20.00</field>
+            <field name="default_code">2003</field>
+            <field name="uom_id" ref="product.product_uom_kgm" />
+            <field name="uom_po_id" ref="product.product_uom_kgm" />
+            <field name="type">product</field>
+            <field name="name">Grasa lubricante</field>
+            <field name="categ_id" ref="cat02" />
+        </record>
+        <!-- End of Resource: product.product de la categoria combustibles y lubricantes-->
+
+        <!-- Resource: product.product de la categoria partes y piezas de repuesto-->
+        <record id="product08" model="product.product">
+            <field name="list_price">1200.00</field>
+            <field name="default_code">3001</field>
+            <field name="uom_id" ref="product.product_uom_unit" />
+            <field name="uom_po_id" ref="product.product_uom_unit" />
+            <field name="type">product</field>
+            <field name="name">Neumático Continental 12000</field>
+            <field name="categ_id" ref="cat03" />
+        </record>
+        <record id="product09" model="product.product">
+            <field name="list_price">18.00</field>
+            <field name="default_code">3002</field>
+            <field name="uom_id" ref="product.product_uom_unit" />
+            <field name="uom_po_id" ref="product.product_uom_unit" />
+            <field name="type">product</field>
+            <field name="name">Bombillo halógeno 12 V 80 W</field>
+            <field name="categ_id" ref="cat03" />
+        </record>
+        <record id="product10" model="product.product">
+            <field name="list_price">115.00</field>
+            <field name="default_code">3003</field>
+            <field name="uom_id" ref="product.product_uom_unit" />
+            <field name="uom_po_id" ref="product.product_uom_unit" />
+            <field name="type">product</field>
+            <field name="name">Batería Taíno 12 V 120AH</field>
+            <field name="categ_id" ref="cat03" />
+        </record>
+        <record id="product11" model="product.product">
+            <field name="list_price">50.00</field>
+            <field name="default_code">3004</field>
+            <field name="uom_id" ref="product.product_uom_unit" />
+            <field name="uom_po_id" ref="product.product_uom_unit" />
+            <field name="type">product</field>
+            <field name="name">Memoria RAM DDR3 4 GB 1600 MHz</field>
+            <field name="categ_id" ref="cat03" />
+        </record>
+        <record id="product12" model="product.product">
+            <field name="list_price">120.00</field>
+            <field name="default_code">3005</field>
+            <field name="uom_id" ref="product.product_uom_unit" />
+            <field name="uom_po_id" ref="product.product_uom_unit" />
+            <field name="type">product</field>
+            <field name="name">Procesador Intel Core i5 TM 3600 MHz</field>
+            <field name="categ_id" ref="cat03" />
+        </record>
+        <!-- End of Resource: product.product de la categoria partes y piezas de repuesto-->
+
+        <!-- Resource: product.product de la categoria alimentos-->
+        <record id="product13" model="product.product">
+            <field name="list_price">5.00</field>
+            <field name="default_code">6005</field>
+            <field name="uom_id" ref="product.product_uom_kgm" />
+            <field name="uom_po_id" ref="product.product_uom_kgm" />
+            <field name="type">product</field>
+            <field name="name">Arroz</field>
+            <field name="categ_id" ref="cat11" />
+        </record>
+        <record id="product14" model="product.product">
+            <field name="list_price">8.00</field>
+            <field name="default_code">6006</field>
+            <field name="uom_id" ref="product.product_uom_kgm" />
+            <field name="uom_po_id" ref="product.product_uom_kgm" />
+            <field name="type">product</field>
+            <field name="name">Frijol Negro</field>
+            <field name="categ_id" ref="cat11" />
+        </record>
+	</data>
+</openerp>

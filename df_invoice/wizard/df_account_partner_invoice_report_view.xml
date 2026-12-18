@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+     <data>
+        
+        <record id="account_partner_invoice_view" model="ir.ui.view">
+            <field name="name">Partner Invoice</field>
+            <field name="model">account.partner.invoice</field>
+            <field name="type">form</field>
+        	<field name="arch" type="xml">
+                <form string="Report Options">
+                    <separator colspan="4" string="Partner Invoices"/>
+                    <newline/>
+                    <field name="chart_account_id" widget='selection' readonly="True"/> 
+                    <field name="company_id" invisible="1"/>
+                    <field name="fiscalyear_id" readonly="True" domain="[('company_id','=',company_id)]"/>          
+                    <field name="partner_selection"/>                    
+                    <newline/>                                
+                    <field name="customer_id" attrs="{'invisible': [('partner_selection','!=','customer')], 'required': [('partner_selection','=','customer')]}" domain="[('customer','=',True)]" />
+                    <field name="supplier_id" attrs="{'invisible': [('partner_selection','!=','supplier')], 'required': [('partner_selection','=','supplier')]}" domain="[('supplier','=',True)]" />
+                    <!--<field name="chart_account_id" widget='selection' invisible="1"/>-->
+                    <newline/>
+                    <field name="period_length"/>
+                    <!--<newline/>-->
+                    <field name="result_selection" invisible="1"/>
+                    <field name="direction_selection" />
+                    <field name="journal_ids" required="0" invisible="1"/>
+                    <newline/>   
+                    <separator string="Filters" colspan="4"/>
+                    <field name="filter" on_change="onchange_filter(filter, fiscalyear_id)" colspan="4"/>
+                    <separator string="Dates" colspan="4"/>
+                    <field name="date_from" attrs="{'readonly':[('filter', '!=', 'filter_date')], 'required':[('filter', '=', 'filter_date')]}" colspan="4"/>
+                    <field name="date_to" attrs="{'readonly':[('filter', '!=', 'filter_date')], 'required':[('filter', '=', 'filter_date')]}"  colspan="4"/>
+                    <separator string="Periods"  colspan="4"/>
+                    <field name="period_from" domain="[('fiscalyear_id', '=', fiscalyear_id)]" attrs="{'readonly':[('filter','!=','filter_period')], 'required':[('filter', '=', 'filter_period')]}" colspan="4"/>
+                    <field name="period_to" domain="[('fiscalyear_id', '=', fiscalyear_id)]" attrs="{'readonly':[('filter','!=','filter_period')], 'required':[('filter', '=', 'filter_period')]}" colspan="4"/>                 
+                    <separator colspan="4"/>
+                    <group col="4" colspan="4">
+                        <button icon="gtk-cancel" special="cancel" string="Cancel" colspan="2"/>
+                        <button icon="gtk-print" name="check_report" string="Print" type="object" colspan="2" default_focus="1"/>
+                     </group>
+                </form>
+            </field>
+        </record>
+
+         <record id="df_invoice_account_partner_invoice" model="ir.actions.act_window">
+             <field name="name">Select Period</field>
+             <field name="res_model">account.partner.invoice</field>
+             <field name="type">ir.actions.act_window</field>
+             <field name="view_type">form</field>
+             <field name="view_mode">tree,form</field>
+             <field name="view_id" ref="account_partner_invoice_view"/>
+             <field name="context">{}</field>
+             <field name="target">new</field>
+       </record>
+
+       <!-- <menuitem icon="STOCK_PRINT"
+            name="Partner Invoices  for Age"
+            action="df_invoice_account_partner_invoice"
+            id="menu_account_partner_invoice"
+            parent="account.next_id_22"/>-->
+	
+        <report auto="False" id="df_partner_invoice" menu="False" model="res.partner" name="df_invoice.partner_invoice" rml="df_invoice/report/df_account_partner_invoice.rml" string="Partner Invoice for age"/>
+        
+     </data>
+ </openerp>

@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="view_inventory_filter" model="ir.ui.view">
+            <field name="model">stock.inventory</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+            <search string="Search: Physical Inventories" position="replace">
+                    <group>
+                    	<filter string="Draft" icon="terp-document-new"
+							domain="[('state','=','draft')]"
+							help="Draft inventories"/>
+						<filter string="Confirmed" icon="terp-folder-green"
+							domain="[('state','=','confirm')]"
+							help="Confirmed inventories"/>
+						<filter string="Done" icon="terp-folder-blue"
+							domain="[('state','=','done')]"
+							help="Done inventories"/>
+						<filter string="Cancelled" icon="gtk-cancel"
+							domain="[('state','=','cancel')]"
+							help="Cancelled inventories"/>
+						<separator orientation="vertical"/>
+                        <field name="name"/>
+                        <field name="date"/>
+                        <field name="company_id" groups="base.group_multi_company" widget="selection"/>
+                        <field name="warehouse_id" widget="selection"/>
+                    </group>
+                    <newline/>
+                    <group expand="0" string="Group By..." groups="base.group_extended">
+                        <filter string="Creation Date"
+                        	icon="terp-go-month"
+                        	help="Group by creation dates"
+                        	domain="[]"
+                        	context="{'group_by':'date'}"/>
+                        <filter string="Company"
+                        	groups="base.group_multi_company"
+                        	help="Group by companies"
+                        	icon="terp-go-home"
+                        	domain="[]"
+                        	context="{'group_by':'company_id'}"/>
+                        <filter string="Warehouse"
+                        	icon="terp-go-home"
+                        	help="Group by warehouses"
+                        	domain="[]"
+                        	context="{'group_by':'warehouse_id'}"/>
+                        <separator orientation="vertical"/>
+                        <filter string="State"
+                        	icon="terp-stock_effects-object-colorize"
+                        	domain="[]"
+                        	help="Group by states"
+                        	context="{'group_by':'state'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="view_inventory_tree" model="ir.ui.view">
+            <field name="model">stock.inventory</field>
+            <field name="type">tree</field>
+            <field eval="2" name="priority"/>
+            <field name="arch" type="xml">
+                <tree colors="darkred:state == 'cancel'" string="Physical Inventories">
+                    <field name="name"/>
+                    <field name="date"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="warehouse_id"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_inventory_form" model="ir.ui.view">
+            <field name="model">stock.inventory</field>
+            <field name="type">form</field>
+            <field eval="2" name="priority"/>
+            <field name="arch" type="xml">
+                <form string="Physical Inventory">
+                	<group colspan="4">
+                		<separator string="General Information" colspan="4" />
+                    	<field name="company_id" colspan="4"
+                    on_change="onchange_company(company_id,warehouse_id,date,inventory_line_id)"
+                    		groups="base.group_multi_company"
+                    		widget="selection"/>
+                    	<field name="name"/>
+                    	
+                    	<field name="date"
+       on_change="rebuild_lines(warehouse_id,date,inventory_line_id)"
+                    	/>
+                    	
+                    	<field name="warehouse_id"
+       on_change="rebuild_lines(warehouse_id,date,inventory_line_id)"
+       					domain="[('company_id','=',company_id)]"
+       					context="{'company_id':company_id}"
+       					options='{"nocreate": 1}'/>
+                    
+                    </group>
+                    <group colspan="4">
+                	  <separator string="Additional Information" colspan="4"/>
+                      <field name="warehouse_chief_id" widget="selection"/>
+                      <field name="employee_id" domain="[('id','!=',warehouse_chief_id),('status', '!=', 'not_hired')]"/>
+                    </group>
+                    <notebook colspan="4">
+                    <page string="Inventory Details">
+                        <field colspan="4" name="inventory_line_id" nolabel="1"
+                        	context="{}"
+                        	attrs="{'readonly':['|',('state','=','done'),('state','=','cancel')]}">
+                           <tree string="Products" editable="bottom" options='{"nocreate": 1}'>
+                                <field
+                                	name="product_id"
+                                	options='{"nocreate": "1"}'
+                                	attrs="{'readonly':['|',('state','=','done'),('auto','=',1)]}"
+                                	on_change="on_change_product_id(parent.warehouse_id,product_id,parent.date)"
+                                	domain="[('type','=','product')]"/>
+                                <field name="location_id" 
+                                	readonly="True"
+                                	invisible="1"
+                                	options='{"rosend": "1"}'/>
+                                <field name="account_id" 
+                                	readonly="True"
+                                	options='{"rosend": "1"}'/>
+                                <field name="product_uom" 
+                                	readonly="True"
+                                	options='{"rosend": "1"}' />
+                                <field name="price_unit" 
+                                	readonly="True"
+                                	options='{"rosend": "1"}'/>
+                                <field name="product_expected_qty" 
+                                	readonly="True"
+                                	options='{"rosend": "1"}'/>
+                                <field name="product_qty"
+                                	attrs="{'readonly':[('state','=','done')]}"
+                                			string="Counted Quantity"/>
+                                <field name="state" invisible="True"/>
+                                <field name="auto" invisible="True"/>
+                            </tree>
+                            <form string="Inventory Details">
+                                <field name="product_id" readonly="True" />
+                                <field name="product_uom" readonly="True" />
+                                <field name="account_id" readonly="True" />
+                                <field name="price_unit" readonly="True" />
+                                <field name="product_expected_qty" readonly="True" />
+                                <field name="product_qty"
+                                			string="Counted Quantity" readonly="True" />
+                                <field name="state" invisible="True"/>
+                                 <field name="auto" invisible="True"/>
+                            </form>
+                        </field>
+                    </page><page string="Notes">
+                             <field name="note" nolabel="1" />
+                    </page>
+                    </notebook>
+                    <group col="12" colspan="9">
+                     <field name="state" widget="statusbar"
+							statusbar_visible="draft,confirm,done,cancel"
+							statusbar_colors='{"cancel":"darkred",
+								"done":"blue",
+								"confirm":"green"}' />
+                        <button name="action_confirm"
+                        	states="draft"
+                        	string="Confirm"
+                        	help="Confirms this physical inventory"
+                        	type="object"
+                        	icon="gtk-jump-to"/>
+                        <button name="action_done"
+                        	states="confirm"
+                        	string="Finish"
+                        	help="Finishes this physical inventory"
+                        	type="object"
+                        	icon="gtk-apply"/>
+                        <button name="action_cancel_inventory"
+                        	states="draft,confirm"
+                        	string="Cancel"
+                        	help="Cancels this physical inventory"
+                        	type="object"
+                        	icon="gtk-cancel"/>
+                        <button name="%(df_stock_inventory_list)d"
+							help="Prints physical inventory list"
+							string="Print List"
+							states="draft,confirm"
+							type="action"
+							icon="gtk-print"/>
+						<button name="%(df_stock_inventory)d"
+							help="Prints physical inventory"
+							string="Print"
+							states="done,cancel"
+							type="action"
+							icon="gtk-print"/>
+						<button name="%(df_stock_inventory_mismatch)d"
+							help="Prints only mismatching entries on this physical inventory"
+							string="Print Mismatch"
+							states="done,cancel"
+							type="action"
+							icon="gtk-print"/>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_inventory_form" model="ir.actions.act_window">
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">stock.inventory</field>
+            <field name="view_type">form</field>
+            <field name="view_id" ref="view_inventory_tree"/>
+            <field name="search_view_id" ref="view_inventory_filter" />
+            <field name="help">Periodical Inventories are used to count the number of products available per location. You can use it once a year when you do the general inventory or whenever you need it, to correct the current stock level of a product.</field>
+        </record>
+        
+        <menuitem action="action_inventory_form" id="stock.menu_action_inventory_form" parent="stock.menu_stock_inventory_control" sequence="30" name="Physical Inventories"/>
+    </data>
+</openerp>

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+	
+		<!-- Issue Base configuring's rules -->
+		<record model="audittrail.rule" id="issue_support_crud_trail_rule">
+			<field name="name">Issue CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.issue.support')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="issue_support_service_order_crud_trail_rule">
+			<field name="name">Issue CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.issue.support.service.order')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		
+		<record model="audittrail.rule" id="issue_support_article_crud_trail_rule">
+			<field name="name">Issue CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.issue.support.article')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="issue_support_response_crud_trail_rule">
+			<field name="name">Issue CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.issue.support.response')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="issue_phonecalls_planned_crud_trail_rule">
+            <field name="name">Issue CRUD Rule</field>
+            <field name="log_read">True</field>
+            <field name="log_unlink">True</field>
+            <field name="log_write">True</field>
+            <field name="log_create">True</field>
+            <field name="state">draft</field>
+            <field name="object_id" search="[('model','=','df.issue.phonecalls.planned')]"/>
+            <field name="user_id" search="[]"/>
+        </record>
+        
+        <record model="audittrail.rule" id="issue_cmdb_crud_trail_rule">
+            <field name="name">Issue CRUD Rule</field>
+            <field name="log_read">True</field>
+            <field name="log_unlink">True</field>
+            <field name="log_write">True</field>
+            <field name="log_create">True</field>
+            <field name="state">draft</field>
+            <field name="object_id" search="[('model','=','df.issue.cmdb.configitem')]"/>
+            <field name="user_id" search="[]"/>
+        </record>
+        
+        <record model="audittrail.rule" id="issue_product_module_version_crud_trail_rule">
+            <field name="name">Issue CRUD Rule</field>
+            <field name="log_read">True</field>
+            <field name="log_unlink">True</field>
+            <field name="log_write">True</field>
+            <field name="log_create">True</field>
+            <field name="state">draft</field>
+            <field name="object_id" search="[('model','=','df.issue.product.module.version')]"/>
+            <field name="user_id" search="[]"/>
+        </record>
+        
+        <record model="audittrail.rule" id="issue_service_verification_crud_trail_rule">
+            <field name="name">Issue CRUD Rule</field>
+            <field name="log_read">True</field>
+            <field name="log_unlink">True</field>
+            <field name="log_write">True</field>
+            <field name="log_create">True</field>
+            <field name="state">draft</field>
+            <field name="object_id" search="[('model','=','df.issue.service.verification')]"/>
+            <field name="user_id" search="[]"/>
+        </record>
+        
+        <record model="audittrail.rule" id="issue_visits_planned_crud_trail_rule">
+            <field name="name">Issue CRUD Rule</field>
+            <field name="log_read">True</field>
+            <field name="log_unlink">True</field>
+            <field name="log_write">True</field>
+            <field name="log_create">True</field>
+            <field name="state">draft</field>
+            <field name="object_id" search="[('model','=','df.issue.visits.planned')]"/>
+            <field name="user_id" search="[]"/>
+        </record>
+
+	</data>
+</openerp>

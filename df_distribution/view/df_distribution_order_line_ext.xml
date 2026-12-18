@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+       <!--Document tree inherit view-->
+       <record id="df_distribution_order_line_inherit" model="ir.ui.view">
+           <field name="name">distribution.order.line</field>
+           <field name="model">df.payment.order.line</field>
+           <field name="inherit_id" ref="df_payment_order.df_payment_order_line_tree_view"/>
+           <field name="type">tree</field>
+           <field name="arch" type="xml">
+               <data>
+               		<xpath expr="//field[@name='is_debit']" position='after'>
+               			<button name="show_update_detail_line_wizard" string="Modify" icon="gtk-edit" attrs="{'invisible': ['|', ('provenance','not in',['distribution']), ('state','not in',['open'])]}" type="object" groups="df_payment_order.group_po_admin"/>
+               		</xpath>
+               </data>   
+           </field>
+       </record>
+       <!--End document tree inherit view-->
+       </data>
+</openerp>

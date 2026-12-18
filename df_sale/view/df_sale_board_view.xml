@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+            
+       	<record id="sale.action_quotation_for_sale" model="ir.actions.act_window">
+	        <field name="name">Sale Offer</field>
+	        <field name="res_model">sale.order</field>
+	        <field name="view_type">form</field>
+	        <field name="view_mode">tree,form</field>
+	        <field name="domain">[('state','=','draft'),('user_id','=',uid)]</field>
+	        <field name="view_id" ref="df_sale.view_df_sale_offer_tree"/>
+        </record>
+            
+<!--     	<record id="df_sale_order_board_action" model="ir.actions.act_window"> -->
+<!--             <field name="name">Sale Order</field> -->
+<!--             <field name="res_model">sale.order</field> -->
+<!--             <field name="view_type">form</field> -->
+<!--             <field name="view_mode">tree,form</field> -->
+<!--             <field name="domain">[('state','=','manual'),('user_id','=',uid)]</field> -->
+<!--         </record> -->
+        
+        <record id="df_sale_order_board_form" model="ir.ui.view">
+            <field name="name">sale.board.form</field>
+            <field name="model">board.board</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="sale.board_sales_form"/>
+        	<field name="arch" type="xml">
+        		<xpath expr="//form/board/column/action[@string='My Quotations']" position="after" >
+                	<action name="%(action_df_sale_order_form)d" string="My Orders"/>
+                	<action name="%(df_invoice.df_action_invoice)d" creatable="true"
+                                string="My Customer Invoices"
+                                domain="[('state','in',('draft','proforma2')), ('type','=','out_invoice')]" />
+                </xpath>
+                
+                <xpath expr="/form/board/column/action[@string='My Quotations']" position="attributes" >
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                
+                <xpath expr="//form/board/column[last()]/action[@string='Monthly Turnover']" position="attributes" >
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+            </field>
+        </record>
+        
+        <menuitem
+            id="base.menu_base_partner" action="sale.open_board_sales"
+            name="Sales"/>
+        
+    </data>
+</openerp>

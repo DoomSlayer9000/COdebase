@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	    <record id="df_account_view_analytic_entries_report_search_inherit" model="ir.ui.view">
+	        <field name="name">df_account.analytic.entries.report.search</field>
+	        <field name="model">analytic.entries.report</field>
+	        <field name="type">search</field>
+	        <field name="inherit_id" ref="account.view_analytic_entries_report_search"/>
+	        <field name="arch" type="xml">
+	        	<xpath expr="/search/group[@string='Group By...']/filter[@string='Account']" position="after">
+	            	<filter string="Expense Element" icon="terp-folder-orange" context="{'group_by':'indicator_id'}"/>
+	            </xpath>
+	        </field>
+	    </record>
+	</data>
+</openerp>

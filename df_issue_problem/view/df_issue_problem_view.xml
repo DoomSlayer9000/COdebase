@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+		<!-- Issue Problem Form -->
+		<record id="df_issue_problem_form_view" model="ir.ui.view">
+			<field name="name">df.issue.problem.form</field>
+			<field name="model">df.issue.problem</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Problem Management">
+				  <notebook colspan="4">
+                     <page string="General">
+    					<group col="2" colspan="2" >
+                            <field name="id" invisible="1" />
+    						<field name="name" select="1" attrs="{'readonly': [('state', '=', 'closed')]}" />
+    						<field name="creation_date" attrs="{'readonly': [('state', '=', 'closed')]}" />
+    						<field name="type" select="1" attrs="{'readonly': [('state', '=', 'closed')]}" />
+    						<field name="ref" select="1" />
+    					</group>
+						
+    					<group colspan="2" col="2">
+    						<field name="conditions" attrs="{'readonly': [('state', '=', 'closed')]}" />	
+    						<field name="affected_service" attrs="{'readonly': [('state', '=', 'closed')]}" />
+    						<field name="closed_date" attrs="{'readonly': [('state', '=', 'closed')]}" />
+    					</group>
+              
+    					<group colspan="4" col="1">
+    					  <separator colspan="8" string="Description" />
+    						<field name="description" nolabel="1" attrs="{'readonly': [('state', '=', 'closed')]}" />
+    					</group>
+              
+					    <separator colspan="4"/>
+              
+					    <field name="state" select="1" widget="statusbar" statusbar_visible="draft,active,error,pending,closed" 
+                               statusbar_colors='{"draft":"blue"}' attrs="{'readonly': [('state', '=', 'closed')]}" />
+                     
+                       <button name="case_direct_close" states="error" string="Close" type="object" icon="gtk-close" 
+                               help="This action will close problems" attrs="{'invisible': [('state', '!=', 'error')]}" />
+					  </page>
+            
+					  <page string="Issues associated">
+					    <field name="issues_ids"  colspan="4" attrs="{'readonly': [('state', '=', 'closed')]}" />
+					  </page>
+            
+					  <page string="Solution or Diagnostic">
+					    <group colspan="4" col="2" attrs="{'invisible' : [('causes', '!=', '')]}">
+					      <separator colspan="4" string="Temporals Solutions" />
+					      <field name="solution" attrs="{'readonly': [('state', '=', 'closed')]}" />
+					    </group>	     
+					     
+					    <group colspan="4" col="2" attrs="{'invisible' : [('solution', '!=', '')]}">
+					      <separator colspan="4" string="Diagnostic" />      
+                          <group colspan="4" col="2">
+					      <field name="causes" attrs="{'readonly': [('state', '=', 'closed')]}" />
+                          </group>
+                        </group>
+                        
+                        <group colspan="4" col="2" attrs="{'invisible' : [('causes', '=', '')]}">   
+                          <group colspan="4" col="4" >
+							  <field name="impact" attrs="{'readonly': [('state', '=', 'closed')]}" />
+							  <field name="priority" attrs="{'readonly': [('state', '=', 'closed')]}" />
+                          </group>         
+                
+						    <separator colspan="4" string="Staff"/>
+                
+					      <field name="human_resources" colspan="4" attrs="{'readonly': [('state', '=', 'closed')]}" />
+                
+					      <separator colspan="4" string="Material resources"/>
+                
+					      <field name="material_resources" colspan="4" context="{'problem_id': id}" attrs="{'readonly': [('state', '=', 'closed')]}" />
+					    </group>       
+					  </page>
+            
+					  <page string="Errors associated">
+					    <field name="errors_ids" attrs="{'readonly': [('state', '=', 'closed')]}" >
+					    	<tree string="Errors">
+				  				<field name="name"/>
+								<field name="solutions" />
+							</tree>
+							<form string="Error">
+								<group col="2" colspan="4">						
+									<field name="name" select="1" />	
+									<field name="solutions" />
+								</group>					
+							</form>
+					    </field>
+					  </page>
+					</notebook>                              
+				</form>
+			</field>
+		</record>
+		
+		<!-- Issue Problem Tree -->
+		<record id="df_issue_problem_tree_view" model="ir.ui.view">
+			<field name="name">df.issue.problem.tree</field>
+			<field name="model">df.issue.problem</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Problems" colors="gray:state in ('closed')">
+				        <field name="ref"/>
+						<field name="name"/>
+						<field name="description"/>
+						<field name="type"/>
+						<field name="state"/>   
+            <field name="impact"/>   
+            <field name="creation_date" />
+						<button name="case_reset" string="Reset to Active"
+                        states="closed" type="object" icon="gtk-convert" />                  
+				</tree>
+			</field>
+		</record>		
+
+		
+		<!-- Open Issue Problem Form Action -->
+		<record id="df_action_issue_problem_tree" model="ir.actions.act_window">
+			<field name="res_model">df.issue.problem</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form,tree</field>
+			<field name="view_id" ref="df_issue_problem_tree_view" />
+      <field name="help">You can add a Problem with Name, Description, Creation Date and all the associated Issues, Solutions and Errors...</field>
+		</record>
+		
+		<!-- Issue Problem Search -->
+		<record id="df_issue_problem_search_view" model="ir.ui.view">
+			<field name="name">df.issue.problem.search</field>
+			<field name="model">df.issue.problem</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Problems">
+					
+					<filter icon="terp-check" string="Active" 
+                        name="active"
+                        domain="[('state','=','active')]"
+                        help="Problem Active" />
+                    <filter icon="gtk-dialog-question"
+                        string="Know Error"
+                        domain="[('state','=','error')]"
+                        help="Problem Know Error"/>
+                    <filter icon="gtk-close"
+                        string="Closed"
+                        domain="[('state','=','closed')]"
+                        help="Problem Closed"    /> 
+                    
+                    <separator orientation="vertical"/>
+                    <field name="name" select="1" />
+					<field name="description" select="1" />
+					<field name="type"  select="1" string="Type"/>
+           
+          <newline/>
+                                
+					<group expand="0" string="Group By...">
+                        <filter string="Type" icon="STOCK_LEAVE_FULLSCREEN"
+                            domain="[]" help=" Group by Type"
+                            context="{'group_by':'type'}" /> 
+                                         
+                        <filter string="Creation Date" icon="terp-go-month" domain="[]"
+                                help="Group by Creation Date" context="{'group_by':'creation_date'}" />
+
+                        <filter string="Impact" icon="terp-stock_symbol-selection" domain="[]"
+                            context="{'group_by':'impact'}" help="Group by Impact" />
+                                
+                        <filter string="State" icon="terp-stock_effects-object-colorize" domain="[]"
+                            context="{'group_by':'state'}" help="Group by State" />
+                            
+                        <separator orientation="vertical"/>
+                     </group>  				              
+				</search>
+			</field>
+		</record>		
+
+		<!--Issue Management Group Menu -->
+   <menuitem name="Issue Problem Management" id="df_issue_problem_group_menu" parent="df_issue.df_issue_top_menu" sequence="3"/> 
+
+ 	 <!-- Issue Problem-->
+   <menuitem name ="Problems" id="df_issue_problem_item_menu" parent="df_issue_problem_group_menu" 
+   action="df_action_issue_problem_tree" sequence="0" />      
+<!-- Issue Problem-->
+   <menuitem name ="Reporting" id="df_issue_problem_reporting_menu_item" parent="df_issue_problem_group_menu" sequence="6"/>
+		<menuitem name ="Printables" id="df_issue_problem_printables_menu_item" parent="df_issue_problem_reporting_menu_item" />
+	    	<menuitem name ="Issue Problem by Category" id="df_issue_problem_by_category_menu_item" parent="df_issue_problem_printables_menu_item" action="action_issue_problem_by_category_report_wizard" sequence="0"/>
+	        <menuitem name ="Issues Involved in a Problem" id="df_issue_problem_issue_quantity_menu_item" parent="df_issue_problem_printables_menu_item" action="action_issue_problem_issue_quantity_report_wizard" sequence="1"/>
+	        <menuitem name ="Issue Problem Medium Solved Time" id="df_issue_problem_medium_solved_time_menu_item" parent="df_issue_problem_printables_menu_item" action="action_issue_problem_medium_solved_time_report_wizard" sequence="2"/>
+			<menuitem name ="Issue Problem by State" id="df_issue_problem_by_state_menu_item" parent="df_issue_problem_printables_menu_item" action="df_action_issue_problem_by_state_report_wizard" sequence="2"/>
+	</data>
+</openerp>

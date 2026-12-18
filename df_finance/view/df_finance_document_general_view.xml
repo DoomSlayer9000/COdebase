@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+
+		<!-- Finance Document Search -->
+		<record id="df_finance_document_general_search_view" model="ir.ui.view">
+			<field name="name">finance.document.general.search</field>
+			<field name="model">df.finance.document</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search  string="Search: Finance documents">
+					<group>
+						<field name="company_id" groups="base.group_multi_company"/>
+						<field name="company_bank_account_id" widget="selection"/>
+						<field name="type_id" widget="selection"/>
+						<field name="code" />
+						<field name="lot" />
+						<field name="partner_id" widget="selection"/>
+						<field name="emission_date" />
+					</group>
+					<newline/>
+					<group>
+						<field name="amount" />
+						<field name="state" />
+						<field name="due_date" />
+					</group>
+				</search>
+			</field>
+		</record>
+		<!-- End Finance Document Search -->
+
+		<!-- Finance Document Tree -->
+		<record id="df_finance_document_general_tree_view" model="ir.ui.view">
+			<field name="name">finance.document.general.tree</field>
+			<field name="model">df.finance.document</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree options='{"deletable": false, "addable": null, "isClarkGable": false, "editable": false, "nocreate": true}'>
+					<field name="company_id" groups="base.group_multi_company"/>
+					<field name="company_bank_account_id" />
+					<field name="parent_id" invisible="context.get('pi_i',True)"/>
+					<field name="acronym" />
+					<field name="code" />
+					<field name="lot" />
+					<field name="partner_id" />
+					<field name="today_date" invisible="1"/>
+					<field name="emission_date" />
+					<field name="due_date" />
+					<field name="nature_aux" />
+					<field name="amount" sum="Total"/>
+					<field name="state" />
+				</tree>
+			</field>
+		</record>
+		<!-- End Finance Document Tree -->
+
+
+		<!-- Finance Document Action -->
+		<record id="df_action_finance_document_general" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.finance.document</field>
+		</record>
+
+        <record model="ir.actions.act_window.view" id="df_action_finance_document_general_tree">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_finance_document_general_tree_view"/>
+            <field name="act_window_id" ref="df_action_finance_document_general"/>
+        </record>
+		<!-- End Finance Document Action -->
+
+		<!-- Finance Document Menu -->
+		<!--menuitem id="df_finance_document_item_menu" 
+					name="Finance Document" 
+					parent="df_general_group_menu" 
+					action="df_action_finance_document" 
+					sequence="1" /-->
+		<!-- End Finance Document Menu -->
+
+	</data>
+</openerp>

@@ -1,0 +1,276 @@
+<?xml version="1.0"?>
+<openerp>
+  <data>
+    <!-- Model Class -->
+    <record model="ir.actions.act_window" id="df_action_issue_base_tree">
+        <field name="res_model">df.issue.base</field>
+        <field name="domain">[]</field>
+    </record>
+    
+    <!--  Helpdesk Support Form View -->
+        <record model="ir.ui.view" id="df_issue_base_form_view">
+            <field name="name">Issue Management</field>
+            <field name="model">df.issue.base</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Issue">
+                    <group colspan="4" col="7"> 
+                    	<field name="work_team_category_id" invisible="True" />
+                        <field name="name" select="1" string="Subject"  attrs="{'readonly':[('state','in',['done'])]}" />
+                        <!-- <field name="department_id"  domain="[('category_id.name','=','Soporte'),('parent_id','=',False)]" 
+                        			attrs="{'readonly':[('state','in',['done'])]}" options='{"nocreate": true}' /> -->
+						<field name="section_id"  string="Work Team" domain="[('parent_id','=',False),('category_id','in',eval(work_team_category_id))]" 
+                        				attrs="{'readonly':[('state','in',['done'])]}" options='{"nocreate": true}' />
+                        <!-- ,('category','=','support') Esto es de section_id -->
+                        <field name="date" select="1"  attrs="{'readonly':[('state','in',['done'])]}"/>
+                        <field name="receives_id" select="1" readonly="True"/> 
+                        <field name="ref" select="1" />
+                         </group>
+                    <notebook colspan="4">
+                        <page string="General">
+                        	<separator colspan="4" string="Communication"/>
+                            <group col="4" colspan="2">                              
+                                <field name="reported_by" required = "True" attrs="{'readonly':[('state','in',['done'])]}" />
+                            </group>   
+                            <group col="3" colspan="2">
+                               	<field name="channel_id" required = "True" attrs="{'readonly':[('state','in',['done'])]}" />       
+                            </group>                                
+                            <separator colspan="4" string="Description"/>
+                            <field name="description" colspan="4" 
+                            		nolabel="1"/>
+                            <separator colspan="4"/>
+                            <group col="8" colspan="4">
+                                <field name="state" select="1" widget="statusbar"
+                                 statusbar_visible="draft,open,done" 
+                                 statusbar_colors='{"pending":"blue"}'/>
+                                <button name="case_cancel"
+                                    states="draft,open,pending" string="Cancel"
+                                    type="object" icon="gtk-cancel"
+                                    help="This action will cancel issues" />
+                                <button name="case_pending"
+                                    states="draft,open" string="Pending"
+                                    type="object" icon="gtk-media-pause"
+                                     help="The action put the incident as pending" />
+                                <button name="case_escalate"
+                                    states="open,draft,pending"
+                                    string="Escalate" type="object"
+                                    icon="gtk-go-up" 
+                                    help="This action will escalate issues" />
+                                <button name="case_close"
+                                    states="open,draft,pending" string="Close"
+                                    type="object" icon="gtk-close" 
+                                     help="This action will close issues" />
+                                <button name="case_reset"
+                                    states="done,cancel"
+                                    string="Reset to Draft" type="object"
+                                    icon="gtk-convert" 
+                                    help="This action will reset to draft issues" />
+                            </group>
+                        </page>
+                        <page string="Classification" >
+                                                        
+                            <group colspan="2" col="2">
+                              <field name="impact" attrs="{'readonly':[('state','in',['done'])]}" />                         
+                            </group>
+                            <group colspan="2" col="2">
+                              <field name="priority" attrs="{'readonly':[('state','in',['done'])]}" />                          
+                            </group>
+                                                     
+                        </page>
+                        
+                        
+                        <page string="Solution" >                                                        
+                            <group colspan="2" col="2">
+                              <field name="solution"/>   
+                              <field name="response_date" 
+                              on_change="onchange_response_time_calc(response_date,date)" attrs="{'readonly':[('state','in',['done'])]}" />   
+                              <field name="solution_date" 
+                              on_change="onchange_solution_time_calc(solution_date,date)" attrs="{'readonly':[('state','in',['done'])]}" />
+                              <!--  <field name="date_closed" 
+                              on_change="onchange_closed_time_calc(date_closed,date)" /> -->                       
+                            </group>                            
+                            <group colspan="2" col="2">
+                               <field name="response_time" options='{"rosend": "1"}' />
+                               <field name="solution_time" options='{"rosend": "1"}' />
+                               <field name="close_time" options='{"rosend": "1"}' />
+                            </group>                           
+                           <group colspan="4" col="6">
+                              <label colspan="4"  string="" />
+                           </group>
+                           
+                           <button string="Find Article in KB" name="find_article_in_kb" icon="terp-document-new" type="object" />
+                           
+                           <separator colspan="4" string="Responses" />
+                           <field name="response_ids" colspan="4" attrs="{'readonly':[('state','in',['done'])]}"
+                           			nolabel="1" />
+                           
+                        </page>
+                        
+                      <!--  <page string="Communication &amp; History" >
+                            <group colspan="4">
+                                <field colspan="4" name="email_cc" 
+                                		string="Global CC" widget="char"/>
+                            </group>
+                            <field name="message_ids" colspan="4" nolabel="1"
+                             			mode="tree" readonly="1">
+                                <tree string="History">
+                                    <field name="display_text" 
+                                    	string="History Information"/>
+                                    <field name="email_from" invisible="1"/>
+                                    <button
+                                        string="Reply" attrs="{'invisible': [('email_from', '=', False)]}"
+                                        name="%(mail.action_email_compose_message_wizard)d"
+                                        context="{'mail.compose.message.mode':'reply', 'message_id':active_id}"
+                                        icon="terp-mail-replied" type="action" />
+                                </tree>
+                            </field>
+                             <button string="Add Internal Note"
+                                name="%(crm.action_crm_add_note)d"
+                                context="{'model': 'crm.lead' }"
+                                icon="terp-document-new" type="action" />
+                            <button string="Send New Email"
+                                name="%(mail.action_email_compose_message_wizard)d"
+                                icon="terp-mail-message-new" type="action"/>
+                        </page> 
+                        
+                        <page string="Extra Info" >
+                            <group colspan="2" col="2">
+                                <separator colspan="4" string="Dates"/>
+                              
+                                <field name="write_date"/>
+                            </group>
+                            <group colspan="2" col="2">
+                                <separator colspan="4" string="Misc"/>
+                                <field name="id" select="1"/>
+                                <field name="active"/>
+                            </group>
+                           
+                            <newline/>
+                           </page>   -->                     
+                    </notebook>
+                </form>
+            </field>
+        </record>
+
+        <!-- Helpdesk Support Tree View  -->
+        <record model="ir.ui.view" id="df_issue_base_tree_view">
+            <field name="name">Management</field>
+            <field name="model">df.issue.base</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Issues"
+                    colors="black:state=='open';blue:state=='pending';gray:state in ('cancel','done')">
+                    <field name="ref" string="Reference" />
+                    <field name="name" string="Subject" />
+                    <field name="reported_by" />
+                    <field name="date" string="Date"/>
+                    <field name="user_id"/>
+                    <field name="section_id" string="Work Team"/> 
+                    <!-- <field name="department_id"/> -->
+                    <field name="priority"/>
+                    <field name="state"/>
+                    <button name="case_cancel" string="Cancel"
+                        states="draft,open,pending" type="object"
+                        icon="gtk-cancel" 
+                        help="This action will cancel issues" />
+                    <button name="case_pending" string="Pending"
+                        states="draft,open" type="object"
+                        icon="gtk-media-pause" 
+                        help="The action put the incident as pending" />
+                    <button name="case_escalate" string="Escalate"
+                        
+                        states="open,draft,pending" type="object"
+                        icon="gtk-go-up" 
+                        help="This action will escalate issues" />
+                        <!-- groups="base.group_extended" -->
+                    <button name="case_close" string="Done"
+                        states="open,draft,pending" type="object"
+                        icon="gtk-close" 
+                        help="This action will close issues" />
+                    <button name="case_reset" string="Reset to Draft"
+                        states="done,cancel" type="object" icon="gtk-convert"
+                        help="This action will reset to draft issues" />
+                </tree>
+            </field>
+        </record>
+
+        <!-- Helpdesk Support Search View  -->
+
+        <record id="df_issue_base_search_view" model="ir.ui.view">
+            <field name="name">Management Issue</field>
+            <field name="model">df.issue.base</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Search Helpdesk">
+                    <filter icon="terp-document-new" string="New" 
+                        name="current"
+                        domain="[('state','=','draft')]"
+                        help="New Helpdesk Request" />
+                  <!--  <filter icon="terp-camera_test"
+                        string="Open"
+                        domain="[('state','=','open')]"
+                        help="Open Helpdesk Request"
+                    /> -->
+                    <filter icon="terp-gtk-media-pause"
+                        string="Pending"
+                        domain="[('state','=','pending')]"
+                        help="All pending Helpdesk Request"
+                    />
+                    <separator orientation="vertical"/>
+                    <filter icon="terp-go-today" string="Today"
+                        domain="[('date','&gt;=',current_date), ('date','&lt;=',current_date)]"
+                        help="Todays's Helpdesk Requests"
+                        />
+                    <filter icon="terp-go-week"
+                        string="7 Days" 
+                        help="Helpdesk requests during last 7 days"
+                        domain="[('date','&lt;',current_date), ('date','&gt;=',(datetime.date.today()-datetime.timedelta(days=7)).strftime('%%Y-%%m-%%d'))]"
+                        />
+                    <separator orientation="vertical"/>
+                    <field name="name" string="Subject"/>
+                    <field name="user_id" widget="selection"/>
+                    <field name="section_id" widget="selection" string="Work Team">
+                   <!-- <field name="department_id" widget="selection" string="Department"> -->
+                   <!-- domain="['|', ('section_id', '=', context.get('section_id')), '|', ('section_id.user_id','=',uid), ('section_id.member_ids', 'in', [uid])]" -->
+                    </field>
+                    <newline/>                         
+                    <group expand="0" string="Group By...">
+                        <filter string="Responsible" icon="terp-personal"
+                            domain="[]" help="Group by Responsible"
+                            context="{'group_by':'user_id'}" />
+                        <filter string="Work Team" icon="terp-personal+"
+                            domain="[]" help="Group by Work Team"
+                            context="{'group_by':'section_id'}" />
+                        <separator orientation="vertical"/>
+                        <filter string="Priority" icon="terp-rating-rated"
+                            domain="[]" help="Group by Priority" 
+                            context="{'group_by':'priority'}" />
+                        <filter string="State" icon="terp-stock_effects-object-colorize" domain="[]"
+                        	help="Group by State"
+                            context="{'group_by':'state'}" />
+                        <separator orientation="vertical"/>
+                        <filter string="Date" icon="terp-go-month"
+                            domain="[]" help="Group by Request Date"
+                            context="{'group_by':'date'}" />
+                    </group>
+                </search>
+            </field>
+        </record>
+    
+    <!-- Listado de Respuestas -->
+    <record model="ir.ui.view" id="view_response_tree">
+      <field name="name">df.issue.response</field>
+      <field name="model">df.issue.response</field>
+      <field name="type">tree</field>
+      <field name="priority" eval="5" />
+      <field name="arch" type="xml">
+        <tree string="Responses">
+          <field colspan="6" name="name" nolabel="1" />
+          <field colspan="6" name="date" nolabel="1" />
+        </tree>
+      </field>
+    </record>
+    
+    
+  </data>
+</openerp>

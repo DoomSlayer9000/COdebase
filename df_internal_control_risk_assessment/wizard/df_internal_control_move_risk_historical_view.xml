@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+    <data>
+
+           <record model="ir.ui.view" id="df_internal_control_move_risk_historical_form_view">
+                <field name="name">df.internal.control.move.risk.historical.form</field>
+                <field name="model">df.internal.control.move.risk.historical</field>
+                <field name="type">form</field>
+                <field name="arch" type="xml">
+                    <form string="Move Risk to Historical">
+                        <separator string="Move risk to historical" colspan="4"/>
+                        <label string="If you move risk to historical, you must also verify all the actions that are linked to those transactions because they will not be disabled"
+                                colspan="2"/>
+                        <separator colspan="4"/>
+                        <group colspan="4" col="6">
+                            <button icon="gtk-cancel" special="cancel" string="Cancel"/>
+                            <button icon="terp-gtk-go-back-rtl" string="Move to historical" 
+                                    name="action_move_historical" type="object" default_focus="1"/>
+                        </group>
+                    </form>
+                </field>
+            </record>    
+
+            <act_window id="df_action_internal_control_move_risk_historical_form"
+                        multi="True"
+                        key2="client_action_multi" name="Move Risk to Historical"
+                        res_model="df.internal.control.move.risk.historical" 
+                        src_model="df.internal.control.risk"
+                        view_mode="form" target="new" view_type="form"
+                        view_id="df_internal_control_move_risk_historical_form_view"/> 
+            
+            <record model="ir.values.filter" id="restrict_move_risk_historical">
+                <field name= "ir_values_id"  
+                       search="[('value','=','ir.actions.act_window,'+str(df_action_internal_control_move_risk_historical_form)),
+                        ('model','=','df.internal.control.risk'),('key2', '=', 'client_action_multi')]"/>
+                <field name="ir_ui_view_id" ref="df_internal_control_risk_tree_view"/>
+            </record>
+            
+    </data>
+</openerp>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>        
+        
+       <!-- Advanced petty payment Action -->
+        <record id="df_action_advanced_petty_payment_form" model="ir.actions.act_window">
+            <field name="name">Advanced petty payment</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.cash.document</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'nature':'debit','fund_type':['reimbursement','mixed'],'fund_state':'constituted','type':'advanced_petty_payment','ifi':0,'ddi':0,'lcl':0,'lqb':0,'stmd':0,'grd':0,'ddr':1,'aui':0,'pai':0}</field>
+            <field name="domain">[('type','=','advanced_petty_payment')]</field>
+        </record>
+        <!-- End Advanced petty payment Action -->      
+        
+        <!-- Advanced petty payment Menu-->
+        <menuitem id="df_advanced_petty_payment_item_menu" 
+            name="Advanceds petty payments"
+            parent="df_cash_group_menu" 
+            action="df_action_advanced_petty_payment_form" 
+            sequence="6" />
+        <!-- End Advanced petty payment Menu -->
+        
+    </data>
+</openerp>
+ 

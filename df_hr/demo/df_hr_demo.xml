@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+        
+        <!-- Deleting data -->
+        <delete model="resource.calendar.attendance" search="[('name','=','Monday morning')]"/>
+        <delete model="resource.calendar.attendance" search="[('name','=','Monday evening')]"/>
+        <delete model="resource.calendar.attendance" search="[('name','=','Tuesday morning')]"/>
+        <delete model="resource.calendar.attendance" search="[('name','=','Tuesday evening')]"/>
+        <delete model="resource.calendar.attendance" search="[('name','=','Wednesday morning')]"/>
+        <delete model="resource.calendar.attendance" search="[('name','=','Wednesday evening')]"/>
+        <delete model="resource.calendar.attendance" search="[('name','=','Thursday morning')]"/>
+        <delete model="resource.calendar.attendance" search="[('name','=','Thursday evening')]"/>
+        <delete model="resource.calendar.attendance" search="[('name','=','Friday morning')]"/>
+        <delete model="resource.calendar.attendance" search="[('name','=','Friday evening')]"/>
+           
+        <!-- Turnos de trabajo -->
+		<record id="desoft_lunes_jueves" model="resource.calendar.attendance">
+			<field name="name">TURNO DE LUNES A JUEVES DE PRUEBA</field>
+			<field name="hour_from">07.75</field>
+			<field name="rest_time">12.0</field>
+			<field name="hour_to">17.25</field>
+			<field name="time_out">0.5</field>
+		</record>
+
+		<record id="desoft_viernes_viernes" model="resource.calendar.attendance">
+			<field name="name">TURNO DE VIERNES DE PRUEBA</field>
+			<field name="hour_from">07.75</field>
+			<field name="rest_time">12.0</field>
+			<field name="hour_to">16.25</field>
+			<field name="time_out">0.5</field>
+		</record>
+
+		<!-- Horario Laboral de desoft -->
+		<record id="desoft_lunes" model="df.hr.horary.shift">
+			<field name="shift_id" ref="desoft_lunes_jueves" />
+			<field name="order">1</field>
+		</record>
+		
+		<record id="desoft_martes" model="df.hr.horary.shift">
+			<field name="shift_id" ref="desoft_lunes_jueves" />
+			<field name="order">2</field>
+		</record>
+		<record id="desoft_miercoles" model="df.hr.horary.shift">
+			<field name="shift_id" ref="desoft_lunes_jueves" />
+			<field name="order">3</field>
+		</record>
+		<record id="desoft_jueves" model="df.hr.horary.shift">
+			<field name="shift_id" ref="desoft_lunes_jueves" />
+			<field name="order">4</field>
+		</record>
+		<record id="desoft_viernes" model="df.hr.horary.shift">
+			<field name="shift_id" ref="desoft_viernes_viernes" />
+			<field name="order">5</field>
+		</record>
+		<record id="desoft_sabado" model="df.hr.horary.shift">
+			<field name="shift_id" ref="df_hr.franco" />
+			<field name="order">6</field>
+		</record>
+		<record id="desoft_domingo" model="df.hr.horary.shift">
+			<field name="shift_id" ref="df_hr.franco" />
+			<field name="order">7</field>
+		</record>
+
+		<record id="resource.timesheet_group1" model="resource.calendar">
+			<field name="name">Horario de Lunes a Viernes</field>
+			<field name="date_start" eval="time.strftime('%Y-01-01')"/>
+			<field eval="[(6, 0, [ref('desoft_lunes'), ref('desoft_martes'), ref('desoft_miercoles'), ref('desoft_jueves'), ref('desoft_viernes'), ref('desoft_sabado'), ref('desoft_domingo')])]"
+				name="shift_ids" />
+		</record>
+		
+		<record id="df_hr.group_hr_approve_contract" model="res.groups">
+			<field name="users" eval="[(6,0,[ref('base.user_root'),ref('df_hr_base.user_rrcruz'),ref('df_hr_base.user_sucel'),ref('df_hr_base.user_mmbl')])]"/>			 
+		</record>
+		
+		<!-- hr.contract -->
+		<record id="contract_employee_rrcruz" model="hr.contract">
+			<field name="job_id" ref="df_hr_base.job_esp_sup" />
+			<field name="position_id" ref="df_hr_base.esp_sup" />
+			<field name="department_id" ref="hr.dep_rd" />
+			<field name="type_id" ref="hr_contract.hr_contract_type_emp" />
+			<field name="date_start" eval="time.strftime('%Y-%m-01')" />
+			<field name="employee_id" ref="df_hr_base.employee_rrcruz" />
+			<field name="working_hours" ref="resource.timesheet_group1" />
+			<field name="work_time_daily">8.0</field>
+			<field name="work_time_month">190.6</field>
+			<field name="work_day_month">24</field>
+			<field name="method_pay">salaried</field>
+			<field name="approved_by" ref="df_hr_base.employee_sucel"/>
+			<field eval="[(6, 0, [ref('df_hr.OP_MAS')])]" name="other_payment_ids" />
+		</record>
+
+		<workflow action="confirm" model="hr.contract" ref="contract_employee_rrcruz"/>
+		<workflow action="approve" model="hr.contract" ref="contract_employee_rrcruz"/>
+
+		<record id="contract_employee_mmbl" model="hr.contract">
+			<field name="job_id" ref="df_hr_base.job_esp_sup" />
+			<field name="position_id" ref="df_hr_base.esp_sup" />
+			<field name="department_id" ref="hr.dep_rd" />
+			<field name="working_hours" ref="resource.timesheet_group1" />
+			<field name="employee_id" ref="df_hr_base.employee_mmbl" />
+			<field name="work_time_daily">8.0</field>
+			<field name="work_time_month">190.6</field>
+			<field name="work_day_month">24</field>
+			<field name="method_pay">salaried</field>
+			<field name="date_start" eval="time.strftime('%Y-%m-01')" />
+			<field name="type_id" ref="hr_contract.hr_contract_type_emp" />
+			<field name="approved_by" ref="df_hr_base.employee_rrcruz"/>
+			<field eval="[(6, 0, [ref('df_hr.OP_MAS')])]" name="other_payment_ids" />
+		</record>
+		
+		<workflow action="confirm" model="hr.contract" ref="contract_employee_mmbl"/>
+		<workflow action="approve" model="hr.contract" ref="contract_employee_mmbl"/>
+				 
+		<record id="contract_employee_sucel" model="hr.contract">
+			<field name="job_id" ref="df_hr_base.job_esp_sup" />
+			<field name="position_id" ref="df_hr_base.esp_sup" />
+			<field name="department_id" ref="hr.dep_rd" />
+			<field name="working_hours" ref="resource.timesheet_group1" />
+			<field name="employee_id" ref="df_hr_base.employee_sucel" />
+			<field name="work_time_daily">8.0</field>
+			<field name="work_time_month">190.6</field>
+			<field name="work_day_month">24</field>
+			<field name="method_pay">salaried</field>
+			<field eval="time.strftime('%Y-%m-01')" name="date_start" />
+			<field name="type_id" ref="hr_contract.hr_contract_type_emp" />
+			<field name="approved_by" ref="df_hr_base.employee_rrcruz"/>
+		</record>
+		
+		<workflow action="confirm" model="hr.contract" ref="contract_employee_sucel"/>
+		<workflow action="approve" model="hr.contract" ref="contract_employee_sucel"/>
+		
+		<record id="contract_employee_fp" model="hr.contract">
+			<field name="job_id" ref="hr.job_trainee" />
+			<field name="position_id" ref="df_hr_base.adiest_sup" />
+			<field name="department_id" ref="hr.dep_rd" />
+			<field name="working_hours" ref="resource.timesheet_group1" />
+			<field name="employee_id" ref="hr.employee_fp" />
+			<field name="work_time_daily">8.0</field>
+			<field name="work_time_month">190.6</field>
+			<field name="work_day_month">24</field>
+			<field name="method_pay">hours_tax</field>
+			<field name="type_id" ref="hr_contract.hr_contract_type_wrkr" />
+			<field name="date_start" eval="time.strftime('%Y-%m-01')" />
+			<field name="date_end" eval="time.strftime('%Y-12-31')" />
+			<field name="approved_by" ref="df_hr_base.employee_rrcruz"/>			
+		</record>
+		
+		<workflow action="confirm" model="hr.contract" ref="contract_employee_fp"/>
+		<workflow action="approve" model="hr.contract" ref="contract_employee_fp"/>
+		
+		<record id="contract_employee_vad" model="hr.contract">
+			<field name="job_id" ref="hr.job_trainee" />
+			<field name="position_id" ref="df_hr_base.adiest_sup" />
+			<field name="department_id" ref="hr.dep_rd" />
+			<field name="working_hours" ref="resource.timesheet_group1" />
+			<field name="employee_id" ref="hr.employee_vad" />
+			<field name="work_time_daily">8.0</field>
+			<field name="work_time_month">190.6</field>
+			<field name="work_day_month">24</field>
+			<field name="method_pay">hours_tax</field>
+			<field name="type_id" ref="hr_contract.hr_contract_type_wrkr" />
+			<field name="date_start" eval="time.strftime('%Y-%m-01')" />
+			<field name="date_end" eval="time.strftime('%Y-12-31')" />	
+			<field name="approved_by" ref="df_hr_base.employee_rrcruz"/>		 
+		</record>
+		
+		<workflow action="confirm" model="hr.contract" ref="contract_employee_vad"/>
+		<workflow action="approve" model="hr.contract" ref="contract_employee_vad"/>
+		
+		<record id="contract_employee_al" model="hr.contract">
+			<field name="job_id" ref="hr.job_trainee" />
+			<field name="position_id" ref="df_hr_base.adiest_sup" />
+			<field name="department_id" ref="hr.dep_rd" />
+			<field name="working_hours" ref="resource.timesheet_group1" />
+			<field name="employee_id" ref="hr.employee_al" />
+			<field name="work_time_daily">8.0</field>
+			<field name="work_time_month">190.6</field>
+			<field name="work_day_month">24</field>
+			<field name="method_pay">salaried</field>
+			<field name="type_id" ref="hr_contract.hr_contract_type_wrkr" />
+			<field name="date_start" eval="time.strftime('%Y-%m-01')" />
+			<field name="date_end" eval="time.strftime('%Y-12-31')" />	
+			<field name="approved_by" ref="df_hr_base.employee_rrcruz"/>		 
+		</record>
+
+		<workflow action="confirm" model="hr.contract" ref="contract_employee_al"/>
+		<workflow action="approve" model="hr.contract" ref="contract_employee_al"/>
+		
+		
+		<record id="OP_MOV_MAS" model="df.hr.payroll.movement.other.payment">
+           <field name="concept_id" ref="MAS"/>
+            <field name="amount">80.0</field>            
+        </record>
+        
+    			
+		<!-- Movimientos de nomina -->
+		 
+		<record id="movimiento_nomina_rrcruz" model="df.hr.payroll.movement">
+			<field name="contract_id" ref="contract_employee_rrcruz" />
+			<field name="employee_id" ref="df_hr_base.employee_rrcruz" />
+			<field name="type_id" ref="df_hr.alta_id" />
+			<field name="motive_id" ref="df_hr.motive_1" />
+			<field name="date" eval="time.strftime('%Y-%m-01')"/>
+			<field name="job_id">Especialista Superior</field>
+			<field name="position_id">Especialista Superior</field>
+			<field name="other_payment_ids" eval="[(6, 0, [ref('OP_MOV_MAS')])]" />
+			<field name="department_id">Desarrollo</field>
+			<field name="dep_id" ref="hr.dep_rd" />
+			<field name="working_hours_id">Horario de Lunes a Sabado</field>
+			<field name="salary_scale">415</field>
+			<field name="salarial_group_id">XI</field>
+			<field name="occupational_cat_id">Técnico</field>
+			<field name="method_pay">salaried</field>
+			<field name="schedule_pay">monthly</field>
+			<field name="contract_type">Indeterminado</field>
+			<field name="work_time_daily">8.0</field>
+			<field name="work_time_month">190.6</field>
+			<field name="work_day_month">24</field>
+			<field name="notes">Contrato inicial</field>
+		</record>
+		
+		<record id="movimiento_nomina_mmbl" model="df.hr.payroll.movement">
+			<field name="contract_id" ref="contract_employee_mmbl" />
+			<field name="employee_id" ref="df_hr_base.employee_mmbl" />
+			<field name="type_id" ref="df_hr.alta_id" />
+			<field name="motive_id" ref="df_hr.motive_1" />
+			<field name="date" eval="time.strftime('%Y-%m-01')"/>
+			<field name="job_id">Especialista Superior</field>
+			<field name="position_id">Especialista Superior</field>
+			<field name="other_payment_ids" eval="[(6, 0, [ref('OP_MOV_MAS')])]"/>
+			<field name="department_id">Desarrollo</field>
+			<field name="dep_id" ref="hr.dep_rd" />
+			<field name="working_hours_id">Horario de Lunes a Sabado</field>
+			<field name="salary_scale">415</field>
+			<field name="salarial_group_id">XI</field>
+			<field name="occupational_cat_id">Técnico</field>
+			<field name="method_pay">salaried</field>
+			<field name="schedule_pay">monthly</field>
+			<field name="contract_type">Indeterminado</field>
+			<field name="work_time_daily">8.0</field>
+			<field name="work_time_month">190.6</field>
+			<field name="work_day_month">24</field>	
+			<field name="notes">Contrato inicial</field>
+		</record>
+
+		<record id="movimiento_nomina_sucel" model="df.hr.payroll.movement">
+			<field name="contract_id" ref="contract_employee_sucel" />
+			<field name="employee_id" ref="df_hr_base.employee_sucel" />
+			<field name="type_id" ref="df_hr.alta_id" />
+			<field name="motive_id" ref="df_hr.motive_1" />
+			<field eval="time.strftime('%Y-%m-01')" name="date" />
+			<field name="job_id">Especialista Superior</field>
+			<field name="position_id">Especialista Superior</field>
+			<field name="department_id">Desarrollo</field>
+			<field name="dep_id" ref="hr.dep_rd" />
+			<field name="working_hours_id">Horario de Lunes a Sabado</field>
+			<field name="salary_scale">415</field>
+			<field name="salarial_group_id">XI</field>
+			<field name="occupational_cat_id">Técnico</field>
+			<field name="method_pay">salaried</field>
+			<field name="schedule_pay">monthly</field>
+			<field name="contract_type">Indeterminado</field>
+			<field name="work_time_daily">8.0</field>
+			<field name="work_time_month">190.6</field>
+			<field name="work_day_month">24</field>
+			<field name="notes">Contrato inicial</field>
+		</record>
+		
+		<record id="movimiento_nomina_fp" model="df.hr.payroll.movement">
+			<field name="contract_id" ref="contract_employee_fp" />
+			<field name="employee_id" ref="hr.employee_fp" />
+			<field name="type_id" ref="df_hr.alta_id" />
+			<field name="motive_id" ref="df_hr.motive_1" />
+		    <field name="date" eval="time.strftime('%Y-%m-01')"/>
+			<field name="job_id">Adiestrado de Nivel Superior</field>
+			<field name="position_id">Adiestrado de Nivel Superior</field>
+			<field name="department_id">Desarrollo</field>
+			<field name="dep_id" ref="hr.dep_rd" />
+			<field name="working_hours_id">Horario de Lunes a Sabado</field>
+			<field name="salary_scale">315</field>
+			<field name="salarial_group_id">XII</field>
+			<field name="occupational_cat_id">Técnico</field>
+			<field name="method_pay">hours_tax</field>
+			<field name="schedule_pay">monthly</field>
+			<field name="contract_type">Determinado</field>
+			<field name="work_time_daily">8.0</field>
+			<field name="work_time_month">190.6</field>
+			<field name="work_day_month">24</field>
+			<field name="notes">Contrato inicial</field>
+		</record>
+		
+		<record id="movimiento_nomina_vad" model="df.hr.payroll.movement">
+			<field name="contract_id" ref="contract_employee_vad" />
+			<field name="employee_id" ref="hr.employee_vad" />
+			<field name="type_id" ref="df_hr.alta_id" />
+			<field name="motive_id" ref="df_hr.motive_1" />
+			<field name="date" eval="time.strftime('%Y-%m-01')"/>
+			<field name="job_id">Adiestrado de Nivel Superior</field>
+			<field name="position_id">Adiestrado de Nivel Superior</field>
+			<field name="department_id">Desarrollo</field>
+			<field name="dep_id" ref="hr.dep_rd" />
+			<field name="working_hours_id">Horario de Lunes a Sabado</field>
+			<field name="salary_scale">315</field>
+		 	<field name="salarial_group_id">XII</field>
+			<field name="occupational_cat_id">Técnico</field>
+			<field name="method_pay">hours_tax</field>
+			<field name="schedule_pay">monthly</field>
+			<field name="contract_type">Determinado</field>
+			<field name="work_time_daily">8.0</field>
+			<field name="work_time_month">190.6</field>
+			<field name="work_day_month">24</field>
+			<field name="notes">Contrato inicial</field>
+		</record>
+		
+		<record id="movimiento_nomina_al" model="df.hr.payroll.movement">
+			<field name="contract_id" ref="contract_employee_al" />
+			<field name="employee_id" ref="hr.employee_al" />
+			<field name="type_id" ref="df_hr.alta_id" />
+			<field name="motive_id" ref="df_hr.motive_1" />
+			<field name="date" eval="time.strftime('%Y-%m-01')"/>
+		   	<field name="job_id">Adiestrado de Nivel Superior</field>
+			<field name="position_id">Adiestrado de Nivel Superior</field>
+			<field name="department_id">Desarrollo</field>
+			<field name="dep_id" ref="hr.dep_rd" />
+			<field name="working_hours_id">Horario de Lunes a Sabado</field>
+			<field name="salary_scale">315</field>
+			<field name="salarial_group_id">XII</field>
+			<field name="occupational_cat_id">Técnico</field>
+			<field name="method_pay">salaried</field>
+			<field name="schedule_pay">monthly</field>
+			<field name="contract_type">Determinado</field>
+			<field name="work_time_daily">8.0</field>
+			<field name="work_time_month">190.6</field>
+			<field name="work_day_month">24</field>
+			<field name="notes">Contrato inicial</field>
+		</record>
+		
+		<!-- COMPANY -->
+        <record id="base.main_company" model="res.company">
+           <field name="schedule_pay">monthly</field> 
+        </record> 
+				
+	</data>
+</openerp>

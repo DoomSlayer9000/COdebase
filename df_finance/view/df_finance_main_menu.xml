@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+		<!-- General Menu-->
+        <menuitem id="df_general_group_menu" name="General" sequence="0" 
+            parent="df_base.df_finance_top_menu" />
+        <!-- End General Menu-->    
+        
+        <!-- General Report Menu-->
+		<menuitem id="df_general_report_group_menu" 
+    				name="General" 
+    				sequence="0" 
+            		parent="df_base.df_finance_report_group_menu" 
+            		groups="df_group_finance_user,df_group_finance_manager"/>
+        <!-- End General Report Menu-->
+		        
+        <!-- General Configuration Menu-->
+		<menuitem id="df_general_configuration_group_menu" 
+    				name="General" 
+    				sequence="0" 
+            		parent="df_base.df_finance_conf_group_menu" />
+        <!-- End General Configuration Menu-->
+        
+        <!-- Checkbook Configuration Menu-->
+        <menuitem id="df_sequence_group_menu" 
+        			name="Checkbooks" 
+        			sequence="1"
+            		parent="df_base.df_finance_conf_group_menu"
+            		groups="df_group_finance_user,df_group_finance_manager"/>
+        <!-- End Checkbook Configuration Menu-->
+	</data>
+</openerp>

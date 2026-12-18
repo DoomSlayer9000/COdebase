@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+		<record id="df_maintenance_eval_partner_forma_view" model="ir.ui.view">
+            <field name="name">Evaluate partner</field>
+            <field name="model">df.maintenance.subcontract.indicator</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Evaluate partner"> 
+                	<field colspan="4" name="work_order_id" invisible="1"/>                                                        
+                    <field colspan="4" name="partner_id" options='{"rosend": "1"}'/> 
+                    <field colspan="4" name="start_date_eval"/>
+					<field colspan="4" name="communication_eval"/>
+					<field colspan="4" name="logistic_eval"/>
+					<field colspan="4" name="dexterity_eval"/>
+					<group colspan="4" col="5"> 
+                        <separator string="" colspan="4"/>  
+                        <group colspan="2" col="2"/>                     
+                        <button icon="STOCK_GO_FORWARD" string="Accept" name="evalPartner" type="object" />
+                        	<!-- context="{'work_order_id': work_order_id,'partner_id':partner_id,'start_date_eval':start_date_eval, 'communication_eval':communication_eval,'logistic_eval':logistic_eval,'dexterity_eval':dexterity_eval}"/> -->
+                        <button special="cancel" string="Close" icon="gtk-cancel"/> 
+                    </group>                                                  
+                 </form>                 
+            </field>
+        </record>
+        
+         <record id="df_maintenance_eval_partner_tree_view" model="ir.ui.view">
+          <field name="name">df.maintenance.subcontract.indicator.tree</field>
+          <field name="model">df.maintenance.subcontract.indicator</field>
+          <field name="type">tree</field>
+          <field name="arch" type="xml">
+              <tree string="Evaluation Works" options='{"deletable": false, "addable": false, "selectable": false, "isClarkGable": false}'> 
+               					<field name="work_order_id"/>
+								<field name="start_date_eval"/>
+								<field name="communication_eval"/>
+								<field name="logistic_eval"/>
+								<field name="dexterity_eval"/>		                        	                                                        
+              </tree>
+          	</field>
+      	</record>
+        
+        <record id="df_action_maintenance_eval_partnera_form" model="ir.actions.act_window">
+            <field name="name">Evaluate partner</field>        
+            <field name="res_model">df.maintenance.subcontract.indicator</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>            
+        </record>        
+        
+         <menuitem id="df_x" name="Prueba Work"
+	            parent="df_base.menu_left_df_reporting_extras" action="df_action_maintenance_eval_partnera_form"/> 
+        
+    </data>
+</openerp>

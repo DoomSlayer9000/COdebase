@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+
+         <record id="act_done_my" model="workflow.activity">
+           <field name="wkf_id" ref="sale.wkf_sale"/>
+           <field name="name">done_my</field>
+            <field name="flow_stop">True</field>
+           <field name="kind">function</field>
+           <field name="action">action_order_create()</field>           
+            <field name="join_mode">AND</field>
+       	</record>
+       	
+	    <record id="act_done_contract_my" model="workflow.activity">
+           <field name="wkf_id" ref="sale.wkf_sale"/>
+           <field name="name">done_contract_my</field>
+            <field name="flow_stop">True</field>
+           <field name="kind">function</field>
+            <field name="action">write({'state':'done_my'})</field>          
+            <field name="join_mode">AND</field>
+       	</record>
+       	
+       	<record id="act_cancel_my" model="workflow.activity">
+            <field name="wkf_id" ref="sale.wkf_sale"/>
+            <field name="name">cancel_my</field>
+            <field name="flow_stop">True</field>
+            <field name="kind">stopall</field>
+            <field name="action">action_cancel()</field>
+        </record>
+
+	    <record id="trans_draft_done" model="workflow.transition">
+            <field name="act_from" ref="sale.act_draft"/>
+            <field name="act_to" ref="act_done_my"/>
+            <field name="signal">order_done</field>
+	    </record>
+	    
+   	    <record id="trans_draft_done2" model="workflow.transition">
+            <field name="act_from" ref="sale.act_draft"/>
+            <field name="act_to" ref="act_done_contract_my"/>
+            <field name="signal">order_contract_done</field>
+	    </record>
+	    
+	    <record id="trans_draft_cancel_my" model="workflow.transition">
+            <field name="act_from" ref="sale.act_draft"/>
+            <field name="act_to" ref="act_cancel_my"/>
+            <field name="signal">cancel</field>
+        </record>
+        
+        <record id="sale.trans_router_wait_invoice_shipping" model="workflow.transition">
+            <!-- field name="act_from" ref="sale.act_wait_invoice"/>
+            <field name="act_to" ref="sale.act_invoice_end"/ -->
+            <field name="condition">(order_policy=='picking') and invoiced</field>
+        </record>	    
+   	</data>
+</openerp>
+	  

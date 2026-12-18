@@ -1,0 +1,16 @@
+{
+    "name" : "Payment Order - Sale - Contract",
+    "version" : "1.0",
+    "author" : "Desoft",
+    "category": 'DesoftERP - Payment Order-Sale-Contract',
+    'complexity': "easy",
+    "description": """Payment Order Sale with Contract Module""",
+    'website': 'http://www.desoft.cu',
+    'images' : [],
+    "depends" : ['df_payment_order_sale', 'df_contract'],
+    'update_xml': [],
+    'demo_xml': [],
+    'test': [],
+    'installable': True,
+    'auto_install': True,
+}

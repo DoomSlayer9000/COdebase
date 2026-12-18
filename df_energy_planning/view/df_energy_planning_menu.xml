@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>      
+   
+    <!-- Menu Planning -->  
+    <menuitem id="menu_left_desoft_energy_planning" name="Planning" parent="df_energy_base.menu_top_desoft_erp" />
+    <menuitem name="Monthly plan" id="menu_planning_monthly_plan" parent="menu_left_desoft_energy_planning" action="df_action_energy_planning_monthly_plan_form" sequence="1"/>
+    <menuitem name="Real activity level" id="menu_planning_monthly_real" parent="menu_left_desoft_energy_planning" action="df_action_energy_planning_monthly_real_form" sequence="2"/>
+    
+    <!-- Fin menu planning -->
+    
+    <!-- Reportes -->
+	 <menuitem name="Planning" id="menu_left_report_planning" sequence="5" parent="df_energy_base.menu_left_desoft_energy_report"/> 	
+
+ 	 <menuitem name="Model Fuel Plan" action="df_action_energy_planning_fuel_plan_form" id="menu_left_planning_report_fuel_plan" sequence="1" parent="menu_left_report_planning"/> 
+     <menuitem name="Model 5073" action="df_action_energy_planning_5073_form" id="menu_left_planning_report_5073" sequence="2" parent="menu_left_report_planning"/> 
+     <menuitem name="Model CDA002" action="df_action_energy_planning_cda002_form" id="menu_left_planning_report_cda002" sequence="3" parent="menu_left_report_planning"/>--> 
+    <!-- Fin de reportes -->
+  
+  </data>
+</openerp> 

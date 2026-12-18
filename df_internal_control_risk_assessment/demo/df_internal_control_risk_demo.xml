@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+    <data noupdate="1">
+        
+        <!-- Risk -->
+        <record model="df.internal.control.risk" id="risk_risk_1">
+            <field name="name">Entrega tardía de los escenarios funcionales a implementar en el lenguaje de programación python</field>
+            <field name="organizational_unit_id" ref="df_internal_control_process_management.ambient_area_1"/>
+            <field name="annual_frequency">20</field>
+            <field name="estimated_loss">23</field>
+            <field name="expected_loss">460.00</field>
+            <field name="subprocess_ids" eval="[(6, 0, [ref('df_internal_control_process_management.ambient_subprocess_1'),])]"/>
+            <field name="type_risk_id" ref="Typerisk_2"/>
+            <field name="frequency_id" ref="frequency_2"/>
+            <field name="impact_id" ref="impact_3"/>
+            <field name="level_detection_id" ref="level_3"/>
+            <field name="priority_level_id" ref="priority_2"/>
+            <field name="activity_ids" eval="[(6, 0, [ref('df_internal_control_process_management.ambient_activity_1'),])]"/>
+            <field name="operation_ids" eval="[(6, 0, [ref('df_internal_control_process_management.ambient_operation_1'),])]"/>
+            <field name="objectivespecific_ids" eval="[(6, 0, [ref('df_internal_control_process_management.ambient_objectivespecific_1'),])]"/>
+            <field name="possiblenemanif_ids" eval="[(6, 0, [ref('df_internal_control_process_management.ambient_possiblenemanif_1'),])]"/>
+            <field name="source_risk">Falta de capacitación en el lenguaje de programación python</field>
+        </record>
+        
+        <!-- Prevention Plan -->
+        <record model="df.internal.control.prevention.plan" id="risk_preventionplan_1">
+            <field name="name">Realizar seguimiento del cumplimiento de las capacitaciones</field>
+            <field name="risk_id" ref="risk_risk_1"/>
+            <field name="date" eval="time.strftime('2013-12-31')"/>
+            <field name="description">Este plan de prevención tratara de minimizar o erradicar el riesgo al que está asociado</field>
+        </record>
+        
+        <!-- Measure Plans -->
+        <record model="df.internal.control.measurement.plan" id="risk_measurementplan_1">
+            <field name="name">Verificar mensualmente las capacitaciones realizadas del lenguaje de programación python</field>
+            <field name="prevention_plan_id" ref="risk_preventionplan_1"/>
+            <field name="date" eval="time.strftime('2013-12-1')"/>
+            <field name="date_creation" eval="time.strftime('2013-09-1')"/>
+            <field name="responsible_id" ref="df_internal_control_process_management.employee_lihm"/>
+            <field name="executor_id" ref="df_internal_control_process_management.employee_lihm"/>
+        </record>
+        
+        
+        <record model="df.internal.control.measurement.plan" id="risk_measurementplan_2">
+            <field name="name">Realizar pruebas mensuales para ver como los desarrolladores van captando los conocimientos</field>
+            <field name="prevention_plan_id" ref="risk_preventionplan_1"/>
+            <field name="date" eval="time.strftime('2013-12-1')"/>
+            <field name="date_creation" eval="time.strftime('2013-09-1')"/> 
+            <field name="responsible_id" ref="df_internal_control_process_management.employee_lihm"/>
+            <field name="executor_id" ref="df_internal_control_process_management.employee_lihm"/>
+        </record>
+    
+    </data>
+</openerp>

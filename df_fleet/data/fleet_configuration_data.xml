@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data noupdate="1">
+
+        <!--
+        Resource: Destiny
+         -->
+		<record id="destiny_villa_clara" model="df.energy.destiny">
+			<field name="name">Villa Clara</field>
+		</record>
+		<record id="destiny_la_habana" model="df.energy.destiny">
+			<field name="name">La Habana</field>
+		</record>
+        
+        <!--
+		Resource: fleet.vehicle
+		-->
+		<record id="vehicle_1" model="fleet.vehicle">
+            <field name="name">Citroen</field>
+            <field name="regnno">vsz799</field>
+            <field name="type">car</field>
+            <field name="available_kilometers">6000</field>
+            <field name="startodometer">0</field>
+            <field name="primarymeter">odometer</field>
+        </record>
+        
+        <!--
+		Resource: df.energy.transport.routing.sheet
+		-->
+		<record id="route_sheet_1" model="df.energy.transport.routing.sheet">
+        	<field name="name">1</field>
+            <field name="vehicle_id" ref="vehicle_1"/>
+            <field name="received_id" ref="df_energy_magnetic_card.employee_ydc"/>
+            <field name="total_kilometers">0.00</field>
+            
+        </record>
+                   
+    </data>
+</openerp>

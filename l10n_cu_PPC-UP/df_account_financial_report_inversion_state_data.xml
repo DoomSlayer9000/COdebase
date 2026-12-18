@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+    <data>
+        <record id="estado_inversiones" model="account.financial.report">
+            <field name="name">Estado de Inversiones</field>
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="inversiones_ei" model="account.financial.report">
+            <field name="name">SECCIÓN I:INVERSIONES</field>
+            <field name="parent_id" ref="estado_inversiones"/>
+            <field name="type">sum</field>
+            <field name="sequence" eval="1" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="2" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+       
+        <record id="reparaciones_generales_proceso_ei" model="account.financial.report">
+            <field name="name">Reparaciones Generales en Proceso</field>
+            <field name="parent_id" ref="inversiones_ei"/>
+            <field name="sequence" eval="1" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_97'),ref('PPC-UP_98')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="inversiones_proceso_ei" model="account.financial.report">
+            <field name="name">Inversiones en Proceso</field>
+            <field name="parent_id" ref="inversiones_ei"/>
+            <field name="sequence" eval="2" />
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="contruccion_montaje_ei" model="account.financial.report">
+            <field name="name">Construcción y Montaje</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="1" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_153'),ref('PPC-UP_166')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="equipos_ei" model="account.financial.report">
+            <field name="name">Equipos</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="2" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_154'),ref('PPC-UP_167')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="otros_gastos_ei" model="account.financial.report">
+            <field name="name">Otros Gastos</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="3" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_155'),ref('PPC-UP_168')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="plan_preparacion_nversiones_ei" model="account.financial.report">
+            <field name="name">Plan de Preparación de Inversiones</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="4" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_156'),ref('PPC-UP_169')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="fondo_fomento_agricola_ei" model="account.financial.report">
+            <field name="name">Fomentos Agrícolas</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="5" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_157'),ref('PPC-UP_170')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="fondo_fomento_desarrollo_minero_ei" model="account.financial.report">
+            <field name="name">Fomentos y Desarrollo Mineros</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="6" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_158'),ref('PPC-UP_171')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="fondo_fomento_desarrollo_forestal_ei" model="account.financial.report">
+            <field name="name">Fomentos y Desarrollo Forestales</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="7" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_159'),ref('PPC-UP_172')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="fondo_medio_ambiente_ei" model="account.financial.report">
+            <field name="name">Fondos para el Medio Ambiente</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="8" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_160'),ref('PPC-UP_173')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="fondo_nacional_ciencia_innovacion_tecnologica_ei" model="account.financial.report">
+            <field name="name">Fondo Nacional de Ciencia e Innovación Tecnológica</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="9" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_161'),ref('PPC-UP_174')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="otros_no_especificados_anteriormente_ei" model="account.financial.report">
+            <field name="name">Otros no Especificados Anteriormente</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="10" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_162'),ref('PPC-UP_175')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="dondo_formateo_desarrollo_ganadero_ei" model="account.financial.report">
+            <field name="name">Fondo de Fomento de Desarrollo Ganadero</field>
+            <field name="parent_id" ref="inversiones_proceso_ei"/>
+            <field name="sequence" eval="11" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_163'),ref('PPC-UP_176')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="compra_activos_fijos_tangibles_ei" model="account.financial.report">
+            <field name="name">Compra de Activos Fijos Tangibles</field>
+            <field name="parent_id" ref="inversiones_ei"/>
+            <field name="sequence" eval="3" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_182')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="compra_activos_fijos_intangibles_ei" model="account.financial.report">
+            <field name="name">Compra de Activos Fijos Intangibles</field>
+            <field name="parent_id" ref="inversiones_ei"/>
+            <field name="sequence" eval="4" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_186')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="de_ellos_pl_ei" model="account.financial.report">
+            <field name="name">De ellos: Plan Turquino</field>
+            <field name="parent_id" ref="inversiones_ei"/>
+            <field name="sequence" eval="5" />
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="reparaciones_general_proceso_pl" model="account.financial.report">
+            <field name="name">Reparaciones Generales en Proceso – Plan Turquino</field>
+            <field name="parent_id" ref="de_ellos_pl_ei"/>
+            <field name="sequence" eval="1" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_98')])]"/>
+            <field name="show_in_document" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="inversiones_procesos_proceso_pl" model="account.financial.report">
+            <field name="name">Inversiones en Proceso  – Plan Turquino</field>
+            <field name="parent_id" ref="de_ellos_pl_ei"/>
+            <field name="sequence" eval="2" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="5" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_165')])]"/>
+            <field name="show_in_document" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="inversiones_financieras_ei" model="account.financial.report">
+            <field name="name">SECCIÓN II:INVERSIONES FINANCIERAS</field>
+            <field name="parent_id" ref="estado_inversiones"/>
+            <field name="type">sum</field>
+            <field name="sequence" eval="2" />
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="1" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="inversiones_largo_plazo_permanentes_ei" model="account.financial.report">
+            <field name="name">Inversiones a Largo Plazo o Permanentes</field>
+            <field name="parent_id" ref="inversiones_financieras_ei"/>
+            <field name="sequence" eval="1" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UP_123')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+    </data>
+</openerp>

@@ -1,0 +1,48 @@
+<openerp>
+	<data>
+		<menuitem name="Documents Admin" id="df_document_file_group_menu1"
+			parent="knowledge.menu_document" sequence="0" />
+			
+		<menuitem name="My Documental Fund" id="document_classification_item_menu"
+			parent="df_admin_information_group_menu" action="df_action_document_classification_tree1" sequence="0" 
+			/>
+		
+		<menuitem name="Document Retention Table" id="df_document_retention_item_menu"
+			parent="df_admin_information_group_menu" action="df_action_document_retention_form" sequence="3"/>
+		
+		<menuitem name="Administrative Information" id="df_document_admin_info_config_item_menu"
+			parent="df_base.menu_left_df_configuration_tools"  sequence="1" groups="base.group_system"/>
+		
+		<menuitem name="Classification Box Tree" id="document_classification_item_menu1"
+			parent="df_document_admin_info_config_item_menu" action="df_action_document_classification_tree" 
+			groups="base.group_system" />
+			
+		<menuitem name="Classification Box Elements" id="document_classification_item_menu2"
+			parent="df_document_admin_info_config_item_menu" action="df_action_document_classification_list" 
+			groups="base.group_system" />		
+		
+		<record model="ir.actions.client" id="action_client_export">
+			<field name="name">Export Client Action</field>
+			<field name="tag">action.export</field>
+		</record>
+		
+		<record model="ir.actions.client" id="action_client_import">
+			<field name="name">Import Client Action</field>
+			<field name="tag">action.import</field>
+		</record>
+		
+		<record id="menu_export" model="ir.ui.menu"> 
+			<field name="name">Export Documents Backup</field> 
+			<field name="parent_id" ref="df_admin_information_group_menu"/> 
+			<field name="action" ref="action_client_export"/> 
+		</record>	
+		
+		<record id="menu_import" model="ir.ui.menu"> 
+			<field name="name">Import Documents Backup</field> 
+			<field name="parent_id" ref="df_admin_information_group_menu"/> 
+			<field name="action" ref="action_client_import"/> 
+		</record>
+	
+	</data>
+</openerp>
+

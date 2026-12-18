@@ -1,0 +1,39 @@
+<openerp>
+      <data>
+
+        <record id="view_df_contract_purchases_order2proform" model="ir.ui.view">
+          <field name="name">df_contract_purchase.order2proform.form</field>
+          <field name="model">df.contract.purchases.order2proform</field>
+          <field name="type">form</field>
+          <field name="arch" type="xml">
+               <form string="Create a Contract">
+                        <separator string="Create a Proform" colspan="4"/>  
+                        <field name="type" required="1" colspan="2" on_change="onchange_type(type)"/>                         
+                        <group col='4' attrs="{'invisible':['|',('type','=','fcontract'),('type', '=', ' ')]}">
+                        	<field name="parent_id" colspan="2" on_change="onchange_parent_id(parent_id)" widget="selection" attrs="{'required': [('type', '=', 'supplement')]}"/>
+							<field name="supplement_amount" colspan="2" on_change="onchange_supplement(supplement_amount,parent_id)" attrs="{'invisible':[('type','in',['contract','fcontract'])]}" ></field>
+							<field name="supplement_validity" attrs="{'invisible':['|',('type','in',['contract','fcontract']),'|',('supplement_amount','=','execution'),('supplement_amount','=','')]}"></field>
+                        	<newline/>
+                        	<field name="filing_date" readonly="1" attrs="{'readonly':[('supplement_validity','=',False),('parent_id','!=',False)],'invisible':['|',('type','in',['contract','fcontract']),'|',('supplement_amount','=','execution'),('supplement_amount','=','')]}" />
+                        	<field name="validity_date" attrs="{'readonly':[('supplement_validity','=',False),('parent_id','!=',False)], 'invisible':['|',('type','in',['contract','fcontract']),'|',('supplement_amount','=','execution'),('supplement_amount','=','')]}"/>
+                        </group>                       
+                        <separator string="" colspan="4" />                   
+                        <group col="4" colspan="4">
+                            <button special="cancel" string="Cancel" icon="gtk-cancel"/>
+                            <button name="action_apply" string="Create Proform" type="object" icon="gtk-convert" />                                     
+                        </group>                  
+              </form>
+          </field>
+       </record> 		
+
+        <record id="action_df_contract_purchases_order2proform" model="ir.actions.act_window">
+            <field name="name">Create a Proform</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.contract.purchases.order2proform</field>
+            <field name="view_type">form</field>
+            <field name="view_id" ref="view_df_contract_purchases_order2proform"/>
+            <field name="target">new</field>
+        </record>     
+	      
+     </data>
+</openerp>

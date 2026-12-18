@@ -1,0 +1,111 @@
+<?xml version="1.0"?>
+<document filename="test.pdf">
+  <template pageSize="(612.0,792.0)" title="Test" author="Martin Simon" allowSplitting="20">
+    <pageTemplate id="first">
+	  <pageGraphics>
+			<!--
+					Corporate header
+			-->
+			<setFont name="Helvetica-Bold" size="15"/> 
+			<drawString x="2cm" y="25.5cm">Issues list by Channel</drawString> 
+			<image x="17cm" y="24.5cm" height="40.0" width="40.0">[[ company.logo or removeParentNode('image') ]]</image> 					
+			<setFont name="Helvetica-Bold" size="12"/>	
+			<drawString x="2cm" y="25cm">From: [[ formatLang(data['form']['initial_date'],date=True) ]]      To: [[ formatLang(data['form']['end_date'],date=True) ]]</drawString> 
+			<drawString x="2cm" y="24.5cm">Printed: [[ formatLang(time.strftime('%Y-%m-%d'),date=True) ]]</drawString> 
+			 	
+<!--
+			Table header			
+-->
+ 
+            
+			<drawString x="2.0cm" y="22.5cm">Company</drawString>
+			<drawString x="5cm" y="22.5cm">Channel</drawString> 
+			<drawString x="7cm" y="22.5cm">Description</drawString> 
+			<drawString x="11cm" y="22.5cm">Department</drawString> 
+			<drawString x="14cm" y="22.5cm">Client</drawString>
+			<drawString x="17cm" y="22.5cm">Date</drawString> 
+			<drawString x="19cm" y="22.5cm">State</drawString>
+			 					
+	  </pageGraphics>
+      <frame id="first" x1="57.0" y1="57.0" width="498" height="580"/>
+    </pageTemplate>
+  </template>
+  <stylesheet>
+    <blockTableStyle id="Standard_Outline">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="Tabla2">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="Tabla3">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <initialize>
+      <paraStyle name="all" alignment="justify"/>
+    </initialize>
+    <paraStyle name="P1" fontName="Helvetica-Bold"/>
+    <paraStyle name="P2" fontName="Helvetica-Bold" fontSize="15.0" leading="19"/>
+    <paraStyle name="P3" fontName="Helvetica"/>
+    <paraStyle name="P4" fontName="Helvetica" fontSize="10.0" leading="13"/>
+    <paraStyle name="P5" fontName="Helvetica" fontSize="10.0" leading="13" alignment="LEFT" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="P6" fontName="Helvetica-Bold" fontSize="12.0" leading="15"/>
+    <paraStyle name="Standard" fontName="Helvetica"/>
+    <paraStyle name="Header" fontName="Helvetica" fontSize="14.0" leading="17" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="Text body" fontName="Helvetica" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="List" fontName="Helvetica" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="Caption" fontName="Helvetica" fontSize="12.0" leading="15" spaceBefore="6.0" spaceAfter="6.0"/>
+    <paraStyle name="Index" fontName="Helvetica"/>
+    <paraStyle name="Table Contents" fontName="Helvetica"/>
+    <paraStyle name="terp_header" fontName="Helvetica-Bold" fontSize="15.0" leading="19" alignment="LEFT" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="terp_default_8" fontName="Helvetica" fontSize="8.0" leading="10" alignment="LEFT" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="terp_default_Centre_8" fontName="Helvetica" fontSize="8.0" leading="10" alignment="CENTER" spaceBefore="0.0" spaceAfter="0.0"/>
+    <images/>
+  </stylesheet>
+  <story>
+    <blockTable colWidths="499.0" style="Tabla2">
+      <tr>
+        <td> 
+<!--
+          <para style="Standard"> [[repeatIn(group_data(data['form']), 'company_info') ]] Company: [[ company_info['company'] ]]</para>
+-->         
+          <para style="Standard">[[repeatIn(issue_data(data['form']) , 'support') ]] [[inc_count()]]</para>
+           <blockTable colWidths="70.0,70.0,109.0,80.0,75.0,75.0,75.0" style="Tabla3">
+            <tr>
+              <td>
+                <para style="Standard">[[ support['company'] ]]</para>
+              </td>
+              <td>
+                <para style="Standard">[[ get_channel(support['channel']) ]]</para>
+              </td>
+              <td>
+                <para style="Standard">[[ support['description'] ]]</para>
+              </td>
+              <td>
+                <para style="Standard">[[ support['section'] ]]</para>
+              </td>
+              <td>
+                <para style="Standard">[[ support['partner'] ]]</para>
+              </td>
+              <td>
+                <para style="Standard">[[ formatLang(support['date'], date_time=True)]]</para>
+              </td>
+              <td>
+                <para style="Standard">[[ get_state(support['state'])]]</para>
+              </td>
+            </tr>
+          </blockTable>
+          <para style="Standard">
+            <font color="white"> </font>
+          </para>
+        </td>
+      </tr>
+    </blockTable>
+    <para style="Standard">
+      <font color="white"> </font>
+    </para>
+    <para style="P1">Total  [[get_count()]]</para>
+  </story>
+</document>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record model="ir.ui.view" id="df_technical_state_search_view">
+            <field name="name">df.technical.state.search</field>
+            <field name="model">df.technical.state</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="State">
+                    <field name="state"/>
+                </search>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="df_technical_state_tree_view">
+            <field name="name">df.technical.state.tree</field>
+            <field name="model">df.technical.state</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="State">
+                    <field name="state"/>
+                    <field name="description"/>
+
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="df_technical_state_form_view">
+            <field name="name">df.technical.state.form</field>
+            <field name="model">df.technical.state</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="State">
+                    <group colspan="2" >
+                        <field name="state" />
+                    </group>
+                    <group colspan="2" >
+                        <field name="description"/>
+                    </group>
+
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_technical_state_form">
+            <field name="name">Technical State</field>
+            <field name="res_model">df.technical.state</field>
+            <field name="limit">10</field>
+        </record>
+
+    </data>
+</openerp>

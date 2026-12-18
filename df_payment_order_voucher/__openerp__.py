@@ -1,0 +1,17 @@
+{
+    "name" : "Payment Order - Advanced",
+    "version" : "1.0",
+    "author" : "Desoft",
+    "category": 'DesoftERP - Payment Order-Advanced',
+    'complexity': "easy",
+    "description": """Payment Order Advanced Module""",
+    'website': 'http://www.desoft.cu',
+    'images' : [],
+    'init_xml': [],
+    "depends" : ['df_voucher','df_payment_order_invoice'],
+    'update_xml': ['view/delete_voucher_payment_order_menu.xml'],
+    'demo_xml': [],
+    'test': [],
+    'installable': True,
+    'auto_install': True,
+}

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+    <data>
+        <record model="ir.ui.view" id="df_internal_control_subprocess_eval_graph_bar_wizard">
+            <field name="name">df.internal.control.process.graph.bar.wizard</field>
+            <field name="model">df.internal.control.process.bar.trend</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Recent Assessments">
+                    <separator string="Choose Company" colspan="4"/>
+                    <field name="company_id" nolabel="1" colspan="4" widget="selection"/>
+                    <group colspan="4" attrs="{'invisible':[('company_id', '=', False)]}">
+                        <separator string="Choose Structure" colspan="4"/>
+                        <field name="state" nolabel="1" colspan="4"/>
+                    </group>
+                    <group colspan="4" col="6">
+                        <button icon="gtk-cancel" special="cancel" string="Cancel"/>
+                        <button name="execute" icon="gtk-ok"  string="Ok" type="object"/>
+                    </group>
+                 </form>
+              </field>
+          </record>           
+          
+          <record id="action_df_internal_control_subprocess_eval_graph_bar" model="ir.actions.act_window">
+              <field name="name">Recent Assessments</field>
+              <field name="res_model">df.internal.control.process.graph.bar</field>
+              <field name="view_id" ref="df_internal_control_subprocess_eval_graph_bar_wizard"/>
+              <field name="view_type">form</field>
+              <field name="view_mode">form</field>
+              <field name="target">new</field>
+          </record>
+              
+          <menuitem id="df_internal_control_graph_bar_item_menu" 
+                    name="Recent Assessments" 
+                    parent="df_internal_control_base.df_internal_control_graphing_group_menu" 
+                    action="action_df_internal_control_subprocess_eval_graph_bar"/>
+      
+    </data>
+</openerp>

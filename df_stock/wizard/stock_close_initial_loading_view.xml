@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+
+    <!--   Wizard para cerrar carga inicial de inventarios -->
+
+		<record id="df_stock_close_initial_loading_form_view" model="ir.ui.view">
+		      <field name="model">df.stock.close.initial.loading</field>
+		      <field name="type">form</field>
+		      <field name="arch" type="xml">
+				<form>
+                    <separator string="Close Stock Initial Loading" colspan="4"/>
+                    <label string="This wizard will close the initial loading period. It will check if balances of stock valuation accounts are properly balanced. Once initial loading period is closed for a company, all documents will generate accounting entries." colspan="4"/>
+	                <newline/>
+                    <field name="company_id" colspan="4"
+                    	on_change="onchange_company_id(company_id)"
+                    	groups="base.group_multi_company"
+                    	widget="selection"/>
+                    
+                    <field name="finish_initial_loading" colspan="4"
+                    	invisible="1"
+                    	readonly="1"
+                    	options='{"rosend": "1"}'/>
+				    
+                    <separator colspan="4"/>
+                    <group col="2" colspan="2">
+                         <button icon="gtk-cancel" special="cancel" string="Cancel"/>
+                         <button name="next" string="Next" type="object"  icon="gtk-go-forward"
+                         attrs="{'invisible':[('finish_initial_loading','=',False)]}"/>
+                    </group>
+				</form>
+		      </field>
+    	</record>
+
+        <record id="action_stock_close_initial_loading" model="ir.actions.act_window">
+        	<field name="name">Close Stock Initial Loading</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.stock.close.initial.loading</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="target">new</field>
+		</record>
+		
+		<!--   Mostrar las diferecias de saldo entre stock y account-->
+
+		<record id="df_stock_balance_differences_form_view" model="ir.ui.view">
+		      <field name="model">df.stock.balance.differences</field>
+		      <field name="type">form</field>
+		      <field name="arch" type="xml">
+				<form>                    
+	                <separator string="There are differences between stock balance and accounting balance for some accounts" colspan="4"/>
+                    <newline/>
+	                <group col="4" colspan="4">
+                    <field name="line_ids" nolabel="1" readonly="True">
+                    	<tree string="Unbalanced Accounts" editable="bottom">
+                    		<field name="account_id" readonly="1"/>
+                    		<field name="account_balance" readonly="1"/>
+                    		<field name="stock_balance" readonly="1"/>
+                    		<field name="difference" readonly="1"/>
+                    	</tree>
+                    	<form>
+                    		<field name="account_id" readonly="1"/>
+                    		<field name="account_balance" readonly="1"/>
+                    		<field name="stock_balance" readonly="1"/>
+                    		<field name="difference" readonly="1"/>
+                    	</form>
+                    </field>
+                    </group>
+                    <label string="In order to close initial loading period on this company you should solve these differences and relaunch this wizard again." colspan="4"/>
+                    <separator colspan="4"/>
+                    <group col="2" colspan="2">
+                         <button icon="gtk-cancel" special="cancel" string="Cancel"/>
+                    </group>
+				</form>
+		      </field>
+    	</record>
+
+        <record id="action_stock_balance_differences" model="ir.actions.act_window">
+        	<field name="name">Stock Balance Differences</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.stock.balance.differences</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="target">new</field>
+		</record>
+		
+		<!-- Confirmacion -->
+		<record id="df_stock_close_initial_loading_confirm_form_view" model="ir.ui.view">
+		      <field name="model">df.stock.close.initial.loading.confirm</field>
+		      <field name="type">form</field>
+		      <field name="arch" type="xml">
+				<form>
+                    <separator string="Are you sure you want to close initial loading period?" colspan="4"/>
+                    <label string="Once initial loading period is closed for a company, all documents will generate accounting entries. This operation is not reversible." colspan="4"/>
+	                <newline/>
+                    <field name="company_id" colspan="4"
+                    	groups="base.group_multi_company"
+                    	widget="selection"
+                    	readonly="1"
+                    	options='{"rosend": "1"}'/>
+                    
+                    <field name="close_ok" colspan="4"
+                    	invisible="1"
+                    	readonly="1"
+                    	options='{"rosend": "1"}'/>
+                    	
+                    <field name="insurance" colspan="4"/>
+				    
+                    <separator colspan="4"/>
+                    <group col="2" colspan="2">
+                         <button icon="gtk-cancel" special="cancel" string="Cancel"/>
+                         <button name="confirm" string="Close Initial Loading" type="object"  icon="gtk-ok"
+                         attrs="{'invisible':['|',('insurance','=',False),('close_ok','=',False)]}"/>
+                    </group>
+				</form>
+		      </field>
+    	</record>
+
+        <record id="action_stock_close_initial_loading_confirm" model="ir.actions.act_window">
+        	<field name="name">Close Stock Initial Loading</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.stock.close.initial.loading.confirm</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="target">new</field>
+		</record>
+		
+		
+		<menuitem action="action_stock_close_initial_loading" id="menu_stock_accounting_processing_close_initial_loading" parent="menu_stock_accounting_processing" sequence="1" name="Close Initial Loading..."/>
+		 
+</data>
+</openerp>

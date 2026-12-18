@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<openerp>
+	<data>
+		<record model="ir.ui.view" id="view_backup_conf_form">
+			<field name="name">Database Backup</field>
+			<field name="model">df.auto.backup</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Backup">
+					<field name="db" />
+					<field name='cron_id'
+						context="{'model' : 'df.auto.backup','function' : 'schedule_backup'}"
+						mode="tree,form" />
+					<field name="backup_dir" colspan="4" />
+					<field colspan="4" name="path_ids" nolabel="1">
+						<tree string="Backups" options='{"addable":null}'>
+							<field name="file_path" />
+							<field name="restored_db" />
+							<button name="action_db_restore"
+								confirm="Are you sure you want to restore the selected backup?"
+								icon="gtk-revert-to-saved" type="object" />
+						</tree>
+						<form string="Backup">
+							<group col="15">
+								<field name="file_path" colspan="15" readonly="1"/>
+								<field name="restored_db" readonly="1"/>
+								<separator colspan="15" />
+								<button name="action_db_restore"
+									confirm="Are you sure you want to restore the selected backup?"
+									icon="gtk-revert-to-saved" type="object" />
+							</group>
+						</form>
+					</field>
+				</form>
+			</field>
+		</record>
+
+		<record model="ir.ui.view" id="view_backup_conf_tree">
+			<field name="name">Database Backups</field>
+			<field name="model">df.auto.backup</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Database Backups">
+					<field name='db' />
+					<field name='backup_dir' />
+					<field name='cron_id' />
+				</tree>
+			</field>
+		</record>
+
+		<record model="ir.actions.act_window" id="action_backup_conf_form">
+			<field name="name">Database Backups</field>
+			<field name="res_model">df.auto.backup</field>
+			<field name="view_type">form</field>
+			<field name='view_mode'>tree,form</field>
+			<field name='view_id' ref='view_backup_conf_tree' />
+		</record>
+
+		<menuitem parent="base.next_id_10" action="action_backup_conf_form"
+			id="backup_conf_menu" />
+	</data>
+</openerp>

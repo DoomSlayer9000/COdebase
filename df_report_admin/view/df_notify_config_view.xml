@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" ?>
+<openerp>
+    <data>
+	
+	<!-- Search View -->
+		<record id="view_notify_config_filter" model="ir.ui.view">
+			<field name="name">notify.config.list.select</field>
+			<field name="model">df.notify.config</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Search Outgoing mail server">
+					<group col="10" colspan="4">
+						<field name="name" />
+						<field name="smtp_host" />
+						<field name="smtp_user" />
+					</group>
+					<newline />
+					<group expand="0" string="Group by" colspan="4">
+						<filter string="SMTP Server" icon="STOCK_NETWORK"
+							domain="[]" context="{'group_by':'smtp_host'}" help="This button allow, group by smtp host the outgoing mail servers." />
+						<filter string="Security" icon="gtk-dialog-authentication"
+							domain="[]" context="{'group_by':'smtp_encryption'}" help="This button allow, group by smtp encryption the outgoing mail servers." />
+					</group>
+				</search>
+			</field>
+		</record>
+	
+	
+		<!-- Form View -->
+		<record model="ir.ui.view" id="view_config_options_type_form">
+			<field name="name">config.options.type.form</field>
+			<field name="model">df.notify.config</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Outgoing mail server">
+					<group colspan="4">
+                        <field name="name"/>
+                        <field name="sequence"/>
+                    </group>
+                    <group col="2" colspan="4">
+                        <separator string="Connection information" colspan="4"/>
+                        <field name="smtp_host" />
+                        <field name="smtp_port" />
+                        <field name="smtp_debug" groups="base.group_extended"/>
+                     </group>
+                     <group col="2" colspan="4">
+                        <separator string="Security and authentication" colspan="2"/>
+                        <field name="smtp_encryption" string="Security"
+                        	on_change="on_change_encryption(smtp_encryption)"/>
+                        <field name="smtp_user" required="1" string="Email address"/>
+                        <field name="smtp_pass" password="True" required="1" />
+                        <button name="test_smtp_connection" type="object" string="Test connection" icon="gtk-network" colspan="2"
+							help="This button allow to user check the connection using the before specified values"/>
+                    </group>
+					
+				</form>
+			</field>
+		</record>
+		
+		<!-- Tree View -->
+		<record model="ir.ui.view" id="view_config_options_type_tree">
+			<field name="name">config.options.type.tree</field>
+			<field name="model">df.notify.config</field>
+			<field name="type">tree</field>           
+			<field name="arch" type="xml">
+				<tree string="Outgoing mail servers">
+					<field name="name"/>
+					<field name="sequence"/>
+                    <field name="smtp_host"/>
+					<field name="smtp_encryption"/>
+                    <field name="smtp_user" string="Email address"/>
+				</tree>
+			</field>
+		</record>
+		
+		<!-- Action -->
+	    <record model="ir.actions.act_window" id="outgoing_server_config_action">	        
+	        <field name="res_model">df.notify.config</field>
+	        <field name="view_type">form</field>
+	        <field name="view_mode">tree,form</field>       
+	    </record>
+
+	</data>
+</openerp>

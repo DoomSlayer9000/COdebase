@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+	
+		<!-- Change Base Evaluate configuring's rules -->
+		<record model="audittrail.rule" id="change_base_crud_trail_rule">
+			<field name="name">Issue CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.change.base.request.evaluate')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<!-- Change Base Request Item configuring's rules -->
+		<record model="audittrail.rule" id="change_base_request_item_crud_trail_rule">
+			<field name="name">Issue CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.change.base.request.item')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<!-- Change Base Request configuring's rules -->
+		<record model="audittrail.rule" id="change_base_request_crud_trail_rule">
+			<field name="name">Issue CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.change.base.request')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<!-- Change Base Request Plan Task configuring's rules -->
+		<record model="audittrail.rule" id="change_base_request_plan_task_crud_trail_rule">
+			<field name="name">Issue CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.change.base.request.plan.task')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<!-- Change Base Request Plan configuring's rules -->
+		<record model="audittrail.rule" id="change_base_request_plan_crud_trail_rule">
+			<field name="name">Issue CRUD Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','df.change.base.request.plan')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+
+	</data>
+</openerp>

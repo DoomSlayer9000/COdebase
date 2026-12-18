@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+
+    # --------------------------------------------------------------------
+    # Fact databases
+    # --------------------------------------------------------------------
+
+    <record model="ir.ui.view" id="view_df_bi_fact_database_tree">
+        <field name="name">df.bi.fact.database.tree</field>
+        <field name="model">df.bi.fact.database</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Databases" options='{"limit": 10}'>
+                <field name="name"/>
+                <field name="db_name"/>
+                <field name="type"/>               
+            </tree>
+        </field>
+    </record>
+	<record model="ir.ui.view" id="view_df_bi_fact_database_form">
+        <field name="name">df.bi.fact.database.form</field>
+        <field name="model">df.bi.fact.database</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Database">
+                <field name="name" colspan="4"/>
+                <field name="db_name"/>
+                <field name="type"/>
+                <field name="connection_type"/>
+                <field name="db_host"/>
+                <field name="db_port"/>
+                <field name="db_login"/>
+                <field name="db_password" password="True"/>
+                <button name="test_connection" string="Test Connection" type="object" colspan="4" icon="gtk-network"/>
+            	<separator string="Tables" colspan="4"/>
+                <field name="table_ids" colspan="4" nolabel="1">
+                	<tree options='{"limit": 10}'>
+                		<field name="name"/>
+		                <field name="table_db_name"/>
+		                <field name="db_schema"/>
+		                <field name="hide"/>
+		                <button name="hide_show_table" icon="showhide" type="object" icon_src="df_bi_commons"/>
+                	</tree>
+                </field>
+            </form>
+        </field>
+    </record>
+    <record id="df_bi_database_group" model="ir.ui.view">
+            <field name="name">df.bi.fact.database.select</field>
+            <field name="model">df.bi.fact.database</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search>
+                	<group expand="1">
+                       	 <field name="name"/>
+                       	 <field name="db_name"/> 
+                       	 <field name="type"/>                 
+                    </group>
+                </search>
+            </field>
+        </record>
+    <record model="ir.actions.act_window" id="action_view_df_bi_fact_database_form">
+        <field name="res_model">df.bi.fact.database</field>
+        <field name="view_type">form</field>
+    </record>
+
+
+    # --------------------------------------------------------------------
+    # Fact Database Tables
+    # --------------------------------------------------------------------
+
+    <record model="ir.ui.view" id="view_df_bi_database_tables_tree">
+        <field name="name">df.bi.database.tables.tree</field>
+        <field name="model">df.bi.database.tables</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Tables" options='{"limit": 10}'>
+                <field name="name" on_change="checkcode(name)"/>
+                <field name="table_db_name"/>
+                <field name="db_schema"/>                
+                <field name="fact_database_id" select="2"/>
+                <field name="hide"/>
+                <button name="hide_show_table" icon="showhide" type="object" icon_src="df_bi_commons"/>
+            </tree>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="view_df_bi_database_tables_form">
+        <field name="name">df.bi.database.tables.form</field>
+        <field name="model">df.bi.database.tables</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+        
+            <form string="Table">
+            	<!-- <label string = 'This form will allow, not only creating logical tables, but also physically. Tables created will be saved as fact tables setting the prefix "fact_".' colspan = "4"/>
+            	<newline/> -->
+                <field name="name" colspan="2"/>
+                <field name="table_db_name"/>
+                <field name="db_schema" colspan="2"/>
+                 <field name="fact_database_id" colspan="2"/>
+                <field name="hide"/>
+                <separator colspan="4" string="Columns"/>
+                <field name="columns" colspan="4" mode="tree" nolabel="1">               
+                    <tree options='{"limit": 10}'>
+                        <field name="name"/>
+                        <field name="column_db_name"/>
+                        <field name="type"/>
+                        <field name="table_id"/>
+                        <field name="primary_key"/>
+                        <field name="hide"/>
+                        <button name="hide_show_column" icon="showhide" type="object" icon_src="df_bi_commons"/>
+                    </tree>                                        
+                </field> 
+            </form>
+        </field>
+    </record>
+    <record id="df_bi_database_table_group" model="ir.ui.view">
+            <field name="name">df.bi.database.tables.select</field>
+            <field name="model">df.bi.database.tables</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search>
+                	<group expand="1">
+                       	 <field name="name"/>
+                       	 <field name="table_db_name"/>
+                       	 <field name="db_schema"/>  
+                       	 <field name="fact_database_id"/>                         
+                    </group>
+                </search>
+            </field>
+        </record>
+    <record model="ir.actions.act_window" id="action_view_df_bi_database_tables_form">
+        <field name="res_model">df.bi.database.tables</field>
+        <field name="view_type">form</field>    
+    </record>
+
+    # --------------------------------------------------------------------
+    # Fact Database Columns
+    # --------------------------------------------------------------------
+
+    <record model="ir.ui.view" id="view_df_bi_database_columns_tree">
+        <field name="name">df.bi.database.columns.tree</field>
+        <field name="model">df.bi.database.columns</field>
+        <field name="type">tree</field>
+        <field name="priority">2</field>
+        <field name="arch" type="xml">
+            <tree string="Columns" options='{"limit": 10}'>
+                <field name="name"/>
+                <field name="column_db_name"/>
+                <field name="type"/>
+                <field name="table_id"/>
+                <field name="primary_key"/>
+                <field name="hide"/>
+                <button name="hide_show_column" icon="showhide" type="object" icon_src="df_bi_commons"/>
+            </tree>
+        </field>
+    </record>
+    
+    <record model="ir.ui.view" id="view_df_bi_database_columns_form">
+        <field name="name">df.bi.database.columns.form</field>
+        <field name="model">df.bi.database.columns</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Column">
+                <field name="name" colspan="2"/>
+                <field name="column_db_name"/>
+                <field name="type"/>
+                <field name="table_id" colspan="2"/>
+                <field name="primary_key"/>
+                <field name="hide"/>
+            </form>
+        </field>
+    </record>
+    
+    <record id="df_bi_database_table_cloumns_group" model="ir.ui.view">
+            <field name="name">df.bi.database.columns.select</field>
+            <field name="model">df.bi.database.columns</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search>
+                	<group expand="1">
+                       	 <field name="name"/>
+                       	 <field name="column_db_name"/>   
+                       	 <field name="table_id"/>
+                       	 <field name="esquema_padre"/>              	                    
+                    </group>
+                </search>
+            </field>
+        </record>
+    
+    <record model="ir.actions.act_window" id="action_view_df_bi_database_columns_form">
+        <field name="res_model">df.bi.database.columns</field>
+        <field name="view_type">form</field>
+    </record>
+    
+    #-------------------------------------------------------------
+	# Fact database message
+	#-------------------------------------------------------------
+	
+	<record id="view_df_bi_fact_database_message" model="ir.ui.view">
+            <field name="name">Fact database message</field>
+            <field name="model">df.bi.fact.database.message</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form>
+                    <label string="The conection with database has been successfully created!" colspan="3"/>
+                    <newline />
+                    <separator string="" colspan="3"/>
+                    <group colspan="3">
+                        <button special="cancel" string="Close" icon="gtk-cancel"/>
+                    </group>
+                 </form>
+            </field>
+        </record>
+
+        <record id="action_view_df_bi_fact_database_message" model="ir.actions.act_window">
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.bi.fact.database.message</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+</data>
+</openerp>

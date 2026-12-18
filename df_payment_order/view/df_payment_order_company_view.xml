@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="df_view_company_inherit_payment_order_form" model="ir.ui.view">
+            <field name="name">df.account.company.payment.order.form.inherit</field>
+            <field name="inherit_id" ref="df_account.df_view_company_inherit_1_form"/>
+            <field name="model">res.company</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+<!--                 <xpath expr="//page[@string='Configuration']" position="inside"> -->
+                	<xpath expr="//field[@name='property_missing_account']" position="after">
+                        <field name="income_currency_exchange_account_id" />
+                        <field name="expense_currency_exchange_account_id" />
+                    </xpath>
+<!--                 </xpath> -->
+            </field>
+        </record>
+    </data>
+</openerp>

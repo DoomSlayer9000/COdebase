@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+    <record id="df_internal_control_risk_priority_level_tree_view" model="ir.ui.view">
+        <field name="name">df.internal.control.risk.priority.level.tree</field>
+        <field name="model">df.internal.control.risk.priority.level</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Risks grouped by priority level" 
+                  options='{"deletable": false, "addable": false, "selectable": true, "editable": false, "isClarkGable": false}'>
+                 <field name="name"/>
+                 <field name="priority_level_id"/>
+                 <field name="organizational_unit_id"/>
+                 <field name="subprocess_ids_text"/>
+                 <field name="objectivespecific_ids_text"/>
+                 <field name="activity_ids_text"/>
+                 <!-- <field name="cant" sum="Risk count"/> -->                            
+             </tree>
+        </field>
+    </record>
+    
+    <record id="df_internal_control_risk_priority_level_graph_view" model="ir.ui.view">
+         <field name="name">df.internal.control.risk.priority.level.graph</field>
+         <field name="model">df.internal.control.risk.priority.level</field>
+         <field name="type">graph</field>
+         <field name="arch" type="xml">
+             <graph string="Risks grouped by priority level" type="bar">
+                 <field name="priority_level_id"/>
+                 <field name="cant"/>
+             </graph>
+         </field>
+    </record>
+
+	<record id="df_internal_control_risk_priority_level_search_view" model="ir.ui.view">
+        <field name="name">df.internal.control.risk.priority.level.search</field>
+        <field name="model">df.internal.control.risk.priority.level</field>
+        <field name="type">search</field>
+        <field name="arch" type="xml">
+            <search>
+              <group>                   
+                   <field name="name"/>
+                   <separator orientation="vertical"/>
+                   <field name="priority_level_id" widget="selection"/>
+                   <separator orientation="vertical"/>
+                   <field name="organizational_unit_id" widget="selection"/>                  
+                </group>
+                <newline/>
+                <group expand="1" string="Group by...">
+                    <filter string="Priority level" name="priority_level" 
+                            icon="terp-stock_symbol-selection" 
+                            context="{'group_by':'priority_level_id'}" 
+                            help="Group by priority level"/>
+                    <separator orientation="vertical"/>
+                    <filter string="Organizational Unit" name="organizational_unit" icon="STOCK_HOME" 
+                            context="{'group_by':'organizational_unit_id'}" help="Group by Organizational Unit"/>
+                    <separator orientation="vertical"/>
+                </group>                
+            </search>
+        </field>
+    </record>
+    
+    <record id="df_action_internal_control_risk_priority_level_tree" model="ir.actions.act_window">
+        <field name="res_model">df.internal.control.risk.priority.level</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,graph</field>
+        <field name="search_view_id" ref="df_internal_control_risk_priority_level_search_view"/>
+        <field name="limit">20</field>
+     </record>
+
+    <menuitem id="df_internal_control_risk_assessment_risk_prioritylevel_item_menu" 
+              name="Risks Grouped by Priority Level" 
+              parent="df_internal_control_base.df_internal_control_analysis_group_menu" 
+              action="df_action_internal_control_risk_priority_level_tree"
+              sequence="5"/>
+
+</data>
+</openerp>

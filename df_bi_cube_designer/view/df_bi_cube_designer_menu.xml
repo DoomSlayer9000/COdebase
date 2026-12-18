@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+	<openerp>
+		<data>
+
+		    # ------------------------------------------------------------------
+		    # Cube designer menu
+		    # ------------------------------------------------------------------
+		    
+		    <record id="cube_designer_tree_web" model="ir.ui.menu"> 
+				<field name="name">Cube Designer Wizard</field> 
+				<field name="sequence" eval="21"/> 
+				<field name="action" ref="action_cube_designer_tree"/> 
+			</record>
+			
+			<menuitem name="Cube designer"  id="menu_cube_designer"   parent="df_bi.menu_bi" groups="df_bi.group_bi_manager"/>
+			
+			<menuitem name="Cube Designer Wizard" id="cube_designer_tree_web" parent="menu_cube_designer" groups="df_bi.group_bi_manager"/>
+		    
+		    <menuitem name="Cubes"  id="menu_df_bi_cubes"  parent="menu_cube_designer" sequence="20" groups="df_bi.group_bi_manager"/>
+		    
+		    <menuitem name="Schemas"  id="menu_df_bi_schema" parent="menu_df_bi_cubes" action="df_bi.action_df_bi_schema_form" groups="df_bi.group_bi_manager"/>
+		    
+		    <menuitem name="Dimensions Usages"  id="menu_df_bi_dimension_usage" parent="menu_df_bi_cubes" action="df_bi.action_df_bi_dimension_usage_form" groups="df_bi.group_bi_manager"/>
+		    
+		    <menuitem name="Cubes"  id="menu_df_bi_cube" parent="menu_df_bi_cubes" action="df_bi.action_df_bi_cube_form" groups="df_bi.group_bi_manager"/>
+		    
+		    <menuitem name="Dimensions"  id="menu_df_bi_dimension" parent="menu_df_bi_cubes" action="df_bi.action_df_bi_dimension_form" groups="df_bi.group_bi_manager"/>
+		    
+		    <menuitem name="Hierarchies"  id="menu_df_bi_hierarchy" parent="menu_df_bi_cubes" action="df_bi.action_df_bi_hierarchy_form" groups="df_bi.group_bi_manager"/>
+		    
+		    <menuitem name="Levels"  id="menu_df_bi_level" parent="menu_df_bi_cubes" action="df_bi.action_df_bi_level_form" groups="df_bi.group_bi_manager"/>
+		    
+		    <menuitem name="Attributes"  id="menu_df_bi_attribute" parent="menu_df_bi_cubes" action="df_bi.action_df_bi_attribute_form" groups="df_bi.group_bi_manager"/>
+		    
+		    <menuitem name="Measures"  id="menu_df_bi_measures" parent="menu_df_bi_cubes" action="df_bi.action_df_bi_measure_form" groups="df_bi.group_bi_manager"/>
+    
+    
+	    </data>
+	</openerp>

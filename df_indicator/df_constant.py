@@ -1,0 +1,1 @@
+INDICATOR_TYPE = [('view','View'), ('normal','Normal')]

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+
+
+		<record id="act_pending" model="workflow.activity">
+            <field name="wkf_id" ref="account.wkf"/>
+            <field name="name">pending</field>
+            <field name="action">action_provide_picking()</field>
+            <field name="kind">function</field>
+        </record>
+		
+		<record id="act_invoice_to_draft" model="workflow.activity">
+            <field name="wkf_id" ref="account.wkf"/>
+            <field name="flow_start">True</field>
+            <field name="name">draft</field>
+            <field name="action">action_pending_to_draft()</field>
+            <field name="kind">function</field>
+        </record>
+        
+        <record id="act_draft_act_pending" model="workflow.transition">
+            <field name="act_from" ref="account.act_draft"/>
+            <field name="act_to" ref="act_pending"/>
+            <field name="signal">action_pending</field>
+        </record>
+
+        <record id="act_prof_act_pending" model="workflow.transition">
+            <field name="act_from" ref="account.act_proforma2"/>
+            <field name="act_to" ref="act_pending"/>
+            <field name="signal">action_pending</field>
+        </record>
+
+        <record id="act_pend_to_open" model="workflow.transition">
+            <field name="act_from" ref="act_pending"/>
+            <field name="act_to" ref="account.act_open"/>
+            <field name="signal">invoice_open</field>
+        </record>
+        
+        <record model="workflow.transition" id="act_pending_act_draft">
+			<field name="act_from" ref="act_pending" />
+			<field name="act_to" ref="act_invoice_to_draft" />
+			<field name="signal">action_invoice_to_draft</field>
+		</record>
+
+    </data>
+</openerp>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+
+	    <record id="view_df_hr_actual_situation_jobs_wzd_form" model="ir.ui.view">
+	        <field name="name">df_hr.actual_situation_jobs.wzd.view</field>
+	        <field name="model">df_hr.actual.situation.jobs.wzd</field>
+	        <field name="type">form</field>
+	        <field name="arch" type="xml">
+	            <form string="Current Situation of Company's Jobs">
+	                <label string="Generate report Current Situation of Company's Jobs" colspan="4" nolabel="1"/>
+	                <separator colspan="4"/>
+	                <group colspan="4" col="3">
+						<group colspan="1"></group>
+	                    <button icon='gtk-cancel' special="cancel" string="Cancel" />
+	                    <button icon="gtk-print" name="check_report" string="Generate Report" type="object" default_focus="1" />
+	                </group>
+	            </form>
+	        </field>
+	    </record>
+
+	    <record model="ir.actions.act_window" id="action_df_hr_actual_situation_jobs_wzd">
+			<field name="name">Current Situation of Company's Jobs</field>
+	        <field name="res_model">df_hr.actual.situation.jobs.wzd</field>
+	        <field name="view_type">form</field>
+	        <field name="view_mode">form</field>
+	        <field name="target">new</field>
+	    </record>
+
+	    <menuitem name="Current Situation of Company's Jobs" id="menu_df_hr_actual_situation_jobs_report" sequence="10" parent="menu_df_hr_template_reports_group_menu" action="action_df_hr_actual_situation_jobs_wzd" groups="base.group_hr_manager,base.group_hr_user"/>
+
+    </data>
+</openerp>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	<record model="ir.ui.view" id="df_issue_configuration_form_view">
+			<field name="name">df.issue.configuration.form.inherit</field>
+			<field name="model">df.issue.configuration</field>
+			<field name="inherit_id" ref="df_issue.df_issue_configuration_form_view" />
+			<field name="type">form</field>
+			<field name="priority" eval="4"/>
+			<field name="arch" type="xml">
+		    <!--  <xpath expr="/form/group/field[@name='work_team_category_id']" position="after"> -->	  
+		    <field  name="work_team_category_id"  position="after" >
+			   <field  name="supplier_team_id"  />
+			   <separator colspan="8"/>
+      	 	   <field  name="contract_type_id" colspan="8" />
+      	 	   <separator colspan="8"/>
+      	 	</field>	
+      		<!-- </xpath> --> 
+      	    </field>
+      	    <!-- attrs="{'invisible': [('lines_ids','!=', 1)]}" -->
+    </record>
+    
+    <record model="ir.ui.view" id="df_issue_configuration_tree_view">
+            <field name="name">df.issue.configuration.form.inherit</field>
+            <field name="model">df.issue.configuration</field>
+            <field name="inherit_id" ref="df_issue.df_issue_configuration_tree_view" />
+            <field name="type">tree</field>
+            <field name="priority" eval="4"/>
+            <field name="arch" type="xml">
+              <xpath expr="/tree/field[@name='hours']" position="after">
+               <!--   <field  name="contract_type_id"  />-->
+                <field  name="supplier_team_id"  />
+             </xpath>
+            </field>
+            <!-- attrs="{'invisible': [('lines_ids','!=', 1)]}" -->
+    </record>
+    
+    </data>
+</openerp>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	<record model="ir.ui.view" id="view_contract_proform_form">
+			<field name="name">df.contract.form.inherit</field>
+			<field name="model">df.contract</field>
+			<field name="inherit_id" ref="df_contract.view_contract_proform_form" />
+			<field name="type">form</field>
+			<field name="priority" eval="4"/>
+			<field name="arch" type="xml">
+			 <xpath expr="/form/notebook/page[@string='Detail lines']/field[@name='lines_ids']/tree/field[@name='price']" position="after">
+      	 		<field   name="max_response_time"  colspan="4" nolabel="1"  />
+      	 		      	 		
+      		 </xpath>
+      	    </field>
+      	    <!-- attrs="{'invisible': [('lines_ids','!=', 1)]}" -->
+    </record>
+    
+<!--    <record model="ir.ui.view" id="view_contract_line_form" >
+			<field name="name">df.contract.form.inherit3</field>
+			<field name="model">df.contract</field>
+			<field name="inherit_id" ref="df_contract.view_contract_line_form" />
+			<field name="type">form</field>
+			<field name="priority" eval="4"/>
+			<field name="arch" type="xml">
+			 <xpath expr="//field[@name='description']" position="after">
+				<newline/>
+      	 		<field   name="max_response_time" />
+      		 </xpath>
+      	    </field>
+    </record> -->
+     
+    <record model="ir.ui.view" id="view_contract_proform_form_issue">
+        <field name="name">df.contract.form.inherit3</field>
+        <field name="model">df.contract.detail_line</field>
+        <field name="type">form</field>
+        <field name="inherit_id" ref="df_contract.view_contract_line_form"/>
+        <field name="arch" type="xml">     		 
+      	    <field name="currency_id" position="after">
+                    <field name="max_response_time" />                    
+                    <field   name="name"  invisible="True"/>             
+            </field> 	 
+        </field>
+    </record>
+    
+    </data>
+</openerp>

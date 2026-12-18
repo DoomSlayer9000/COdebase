@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+		<!--
+          Bill of Materials Substitute with Category
+        -->
+        <!-- Products-->
+        <record id="df_production_bom_product_line_form_view" model="ir.ui.view">
+            <field name="name">df.production.bom.product.line.form</field>
+            <field name="model">df.production.bom.product.line</field>
+            <field name="inherit_id" ref="df_production_base.df_production_bom_product_line_form_view"/>
+            <field name="arch" type="xml">
+				<xpath expr="/form/group" position="after">
+					<group colspan="4" col="6">
+						<field colspan="4" name="subst_lines" nolabel="1">
+							<tree string="Substitute Product" editable="bottom">
+								<field name="product_id" on_change="onchange_product_id_line(product_id, name)" select="1"/>
+								<field name="product_qty" />
+								<field name="product_uom" />
+								<field name="name" invisible="1"/>
+								<field name="date_start" />
+								<field name="date_stop" options='{"greaterThan": "date_start"}'/>
+							</tree>
+						</field>
+					</group>
+				</xpath>				
+            </field>
+        </record>
+        <record id="df_production_bom_product_line_tree_view" model="ir.ui.view">
+            <field name="name">df.production.bom.product.line.tree</field>
+            <field name="model">df.production.bom.product.line</field>
+            <field name="inherit_id" ref="df_production_base.df_production_bom_product_line_tree_view"/>
+            <field name="arch" type="xml">
+				<tree position="replace">
+					<tree string="By Product">
+						<field name="product_id" on_change="onchange_product_id_line(product_id, name)" select="1"/>
+						<field name="product_qty" />
+						<field name="product_uom" />
+						<field name="name" invisible="1"/>
+						<field name="date_start" />
+						<field name="date_stop" options='{"greaterThan": "date_start"}'/>
+						<field name="has_sutitute" />
+					</tree>
+				</tree>				
+            </field>
+        </record>
+        <!-- Category-->
+        <record id="df_production_bom_category_line_form_view" model="ir.ui.view">
+            <field name="name">df.production.bom.category.line.form</field>
+            <field name="model">df.production.bom.category.line</field>
+            <field name="inherit_id" ref="df_production_base.df_production_bom_category_line_form_view"/>
+            <field name="arch" type="xml">
+				<xpath expr="/form/group" position="after">
+					<group colspan="4" col="6">
+						<field colspan="4" name="subst_lines" nolabel="1">
+							<tree string="Substitute Category" editable="bottom">
+								<field name="categ_id" on_change="onchange_categ_id_line(categ_id)" select="1" />
+								<field name="product_qty" />
+								<field name="product_uom" />
+								<field name="name" invisible="1" />
+								<field name="date_start" />
+								<field name="date_stop" options='{"greaterThan": "date_start"}'/>
+							</tree>
+						</field>
+					</group>
+				</xpath>								
+            </field>
+        </record>
+        <record id="df_production_bom_category_line_tree_view" model="ir.ui.view">
+            <field name="name">df.production.bom.category.line.tree</field>
+            <field name="model">df.production.bom.category.line</field>
+            <field name="inherit_id" ref="df_production_base.df_production_bom_category_line_tree_view"/>
+            <field name="arch" type="xml">
+				<tree position="replace">
+					<tree string="By Category">
+						<field name="categ_id" on_change="onchange_categ_id_line(categ_id)" select="1" />
+						<field name="product_qty" />
+						<field name="product_uom" />
+						<field name="name" invisible="1" />
+						<field name="date_start" />
+						<field name="date_stop" options='{"greaterThan": "date_start"}'/>
+						<field name="has_sutitute" />
+					</tree>
+				</tree>				
+            </field>
+        </record>
+	</data>
+</openerp>

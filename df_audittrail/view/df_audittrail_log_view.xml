@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<!-- Audit Logs Tree View -->
+			
+		<record model="ir.ui.view" id="df_view_audittrail_log_tree">
+            <field name="name">audittrail.log.tree</field>
+            <field name="model">audittrail.log</field>
+            <field name="inherit_id" ref="audittrail.view_audittrail_log_tree" />
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+            	<xpath expr="//tree[@string='AuditTrail Logs']" position="attributes">
+                    <attribute name="options">{"deletable": false, "addable": false, "isClarkGable": false, "editable": false}</attribute>
+                </xpath>
+            </field>
+        </record>
+        
+        <!-- Audit Logs Form View -->
+        
+        <record model="ir.ui.view" id="df_view_audittrail_log_form">
+            <field name="name">audittrail.log.form</field>
+            <field name="model">audittrail.log</field>
+            <field name="inherit_id" ref="audittrail.view_audittrail_log_form" />
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+            	<xpath expr="//form[@string='AuditTrail Logs']" position="attributes">
+                    <attribute name="options">{"deletable": false, "addable": false, "editable": false}</attribute>
+                </xpath>
+            </field>
+        </record>
+        
+        <!-- Audit Rules Tree View -->
+        
+        <record model="ir.ui.view" id="df_view_audittrail_rule_tree">
+            <field name="name">audittrail.rule.tree</field>
+            <field name="model">audittrail.rule</field>
+            <field name="inherit_id" ref="audittrail.view_audittrail_rule_tree" />
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+            
+            	<xpath expr="//tree[@string='AuditTrail Rules']" position="attributes">
+                    <attribute name="options">{ "isClarkGable": false, "deletable": false, "editable": false}</attribute>
+                </xpath>
+                                
+            </field>
+        </record>
+        
+         <!-- Audit Rules Form View -->
+         
+        <record model="ir.ui.view" id="df_view_audittrail_rule_form">
+            <field name="name">audittrail.rule.form</field>
+            <field name="model">audittrail.rule</field>
+            <field name="inherit_id" ref="audittrail.view_audittrail_rule_form" />
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+            
+            	<xpath expr="//form[@string='AuditTrail Rule']" position="attributes">
+                    <attribute name="options">{"editable": false, "deletable": false}</attribute>
+                </xpath>
+                                
+            </field>
+        </record>
+        
+        <!-- Logs Tree View -->
+        
+        <record id="df_res_log_tree" model="ir.ui.view">
+            <field name="name">res.log.tree</field>
+            <field name="model">res.log</field>
+            <field name="inherit_id" ref="base.res_log_tree" />
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+            
+            	<xpath expr="//tree[@string='Logs']" position="attributes">
+                    <attribute name="options">{"deletable": false, "addable": false, "isClarkGable": false, "editable": false}</attribute>
+                </xpath>
+              
+            </field>
+        </record>
+        
+          <!-- Logs Form View -->
+        
+        <record id="df_res_log_form" model="ir.ui.view">
+            <field name="name">res.log.form</field>
+            <field name="model">res.log</field>
+            <field name="inherit_id" ref="base.res_log_form" />
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+            
+            	<xpath expr="//form[@string='Logs']" position="attributes">
+                    <attribute name="options">{"deletable": false, "addable": false, "editable": false}</attribute>
+                </xpath>
+              
+            </field>
+        </record>
+        
+		   		
+	</data>
+</openerp>

@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+             <document filename="test.pdf">             
+             <template pageSize="(595.0,842.0)" title="Test" author="Nelson Lorenzo" allowSplitting="20">
+             <pageTemplate id="first"> <frame id="first" x1="57.0" y1="57.0" width="481" height="728"/></pageTemplate>
+             </template>  
+             <stylesheet>  
+                   <blockTableStyle id="Standard_Outline"><blockAlignment value="LEFT"/><blockValign value="TOP"/>
+				   </blockTableStyle>                  
+                   <blockTableStyle id="Tabla1">
+					   <lineStyle kind="LINEABOVE"  colorName="#0000FF" start="0,0" stop="-1,0"  thickness="2.0"/>
+					   <lineStyle kind="LINEBELOW"  colorName="#0000FF" start="0,0" stop="-1,-1" thickness="2.0"/>
+					   <lineStyle kind="LINEBEFORE" colorName="#0000FF" start="0,0" stop="0,0"  thickness="2.0"/>
+					   <lineStyle kind="LINEAFTER"  colorName="#0000FF" start="-1,-1" stop="-1,-1"  thickness="2.0"/>
+                  </blockTableStyle>
+				 
+    			  <blockTableStyle id="Tabla2">
+                 	  <lineStyle kind="LINEBELOW"  colorName="#C0C0C0" start="0,0" stop="-1,-1" thickness="0.1"/>
+				 </blockTableStyle>
+				 				 
+                 <initialize><paraStyle name="all" alignment="justify"/></initialize>
+				 <paraStyle name="T1" fontName="Helvetica"   textColor="#0000FF" alignment="LEFT" fontSize="14.0"   />
+				 <paraStyle name="P1" fontName="Times-Bold"  fontSize="11" textColor="#000000" />				 
+                 <paraStyle name="P2" fontName="Courier"     fontSize="8"  textColor="#0000FF" alignment="CENTER" />
+                 
+                 <paraStyle name="Standard" fontName="Helvetica"/>
+                              
+             </stylesheet>  
+				
+        <story>
+		
+            <para style="T1"> Style for RML report </para>
+			
+			<spacer length="15"/> 
+			<spacer length="15"/> 
+			
+			<blockTable colWidths="100.0,60.0,60.0,60.0,100.0,100.0" style="Tabla1">
+               <tr>
+				   <td><para style="P1">Name Style</para></td>
+				   <td><para style="P1">Title font name</para></td>
+				   <td><para style="P1">Title font size</para></td>
+				   <td><para style="P1">Title color</para></td>
+				   <td><para style="P1">Header Table</para></td>
+				   <td><para style="P1">Details Table</para></td>    
+               </tr>
+            </blockTable>
+						
+			<spacer length="15"/> 			
+			
+			<section> 
+		  
+            <para style="Standard">[[repeatIn(objects,'o')]] </para>
+			 
+			<blockTable colWidths="100.0,60.0,60.0,60.0,100.0,100.0" style="Tabla2">
+                <tr>
+                    <td><para style="P2">[[ o.name ]] </para></td>
+                    <td><para style="P2">[[ o.title_font_name ]] </para></td>
+                    <td><para style="P2">[[ o.title_font_size ]] </para></td>
+					<td><para style="P2">[[ o.title_color ]] </para></td>
+					<td><para style="P2">[[ o.header_table_id.name ]] </para></td>
+					<td><para style="P2">[[ o.detail_table_id.name ]] </para></td>
+			     </tr>
+			</blockTable>
+			
+            
+            </section>	
+		  
+       </story>
+	
+</document>

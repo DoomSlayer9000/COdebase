@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+	
+		<!-- Work Team Category Form -->
+		<record id="df_issue_work_team_category_form_view" model="ir.ui.view">
+			<field name="name">issue.work.team.category.form</field>
+			<field name="model">df.issue.work.team.category</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Issue Work Teams Category">
+					<newline/>
+				  	<group colspan="4" col="7"> 
+				  	    <field name="category"/>					  		
+					</group>		
+					<newline/>			   
+				</form>
+			</field>
+		</record>
+		
+		<!-- Work Team Category Tree -->
+		<record id="df_issue_work_team_category_tree_view" model="ir.ui.view">
+			<field name="name">issue.work.team.category</field>
+			<field name="model">df.issue.work.team.category</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Issue Work Teams Category" >
+				      <field name="category"/>
+				</tree>
+			</field>
+		</record>		
+		
+		<!-- Work Team Category Search -->    
+	    <record model="ir.ui.view" id="df_issue_work_team_category_search_view">
+	      <field name="name">issue.work.team.category</field>
+	      <field name="model">df.issue.work.team.category</field>
+	      <field name="type">search</field>
+	      <field name="arch" type="xml">
+	        <search string="Search in Work Teams Category">                 
+	          <field name="category" string="Hours" />
+	        </search>
+	      </field>
+	    </record>    
+    
+		
+		<!-- Issue Configuration Form -->
+		<record id="df_issue_configuration_form_view" model="ir.ui.view">
+			<field name="name">issue.configuration.form</field>
+			<field name="model">df.issue.configuration</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Issue Configuration">
+					<newline/>
+				  	<group colspan="4" col="7"> 
+				  		<field name="hours"/>	
+				  		<field  name="work_team_category_id"  />
+					</group>		
+					<newline/>			   
+				</form>
+			</field>
+		</record>
+		
+		<!-- Issue Configuration Tree -->
+		<record id="df_issue_configuration_tree_view" model="ir.ui.view">
+			<field name="name">issue.configuration.tree</field>
+			<field name="model">df.issue.configuration</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Issue Configuration" options='{"deletable": false, "addable": false}'>
+				       <field name="hours"/>
+				       <field  name="work_team_category_id"  />
+				</tree>
+			</field>
+		</record>		
+		
+		<!-- Filtros de Respuestas -->    
+    <record model="ir.ui.view" id="df_issue_configuration_search_view">
+      <field name="name">issue.configuration.search</field>
+      <field name="model">df.issue.configuration</field>
+      <field name="type">search</field>
+      <field name="arch" type="xml">
+        <search string="Search in Issue Configurations">                 
+          <field name="hours" string="Hours" />
+        </search>
+      </field>
+    </record>    
+    
+    
+    <!-- Case Sections Form View -->
+
+        <record id="issue_crm_case_section_view_form" model="ir.ui.view">
+            <field name="name">issue.crm.case.section.form</field>
+            <field name="model">crm.case.section</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="crm.crm_case_section_view_form" />
+            <field name="arch" type="xml">
+               
+                  <field name="active" position="after">
+                     <field name="company_id"/>
+                     <field name="category_id"/>
+                  </field>
+                   
+            </field>
+        </record>
+
+        <!-- Case Sections Tree View -->
+
+        <record id="issue_crm_case_section_view_tree" model="ir.ui.view">
+            <field name="name">issue.crm.case.section.tree</field>
+            <field name="model">crm.case.section</field>
+            <field name="type">tree</field>
+            <field name="inherit_id" ref="crm.crm_case_section_view_tree"/>
+            <field name="arch" type="xml">
+                  <field name="user_id" position="after">
+                     <field name="category_id"/>
+                  </field>
+                                  
+            </field>
+        </record>
+
+        <!-- Case Sections Action -->
+
+        <record id="issue_crm_case_section_act" model="ir.actions.act_window">
+            <field name="name">Sales Teams</field>
+            <field name="res_model">crm.case.section</field>
+            <field name="view_type">form</field>
+            <field name="view_id" ref="crm.crm_case_section_view_tree"/>
+            
+        </record>
+		
+	
+   	<!-- Model Class -->
+        <record model="ir.actions.act_window" id="df_action_issue_configuration_tree">
+            <field name="res_model">df.issue.configuration</field>
+            <field name="domain">[]</field>
+        </record>
+        
+    <!-- Issue Work Team Category -->
+        <record model="ir.actions.act_window" id="df_action_issue_work_team_category_tree">
+            <field name="res_model">df.issue.work.team.category</field>
+            <field name="domain">[]</field>
+        </record>	 
+		
+		
+	</data>
+</openerp>

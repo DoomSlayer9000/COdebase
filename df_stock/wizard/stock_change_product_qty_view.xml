@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="view_change_product_quantity" model="ir.ui.view">
+            <field name="name">Change Product Quantity</field>
+            <field name="model">stock.change.product.qty</field>
+            <field name="type">form</field>
+            <field name="priority">1</field>
+            <field name="arch" type="xml">
+                <form string="Change Product Existence">
+                	<field name="prodlot_id" invisible="1"/>
+                    <label string="This action is not longer allowed. To change existence of products you should use stock operations." colspan="4"/>
+                    <separator string="" colspan="4" />
+                    <group col="4" colspan="2">
+                        <button special="cancel" string="Close" icon="gtk-cancel"/>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record id="stock.action_view_change_product_quantity" model="ir.actions.act_window">
+            <field name="name">Change Product Existence</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">stock.change.product.qty</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_change_product_quantity"/>
+            <field name="target">new</field>
+        </record>
+
+    </data>
+</openerp>
+

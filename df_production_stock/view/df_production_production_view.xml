@@ -1,0 +1,85 @@
+<openerp>
+    <data>		
+        <!--
+          Manufacturing Moves Types
+        -->
+        <record id="df_production_move_type_form_view" model="ir.ui.view">
+            <field name="name">df.production.move.type</field>
+            <field name="model">df.production.move.type</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+				<form string="Manufacturing Moves Types">
+					<field name="move_in" domain="[('type','=','in')]"/>
+					<field name="move_out" domain="[('type','=','out')]"/>
+					<separator string="" colspan="4" />
+					<group col="6" colspan="4">
+						<label string="" colspan="2" />
+                		<button icon='gtk-stop' special="cancel" string="Cancel" />
+						<button name="do_move_type" string="Confirm" type="object" icon="gtk-ok" />
+						<label string="" colspan="2" />
+                	</group>
+                </form>
+			</field>
+		</record>
+		<record id="mrp_move_type_form_action" model="ir.actions.act_window">
+			<field name="name">Manufacturing Moves Types</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.production.move.type</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+        
+        <menuitem name="Stock Moves Types"
+            id="menu_mrp_move_type"
+            parent="mrp.menu_mrp_configuration"
+            sequence="4" />
+        <menuitem
+            action="mrp_move_type_form_action" 
+            id="menu_mrp_move_type_form_action" 
+            parent="menu_mrp_move_type" 
+            sequence="1"/>
+                   
+        <!--
+          Manufacturing Orders
+        -->    
+        <record id="mrp_production_form_view" model="ir.ui.view">
+            <field name="name">mrp.production.form</field>
+            <field name="model">mrp.production</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="df_production_base.mrp_production_form_view"/>
+            <field name="arch" type="xml">
+				<data>
+					<!-- PAGE Consumed Products -->
+					<button name="%(stock.move_consume)d" position="replace" />
+					<button name="%(stock.track_line)d" position="replace" />					
+					<xpath expr="/form/notebook/page[@string='Consumed Products']/field[@name='move_lines']/tree/button[@name='%(stock.move_scrap)d']" position="replace" />
+					<xpath expr="/form/notebook/page[@string='Consumed Products']/field[@name='move_lines2']/tree/button[@name='%(stock.move_scrap)d']" position="replace" />	
+					<button name="force_production" position="replace" />
+					<field name="location_src_id" position="replace">
+						<field name="location_src_id" invisible="1" />
+					</field>
+					<field name="location_dest_id" position="replace">
+						<field name="location_dest_id" invisible="1" />
+					</field>
+					<!-- PAGE Finished Products -->
+					<xpath expr="/form/notebook/page[@string='Finished Products']/field[@name='move_created_ids']" position="attributes">
+						<attribute name="mode">tree</attribute>
+						<attribute name="readonly">True</attribute>
+					</xpath>					
+					<xpath expr="/form/notebook/page[@string='Finished Products']/field[@name='move_created_ids']/tree/button[@name='%(stock.action_partial_move_server)d']" position="replace" />
+					<xpath expr="/form/notebook/page[@string='Finished Products']/field[@name='move_created_ids']/tree/button[@name='%(stock.move_scrap)d']" position="replace" />
+					<xpath expr="/form/notebook/page[@string='Finished Products']/field[@name='move_created_ids2']" position="attributes">
+						<attribute name="mode">tree</attribute>
+						<attribute name="readonly">True</attribute>
+					</xpath>
+					<xpath expr="/form/notebook/page[@string='Finished Products']/field[@name='move_created_ids2']/tree/button[@name='%(stock.track_line)d']" position="replace" />
+					<xpath expr="/form/notebook/page[@string='Finished Products']/field[@name='move_created_ids2']/tree/button[@name='%(stock.move_scrap)d']" position="replace" />
+					<!-- PAGE Extra Information -->
+					<field name="picking_id" position="replace" />
+					<field name="move_prod_id" position="replace" />
+				</data>
+           	</field>
+       	</record> 
+	</data>
+</openerp>

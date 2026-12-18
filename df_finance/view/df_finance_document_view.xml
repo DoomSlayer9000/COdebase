@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+
+		<!-- Finance Document Search -->
+		<record id="df_finance_document_search_view" model="ir.ui.view">
+			<field name="name">finance.document.search</field>
+			<field name="model">df.finance.document</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Search: Finance documents">
+					<group>
+						<field name="company_id" widget="selection" groups="base.group_multi_company"/>
+						<field name="company_bank_account_id" widget="selection"/>
+						<field name="type_id" widget="selection"/>
+						<field name="code" />
+						<field name="lot" />
+						<field name="partner_id" widget="selection"/>
+						<field name="emission_date" />
+					</group>
+					<newline/>
+					<group>
+						<field name="amount" />
+						<field name="state" />
+						<field name="due_date" />
+					</group>
+				</search>
+			</field>
+		</record>
+		<!-- End Finance Document Search -->
+
+		<!-- Finance Document Tree -->
+		<record id="df_finance_document_tree_view" model="ir.ui.view">
+			<field name="name">finance.document.tree</field>
+			<field name="model">df.finance.document</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Finance documents">
+					<field name="company_id" groups="base.group_multi_company"/>
+					<field name="company_bank_account_id" />
+					<field name="parent_id" invisible="context.get('pi_i',True)"/>
+					<field name="acronym"/>
+					<field name="code"/>
+					<field name="lot"/>
+					<field name="partner_id" />
+					<field name="today_date" invisible="1"/>
+					<field name="emission_date"/>
+					<field name="due_date"/>
+					<field name="nature_aux"/>
+					<field name="amount" sum="Total"/>
+					<field name="equivalent_amount" sum="Total"/>
+					<field name="state"/>
+					<field name="hide_btn_reviewed" invisible="True" />
+					<field name="hide_btn_pend_signature" invisible="True" />
+					<field name="hide_btn_pend_depos" invisible="True" />
+					<field name="hide_btn_transit" invisible="True" />
+					<field name="hide_btn_processed" invisible="True" />
+					<field name="hide_btn_annulled" invisible="True" />
+					<field name="hide_btn_expired" invisible="True" />
+					<field name="hide_btn_cancelled" invisible="True" />
+					<field name="hide_btn_confirmed" invisible="True" />
+					<field name="hide_btn_deposited" invisible="True" />
+					<field name="hide_btn_returned" invisible="True" />
+					<button name="document_reviewed" string="Reviewed" type="object" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_reviewed', '=', True)]}" icon="gtk-paste-v"/>
+					<button name="document_pend_signature" string="Pending of Signature" type="object" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_pend_signature', '=', True)]}" icon="gtk-edit"/>
+					<button name="document_pend_depos" string="Pending to Deposit" type="object" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_pend_depos', '=', True)]}" icon="gtk-media-pause"/>
+					<button name="document_transit" string="Transit" type="object" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_transit', '=', True)]}" icon="gtk-apply"/>
+					<button name="document_confirmed" string="Confirmed" type="object" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_confirmed', '=', True)]}" icon="gtk-apply"/>
+					<button name="document_deposited" string="Deposited" type="object" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_deposited', '=', True)]}" icon="gtk-apply"/>
+					<button name="document_processed" string="Processed" type="object" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_processed', '=', True)]}" icon="gtk-redo" />
+					<button name="document_returned" string="Returned" type="object" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_returned', '=', True)]}" icon="gtk-undo" />
+					<button name="document_annulled" string="Annulled" type="object" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_annulled', '=', True)]}" icon="gtk-cancel" confirm="this action will void the financial document. Do you want to proceed?"/>
+					<button name="document_expired" string="Expired" type="object" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_expired', '=', True)]}" icon="gtk-dialog-warning" confirm="this action will expire the financial document. Do you want to proceed?"/>
+					<button name="document_cancelled" string="Cancelled" type="object" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_cancelled', '=', True)]}" icon="gtk-cancel" confirm="this action will cancel the financial document. Do you want to proceed?"/>
+				</tree>
+			</field>
+		</record>
+		<!-- End Finance Document Tree -->
+
+		<!-- Finance document Form -->
+		<record id="df_finance_document_form_view" model="ir.ui.view">
+			<field name="name">finance.document.form</field>
+			<field name="model">df.finance.document</field>
+			<field name="type">form</field>
+			<field eval="1" name="priority" />
+			<field name="arch" type="xml">
+				<form string="Finance Document">
+					<field name="have_operation" invisible="1"/>
+					<field name="have_advanced" invisible="1"/>
+					<field name="invisible_code"/>
+					<field name="partner_company_id"/>
+					<field name="currency_id" invisible="1"/>
+					<field name="readonly_code"/>
+					<field name="hide_btn_reviewed" invisible="True" />
+					<field name="hide_btn_pend_signature" invisible="True" />
+					<field name="hide_btn_pend_depos" invisible="True" />
+					<field name="hide_btn_transit" invisible="True" />
+					<field name="hide_btn_processed" invisible="True" />
+					<field name="hide_btn_annulled" invisible="True" />
+					<field name="hide_btn_expired" invisible="True" />
+					<field name="hide_btn_cancelled" invisible="True" />
+					<field name="hide_btn_confirmed" invisible="True" />
+					<field name="hide_btn_deposited" invisible="True" />
+					<field name="hide_btn_returned" invisible="True" />
+					<field name="parent_id" invisible="1" />
+					<field name="nature_aux" invisible="1"/>
+					<field name="id" invisible="1" />
+					<field name="today_date"/>
+					<field name="partner_account"/>
+					<separator orientation="horizontal" string="General information" colspan="6" />
+					<group colspan="6" col="8">
+						<field name="company_id" attrs="{'readonly': [('state', 'not in', ['draft'])]}" groups="base.group_multi_company" on_change="onchange_company_data(company_id,company_bank_account_id,context)"/>
+						<field name="company_bank_account_id" domain="[('partner_id', '=', partner_company_id),('close_account', '=', False)]" on_change="onchange_company_data(company_id,company_bank_account_id,context)" required="1" context="{'companies':True}"/><!-- readonly="context.get('account',False)" -->
+						<field name="type_id" string="Category" domain="[('type','=',context.get('type',' ')), ('nature','=',context.get('nature',' '))]" context="{'type':context.get('type',' '), 'nature':context.get('nature',' '), 'action_invisible':True}" on_change="onchange_code(type_id,context)" />
+						<field name="code" required="context.get('code_r',False)" attrs="{'invisible': [('invisible_code', '=', True)], 'readonly': ['|',('readonly_code', '=', True), ('state', 'not in', ['draft'])]}"/> 
+						<field name="emission_date" on_change="onchange_due_date(emission_date,context)" readonly="context.get('date_ec',False)" options='{"rosend": "1"}' />
+						<field name="due_date" invisible="context.get('dd_i',False)" required="context.get('dd_r',False)" on_change="onchange_test_due_date(emission_date,due_date,context)"/>
+						<field name="lot"/>
+						<field name="company_country" invisible="1" options='{"rosend": true}'/>
+					</group>
+					<separator orientation="horizontal" name="information" string="Partner information" colspan="6"/>
+					<group colspan="6" col="8">
+						<field string="Name" name="partner_id" on_change="onchange_partner_data(partner_id,company_id,partner_bank_account_id,context)" required="1" context="{'supplier':context.get('supplier', False), 'customer':context.get('customer', False)}"/>
+						<field string="Bank account" name="partner_bank_account_id" invisible="context.get('pbaid_i',False)" attrs="{'required': [('partner_account', '=', True)]}" domain="[('partner_id', '=', partner_id),('close_account', '=', False)]" on_change="onchange_partner_data(partner_id,company_id,partner_bank_account_id,context)" context="{'supplier':context.get('supplier', False), 'customer':context.get('customer', False)}"/>
+					</group>
+					<separator orientation="horizontal" string="Amount" colspan="6" />
+					<group col="6" colspan="4">
+						<field name="amount_copy"/>
+						<newline/>
+						<field name="amount" colspan="2"/>
+						<field name="equivalent_amount" colspan="2"/>
+						<newline/>
+						<field name="letter_amount" colspan="6" invisible="context.get('la_i',False)" widget="char"/>
+						<field name="equivalent_letter_amount" colspan="6" invisible="context.get('la_i',False)" widget="char"/>
+                    </group>
+
+					<notebook colspan="4">
+						<page string="Detail Lines">
+							<field name="line_ids" widget="one2many" mode="tree,form" nolabel="1" colspan="4" required="context.get('ld_r',False)" context="{'type_id':context.get('type',' '),'nature':context.get('nature',' '),'cat_doc_id':type_id,'partner_id':partner_id,'op_r':context.get('op_r',True),'not_adv':context.get('not_adv',False),'not_fund':context.get('not_fund',False)}" on_change="onchange_test_amount(line_ids,context)"/>
+						</page>
+						<page string="Account Entry">
+							<field name="move_ids" widget="one2many" mode="tree,form" nolabel="1" colspan="4"/>
+						</page>
+						<page string="Reference documents" invisible="context.get('cids_i',False)" attrs="{'invisible':[('state','not in',['annulled','cancelled','expired'])]}">
+							<field name="child_ids" widget="many2many" nolabel="1" colspan="4" options='{"nocreate": true,"list_view_options":{"view_id":"df_finance.df_finance_document_general_tree_view"}}' context="{'type':context.get('type',' '), 'nature':context.get('nature',' '), 'partner_id':partner_id, 'company_bank_account_id':company_bank_account_id, 'active_id':active_id, 'dom_t_c':context.get('dom_t_c',' ')}" domain="[('id', '!=', id),('partner_id','=',partner_id),('nature','=',context.get('nature',' ')),('type','in', context.get('dom_t',' ')), ('state', 'in',['transit', 'processed']), ('currency_id', '=', currency_id)]">
+								<tree string="Reference documents" >
+									<field name="company_bank_account_id"  />
+									<field name="acronym" />
+									<field name="code" />
+									<field name="lot" />
+									<field name="partner_id" />
+									<field name="emission_date" string="Emission" />
+									<field name="due_date" string="Due"/>
+									<field name="nature_aux"/>
+									<field name="amount" />
+									<field name="equivalent_amount" />
+									<field name="state" />
+                         		</tree>
+                         	</field>  
+						</page>
+						<page string="Cross-reference" invisible="context.get('cr_i',False)" attrs="{'invisible': [('state','not in',['transit','processed'])]}" >
+							<field name="cross_reference_ids" widget="many2many" nolabel="1" colspan="4" options='{"nocreate": true,"list_view_options":{"view_id":"df_finance.df_finance_document_general_tree_view"}}' context="{'type':context.get('type',' '), 'nature':context.get('nature',' '), 'partner_id':partner_id, 'company_bank_account_id':company_bank_account_id, 'active_id':active_id, 'dom_t_c':context.get('dom_t_c',' ')}" domain="[('id', '!=', id),('partner_id','=',partner_id),('nature','=',context.get('nature',' ')),('type','in', context.get('dom_t_c',' ')), ('state', 'in',['transit', 'processed']), ('currency_id', '!=', currency_id)]">
+								<tree string="Cross-reference">
+									<field name="company_bank_account_id"  />
+									<field name="acronym" />
+									<field name="code" />
+									<field name="lot" />
+									<field name="partner_id" />
+									<field name="emission_date" string="Emission" />
+									<field name="due_date" string="Due"/>
+									<field name="nature_aux"/>
+									<field name="amount" />
+									<field name="state" />
+                         		</tree>
+                         	</field>
+						</page>
+						<page string="Others" invisible="context.get('bco_i',False)">
+						    <group col="4" colspan="2">
+								<field name="delivered_by" />
+								<field name="delivery_date" />
+								<field name="received_by" />
+								<field name="date_of_receipt" />
+							</group>
+							<group col="2" colspan="1">
+								<field name="reconcile" invisible="True"/>
+							</group>
+						</page>
+						<page string="States History">
+							<field name="state_historic_ids" colspan="4" nolabel="1" mode="tree" attrs="{'readonly': True}">
+								<tree string="States history">
+									<field name="state" />
+									<field name="state_date" string="State date" />
+									<field name="user_name" string="User" />
+									<field name="observations" string="Observations" />
+									<!-- <field name="period_id"/> -->
+								</tree>
+							</field>
+						</page>
+						<page string="Notes">
+							<field name="description" nolabel="1" colspan="4" />
+						</page>
+					</notebook>
+					<group col="13">
+						<field name="state" invisible="1" />
+						<field name="status_bar" widget="statusbar"/>
+						<button name="document_reviewed" string="Reviewed" type="object" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_reviewed', '=', True)]}" icon="gtk-paste-v"/>
+						<button name="document_pend_signature" string="Pending of Signature" type="object" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_pend_signature', '=', True)]}" icon="gtk-edit"/>
+						<button name="document_pend_depos" string="Pending to Deposit" type="object" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_pend_depos', '=', True)]}" icon="gtk-media-pause"/>
+						<button name="document_transit" string="Transit" type="object" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_transit', '=', True)]}" icon="gtk-apply"/>
+						<button name="document_confirmed" string="Confirmed" type="object" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_confirmed', '=', True)]}" icon="gtk-apply"/>
+						<button name="document_deposited" string="Deposited" type="object" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_deposited', '=', True)]}" icon="gtk-apply"/>
+						<button name="document_processed" string="Processed" type="object" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_processed', '=', True)]}" icon="gtk-redo" />
+						<button name="document_returned" string="Returned" type="object" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_returned', '=', True)]}" icon="gtk-undo" />
+						<button name="document_annulled" string="Annulled" type="object" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_annulled', '=', True)]}" icon="gtk-cancel" confirm="this action will void the financial document. Do you want to proceed?"/>
+						<button name="document_expired" string="Expired" type="object" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_expired', '=', True)]}" icon="gtk-dialog-warning" confirm="this action will expire the financial document. Do you want to proceed?"/>
+						<button name="document_cancelled" string="Cancelled" type="object" attrs="{'invisible':['|', ('id','=',False), ('hide_btn_cancelled', '=', True)]}" icon="gtk-cancel" confirm="this action will cancel the financial document. Do you want to proceed?"/>
+					</group>
+				</form>
+			</field>
+		</record>
+		<!-- End Finance Document Form -->
+
+		<!-- Finance Document Action -->
+		<record id="df_action_finance_document" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.finance.document</field>
+		</record>
+
+        <record model="ir.actions.act_window.view" id="df_action_finance_document_tree">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_finance_document_tree_view"/>
+            <field name="act_window_id" ref="df_action_finance_document"/>
+        </record>
+        <record model="ir.actions.act_window.view" id="df_action_finance_document_form">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="df_finance_document_form_view"/>
+            <field name="act_window_id" ref="df_action_finance_document"/>
+        </record>
+		<!-- End Finance Document Action -->
+
+		<!-- Finance Document Menu -->
+		<!--menuitem id="df_finance_document_item_menu" 
+					name="Finance Document" 
+					parent="df_general_group_menu" 
+					action="df_action_finance_document" 
+					sequence="1" /-->
+		<!-- End Finance Document Menu -->
+	</data>
+</openerp>

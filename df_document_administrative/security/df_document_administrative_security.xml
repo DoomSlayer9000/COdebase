@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data noupdate="0">
+    <record id="ir_rule_df_document_classification_denied_access" model="ir.rule">
+        <field name="model_id" ref="model_df_document_classification"/>
+        <field name="domain_force">[('id','=',0)]</field>
+        <field name="name">Deny access to all administratives documents</field>
+        <field eval="0" name="global"/>
+        <field eval="[(6,0,[ref('base.group_document_user')])]" name="groups"/>
+        <field eval="1" name="perm_unlink"/>
+        <field eval="1" name="perm_write"/>
+        <field eval="1" name="perm_read"/>
+        <field eval="1" name="perm_create"/>
+    </record>
+
+    <record id="ir_rule_df_document_classification_read_access" model="ir.rule">
+        <field name="model_id" ref="model_df_document_classification"/>
+        <field name="domain_force">[('id', 'in', user._get_document_classification_allow(user.id, 'read'))]</field>
+        <field name="name">Grant access to read administrative document</field>
+        <field eval="0" name="global"/>
+        <field eval="[(6,0,[ref('base.group_document_user')])]" name="groups"/>
+        <field eval="0" name="perm_unlink"/>
+        <field eval="0" name="perm_write"/>
+        <field eval="1" name="perm_read"/>
+        <field eval="0" name="perm_create"/>
+    </record>
+
+    <record id="ir_rule_df_document_classification_create_access" model="ir.rule">
+        <field name="model_id" ref="model_df_document_classification"/>
+        <field name="domain_force">[('parent_id.id', 'in', user._get_document_classification_allow(user.id, 'create'))]</field>
+        <field name="name">Grant access to create administrative document</field>
+        <field eval="0" name="global"/>
+        <field eval="[(6,0,[ref('base.group_document_user')])]" name="groups"/>
+        <field eval="0" name="perm_unlink"/>
+        <field eval="0" name="perm_write"/>
+        <field eval="0" name="perm_read"/>
+        <field eval="1" name="perm_create"/>
+    </record>
+
+    <record id="ir_rule_df_document_classification_write_access" model="ir.rule">
+        <field name="model_id" ref="model_df_document_classification"/>
+        <field name="domain_force">[('id', 'in', user._get_document_classification_allow(user.id, 'write'))]</field>
+        <field name="name">Grant access to write administrative document</field>
+        <field eval="0" name="global"/>
+        <field eval="[(6,0,[ref('base.group_document_user')])]" name="groups"/>
+        <field eval="0" name="perm_unlink"/>
+        <field eval="1" name="perm_write"/>
+        <field eval="0" name="perm_read"/>
+        <field eval="0" name="perm_create"/>
+    </record>
+    
+    <record id="ir_rule_df_document_classification_unlink_access" model="ir.rule">
+        <field name="model_id" ref="model_df_document_classification"/>
+        <field name="domain_force">[('id', 'in', user._get_document_classification_allow(user.id, 'unlink'))]</field>
+        <field name="name">Grant access to unlink administrative document</field>
+        <field eval="0" name="global"/>
+        <field eval="[(6,0,[ref('base.group_document_user')])]" name="groups"/>
+        <field eval="1" name="perm_unlink"/>
+        <field eval="0" name="perm_write"/>
+        <field eval="0" name="perm_read"/>
+        <field eval="0" name="perm_create"/>
+    </record>
+        <record id="ir_rule_df_menu_classification_access" model="ir.rule">
+        <field name="model_id" ref="base.model_ir_ui_menu"/>
+        <field name="domain_force">['!',('id', 'in', user._get_menu_classification_allow(user.id))]</field>
+        <field name="name">Allow to access administrative document menu</field>
+        <field eval="0" name="global"/>
+        <field eval="[(6,0,[ref('base.group_document_user')])]" name="groups"/>
+        <field eval="0" name="perm_unlink"/>
+        <field eval="0" name="perm_write"/>
+        <field eval="1" name="perm_read"/>
+        <field eval="0" name="perm_create"/>
+    </record>
+
+</data>
+</openerp>

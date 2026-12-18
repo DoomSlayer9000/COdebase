@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+
+        <report auto="False"
+        		id="evaluation_plan_report"         		
+        		model="hr_evaluation.plan" 
+        		name="evaluation.plan"
+        		rml="df_hr_evaluation/report/df_hr_evaluation_plan.rml" 
+                string="Print Evaluation plan"/>  
+                      
+        <report auto="False"
+        		id="evaluation_model_report"         		
+        		model="df.hr.evaluation.model.evaluation" 
+        		name="evaluation.model"
+        	
+                rml="df_hr_evaluation/report/df_hr_evaluation_model.rml" 
+                string="Print Evaluation model"/> 
+                
+       <report auto="False"
+        		id="evaluation_report"         		
+        		model="hr_evaluation.evaluation" 
+        		name="evaluation"
+        	
+                rml="df_hr_evaluation/report/df_hr_evaluation_evaluation.rml" 
+                string="Print Evaluation"/> 
+    </data>
+</openerp>

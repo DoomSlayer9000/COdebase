@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+
+		<!-- Issue Change Form -->
+		<record id="df_issue_evaluate_change_form_view" model="ir.ui.view">
+			<field name="name">evaluate.change.form</field>
+			<field name="model">df.issue.evaluate.change</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Classify Change">
+				  	<group col="2" colspan="2">	
+				  		<field name="change_ids" invisible="True"/>	
+				  		<field name="issue_change_ids" invisible="True" />				
+						<field name="issue_change_id" options='{"nocreate": true}' domain="[('id', 'not in', eval(change_ids)),('state','=','registered')]"/>	
+					</group>
+					<group colspan="2" col="2">
+						<field name="clasification" />					
+					</group>
+					<group colspan="4" col="4">
+					<separator colspan="4" string="Evaluation"/>
+					<field name="name" colspan="4" nolabel="1"/>
+					</group>
+				</form>
+			</field>
+		</record>
+		
+		<!-- Issue Change Tree -->
+		<record id="df_issue_evaluate_change_tree_view" model="ir.ui.view">
+			<field name="name">evaluate.change.tree</field>
+			<field name="model">df.issue.evaluate.change</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+			<!--	<tree editable="top" string="Changes Classifications"> -->
+					<tree  string="Changes Classifications">
+						<field name="change_ids" invisible="True"/>
+						<field name="issue_change_ids" invisible="True" />
+						<field name="issue_change_id" options='{"nocreate": true}' domain="[('id', 'not in', eval(change_ids)),('id', 'in', eval(issue_change_ids)),('state','=','registered')]"/>
+						<field name="clasification"/>                    
+						<field name="name"/>
+				</tree>
+			</field>
+		</record>	
+		
+		<!-- Issue Change Search -->
+		<record id="df_issue_evaluate_change_search_view" model="ir.ui.view">
+			<field name="name">evaluate.change.search</field>
+			<field name="model">df.issue.evaluate.change</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Changes Classifications">			              
+					<field name="clasification" select="1"  />
+					<newline/>                         
+                    <group expand="0" string="Group By...">
+                        <filter string='Clasification' icon="terp-personal"
+                            domain="[]" help="Group By Clasification"
+                            context="{'group_by':'clasification'}" />
+                        <separator orientation="vertical"/>
+                    </group>	
+				</search>
+			</field>
+		</record>		
+		
+		<!-- Open Issue Evaluate Form Action -->
+		<record id="df_action_issue_evaluate_change_tree" model="ir.actions.act_window">
+			<field name="res_model">df.issue.evaluate.change</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form,tree</field>
+			<field name="view_id" ref="df_issue_evaluate_change_tree_view" />
+		</record>
+		
+		<!-- Change Issue Menu Item -->
+   <menuitem name="Issue Classify Change" id="df_issue_evaluate_change_item_menu" parent="df_change_item_menu" action="df_action_issue_evaluate_change_tree" sequence="1"/> 
+	</data>
+</openerp>

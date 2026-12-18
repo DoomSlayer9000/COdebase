@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="df_hr_timesheet_shift_change_wzd_view_form" model="ir.ui.view">
+            <field name="name">df.hr.timesheet.shift.change.wzd.view.form</field>
+            <field name="model">df.hr.timesheet.shift.change.wzd</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Shift change">
+                    <group colspan="4" col="8">
+                    	<field name="employee_id" readonly='1'/>
+                    	<field name="shift_id" />
+                    	<field name="date" readonly='1'/>
+                    </group>
+                    <group colspan="4" col="6">
+                        <button icon="gtk-cancel" name="cancel_shift_change" string="Cancel" type="object" help="Cancel shift change"/>
+                        <button icon="terp-camera_test" string="Register" name="register_shift_change" type="object" help="Register shift change to the employee"/>
+                   </group>
+               </form>
+            </field>
+        </record>
+    </data>
+</openerp>

@@ -1,0 +1,53 @@
+<openerp>
+    <data>
+	<!-- 
+    =====================================
+    Account Product Redefitinition
+    =====================================
+     -->
+        <record id="df_account_product_normal_form_view_inherit1" model="ir.ui.view">
+            <field name="name">df.account.product.normal.form.inherit</field>
+            <field name="model">product.product</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="account.product_normal_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='property_account_income']" position="replace">
+                	<field name="property_account_income"/>
+                </xpath>
+                <xpath expr="//field[@name='property_account_expense']" position="replace">
+                    <field name="property_account_expense"/>
+                </xpath>
+            </field>
+        </record>
+        
+        <record id="df_account_product_template_form_view_inherit1" model="ir.ui.view">
+            <field name="name">df.account.product.template.product.form.inherit</field>
+            <field name="model">product.template</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="account.product_template_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='property_account_income']" position="replace">
+                    <field name="property_account_income"/>
+                </xpath>
+                <xpath expr="//field[@name='property_account_expense']" position="replace">
+                    <field name="property_account_expense"/>
+                </xpath>
+            </field>
+        </record>
+        
+        <record id="df_account_view_category_property_form_inherit1" model="ir.ui.view">
+            <field name="name">df.account.product.category.property.form.inherit</field>
+            <field name="model">product.category</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="account.view_category_property_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='property_account_income_categ']" position="replace">
+                    <field name="property_account_income_categ"/>
+                </xpath>
+                <field name='property_account_expense_categ' position="replace">
+                    <field name="property_account_expense_categ"/>
+                </field>
+            </field>
+        </record>
+  	</data>
+</openerp>

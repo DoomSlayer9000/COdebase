@@ -1,0 +1,60 @@
+# -*- coding: utf-8 -*-
+##############################################################################
+#
+#    OpenERP, Open Source Management Solution
+#    Copyright (C) 2004-2010 Tiny SPRL (<http://tiny.be>).
+#
+#    This program is free software: you can redistribute it and/or modify
+#    it under the terms of the GNU Affero General Public License as
+#    published by the Free Software Foundation, either version 3 of the
+#    License, or (at your option) any later version.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU Affero General Public License for more details.
+#
+#    You should have received a copy of the GNU Affero General Public License
+#    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+#
+#	prueba
+#
+##############################################################################
+{
+    "name" : "Integration module for Asset and Sale",
+    "version" : "1.0",
+    "author" : "Desoft",
+    "category": 'Desoft - Asset',
+    'complexity': "easy",
+    "description": """""",
+    'website': 'http://www.desoft.cu',
+    'images': [
+     ],
+    'init_xml': [
+        'data/df_asset_journal.xml',
+     ],
+    "depends" : [
+        'df_asset',
+        'df_invoice',
+        'df_payment_order_document_base',
+        'df_treasury',
+        # 'df_voucher',
+    ],
+    'update_xml': [
+        #'security/df_asset_invoice_security.xml',
+        'security/ir.model.access.csv',
+        'view/df_asset_partner_view.xml',
+        'view/df_asset_view.xml',
+        'view/df_account_invoice_view.xml',
+        'wizard/df_asset_move_invoice_wizard_view.xml',
+        'wizard/df_asset_invoice_view.xml',
+    ],
+    'demo_xml': [
+    ],
+    'test': [
+    ],
+    "active": False,
+    "installable": True
+}
+# vim:expandtab:smartindent:tabstop=4:softtabstop=4:shiftwidth=4:

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        
+        <record id="df_purchase_order_board_tree" model="ir.ui.view">
+            <field name="name">purchase.order.board.tree</field>
+            <field name="model">purchase.order</field>
+            <field name="type">tree</field>
+            <field name="inherit_id" ref="purchase.purchase_order_tree"/>
+            <field name="arch" type="xml">
+                <tree position="replace">
+	                <tree colors="red:expired_date;grey:state=='cancel';blue:state in ('wait','confirmed');green:state in ('except_invoice','except_picking')" string="Purchase Order">
+	                    <field name="name" string="Reference"/>
+	                    <field name="date_order" />
+	                    <field name="partner_id"/>
+	                    <field name="company_id" groups="base.group_multi_company" widget="selection"/>
+	                    <field name="minimum_planned_date" invisible="context.get('quotation_only', False)"/>
+	                    <field name="origin"/>
+	                    <field name="invoiced_rate" widget="progressbar" invisible="context.get('quotation_only', False)"/>
+	                    <field name="shipped_rate" widget="progressbar" invisible="context.get('quotation_only', False)"/>
+	                    <field name="amount_untaxed" sum="Total Untaxed amount"/>
+	                    <field name="amount_total" sum="Total amount"/>
+						<field name="expired_date" invisible="1"/>						
+	                    <field name="state"/>
+	                </tree>
+                </tree>
+            </field>
+        </record>
+		
+        <record id="df_purchase_need_line_board_action" model="ir.actions.act_window">
+            <field name="name">Purchase Need Line</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">purchase.need.line</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('state','=','pending')]</field>
+        </record>
+        
+		<record id="purchase.purchase_draft" model="ir.actions.act_window">
+	        <field name="name">Request Quotations</field>
+	        <field name="res_model">purchase.order</field>
+	        <field name="view_type">form</field>
+	        <field name="view_mode">tree,form</field>
+	        <field name="view_id" ref="df_purchase_order_board_tree"/>
+	        <field name="domain">[('state','=','draft')]</field>
+            <field name="context">{'quotation_only': True}</field>
+        </record>
+    
+    	<record id="df_purchase_order_board_action" model="ir.actions.act_window">
+            <field name="name">Purchase Order</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">purchase.order</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('state','=','approved')]</field>
+            <field name="context">{'quotation_only': True}</field>
+        </record>
+        
+        
+        <record id="df_purchase_order_board_form" model="ir.ui.view">
+            <field name="name">purchase.board.form</field>
+            <field name="model">board.board</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="purchase.board_purchase_form"/>
+        	<field name="arch" type="xml">
+                <xpath expr="//form/board/column/action[@string='Request for Quotations']" position="after">
+                	<action name="%(df_purchase_order_board_action)d" string="Purchase Order"  creatable="true"/>
+                    <action name="%(account.action_invoice_tree2)d" creatable="true"
+                                string="My Supplier Invoices"
+                                domain="[('state','in',('draft','proforma2')), ('type','=','in_invoice')]" />
+                </xpath>
+                <xpath expr="//form/board" position="attributes" >
+                	<attribute name="style">1-3</attribute>
+                </xpath>
+                <xpath expr="/form/board/column/action[@string='Request for Quotations']" position="attributes" >
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+
+                <xpath expr="/form/board/column/action[@string='Monthly Purchases by Category']" position="attributes" >
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+            </field>
+        </record>
+        
+        <menuitem icon="terp-purchase" id="base.menu_purchase_root" action="purchase.open_board_purchase" name="Purchases"/>
+        <menuitem name="Invoice Dashboard"
+            action="df_invoice.open_board_purchase_invoice"
+            icon="terp-graph"
+            id="df_invoice.menu_board_purchase"
+            parent="purchase.menu_purchase_deshboard"
+            sequence="4"/>
+    </data>
+</openerp>

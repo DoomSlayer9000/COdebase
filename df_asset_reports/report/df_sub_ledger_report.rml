@@ -1,0 +1,1561 @@
+<?xml version="1.0"?>
+<document filename="example_2.pdf">
+    <!--<template pageSize="(842.0,595.0)" title="General Ledger" author="OpenERP S.A.(sales@openerp.com)" allowSplitting="20">-->
+    <template title="Financial Report" author="OpenERP S.A. (sales@openerp.com)" allowSplitting="20"
+              pageSize="(29.7cm,21cm)">
+        <pageTemplate id="main1">
+            <frame id="first" x1="0.3cm" y1="0.5cm" width="29cm" height="20cm"/>
+        </pageTemplate>
+    </template>
+    <stylesheet>
+        <blockTableStyle id="tablePageHeader_edi">
+            <!--<lineStyle kind="LINEABOVE"  colorName="#000000" start="0,0" stop="-1,0"  thickness="0.5"/>
+            <lineStyle kind="LINEBELOW"  colorName="#000000" start="0,0" stop="-1,-1" thickness="0.5"/>
+            <lineStyle kind="LINEBEFORE" colorName="#000000" start="0,0" stop="-1,-1" thickness="0.5"/>
+            <lineStyle kind="LINEAFTER"  colorName="#000000" start="0,0" stop="-1,-1" thickness="0.5"/>-->
+
+            <lineStyle kind="GRID" colorName="#000000" />
+
+            <blockSpan start="0,0" stop="0,1" />
+            <blockSpan start="1,0" stop="1,1" />
+            <blockSpan start="2,0" stop="2,1" />
+            <blockSpan start="3,0" stop="3,1" />
+            <blockSpan start="4,0" stop="5,0" />
+            <blockSpan start="6,0" stop="6,1" />
+            <blockSpan start="7,0" stop="8,0" />
+
+        </blockTableStyle>
+        <blockTableStyle id="tablePageHeader">
+            <!--<lineStyle kind="LINEABOVE"  colorName="#000000" start="0,0" stop="-1,0"  thickness="0.5"/>
+            <lineStyle kind="LINEBELOW"  colorName="#000000" start="0,0" stop="-1,-1" thickness="0.5"/>
+            <lineStyle kind="LINEBEFORE" colorName="#000000" start="0,0" stop="-1,-1" thickness="0.5"/>
+            <lineStyle kind="LINEAFTER"  colorName="#000000" start="0,0" stop="-1,-1" thickness="0.5"/>-->
+
+            <lineStyle kind="GRID" colorName="#000000" />
+
+            <blockSpan start="0,0" stop="0,1" />
+            <blockSpan start="1,0" stop="1,1" />
+            <blockSpan start="2,0" stop="2,1" />
+            <blockSpan start="3,0" stop="3,1" />
+            <blockSpan start="4,0" stop="5,0" />
+            <blockSpan start="6,0" stop="7,0" />
+            <blockSpan start="8,0" stop="9,0" />
+
+        </blockTableStyle>
+        <blockTableStyle id="tablePageHeader_others">
+            <!--<lineStyle kind="LINEABOVE" colorName="#000000" start="0,0" stop="-1,0"  thickness="0.5"/>
+            <lineStyle kind="LINEBELOW"  colorName="#000000" start="0,0" stop="-1,-1" thickness="0.5"/>
+            <lineStyle kind="LINEBEFORE" colorName="#000000" start="0,0" stop="-1,-1" thickness="0.5"/>
+            <lineStyle kind="LINEAFTER"  colorName="#000000" start="0,0" stop="-1,-1" thickness="0.5"/>-->
+
+            <lineStyle kind="GRID" colorName="#000000" />
+
+            <blockSpan start="0,0" stop="0,1" />
+            <blockSpan start="1,0" stop="1,1" />
+            <blockSpan start="2,0" stop="2,1" />
+            <blockSpan start="3,0" stop="3,1" />
+            <blockSpan start="4,0" stop="5,0" />
+            <blockSpan start="6,0" stop="6,1" />
+            <blockSpan start="7,0" stop="8,0" />
+
+        </blockTableStyle>
+        <blockTableStyle id="tablePageHeader_table">
+            <!--<lineStyle kind="LINEABOVE" colorName="#000000" start="0,0" stop="-1,0"  thickness="0.5"/>
+            <lineStyle kind="LINEBELOW"  colorName="#000000" start="0,0" stop="-1,-1" thickness="0.5"/>
+            <lineStyle kind="LINEBEFORE" colorName="#000000" start="0,0" stop="-1,-1" thickness="0.5"/>
+            <lineStyle kind="LINEAFTER"  colorName="#000000" start="0,0" stop="-1,-1" thickness="0.5"/>-->
+
+            <lineStyle kind="GRID" colorName="#000000" />
+
+            <blockSpan start="0,0" stop="2,0" />
+            <!--<blockSpan start="3,0" stop="3,1" />-->
+            <!--<blockSpan start="4,0" stop="4,1" />-->
+            <!--<blockSpan start="5,0" stop="5,1" />-->
+            <!--<blockSpan start="6,0" stop="6,1" />-->
+
+
+        </blockTableStyle>
+        <blockTableStyle id="tablePageHeader_animal">
+            <!--<lineStyle kind="LINEABOVE" colorName="#000000" start="0,0" stop="-1,0"  thickness="0.5"/>
+            <lineStyle kind="LINEBELOW"  colorName="#000000" start="0,0" stop="-1,-1" thickness="0.5"/>
+            <lineStyle kind="LINEBEFORE" colorName="#000000" start="0,0" stop="-1,-1" thickness="0.5"/>
+            <lineStyle kind="LINEAFTER"  colorName="#000000" start="0,0" stop="-1,-1" thickness="0.5"/>-->
+
+            <lineStyle kind="GRID" colorName="#000000" />
+
+            <blockSpan start="0,0" stop="0,1" />
+            <blockSpan start="1,0" stop="1,1" />
+            <blockSpan start="2,0" stop="2,1" />
+            <blockSpan start="3,0" stop="5,0" />
+            <blockSpan start="6,0" stop="6,1" />
+
+        </blockTableStyle>
+        <blockTableStyle id="Tabla1">
+            <blockAlignment value="LEFT"/>
+            <blockValign value="TOP"/>
+            <lineStyle kind="GRID" colorName="#000000" />
+        </blockTableStyle>
+        <blockTableStyle id="Standard_Outline">
+            <blockAlignment value="LEFT"/>
+            <blockValign value="TOP"/>
+        </blockTableStyle>
+        <blockTableStyle id="Table_Heading">
+            <blockAlignment value="LEFT"/>
+            <blockValign value="TOP"/>
+        </blockTableStyle>
+        <blockTableStyle id="Table_Company_Name">
+            <blockAlignment value="LEFT"/>
+            <blockValign value="TOP"/>
+        </blockTableStyle>
+        <blockTableStyle id="Table_Date_from_To">
+            <blockAlignment value="LEFT"/>
+            <blockValign value="TOP"/>
+        </blockTableStyle>
+        <blockTableStyle id="Table_Account_Line_Title">
+            <blockAlignment value="LEFT"/>
+            <blockValign value="MIDDLE"/>
+            <lineStyle kind="LINEBELOW" colorName="#000000" start="0,0" stop="-1,0"/>
+        </blockTableStyle>
+        <blockTableStyle id="Table_Account_Line_Title1">
+            <blockAlignment value="LEFT"/>
+            <blockValign value="MIDDLE"/>
+        </blockTableStyle>
+        <blockTableStyle id="Table3">
+            <blockAlignment value="LEFT"/>
+            <lineStyle kind="LINEBEFORE" colorName="#cccccc" start="1,0" stop="1,-1"/>
+        </blockTableStyle>
+        <blockTableStyle id="Table6">
+            <blockAlignment value="LEFT"/>
+            <blockValign value="TOP"/>
+        </blockTableStyle>
+        <blockTableStyle id="Table_Net_Profit_Loss">
+            <blockAlignment value="LEFT"/>
+            <blockValign value="TOP"/>
+            <lineStyle kind="LINEBELOW" colorName="#cccccc" start="0,0" stop="-1,-1"/>
+        </blockTableStyle>
+        <blockTableStyle id="Table4">
+            <blockAlignment value="LEFT"/>
+            <blockValign value="TOP"/>
+            <lineStyle kind="LINEBELOW" colorName="#cccccc" start="0,0" stop="-1,-1"/>
+        </blockTableStyle>
+        <blockTableStyle id="Table_Final_Result">
+            <blockAlignment value="LEFT"/>
+            <blockValign value="TOP"/>
+            <lineStyle kind="LINEBEFORE" colorName="#cccccc" start="0,0" stop="0,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#cccccc" start="0,0" stop="0,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#cccccc" start="0,-1" stop="0,-1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#cccccc" start="1,0" stop="1,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#cccccc" start="1,0" stop="1,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#cccccc" start="1,0" stop="1,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#cccccc" start="1,-1" stop="1,-1"/>
+        </blockTableStyle>
+        <blockTableStyle id="Table2_header">
+            <blockAlignment value="LEFT"/>
+            <blockValign value="TOP"/>
+            <lineStyle kind="LINEBELOW" colorName="#cccccc" start="0,0" stop="-1,0"/>
+            <lineStyle kind="LINEBEFORE" colorName="#cccccc" start="0,0" stop="0,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#cccccc" start="0,0" stop="0,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#cccccc" start="0,-1" stop="0,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#cccccc" start="0,0" stop="0,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#cccccc" start="1,0" stop="-1,0"/>
+            <lineStyle kind="LINEBEFORE" colorName="#cccccc" start="1,0" stop="1,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#cccccc" start="1,0" stop="1,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#cccccc" start="1,0" stop="1,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#cccccc" start="1,-1" stop="1,-1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#cccccc" start="2,0" stop="2,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#cccccc" start="2,0" stop="2,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#cccccc" start="2,0" stop="2,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#cccccc" start="2,-1" stop="2,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#cccccc" start="2,0" stop="2,0"/>
+            <lineStyle kind="LINEBEFORE" colorName="#cccccc" start="3,0" stop="3,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#cccccc" start="3,0" stop="3,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#cccccc" start="3,0" stop="3,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#cccccc" start="3,-1" stop="3,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#cccccc" start="3,0" stop="3,0"/>
+            <lineStyle kind="LINEBEFORE" colorName="#cccccc" start="4,0" stop="4,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#cccccc" start="4,0" stop="4,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#cccccc" start="4,-1" stop="4,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#cccccc" start="4,0" stop="4,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#cccccc" start="4,0" stop="4,0"/>
+            <lineStyle kind="LINEBEFORE" colorName="#cccccc" start="5,0" stop="5,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#cccccc" start="5,0" stop="5,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#cccccc" start="5,-1" stop="5,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#cccccc" start="5,0" stop="5,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#cccccc" start="5,0" stop="5,0"/>
+            <lineStyle kind="LINEBEFORE" colorName="#cccccc" start="6,0" stop="6,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#cccccc" start="6,0" stop="6,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#cccccc" start="6,0" stop="6,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#cccccc" start="6,-1" stop="6,-1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#cccccc" start="7,0" stop="7,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#cccccc" start="7,0" stop="7,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#cccccc" start="7,0" stop="7,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#cccccc" start="7,0" stop="7,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#cccccc" start="7,-1" stop="7,-1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#cccccc" start="1,1" stop="1,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#cccccc" start="1,1" stop="1,1"/>
+            <lineStyle kind="LINEBELOW" colorName="#cccccc" start="1,-1" stop="1,-1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#cccccc" start="2,1" stop="2,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#cccccc" start="2,1" stop="2,1"/>
+            <lineStyle kind="LINEBELOW" colorName="#cccccc" start="2,-1" stop="2,-1"/>
+        </blockTableStyle>
+        <blockTableStyle id="Table3_header">
+            <blockAlignment value="RIGHT"/>
+            <blockValign value="TOP"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="1,0" stop="1,-1"/>
+        </blockTableStyle>
+        <blockTableStyle id="Table3_header_a">
+            <blockAlignment value="LEFT"/>
+            <blockValign value="TOP"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="1,0" stop="1,-1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="2,0" stop="2,-1"/>
+        </blockTableStyle>
+        <blockTableStyle id="Table3_header_b">
+            <blockAlignment value="LEFT"/>
+            <blockValign value="TOP"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="1,0" stop="1,-1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="2,0" stop="2,-1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="3,0" stop="3,-1"/>
+        </blockTableStyle>
+        <blockTableStyle id="Encabezado">
+            <blockAlignment value="LEFT"/>
+            <blockValign value="TOP"/>
+            <lineStyle kind="LINEBEFORE" colorName="#FFFFFF" start="0,0" stop="-1,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#FFFFFF" start="0,0" stop="-1,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#FFFFFF" start="0,0" stop="-1,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#FFFFFF" start="0,0" stop="-1,-1"/>
+        </blockTableStyle>
+        <blockTableStyle id="Table_chart_account">
+            <blockAlignment value="LEFT"/>
+            <blockValign value="TOP"/>
+            <lineStyle kind="LINEBEFORE" colorName="#FFFFFF" start="0,0" stop="-1,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#FFFFFF" start="0,0" stop="-1,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#FFFFFF" start="0,0" stop="-1,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#FFFFFF" start="0,0" stop="-1,-1"/>
+        </blockTableStyle>
+        <blockTableStyle id="Footer">
+            <blockAlignment value="LEFT"/>
+            <blockValign value="TOP"/>
+            <lineStyle kind="LINEBEFORE" colorName="#cccccc" start="0,0" stop="-1,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#cccccc" start="0,0" stop="-1,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#cccccc" start="0,0" stop="-1,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#cccccc" start="0,0" stop="-1,-1"/>
+        </blockTableStyle>
+        <initialize>
+            <paraStyle name="all" alignment="justify"/>
+        </initialize>
+        <paraStyle name="P1" rightIndent="2.0" leftIndent="0.0" fontName="Helvetica-Bold" fontSize="9.0" leading="10"
+                   alignment="LEFT" spaceBefore="6.0" spaceAfter="6.0"/>
+
+
+        <paraStyle name="P2" fontName="Helvetica" fontSize="9.0" leading="11" alignment="LEFT" spaceBefore="0.0"
+                   spaceAfter="0.0"/>
+        <paraStyle name="Standard" fontName="Times-Roman"/>
+        <paraStyle name="Heading" fontName="Helvetica" fontSize="12.0" leading="15" spaceBefore="12.0"
+                   spaceAfter="6.0"/>
+        <paraStyle name="Text body" fontName="Times-Roman" spaceBefore="0.0" spaceAfter="6.0"/>
+        <paraStyle name="List" fontName="Helvetica" spaceBefore="0.0" spaceAfter="6.0"/>
+        <paraStyle name="Caption" fontName="Helvetica-Oblique" fontSize="8.0" leading="5" spaceBefore="6.0"
+                   spaceAfter="6.0"/>
+        <paraStyle name="Index" fontName="Helvetica" fontSize="9.0" leading="11"/>
+        <paraStyle name="Footer" fontName="Times-Roman"/>
+        <paraStyle name="Table Contents" fontName="Times-Roman"/>
+        <paraStyle name="Table Heading" fontName="Times-Roman" alignment="CENTER"/>
+        <paraStyle name="Horizontal Line" fontName="Times-Roman" fontSize="6.0" leading="8" spaceBefore="0.0"
+                   spaceAfter="14.0"/>
+        <paraStyle name="terp_header" fontName="Helvetica-Bold" fontSize="15.0" leading="19" alignment="LEFT"
+                   spaceBefore="12.0" spaceAfter="6.0"/>
+        <paraStyle name="Heading 9" fontName="Helvetica-Bold" fontSize="75%" leading="NaN" spaceBefore="12.0"
+                   spaceAfter="6.0"/>
+        <paraStyle name="terp_tblheader_General" fontName="Helvetica-Bold" fontSize="8.0" leading="10" alignment="LEFT"
+                   spaceBefore="6.0" spaceAfter="6.0"/>
+        <paraStyle name="terp_tblheader_Details" fontName="Helvetica-Bold" fontSize="9.0" leading="11" alignment="LEFT"
+                   spaceBefore="6.0" spaceAfter="6.0"/>
+        <paraStyle name="terp_default_8" fontName="Helvetica" fontSize="8.0" leading="10" alignment="LEFT"
+                   spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_default_Bold_8" fontName="Helvetica-Bold" fontSize="8.0" leading="10" alignment="LEFT"
+                   spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_tblheader_General_Centre" fontName="Helvetica-Bold" fontSize="8.0" leading="10"
+                   alignment="CENTER" spaceBefore="6.0" spaceAfter="6.0"/>
+        <paraStyle name="terp_tblheader_General_Right" fontName="Helvetica-Bold" fontSize="8.0" leading="10"
+                   alignment="RIGHT" spaceBefore="6.0" spaceAfter="6.0"/>
+        <paraStyle name="terp_tblheader_Details_Centre" fontName="Helvetica-Bold" fontSize="9.0" leading="11"
+                   alignment="CENTER" spaceBefore="6.0" spaceAfter="6.0"/>
+        <paraStyle name="terp_tblheader_Details_Right" fontName="Helvetica-Bold" fontSize="9.0" leading="11"
+                   alignment="RIGHT" spaceBefore="6.0" spaceAfter="6.0"/>
+        <paraStyle name="terp_default_Right_8" fontName="Helvetica" fontSize="8.0" leading="10" alignment="RIGHT"
+                   spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_default_Centre_8" fontName="Helvetica" fontSize="8.0" leading="10" alignment="CENTER"
+                   spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_header_Right" fontName="Helvetica-Bold" fontSize="15.0" leading="19" alignment="LEFT"
+                   spaceBefore="12.0" spaceAfter="6.0"/>
+        <paraStyle name="terp_header_Centre" fontName="Helvetica-Bold" fontSize="15.0" leading="19" alignment="CENTER"
+                   spaceBefore="12.0" spaceAfter="6.0"/>
+        <paraStyle name="terp_default_address" fontName="Helvetica" fontSize="10.0" leading="13" alignment="LEFT"
+                   spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_default_9" fontName="Helvetica" fontSize="9.0" leading="11" alignment="LEFT"
+                   spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_default_Bold_9" fontName="Helvetica-Bold" fontSize="9.0" leading="11" alignment="LEFT"
+                   spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_default_Centre_9" fontName="Helvetica" fontSize="9.0" leading="11" alignment="CENTER"
+                   spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_default_Right_9" fontName="Helvetica" fontSize="9.0" leading="11" alignment="RIGHT"
+                   spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_default_Right_9_Bold" fontName="Helvetica-Bold" fontSize="9.0" leading="11"
+                   alignment="RIGHT" spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_default_2" fontName="Helvetica" fontSize="2.0" leading="3" alignment="LEFT"
+                   spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="footer_text" fontName="Helvetica-Bold" fontSize="7.0" leading="11" alignment="LEFT"
+                   spaceBefore="6.0" spaceAfter="6.0"/>
+        <paraStyle name="footer_text1" fontName="Helvetica" fontSize="7.0" leading="11" alignment="LEFT"
+                   spaceBefore="6.0" spaceAfter="6.0"/>
+
+        <paraStyle name="terp_level_0_name" fontName="Helvetica-Bold" fontSize="9.0" alignment="LEFT" spaceBefore="0.0"
+                   spaceAfter="0.0"/>
+        <paraStyle name="terp_level_0_balance" fontName="Helvetica-Bold" fontSize="9.0" alignment="RIGHT"
+                   spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_level_1_name" fontName="Helvetica-Bold" fontSize="10.0" alignment="LEFT" leading="20"
+                   spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_level_1_balance" fontName="Helvetica-Bold" fontSize="10.0" alignment="RIGHT" leading="20"
+                   spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_level_2_name" fontName="Helvetica-Bold" fontSize="9.0" alignment="LEFT" spaceBefore="0.0"
+                   spaceAfter="0.0"/>
+        <paraStyle name="terp_level_2_balance" fontName="Helvetica-Bold" fontSize="9.0" alignment="RIGHT"
+                   spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_level_3_name" fontName="Helvetica-Bold" fontSize="8.0" leftIndent="10.0" alignment="LEFT"
+                   spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_level_3_balance" fontName="Helvetica-Bold" fontSize="8.0" leftIndent="10.0"
+                   alignment="RIGHT" spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_level_4_name" fontName="Helvetica" fontSize="8.0" leftIndent="20.0" alignment="LEFT"
+                   spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_level_4_balance" fontName="Helvetica" fontSize="8.0" leftIndent="0.0" alignment="RIGHT"
+                   spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_level_5_name" fontName="Helvetica-Oblique" fontSize="7.5" leftIndent="30.0"
+                   alignment="LEFT" spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_level_5_balance" fontName="Helvetica-Oblique" fontSize="7.5" leftIndent="0.0"
+                   alignment="RIGHT" spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_level_6_name" fontName="Helvetica" fontSize="6.5" leftIndent="40.0" alignment="LEFT"
+                   spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_level_6_balance" fontName="Helvetica" fontSize="6.5" leftIndent="0.0" alignment="RIGHT"
+                   spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="header_td_name" fontName="Helvetica-Bold" fontSize="7.0" leading="10" alignment="RIGHT"
+                   spaceBefore="6.0" spaceAfter="6.0"/>
+        <paraStyle name="header_td_value" fontName="Helvetica" fontSize="7.0" leading="10" alignment="LEFT"
+                   spaceBefore="6.0" spaceAfter="6.0"/>
+        <paraStyle name="encabezado_nombre" fontName="Helvetica-Bold" fontSize="12.0" leading="15" alignment="CENTER"
+                   spaceBefore="12.0" spaceAfter="6.0"/>
+        <paraStyle name="terp_tblheader_Details_Right" fontName="Helvetica-Bold" fontSize="9.0" leading="11"
+                   alignment="RIGHT" spaceBefore="0.0" spaceAfter="0.0"/>
+
+        <blockTableStyle id="Header_Order_Reference_Tbl">
+            <blockAlignment value="LEFT"/>
+            <blockValign value="TOP"/>
+            <lineStyle kind="LINEBEFORE" colorName="#e6e6e6" start="0,0" stop="0,-1"/>
+
+            <lineStyle kind="LINEABOVE" colorName="#e6e6e6" start="0,0" stop="0,0"/>
+
+            <lineStyle kind="LINEBELOW" colorName="#e6e6e6" start="0,-1" stop="0,-1"/>
+
+            <lineStyle kind="LINEBEFORE" colorName="#e6e6e6" start="1,0" stop="1,-1"/>
+
+
+            <lineStyle kind="LINEABOVE" colorName="#e6e6e6" start="1,0" stop="1,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#e6e6e6" start="1,-1" stop="1,-1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#e6e6e6" start="2,0" stop="2,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#e6e6e6" start="2,0" stop="2,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#e6e6e6" start="2,-1" stop="2,-1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#e6e6e6" start="3,0" stop="3,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#e6e6e6" start="3,0" stop="3,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#e6e6e6" start="3,0" stop="3,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#e6e6e6" start="3,-1" stop="3,-1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#e6e6e6" start="4,0" stop="4,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#e6e6e6" start="4,0" stop="4,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#e6e6e6" start="4,0" stop="4,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#e6e6e6" start="4,-1" stop="4,-1"/>
+        </blockTableStyle>
+        <blockTableStyle id="Table1">
+            <blockTopPadding start="0,0" stop="-1,0" length="10"/>
+            <blockAlignment value="LEFT"/>
+            <lineStyle kind="LINEBELOW" colorName="#666662" start="0,1" stop="-1,1"/>
+        </blockTableStyle>
+        <blockTableStyle id="EmptyTble">
+            <blockTopPadding start="0,0" stop="0,0" length="1"/>
+            <blockAlignment value="LEFT"/>
+            <lineStyle kind="LINEBELOW" colorName="#666662" start="0,1" stop="-1,1"/>
+        </blockTableStyle>
+        <blockTableStyle id="Table2">
+            <blockValign value="TOP"/>
+        </blockTableStyle>
+        <blockTableStyle id="Table3">
+            <blockValign value="TOP"/>
+        </blockTableStyle>
+        <blockTableStyle id="Move_Line_Header">
+            <blockAlignment value="LEFT"/>
+            <blockValign value="TOP"/>
+            <lineStyle kind="LINEBELOW" colorName="#000000" start="0,-1" stop="0,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#000000" start="1,-1" stop="1,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#000000" start="2,-1" stop="2,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#000000" start="3,-1" stop="3,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#000000" start="4,-1" stop="4,-1"/>
+        </blockTableStyle>
+
+        <!--a partir de aqui-->
+
+        <blockTableStyle id="Standard_Outline">
+            <blockAlignment value="LEFT"/>
+            <blockValign value="TOP"/>
+        </blockTableStyle>
+        <blockTableStyle id="Table_Tilte_Table">
+            <blockAlignment value="LEFT"/>
+            <blockValign value="TOP"/>
+        </blockTableStyle>
+        <blockTableStyle id="Table2">
+            <blockValign value="TOP"/>
+            <blockAlignment value="RIGHT"/>
+            <lineStyle kind="LINEBELOW" colorName="#cccccc" start="0,0" stop="-1,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#e6e6e6" start="0,0" stop="-1,-1"/>
+        </blockTableStyle>
+
+        <blockTableStyle id="Table8">
+            <blockAlignment value="LEFT"/>
+            <blockValign value="TOP"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="0,0" stop="0,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="0,0" stop="0,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="0,-1" stop="0,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="0,0" stop="0,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="0,0" stop="0,0"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="1,0" stop="1,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="1,0" stop="1,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="1,-1" stop="1,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="1,0" stop="1,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="1,0" stop="1,0"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="2,0" stop="2,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="2,0" stop="2,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="2,-1" stop="2,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="2,0" stop="2,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="2,0" stop="2,0"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="3,0" stop="3,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="3,0" stop="3,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="3,-1" stop="3,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="3,0" stop="3,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="3,0" stop="3,0"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="4,0" stop="4,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="4,0" stop="4,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="4,-1" stop="4,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="4,0" stop="4,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="4,0" stop="4,0"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="5,0" stop="5,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="5,0" stop="5,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="5,-1" stop="5,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="5,0" stop="5,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="5,0" stop="5,0"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="6,0" stop="6,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="6,0" stop="6,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="6,0" stop="6,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="6,-1" stop="6,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="6,0" stop="6,0"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="7,0" stop="7,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="7,0" stop="7,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="7,0" stop="7,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="7,-1" stop="7,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="7,0" stop="7,0"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="8,0" stop="8,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="8,0" stop="8,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="8,0" stop="8,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="8,-1" stop="8,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="8,0" stop="8,0"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="9,0" stop="9,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="9,0" stop="9,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="9,0" stop="9,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="9,-1" stop="9,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="9,0" stop="9,0"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="10,0" stop="10,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="10,0" stop="10,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="10,0" stop="10,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="10,-1" stop="10,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="10,0" stop="10,0"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="11,0" stop="11,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="11,0" stop="11,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="11,0" stop="11,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="11,-1" stop="11,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="11,0" stop="11,0"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="12,0" stop="12,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="12,0" stop="12,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="12,0" stop="12,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="12,-1" stop="12,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="12,0" stop="12,0"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="13,0" stop="13,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="13,0" stop="13,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="13,0" stop="13,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="13,-1" stop="13,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="13,0" stop="13,0"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="14,0" stop="14,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="14,0" stop="14,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="14,0" stop="14,0"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="14,-1" stop="14,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="14,0" stop="14,0"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="0,1" stop="0,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="0,1" stop="0,1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="0,-1" stop="0,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="0,1" stop="0,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="0,1" stop="0,1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="1,1" stop="1,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="1,1" stop="1,1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="1,-1" stop="1,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="1,1" stop="1,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="1,1" stop="1,1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="2,1" stop="2,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="2,1" stop="2,1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="2,-1" stop="2,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="2,1" stop="2,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="2,1" stop="2,1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="3,1" stop="3,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="3,1" stop="3,1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="3,-1" stop="3,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="3,1" stop="3,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="3,1" stop="3,1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="4,1" stop="4,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="4,1" stop="4,1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="4,-1" stop="4,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="4,1" stop="4,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="4,1" stop="4,1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="5,1" stop="5,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="5,1" stop="5,1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="5,-1" stop="5,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="5,1" stop="5,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="5,1" stop="5,1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="6,1" stop="6,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="6,1" stop="6,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="6,1" stop="6,1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="6,-1" stop="6,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="6,1" stop="6,1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="7,1" stop="7,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="7,1" stop="7,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="7,1" stop="7,1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="7,-1" stop="7,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="7,1" stop="7,1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="8,1" stop="8,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="8,1" stop="8,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="8,-1" stop="8,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="8,1" stop="8,1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="8,1" stop="8,1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="9,1" stop="9,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="9,1" stop="9,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="9,1" stop="9,1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="9,-1" stop="9,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="9,1" stop="9,1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="10,1" stop="10,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="10,1" stop="10,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="10,1" stop="10,1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="10,-1" stop="10,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="10,1" stop="10,1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="11,1" stop="11,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="11,1" stop="11,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="11,1" stop="11,1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="11,-1" stop="11,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="11,1" stop="11,1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="12,1" stop="12,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="12,1" stop="12,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="12,1" stop="12,1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="12,-1" stop="12,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="12,1" stop="12,1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="13,1" stop="13,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="13,1" stop="13,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="13,1" stop="13,1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="13,-1" stop="13,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="13,1" stop="13,1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="14,1" stop="14,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="14,1" stop="14,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="14,1" stop="14,1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="14,-1" stop="14,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="14,1" stop="14,1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="0,2" stop="0,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="0,2" stop="0,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="0,2" stop="0,2"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="0,-1" stop="0,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="0,2" stop="0,2"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="1,2" stop="1,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="1,2" stop="1,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="1,2" stop="1,2"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="1,-1" stop="1,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="1,2" stop="1,2"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="2,2" stop="2,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="2,2" stop="2,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="2,2" stop="2,2"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="2,-1" stop="2,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="2,2" stop="2,2"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="3,2" stop="3,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="3,2" stop="3,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="3,2" stop="3,2"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="3,-1" stop="3,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="3,2" stop="3,2"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="4,2" stop="4,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="4,2" stop="4,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="4,2" stop="4,2"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="4,-1" stop="4,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="4,2" stop="4,2"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="5,2" stop="5,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="5,2" stop="5,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="5,2" stop="5,2"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="5,-1" stop="5,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="5,2" stop="5,2"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="6,2" stop="6,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="6,2" stop="6,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="6,2" stop="6,2"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="6,-1" stop="6,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="6,2" stop="6,2"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="7,2" stop="7,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="7,2" stop="7,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="7,2" stop="7,2"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="7,-1" stop="7,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="7,2" stop="7,2"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="8,2" stop="8,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="8,2" stop="8,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="8,2" stop="8,2"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="8,-1" stop="8,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="8,2" stop="8,2"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="9,2" stop="9,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="9,2" stop="9,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="9,2" stop="9,2"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="9,-1" stop="9,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="9,2" stop="9,2"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="0,3" stop="0,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="0,-1" stop="0,-1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="1,3" stop="1,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="1,3" stop="1,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="1,-1" stop="1,-1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="0,4" stop="0,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="0,4" stop="0,4"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="0,-1" stop="0,-1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="1,4" stop="1,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#0f000f" start="1,4" stop="1,4"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="1,-1" stop="1,-1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="0,5" stop="0,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="0,-1" stop="0,-1"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="1,5" stop="1,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#0f000f" start="1,5" stop="1,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#0f000f" start="1,-1" stop="1,-1"/>
+        </blockTableStyle>
+        <blockTableStyle id="Table5">
+            <blockAlignment value="LEFT"/>
+            <blockValign value="TOP"/>
+            <lineStyle kind="LINEBEFORE" colorName="#0f000f" start="1,0" stop="1,-1"/>
+        </blockTableStyle>
+        <blockTableStyle id="Table6">
+            <blockAlignment value="LEFT"/>
+            <blockValign value="TOP"/>
+            <lineStyle kind="LINEBELOW" colorName="#000000" start="0,0" stop="-1,0"/>
+        </blockTableStyle>
+        <blockTableStyle id="Table_Account_Balance_Content">
+            <blockAlignment value="LEFT"/>
+            <blockValign value="TOP"/>
+            <lineStyle kind="LINEBELOW" colorName="#000000" start="0,-1" stop="0,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#000000" start="1,-1" stop="1,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#000000" start="2,-1" stop="2,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#000000" start="3,-1" stop="3,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#000000" start="4,-1" stop="4,-1"/>
+        </blockTableStyle>
+        <blockTableStyle id="Table_account_Detail">
+            <blockAlignment value="LEFT"/>
+            <blockValign value="TOP"/>
+            <lineStyle kind="LINEBELOW" colorName="#cccccc" start="0,-1" stop="0,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#cccccc" start="1,-1" stop="1,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#cccccc" start="2,-1" stop="2,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#cccccc" start="3,-1" stop="3,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#cccccc" start="4,-1" stop="4,-1"/>
+        </blockTableStyle>
+        <blockTableStyle id="Encabezado">
+            <blockAlignment value="LEFT"/>
+            <blockValign value="TOP"/>
+            <lineStyle kind="LINEBEFORE" colorName="#FFFFFF" start="0,0" stop="-1,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#FFFFFF" start="0,0" stop="-1,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#FFFFFF" start="0,0" stop="-1,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#FFFFFF" start="0,0" stop="-1,-1"/>
+        </blockTableStyle>
+        <blockTableStyle id="table_footer">
+            <blockAlignment value="LEFT"/>
+            <blockValign value="BOTTON"/>
+            <lineStyle kind="LINEBEFORE" colorName="#e6e6e6" start="0,0" stop="-1,-1"/>
+            <lineStyle kind="LINEABOVE" colorName="#e6e6e6" start="0,0" stop="-1,-1"/>
+            <lineStyle kind="LINEBELOW" colorName="#e6e6e6" start="0,0" stop="-1,-1"/>
+            <lineStyle kind="LINEAFTER" colorName="#e6e6e6" start="0,0" stop="-1,-1"/>
+        </blockTableStyle>
+        <initialize>
+            <paraStyle name="all" alignment="justify"/>
+        </initialize>
+        <paraStyle name="P1" fontName="Helvetica-Bold" fontSize="9.0" leading="11" alignment="LEFT" spaceBefore="0.0"
+                   spaceAfter="0.0"/>
+        <paraStyle name="P2" fontName="Helvetica" fontSize="8.0" leading="10" alignment="LEFT" spaceBefore="0.0"
+                   spaceAfter="0.0"/>
+        <paraStyle name="P3" fontName="Helvetica-Bold" fontSize="8.0" leading="10" alignment="RIGHT" spaceBefore="0.0"
+                   spaceAfter="6.0"/>
+        <paraStyle name="P4" fontName="Helvetica" fontSize="8.0" leading="10" alignment="CENTER" spaceBefore="0.0"
+                   spaceAfter="0.0"/>
+        <paraStyle name="P5" fontName="Helvetica-Bold" fontSize="8.0" leading="10" alignment="CENTER" spaceBefore="0.0"
+                   spaceAfter="0.0"/>
+        <paraStyle name="P6" fontName="Helvetica-Bold" fontSize="2.0" leading="3" alignment="CENTER" spaceBefore="0.0"
+                   spaceAfter="0.0" textColor="#ffffff"/>
+        <paraStyle name="P7" fontName="Helvetica-Bold" fontSize="9.0" leading="11" alignment="RIGHT" spaceBefore="6.0"
+                   spaceAfter="6.0"/>
+        <paraStyle name="P8" fontName="Helvetica"/>
+        <paraStyle name="P9" fontName="Helvetica-Bold" fontSize="8.0" leading="10" alignment="CENTER" spaceBefore="6.0"
+                   spaceAfter="6.0"/>
+        <paraStyle name="P10" fontName="Helvetica-Bold" fontSize="8.0" leading="10" spaceBefore="0.0" spaceAfter="0.0"
+                   alignment="RIGHT"/>
+        <paraStyle name="P11" fontName="Helvetica" fontSize="8.0" leading="10" alignment="LEFT" spaceBefore="0.0"
+                   spaceAfter="0.0"/>
+        <paraStyle name="P12" fontName="Helvetica-Bold" fontSize="8.0" leading="10" alignment="LEFT" spaceBefore="6.0"
+                   spaceAfter="6.0"/>
+        <paraStyle name="P13" fontName="Helvetica-Bold" fontSize="2.0" leading="3" alignment="CENTER" spaceBefore="6.0"
+                   spaceAfter="6.0" textColor="#ffffff"/>
+        <paraStyle name="P14" rightIndent="17.0" leftIndent="-0.0" fontName="Helvetica-Bold" fontSize="8.0" leading="10"
+                   spaceBefore="0.0" spaceAfter="6.0"/>
+        <paraStyle name="P15" fontName="Helvetica-Bold" fontSize="12.0" leading="15" alignment="CENTER"
+                   spaceBefore="12.0" spaceAfter="6.0"/>
+        <paraStyle name="P16" fontName="Helvetica" fontSize="2.0" leading="3" alignment="LEFT" spaceBefore="0.0"
+                   spaceAfter="0.0"/>
+        <paraStyle name="P17" fontName="Helvetica-Bold" fontSize="9.0" leading="11" alignment="LEFT" spaceBefore="6.0"
+                   spaceAfter="6.0"/>
+        <paraStyle name="Standard" fontName="Helvetica"/>
+        <paraStyle name="Text body" fontName="Helvetica" spaceBefore="0.0" spaceAfter="6.0"/>
+        <paraStyle name="List" fontName="Helvetica" spaceBefore="0.0" spaceAfter="6.0"/>
+        <paraStyle name="Table Contents" fontName="Helvetica" spaceBefore="0.0" spaceAfter="6.0"/>
+        <paraStyle name="Table Heading" fontName="Helvetica" alignment="CENTER" spaceBefore="0.0" spaceAfter="6.0"/>
+        <paraStyle name="Caption" fontName="Helvetica" fontSize="10.0" leading="13" spaceBefore="6.0" spaceAfter="6.0"/>
+        <paraStyle name="Index" fontName="Helvetica"/>
+        <paraStyle name="Heading" fontName="Helvetica" fontSize="12.0" leading="15" spaceBefore="12.0"
+                   spaceAfter="6.0"/>
+        <paraStyle name="Footer" fontName="Helvetica"/>
+        <paraStyle name="Horizontal Line" fontName="Helvetica" fontSize="6.0" leading="8" spaceBefore="0.0"
+                   spaceAfter="14.0"/>
+        <paraStyle name="terp_header" fontName="Helvetica-Bold" fontSize="15.0" leading="19" alignment="LEFT"
+                   spaceBefore="12.0" spaceAfter="6.0"/>
+        <paraStyle name="Heading 9" fontName="Helvetica-Bold" fontSize="75%" leading="NaN" spaceBefore="12.0"
+                   spaceAfter="6.0"/>
+        <paraStyle name="terp_tblheader_General" fontName="Helvetica-Bold" fontSize="8.0" leading="10" alignment="LEFT"
+                   spaceBefore="6.0" spaceAfter="6.0"/>
+        <paraStyle name="terp_tblheader_Details" fontName="Helvetica-Bold" fontSize="9.0" leading="11" alignment="LEFT"
+                   spaceBefore="6.0" spaceAfter="6.0"/>
+        <paraStyle name="terp_default_8" fontName="Helvetica" fontSize="8.0" leading="10" alignment="LEFT"
+                   spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_default_Bold_8" fontName="Helvetica-Bold" fontSize="8.0" leading="10" alignment="LEFT"
+                   spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_tblheader_General_Centre" fontName="Helvetica-Bold" fontSize="8.0" leading="10"
+                   alignment="CENTER" spaceBefore="6.0" spaceAfter="6.0"/>
+        <paraStyle name="terp_tblheader_General_Right" fontName="Helvetica-Bold" fontSize="8.0" leading="10"
+                   alignment="RIGHT" spaceBefore="6.0" spaceAfter="6.0"/>
+        <paraStyle name="terp_tblheader_General_Left" fontName="Helvetica-Bold" fontSize="8.0" leading="10"
+                   alignment="LEFT" spaceBefore="6.0" spaceAfter="6.0"/>
+        <paraStyle name="terp_tblheader_Details_Centre" fontName="Helvetica-Bold" fontSize="9.0" leading="11"
+                   alignment="CENTER" spaceBefore="6.0" spaceAfter="6.0"/>
+        <paraStyle name="terp_tblheader_Details_Right" fontName="Helvetica-Bold" fontSize="9.0" leading="11"
+                   alignment="RIGHT" spaceBefore="6.0" spaceAfter="6.0"/>
+        <paraStyle name="terp_default_Right_8" fontName="Helvetica" fontSize="8.0" leading="10" alignment="RIGHT"
+                   spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_default_Centre_8" fontName="Helvetica" fontSize="8.0" leading="10" alignment="CENTER"
+                   spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_header_Right" fontName="Helvetica-Bold" fontSize="15.0" leading="19" alignment="LEFT"
+                   spaceBefore="12.0" spaceAfter="6.0"/>
+        <paraStyle name="terp_header_Centre" fontName="Helvetica-Bold" fontSize="15.0" leading="15" alignment="CENTER"
+                   spaceBefore="12.0" spaceAfter="6.0"/>
+        <paraStyle name="terp_default_address" fontName="Helvetica" fontSize="10.0" leading="13" alignment="LEFT"
+                   spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_default_9" fontName="Helvetica" fontSize="9.0" leading="11" alignment="LEFT"
+                   spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_default_Bold_9" fontName="Helvetica-Bold" fontSize="9.0" leading="11" alignment="LEFT"
+                   spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_default_Centre_9" fontName="Helvetica" fontSize="9.0" leading="11" alignment="CENTER"
+                   spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_default_Right_9" fontName="Helvetica" fontSize="9.0" leading="11" alignment="RIGHT"
+                   spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_default_9_italic" fontName="Helvetica-Oblique" fontSize="9.0" leading="11"
+                   alignment="LEFT" spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_default_2" fontName="Helvetica" fontSize="2.0" leading="3" alignment="LEFT"
+                   spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_default_Right_9_Bold" fontName="Helvetica-Bold" fontSize="9.0" leading="11"
+                   alignment="RIGHT" spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="Heading 3" fontName="Helvetica-Bold" fontSize="14.0" leading="17" spaceBefore="12.0"
+                   spaceAfter="6.0"/>
+        <paraStyle name="P12a" fontName="Helvetica-Bold" fontSize="8.0" leading="10" alignment="LEFT" spaceBefore="0.0"
+                   spaceAfter="0.0"/>
+        <paraStyle name="encabezado_nombre" fontName="Helvetica-Bold" fontSize="12.0" leading="15" alignment="CENTER"
+                   spaceBefore="12.0" spaceAfter="6.0"/>
+        <paraStyle name="header_td_name" fontName="Helvetica-Bold" fontSize="7.0" leading="10" alignment="RIGHT"
+                   spaceBefore="6.0" spaceAfter="6.0"/>
+        <paraStyle name="header_td_value" fontName="Helvetica" fontSize="7.0" leading="10" alignment="LEFT"
+                   spaceBefore="6.0" spaceAfter="6.0"/>
+        <paraStyle name="terp_tblheader_General_Left_a" fontName="Helvetica" fontSize="8.0" leading="10"
+                   alignment="LEFT" spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_tblheader_General_Left_b" fontName="Helvetica" fontSize="6.0" leading="10"
+                   alignment="LEFT" spaceBefore="0.0" spaceAfter="0.0"/>
+        <paraStyle name="terp_tblheader_General_Centre_a" fontName="Helvetica" fontSize="8.0" leading="10"
+                   alignment="CENTER" spaceBefore="6.0" spaceAfter="6.0"/>
+        <paraStyle name="pCenter" fontName="Helvetica" fontSize="7.0" textColor="#000000" alignment="CENTER"/>
+        <images/>
+
+    </stylesheet>
+    <story>
+        <!--<blockTable repeatRows="1">-->
+        <!--este blocktable es para el caso en que el grupo es Edificios y otras construcciones -->
+        <para>[[ repeatIn(get_assets(objects),'a') ]]</para>
+        <section>
+            [[  group_of_active(objects)['name'] == 'Building and construction' or removeParentNode('section') ]]
+            <blockTable colWidths="262.3,232.3,292.3" style="Tabla1">
+                <tr>
+                    <td><para style="terp_tblheader_General_Left_a">ENTITY: [[ get_entity() ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">CODE: [[ get_entity_code() ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left">Model SC-1-02 SUB-LEDGER BUILDING AND CONSTRUCTION</para></td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="142.3,382.3,262.3" style="Tabla1">
+                <tr>
+                    <td><para style="terp_tblheader_General_Left_a">Sub-ledger No.</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">DESCRIPTION OF FIXED ASSETS:</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">RESPONSIBILITY AREA:</para></td>
+                </tr>
+                <tr>
+                    <td><para style="terp_tblheader_General_Left_a">SC-1-[[ get_document_number(objects) ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">[[ a['name'] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">[[ a['area'][1] ]]</para></td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="196.8,156.8,171.3,262.3" style="Tabla1">
+                <tr>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">DEPRECIATION RATE</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">INITIAL VALUE</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">SHELF LIFE</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">OTHERS</para>
+                    </td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="49.2,49.2,49.2,49.2,156.8,171.3,262.3" style="Tabla1">
+                <tr>
+                    <td><para style="terp_tblheader_General_Left_a">[[ a['depreciation_tax'] ]]</para> </td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a">[[ get_inicial_value(a)['initial_value'] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">[[ a['line_ids'] ]] years old</para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para> </td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="786.9" style="Tabla1">
+                <tr>
+                    <td>
+                        <para style="terp_tblheader_General_Centre">ACCOUNTING DATA</para>
+                    </td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="87.4,87.4,87.4,87.4,87.4,87.4,87.4,87.4,87.4" style="tablePageHeader_edi">
+                <tr>
+                    <td><para style="pCenter">NO. INVENTORY</para>
+                    </td>
+                    <td>
+                        <para style="pCenter">DATE</para>
+                    </td>
+                    <td>
+                        <para style="pCenter">No. DOCUMENT</para>
+                    </td>
+                    <td>
+                        <para style="pCenter">CONCEPT</para>
+                    </td>
+                    <td>
+                        <para style="pCenter">MOVEMENT</para>
+                    </td>
+                    <td></td>
+                    <td>
+                        <para style="pCenter">BALANCE</para>
+                    </td>
+                    <td>
+                        <para style="pCenter">DEPRECIATION</para>
+                    </td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td><para style="P1"></para>
+                    </td>
+                    <td><para style="P1"></para>
+                    </td>
+                    <td><para style="P1"></para>
+                    </td>
+                    <td><para style="P1"></para>
+                    </td>
+                    <td><para style="pCenter">ENTRY</para>
+                    </td>
+                    <td><para style="pCenter">OUTPUT</para>
+                    </td>
+                    <td><para style="P1"></para>
+                    </td>
+                    <td><para style="pCenter">ANNUAL</para>
+                    </td>
+                    <td> <para style="pCenter">ACCUMULATED</para>
+                    </td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="87.4,87.4,87.4,87.4,87.4,87.4,87.4,87.4,87.4" style="Tabla1">
+                <tr>
+                    <para>[[ repeatIn(get_move(a),'m') ]]</para>
+                    <td>
+                        <para style="terp_tblheader_General_Left_b">[[ a['inventory_number'] ]]</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_b">[[ m['date'] ]]</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_b"></para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_b">[[ m['operation_name'] ]]</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_b">[[ m['input_value'] ]]</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_b">[[ m['output_value'] ]]</para>
+                    </td>
+
+                    <td>
+                        <para style="terp_tblheader_General_Left_b">[[ m['now_value'] ]]</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_b">[[ m['year_depreciation_tax'] ]]</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_b">[[ m['amount_depreciation_accum'] ]]</para>
+                    </td>
+
+                </tr>
+            </blockTable>
+
+        </section>
+        <!--este blocktable es para el caso en que el grupo es Maquinaria, equipos y medios de transporte -->
+        <!--<para>[[ repeatIn(get_assets(objects),'a') ]]</para>-->
+        <section>
+            [[  group_of_active(objects)['name'] == 'Machine, equipment and transport' or removeParentNode('section') ]]
+            <!--<para>[[ repeatIn(get_assets(objects),'a') ]]</para>-->
+            <blockTable colWidths="262.3,232.3,292.3" style="Table8">
+                <tr>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">ENTITY: [[ get_entity() ]]</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">CODE: [[ get_entity_code() ]]</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left">Model SC-1-03 SUB-LEDGER MACHINE, EQUIPMENT AND TRANSPORT</para>
+                    </td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="142.3,382.3,262.3" style="Table8">
+                <tr>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">Sub-ledger No.</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">DESCRIPTION OF FIXED ASSETS:</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">RESPONSIBILITY AREA:</para>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">SC-1-[[ get_document_number(objects) ]]</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">[[ a['name']  a['note'] ]]</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">[[ a['area'][1] ]]</para>
+                    </td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="217.38,147.38,107.38,97.38,217.38" style="Table8">
+                <tr>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">CLASSIFIERS</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">DEPRECIATION RATE</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">INITIAL VALUE</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">SHELF LIFE</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">OTHERS</para>
+                    </td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="108.7,108.7,49.12,49.12,49.12,107.38,97.38,217.38" style="Table8">
+                <tr>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a">OTHERS</para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                </tr>
+                <tr>
+                    <td><para style="terp_tblheader_General_Left_a"></para>
+                    </td>
+                    <td><para style="terp_tblheader_General_Left_a"></para>
+                    </td>
+                    <td><para style="terp_tblheader_General_Left_a">[[ a['depreciation_tax'] ]]</para>
+                    </td>
+                    <td><para style="terp_tblheader_General_Left_a"></para>
+                    </td>
+                    <td><para style="terp_tblheader_General_Left_a"></para>
+                    </td>
+                    <td><para style="terp_tblheader_General_Left_a">[[ get_inicial_value(a)['initial_value'] ]]</para>
+                    </td>
+                    <td><para style="terp_tblheader_General_Left_a">[[ a['line_ids'] ]] years old</para>
+                    </td>
+                    <td><para style="terp_tblheader_General_Left_a"></para>
+                    </td>
+                </tr>
+                <tr>
+                    <td><para style="terp_tblheader_General_Left_a">SUBACCOUNT No.</para>
+                    </td>
+                    <td><para style="terp_tblheader_General_Left_a"></para>
+                    </td>
+                    <td><para style="terp_tblheader_General_Left_a"></para>
+                    </td>
+                    <td><para style="terp_tblheader_General_Left_a"></para>
+                    </td>
+                    <td><para style="terp_tblheader_General_Left_a"></para>
+                    </td>
+                    <td><para style="terp_tblheader_General_Left_a"></para>
+                    </td>
+                    <td><para style="terp_tblheader_General_Left_a"></para>
+                    </td>
+                    <td><para style="terp_tblheader_General_Left_a"></para>
+                    </td>
+                </tr>
+                <tr>
+                    <td><para style="terp_tblheader_General_Left_a">[[ a['sub_account_code'] ]] [[ a['sub_account_name'] ]]</para>
+                    </td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="431.15,71.15,71.15,71.15,71.15,71.15" style="Table8">
+                <tr>
+                    <td><para style="terp_tblheader_General_Centre_a">TECHNICAL DATA</para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a">No. ENGINE</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">T. FUEL</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">No. PLATE</para></td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="61.6,61.6,61.6,61.6,61.6,61.6,61.6,71.15,71.15,71.15,71.15,71.15" style="Table8">
+                <tr>
+                    <td><para style="terp_tblheader_General_Left_a">COUNTRY OF ORIGIN</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">MODEL</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">TYPE</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">No. SERIAL</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">TONNAGE</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">POTENCY</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">No. CHASSIS</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">SHELF LIFE</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">MANUFACTURE DATE.</para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="61.6,61.6,61.6,61.6,61.6,61.6,61.6,71.15,71.15,71.15,71.15,71.15" style="Table8">
+                <tr>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">[[ a['country'][1] ]]</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">[[ a['model'] ]]</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">[[ a['type'][1] ]]</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">[[ a['serial_number'] ]]</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">[[ a['tonnage'] ]]</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">[[ a['power'] ]]</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">[[ a['chassis_number'] ]]</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">[[ a['line_ids'] ]] years old</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">[[ a['fecha_fabricacion'] ]]</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">[[ a['motor_number'] ]]</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">[[ a['fuel_type'] ]]</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">[[ a['chapa'] ]]</para>
+                    </td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="786.9" style="Table8">
+                <tr>
+                    <td>
+                        <para style="terp_tblheader_General_Centre">ACCOUNTING DATA</para>
+                    </td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="78.68,78.68,78.68,78.68,78.68,78.68,78.68,78.68,78.68,78.68" style="tablePageHeader">
+                <tr>
+                    <td><para style="pCenter">NO. INVENTORY</para></td>
+                    <td><para style="pCenter">DATE</para></td>
+                    <td><para style="pCenter">No. DOCUMENT</para></td>
+                    <td><para style="pCenter">CONCEPT</para></td>
+                    <td><para style="pCenter">MOVEMENT</para></td>
+                    <td></td>
+                    <td><para style="pCenter">BALANCE</para></td>
+                    <td></td>
+                    <td><para style="pCenter">DEPRECIATION</para></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td><para style="pCenter"></para></td>
+                    <td><para style="pCenter"></para></td>
+                    <td><para style="pCenter"></para></td>
+                    <td><para style="pCenter"></para></td>
+                    <td><para style="pCenter">ENTRY</para></td>
+                    <td><para style="pCenter">OUTPUT</para></td>
+                    <td><para style="pCenter">QUANTITY</para></td>
+                    <td><para style="pCenter">AMOUNT</para></td>
+                    <td><para style="pCenter">ANNUAL</para></td>
+                    <td><para style="pCenter">ACCUMULATED</para></td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="78.68,78.68,78.68,78.68,78.68,78.68,78.68,78.68,78.68,78.68" style="Tabla1">
+                <tr>
+                    <para>[[ repeatIn(get_move(a),'m') ]]</para>
+                    <td><para style="terp_tblheader_General_Left_b">[[ a['inventory_number'] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_b">[[ m['date'] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_b"></para></td>
+                    <td><para style="terp_tblheader_General_Left_b">[[ m['operation_name'] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_b">[[ m['input_value'] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_b">[[ m['output_value'] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_b">1</para></td>
+                    <td><para style="terp_tblheader_General_Left_b">[[ m['now_value'] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_b">[[ m['year_depreciation_tax'] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_b">[[ m['amount_depreciation_accum'] ]]</para></td>
+                </tr>
+            </blockTable>
+
+        </section>
+        <!--este blocktable es para el caso en que el grupo es Muebles y otros objetos -->
+        <section>
+            [[  group_of_active(objects)['name'] == 'Furniture and other objects' or removeParentNode('section') ]]
+
+            <blockTable colWidths="262.3,232.3,292.3" style="Tabla1">
+                <tr>
+                    <td><para style="terp_tblheader_General_Left_a">ENTITY: [[ get_entity() ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">CODE: [[ get_entity_code() ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left">Model SC-1-04 SUB-LEDGER FURNITURE AND OTHER OBJECTS</para></td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="142.3,382.3,262.3" style="Tabla1">
+                <tr>
+                    <td><para style="terp_tblheader_General_Left_a">Sub-ledger No.</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">DESCRIPTION OF FIXED ASSETS:</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">RESPONSIBILITY AREA:</para>
+                    </td>
+                </tr>
+                <tr>
+                    <td><para style="terp_tblheader_General_Left_a">SC-1-[[ get_document_number(objects) ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">[[ a['name'] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">[[ a['area'][1] ]]</para></td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="266.08,147.38,107.38,266.08" style="Tabla1">
+                <tr>
+                    <td><para style="terp_tblheader_General_Left_a">CLASSIFIERS</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">DEPRECIATION RATE</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">INITIAL VALUE</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">OTHERS</para></td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="103.36,103.36,59.9,49.12,49.12,49.12,107.38,266.08" style="Tabla1">
+                <tr>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a">OTHERS</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">OTHERS</para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a">[[ get_asset_module_objects(a) ]]</para></td>
+                </tr>
+                <tr>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a">[[ a['depreciation_tax'] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a">[[ get_inicial_value(a)['initial_value'] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                </tr>
+                <tr>
+                    <td><para style="terp_tblheader_General_Left_a">SUBACCOUNT No.
+                            [[ a['sub_account_code'] ]] [[ a['sub_account_name'] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="103.36,103.36,103.36,103.36,107.38,266.08" style="Tabla1">
+                <tr>
+                    <td><para style="terp_tblheader_General_Left_a">MODEL</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">TYPE</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">BRAND</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">No. SERIAL</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">SHELF LIFE</para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                </tr>
+                <tr>
+                    <td><para style="terp_tblheader_General_Left_a">[[ a['model'] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">[[ a['type'][1] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">[[ a['mark'] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">[[ a['serial_number'] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">[[ a['line_ids'] ]] years old</para></td>
+                    <td><para style="terp_tblheader_General_Left_a"></para></td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="786.9" style="Tabla1">
+                <tr>
+                    <td>
+                        <para style="terp_tblheader_General_Centre">ACCOUNTING DATA</para>
+                    </td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="78.68,78.68,78.68,78.68,78.68,78.68,78.68,78.68,78.68,78.68" style="tablePageHeader">
+                <tr>
+                    <td><para style="pCenter">NO. INVENTORY</para></td>
+                    <td><para style="pCenter">DATE</para></td>
+                    <td><para style="pCenter">No. DOCUMENT</para></td>
+                    <td><para style="pCenter">CONCEPT</para></td>
+                    <td><para style="pCenter">MOVEMENT</para></td>
+                    <td></td>
+                    <td><para style="pCenter">BALANCE</para></td>
+                    <td></td>
+                    <td><para style="pCenter">DEPRECIATION</para></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><para style="pCenter">ENTRY</para></td>
+                    <td><para style="pCenter">OUTPUT</para></td>
+                    <td><para style="pCenter">QUANTITY</para></td>
+                    <td><para style="pCenter">AMOUNT</para></td>
+                    <td><para style="pCenter">ANNUAL</para></td>
+                    <td><para style="pCenter">ACCUMULATED</para></td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="78.68,78.68,78.68,78.68,78.68,78.68,78.68,78.68,78.68,78.68" style="Tabla1">
+                <tr>
+                    <para>[[ repeatIn(get_move(a),'m') ]]</para>
+                    <td><para style="terp_tblheader_General_Left_b">[[ a['inventory_number'] or '']]</para></td>
+                    <td><para style="terp_tblheader_General_Left_b">[[ m['date'] or '' ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_b"></para></td>
+                    <td><para style="terp_tblheader_General_Left_b">[[ m['operation_name'] or '' ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_b">[[ m['input_value'] or '' ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_b">[[ m['output_value'] or '' ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_b">1</para></td>
+                    <td><para style="terp_tblheader_General_Left_b">[[ m['now_value'] or '' ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_b">[[ m['year_depreciation_tax'] or '' ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_b">[[ m['amount_depreciation_accum'] or '' ]]</para></td>
+                </tr>
+            </blockTable>
+
+        </section>
+        <!--este blocktable es para el caso en que el grupo es Animales productivos y de trabajo-->
+         <section>
+             [[  group_of_active(objects)['name'] == 'Animals for work and productive use' or removeParentNode('section') ]]
+            <!--<para>[[ repeatIn(get_assets(objects),'a') ]]</para>-->
+            <blockTable colWidths="262.3,232.3,292.3" style="Table8">
+                <tr>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">ENTITY: [[ get_entity() ]]</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">CODE: [[ get_entity_code() ]]</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left">Model SC-1-05 SUB-LEDGER ANIMALS FOR WORK AND PRODUCTIVE USE</para>
+                    </td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="292.3,262.3,232.3" style="Table8">
+                <tr>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">DESCRIPTION OF ANIMALS (RACE,CROSSING):[[ a['name'] ]].[[ a['note'] ]]</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">USE OR PURPOSE:[[ a['purpose'] ]]</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">Sub-ledger No:SC-1-[[ get_document_number(objects) ]]</para>
+                    </td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="786.9" style="Table8">
+                <tr>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">OPERATING LOCATION AND AREA: [[ a['area'][1] ]]</para>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <para style="terp_tblheader_General_Centre">ACCOUNTING DATA</para>
+                    </td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="112.4,112.4,112.4,112.4,112.4,112.4,112.4" style="tablePageHeader_animal">
+                <tr>
+                    <td><para style="terp_tblheader_General_Left_a">No. IDENTIFICATION</para>
+                    </td>
+                    <td><para style="terp_tblheader_General_Centre_a">DESCRIPTION</para>
+                    </td>
+                    <td><para style="terp_tblheader_General_Left_a">ANIMAL VALUE</para>
+                    </td>
+                    <td><para style="terp_tblheader_General_Centre_a">MOVEMENT</para>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td><para style="terp_tblheader_General_Left_a">ANNUAL DEPRECIATION</para>
+                    </td>
+                </tr>
+                <tr>
+                    <td><para style="P1"></para>
+                    </td>
+                    <td><para style="P1"></para>
+                    </td>
+                    <td><para style="P1"></para>
+                    </td>
+                    <td><para style="terp_tblheader_General_Left_a">TRANSFER TO DEVELOPING ANIMALS</para>
+                    </td>
+                    <td><para style="terp_tblheader_General_Left_a">FOR OTHERS AREAS</para>
+                    </td>
+                    <td><para style="terp_tblheader_General_Left_a">A SELL SHEET</para>
+                    </td>
+                    <td><para style="P1"></para>
+                    </td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="112.4,112.4,112.4,112.4,112.4,112.4,112.4" style="Tabla1">
+                <tr>
+                    <para>[[ repeatIn(get_move(a),'m') ]]</para>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a"> [[ a['identification_number'] ]]</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Centre_a">[[ m['operation_name'] ]]</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">[[ m['initial_value'] ]]</para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a"></para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a"></para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a"></para>
+                    </td>
+                    <td>
+                        <para style="terp_tblheader_General_Left_a">[[ m['year_depreciation_tax'] ]]</para>
+                    </td>
+                </tr>
+            </blockTable>
+
+        </section>
+        <!--este blocktable es para el caso en que el grupo es Plantaciones permanentes-->
+        <section>
+            [[  group_of_active(objects)['name'] == 'Permanent plantations' or removeParentNode('section') ]]
+            <blockTable colWidths="262.3,232.3,292.3" style="Tabla1">
+                <tr>
+                    <td><para style="terp_tblheader_General_Left_a">ENTITY: [[ get_entity() ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">CODE: [[ get_entity_code() ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left">Model SC-1-06 SUB-LEDGER PERMANENT PLANTATIONS</para></td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="554.6,232.3" style="Tabla1">
+                <tr>
+                    <td><para style="terp_tblheader_General_Left_a">DESCRIPTION OF THE PLANTATION:[[ a['name'] a['note'] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">Sub-ledger No: SC-1-[[get_document_number(objects) ]]</para></td>
+                </tr>
+                <tr>
+                    <td><para style="terp_tblheader_General_Left_a">AREA THAT IS LOCATED: [[ a['area'][1] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">LIFE TIME:
+                        [[ a['line_ids'] ]] years old</para></td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="786.9" style="Tabla1">
+                <tr>
+                    <td><para style="terp_tblheader_General_Centre">ACCOUNTING DATA</para></td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="157.38,157.38,157.38,157.38,157.38" style="Tabla1">
+                <tr>
+                    <td><para style="terp_tblheader_General_Left_a">NO. INVENTORY</para></td>
+                    <td><para style="terp_tblheader_General_Centre_a">DESCRIPTION</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">DATE HIGH AS TANGIBLE FIXED ASSETS</para></td>
+                    <td><para style="terp_tblheader_General_Centre_a">VALUE</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">ANNUAL DEPRECIATION</para></td>
+                </tr>
+                <tr>
+                    <para>[[ repeatIn(get_move(a),'m') ]]</para>
+                    <td><para style="terp_tblheader_General_Left_a">[[ a['inventory_number'] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">[[ m['operation_name'] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">[[ m['date'] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">[[ m['initial_value'] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">[[ m['year_depreciation_tax'] ]]</para></td>
+                </tr>
+            </blockTable>
+
+        </section>
+        <!--este blocktable es para el caso en que el grupo es Otros-->
+        <!--<para>[[ repeatIn(get_assets(objects),'a') ]]</para>-->
+        <section>
+              [[ group_of_active(objects)['name'] == 'Others' or removeParentNode('section') ]]
+            <blockTable colWidths="262.3,232.3,292.3" style="Tabla1">
+                <tr>
+                    <td><para style="terp_tblheader_General_Left_a">ENTITY: [[ get_entity() ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">CODE: [[ get_entity_code() ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left">Model SUB-LEDGER OTHERS</para></td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="142.3,382.3,262.3" style="Tabla1">
+                <tr>
+                    <td><para style="terp_tblheader_General_Left_a">Sub-ledger No.</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">DESCRIPTION OF FIXED ASSETS:</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">RESPONSIBILITY AREA:</para></td>
+                </tr>
+                <tr>
+                    <td><para style="terp_tblheader_General_Left_a">SC-1-</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">[[ a['name'] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">[[ a['area'][1] ]]</para></td>
+                </tr>
+
+            </blockTable>
+            <blockTable colWidths="112.4,56.4,56.4,112.4,112.4,336.4" style="tablePageHeader_table">
+                <tr>
+                    <td><para style="terp_tblheader_General_Left_a">DEPRECIATION RATE</para></td>
+                    <td></td>
+                    <td></td>
+                    <td><para style="terp_tblheader_General_Left_a">INITIAL VALUE</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">SHELF LIFE</para></td>
+                    <td><para style="terp_tblheader_General_Left_a">OTHERS</para></td>
+                </tr>
+                <tr>
+                <td><para style="terp_tblheader_General_Left_a">[[ a['depreciation_tax'] ]] </para></td>
+                <td><para style="terp_tblheader_General_Left_a"></para></td>
+                <td><para style="terp_tblheader_General_Left_a"></para></td>
+                <td><para style="terp_tblheader_General_Left_a">[[ get_inicial_value(a)['initial_value'] ]]</para></td>
+                <td><para style="terp_tblheader_General_Left_a">[[ a['line_ids'] ]] years old</para></td>
+                <td><para style="terp_tblheader_General_Left_a"></para>[[ get_asset_module_other(a) ]]</td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="786.9" style="Tabla1">
+                <tr>
+                    <td>
+                        <para style="terp_tblheader_General_Centre">ACCOUNTING DATA</para>
+                    </td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="87.4,87.4,87.4,87.4,87.4,87.4,87.4,87.4,87.4" style="tablePageHeader_others">
+                <tr>
+                    <td><para style="pCenter">NO. INVENTORY</para>
+                    </td>
+                    <td><para style="pCenter">DATE</para>
+                    </td>
+                    <td><para style="pCenter">No. DOCUMENT</para>
+                    </td>
+                    <td><para style="pCenter">CONCEPT</para>
+                    </td>
+                    <td><para style="pCenter">MOVEMENT</para>
+                    </td>
+                    <td></td>
+                    <td><para style="pCenter">BALANCE</para>
+                    </td>
+                    <td><para style="pCenter">DEPRECIATION</para>
+                    </td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td><para style="P1"></para>
+                    </td>
+                    <td><para style="P1"></para>
+                    </td>
+                    <td><para style="P1"></para>
+                    </td>
+                    <td><para style="P1"></para>
+                    </td>
+                    <td><para style="pCenter">ENTRY</para>
+                    </td>
+                    <td><para style="pCenter">OUTPUT</para>
+                    </td>
+                    <td><para style="P1"></para>
+                    </td>
+                    <td><para style="pCenter">ANNUAL</para>
+                    </td>
+                    <td> <para style="pCenter">ACCUMULATED</para>
+                    </td>
+                </tr>
+            </blockTable>
+            <blockTable colWidths="87.4,87.4,87.4,87.4,87.4,87.4,87.4,87.4,87.4" style="Tabla1">
+                <tr>
+                    <para>[[ repeatIn(get_move(a),'m') ]]</para>
+                    <td><para style="terp_tblheader_General_Left_b">[[ a['inventory_number'] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_b">[[ m['date'] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_b"></para></td>
+                    <td><para style="terp_tblheader_General_Left_b">[[ m['operation_name'] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_b">[[ m['input_value'] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_b">[[ m['output_value'] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_b">[[ m['now_value'] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_b">[[ m['year_depreciation_tax'] ]]</para></td>
+                    <td><para style="terp_tblheader_General_Left_b">[[ m['amount_depreciation_accum'] ]]</para></td>
+                </tr>
+            </blockTable>
+         </section>
+
+    </story>
+</document>
+
+

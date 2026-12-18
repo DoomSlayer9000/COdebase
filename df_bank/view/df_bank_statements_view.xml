@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+	<!--15 noviembre 5:00pm  -->
+	<!--30 enero  vivian -->
+		<record id="df_statements_form_view" model="ir.ui.view">
+			<field name="name">account.bank.statement.form</field>
+			<field name="model">account.bank.statement</field>
+			<field name="inherit_id" ref="account_bank_statement_extensions.view_bank_statement_form_add_fields" />
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				 <!--Add fields -->	
+			  	<field name="name" position="replace"/>
+			  	<field name="period_id" position="replace">
+			  		<field  name="period_id"  attrs="{'readonly':[('line_ids','!=',False)]}" on_change="onchange_period(date_statement,period_id,context)" domain="[('state', '=', 'draft')]" /><!-- help="Date range for accounting."-->
+			  	</field>
+			  	<field name="date" position="replace">
+			  		<field name="date_statement" select="1" string="Emission Date" on_change="onchange_date_statement(account_select,date_statement,context)" attrs="{'readonly':['|',('account_select','=', False),('line_ids','!=',False)]}" options='{"rosend": true}' />	
+			  	</field>
+	  			<field name="date_statement" position="before">
+					<field name="reference" required="0" attrs="{'readonly':[('state','=', 'confirm')]}" options='{"rosend": true}'/> 
+				</field> 
+		    	<field name="reference" position="after">
+					<field name="statement_number" />
+				</field>
+				<field name="journal_id" position="replace">
+						<field name="journal_id" widget="selection" domain="[('type', '=', 'bank')]" attrs="{'readonly':['|',('state','=', 'confirm'),('line_ids','!=',False)]}" options='{"rosend": true}' />
+					</field>
+				<field name="journal_id" position="after">
+					<field name="select_account" invisible = "1"/>
+					<field name="account_select" colspan="2"  on_change="onchange_assigning_balance(account_select,select_account, date_statement,context) " select="1" attrs="{'readonly':['|','|',('journal_id','=', False),('state','=', 'confirm'),('line_ids','!=',False)]}" options='{"rosend": true, "nocreate": true}' domain="[('partner_id.id','=',partner_id),('parent_id','=',False),('blockaded_statement','=',False),('journal_id.id','=',journal_id)]"/> 
+				</field>
+				<field name="account_select" position="after">
+					<field name="agency_account" />
+				</field> 
+				<field name="balance_start" position="replace">
+					<field name="balance_start"  string="Balance start bank" readonly="1" />
+				</field>
+				<field name="balance_end_real" position="replace">
+					<field name="ending_balance_book"/>  
+				</field>
+				 <field name="reference" position="after">
+				 	<field name="visible_or_invisible" string="visible or invisible" invisible = "1"/>
+				 </field>
+				
+				  <field name="visible_or_invisible" position="after">
+					<field name="company_id_select" invisible = "1"/>
+				 </field>
+				 <field name="company_id_select" position="after">
+					<field name="partner_id" invisible = "1"/>
+				 </field>
+				 <field name="partner_id" position="after">
+					<field name="selected_document_ids" invisible = "1"/>
+				 </field>
+				<!--End add fields -->
+				<xpath expr="/form/notebook/page[@name='statement_line_ids']/field[@name='line_ids']" position="replace">
+					<!-- <field name="list_lines" /> -->
+					<group col="6">
+						<button name="function_select_document_memory" help= "Create transactions automatically from the selection of documents previously created in Treasury and Cash modules,they are in the states Deposited ,Transit, Confirmed and Processed,the latter is used for returns." type="object" icon="gtk-add" string = "manage documents" attrs="{'invisible':['|','|','|',('account_select','==',False),('journal_id','==',False),('state','=', 'confirm'),('date_statement','==', False)]}" context="{'date_ec': date_statement,'account': account_select}"/>
+						<label string="" colspan="4"/>
+					</group>
+					<newline/>
+					<group colspan = "8">
+						<field name="line_ids" nolabel="1" context="{'account': account_select,'date_ec': date_statement}" attrs="{'readonly':['|','|','|',('account_select','==',False),('journal_id','==',False),('state','=', 'confirm'),('date_statement','==',False)]}" on_change="onchange_line_ids(line_ids)">
+							   <tree string="Transactions">
+	                              <field name="sequence" readonly="0" invisible="1"/>
+	                              <field name="date"/>
+	                              <field name="lot" options='{"rosend": true}'/>
+	                              <field name="ref"/>
+	                              <field name="code"/>
+	                              <field name="partner_id" on_change="onchange_partner_id(partner_id)"/>
+	                              <!-- <field name="account_id" domain="[('journal_id','=',parent.journal_id), ('company_id', '=', parent.company_id)]" /> -->
+	                              <field name="analytic_account_id" groups="analytic.group_analytic_accounting" domain="[('company_id', '=', parent.company_id), ('type', '&lt;&gt;', 'view')]" invisible="1"  string="Analytic Account"/>
+	                              <field name="observation"/>                                    
+	                              <field name="amount"/>
+	                              <field name="equivalent_amount"/>
+	                              <field name="nature"/>
+	                              <field name="states"/>
+	                              <field name="returns_id" invisible="1"/>
+	                              <field name="returns_doc" invisible="1"/>
+	                              <button name="function_returns"  string="Returns" type="object" icon="gtk-ok" attrs="{'invisible': ['|',('returns_doc','=',True),('returns_id','!=',False)]}"/>
+	                        </tree>
+						</field>  
+					</group>
+				</xpath>
+				<xpath expr="//notebook/page[@string='Journal Entries']" position="replace"/>
+				<!--Others -->
+				<xpath expr="//notebook/page[@name='statement_line_ids']" position="after">
+					<page string="Others">
+						<field name="realized_by_id" colspan = "2" widget="selection"/>
+						<field name="approved_by_id" colspan = "2" widget="selection"/> 
+					</page>
+				</xpath> 
+				<!--End Others -->
+				<!--Notes -->
+				<xpath expr="//notebook/page[@string='Others']" position="after">
+					<page string="Notes">
+						<field name="observations" colspan ="4" />
+					</page>
+				</xpath> 
+				<!--End Notes-->
+			 	<!--Modifying statusbar -->
+				<field name="state" widget="statusbar" statusbar_visible="draft,confirm" position="replace">
+					<field name="state" widget="statusbar" statusbar_visible="draft,confirm" colspan="2"/>
+				</field> 
+				<!--End modifying statusbar -->
+				
+				<!--Compute Fields -->	
+				<field name="balance_end" position="replace"/>	
+			 	<button name="button_dummy" position="before">
+					<group colspan="2" col="8">
+						<field name="total_credits" />
+						<field name="total_debits"/> 
+						<field name="balance_end_bank" />
+						<field name="balance_end_real"  string="Proposed Final Balance" />
+						<field name="in_transit_income" />
+						<button name="function_see_transit_income" help= "" icon="terp-stock_zoom" string = "See" type="object" context="{'transit_income': 'transit_income','canceled_income': 'canceled_income'}"/>
+						<label string=""/>
+						<field name="in_transit_expenses" />
+						<button name="function_see_transit_expenses" help= "" icon="terp-stock_zoom" string = "See" type="object" context="{'transit_expenses': 'transit_expenses','canceled_expenses': 'canceled_expenses'}"/>
+						<field name="credits_indebit" />
+						<button name="function_see_credits_indebit" help= "" icon="terp-stock_zoom" string = "See" type="object" />
+						<label string=""/>
+						<field name="dedits_indebit" />
+						<button name="function_see_dedits_indebit" help= "" icon="terp-stock_zoom" string = "See" type="object" />
+						<field name="total_surcharge" />
+					</group>
+				</button> 
+				<button name="button_confirm_bank" states="draft" string="Confirm" type="object"  icon="terp-camera_test" position="replace">
+					<button name="button_confirm_statement_bank" states="draft" string="Confirm" type="object"  icon="terp-camera_test"/>
+				</button>
+				 <!-- End Compute Fields -->
+			</field>
+		</record>
+		<!-- Bank Transaction Statement Tree-->
+		<record id="df_bank_statement_tree_view" model="ir.ui.view">
+			<field name="name">account_bank_statement_tree</field>
+			<field name="model">account.bank.statement</field>
+			<field name="inherit_id" ref="account.view_bank_statement_tree" />
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				 <field name="name" position="replace"/>
+				 <field name="period_id" position="replace"/>
+				 <field name="journal_id" position="replace"/>
+				 <field name="date" position="replace">
+				 	<field name="date_statement"/>
+				 </field>
+				 <field name="date_statement" position="before">
+				 	<field name="statement_number" string="Number"/>
+				 </field>
+				 <field name="date_statement" position="after">
+				 	<field name="reference"/>
+				 </field>
+				 <field name="statement_number" position="before">
+				 	<field name="account_select"/>
+				 </field> 
+				 <field name="balance_start" position="after">
+				 	<field name="total_credits"/>
+				 </field>
+				 <field name="balance_end_real" position="before">
+				 	<field name="total_debits"/>
+				 </field>
+				  <field name="state" position="after">
+				 	<field name="visible_or_invisible" invisible = "1"/>
+				 </field>
+				 <field name="state" position="after">
+				 	<button name="function_undo"  string="Undo" type="object" icon="gtk-undelete" attrs="{'invisible': ['|',('visible_or_invisible','=',True),('conciliate','=',True)]}"/>
+				 </field>
+				 <xpath expr="//tree/button[@string='Confirm']" position="replace">
+				 	<button type="object" string="Confirm" name="button_confirm_statement_bank" states="draft" icon="terp-camera_test"/>
+				 </xpath>
+				 <xpath expr="//tree/button[@string='Cancel']" position="replace">
+				 	<button name="button_cancel" states="confirm" string="Cancel" type="object" icon="gtk-cancel" attrs="{'invisible': ['|',('visible_or_invisible','=',True),('conciliate','=',True)]}"/>
+				 </xpath>
+				 <xpath expr="//tree/button[@string='Cancel']" position="after">
+				 	<field name="conciliate" readonly = "1" />
+				 </xpath>
+			</field>
+		</record>
+		
+		<!-- Search view -->
+		 <record id="df_bank_statement_search_view" model="ir.ui.view">
+			<field name="name">df_bank_bank_statement_view</field>
+			<field name="model">account.bank.statement</field>
+			<field name="inherit_id" ref="account.view_account_bank_statement_filter" />
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<xpath expr="//search[@string='Search Bank Statements']" position="replace">
+				<search>
+					<group>
+                        <filter string="Draft" name="state_draft" domain="[('state','=','draft')]" icon="terp-document-new"/>
+                        <filter string="Open" name="state_open" domain="[('state','=','open')]" icon="terp-check"/>
+                        <filter string="Confirmed" name="state_confirmed" domain="[('state','=','confirm')]" icon="terp-camera_test"/>
+                        <separator orientation="vertical"/>
+                        <field name="date_statement"/>
+                        <field name="reference"/>
+                        <field name="journal_id" widget='selection' domain="[('type', '=', 'cash')]" />
+                        <field name="state"/>
+                        <field name="period_id" widget='selection'/>
+	                </group>
+	                <newline/>
+                    <group expand="0" string="Group By...">
+                        <filter string="Journal" context="{'group_by': 'journal_id'}" icon="terp-folder-orange"/>
+                        <filter string="State" context="{'group_by': 'state'}" icon="terp-stock_effects-object-colorize"/>
+                        <separator orientation="vertical"/>
+                        <filter string="Period" context="{'group_by': 'period_id'}" icon="terp-go-month"/>
+                        <separator orientation="vertical"/>
+                        <filter string="Bank Account" context="{'group_by': 'account_select'}" icon="terp-stock_format-default"/>
+                    </group>
+                </search>
+				</xpath>
+			</field>
+		</record> 
+			
+		<!--  Statements Action -->
+		<record id="df_action_bank_statements_form" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">account.bank.statement</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_bank_statement_tree_view"/> 
+		</record>
+		
+		 <record model="ir.actions.act_window.view" id="action_bank_statement_tree_bank">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_bank_statement_tree_view"/>
+            <field name="act_window_id" ref="df_action_bank_statements_form"/>
+        </record>
+        <record model="ir.actions.act_window.view" id="action_bank_statement_form_bank">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="df_statements_form_view"/>
+            <field name="act_window_id" ref="df_action_bank_statements_form"/>
+        </record>
+		<!-- Statements Action -->
+		<!--Statements Menu Item -->
+		<menuitem id="df_statements_item_menu" 
+					name="Account statements" 
+					parent="df_bank_group_menu"
+					action="df_action_bank_statements_form" 
+					sequence="0"/>	
+		<!-- End Statements Menu Item -->	
+	
+	</data>
+</openerp>

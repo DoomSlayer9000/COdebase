@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+		<!-- DELETE THE MENU OF THE VIEW  -->
+		<delete model="ir.values" search="[('name','=','General Ledger'),('model','=','account.account')]" />
+		<delete model="ir.values" search="[('name','=','Trial Balance'),('model','=','account.account')]" />
+		<!-- DELETE THE ACTIONS WINDOWS  -->
+		<delete model="ir.actions.act_window" search="[('name','=','Bank statements'),('res_model','=','account.bank.statement'),('src_model','=','account.journal')]"/>
+	</data>
+</openerp> 

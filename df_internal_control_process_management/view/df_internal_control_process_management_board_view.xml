@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>                
+        <record model="ir.ui.view" id="df_internal_control_process_management_board_form_view">
+          <field name="name">df.internal.control.ambient.board.form</field>
+          <field name="model">board.board</field>
+          <field name="type">form</field>
+          <field name="arch" type="xml">
+              <form string="Process Managment">
+                    <board style="2-1">
+                        <column>
+                            <action name="%(df_action_internal_control_objectivespecific_form)d" 
+                                    creatable="true" string="Tasks Objectives"/>
+                            <action name="%(df_action_internal_control_subprocess_form)d" 
+                                    creatable="true" string="Subprocesses"/>
+                        </column>
+                        <column> 
+                            <action name="%(df_action_internal_control_possiblenemanif_form)d" 
+                                    creatable="true" string="Possible Negative Manifestation"/>                                                   
+                        </column>                                              
+                    </board>
+              </form>
+          </field>
+        </record>    
+        
+        <record model="ir.actions.act_window" id="df_action_internal_control_ambient_board_form_view">
+            <field name="name">Process Managment Dashboard</field>                
+            <field name="res_model">board.board</field>		   
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="usage">menu</field>
+            <field name="view_id" ref="df_internal_control_process_management_board_form_view"/>
+        </record>
+
+	    <menuitem id="df_internal_control_process_management_menu" name="Process Management" 
+                  parent="df_internal_control_base.df_internal_control_dashboard_group_menu" 
+                  action="df_action_internal_control_ambient_board_form_view" sequence="2"/>
+       
+       <!--
+       =========================================================================
+                                Designing Main Board
+       ========================================================================= 
+       -->
+          <!-- 
+        =====================================================================        
+                Subprocess Graph
+        =====================================================================   
+        -->        
+        <record model="ir.ui.view" id="df_internal_control_process_graph_view">
+            <field name="name">df.internal.control.process.graph</field>
+            <field name="model">df.internal.control.process</field>
+            <field name="type">graph</field>
+            <field name="arch" type="xml">
+                <graph string="Total of Subprocess by Process" type="bar" orientation="vertical">
+                    <field name="other_name"/>
+                    <field name="subprocess_total"/>                    
+                </graph>
+            </field>
+        </record>
+        
+        <record model="ir.actions.act_window" id="df_action_internal_control_graph_view">
+            <field name="res_model">df.internal.control.process</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">graph</field>
+            <field name="view_id" ref="df_internal_control_process_graph_view"/>
+        </record>
+        
+        <record model="ir.ui.view" id="df_internal_control_board_form_view">
+            <field name="name">df.internal.control.board.form</field>
+            <field name="model">board.board</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Internal Control">
+                    <board style="2-1">
+                        <column>
+                            <action name="%(df_internal_control_process_management.df_action_internal_control_activity_form)d" 
+                                    creatable="true" string="Activities"/>
+                            <action name="%(df_internal_control_process_management.df_action_internal_control_organizational_unit_form)d" 
+                                    creatable="true" string="Organizationals Units"/>
+                        </column>
+                        <column>
+                            <action name="%(df_action_internal_control_graph_view)d" 
+                                    creatable="false" string="Total of Subprocess by Process"/> 
+                        </column>
+                    </board>
+                </form>
+            </field>
+        </record>    
+        
+        <record model="ir.actions.act_window" id="df_action_internal_board_form_view">
+            <field name="name">Internal Control Dashboard</field>                
+            <field name="res_model">board.board</field>        
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="usage">menu</field>
+            <field name="view_id" ref="df_internal_control_board_form_view"/>
+        </record>
+        
+        <menuitem id="df_internal_control_main_board_menu" 
+        			name="Internal Control" 
+                    parent="df_internal_control_base.df_internal_control_dashboard_group_menu" 
+        			sequence="1" action="df_action_internal_board_form_view"/>
+         
+    
+    </data>
+</openerp>

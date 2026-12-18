@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+     <data>
+        
+        <record id="sale_order_report" model="ir.ui.view">
+            <field name="name">Sale Order Report</field>
+            <field name="model">sale.order.report</field>
+            <field name="type">form</field>
+        	<field name="arch" type="xml">
+                <form string="Report Options">
+                    <separator colspan="4" string="Sale Order"/>
+                    <newline/>
+                    <field name="partner_selection"/>      
+                    <field name="state" />              
+                    <newline/>      
+                    <field name="customer_id" attrs="{'invisible': [('partner_selection','!=','customer')], 'required': [('partner_selection','=','customer')]}" domain="[('customer','=',True)]" />                          
+                    <separator string="Filters" colspan="4"/>
+                    <field name="filter" on_change="onchange_filter(filter, fiscalyear_id)" colspan="4"/>
+                    <separator string="Dates" colspan="4"/>
+                    <field name="date_from" attrs="{'readonly':[('filter', '!=', 'filter_date')], 'required':[('filter', '=', 'filter_date')]}" colspan="4"/>
+                    <field name="date_to" attrs="{'readonly':[('filter', '!=', 'filter_date')], 'required':[('filter', '=', 'filter_date')]}"  colspan="4"/>
+                    <separator colspan="4"/>
+                    <group col="4" colspan="4">
+                        <button icon="gtk-cancel" special="cancel" string="Cancel" colspan="2"/>
+                        <button icon="gtk-print" name="print_report" string="Print" context="{'partner_selection': partner_selection, 'state': state, 'customer_id': customer_id, 'filter': filter, 'date_from': date_from, 'date_to': date_to}" type="object" colspan="2" default_focus="1"/>
+                     </group>
+                </form>
+            </field>
+        </record>
+
+	<record id="df_sale_order_report" model="ir.actions.act_window">
+		<field name="name">Sale Order Action</field>
+		<field name="res_model">sale.order.report</field>
+		<field name="type">ir.actions.act_window</field>
+		<field name="view_type">form</field>
+		<field name="view_mode">tree,form</field>
+		<field name="view_id" ref="sale_order_report"/>
+		<field name="context">{}</field>
+		<field name="target">new</field>
+	</record>
+
+	<menuitem icon="STOCK_PRINT" name="Sale Order Report" action="df_sale_order_report" id="sale_order" parent="base.next_id_64"/>
+
+ 	</data>
+ </openerp>

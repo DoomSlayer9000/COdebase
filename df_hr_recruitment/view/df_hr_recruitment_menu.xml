@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	    <!-- Menus borrados del modulo hr_recuitment-->
+	    <delete model="ir.ui.menu" search="[('name','=','Stages'),('parent_id','=','Recruitment')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Degrees'),('parent_id','=','Recruitment')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Applicants'),('parent_id','=','Recruitment')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Sources of Applicants'),('parent_id','=','Recruitment')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Job Positions'),('parent_id','=','Recruitment')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Appraisal'),('parent_id','=','Appraisal')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Interview Requests'),('parent_id','=','Appraisal')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Recruitment'),('parent_id','=','Configuration')]" />
+		
+		<delete model="ir.actions.todo" search="[('action_id','=',ref('hr_recruitment.hr_recruitment_stage_form_installer'))]" />
+	    <delete model="ir.ui.view" search="[('name','=','hr.job.form1')]" />
+	 
+		<!-- hide surveys menus -->    
+		<record id="menu_recruitment_hide" model="ir.ui.menu.hider">
+			<field name="hidden_items"	eval="[(6, 0, [ref('survey.menu_surveys'),ref('survey.menu_define_survey'),ref('survey.menu_answer_surveys'),
+					ref('base.menu_lunch_reporting'),ref('survey.menu_reporting'),ref('survey.menu_survey_form'), 
+					ref('survey.menu_survey_page_form1'),ref('survey.menu_survey_type_form1'),ref('survey.menu_run_survey_form')])]" />
+		</record>
+		
+        <!-- Change menu sequence order -->            		
+		<menuitem id="hr.menu_hr_reporting" name="Reporting" parent="hr.menu_hr_root" sequence="130" />
+        <menuitem action="hr_recruitment.action_hr_recruitment_report_all" id="hr_recruitment.menu_hr_recruitment_report_all" parent="df_hr.df_hr_reporting_analysis_group_menu" sequence="0"/>
+        
+		<menuitem name="Recruitment" parent="hr.menu_hr_root"  id="base.menu_crm_case_job_req_main" groups="base.group_user" sequence="0"/>
+		
+		<menuitem name="Calls for candidates" parent="base.menu_crm_case_job_req_main" 
+							id="df_hr_recruitment_call_item_menu" 
+							action="df_action_hr_recruitment_call_tree" sequence="0" 
+							groups="base.group_hr_manager,base.group_hr_user"/>
+		<menuitem name="Candidates" parent="base.menu_crm_case_job_req_main" 
+							id="df_hr_recruitment_applicant_item_menu" 
+							action="df_action_hr_recruitment_applicant1_tree" 
+							sequence="1" groups="base.group_hr_manager,base.group_hr_user"/>
+		
+		<menuitem name="Recruitment" id="df_hr_classifier_recruitment_group_menu" parent="df_hr_base.df_hr_classifier_top_menu" sequence="2"/>
+	    <menuitem name="Recruitment sources" parent="df_hr_classifier_recruitment_group_menu" 
+		 					id="df_hr_recruitment_source_item_menu" 
+		 					action="df_action_hr_recruitment_source_tree" sequence="1" 
+		 					groups="base.group_hr_manager,base.group_hr_user"/>
+		<menuitem name="Delivery Documents" parent="df_hr_classifier_recruitment_group_menu" 
+		 					id="df_hr_recruitment_doc_item_menu" 
+		 					action="df_action_hr_recruitment_doc_tree" sequence="1" 
+		 					groups="base.group_hr_manager,base.group_hr_user"/>
+	   														
+	</data>
+</openerp> 

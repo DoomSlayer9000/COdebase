@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<!-- Bank account category action -->
+		<record id="df_action_automatic_payments_for_remote_banking" model="ir.actions.act_window">
+			<field name="name">Automatic Payments for Remote Banking</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.finance.document</field>
+			<field name="view_mode">tree</field>
+			<field name="view_id" ref="df_finance.df_finance_document_general_tree_view"/>
+			<field name="context">{}</field>
+			<field name="domain">[('type','=','automated_payments'),('nature','=','credit')]</field>
+			
+		</record>
+
+		<!-- Bank account category menu option -->
+		<menuitem id="df_automatic_payments_for_remote_banking_item_menu" 
+					name="Automatic payments for remote banking"
+					parent="df_bank_group_menu" 
+					action="df_action_automatic_payments_for_remote_banking" 
+					sequence="4" />
+
+	</data>
+</openerp>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+       
+	    <record id="df_maintenance_schedule_board_form_view" model="ir.ui.view">
+            <field name="name">df.maintenance.work.orders.board</field>
+            <field name="model">board.board</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="df_maintenance.df_maintenance_board_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="/form/board/column[1]" position="inside">
+                 <action name="%(df_action_maintenance_schedule_tree)d" string="Maintenance Schedule until today" />
+                </xpath>                
+            </field>
+            <!--
+            	<field name="arch" type="xml">
+                 <xpath expr="/form/board/column[1]" position="inside">
+                 <action name="%(df_action_maintenance_schedule_calendar_view)d" string="Maintenance Calendar"/>
+                </xpath>                
+            </field>
+             -->
+        </record> 
+
+    </data>
+</openerp>

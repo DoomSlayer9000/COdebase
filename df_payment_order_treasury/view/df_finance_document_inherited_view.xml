@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<openerp>
+	<data>
+		<record model="ir.ui.view" id="df_finance_document_inherit_view">
+			<field name="name">finance.document.form</field>
+			<field name="model">df.finance.document</field>
+			<field name="type">form</field>
+			<field eval="10" name="priority" />
+			<field name="inherit_id" ref="df_finance.df_finance_document_form_view" />
+			<field name="arch" type="xml" >
+				<xpath expr="//field[@name='company_bank_account_id']" position="attributes" >
+					<attribute name="on_change">onchange_company(company_id,emission_date,partner_id,company_bank_account_id,partner_bank_account_id,context)</attribute>
+                </xpath>
+                <xpath expr="//field[@name='emission_date']" position="replace" >
+                	<field name="emission_date" on_change="onchange_due(emission_date,partner_id,company_bank_account_id,partner_bank_account_id,context)" readonly="context.get('date_ec',False)" options='{"rosend": "1"}'/>
+                </xpath>
+                <xpath expr="//field[@name='partner_id']" position="attributes" >
+					<attribute name="on_change">onchange_partner(company_id,emission_date,partner_id,company_bank_account_id,partner_bank_account_id,context)</attribute>
+                </xpath>
+                <xpath expr="//field[@name='partner_bank_account_id']" position="attributes" >
+					<attribute name="on_change">onchange_partner_bank_account(company_id,emission_date,partner_id,company_bank_account_id,partner_bank_account_id,context)</attribute>
+                </xpath>
+				<xpath expr="//field[@name='company_id']" position="after" >
+					<field name="is_debit" invisible="1"/>
+					<field name="is_correct_document" invisible="1"/>
+					<field name="data_complete" invisible="1" />
+				</xpath>
+				<xpath expr="/form/notebook/page/field[@name='line_ids']" position="attributes" >
+					<attribute name="attrs">{'readonly':['|',('is_correct_document','=',True),('state','not in',['draft', 'processed'])]}</attribute>
+				</xpath>
+				<xpath expr="//page[@string='Notes']" position="after">
+						<page name="pay_ord_lines" string="Payment order lines" attrs="{'invisible':[('is_correct_document', '=', False)]}">
+<!-- 						Va en el domain ('type_doc','=',type), -->
+							<field name="pay_ord_line_ids" widget="many2many" nolabel="1" options='{"nocreate":true,"deletable":true,"list_view_options":{"view_id":"df_payment_order_treasury.df_payment_order_line_tree_override_view"},"form_view_options":{"readonly":true}}' 
+							attrs="{'readonly': ['|',('state','!=','draft'),('data_complete','=',False)]}"
+							domain="[('state','=','approved'),('blocked','=',False),('payment_order_reception_date','&lt;=',emission_date),('payment_order_partner','=',partner_id),('payment_order_bank_account','=',company_bank_account_id),('payment_order_is_debit','=',is_debit),'|',('payment_order_partner_bank_account','=',partner_bank_account_id),('payment_order_partner_bank_account','=',False)]"
+							context="{'nature':context.get('nature',' ')}">
+								<tree string="Solicitude Lines" context="{'nature':context.get('nature',' ')}">
+									<field name="payment_order_code" string="Code" />
+									<field name='reference' />
+									<field name='financial_id' />
+									<field name='account_analytic_id' groups="analytic.group_analytic_accounting"/>
+									<field name="payment_order_reception_date" string="Reception Date" />
+									<field name="payment_order_partner" string="Partner" />
+									<field name="payment_order_bank_account" string="Bank Account" />
+									<field name="payment_order_partner_bank_account" string="Partner Bank Account" />
+									<field name="receible_amount" />
+									<field name='amount' invisible='1'/>
+									<field name='state' />
+								</tree>
+							</field>
+						</page>
+				</xpath>
+			</field>
+		</record>
+	</data>
+</openerp>

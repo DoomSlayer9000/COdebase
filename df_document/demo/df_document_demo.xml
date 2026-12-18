@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+        
+		<record id="carpeta_documento" model="document.directory">
+			<field name="name">Mis Documentos</field>
+			<field name="parent_id" search="[('name','=','admin')]"/>
+		</record>
+		
+		<record id="soporte" model="df.document.support">
+			<field name="name">Soporte</field>
+		</record>
+		
+		<record id="tipo_procedencia" model="df.document.tprocedence">
+			<field name="name">Tipo Procedencia</field>
+		</record>
+				
+		<record id="procedencia" model="res.partner.address">
+			<field name="name">Procedencia</field>
+			<field name="zip">2</field>
+			<field name="fax">033-21-3337</field>
+			<field name="email">jose.inda@cav.desoft.cu</field>
+			<field name="phone">033-21-3337</field>
+			<field name="state_id" ref="df_base.res_country_state_8"/>
+			<field name="procedence_type" ref="tipo_procedencia"/>
+			<field model="res.country" name="country_id" ref="base.cu"/>
+		</record>
+				
+		<record id="doc1" model="ir.attachment">
+			<field name="name">Documento 1</field>
+			<field name="datas_fname">Documento 1</field>
+			<field name="classification">qualification_information</field>
+			<field name="support" ref="soporte"/>
+			<field name="means_of_production">txt</field>
+			<field name="procedence" ref="procedencia"/>
+			<field name="issue">Asunto</field>
+			<field name="location">Localizacion</field>
+			<field eval="time.strftime('%Y-%m-%d')" name="pending_date" />
+			<field name="state">created</field>
+			<field name="responsible" model="res.users" ref="base.user_root"/>
+			<field name="parent_id" ref="carpeta_documento"/>
+		</record>
+		
+		<record id="doc2" model="ir.attachment">
+			<field name="name">Documento 2</field>
+			<field name="datas_fname">Documento 2</field>
+			<field name="classification">qualification_information</field>
+			<field name="support" ref="soporte"/>
+			<field name="means_of_production">txt</field>
+			<field name="procedence" ref="procedencia"/>
+			<field name="issue">Asunto</field>
+			<field name="location">Localizacion</field>
+			<field eval="time.strftime('%Y-%m-%d')" name="pending_date" />
+			<field name="state">created</field>
+			<field name="responsible" model="res.users" ref="base.user_root"/>
+			<field name="parent_id" ref="carpeta_documento"/>
+		</record>
+		
+		<record id="doc3" model="ir.attachment">
+			<field name="name">Documento 3</field>
+			<field name="datas_fname">Documento 3</field>
+			<field name="classification">qualification_information</field>
+			<field name="support" ref="soporte"/>
+			<field name="means_of_production">txt</field>
+			<field name="procedence" ref="procedencia"/>
+			<field name="issue">Asunto</field>
+			<field name="location">Localizacion</field>
+			<field eval="time.strftime('%Y-%m-%d')" name="pending_date" />
+			<field name="state">created</field>
+			<field name="responsible" model="res.users" ref="base.user_root"/>
+			<field name="parent_id" ref="carpeta_documento"/>
+		</record>
+	</data>
+</openerp>

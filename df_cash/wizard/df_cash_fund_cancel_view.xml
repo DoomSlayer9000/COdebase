@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+            <record model="ir.ui.view" id="df_cash_fund_cancel_view">
+                <field name="name">df.cash.fund.cancel.form</field>
+                <field name="model">df.cash.fund.cancel</field>
+                <field name="type">form</field>
+                <field name="arch" type="xml">
+                    <form string="Cash Deposit">
+   						<field name="company_id" on_change="onchange_company_data(company_id,context)" groups="base.group_multi_company"/>
+   						<field name="company_bank_account_id" on_change="onchange_company_bank_account(company_id,company_bank_account_id,context)"/>
+   						<field name="type_id" domain="[('type','=','cash_deposit')]" options='{"nocreate": true}'/>
+   						<field name="emission_date" />
+   						<field name="deposit_date" />
+   						<field name="bank_slip" />
+   						<!-- <field name="concept_id" /> -->
+   						<field name="indicator_id" />
+   						<field name="analytic_id" />
+   						<field name="received_by" />
+   						<field name="delivered_by" />
+   						<field name="reduce_fund" invisible="not context.get('reduce_fund',False)" required="context.get('reduce_fund',False)"/>
+						<label string=""/>
+						<button string="Deposit" name="save_deposit_information" type="object" icon="gtk-ok"/>
+                    </form>
+                </field>
+            </record>
+
+	</data>
+</openerp>

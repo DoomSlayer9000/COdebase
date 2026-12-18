@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<record model="res.groups" id="group_purchase_need_consultant">
+			<field name="category_id" ref="base.module_category_purchase_management"/>
+			<field name="name">Need Consultant</field>
+		</record>
+
+		<!-- Purchase User now inherit from Purchase Need Consultant -->
+		<record id="purchase.group_purchase_user" model="res.groups">
+			<field name="implied_ids" eval="[(4, ref('group_purchase_need_consultant'))]" />
+		</record>
+
+		<record model="ir.ui.menu" id="base.menu_purchase_root">
+			<field name="groups_id"
+				eval="[(4, ref('group_purchase_need_consultant'))]" />
+		</record>
+		
+		<record model="ir.ui.menu" id="purchase.menu_procurement_management">
+			<field name="groups_id"
+				eval="[(4, ref('group_purchase_need_consultant'))]" />
+		</record>
+
+	</data>
+</openerp>

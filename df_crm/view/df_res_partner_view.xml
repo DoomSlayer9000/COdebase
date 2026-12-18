@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+		
+		<!-- Show calls, oportunities, meetings and emails from History page -->
+		<record id="df_crm_view_crm_partner_info_form1_inherit" model="ir.ui.view">
+            <field name="name">df.crm.view.crm.partner.info.form1.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="crm.view_crm_partner_info_form1"/>
+            <field name="arch" type="xml">
+            
+                <tree string="Leads and Opportunities" position="attributes">
+                    <attribute name="options">{"addable": null, "deletable": false}</attribute>
+                    
+                </tree>
+                
+                <field name="opportunity_ids" position="attributes">
+                    <attribute name="readonly">True</attribute>
+                </field>
+            
+                
+                <tree string="Meetings" position="replace"> </tree>
+                <field name="meeting_ids" position="attributes">
+                    <attribute name="readonly">True</attribute>
+                </field>
+                
+                <tree string="Phone Calls" position="attributes">
+                    <attribute name="options">{"addable": null, "deletable": false}</attribute>
+                </tree>
+                                
+                <field name="phonecall_ids" position="attributes">
+                    <attribute name="readonly">True</attribute>
+                </field>
+                
+                
+                
+                <button name="stage_previous" position="replace"> </button>
+                <button name="stage_next" position="replace"> </button>
+                <button name="case_cancel" position="replace"> </button>
+                <button name="case_open" position="replace"> </button>
+                <button name="case_close" position="replace"> </button>
+                <button name="convert_opportunity" position="replace"> </button>
+                <button name="case_escalate" position="replace"> </button>
+                
+                 
+                
+                <button name="case_cancel" position="replace"> </button>
+                <button name="case_open" position="replace"> </button>
+                <button name="case_close" position="replace"> </button>
+                <button name="case_pending" position="replace"> </button>
+                
+               
+            </field>
+        </record>
+   
+       
+    </data>
+</openerp>

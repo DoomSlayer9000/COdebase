@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <!-- Sub Process Form -->		 
+		 <record model="ir.ui.view" id="df_internal_control_subprocess_form_view">
+                <field name="name">df.internal.control.subprocess.form</field>
+                <field name="model">df.internal.control.subprocess</field>                
+                <field name="type">form</field>                
+                <field name="arch" type="xml">    
+                    <form string="Subprocess" options='{"duplicate": false}'>
+                        <field name="name" colspan="4"/>   
+                        <field name="process_id" required="not context.get('process',False)" 
+                                   invisible="context.get('process',False)"
+                                   colspan="4"/>
+                        <notebook colspan="4">
+                            <page string="Subprocess Responsibles per Organizationals Units"
+                            	invisible="context.get('org_unit', False)" 
+                            	attrs="{'invisible': [('responsible_state', '=', False)]}">
+                                <field name="unit_subprocess_responsible_ids" nolabel="1" 
+                                colspan="4" context="{'activities': activity_ids}"/>
+                            </page>
+                            <page string="Activities">
+                                <field name="activity_ids" nolabel="1" 
+                                colspan="4" context="{'subprocess': 'subprocess'}">
+                                	<tree>
+                                		<field name="name"/>
+                                    </tree>
+								</field>
+                            </page>
+                            <page string="Specific Objectives">
+                                <field name="objectivespecific_ids" nolabel="1" colspan="4"/>
+                            </page>
+                            <page string="Description">                            
+                                <field name="description" widget="text_wiki" nolabel="1" colspan="4"/>
+                            </page>
+                        </notebook>
+                        <field name="responsible_state" invisible="1"/>
+                    </form>                                                           
+                </field>                        
+         </record>                     
+        
+        <!-- Sub Process View -->
+            <record model="ir.ui.view" id="df_internal_control_subprocess_tree_view">
+                <field name="name">df.internal.control.subprocess.tree</field>
+                <field name="model">df.internal.control.subprocess</field>
+                <field name="type">tree</field>
+                <field name="arch" type="xml">                   
+                    <tree string="Subprocesses">
+                        <field name="name"/>
+                        <field name="process_id"/>
+                    </tree>                    
+                </field>
+            </record>
+        
+        <!-- Subprocess Search -->
+         <record model="ir.ui.view" id="df_internal_control_subprocess_search_view">
+            <field name="name">df.internal.control.subprocess.search</field>
+            <field name="model">df.internal.control.subprocess</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">                   
+                <search>
+                    <field name="name"/>
+                    <separator orientation="vertical"/>
+                    <field name="process_id" widget="selection"/>
+                    <separator orientation="vertical"/>                      
+                    <newline/>
+                    <group string="Group by ...">
+                        <filter string="Process" icon="STOCK_EXECUTE" domain="[]" context="{'group_by':'process_id'}" help="Group to the subprocess according process"/>
+                    </group>                                         
+                </search>                    
+            </field>
+         </record>            		
+        <!-- Actions -->                    
+            <record model="ir.actions.act_window" id="df_action_internal_control_subprocess_form">                                
+                <field name="res_model">df.internal.control.subprocess</field>		   
+                <field name="view_type">form</field>
+                <field name="view_mode">tree,form</field>           
+                <field name="search_view_id" ref="df_internal_control_subprocess_search_view"/>
+                <field name="limit">20</field>                    
+            </record>
+
+        <!-- Menus -->
+
+		<menuitem id="df_internal_control_process_management_process_specific_objective_subprocess_item_menu" 
+                  name="Subprocess" 
+                  parent="df_internal_control_base.df_internal_control_process_management_top_menu" 
+                  action="df_action_internal_control_subprocess_form"
+                  groups="df_internal_control_base.group_internal_control_manager,df_internal_control_base.group_internal_control_user"
+                  sequence="3"/>        
+    
+    </data>
+</openerp>
+ 

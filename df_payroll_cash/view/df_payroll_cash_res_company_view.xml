@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<record id="df_view_company_form_inherit_payroll_cash" model="ir.ui.view">
+            <field name="name">df.res.company.form.inherit</field>
+            <field name="model">res.company</field>
+            <field name="type">form</field>
+            <field name="priority">3</field>
+            <field name="inherit_id" ref="df_account.df_view_company_inherit_1_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//page[@string='Configuration']" position="inside">
+                	<group col="8" colspan="4" string="Payroll Account">
+                		<field name="property_payroll_payable"/>
+                		<field name="property_diverse_account_payable"/>
+                	</group>
+                </xpath>
+            </field>
+		</record>
+	</data>
+</openerp>

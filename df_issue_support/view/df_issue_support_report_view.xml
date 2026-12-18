@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+
+		<record id="df_issue_support_orders_solved_cl_prod_tree_view" model="ir.ui.view">
+			<field name="name">df.orders.solved.cl.prod.tree.view</field>
+			<field name="model">df.issue.support.orders.solved.cl.prod.report</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Orders Solved by Client/Product">
+					<field name="partner" />
+					<field name="product" />
+					<field name="order_quantity" />
+					<field name="solved_quantity" />
+				</tree>
+			</field>
+		</record>		
+		
+		<record id="df_avg_solution_time_tree_view" model="ir.ui.view">
+			<field name="name">df.avg.solution.time.tree.view</field>
+			<field name="model">df.issue.support.avg.solution.time.cl.prod</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Issue Solution Time Average by Product">					
+					<field name="product" />
+                    <field name="issue_quantity" />
+                    <field name="issue_solved_this_month" />
+                    <field name="issue_solved_last_months" />
+                    <field name="solved_quantity" />
+                    <field name="percent" />
+                    <field name="sol_time_avg" />
+				</tree>
+			</field>
+		</record>
+
+		<record model="ir.ui.view" id="df_issue_support_by_responsible_graph_view">
+			<field name="name">df.issue.support.by.responsible.graph</field>
+			<field name="model">df.issue.support.by.responsible.report</field>
+			<field name="type">graph</field>
+			<field name="arch" type="xml">
+				<graph string="Responsible Assigned Issues Percent">
+					<field name="responsible" />
+					<field name="number" />
+				</graph>
+			</field>
+		</record>
+		
+		<record model="ir.ui.view" id="df_issue_support_by_responsible_tree_view">
+			<field name="name">df.issue.support.by.responsible.tree</field>
+			<field name="model">df.issue.support.by.responsible.report</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Responsible Assigned Issues Percent">
+					<field name="responsible" />
+					<field name="number" />
+				</tree>
+			</field>
+		</record>
+		
+		<record model="ir.ui.view" id="df_issue_support_orders_solved_graph_view">
+			<field name="name">df.issue.support.orders.solved.graph</field>
+			<field name="model">df.issue.support.orders.solved.report</field>
+			<field name="type">graph</field>
+			<field name="arch" type="xml">
+				<graph string="Orders Solved Percent">
+					<field name="name" />
+					<field name="quantity" />
+				</graph>
+			</field>
+		</record>
+		
+		<record model="ir.ui.view" id="df_issue_support_orders_solved_tree_view">
+			<field name="name">df.issue.support.orders.solved.tree</field>
+			<field name="model">df.issue.support.orders.solved.report</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Orders Solved Percent">
+					<field name="name" />
+					<field name="quantity" />
+				</tree>
+			</field>
+		</record>
+
+		<record model="ir.ui.view" id="df_issue_support_channel_percent_graph_view">
+			<field name="name">df.issue.support.channel.percent.graph</field>
+			<field name="model">df.issue.support.channel.percent.report</field>
+			<field name="type">graph</field>
+			<field name="arch" type="xml">
+				<graph string="Channel Response Percent">
+					<field name="name" />
+					<field name="quantity" />
+				</graph>
+			</field>
+		</record>
+		
+		<record model="ir.ui.view" id="df_issue_support_channel_percent_tree_view">
+			<field name="name">df.issue.support.channel.percent.tree</field>
+			<field name="model">df.issue.support.channel.percent.report</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Channel Response Percent">
+					<field name="name" />
+					<field name="quantity" />
+				</tree>
+			</field>
+		</record>
+
+		<record model="ir.ui.view"
+			id="df_issue_support_first_line_solution_percent_graph_view">
+			<field name="name">df.issue.support.first.line.solution.percent.graph</field>
+			<field name="model">df.issue.support.first.line.solution.percent.report</field>
+			<field name="type">graph</field>
+			<field name="arch" type="xml">
+				<graph string="Solution Percent By Level" >
+					<field name="name" />
+					<field name="quantity" />
+				</graph>
+			</field>
+		</record>
+		
+		<record model="ir.ui.view"
+			id="df_issue_support_first_line_solution_percent_tree_view">
+			<field name="name">df.issue.support.first.line.solution.percent.tree</field>
+			<field name="model">df.issue.support.first.line.solution.percent.report</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Solution Percent By Level">
+					<field name="name" />
+					<field name="quantity" />
+				</tree>
+			</field>
+		</record>
+
+		<record model="ir.ui.view" id="df_issue_support_orders_verified_graph_view">
+			<field name="name">df.orders.verified.graph</field>
+			<field name="model">df.issue.support.orders.verified.report</field>
+			<field name="type">graph</field>
+			<field name="arch" type="xml">
+				<graph string="Orders Verified Percent">
+					<field name="name" />
+					<field name="quantity" />
+				</graph>
+			</field>
+		</record>
+		
+		<record model="ir.ui.view" id="df_issue_support_orders_verified_tree_view">
+			<field name="name">df.orders.verified.tree</field>
+			<field name="model">df.issue.support.orders.verified.report</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Orders Verified Percent">
+					<field name="name" />
+					<field name="quantity" />
+				</tree>
+			</field>
+		</record>
+		
+		<record model="ir.ui.view" id="df_issue_support_out_of_time_report_tree_view">
+            <field name="name">df.issue.support.out.of.time.report.tree</field>
+            <field name="model">df.issue.support.out.of.time.report</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Issues Out of Time">
+                    <field name="name" />
+                    <field name="partner" />
+                    <field name="product" />
+                    <field name="time" />                    
+                </tree>
+            </field>
+        </record>
+
+		<record id="df_action_orders_verified_graph_view" model="ir.actions.act_window">
+			<field name="name">Orders Verified Graph </field>
+			<field name="res_model">df.issue.support.orders.verified.report</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">graph</field>
+			<field name="view_id" ref="df_issue_support_orders_verified_graph_view" />
+		</record>
+
+		<record id="df_action_issue_by_responsible_graph" model="ir.actions.act_window">
+			<field name="name">Issue by Responsible Graph </field>
+			<field name="res_model">df.issue.support.by.responsible.report</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">graph</field>
+			<field name="view_id" ref="df_issue_support_by_responsible_graph_view" />
+		</record>
+
+		<record id="df_action_issue_support_orders_solved_graph" model="ir.actions.act_window">
+			<field name="name">Orders Solved Graph </field>
+			<field name="res_model">df.issue.support.orders.solved.report</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">graph</field>
+			<field name="view_id" ref="df_issue_support_orders_solved_graph_view" />
+		</record>
+
+		<record id="df_action_issue_support_first_line_solution_percent_graph"
+			model="ir.actions.act_window">
+			<field name="name">Issues Solved in First Level Graph </field>
+			<field name="res_model">df.issue.support.first.line.solution.percent.report</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">graph</field>
+			<field name="view_id"
+				ref="df_issue_support_first_line_solution_percent_graph_view" />
+		</record>
+
+		<record id="df_action_issue_support_channel_percent_graph"
+			model="ir.actions.act_window">
+			<field name="name">Channel Response Percent </field>
+			<field name="res_model">df.issue.support.channel.percent.report</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">graph</field>
+			<field name="view_id" ref="df_issue_support_channel_percent_graph_view" />
+		</record>
+
+		<record id="df_action_issue_support_orders_solved_cl_prod_tree" model="ir.actions.act_window">
+			<field name="name">Orders Solved by Client/Product </field>
+			<field name="res_model">df.issue.support.orders.solved.cl.prod.report</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree</field>
+			<field name="view_id" ref="df_issue_support_orders_solved_cl_prod_tree_view" />
+		</record>
+		
+		<record id="df_action_issues_out_of_time_report_tree" model="ir.actions.act_window">
+            <field name="name">Issues Out of Time</field>
+            <field name="res_model">df.issue.support.out.of.time.report</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_issue_support_out_of_time_report_tree_view" />
+        </record>
+
+		<record id="df_action_avg_solution_time_tree" model="ir.actions.act_window">
+			<field name="name">Issue Solution Time Average by Product</field>
+			<field name="res_model">df.issue.support.avg.solution.time.cl.prod</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree</field>
+			<field name="view_id" ref="df_avg_solution_time_tree_view" />
+		</record>
+		
+		
+		<record id="df_board_support_perf_report_form_view" model="ir.ui.view">
+			<field name="name">df.board.support.perf.report.form.view</field>
+			<field name="model">board.board</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Support Performance Report">
+					<board style="2-1">
+						<column >
+							<action
+								name="%(df_issue_support.df_action_issue_by_responsible_graph)d"
+								string="Responsible Assigned Issues Percent" />
+							<action
+								name="%(df_issue_support.df_action_issue_support_orders_solved_cl_prod_tree)d"
+								string="Orders Solved by Client/Product" />
+							<action
+								name="%(df_issue_support.df_action_issue_support_orders_solved_graph)d"
+								string="Orders Solved Percent" />
+							<action
+								name="%(df_issue_support.df_action_issue_support_channel_percent_graph)d"
+								string="Channel Response Percent" />
+							<action name="%(df_issue_support.df_action_avg_solution_time_tree)d"
+								string="Issue Solution Time Average by Product" />
+							<action
+								name="%(df_issue_support.df_action_issue_support_first_line_solution_percent_graph)d"
+								string="Solution Percent By Level"/>
+							<action
+								name="%(df_issue_support.df_action_orders_verified_graph_view)d"
+								string="Orders Verified Percent" />
+							<action
+                                name="%(df_issue_support.df_action_issues_out_of_time_report_tree)d"
+                                string="Issues Out of Time" />	
+						</column>
+						<column />
+					</board>
+				</form>
+			</field>
+		</record>
+		
+		<record id="df_board_support_perf_first_level_report_form_view" model="ir.ui.view">
+			<field name="name">df.board.support.perf.first.level.report.form.view</field>
+			<field name="model">board.board</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Support Performance Report">
+					<board style="2-1">
+						<column >
+							<action
+								name="%(df_issue_support.df_action_issue_by_responsible_graph)d"
+								string="Responsible Assigned Issues Percent" />
+							<action
+								name="%(df_issue_support.df_action_issue_support_orders_solved_cl_prod_tree)d"
+								string="Orders Solved by Client/Product" />							
+							<action name="%(df_issue_support.df_action_avg_solution_time_tree)d"
+								string="Issue Solution Time Average by Product" />
+							<action
+								name="%(df_issue_support.df_action_issue_support_first_line_solution_percent_graph)d"
+								string="Solution Percent By Level"/>								
+						</column>
+						<column />
+					</board>
+				</form>
+			</field>
+		</record>
+
+		<record id="df_action_board_support_perf_report_form" model="ir.actions.act_window">
+			<field name="name">Support Performance Report</field>
+			<field name="res_model">board.board</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="view_id" ref="df_board_support_perf_report_form_view" />
+		</record>
+
+		<menuitem id="df_issue_support_reporting_group_menu" name="Reporting"
+			parent="df_issue_support_group_menu" sequence="10" />
+				
+
+		<menuitem id="df_issue_support_printables_item_menu" name="Printables"
+			parent="df_issue_support_reporting_group_menu" sequence="1" />
+            	
+<!--             	<menuitem name="Issue By Client" id="df_issue_support_by_partner_jasper_menu_item"  -->
+<!--             		action="df_action_issue_support_by_partner_jasper_wizard_form"  -->
+<!--             		parent="df_issue_support_printables_item_menu"  sequence="0"/> -->
+<!--             	<menuitem name="Issue By Product" id="df_issue_support_by_product_jasper_menu_item"  -->
+<!--             		action="df_action_issue_support_by_product_jasper_wizard_form"  -->
+<!--             		parent="df_issue_support_printables_item_menu"  sequence="0"/> -->
+            	<menuitem id="df_issue_support_solved_by_KB_item_menu" name="Issues Solved by KB" 
+					action="df_action_issue_support_solved_by_KB_wizard"
+					parent="df_issue_support_printables_item_menu" sequence="1" />
+            	<menuitem name="Issue Register" id="df_issue_support_by_departament_report_menu_item" 
+            		action="df_action_issue_support_by_department_report_wizard" 
+            		parent="df_issue_support_printables_item_menu"  sequence="2"/> 
+                <menuitem name="By Client" id="df_issue_support_by_partner_report_menu_item" 
+                	action="df_action_issue_support_by_partner_jasper_wizard_form" 
+                	parent="df_issue_support_printables_item_menu"  sequence="3"/>
+                <menuitem name="By Product" id="df_issue_support_by_product_report_menu_item" 
+                	action="df_action_issue_support_by_product_jasper_wizard_form" 
+                	parent="df_issue_support_printables_item_menu"  sequence="4"/>
+                <menuitem name="Avg Times" id="df_issue_support_avg_times_report_menu_item" 
+                	action="df_action_issue_support_avg_times_report_wizard" 
+                	parent="df_issue_support_printables_item_menu"  sequence="5"/>
+                <menuitem name="Solved Times" id="df_issue_support_medium_solved_times_report_menu_item" 
+                	action="df_action_issue_support_medium_solved_time_report_wizard" 
+                	parent="df_issue_support_printables_item_menu"  sequence="6"/>
+		        <menuitem id="df_issue_support_by_channel_item_menu" name="By Channel"
+					action="df_action_issue_support_channel_wizard_form" 
+					parent="df_issue_support_printables_item_menu" sequence="7" />
+				<menuitem id="df_issue_support_by_verified_service_item_menu" name="Verified Issues" 
+					action="df_action_issue_support_by_verified_service_wizard_form"
+					parent="df_issue_support_printables_item_menu" sequence="8" />
+				<menuitem id="df_issue_support_and_channel_response_report_item_menu"
+					name="Response Channel " action="df_action_issue_support_channel_response_wizard"
+					parent="df_issue_support_printables_item_menu" sequence="9" /> 
+				<menuitem name="Planned Visits by Client" id="df_issue_planned_visits_by_partner_report_menu_item" 
+                	action="df_action_issue_planned_visits_by_partner_report_wizard" 
+                	parent="df_issue_support_printables_item_menu"  sequence="10"/>
+       <!--    <menuitem id="df_issue_support_hours_exceeded_contract_item_menu" name="Hours Exceeded the contract"
+					action="df_action_issue_support_hours_exceeded_contract_wizard_form" 
+					parent="df_issue_support_printables_item_menu" sequence="11" />  -->
+				<menuitem id="df_issue_support_planified_calls_item_menu" name="Phone calls" 
+					action="df_action_issue_support_planified_calls_wizard"
+					parent="df_issue_support_printables_item_menu" sequence="11" />
+
+		<menuitem id="df_issue_support_dashboard_group_menu" name="Dashboard"
+			parent="df_issue_support_reporting_group_menu" sequence="2" />
+
+			<menuitem id="df_support_perf_report_board_item_menu" name="Support Performance Report"
+				action="df_action_issue_support_perf_report_wizard" parent="df_issue_support_dashboard_group_menu"
+				sequence="3" />
+
+
+	</data>
+</openerp>
+    

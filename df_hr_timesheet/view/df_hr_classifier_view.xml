@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		 
+
+		<!-- ======================== Nocturnal Rank ======================== -->
+		<record id="df_hr_classifier_nocturnal_rank_view_tree" model="ir.ui.view">
+			<field name="name">df.hr.classifier.nocturnal.rank.tree</field>
+			<field name="model">df.hr.classifier.nocturnal.rank</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Nocturnal Ranks List" editable="bottom">
+					<field name="name" selection="1" required="1" />
+					<field name="initial_time" widget="float_time" selection="1"
+						required="1" on_change="on_change_time(initial_time,end_time)" />
+					<field name="end_time" widget="float_time" selection="1"
+						required="1" on_change="on_change_time(initial_time,end_time)" />
+					<field name="hours" selection="1" />
+					<field name="rank_tax" selection="1" required="1" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_nocturnal_rank_view_tree_select" model="ir.ui.view">
+			<field name="name">df.hr.classifier.nocturnal.rank.tree.select</field>
+			<field name="model">df.hr.classifier.nocturnal.rank</field>
+			<field name="type">tree</field>
+			<field name="priority">-1</field>
+			<field name="arch" type="xml">
+				<tree string="Nocturnal Ranks List">
+					<field name="name" selection="1" />
+					<field name="initial_time" widget="float_time" selection="1" />
+					<field name="end_time" widget="float_time" selection="1" />
+					<field name="hours" selection="1" />
+					<field name="rank_tax" selection="1" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_nocturnal_rank_view_form" model="ir.ui.view">
+			<field name="name">df.hr.classifier.nocturnal.rank.form</field>
+			<field name="model">df.hr.classifier.nocturnal.rank</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Nocturnal Rank">
+					<field name="name" colspan="2" />
+					<newline />
+					<group colspan="6" col="6">
+						<field name="initial_time" on_change="on_change_time(initial_time,end_time)"
+							widget="float_time" />
+						<field name="end_time" on_change="on_change_time(initial_time,end_time)"
+							widget="float_time" />
+						<field name="hours" widget="float_time" />
+					</group>
+					<newline />
+					<field name="rank_tax" colspan="2" />
+				</form>
+			</field>
+		</record>
+
+		<record id="df_hr_classifier_nocturnal_rank_view_search" model="ir.ui.view">
+			<field name="name">df.hr.classifier.nocturnal.rank.search
+			</field>
+			<field name="model">df.hr.classifier.nocturnal.rank</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Nocturnal Rank">
+					<field name="name" />
+					<field name="initial_time" />
+					<field name="end_time" />
+				</search>
+			</field>
+		</record>
+
+		<record id="df_action_hr_classifier_nocturnal_rank" model="ir.actions.act_window">
+			<field name="name">Nocturnal Ranks</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.classifier.nocturnal.rank</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_hr_classifier_nocturnal_rank_view_tree" />
+		</record>
+
+		 
+
+	</data>
+</openerp>

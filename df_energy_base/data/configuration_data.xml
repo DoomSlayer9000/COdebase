@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data noupdate="1">
+        <!--
+		Resource: product.uom
+		-->
+		<record id="product_uom_lt" model="product.uom">
+            <field name="category_id" ref="product.product_uom_categ_unit"/>
+            <field name="name">Lt</field>
+            <field name="factor" eval="1.0"/>
+            <field name="rounding" eval="1.0"/>
+        </record>
+        <record id="product_uom_milesl" model="product.uom">
+            <field name="category_id" ref="product.product_uom_categ_unit"/>
+            <field name="name">MilesL</field>
+            <field name="factor" eval="1.0"/>
+            <field name="rounding" eval="1.0"/>
+        </record>
+        <record id="product_uom_mwh" model="product.uom">
+            <field name="category_id" ref="product.product_uom_categ_unit"/>
+            <field name="name">MWh</field>
+            <field name="factor" eval="1.0"/>
+            <field name="rounding" eval="1.0"/>
+        </record>
+        <record id="product_uom_unidad" model="product.uom">
+            <field name="category_id" ref="product.product_uom_categ_unit"/>
+            <field name="name">Unidad</field>
+            <field name="factor" eval="1.0"/>
+            <field name="rounding" eval="1.0"/>
+        </record>
+        <record id="product_uom_kwh" model="product.uom">
+            <field name="category_id" ref="product.product_uom_categ_unit"/>
+            <field name="name">KWh</field>
+            <field name="factor" eval="1.0"/>
+            <field name="rounding" eval="1.0"/>
+        </record>
+        <record id="product_uom_mileskms" model="product.uom">
+            <field name="category_id" ref="product.product_uom_categ_unit"/>
+            <field name="name">Miles de kms</field>
+            <field name="factor" eval="1.0"/>
+            <field name="rounding" eval="1.0"/>
+        </record>
+        
+        
+        
+        
+        <!--
+		Resource: df.energy.generic
+		-->
+        <record id="generic_gasolina_motor" model="df.energy.generic">
+            <field name="name">Gasolina Motor</field>
+            <field name="conversion_factor">0.00</field>
+            <field name="liters_tons">0.00</field>
+            <field name="caloric_value">0.00</field>
+        </record>
+        
+        <record id="generic_gasolina_regular" model="df.energy.generic">
+            <field name="name">Gasolina Regular</field>
+            <field name="conversion_factor">0.00</field>
+            <field name="liters_tons">0.00</field>
+            <field name="caloric_value">0.00</field>
+        </record>
+        
+        <record id="generic_gasolina_especial" model="df.energy.generic">
+            <field name="name">Gasolina Especial</field>
+            <field name="conversion_factor">0.00</field>
+            <field name="liters_tons">0.00</field>
+            <field name="caloric_value">0.00</field>
+        </record>
+        
+        <record id="generic_gasolina_avion" model="df.energy.generic">
+            <field name="name">Gasolina de Aviación o  Superespecial</field>
+            <field name="conversion_factor">0.00</field>
+            <field name="liters_tons">0.00</field>
+            <field name="caloric_value">0.00</field>
+        </record>
+        
+        <record id="generic_diesel" model="df.energy.generic">
+            <field name="name">Diesel</field>
+            <field name="conversion_factor">0.00</field>
+            <field name="liters_tons">0.00</field>
+            <field name="caloric_value">0.00</field>
+        </record>
+        
+        <record id="generic_grasas" model="df.energy.generic">
+            <field name="name">Grasas</field>
+            <field name="conversion_factor">0.00</field>
+            <field name="liters_tons">0.00</field>
+            <field name="caloric_value">0.00</field>
+        </record>
+        
+        <record id="generic_aceite_lubricante" model="df.energy.generic">
+            <field name="name">Aceite Lubricante</field>
+            <field name="conversion_factor">0.00</field>
+            <field name="liters_tons">0.00</field>
+            <field name="caloric_value">0.00</field>
+        </record>
+        
+        <record id="generic_gas" model="df.energy.generic">
+            <field name="name">Gas</field>
+            <field name="conversion_factor">0.00</field>
+            <field name="liters_tons">0.00</field>
+            <field name="caloric_value">0.00</field>
+        </record>
+        
+        <record id="generic_electricidad" model="df.energy.generic">
+            <field name="name">Electricidad</field>
+            <field name="conversion_factor">0.00</field>
+            <field name="liters_tons">0.00</field>
+            <field name="caloric_value">0.00</field>
+        </record>
+        
+        
+        
+        <!--
+		Resource: df.df.energy.type
+		-->		
+		<record id="types_gasolina_motor_83" model="df.energy.type">
+            <field name="name">Gasolina Motor (83 Octanos)</field>
+            <field name="uom_id" ref="product_uom_milesl"/>
+            <field name="row">040</field>
+            <field name="generic_id" ref="generic_gasolina_motor"/>
+        </record>
+        <record id="types_gasolina_regular_90" model="df.energy.type">
+            <field name="name">Gasolina Regular (90 Octanos)</field>
+            <field name="uom_id" ref="product_uom_milesl"/>
+            <field name="row">041</field>
+            <field name="generic_id" ref="generic_gasolina_regular"/>            
+        </record>
+        <record id="types_gasolina_especial_94" model="df.energy.type">
+            <field name="name">Gasolina Especial (94 Octanos)</field>
+            <field name="uom_id" ref="product_uom_milesl"/>
+            <field name="row">042</field>
+            <field name="generic_id" ref="generic_gasolina_especial"/>            
+        </record>
+        <record id="types_gasolina_avion_100" model="df.energy.type">
+            <field name="name">Gasolina de Aviación o Superespecial (100 Octanos)</field>
+            <field name="uom_id" ref="product_uom_milesl"/>
+            <field name="row">098</field>
+            <field name="generic_id" ref="generic_gasolina_avion"/>            
+        </record>
+        <record id="types_diesel_especial" model="df.energy.type">
+            <field name="name">Combustible Diesel Especial</field>
+            <field name="uom_id" ref="product_uom_milesl"/>
+            <field name="row">120</field>
+            <field name="generic_id" ref="generic_diesel"/>            
+        </record>
+        <record id="types_diesel_regular" model="df.energy.type">
+            <field name="name">Combustible Diesel Regular</field>
+            <field name="uom_id" ref="product_uom_milesl"/>
+            <field name="row">140</field>
+            <field name="generic_id" ref="generic_diesel"/>            
+        </record>
+        <record id="types_grasas" model="df.energy.type">
+            <field name="name" >Grasas</field>
+            <field name="uom_id" ref="product_uom_milesl"/>           
+            <field name="row">200</field>
+            <field name="generic_id" ref="generic_grasas"/>            
+        </record>
+        <record id="types_aceite_lubricante_motor" model="df.energy.type">
+            <field name="name">Aceite Lubricante Motor</field>
+            <field name="uom_id" ref="product_uom_milesl"/>
+            <field name="row">220</field>
+            <field name="generic_id" ref="generic_aceite_lubricante"/>            
+        </record>
+        <record id="types_aceite_lubricante_transmision" model="df.energy.type">
+            <field name="name">Aceite Lubricante Transmisión</field>
+            <field name="uom_id" ref="product_uom_milesl"/>
+            <field name="row">235</field>
+            <field name="generic_id" ref="generic_aceite_lubricante"/>            
+        </record>
+        <record id="types_aceite_lubricante_industrial" model="df.energy.type">
+            <field name="name">Aceite Lubricante Industrial</field>
+            <field name="uom_id" ref="product_uom_milesl"/>
+            <field name="row">260</field>
+            <field name="generic_id" ref="generic_aceite_lubricante"/>            
+        </record>
+        <record id="types_otros_lubricante" model="df.energy.type">
+            <field name="name">Otros Lubricantes</field>
+            <field name="uom_id" ref="product_uom_milesl"/>
+            <field name="row">275</field>
+            <field name="generic_id" ref="generic_aceite_lubricante"/>            
+        </record>
+        <record id="types_glp1" model="df.energy.type">
+            <field name="name">GLP facturado en unidades de volumen</field>
+            <field name="uom_id" ref="product_uom_milesl"/>
+            <field name="row">360</field>
+            <field name="generic_id" ref="generic_gas"/>            
+        </record>
+        <record id="types_glp2" model="df.energy.type">
+            <field name="name">GLP facturado en unidades de masa</field>
+            <field name="uom_id" ref="product_uom_mwh"/>
+            <field name="row">370</field>
+            <field name="generic_id" ref="generic_gas"/> 
+        </record>
+        <record id="types_energia_electrica" model="df.energy.type">
+            <field name="name">Energía eléctrica consumida de la red</field>
+            <field name="uom_id" ref="product_uom_mwh"/>
+            <field name="row">950</field>
+            <field name="generic_id" ref="generic_electricidad"/>            
+        </record>
+        
+         <!--
+		Resource: df.energy.source
+		-->		
+		<record id="energy_source_diesel_regular" model="df.energy.source">
+            <field name="code">1</field>
+            <field name="name">Diesel Regular</field>
+            <field name="price">0.99</field>
+            <field name="currency_id" ref="df_base.res_currency_CUC"/>
+            <field name="uom_id" ref="product_uom_lt"/>
+            <field name="type_id" ref="types_diesel_regular"/>
+        </record>
+        <record id="energy_source_gasolina_regular" model="df.energy.source">
+            <field name="code">2</field>
+            <field name="name">Gasolina Regular</field>
+            <field name="price">1.00</field>
+            <field name="currency_id" ref="df_base.res_currency_CUC"/>
+            <field name="uom_id" ref="product_uom_lt"/>
+            <field name="type_id" ref="types_gasolina_regular_90"/>
+        </record>
+        
+        
+        
+        
+    </data>
+</openerp>

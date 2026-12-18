@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<openerp>
+    <data>    
+    	<!-- Workflow the depreciation line -->
+        <record model="workflow" id="account_asset_depreciation_line_wkf">
+		<field name="name">account.asset.depreciation.line.wkf</field>
+		<field name="osv">account.asset.depreciation.line</field>
+		<field name="on_create">True</field>
+	</record>			       
+	<record model="workflow.activity" id="account_asset_depreciation_line_act_draft">
+		<field name="wkf_id" ref="account_asset_depreciation_line_wkf"/>
+		<field name="flow_start">True</field>
+		<field name="name">draft</field>
+		<field name="kind">function</field>
+		<field name="action">move_draft()</field>
+	</record>
+        <record model="workflow.activity" id="account_asset_depreciation_line_act_ready">
+		<field name="wkf_id" ref="account_asset_depreciation_line_wkf" />
+		<field name="name">ready</field>
+		<field name="kind">function</field>
+		<field name="action">move_ready()</field>
+	</record>
+	<record model="workflow.activity" id="account_asset_depreciation_line_act_posted">
+		<field name="wkf_id" ref="account_asset_depreciation_line_wkf" />
+		<field name="name">posted</field>
+		<field name="kind">function</field>
+		<field name="action">move_posted()</field>
+	</record>
+    <!--<record model="workflow.activity" id="account_asset_depreciation_line_act_set_draft">-->
+		<!--<field name="wkf_id" ref="account_asset_depreciation_line_wkf" />-->
+		<!--<field name="flow_stop">True</field>-->
+		<!--<field name="name">set_draft</field>-->
+		<!--<field name="kind">function</field>-->
+		<!--<field name="action">set_to_draft()</field>-->
+	<!--</record>-->
+	<!-- Workflow transitions -->
+	<record model="workflow.transition" id="account_asset_depreciation_line_act_t1">
+		<field name="act_from" ref="account_asset_depreciation_line_act_draft" />
+		<field name="act_to" ref="account_asset_depreciation_line_act_ready" />
+		<field name="signal">move_ready</field>
+	</record>
+    <!--<record model="workflow.transition" id="account_asset_depreciation_line_act_t1">-->
+		<!--<field name="act_from" ref="account_asset_depreciation_line_act_set_draft" />-->
+		<!--<field name="act_to" ref="account_asset_depreciation_line_act_ready" />-->
+		<!--<field name="signal">move_ready</field>-->
+	<!--</record>-->
+	<record model="workflow.transition" id="account_asset_depreciation_line_act_t2">
+		<field name="act_from" ref="account_asset_depreciation_line_act_ready" />
+		<field name="act_to" ref="account_asset_depreciation_line_act_posted" />
+		<field name="signal">move_posted</field>
+	</record>
+    <record model="workflow.transition" id="account_asset_depreciation_line_act_t3">
+		<field name="act_from" ref="account_asset_depreciation_line_act_posted" />
+		<field name="act_to" ref="account_asset_depreciation_line_act_draft" />
+		<field name="signal">move_draft</field>
+	</record>
+    <record model="workflow.transition" id="account_asset_depreciation_line_act_t4">
+		<field name="act_from" ref="account_asset_depreciation_line_act_ready" />
+		<field name="act_to" ref="account_asset_depreciation_line_act_draft" />
+		<field name="signal">move_draft</field>
+	</record>
+    </data>
+</openerp>

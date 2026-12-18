@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<openerp>
+	<data>
+		<record id="resource_rule" model="ir.rule">
+			<field name="name">Resource multi company rule</field>
+			<field model="ir.model" name="model_id" search="[('model','=','resource.resource')]"/>
+			<field eval="True" name="global" />
+			<field name="domain_force">['|',('company_id','=',False),('company_id','child_of',[user.company_id.id])]
+			</field>
+		</record>
+		<record id="my_employee_rule" model="ir.rule">
+			<field name="name">My employee rule</field>
+			<field model="ir.model" name="model_id" ref="model_hr_employee"/>
+			<field name="domain_force">[('user_id.id','=',user.id)]</field>
+			<field name="groups" eval="[(4,ref('group_hr_my_user'))]"/>
+        	<field name="perm_write" eval="False"/>
+        	<field name="perm_create" eval="False"/>
+        	<field name="perm_unlink" eval="False"/>
+		</record>
+		<record id="hr_job_rule" model="ir.rule">
+			<field name="name">Job multi company rule</field>
+			<field model="ir.model" name="model_id" ref="model_hr_job" />
+			<field eval="True" name="global" />
+			<field name="domain_force">['|',('company_id','=',False),('company_id','child_of',[user.company_id.id])]
+			</field>
+		</record>
+		<record id="df_hr_position_rule" model="ir.rule">
+			<field name="name">Position multi company rule</field>
+			<field model="ir.model" name="model_id" ref="model_df_hr_position" />
+			<field eval="True" name="global" />
+			<field name="domain_force">['|',('company_id','=',False),('company_id','child_of',[user.company_id.id])]
+			</field>
+		</record>		
+	</data>
+</openerp>

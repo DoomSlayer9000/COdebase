@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+
+		<!-- Watch Types-->
+        <record id="df_hr_watch_type_view_tree" model="ir.ui.view">
+	         <field name="name">df.hr.watch.type.view.tree</field>
+	         <field name="model">df.hr.watch.type</field>
+	         <field name="type">tree</field>
+	         <field name="arch" type="xml">
+	             <tree string="Watch Types" editable="bottom">
+	                 <field name="name" selection="1"/>
+	             </tree>
+	         </field>
+        </record> 	
+        
+        <record id="df_hr_watch_type_view_tree_select" model="ir.ui.view">
+	         <field name="name">df.hr.watch.type.view.tree.select</field>
+	         <field name="model">df.hr.watch.type</field>
+	         <field name="type">tree</field>
+			<field name="priority">-1</field>
+	         <field name="arch" type="xml">
+	             <tree string="Watch Types">
+	                 <field name="name" selection="1"/>
+	             </tree>
+	         </field>
+        </record> 	
+        
+        <record id="df_hr_watch_type_view_form" model="ir.ui.view">
+	         <field name="name">df.hr.watch.type.view.form</field>
+	         <field name="model">df.hr.watch.type</field>
+	         <field name="type">form</field>
+	         <field name="arch" type="xml">
+	             <form string="Watch Type">
+	                 <field name="name"/>
+	             </form>
+	         </field>
+        </record> 
+        
+        <!-- Watch Roles-->
+        <record id="df_hr_watch_role_view_tree" model="ir.ui.view">
+	         <field name="name">df.hr.watch.role.view.tree</field>
+	         <field name="model">df.hr.watch.role</field>
+	         <field name="type">tree</field>
+	         <field name="arch" type="xml">
+	             <tree string="Watch Roles" editable="bottom">
+	                 <field name="code" invisible="1"/>
+	                 <field name="name" selection="1"/>
+	             </tree>
+	         </field>
+        </record> 	
+        
+        <record id="df_hr_watch_role_view_tree_select" model="ir.ui.view">
+	         <field name="name">df.hr.watch.role.view.tree.select</field>
+	         <field name="model">df.hr.watch.role</field>
+	         <field name="type">tree</field>
+			<field name="priority">-1</field>
+	         <field name="arch" type="xml">
+	             <tree string="Watch Roles">
+	                 <field name="code" invisible="1"/>
+	                 <field name="name" selection="1"/>
+	             </tree>
+	         </field>
+        </record> 	
+        
+        <record id="df_hr_watch_role_view_form" model="ir.ui.view">
+	         <field name="name">df.hr.watch.role.view.form</field>
+	         <field name="model">df.hr.watch.role</field>
+	         <field name="type">form</field>
+	         <field name="arch" type="xml">
+	             <form string="Watch Role">
+	                 <field name="code" invisible="1"/>
+	                 <field name="name"/>
+	             </form>
+	         </field>
+        </record> 
+		
+        <!-- Watches -->
+        <record id="df_hr_watch_view_tree" model="ir.ui.view">
+	         <field name="name">df.hr.watch.view.tree</field>
+	         <field name="model">df.hr.watch</field>
+	         <field name="type">tree</field>
+	         <field name="arch" type="xml">
+	             <tree string="Watches" editable="bottom">
+	                 <field name="code" selection="1" options='{"regex":"(^[0-9]+$)"}'/>
+	                 <field name="name" selection="1"/>
+	                 <field name="type_id" selection="1"/>
+	                 <field name="role_id" selection="1"/>
+	                 <field name="location"/>
+	                 <field name="company_id" invisible="1"/>
+	             </tree>
+	         </field>
+        </record> 	
+        
+        <record id="df_hr_watch_view_tree_select" model="ir.ui.view">
+	         <field name="name">df.hr.watch.view.tree.select</field>
+	         <field name="model">df.hr.watch</field>
+	         <field name="type">tree</field>
+			<field name="priority">-1</field>
+	         <field name="arch" type="xml">
+	             <tree string="Watches">
+	                 <field name="code" selection="1"/>
+	                 <field name="name" selection="1"/>
+	                 <field name="type_id" selection="1"/>
+	                 <field name="role_id" selection="1"/>
+	                 <field name="location"/>
+	                 <field name="company_id" invisible="1"/>
+	             </tree>
+	         </field>
+        </record> 	
+        
+        <record id="df_hr_watch_view_form" model="ir.ui.view">
+	         <field name="name">df.hr.watch.view.form</field>
+	         <field name="model">df.hr.watch</field>
+	         <field name="type">form</field>
+	         <field name="arch" type="xml">
+	             <form string="Watch">
+	                 <field name="code"/>
+	                 <field name="name"/>
+	                 <newline/>
+	                 <field name="type_id"/>
+	                 <field name="role_id"/>
+	                 <newline/>
+	                 <field name="location"/>
+	                 <field name="company_id" invisible="1"/>
+	             </form>
+	         </field>
+        </record> 	
+        
+        
+		<!-- RES.COMPANY -->
+		<record id="df_hr_base_company_view_form_inherit2" model="ir.ui.view">
+			<field name="name">df.hr.base.company.view.form.inherit2</field>
+			<field name="model">res.company</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="df_hr.df_hr_base_company_view_form_inherit" />
+			<field name="arch" type="xml">
+				<xpath expr="//group[@string='Work Time Treatment']" position="after">
+				        <group col="10" colspan="8" string="Extra Hours Treatment">
+						    <field name="pay_extra_hours" />
+							<field name="pay_nocturnity" />
+							<newline/>
+							<group colspan="8" col="6" attrs="{'invisible':[('pay_extra_hours','=',False)]}">
+							    <separator string="About extra hours"  colspan="8"/>
+							    <newline/>							    
+							    <field name="extra_hour_before" />
+								<field name="extra_hour_after" />
+							    <field name="extra_hour_max" />
+							</group>
+						</group>
+						<newline />
+						<field name="use_watches_control_attendance"/> 
+						<newline />
+						<group colspan="4" col="8" string="Attendance Control Watches Configuration" attrs="{'invisible':[('use_watches_control_attendance','=',False)]}">
+							<newline/>
+							<group col="4" colspan="4">
+								<field name="watch_files_path" colspan="4" attrs="{'required':[('use_watches_control_attendance','=',True)]}"/>
+								<newline/>
+								<separator colspan="4" string="Watches" />
+								<newline/>
+								<field name="watch_ids" nolabel="1" colspan="4" attrs="{'required':[('use_watches_control_attendance','=',True)]}"/>
+							</group>							 
+						</group>
+						<newline />
+				</xpath>
+			</field>
+		</record>
+		<record id="df_hr_timesheet_sheet_inherit" model="ir.ui.view">
+			<field name="name">df.hr.timesheet.sheet.inherit</field>
+			<field name="model">res.company</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="hr_timesheet_sheet.hr_timesheet_sheet_company" />
+			<field name="arch" type="xml">				
+				<xpath expr="//field[@name='timesheet_range']" position="attributes">
+					<attribute name="invisible">True</attribute>
+				</xpath>
+				<xpath expr="//field[@name='timesheet_max_difference']" position="attributes">
+					<attribute name="invisible">True</attribute>
+				</xpath>				
+				<xpath expr='//separator[@string="Timesheets"]' position="attributes">
+					<attribute name="invisible">True</attribute>
+				</xpath>
+			</field>
+		</record>
+	</data>
+</openerp>

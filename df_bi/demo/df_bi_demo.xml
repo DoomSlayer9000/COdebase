@@ -1,0 +1,776 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<record id="df_bi_fact_database_0" model="df.bi.fact.database">
+			<field name="connection_type">port</field>
+			<field name="name">Base de datos mantenimiento</field>
+			<field name="db_password">xxxx</field>
+			<field eval="5432" name="db_port"/>
+			<field name="db_name">xxxx</field>
+			<field name="db_login">xxxx</field>
+			<field name="db_host">localhost</field>
+			<field name="type">postgres</field>
+		</record>
+		<function model="df.bi.fact.database" name="update_vals" eval="[[ref('df_bi_fact_database_0')]]"/>
+	</data>
+	<data>
+		<record id="df_bi_schema_0" model="df.bi.schema">
+			<field name="note">Esquema que agrupa los cubos del módulo mantenimiento.</field>
+			<field name="database_id" ref="df_bi_fact_database_0"/>
+			<field name="name">Mantenimiento</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_database_tables_0" model="df.bi.database.tables">
+			<field name="table_db_name">h_orden_trabajo</field>
+			<field name="fact_database_id" ref="df_bi_fact_database_0"/>
+			<field eval="0" name="hide"/>
+			<field name="name">h_orden_trabajo</field>
+			<field name="db_schema">public</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_cube_0" model="df.bi.cube">
+			<field name="schema_id" ref="df_bi_schema_0"/>
+			<field name="name">Orden de trabajo</field>
+			<field name="fact_table" ref="df_bi_database_tables_0"/>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_database_columns_0" model="df.bi.database.columns">
+			<field eval="0" name="hide"/>
+			<field eval="0" name="primary_key"/>
+			<field name="column_db_name">id_fecha</field>
+			<field name="table_id" ref="df_bi_database_tables_0"/>
+			<field name="type">varchar</field>
+			<field name="esquema_padre">public</field>
+			<field name="name">id_fecha</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_database_tables_1" model="df.bi.database.tables">
+			<field name="table_db_name">dim_fecha</field>
+			<field name="fact_database_id" ref="df_bi_fact_database_0"/>
+			<field eval="0" name="hide"/>
+			<field name="name">dim_fecha</field>
+			<field name="db_schema">public</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_database_columns_1" model="df.bi.database.columns">
+			<field eval="0" name="hide"/>
+			<field eval="0" name="primary_key"/>
+			<field name="column_db_name">id_fecha</field>
+			<field name="table_id" ref="df_bi_database_tables_1"/>
+			<field name="type">varchar</field>
+			<field name="esquema_padre">public</field>
+			<field name="name">id_fecha</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_dimension_0" model="df.bi.dimension">
+			<field name="table" ref="df_bi_database_tables_1"/>
+			<field name="primary_key" ref="df_bi_database_columns_1"/>
+			<field name="name">Fecha_mantenimiento</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_dimension_usage_0" model="df.bi.dimension.usage">
+			<field name="dimension" ref="df_bi_dimension_0"/>
+			<field name="name">Fecha_mantenimiento</field>
+			<field name="cube_id" ref="df_bi_cube_0"/>
+			<field name="foreign_key" ref="df_bi_database_columns_0"/>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_hierarchy_0" model="df.bi.hierarchy">
+			<field name="dimension_id" ref="df_bi_dimension_0"/>
+			<field name="name">Fecha_mantenimiento</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_level_0" model="df.bi.level">
+			<field name="hierarchy_id" ref="df_bi_hierarchy_0"/>
+			<field eval="0" name="label_attribute"/>
+			<field name="name">anno</field>
+			<field name="label">Año</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_database_columns_3" model="df.bi.database.columns">
+			<field eval="0" name="hide"/>
+			<field eval="0" name="primary_key"/>
+			<field name="column_db_name">anno</field>
+			<field name="table_id" ref="df_bi_database_tables_1"/>
+			<field name="type">varchar</field>
+			<field name="esquema_padre">public</field>
+			<field name="name">anno</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_attribute_0" model="df.bi.attribute">
+			<field name="level_id" ref="df_bi_level_0"/>
+			<field name="name">anno</field>
+			<field name="columns" ref="df_bi_database_columns_3"/>
+			<field name="order">asc</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_level_1" model="df.bi.level">
+			<field name="hierarchy_id" ref="df_bi_hierarchy_0"/>
+			<field name="label_attribute">semestre_nombre_corto</field>
+			<field name="name">semestre</field>
+			<field name="label">Semestre</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_database_columns_4" model="df.bi.database.columns">
+			<field eval="0" name="hide"/>
+			<field eval="0" name="primary_key"/>
+			<field name="column_db_name">semestre</field>
+			<field name="table_id" ref="df_bi_database_tables_1"/>
+			<field name="type">varchar</field>
+			<field name="esquema_padre">public</field>
+			<field name="name">semestre</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_attribute_1" model="df.bi.attribute">
+			<field name="level_id" ref="df_bi_level_1"/>
+			<field name="name">semestre</field>
+			<field name="columns" ref="df_bi_database_columns_4"/>
+			<field name="order">asc</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_database_columns_5" model="df.bi.database.columns">
+			<field eval="0" name="hide"/>
+			<field eval="0" name="primary_key"/>
+			<field name="column_db_name">semestre_nombre</field>
+			<field name="table_id" ref="df_bi_database_tables_1"/>
+			<field name="type">varchar</field>
+			<field name="esquema_padre">public</field>
+			<field name="name">semestre_nombre</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_attribute_2" model="df.bi.attribute">
+			<field name="level_id" ref="df_bi_level_1"/>
+			<field name="name">semestre_nombre</field>
+			<field name="columns" ref="df_bi_database_columns_5"/>
+			<field eval="False" name="order"/>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_database_columns_6" model="df.bi.database.columns">
+			<field eval="0" name="hide"/>
+			<field eval="0" name="primary_key"/>
+			<field name="column_db_name">semestre_nombre_corto</field>
+			<field name="table_id" ref="df_bi_database_tables_1"/>
+			<field name="type">varchar</field>
+			<field name="esquema_padre">public</field>
+			<field name="name">semestre_nombre_corto</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_attribute_3" model="df.bi.attribute">
+			<field name="level_id" ref="df_bi_level_1"/>
+			<field name="name">semestre_nombre_corto</field>
+			<field name="columns" ref="df_bi_database_columns_6"/>
+			<field eval="False" name="order"/>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_level_2" model="df.bi.level">
+			<field name="hierarchy_id" ref="df_bi_hierarchy_0"/>
+			<field name="label_attribute">tirmestre_nombre_corto</field>
+			<field name="name">trimestre</field>
+			<field name="label">Trimestre</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_database_columns_7" model="df.bi.database.columns">
+			<field eval="0" name="hide"/>
+			<field eval="0" name="primary_key"/>
+			<field name="column_db_name">trimestre</field>
+			<field name="table_id" ref="df_bi_database_tables_1"/>
+			<field name="type">varchar</field>
+			<field name="esquema_padre">public</field>
+			<field name="name">trimestre</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_attribute_4" model="df.bi.attribute">
+			<field name="level_id" ref="df_bi_level_2"/>
+			<field name="name">trimestre</field>
+			<field name="columns" ref="df_bi_database_columns_7"/>
+			<field name="order">asc</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_database_columns_8" model="df.bi.database.columns">
+			<field eval="0" name="hide"/>
+			<field eval="0" name="primary_key"/>
+			<field name="column_db_name">trimestre_nombre</field>
+			<field name="table_id" ref="df_bi_database_tables_1"/>
+			<field name="type">varchar</field>
+			<field name="esquema_padre">public</field>
+			<field name="name">trimestre_nombre</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_attribute_5" model="df.bi.attribute">
+			<field name="level_id" ref="df_bi_level_2"/>
+			<field name="name">trimestre_nombre</field>
+			<field name="columns" ref="df_bi_database_columns_8"/>
+			<field eval="False" name="order"/>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_database_columns_9" model="df.bi.database.columns">
+			<field eval="0" name="hide"/>
+			<field eval="0" name="primary_key"/>
+			<field name="column_db_name">trimestre_nombre_corto</field>
+			<field name="table_id" ref="df_bi_database_tables_1"/>
+			<field name="type">varchar</field>
+			<field name="esquema_padre">public</field>
+			<field name="name">trimestre_nombre_corto</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_attribute_6" model="df.bi.attribute">
+			<field name="level_id" ref="df_bi_level_2"/>
+			<field name="name">trimestre-nombre_corto</field>
+			<field name="columns" ref="df_bi_database_columns_9"/>
+			<field eval="False" name="order"/>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_level_3" model="df.bi.level">
+			<field name="hierarchy_id" ref="df_bi_hierarchy_0"/>
+			<field name="label_attribute">mes_nombre</field>
+			<field name="name">mes</field>
+			<field name="label">Mes</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_database_columns_10" model="df.bi.database.columns">
+			<field eval="0" name="hide"/>
+			<field eval="0" name="primary_key"/>
+			<field name="column_db_name">mes</field>
+			<field name="table_id" ref="df_bi_database_tables_1"/>
+			<field name="type">varchar</field>
+			<field name="esquema_padre">public</field>
+			<field name="name">mes</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_attribute_7" model="df.bi.attribute">
+			<field name="level_id" ref="df_bi_level_3"/>
+			<field name="name">mes</field>
+			<field name="columns" ref="df_bi_database_columns_10"/>
+			<field name="order">asc</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_database_columns_11" model="df.bi.database.columns">
+			<field eval="0" name="hide"/>
+			<field eval="0" name="primary_key"/>
+			<field name="column_db_name">mes_nombre</field>
+			<field name="table_id" ref="df_bi_database_tables_1"/>
+			<field name="type">varchar</field>
+			<field name="esquema_padre">public</field>
+			<field name="name">mes_nombre</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_attribute_8" model="df.bi.attribute">
+			<field name="level_id" ref="df_bi_level_3"/>
+			<field name="name">mes_nombre</field>
+			<field name="columns" ref="df_bi_database_columns_11"/>
+			<field eval="False" name="order"/>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_database_columns_12" model="df.bi.database.columns">
+			<field eval="0" name="hide"/>
+			<field eval="0" name="primary_key"/>
+			<field name="column_db_name">mes_nombre_corto</field>
+			<field name="table_id" ref="df_bi_database_tables_1"/>
+			<field name="type">varchar</field>
+			<field name="esquema_padre">public</field>
+			<field name="name">mes_nombre_corto</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_attribute_9" model="df.bi.attribute">
+			<field name="level_id" ref="df_bi_level_3"/>
+			<field name="name">mes_nombre_corto</field>
+			<field name="columns" ref="df_bi_database_columns_12"/>
+			<field eval="False" name="order"/>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_level_4" model="df.bi.level">
+			<field name="hierarchy_id" ref="df_bi_hierarchy_0"/>
+			<field name="label_attribute">dia</field>
+			<field name="name">dia</field>
+			<field name="label">Día</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_database_columns_13" model="df.bi.database.columns">
+			<field eval="0" name="hide"/>
+			<field eval="0" name="primary_key"/>
+			<field name="column_db_name">dia</field>
+			<field name="table_id" ref="df_bi_database_tables_1"/>
+			<field name="type">varchar</field>
+			<field name="esquema_padre">public</field>
+			<field name="name">dia</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_attribute_10" model="df.bi.attribute">
+			<field name="level_id" ref="df_bi_level_4"/>
+			<field name="name">dia</field>
+			<field name="columns" ref="df_bi_database_columns_13"/>
+			<field name="order">asc</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_database_columns_14" model="df.bi.database.columns">
+			<field eval="0" name="hide"/>
+			<field eval="0" name="primary_key"/>
+			<field name="column_db_name">dia_semana</field>
+			<field name="table_id" ref="df_bi_database_tables_1"/>
+			<field name="type">varchar</field>
+			<field name="esquema_padre">public</field>
+			<field name="name">dia_semana</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_attribute_11" model="df.bi.attribute">
+			<field name="level_id" ref="df_bi_level_4"/>
+			<field name="name">dia_semana</field>
+			<field name="columns" ref="df_bi_database_columns_14"/>
+			<field eval="False" name="order"/>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_database_columns_15" model="df.bi.database.columns">
+			<field eval="0" name="hide"/>
+			<field eval="0" name="primary_key"/>
+			<field name="column_db_name">id_orden_trabajo</field>
+			<field name="table_id" ref="df_bi_database_tables_0"/>
+			<field name="type">int4</field>
+			<field name="esquema_padre">public</field>
+			<field name="name">id_orden_trabajo</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_dimension_1" model="df.bi.dimension">
+			<field name="table" ref="df_bi_database_tables_0"/>
+			<field name="primary_key" ref="df_bi_database_columns_15"/>
+			<field name="name">Objeto de mantenimiento</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_dimension_usage_1" model="df.bi.dimension.usage">
+			<field name="dimension" ref="df_bi_dimension_1"/>
+			<field name="name">objeto_mantenimiento</field>
+			<field name="cube_id" ref="df_bi_cube_0"/>
+			<field name="foreign_key" ref="df_bi_database_columns_15"/>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_hierarchy_1" model="df.bi.hierarchy">
+			<field name="dimension_id" ref="df_bi_dimension_1"/>
+			<field name="name">Objeto de mantenimiento</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_level_5" model="df.bi.level">
+			<field name="hierarchy_id" ref="df_bi_hierarchy_1"/>
+			<field eval="0" name="label_attribute"/>
+			<field name="name">categoria</field>
+			<field name="label">Categoría</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_database_columns_16" model="df.bi.database.columns">
+			<field eval="0" name="hide"/>
+			<field eval="0" name="primary_key"/>
+			<field name="column_db_name">categoria_equipo</field>
+			<field name="table_id" ref="df_bi_database_tables_0"/>
+			<field name="type">varchar</field>
+			<field name="esquema_padre">public</field>
+			<field name="name">categoria_equipo</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_attribute_12" model="df.bi.attribute">
+			<field name="level_id" ref="df_bi_level_5"/>
+			<field name="name">categoria</field>
+			<field name="columns" ref="df_bi_database_columns_16"/>
+			<field eval="False" name="order"/>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_level_6" model="df.bi.level">
+			<field name="hierarchy_id" ref="df_bi_hierarchy_1"/>
+			<field eval="0" name="label_attribute"/>
+			<field name="name">objeto</field>
+			<field name="label">Objeto</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_database_columns_17" model="df.bi.database.columns">
+			<field eval="0" name="hide"/>
+			<field eval="0" name="primary_key"/>
+			<field name="column_db_name">equipo</field>
+			<field name="table_id" ref="df_bi_database_tables_0"/>
+			<field name="type">text</field>
+			<field name="esquema_padre">public</field>
+			<field name="name">equipo</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_attribute_13" model="df.bi.attribute">
+			<field name="level_id" ref="df_bi_level_6"/>
+			<field name="name">objeto</field>
+			<field name="columns" ref="df_bi_database_columns_17"/>
+			<field eval="False" name="order"/>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_dimension_2" model="df.bi.dimension">
+			<field name="table" ref="df_bi_database_tables_0"/>
+			<field name="primary_key" ref="df_bi_database_columns_15"/>
+			<field name="name">Trabajo</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_dimension_usage_2" model="df.bi.dimension.usage">
+			<field name="dimension" ref="df_bi_dimension_2"/>
+			<field name="name">trabajo</field>
+			<field name="cube_id" ref="df_bi_cube_0"/>
+			<field name="foreign_key" ref="df_bi_database_columns_15"/>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_hierarchy_2" model="df.bi.hierarchy">
+			<field name="dimension_id" ref="df_bi_dimension_2"/>
+			<field name="name">Tipo</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_hierarchy_3" model="df.bi.hierarchy">
+			<field name="dimension_id" ref="df_bi_dimension_2"/>
+			<field name="name">Terminacion</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_hierarchy_4" model="df.bi.hierarchy">
+			<field name="dimension_id" ref="df_bi_dimension_2"/>
+			<field name="name">Prioridad</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_level_7" model="df.bi.level">
+			<field name="hierarchy_id" ref="df_bi_hierarchy_2"/>
+			<field eval="0" name="label_attribute"/>
+			<field name="name">tipo</field>
+			<field name="label">Tipo</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_database_columns_18" model="df.bi.database.columns">
+			<field eval="0" name="hide"/>
+			<field eval="0" name="primary_key"/>
+			<field name="column_db_name">tipo_trabajo</field>
+			<field name="table_id" ref="df_bi_database_tables_0"/>
+			<field name="type">varchar</field>
+			<field name="esquema_padre">public</field>
+			<field name="name">tipo_trabajo</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_attribute_14" model="df.bi.attribute">
+			<field name="level_id" ref="df_bi_level_7"/>
+			<field name="name">tipo</field>
+			<field name="columns" ref="df_bi_database_columns_18"/>
+			<field eval="False" name="order"/>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_level_8" model="df.bi.level">
+			<field name="hierarchy_id" ref="df_bi_hierarchy_3"/>
+			<field eval="0" name="label_attribute"/>
+			<field name="name">terminacion</field>
+			<field name="label">Terminación</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_database_columns_19" model="df.bi.database.columns">
+			<field eval="0" name="hide"/>
+			<field eval="0" name="primary_key"/>
+			<field name="column_db_name">terminacion</field>
+			<field name="table_id" ref="df_bi_database_tables_0"/>
+			<field name="type">varchar</field>
+			<field name="esquema_padre">public</field>
+			<field name="name">terminacion</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_attribute_15" model="df.bi.attribute">
+			<field name="level_id" ref="df_bi_level_8"/>
+			<field name="name">terminacion</field>
+			<field name="columns" ref="df_bi_database_columns_19"/>
+			<field eval="False" name="order"/>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_level_9" model="df.bi.level">
+			<field name="hierarchy_id" ref="df_bi_hierarchy_4"/>
+			<field eval="0" name="label_attribute"/>
+			<field name="name">prioridad</field>
+			<field name="label">Prioridad</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_database_columns_20" model="df.bi.database.columns">
+			<field eval="0" name="hide"/>
+			<field eval="0" name="primary_key"/>
+			<field name="column_db_name">prioridad</field>
+			<field name="table_id" ref="df_bi_database_tables_0"/>
+			<field name="type">varchar</field>
+			<field name="esquema_padre">public</field>
+			<field name="name">prioridad</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_attribute_16" model="df.bi.attribute">
+			<field name="level_id" ref="df_bi_level_9"/>
+			<field name="name">prioridad</field>
+			<field name="columns" ref="df_bi_database_columns_20"/>
+			<field eval="False" name="order"/>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_dimension_3" model="df.bi.dimension">
+			<field name="table" ref="df_bi_database_tables_0"/>
+			<field name="primary_key" ref="df_bi_database_columns_15"/>
+			<field name="name">Falla de mantenimiento</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_dimension_usage_3" model="df.bi.dimension.usage">
+			<field name="dimension" ref="df_bi_dimension_3"/>
+			<field name="name">falla_mantenimiento</field>
+			<field name="cube_id" ref="df_bi_cube_0"/>
+			<field name="foreign_key" ref="df_bi_database_columns_15"/>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_hierarchy_5" model="df.bi.hierarchy">
+			<field name="dimension_id" ref="df_bi_dimension_3"/>
+			<field name="name">Tipo de falla</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_hierarchy_6" model="df.bi.hierarchy">
+			<field name="dimension_id" ref="df_bi_dimension_3"/>
+			<field name="name">Causa de falla</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_level_10" model="df.bi.level">
+			<field name="hierarchy_id" ref="df_bi_hierarchy_5"/>
+			<field eval="0" name="label_attribute"/>
+			<field name="name">tipo_falla</field>
+			<field name="label">Tipo de falla</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_database_columns_21" model="df.bi.database.columns">
+			<field eval="0" name="hide"/>
+			<field eval="0" name="primary_key"/>
+			<field name="column_db_name">tipo_falla</field>
+			<field name="table_id" ref="df_bi_database_tables_0"/>
+			<field name="type">varchar</field>
+			<field name="esquema_padre">public</field>
+			<field name="name">tipo_falla</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_attribute_17" model="df.bi.attribute">
+			<field name="level_id" ref="df_bi_level_10"/>
+			<field name="name">tipo_falla</field>
+			<field name="columns" ref="df_bi_database_columns_21"/>
+			<field eval="False" name="order"/>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_level_11" model="df.bi.level">
+			<field name="hierarchy_id" ref="df_bi_hierarchy_6"/>
+			<field eval="0" name="label_attribute"/>
+			<field name="name">causa_falla</field>
+			<field name="label">Causa falla</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_database_columns_22" model="df.bi.database.columns">
+			<field eval="0" name="hide"/>
+			<field eval="0" name="primary_key"/>
+			<field name="column_db_name">causa_falla</field>
+			<field name="table_id" ref="df_bi_database_tables_0"/>
+			<field name="type">varchar</field>
+			<field name="esquema_padre">public</field>
+			<field name="name">causa_falla</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_attribute_18" model="df.bi.attribute">
+			<field name="level_id" ref="df_bi_level_11"/>
+			<field name="name">causa_falla</field>
+			<field name="columns" ref="df_bi_database_columns_22"/>
+			<field eval="False" name="order"/>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_database_columns_23" model="df.bi.database.columns">
+			<field eval="0" name="hide"/>
+			<field eval="0" name="primary_key"/>
+			<field name="column_db_name">importe_mano_obra</field>
+			<field name="table_id" ref="df_bi_database_tables_0"/>
+			<field name="type">numeric</field>
+			<field name="esquema_padre">public</field>
+			<field name="name">importe_mano_obra</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_measure_0" model="df.bi.measure">
+			<field name="value_column" ref="df_bi_database_columns_23"/>
+			<field name="name">Importe de mano de obra</field>
+			<field name="cube_id" ref="df_bi_cube_0"/>
+			<field name="agregator">sum</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_database_columns_24" model="df.bi.database.columns">
+			<field eval="0" name="hide"/>
+			<field eval="0" name="primary_key"/>
+			<field name="column_db_name">importe_materiales</field>
+			<field name="table_id" ref="df_bi_database_tables_0"/>
+			<field name="type">numeric</field>
+			<field name="esquema_padre">public</field>
+			<field name="name">importe_materiales</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_measure_1" model="df.bi.measure">
+			<field name="value_column" ref="df_bi_database_columns_24"/>
+			<field name="name">Importe de materiales</field>
+			<field name="cube_id" ref="df_bi_cube_0"/>
+			<field name="agregator">sum</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_database_columns_25" model="df.bi.database.columns">
+			<field eval="0" name="hide"/>
+			<field eval="0" name="primary_key"/>
+			<field name="column_db_name">importe_total</field>
+			<field name="table_id" ref="df_bi_database_tables_0"/>
+			<field name="type">numeric</field>
+			<field name="esquema_padre">public</field>
+			<field name="name">importe_total</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_measure_2" model="df.bi.measure">
+			<field name="value_column" ref="df_bi_database_columns_25"/>
+			<field name="name">Importe total</field>
+			<field name="cube_id" ref="df_bi_cube_0"/>
+			<field name="agregator">sum</field>
+		</record>
+	</data>
+	<data>
+		<record id="df_bi_measure_3" model="df.bi.measure">
+			<field name="value_column" ref="df_bi_database_columns_15"/>
+			<field name="name">Cantidad</field>
+			<field name="cube_id" ref="df_bi_cube_0"/>
+			<field name="agregator">count</field>
+		</record>
+	</data>
+	<!--Data for demo tables-->
+	<data>
+		<record id="h_orden_trabajo_record1" model="df.bi.demo">
+			<field name="id_orden_trabajo">3</field>
+			<field name="importe_mano_obra">70.0</field>
+			<field name="importe_materiales">0.0</field>
+			<field name="importe_total">70.0</field>
+			<field name="terminacion">No definido</field>
+			<field name="tipo_trabajo">corrective</field>
+			<field name="prioridad">normal</field>
+			<field name="causa_falla">No definido</field>
+			<field name="tipo_falla">No definido</field>
+			<field name="equipo">[5500]Monitor</field>
+			<field name="categoria_equipo">Hardware</field>
+			<field name="id_fecha">2013522</field>
+		</record>
+	</data>
+	<data>
+		<record id="h_orden_trabajo_record2" model="df.bi.demo">
+			<field name="id_orden_trabajo">4</field>
+			<field name="importe_mano_obra">50.0</field>
+			<field name="importe_materiales">30.0</field>
+			<field name="importe_total">80.0</field>
+			<field name="terminacion">No definido</field>
+			<field name="tipo_trabajo">upgrade</field>
+			<field name="prioridad">normal</field>
+			<field name="causa_falla">No definido</field>
+			<field name="tipo_falla">No definido</field>
+			<field name="equipo">[5500]Monitor</field>
+			<field name="categoria_equipo">Hardware</field>
+			<field name="id_fecha">2013522</field>
+		</record>
+	</data>
+	<data>
+		<record id="h_orden_trabajo_record3" model="df.bi.demo">
+			<field name="id_orden_trabajo">5</field>
+			<field name="importe_mano_obra">70.0</field>
+			<field name="importe_materiales">70.0</field>
+			<field name="importe_total">140.0</field>
+			<field name="terminacion">No definido</field>
+			<field name="tipo_trabajo">preventive</field>
+			<field name="prioridad">normal</field>
+			<field name="causa_falla">No definido</field>
+			<field name="tipo_falla">No definido</field>
+			<field name="equipo">[1234]CPU</field>
+			<field name="categoria_equipo">Hardware</field>
+			<field name="id_fecha">2013522</field>
+		</record>
+	</data>
+	<data>
+		<record id="dim_fecha_record1" model="df.bi.demo.fecha">
+			<field name="id_fecha">2013522</field>
+			<field name="fecha">2013-05-22</field>
+			<field name="anno">2013</field>
+			<field name="mes">5</field>
+			<field name="dia">22</field>
+			<field name="mes_nombre">Mayo</field>
+			<field name="mes_nombre_corto">may</field>
+			<field name="dia_semana">2</field>
+			<field name="dia_semana_nombre">Miércoles</field>
+			<field name="dia_semana_nombre_corto">Mie</field>
+			<field name="trimestre">2</field>
+			<field name="trimestre_nombre">Trimestre 2</field>
+			<field name="trimestre_nombre_corto">Trim 2</field>
+			<field name="semestre">1</field>
+			<field name="semestre_nombre">Semestre 1</field>
+			<field name="semestre_nombre_corto">Sem 1</field>
+			<field name="semana">21</field>
+		</record>
+	</data>
+	
+</openerp>

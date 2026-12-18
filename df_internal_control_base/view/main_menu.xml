@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <!-- Top Menu -->
+		<menuitem id="df_internal_control_top_menu" name="Internal Control" 
+			web_icon="images/logo.png" web_icon_hover="images/logohover.png" 
+			parent="df_base.menu_extra_global" sequence="25"/>
+		<!--
+		<menuitem id="df_internal_control_top_menu" name="Internal Control" web_icon="images/logo.png" web_icon_hover="images/logohover.png" sequence="25"/>
+		-->
+		<!-- Top Menu Process Management -->
+		<menuitem id="df_internal_control_process_management_top_menu" name="Process Management" 
+		sequence="1" parent="df_internal_control_top_menu"/>
+		
+		<!-- Top Menu Risk Assessment -->
+        <menuitem id="df_internal_control_risk_assessment_top_menu" name="Risk Assessment" 
+        sequence="2" parent="df_internal_control_top_menu"/>
+        
+        <!-- Top Menu Evaluation Process -->
+        <menuitem id="df_internal_control_evaluation_process_top_menu" name="Process Evaluation" 
+        sequence="3" parent="df_internal_control_top_menu"/>
+        
+        <!-- Top Menu Reporting -->
+        <menuitem id="df_internal_control_reporting_top_menu" name="Internal Control" 
+	        sequence="25" parent="df_base.menu_left_df_reporting_extras"
+    	    groups="group_internal_control_manager,group_internal_control_user"/>
+ 		<!-- 
+ 		<menuitem id="df_internal_control_reporting_top_menu" name="Internal Control" 
+ 		sequence="25" parent="df_internal_control_top_menu" groups="group_internal_control_manager,group_internal_control_user"/>                  
+        -->
+        
+        <!-- Top Menu Configuration -->
+         
+        <menuitem id="df_internal_control_configuration_top_menu" name="Internal Control" 
+        	sequence="25" parent="df_base.menu_left_df_configuration_extras"/>
+        <!--
+        <menuitem id="df_internal_control_configuration_top_menu" name="Internal Control" sequence="25" parent="df_internal_control_top_menu"/>
+        -->
+
+        <!-- Group Menu Dashboard -->
+        <menuitem id="df_internal_control_dashboard_group_menu" name="Dashboard" 
+        	sequence="1" parent="df_internal_control_reporting_top_menu"/>
+        
+        <!-- Group Menu Analysis -->
+        <menuitem id="df_internal_control_analysis_group_menu" name="Analysis" 
+        	sequence="2" parent="df_internal_control_reporting_top_menu"/>
+        
+        <!-- Group Menu Graphing -->
+        <menuitem id="df_internal_control_graphing_group_menu" name="Graphing" 
+        	sequence="3" parent="df_internal_control_reporting_top_menu"/>
+        
+         <!-- Group Menus Control Ambient-->
+        <!-- 
+        <menuitem id="df_internal_control_process_management_functional_structure_group_menu" name="Functional Structure" sequence="3" parent="df_internal_control_process_management_top_menu"/>
+        <menuitem id="df_internal_control_process_management_process_specific_objective_group_menu" name="Process / Objective" sequence="4" parent="df_internal_control_process_management_top_menu"/>
+        -->
+        
+        <!-- Group Menus Evaluation Process -->
+        <menuitem id="df_internal_control_evaluation_subprocess_evaluation_group_menu" 
+        	name="Evaluation Management Plan" sequence="1" 
+        	parent="df_internal_control_evaluation_process_top_menu"/>
+        <menuitem id="df_internal_control_evaluation_subprocess_measurament_plan_group_menu" 
+        	name="Plan and Measurament" sequence="2" parent="df_internal_control_evaluation_process_top_menu"/>
+        <menuitem id="df_internal_control_evaluation_subprocess_monitoring_control_group_menu" 
+        name="Monitoring and Control" sequence="3" parent="df_internal_control_evaluation_process_top_menu"/>
+                
+         <!-- Group Menus Risk Assessment -->
+         <!-- 
+        <menuitem id="df_internal_control_risk_assessment_management_group_menu" name="Management" sequence="1" parent="df_internal_control_risk_assessment_top_menu"/>
+        -->
+        <menuitem id="df_internal_control_risk_assessment_prevention_plan_group_menu" 
+        name="Plan and Measurament" sequence="2" parent="df_internal_control_risk_assessment_top_menu"/>       
+        <menuitem id="df_internal_control_risk_assessment_monitoring_control_group_menu" 
+        name="Monitoring and Control" sequence="3" parent="df_internal_control_risk_assessment_top_menu"/>
+                       
+    </data>
+</openerp>

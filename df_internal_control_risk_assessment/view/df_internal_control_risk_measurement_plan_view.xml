@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <!-- Measurement Plan Form -->       
+         <record model="ir.ui.view" id="df_internal_control_measurement_plan_form_view">
+                <field name="name">df.internal.control.measurement.plan.form</field>
+                <field name="model">df.internal.control.measurement.plan</field>                
+                <field name="type">form</field>                
+                <field name="priority" eval="10"/>
+                <field name="arch" type="xml">    
+                    <form string="Prevention measurement" options='{"duplicate": false}'>
+                        <field name="name" select="1" colspan="4"/>
+                        <field name="prevention_plan_id" 
+                               colspan="4" required="not context.get('form',False)" 
+                               invisible="context.get('form',False)"/>                            
+                        <field name="date_creation" 
+                               attrs="{'readonly': ['|', ('state', 'in', ['open', 'close', 'cancel'])]}" 
+                               />
+                        <field name="date" 
+                               attrs="{'readonly': ['|', ('state', 'in', ['open', 'close', 'cancel'])]}" 
+                               />
+                        <field name="responsible_id" widget="selection" 
+                               on_change="onchange_same_employee(responsible_id, executor_id)"/>
+                        <field name="executor_id" widget="selection" 
+                               on_change="onchange_same_employee(responsible_id, executor_id)"/>
+                        <newline/>
+                        <field name="state_measurement_id"/>
+                        <group attrs="{'invisible':[('measurement_state', '=', 'nocreate')]}" colspan="4">
+                            <separator string="Evaluation measurement" colspan="4"/>
+                            <field name="evaluation_measurement_id" colspan="4" readonly="1"/>
+                        </group>
+                        <separator string="Description" colspan="4"/>
+                        <field name="description" widget="text_wiki" nolabel="1" colspan="4"/>
+                        <field name="measurement_state" invisible="1"/>
+                        <field name="state" invisible="1"/>        
+                    </form>                                                           
+                </field>                        
+         </record>                     
+        
+        <!-- Measurement Plan View -->
+            <record model="ir.ui.view" id="df_internal_control_measurement_plan_tree_view">
+                <field name="name">df.internal.control.measurement.plan.tree</field>
+                <field name="model">df.internal.control.measurement.plan</field>
+                <field name="type">tree</field>
+                <field name="priority" eval="10"/>
+                <field name="arch" type="xml">                   
+                    <tree string="Prevention measurements">
+                        <field name="name"/>                       
+                        <field name="prevention_plan_id"/>
+                        <field name="date_creation"/>
+                        <field name="date"/>
+                        <field name="responsible_id"/>
+                        <field name="executor_id"/>
+                        <field name="state_measurement_id"/>
+                    </tree>                    
+                </field>
+            </record> 
+            
+            
+          <record id="df_internal_control_measurement_plan_graph_view" model="ir.ui.view">
+            <field name="name">df.internal.control.measurement.plan.graph</field>
+            <field name="model">df.internal.control.measurement.plan</field>
+            <field name="type">graph</field>
+            <field name="arch" type="xml">
+            	<graph string="Measurement by Accomplish State" type="pie">
+                    <field name="state_measurement_id"/>
+                    <field name="nbr" operator="+"/>
+                </graph>
+            </field>
+        </record>      
+            
+         <!-- Measurement Plan Search -->
+         <record model="ir.ui.view" id="df_internal_control_measurement_plan_search_view">
+                <field name="name">df.internal.control.measurement.plan.search</field>
+                <field name="model">df.internal.control.measurement.plan</field>
+                <field name="type">search</field>
+                <field name="arch" type="xml">
+                    <search>
+                    	<group>
+                    		<field name="name"/>
+                        	<separator orientation="vertical"/>
+                        	<field name="prevention_plan_id"/>
+                        </group>
+                        <newline/> 
+                        <group string="Group by ...">
+	                        <group>
+	                            <filter string="Prevention plan" icon="STOCK_DIALOG_WARNING" 
+                                    domain="[]" context="{'group_by':'prevention_plan_id'}" 
+                                    help="Group to the measurements plans according prevention plan"/>
+	                            <separator orientation="vertical"/>	                            
+	                        </group>
+                        </group>                        
+                    </search>
+                </field>
+         </record>
+        
+        <record id="df_action_internal_control_measurement_plan_graph" model="ir.actions.act_window">
+            <field name="res_model">df.internal.control.measurement.plan</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">graph</field>                       
+       </record>
+            
+        <!-- Actions -->                    
+            <record model="ir.actions.act_window" id="df_action_internal_control_measurement_plan_form">
+                <field name="res_model">df.internal.control.measurement.plan</field>           
+                <field name="view_type">form</field>               
+                <field name="view_mode">tree,form,graph</field>                
+                <field name="search_view_id" ref="df_internal_control_measurement_plan_search_view"/>
+                <field name="limit">20</field>                              
+            </record>
+            
+        <menuitem id="df_internal_control_risk_assessment_measurement_plan_item_menu" 
+                  name="Prevention Measurement" 
+                  parent="df_internal_control_base.df_internal_control_risk_assessment_prevention_plan_group_menu" 
+                  action="df_action_internal_control_measurement_plan_form"
+                  groups="df_internal_control_base.group_internal_control_manager,df_internal_control_base.group_internal_control_user"/>            
+            
+    </data>
+</openerp>
+ 

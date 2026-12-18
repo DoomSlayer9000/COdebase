@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+       <record id="df_maintenance_preventive_make_do_form_view" model="ir.ui.view">
+            <field name="name">df.maintenance.make.form</field>
+            <field name="model">df.maintenance.make.schedule</field>            
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+	            <form string="Give executed intervention by"> 
+	                <group col="4" colspan="4">
+		                <group col="2" colspan="2" string="Schedule Data">		                 	  
+		                    <field name="object_id"/> 
+		                    <field name="intervention_id"/> 	                      
+		                </group>		                 
+		                <group col="2" colspan="2" string="Make do"> 
+		                    <field name="executed_date"/> 	                    	   
+		                </group> 	                                                
+	                </group>				
+	                <separator string="" colspan="4"/>
+					<group colspan="6" col="5">
+					    <group colspan="3" col="3"/> 
+		                <button icon="gtk-apply" name="action_make_do" string="Ok" type="object"/>
+		                <button special="cancel" string="Cancel" icon="gtk-cancel"/> 
+	                </group>
+	            </form>     
+            </field>    
+       </record> 
+        
+        <record id="df_action_maintenance_preventive_make_do_programming_form" model="ir.actions.act_window">
+            <field name="name">Give executed intervention by</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">df.maintenance.make.schedule</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</openerp>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+    <data>
+        <!-- Approve Level Search View of Approval Doc -->
+        <record model="ir.ui.view" id="doc_approve_search_view">
+            <field name="name">df.document.approval.member.search</field>
+            <field name="model">df.approval.member</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="search: Documents to Approve">
+                    <group col="4" colspan="1">
+                        <filter icon="gtk-paste" string="Un Reviewed" name="unrevieweds" 
+                            help="Un approved Document that are not viewed or reviewed yet" 
+                            domain = "[('reviewed','=',False)]" 
+                        />
+                        <filter icon="gtk-paste-v" string="Reviewed" name="revieweds" 
+                            help="Un approved Document that are viewed or reviewed"
+                            domain="[('reviewed','=',True)]"
+                        />
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Approve Level Tree View of Approval Doc -->
+        <record id="doc_approve_tree_view" model="ir.ui.view">
+            <field name="name">df.document.approval.member.tree</field>
+            <field name="model">df.approval.member</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Documents to Approve" options='{"isClarkGable": false, "deletable": false, "addable": null, "nocreate": true}'>
+                    <field name="df_approval_id" invisible="1"/>
+                    <field name="cl_approval_id" invisible="1"/>
+                    <field name="ef_approval_id" invisible="1"/>
+                    <field name="document"/>
+                    <field name="company_bank_account"/>
+                    <field name="emission_date"/>
+                    <field name="partner"/>
+                    <field name="amount"/>
+                    <field name="member_approve_level" invisible="1"/>
+                    <field name="member_id" invisible="1"/>
+                    <field name="member_job_id" invisible="1"/>
+                    <field name="reviewed"/>
+                    <field name="approved"/>
+                    <button string="Review &amp; Approve"
+                        name="approve" 
+                        icon="gtk-edit"
+                        type="object"/>
+                </tree>
+            </field>
+        </record>
+        
+        
+        <!-- Documents to Approve -->
+        <record id="doc_to_approve_action" model="ir.actions.act_window">
+            <field name="res_model">df.approval.member</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree</field>
+            <field name="domain">[('member_id.resource_id.user_id','=',uid), ('approved','=',False)]</field>
+            <field name="search_view_id" ref="doc_approve_search_view"/>
+            <field name="help">Approve and/or review pending Documents.</field>
+        </record>    
+        
+        <menuitem name="Document to approve"
+        id="configuration_lateral_menu_approve_member" 
+        parent="df_finance.df_general_group_menu"
+        action="doc_to_approve_action" sequence="2"/>
+        
+    </data>
+</openerp>

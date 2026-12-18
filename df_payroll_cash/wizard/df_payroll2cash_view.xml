@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+    <data>
+        <record model="ir.ui.view" id="df_payroll2cash_wizard_form_view">
+            <field name="name">df.payroll2cash.wizard.form</field>
+            <field name="model">df.payroll2cash.wizard</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Cash Payroll">
+                    <group col="6" colspan="4" >
+                        <field name="payslip_id" />
+                        <field name="currency_id" />
+                        <field name="cash_fund_id" options='{"nocreate": "1"}'/>
+                    </group>
+                    <!-- <button string="Cancel" special="cancel" icon="gtk-cancel" /> -->
+                    <button string="Create" 
+                      name="action_apply" 
+                      type="object" icon="gtk-ok"
+                      />
+                </form>
+            </field>
+        </record>
+    </data>
+</openerp>

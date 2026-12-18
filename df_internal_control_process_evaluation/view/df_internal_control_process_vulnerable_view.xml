@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+<data>
+    <record id="df_internal_control_vulnerable_tree_view" model="ir.ui.view">
+        <field name="name">df.internal.control.vulnerable.tree</field>
+        <field name="model">df.internal.control.vulnerable</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Assessment vulnerable subprocesses"
+                 options='{"deletable": false, "addable": false, "selectable": true, "editable": false,"isClarkGable": false}'
+                 colors="green:type_evaluation_index == 3;
+                        red:type_evaluation_index == 4">
+                 <field name="name"/>
+                 <field name="date_evaluation"/>
+                 <field name="typeevaluation_id"/>
+                 <field name="typeevaluationperiod_id"/>
+                 <field name="organizational_unit_id"/>
+                 <field name="type_evaluation_index" invisible="1"/>
+             </tree>
+        </field>
+    </record>
+    
+	<record id="df_internal_control_vulnerable_search_view" model="ir.ui.view">
+        <field name="name">df.internal.control.vulnerable.search</field>
+        <field name="model">df.internal.control.vulnerable</field>
+        <field name="type">search</field>
+        <field name="arch" type="xml">
+            <search string="Assessment vulnerable subprocesses">
+              <group>                   
+                   <field name="name"/>
+                   <separator orientation="vertical"/>
+                   <field name="date_evaluation"/>
+                   <separator orientation="vertical"/>
+                   <field name="typeevaluation_id" widget="selection"/>
+                   <separator orientation="vertical"/>
+                   <field name="typeevaluationperiod_id" widget="selection"/>
+                   <separator orientation="vertical"/>
+                   <field name="organizational_unit_id" widget="selection"/>
+                </group>
+                <newline/>
+                <group expand="1" string="Group by...">
+                    <filter string="Type Evaluation" name="type_evaluation_id" icon="terp-stock_symbol-selection" context="{'group_by':'typeevaluation_id'}" help="Group by type evaluation"/>
+                    <separator orientation="vertical"/>
+                    <filter string="Type Evaluation Period" name="type_evaluation_period_id" icon="terp-stock_symbol-selection" context="{'group_by':'typeevaluationperiod_id'}" help="Group by type evaluation period"/>
+                    <separator orientation="vertical"/>
+                    <filter string="Organizational Unit" name="organizational_unit" icon="STOCK_HOME" context="{'group_by':'organizational_unit_id'}" help="Group by Organizational Unit"/>
+                    <separator orientation="vertical"/>
+                </group>                
+            </search>
+        </field>
+    </record>
+    
+    <record id="df_action_internal_control_vulnerable_tree" model="ir.actions.act_window">
+        <field name="res_model">df.internal.control.vulnerable</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree</field>
+        <field name="search_view_id" ref="df_internal_control_vulnerable_search_view"/>
+     </record>
+
+    <menuitem id="df_internal_control_consult_vulnerable_item_menu" 
+              name="Assessment Vulnerable Subprocess" 
+              parent="df_internal_control_base.df_internal_control_analysis_group_menu" 
+              action="df_action_internal_control_vulnerable_tree"
+              sequence="16"/>
+
+</data>
+</openerp>

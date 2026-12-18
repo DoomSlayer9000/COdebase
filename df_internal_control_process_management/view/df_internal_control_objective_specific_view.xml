@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<record model="ir.ui.view" id="df_internal_control_objectivespecific_tree_view">
+            <field name="name">df.internal.control.objectivespecific.tree</field>
+            <field name="model">df.internal.control.objectivespecific</field>
+            <field name="priority">16</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Tasks Objectives">
+                    <field name="order_number"/>
+                    <field name="name"/>
+                    <field name="objectivegeneral_id"/>
+                    <field name="subprocess_id"/>
+                    <field name="compliance_date"/>
+                </tree>
+            </field>
+        </record>
+        
+        <record model="ir.ui.view" id="df_internal_control_objectivespecific_form_view">
+            <field name="name">df.internal.control.objectivespecific.form</field>
+            <field name="model">df.internal.control.objectivespecific</field>
+            <field name="type">form</field>
+            <field name="priority">16</field>
+            <field name="arch" type="xml">
+                <form string="Task Objective" options='{"duplicate": {"dont_create": 1, 
+                    "exceptions": ["name", "compliance_date", "description"]}}'>
+                    <field name="name" colspan="4"/>
+                    <field name="objectivegeneral_id" colspan="4"
+                           required="not context.get('form',False)" 
+                           invisible="context.get('form',False)"/>
+                    <group colspan="4" col="7">
+                        <field name="subprocess_id" colspan="5"/>
+                        <field name="compliance_date" colspan="2"
+                            options='{"greaterThan": "0", "ge": 1}'/>
+                    </group>
+                    <separator string="Description" colspan="4"/>
+                    <field name="description" widget="text_wiki" 
+                            nolabel="1" colspan="4"/>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="df_internal_control_objectivespecific_search_view">
+            <field name="name">df.internal.control.objectivespecific.search</field>
+            <field name="model">df.internal.control.objectivespecific</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <separator orientation="vertical"/>
+                    <field name="objectivegeneral_id"/>
+                    <separator orientation="vertical"/>
+                    <field name="subprocess_id"/>
+                    <newline/>
+                    <group string="Group by ...">
+                        <filter string="Annual Objective" icon="gtk-dnd" 
+                                domain="[]"
+                                context="{'group_by':'objectivegeneral_id'}" 
+                                help="Group to the task objective according the annual objective"/>
+                        <separator orientation="vertical"/>
+                        <filter string="Subprocess" icon="STOCK_EXECUTE" 
+                                domain="[]" context="{'group_by':'subprocess_id'}" 
+                                help="Group to the task objective according the subprocess"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <record model="ir.actions.act_window" id="df_action_internal_control_objectivespecific_form">
+            <field name="res_model">df.internal.control.objectivespecific</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="df_internal_control_objectivespecific_tree_view"/>
+            <field name="search_view_id" ref="df_internal_control_objectivespecific_search_view"/>
+            <field name="domain">[('active', '=', True)]</field>
+        </record>
+
+		<menuitem id="df_objectivespecific_item_menu"
+			name="Task Objective"
+			parent="df_internal_control_base.df_internal_control_process_management_top_menu"
+			action="df_action_internal_control_objectivespecific_form" sequence="8"/>
+	</data>
+</openerp>

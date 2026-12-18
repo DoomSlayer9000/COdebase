@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+		<!-- Effect Search View -->
+		<record id="df_effect_search_view" model="ir.ui.view">
+			<field name="name">df.treasury.effect.search</field>
+			<field name="model">df.treasury.effect</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Effects">
+					<group>
+						<field name="company_id" widget="selection" groups="base.group_multi_company"/>
+						<field name="company_bank_account_id" widget="selection"/>
+						<field name="type_id" widget="selection"/>
+						<field name="code" />
+						<field name="lot" />
+						<field name="partner_id" widget="selection"/>
+						<field name="emission_date" string="Emission"/>
+					</group>
+					<newline/>
+					<group col="6">
+						<field name="amount" colspan="2" />
+						<field name="financing" invisible="context.get('nf',False)" />
+						<field name="state" />
+						<field name="endorsed" />
+						<field name="due_date" colspan="2" string="Liquidity"/>
+					</group>
+				</search>
+			</field>
+		</record>
+
+		<!-- Effects Tree View -->
+		<record id="df_effect_tree_view" model="ir.ui.view">
+			<field name="name">df.treasury.effect.tree</field>
+			<field name="model">df.treasury.effect</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Effects">
+					<field name="nature_effect" invisible="True" />
+					<field name="document_id" invisible="True" required="False" />
+					<field name="hidden_btn_pend_signature" invisible="True" />
+					<field name="hidden_btn_confirmed" invisible="True" />
+					<field name="hidden_btn_pending" invisible="True" />
+					<field name="hidden_btn_processed" invisible="True" />
+					<field name="hidden_btn_returned" invisible="True" />
+					<field name="hidden_btn_annulled" invisible="True" />
+					<field name="hidden_btn_cancelled" invisible="True" />
+					<field name="hidden_btn_expired" invisible="True" />
+					<field name="company_id" groups="base.group_multi_company"/>
+					<field name="company_bank_account_id" />
+					<field name="acronym" />
+					<field name="code" />
+					<field name="lot" />
+					<field name="partner_id" />
+					<field name="emission_date" string="Emission" />
+					<field name="due_date" string="Liquidity"/>
+					<field name="nature_aux"/>
+					<field name="amount" />
+					<field name="payment_term" />
+					<field name="state" />
+					<button name="effect_pend_signature" string="Pending of Signature" type="object" attrs="{'invisible':['|', ('document_id', '=', False), ('hidden_btn_pend_signature','=', True)]}" icon="gtk-edit"/>
+		            <button name="effect_confirmed" string="Confirmed" type="object" attrs="{'invisible':['|', ('document_id','=', False), ('hidden_btn_confirmed', '=', True)]}" icon="gtk-apply"/>
+					<button name="effect_pending" string="Pending"  type="object" icon="gtk-find-and-replace" attrs="{'invisible':['|', ('document_id', '=', False), ('hidden_btn_pending', '=', True)]}" />
+					<button name="effect_processed" string="Processed" type="object" attrs="{'invisible':['|', ('document_id', '=', False), ('hidden_btn_processed', '=', True)]}" icon="gtk-redo" />
+					<button name="effect_returned" string="Devuelto" type="object" attrs="{'invisible':['|', ('document_id', '=', False), ('hidden_btn_returned', '=', True)]}" icon="gtk-undo" />
+					<button name="effect_annulled" string="Annulled" type="object" icon="gtk-cancel" attrs="{'invisible':['|', ('document_id', '=', False), ('hidden_btn_annulled','=', True)]}" confirm="This action will void the effect. Do you want to proceed?"/>
+					<button name="effect_expired" string="Expired" type="object" icon="gtk-dialog-warning" attrs="{'invisible':['|', ('document_id', '=', False), ('hidden_btn_expired','=', True)]}" confirm="This action will expire the effect. Do you want to proceed?"/>
+					<button name="effect_cancelled" string="Cancelled" type="object" icon="gtk-cancel" attrs="{'invisible':['|', ('document_id', '=', False), ('hidden_btn_cancelled','=', True)]}" confirm="This action will cancel the effect. Do you want to proceed?"/>
+				</tree>
+			</field>
+		</record>
+
+		<!-- Effect Form View -->
+		<record id="df_effect_form_view" model="ir.ui.view">
+			<field name="name">df.treasury.effect.form</field>
+			<field name="model">df.treasury.effect</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Effects">
+					<group col="8" colspan="6">
+						<field name="nature_effect" invisible="True" />
+						<field name="partner_company_id" invisible="True" />
+						<field name="currency_id" invisible="True" />
+						<field name="currency_endorsement" invisible="True" />
+						<field name="hidden_btn_pend_signature" invisible="True" />
+						<field name="hidden_btn_confirmed" invisible="True" />
+						<field name="hidden_btn_pending" invisible="True" />
+						<field name="hidden_btn_processed" invisible="True" />
+						<field name="hidden_btn_returned" invisible="True" />
+						<field name="hidden_btn_annulled" invisible="True" />
+						<field name="hidden_btn_cancelled" invisible="True" />
+						<field name="hidden_btn_expired" invisible="True" />
+						<field name="document_id" invisible="True" required="False" />
+						<field name="parent_id" invisible="True" />
+						<separator orientation="horizontal"  string="General information" colspan="6" />
+						<group col="8" colspan="6">
+							<field name="company_id" options='{"rosend": "1"}' attrs="{'readonly': [('state', 'not in', ['draft'])]}" groups="base.group_multi_company" on_change="onchange_company(company_id, endorsement_id, context)" />
+							<field name="company_bank_account_id" options='{"rosend": "1"}' domain="[('partner_id', '=', partner_company_id),('close_account', '=', False)]" context="{'companies': True}" required="True" on_change="onchange_company_bank_account(company_bank_account_id, partner_company_id, endorsement_id, context)" />
+							<field name="type_id"  options='{"rosend": "1"}' domain="[('type','=',context.get('type',' ')), ('nature','=',context.get('nature',' '))]" context="{'type':context.get('type',' '), 'nature':context.get('nature',' '), 'action_invisible':True}"/>
+							<field name="code" attrs="{'required':[('nature_effect','=','credit')],'invisible':[('nature_effect','=','debit'), ('state', 'in', ['draft'])], 'readonly': ['|',('nature_effect','=','debit'), ('state', 'not in', ['draft'])]}" />
+							<field name="emission_date" options='{"rosend": "1"}' on_change="onchange_emission_date(emission_date,payment_term,context)" />
+							<field name="due_date" string="Liquidity" attrs="{'required': [('payment_term', '=', False)], 'readonly': ['|', ('payment_term', '=', True), ('state', 'not in', ['draft'])]}" on_change="onchange_due_date(emission_date,due_date,payment_term,context)"/>
+							<field name="lot" options='{"rosend": "1"}' />
+							<field name="company_country" string="Country" options='{"rosend": "1"}' />
+							<field name="payment_term" on_change="onchange_payment_term(payment_term, context)"  attrs="{'readonly': [('state', 'not in', ['draft'])]}" invisible="context.get('payment',False)" context="{'df':True}"/>
+						</group>
+						<separator orientation="horizontal" string="Partner information" colspan="6" />
+						<group col="8" colspan="6">
+							<field name="partner_id" options='{"rosend": "1"}' context="{'customer':context.get('customer',False),'supplier':context.get('supplier',False)}" string="Name" required="True" on_change="onchange_partner(company_id, company_bank_account_id, partner_id, endorsement_id,context)" />
+							<field name="partner_bank_account_id" options='{"rosend": "1"}' domain="[('partner_id', '=', partner_id),('close_account', '=', False)]" context="{'customer':context.get('customer',False),'supplier':context.get('supplier',False)}" string="Bank account" required="True" on_change="onchange_partner_bank_account(partner_id,partner_bank_account_id, endorsement_id, context)" />
+							<field name="partner_country" string="Country" options='{"rosend": "1"}'/>
+						</group>
+						<separator orientation="horizontal" string="Amount" colspan="6" />
+						<group col="6" colspan="4">
+							<field name="amount_copy"/>
+							<newline/>
+							<field name="amount" colspan="2" options='{"rosend": "1"}'/>
+							<field name="letter_amount" colspan="6" widget="char" options='{"rosend": "1"}'/>
+						</group>
+					</group>
+					<notebook colspan="4">
+						<page string="Detail Lines">
+							<field name="line_ids" widget="one2many" attrs="{'readonly':['|',('payment_term','=',True), ('state', 'not in', ['draft', 'processed'])]}" mode="tree,form" nolabel="1" colspan="4" context="{'type_id':context.get('type',' '), 'nature':context.get('nature',' '), 'cat_doc_id':type_id, 'not_adv':True}" on_change="onchange_line_ids(line_ids,context)" />
+						</page>
+						<!-- Account Entry -->
+						<page string="Account Entry">
+							<field name="move_ids" widget="one2many" mode="tree,form" nolabel="1" colspan="4"/>
+						</page>
+						<page string="Reference documents" attrs="{'invisible':['|',('payment_term','=',True), ('state', 'not in', ['annulled', 'cancelled', 'expired'])]}" >
+							<field name="child_ids" widget="many2many" nolabel="1" colspan="4" domain="[('id', '!=', document_id),('partner_id','=',partner_id),('nature','=',context.get('nature',' ')),('type','in',(context.get('type',' '), 'check', 'transfer')), ('state', 'in',['processed', 'transit']), ('currency_id', '=', currency_id)]" >
+								<tree string="Reference documents" >
+									<field name="company_bank_account_id"  />
+									<field name="acronym" />
+									<field name="code" />
+									<field name="lot" />
+									<field name="partner_id" />
+									<field name="emission_date" string="Emission" />
+									<field name="due_date" string="Due"/>
+									<field name="nature_aux"/>
+									<field name="amount" />
+									<field name="state" />
+                         		</tree>
+                         	</field>
+						</page>
+						<page string="Terms" attrs="{'invisible':[('payment_term','=',False)]}">
+							<field name="term_ids" widget="one2many"  attrs="{'required':[('payment_term', '=',True)]}" nolabel="1" colspan="4" options='{"modifiers": { "nocreate": [["state", "in", ["cancelled", "expired"] ]] } }' context="{'cb_comp':company_bank_account_id,'pr':partner_id,'cb_pr':partner_bank_account_id,'type_doc':type_id,'type':context.get('type',' '),'nature':context.get('nature',' '),'df':True,'payment':True,'end':endorsed,'end_id':endorsement_id,'cb_end':endorsement_bank_account_id,'cod':code,'par':parent_id,'paid_r':context.get('paid_r',False),'lot':lot,'emis_dt':emission_date,'nf':context.get('nf',False),'finan':financing,'op':context.get('op',False),'dom_s':context.get('dom_s',False),'cp':partner_country}" >
+								<tree string="Terms">
+									<field name="hidden_btn_confirmed" invisible="True" />
+									<field name="hidden_btn_pending" invisible="True" />
+									<field name="hidden_btn_processed" invisible="True" />
+									<field name="hidden_btn_returned" invisible="True" />
+									<field name="hidden_btn_cancelled" invisible="True" />
+									<field name="hidden_btn_expired" invisible="True" />
+									<field name="nature_effect" invisible="True" />
+									<field name="parent_id" invisible="True" />
+									<field name="currency_id" invisible="True" />
+									<field name="currency_endorsement" invisible="True" />
+									<field name="company_bank_account_id"  />
+									<field name="acronym" />
+									<field name="code" />
+									<field name="lot" />
+									<field name="partner_id" />
+									<field name="due_date" string="Liquidez"/>
+									<field name="nature_aux"/>
+									<field name="amount" />
+									<field name="state" />
+									<button name="effect_processed" string="Processed" type="object" attrs="{'invisible':[('hidden_btn_processed', '=', True)]}" icon="gtk-redo" />
+									<button name="effect_returned" string="Returned" type="object" attrs="{'invisible':[('hidden_btn_returned', '=', True)]}" icon="gtk-undo" />
+									<button name="effect_expired" string="Expired" type="object" icon="gtk-dialog-warning" attrs="{'invisible':[('hidden_btn_expired', '=', True)]}" confirm="This action will expire the effect. Do you want to proceed?"/>
+									<button name="effect_cancelled" string="Cancelled" type="object" icon="gtk-cancel" attrs="{'invisible':[('hidden_btn_cancelled', '=', True)]}" confirm="This action will cancel the effect. Do you want to proceed?"/>
+                         		</tree>
+                         	</field>
+						</page>
+						<page string="Cross-reference" attrs="{'invisible':['|',('payment_term','=',True), ('state', 'not in', ['processed', 'returned'])], 'readonly':[('state', 'not in', ['processed'])]}"> 
+							<field name="cross_reference_ids" widget="many2many" nolabel="1" colspan="4" domain="[('id', '!=', document_id),('partner_id','=',partner_id),('nature','=',context.get('nature',' ')),('type','in',(context.get('type',' '), 'check', 'transfer')), ('state', 'in',['processed']), ('currency_id', '!=', currency_id)]">
+								<tree string="Cross-reference">
+									<field name="company_bank_account_id"  />
+									<field name="acronym" />
+									<field name="code" />
+									<field name="lot" />
+									<field name="partner_id" />
+									<field name="emission_date" string="Emission" />
+									<field name="due_date" string="Due"/>
+									<field name="nature_aux"/>
+									<field name="amount" />
+									<field name="state" />
+                         		</tree>
+                         	</field>
+						</page>
+						<page string="Others">
+							<group col="6" colspan="6">
+								<field name="prognostic_payment_method_id" domain="[('type','in',(context.get('type',' '), 'check', 'transfer')), ('nature','=',context.get('nature',' '))]" context="{'type':context.get('type',' '), 'nature':context.get('nature',' '), 'action_invisible':True}"/>
+								<field name="financing" invisible="context.get('nf',False)"/>
+								<field name="endorsed" options='{"rosend": "1"}' />
+							</group>
+							<group col="4" colspan="6">
+								<field name="endorsement_id" options='{"rosend": "1"}' attrs="{'invisible':[('endorsed','=',False)], 'required':[('endorsed','=',True)]}" domain="[('id', '!=', partner_id), ('id', '!=', company_id)]" on_change="onchange_endorsement(company_bank_account_id, partner_bank_account_id, endorsement_id, context)"/>
+								<field name="endorsement_bank_account_id" options='{"rosend": "1"}' attrs="{'invisible':[('endorsed','=',False)], 'required':[('endorsed','=',True)]}" domain="[('partner_id', '=', endorsement_id),('close_account', '=', False),('currency', '=', currency_endorsement)]" on_change="onchange_endorsement_bank_account(endorsement_bank_account_id, endorsement_id, context)"/>
+							</group>
+							<group col="8" colspan="6">
+								<field name="delivered_by" />
+								<field name="delivery_date" />
+								<field name="received_by" />
+								<field name="date_of_receipt" />
+							</group>
+							<group col="2" colspan="1">
+								<field name="reconcile" invisible="True"/>
+							</group>
+						</page>
+						<page string="States History">
+							<field name="state_historic_ids" colspan="4" nolabel="1" mode="tree" attrs="{'readonly': True}">
+								<tree string="States history">
+									<field name="state" string="State" />
+									<field name="state_date" string="State date" />
+									<field name="user_name" string="User" />
+									<field name="observations" string="Observations" />
+								</tree>
+							</field>
+						</page>
+						<page string="Notes"> 
+							<field name="description" nolabel="1" colspan="4" />
+						</page>
+					</notebook>
+					<group col="10">
+						<field name="state" invisible="1" />
+						<field name="status_bar" widget="statusbar"  />
+						<button name="effect_pend_signature" string="Pending of Signature" type="object" attrs="{'invisible':['|', '|', ('document_id', '=', False), ('hidden_btn_pend_signature','=', True), ('parent_id','!=', False)]}" icon="gtk-edit"/>
+   		            	<button name="effect_confirmed" string="Confirmed" type="object" attrs="{'invisible':['|', '|', ('document_id','=', False), ('hidden_btn_confirmed', '=', True), ('parent_id','!=', False)]}" icon="gtk-apply"/>
+						<button name="effect_pending" string="Pending"  type="object" icon="gtk-find-and-replace" attrs="{'invisible':['|', '|', ('document_id', '=', False), ('hidden_btn_pending', '=', True), ('parent_id','!=', False)]}" />
+						<button name="effect_processed" string="Processed" type="object" attrs="{'invisible':['|', '|', ('document_id', '=', False), ('hidden_btn_processed', '=', True), ('parent_id','!=', False)]}" icon="gtk-redo" />
+						<button name="effect_returned" string="Devuelto" type="object" attrs="{'invisible':['|', '|', ('document_id', '=', False), ('hidden_btn_returned', '=', True), ('parent_id','!=', False)]}" icon="gtk-undo" />
+						<button name="effect_annulled" string="Annulled" type="object" icon="gtk-cancel" attrs="{'invisible':['|', '|', ('document_id', '=', False), ('hidden_btn_annulled','=', True), ('parent_id','!=', False)]}" confirm="This action will void the effect. Do you want to proceed?"/>
+						<button name="effect_expired" string="Expired" type="object" icon="gtk-dialog-warning" attrs="{'invisible':['|', '|', ('document_id', '=', False), ('hidden_btn_expired','=', True), ('parent_id','!=', False)]}" confirm="This action will expire the effect. Do you want to proceed?"/>
+						<button name="effect_cancelled" string="Cancelled" type="object" icon="gtk-cancel" attrs="{'invisible':['|', '|', ('document_id', '=', False), ('hidden_btn_cancelled','=', True), ('parent_id','!=', False)]}" confirm="This action will cancel the effect. Do you want to proceed?"/>
+					</group>
+				</form>
+			</field>
+		</record>
+	</data>
+</openerp>

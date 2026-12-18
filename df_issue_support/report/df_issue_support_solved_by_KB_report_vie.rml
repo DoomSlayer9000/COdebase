@@ -1,0 +1,118 @@
+<?xml version="1.0"?>
+<document filename="test.pdf">
+  <template pageSize="(612.0,792.0)" title="Test" author="Martin Simon" allowSplitting="20">
+    <pageTemplate id="first">
+      <frame id="first" x1="57.0" y1="57.0" width="498" height="678"/>
+    </pageTemplate>
+  </template>
+  <stylesheet>
+    <blockTableStyle id="Standard_Outline">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="Tabla1">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+    </blockTableStyle>
+    <blockTableStyle id="Tabla4">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+<!--
+      <lineStyle kind="LINEBEFORE" colorName="#000000" start="1,0" stop="1,-1"/>
+      <lineStyle kind="LINEAFTER" colorName="#000000" start="1,0" stop="1,-1"/>
+      <lineStyle kind="LINEABOVE" colorName="#000000" start="1,0" stop="1,0"/>
+      <lineStyle kind="LINEBELOW" colorName="#000000" start="1,-1" stop="1,-1"/>
+      <lineStyle kind="LINEBEFORE" colorName="#000000" start="0,1" stop="0,-1"/>
+      <lineStyle kind="LINEAFTER" colorName="#000000" start="0,1" stop="0,-1"/>
+      <lineStyle kind="LINEABOVE" colorName="#000000" start="0,1" stop="0,1"/>
+      <lineStyle kind="LINEBELOW" colorName="#000000" start="0,-1" stop="0,-1"/>
+-->
+    </blockTableStyle>
+    <blockTableStyle id="Tabla2">
+      <blockAlignment value="LEFT"/>
+      <blockValign value="TOP"/>
+      <lineStyle kind="LINEBEFORE" colorName="#000000" start="0,0" stop="0,-1"/>
+      <lineStyle kind="LINEAFTER" colorName="#000000" start="0,0" stop="0,-1"/>
+      <lineStyle kind="LINEABOVE" colorName="#000000" start="0,0" stop="0,0"/>
+      <lineStyle kind="LINEBELOW" colorName="#000000" start="0,-1" stop="0,-1"/>
+    </blockTableStyle>
+    <initialize>
+      <paraStyle name="all" alignment="justify"/>
+    </initialize>
+    <paraStyle name="P1" fontName="Helvetica-Bold" fontSize="15.0" leading="19"/>
+    <paraStyle name="P2" fontName="Helvetica" fontSize="10.0" leading="13" alignment="LEFT" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="P3" fontName="Helvetica-Bold" fontSize="12.0" leading="15"/>
+    <paraStyle name="P4" fontName="Helvetica" fontSize="13.0" leading="16"/>
+    <paraStyle name="Standard" fontName="Helvetica"/>
+    <paraStyle name="Header" fontName="Helvetica" fontSize="14.0" leading="17" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="Text body" fontName="Helvetica" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="List" fontName="Helvetica" spaceBefore="0.0" spaceAfter="6.0"/>
+    <paraStyle name="Caption" fontName="Helvetica" fontSize="12.0" leading="15" spaceBefore="6.0" spaceAfter="6.0"/>
+    <paraStyle name="Index" fontName="Helvetica"/>
+    <paraStyle name="Table Contents" fontName="Helvetica"/>
+    <paraStyle name="terp_header" fontName="Helvetica-Bold" fontSize="15.0" leading="19" alignment="LEFT" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="terp_default_8" fontName="Helvetica" fontSize="8.0" leading="10" alignment="LEFT" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="terp_default_Centre_8" fontName="Helvetica" fontSize="8.0" leading="10" alignment="CENTER" spaceBefore="0.0" spaceAfter="0.0"/>
+    <paraStyle name="Table Heading" fontName="Helvetica" alignment="CENTER"/>
+    <paraStyle name="Horizontal Line" fontName="Helvetica" fontSize="6.0" leading="8" spaceBefore="0.0" spaceAfter="14.0"/>
+    <paraStyle name="Heading" fontName="Helvetica" fontSize="14.0" leading="17" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="Heading 1" fontName="Helvetica-Bold" fontSize="115%" leading="NaN" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="Heading 2" fontName="Helvetica-BoldOblique" fontSize="14.0" leading="17" spaceBefore="12.0" spaceAfter="6.0"/>
+    <paraStyle name="Heading 3" fontName="Helvetica-Bold" fontSize="14.0" leading="17" spaceBefore="12.0" spaceAfter="6.0"/>
+    <images/>
+  </stylesheet>
+  <story>
+    <blockTable colWidths="434.0,64.0" style="Tabla1">
+      <tr>
+        <td>
+          <para style="P1">Issues solved by Knowledge Base</para>
+          <para style="P3">
+            <font color="white"> </font>
+          </para>
+          <para style="Standard"><font face="Helvetica-Bold" size="12.0">Since: </font>[[ data['form']['initial_date'] ]] <font face="Helvetica-Bold" size="12.0"/></para>
+          <para style="Standard"><font face="Helvetica-Bold" size="12.0">To</font><font face="Helvetica-Bold" size="12.0">: </font>[[ data['form']['end_date'] ]]</para>
+          <para style="P2">
+            <font color="white"> </font>
+          </para>
+          <para style="Standard"><font face="Helvetica" size="10.0">Printed:</font>[[ formatLang(time.strftime('%Y-%m-%d'),date=True) ]]</para>
+          <para style="Standard">[[get_company(data['form'])]]</para>
+        </td>
+        <td>
+          <para style="Standard">[[ company.logo and setTag('para','image',{'width':'40.0','height':'40.0'}) ]][[ company.logo ]]</para>
+        </td>
+      </tr>
+    </blockTable>
+    <blockTable colWidths="498.0" style="Tabla4">
+      <tr>
+        <td>
+          <para style="Table Contents">[[repeatIn(issue_data(data['form']), 'support') ]][[inc_count()]]</para>
+          <blockTable colWidths="493.0" style="Tabla2">
+            <tr>
+              <td>
+                <para style="Table Contents">Number: [[ support.ref ]] </para>
+                <para style="Table Contents">Client: [[ support.partner_id.name ]] </para>
+                <para style="Table Contents">Description: [[ support.description ]] </para>
+                <para style="Table Contents">Product: [[ support.product_id.name ]] </para>
+                <para style="Table Contents">Received by: [[ support.receives_id.name ]] </para>
+                <para style="Table Contents">Date: [[ support.date ]] </para>
+                <para style="Table Contents">Solution: [[ get_issue_solution(support) ]]</para>
+                <para style="Table Contents">Solution Date: [[ support.solution_date ]]</para>
+                <para style="Table Contents">Solution Time: [[ round(support.solution_time, 2) ]]</para>
+              </td>
+            </tr>
+          </blockTable>
+          <para style="Table Contents">
+            <font color="white"> </font>
+          </para>
+        </td>
+      </tr>
+    </blockTable>
+    <para style="Standard">
+      <font color="white"> </font>
+    </para>
+    <para style="P4">Total: [[ get_total_count() ]]</para>
+    <para style="Standard">
+      <font color="white"> </font>
+    </para>
+  </story>
+</document>

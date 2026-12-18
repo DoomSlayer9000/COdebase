@@ -1,0 +1,147 @@
+<openerp>
+    <data>
+		<!--
+          Bill of Materials
+        -->
+        <record id="df_production_bom_product_line_form_view" model="ir.ui.view">
+            <field name="name">df.production.bom.product.line.form</field>
+            <field name="model">df.production.bom.product.line</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+				<form string="Product Component">
+					<group colspan="4" col="6">
+						<field name="product_id" on_change="onchange_product_id_line(product_id, name)" select="1"/>
+						<field name="name" invisible="1"/>
+						<newline/>
+						<field name="product_qty"/>
+						<field name="product_uom"/>
+						<newline/>
+						<field name="date_start" />
+						<field name="date_stop" options='{"greaterThan": "date_start"}'/>
+					</group>
+				</form>					
+            </field>
+        </record>
+        <record id="df_production_bom_product_line_tree_view" model="ir.ui.view">
+            <field name="name">df.production.bom.product.line.tree</field>
+            <field name="model">df.production.bom.product.line</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+				<tree string="By Product" editable="bottom">
+					<field name="product_id" on_change="onchange_product_id_line(product_id, name)" select="1"/>
+					<field name="product_qty" />
+					<field name="product_uom" />
+					<field name="name" invisible="1"/>
+					<field name="date_start" />
+					<field name="date_stop" options='{"greaterThan": "date_start"}'/>
+				</tree>				
+            </field>
+        </record>
+		<record id="df_production_bom_category_line_form_view" model="ir.ui.view">
+            <field name="name">df.production.bom.category.line.form</field>
+            <field name="model">df.production.bom.category.line</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+				<form string="Category Component">
+					<group colspan="4" col="6">
+						<field name="categ_id" on_change="onchange_categ_id_line(categ_id)" select="1"/>
+						<field name="name" invisible="1"/>
+						<field name="product_qty"/>
+						<field name="product_uom"/>
+						<newline/>
+						<field name="date_start" />
+						<field name="date_stop" options='{"greaterThan": "date_start"}'/>
+					</group>
+				</form>									
+            </field>
+        </record>
+        <record id="df_production_bom_category_line_tree_view" model="ir.ui.view">
+            <field name="name">df.production.bom.category.line.tree</field>
+            <field name="model">df.production.bom.category.line</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+				<tree string="By Category" editable="bottom">
+					<field name="categ_id" on_change="onchange_categ_id_line(categ_id)" select="1" />
+					<field name="product_qty" />
+					<field name="product_uom"/>
+					<field name="name" invisible="1" />
+					<field name="date_start" />
+					<field name="date_stop" options='{"greaterThan": "date_start"}'/>
+				</tree>				
+            </field>
+        </record>
+		<record id="mrp_bom_form_view" model="ir.ui.view">
+			<field name="name">mrp.bom.form</field>
+			<field name="model">mrp.bom</field>
+			<field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+			<field name="arch" type="xml">
+				<data>
+					<form position="attributes">
+						<attribute name="string">Technological Letter</attribute>
+					</form>
+					<field name="product_id" position="replace">
+						<field name="product_id" on_change="onchange_product_id(product_id, name, context)" select="1" domain="[('supply_method','=','produce')]"/>
+					</field>
+					<field name="product_uom" position="attributes">
+						<attribute name="required">1</attribute>
+					</field>
+					<!-- PAGE Components -->
+					<xpath expr="/form/notebook/page[@string='Components']" position="replace">
+						<page string="Components">
+							<field colspan="4" name="bom_lines_categ" nolabel="1" />
+							<field colspan="4" name="bom_lines" nolabel="1" />
+						</page>
+					</xpath>
+					<!-- PAGE Properties -->
+					<field name="bom_id" position="attributes">
+						<attribute name="invisible">1</attribute>
+					</field>
+					<field name="position" position="attributes">
+						<attribute name="invisible">1</attribute>
+					</field>
+					<field name="date_stop" position="replace">
+						<field name="date_stop" options='{"greaterThan": "date_start"}'/>
+					</field>
+					<separator string="Properties" position="attributes">
+						<attribute name="string">Product Properties</attribute>
+					</separator>
+				</data>
+			</field>
+		</record>
+		<record id="mrp_bom_component_tree_view" model="ir.ui.view">
+			<field name="name">mrp.bom.component.tree</field>
+			<field name="model">mrp.bom</field>
+			<field name="inherit_id" ref="mrp.mrp_bom_component_tree_view"/>
+			<field name="arch" type="xml">
+				<data>
+					<field name="bom_id" position="replace"/>
+					<field name="date_stop" position="replace">
+						<field name="date_stop" groups="base.group_extended" options='{"greaterThan": "date_start"}'/>
+					</field>
+				</data>
+			</field>
+		</record>
+		<record id="mrp_bom_revision_form" model="ir.ui.view">
+            <field name="name">mrp.bom.revision</field>
+            <field name="model">mrp.bom.revision</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="mrp.mrp_bom_revision_form"/>
+            <field name="arch" type="xml">
+				<field name="date" position="replace">
+					<field colspan="1" name="date" options='{"lessThan": "0", "le": "1"}'/>
+				</field>                
+            </field>
+        </record>
+		<record id="view_mrp_bom_filter" model="ir.ui.view">
+            <field name="name">mrp.bom.select</field>
+            <field name="model">mrp.bom</field>
+            <field name="type">search</field>
+            <field name="inherit_id" ref="mrp.view_mrp_bom_filter"/>           
+            <field name="arch" type="xml">
+				<xpath expr="/search/group[@string='Group By...']" position="attributes">
+					<attribute name="expand">1</attribute>
+				</xpath>
+            </field>
+        </record>      
+	</data>
+</openerp>

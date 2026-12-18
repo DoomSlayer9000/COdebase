@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <!-- Activity Form -->		 
+		 <record model="ir.ui.view" id="df_internal_control_activity_form_view">
+                <field name="name">df.internal.control.activity.form</field>
+                <field name="model">df.internal.control.activity</field>                
+                <field name="type">form</field>                
+                <field name="priority" eval="10"/>
+                <field name="arch" type="xml">    
+                    <form string="Activity" options='{"duplicate": {"dont_create": 1, 
+                    "exceptions": ["name", "organizational_unit_ids", "operation_ids", "description"]}}'>
+                        <group colspan="4" col="">
+                            <field name="name" colspan="4"/>
+                            <field name="subprocess_id" colspan="4"
+                                invisible="context.get('subprocess',False)"/>
+                        </group>
+                        <notebook colspan="4">
+                        	<page string="Operations">
+                                <field name="operation_ids" nolabel="1" colspan="4">
+                                    <tree editable="bottom">
+                                        <field name="name"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Organizationals Units"
+                                  invisible="context.get('org_unit', False)"
+                                  options='{"default_focus": true}'>
+                                <field name="organizational_unit_ids" nolabel="1" colspan="4"/>
+                            </page>
+                             <page string="Description">                            
+                                <field name="description" widget="text_wiki" nolabel="1" colspan="4"/>
+                            </page>
+                        </notebook>
+                    </form>                                                           
+                </field>                        
+         </record>                     
+        
+        <!-- Activity View -->
+            <record model="ir.ui.view" id="df_internal_control_activity_tree_view">
+                <field name="name">df.internal.control.activity.tree</field>
+                <field name="model">df.internal.control.activity</field>
+                <field name="type">tree</field>
+                <field name="priority" eval="10"/>
+                <field name="arch" type="xml">                   
+                    <tree string="Activities">
+                        <field name="name"/> 
+                        <field name="subprocess_id"/>
+                    </tree>                    
+                </field>
+            </record>	
+           	
+            <record model="ir.ui.view" id="df_internal_control_activity_search_view">
+                <field name="name">df.internal.control.activity.tree</field>
+                <field name="model">df.internal.control.activity</field>
+                <field name="type">search</field>
+                <field name="arch" type="xml">
+                    <search>
+                        <field name="name"/>
+                        <separator orientation="vertical"/>
+                        <field name="subprocess_id"/>
+                        <separator orientation="vertical"/>                      
+                        <newline/>
+                        <group string="Group by ...">
+                            <filter string="Subprocess" icon="STOCK_EXECUTE" 
+                            domain="[]" context="{'group_by':'subprocess_id'}" 
+                            help="Group to the activities according subprocess"/>
+                        </group>                                         
+                    </search>
+                </field>
+            </record>            
+            
+        <!-- Actions -->                    
+            <record model="ir.actions.act_window" id="df_action_internal_control_activity_form">
+                <field name="res_model">df.internal.control.activity</field>		   
+                <field name="view_type">form</field>               
+                <field name="view_mode">tree,form</field>                
+                <field name="limit">20</field>                              
+            </record>
+            
+        <!-- Menus -->
+        <menuitem id="df_internal_control_process_management_activity_item_menu" 
+                  name="Activity" 
+                  parent="df_internal_control_base.df_internal_control_process_management_top_menu" 
+                  action="df_action_internal_control_activity_form" sequence="4"
+                  groups="df_internal_control_base.group_internal_control_manager,df_internal_control_base.group_internal_control_user"/>
+    
+    </data>
+</openerp>
+ 

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+		<!-- Issue Optimal Solution for Error Form -->
+		<record id="df_issue_error_optimal_solution_form_view" model="ir.ui.view">
+			<field name="name">issue.error.optimal.solution.form</field>
+			<field name="model">df.issue.error.optimal.solution</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Optimal Solution for Error">
+					<group col="2" colspan="4">						
+						<field name="error_id" />
+            <field name="optimal_solution" />
+					</group>					
+				</form>
+			</field>
+		</record>
+		
+		<!-- Issue Optimal Solution for Error Tree -->
+		<record id="df_issue_error_optimal_solution_tree_view" model="ir.ui.view">
+			<field name="name">issue.error.optimal.solution.tree</field>
+			<field name="model">df.issue.error.optimal.solution</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Optimal Solution for Errors">
+          <field name="error_id" />  
+          <field name="optimal_solution" />
+				</tree>
+			</field>
+		</record>
+		
+		<!-- Open Issue Optimal Solution for Error Form Action -->
+		<record id="df_action_issue_error_optimal_solution_tree" model="ir.actions.act_window">
+			<!-- <field name="name">Register Optimal Solution</field> -->
+			<field name="res_model">df.issue.error.optimal.solution</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form,tree</field>
+			<field name="view_id" ref="df_issue_error_optimal_solution_tree_view" />
+		</record>
+		
+		<!-- Issue Optimal Solution for Error Search -->
+		<record id="df_issue_optimal_solution_search_view" model="ir.ui.view">
+			<field name="name">issue.error.optimal.solution.search</field>
+			<field name="model">df.issue.error.optimal.solution</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Optimal Solution for Error">
+					<field name="error_id" select="1" />
+          <field name="optimal_solution" select="1" />
+				</search>
+			</field>
+		</record>
+         
+    <!-- Issue Optimal Solution for Error Menu Item -->
+    <menuitem name="Register Optimal Solution" id="df_issue_error_optimal_solution_item_menu" parent="df_issue_problem_group_menu" 
+              action="df_action_issue_error_optimal_solution_tree" sequence="3" />
+	</data>  
+</openerp>

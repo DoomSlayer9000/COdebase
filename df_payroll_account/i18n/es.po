@@ -1,0 +1,302 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_payroll_account
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2013-09-24 16:07+0000\n"
+"PO-Revision-Date: 2013-09-24 12:14-0500\n"
+"Last-Translator: Eduardo Barea Bermudez <ebarea@grm.desoft.cu>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+
+#. module: df_payroll_account
+#: constraint:account.move:0
+msgid "You can not create more than one move per period on centralized journal"
+msgstr "No puede crear más de un movimiento por periodo en un diario centralizado"
+
+#. module: df_payroll_account
+#: constraint:hr.contract:0
+msgid "The employee already has this type of contract created"
+msgstr "El empleado ya tiene este tipo de contrato creado"
+
+#. module: df_payroll_account
+#: field:hr.payslip.run,move_id:0
+msgid "Accounting Entry"
+msgstr "Entrada Contable"
+
+#. module: df_payroll_account
+#: constraint:hr.salary.rule:0
+msgid "The \"Maximum Range\" must be greater than \"Minimum Range\"."
+msgstr "El rango máximo debe ser superior al mínimo."
+
+#. module: df_payroll_account
+#: model:ir.sequence,name:df_payroll_account.sequence_payroll_journal
+msgid "Default Payroll Journal"
+msgstr "Diario de nómina por defecto"
+
+#. module: df_payroll_account
+#: constraint:hr.payslip.run:0
+msgid "Payslip 'Date Start' must be before 'Date End'."
+msgstr "Fecha de inicio del slip de pago debe ser anterior a la de fin"
+
+#. module: df_payroll_account
+#: constraint:hr.contract:0
+msgid "The working schedule is incorrect"
+msgstr "El horario está incorrecto"
+
+#. module: df_payroll_account
+#: constraint:hr.payroll:0
+msgid "The reference just admit letters, numbers and underscore."
+msgstr "La referencia solo admite letras, números y guión bajo."
+
+#. module: df_payroll_account
+#: constraint:hr.payroll:0
+msgid "The reference must be unique."
+msgstr "La referencia debe ser única."
+
+#. module: df_payroll_account
+#: field:hr.payroll,journal_id:0
+#: field:hr.payslip.run,journal_id:0
+msgid "Expense Journal"
+msgstr "Diario"
+
+#. module: df_payroll_account
+#: model:ir.model,name:df_payroll_account.model_hr_payroll
+msgid "Payroll Definition"
+msgstr "Definición de nómina"
+
+#. module: df_payroll_account
+#: code:addons/df_payroll_account/df_payroll_account.py:242
+#: code:addons/df_payroll_account/df_payroll_account.py:258
+#, python-format
+msgid "Adjustment Entry"
+msgstr "Ajuste de entrada"
+
+#. module: df_payroll_account
+#: constraint:hr.salary.rule:0
+msgid "The sequence must be a positive integer number (Ex. 1,2,...)."
+msgstr "La secuencia debe ser un número entero positivo (Ej. 1,2,...)."
+
+#. module: df_payroll_account
+#: sql_constraint:hr.payroll:0
+msgid "The code must be unique!"
+msgstr "El código debe ser único."
+
+#. module: df_payroll_account
+#: field:hr.contract,analytic_account_id:0
+msgid "Analytic Account"
+msgstr "Cuenta Analitica"
+
+#. module: df_payroll_account
+#: constraint:hr.payroll:0
+#: constraint:hr.salary.rule:0
+msgid "The name just admit letters and blanks."
+msgstr "El nombre solo admite letras y espacios en blanco."
+
+#. module: df_payroll_account
+#: model:account.analytic.journal,name:df_payroll_account.pay_a_journal
+msgid "Payroll"
+msgstr "Nómina"
+
+#. module: df_payroll_account
+#: sql_constraint:hr.salary.rule:0
+msgid "The code must be unique."
+msgstr "El código debe ser único."
+
+#. module: df_payroll_account
+#: model:ir.model,name:df_payroll_account.model_hr_salary_rule
+msgid "hr.salary.rule"
+msgstr "hr.salary.rule"
+
+#. module: df_payroll_account
+#: constraint:hr.salary.rule:0
+msgid "The fixed amount must be greater than 0 (Ex. 0,1,2...)."
+msgstr "La cantidad fija debe ser un número positivo (Ej. 0,1,2...)."
+
+#. module: df_payroll_account
+#: model:ir.model,name:df_payroll_account.model_hr_payslip_run
+msgid "Payslip Batches"
+msgstr "Ciclos de pago"
+
+#. module: df_payroll_account
+#: field:hr.contract,journal_id:0
+msgid "Salary Journal"
+msgstr "Diario de Salario"
+
+#. module: df_payroll_account
+#: constraint:hr.salary.rule:0
+msgid "The quantity must be a positive float number (Ex. 1.0,2.0,...)."
+msgstr "La cantidad debe ser un número real positivo (Ej. 1.0,2.0,...)."
+
+#. module: df_payroll_account
+#: field:hr.salary.rule,financial_id:0
+msgid "Financial Indicator"
+msgstr "Indicador financiero"
+
+#. module: df_payroll_account
+#: constraint:hr.contract:0
+msgid "The contract has not a salary group set"
+msgstr "El contrato no tiene un grupo salarial asignado, chequee el puesto de trabajo!"
+
+#. module: df_payroll_account
+#: constraint:hr.payslip.run:0
+msgid "The payroll already has a pay cycle for these dates."
+msgstr "La nómina ya tiene un ciclo de pago para estas fechas."
+
+#. module: df_payroll_account
+#: constraint:hr.contract:0
+msgid "Value incorrect for one of the following fields"
+msgstr "Valor incorrecto para uno de los siguientes campos"
+
+#. module: df_payroll_account
+#: code:addons/df_payroll_account/df_payroll_account.py:186
+#, python-format
+msgid "Payslip Batches of %s - %s"
+msgstr "Ciclos de pago de %s - %s."
+
+#. module: df_payroll_account
+#: model:ir.model,name:df_payroll_account.model_hr_contract
+msgid "Contract"
+msgstr "Contrato"
+
+#. module: df_payroll_account
+#: code:addons/df_payroll_account/df_payroll_account.py:240
+#, python-format
+msgid "The Expense Journal \"%s\" has not properly configured the Credit Account!"
+msgstr "¡El diario \"%s\" no tiene configurada la cuenta acreedora!"
+
+#. module: df_payroll_account
+#: field:hr.salary.rule,account_debit:0
+msgid "Debit Account"
+msgstr "Débito a cuenta"
+
+#. module: df_payroll_account
+#: code:addons/df_payroll_account/df_payroll_account.py:256
+#, python-format
+msgid "The Expense Journal \"%s\" has not properly configured the Debit Account!"
+msgstr "¡El diario \"%s\" no tiene configurada la cuenta deudora!"
+
+#. module: df_payroll_account
+#: constraint:hr.contract:0
+msgid "The contract type is incorrect"
+msgstr "El tipo de contrato es incorrecto"
+
+#. module: df_payroll_account
+#: view:hr.salary.rule:0
+msgid "Accounting"
+msgstr "Contabilidad"
+
+#. module: df_payroll_account
+#: constraint:hr.contract:0
+msgid "Error! contract start-date must be lower then contract end-date."
+msgstr "¡Error! La fecha de inicio de contrato debe ser anterior a la fecha de finalización."
+
+#. module: df_payroll_account
+#: model:ir.model,name:df_payroll_account.model_account_move
+msgid "Account Entry"
+msgstr "Asiento contable"
+
+#. module: df_payroll_account
+#: model:account.journal.view,name:df_payroll_account.payroll_journal_view
+msgid "Payroll Journal View"
+msgstr "Vista de diario de nómina"
+
+#. module: df_payroll_account
+#: constraint:hr.contract:0
+msgid "Rank of dates incorrect. The start date must be lower than the end date."
+msgstr "¡El rango de fechas está incorrecto. La fecha de comienzo debe ser menor que la fecha de finalización!"
+
+#. module: df_payroll_account
+#: constraint:hr.contract:0
+msgid "The job is incorrect"
+msgstr "El puesto de trabajo está incorrecto"
+
+#. module: df_payroll_account
+#: field:hr.salary.rule,account_credit:0
+msgid "Credit Account"
+msgstr "Crédito a cuenta"
+
+#. module: df_payroll_account
+#: constraint:hr.salary.rule:0
+msgid "The Salary Rules code just admit letter, number and underscore."
+msgstr "El código de la regla salarial solo admite letras, números y guión bajo."
+
+#. module: df_payroll_account
+#: code:addons/df_payroll_account/df_payroll_account.py:0
+#, python-format
+msgid "Configuration Error !"
+msgstr "¡Error de configuración!"
+
+#. module: df_payroll_account
+#: model:account.journal,name:df_payroll_account.payroll_asset_journal
+msgid "Payroll Journal"
+msgstr "Diario de nómina"
+
+#. module: df_payroll_account
+#: constraint:hr.payroll:0
+#: constraint:hr.salary.rule:0
+msgid "The name must have at least one letter."
+msgstr "El nombre debe tener al menos una letra."
+
+#. module: df_payroll_account
+#: code:addons/df_payroll_account/df_payroll_account.py:283
+#, python-format
+msgid "You must configure at least one salary rule with account information, in order to generate a right journal entry."
+msgstr "Debe configurar al menos una regla salarial con información que tribute a la contabilidad, para que se genere una entrada contable correcta."
+
+#. module: df_payroll_account
+#: field:hr.payroll,indicator_id:0
+msgid "Indicator"
+msgstr "Indicador"
+
+#. module: df_payroll_account
+#: view:hr.payslip.run:0
+msgid "Waiting for move line to be posted."
+msgstr "Esperando porque se asiente la entrada contable."
+
+#. module: df_payroll,df_payroll_account
+#: view:hr.payslip.run:0
+msgid "Generate move lines"
+msgstr "Generar entrada contable"
+
+#. module: df_payroll_account
+#: code:addons/df_payroll_account/df_payroll_account.py:0
+#, python-format
+msgid "Not data"
+msgstr "Sin datos"
+
+#. module: df_payroll_account
+#: code:addons/df_payroll_account/df_payroll_account.py:0
+#, python-format
+msgid "There are not lines to post."
+msgstr "No existen líneas para asentar."
+
+#. module: df_payroll_account
+#: code:addons/df_payroll_account/df_payroll_account.py:0
+#, python-format
+msgid "Not journal"
+msgstr "Sin diario"
+
+#. module: df_payroll_account
+#: code:addons/df_payroll_account/df_payroll_account.py:0
+#, python-format
+msgid "The payslip run has not a journal."
+msgstr "El ciclo de pago no tiene un diario asociado."
+
+#. module: df_payroll_account
+#: code:addons/df_payroll_account/df_payroll_account.py:0
+#, python-format
+msgid "You must be an employee to perform this operation."
+msgstr "Usted debe ser un trabajador contratado para realizar esta operación."
+
+#. module: df_payroll_account
+#: code:addons/df_payroll_account/df_payroll_account.py:0
+#, python-format
+msgid "You can not perform this operation because you has not belong to a cost center."
+msgstr "Usted no puede realizar esta operación porque su empleado asociado no pertenece a ningún centro de costo."

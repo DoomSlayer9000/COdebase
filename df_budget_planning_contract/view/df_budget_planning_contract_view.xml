@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+        <!-- For the analysis view -->
+        
+        <record model="ir.actions.act_window" id="df_action_real_contract_report">
+			<field name="res_model">df.budget.plan.indicator.report</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree</field>
+			<field name="context">{'area':'df.budget.plan.contract','group_by':['year','currency_id','entity','code']}</field>
+			<field name="domain">[]</field>
+			<field name="name">Execution from Contracting</field>
+			<field name="view_id" ref="df_budget_planning_area.df_plan_ind_real_report_tree_view" />
+			<field name="search_view_id" ref="df_budget_planning_area.df_plan_ind_real_report_search_view" />
+		</record>
+	</data>
+</openerp> 

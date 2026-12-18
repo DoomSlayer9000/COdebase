@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+		<!-- Banking Configuration Main Menu -->
+		<menuitem id="df_banking_configuration_menu" 
+					name="Banking"
+					parent="base.menu_config"/>
+		<!-- End Banking Configuration Main Menu -->
+
+		<!-- Banking Agency Menu-->
+		<menuitem id="df_banking_agency_item_menu" 
+					name="Bank Agency" 
+					parent="df_banking_configuration_menu"
+					action="base.action_res_bank_form" 
+					sequence="0" />
+		<!-- Banking Agency Menu-->
+
+	    <!-- Bank Account Category Menu -->
+		<menuitem id="df_bank_account_category_item_menu" 
+					name="Bank account category"
+					parent="df_banking_configuration_menu" 
+					action="df_base.df_action_bank_account_category_form" 
+					sequence="1" />
+
+		<!-- Bank account menu option -->
+		<menuitem id="df_bank_account_item_menu"
+					name="Bank accounts" 
+					parent="df_banking_configuration_menu"
+					action="df_base.df_action_bank_account_form" 
+					sequence="2" />
+	</data>
+</openerp>

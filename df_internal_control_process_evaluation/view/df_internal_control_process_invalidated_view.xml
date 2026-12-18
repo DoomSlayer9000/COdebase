@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+    <data>
+
+     <!-- Tree view-->       
+            <record model="ir.ui.view" id="df_internal_control_process_evaluation_invalidated_tree_view">
+                <field name="name">df.internal.control.process.invalidated.tree</field>
+                <field name="model">df.internal.control.invalidated</field>
+                <field name="type">tree</field>
+                <field name="arch" type="xml">
+                    <tree string="Invalidateds" editable="bottom">
+                        <field name="name" select="1"/>
+                    </tree>
+                </field>
+            </record>
+            
+     <!-- Form view-->       
+            <record model="ir.ui.view" id="df_internal_control_process_evaluation_invalidated_form_view">
+                <field name="name">df.internal.control.process.invalidated.tree</field>
+                <field name="model">df.internal.control.invalidated</field>
+                <field name="type">form</field>
+                <field name="arch" type="xml">
+                    <form string="Invalidated">
+                        <field name="name" select="1"/>
+                    </form>
+                </field>
+            </record>
+
+ <!-- The Action-->
+            <record model="ir.actions.act_window" id="df_action_internal_control_process_invalidated_tree">
+                <field name="res_model">df.internal.control.invalidated</field>
+                <field name="view_type">form</field>
+                <field name="view_mode">tree,form</field>
+                <field name="view_id" ref="df_internal_control_process_evaluation_invalidated_tree_view"/>
+            </record>
+
+			<menuitem id="df_internal_control_process_evaluation_invalidated_item_menu" 
+                    name="Invalidated" 
+                    parent="df_internal_control_base.df_internal_control_configuration_top_menu" 
+                    action="df_action_internal_control_process_invalidated_tree"
+                    sequence="1"/>
+    
+    </data>
+</openerp>

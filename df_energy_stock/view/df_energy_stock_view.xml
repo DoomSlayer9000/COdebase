@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>  
+    
+
+    <!-- Objeto de energy stock receive-->
+	<record model="ir.ui.view" id="df_energy_stock_receive_form_view">
+        <field name="name">df.energy.stock.receive.form</field>
+        <field name="model">df.energy.stock.receive</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Receive energy source">
+            	<field name="stock_move_id" on_change="onchange_stock_move(stock_move_id)" domain="[('state','=','done')]" options='{"nocreate": true}'/>
+            	<field name="product_name"/>
+                <field name="number" />
+                <field name="date" />
+                <field name="energy_source_id" />
+                <field name="amount"/>
+                <field name="purchase_form" />
+                <group col="12" colspan="9">
+					<field name="state" widget="statusbar"
+						statusbar_visible="draft,done"
+						statusbar_colors='{"draft":"darkred"}' />
+				</group> 
+            </form>
+        </field>
+    </record>
+    
+    <record model="ir.ui.view" id="df_energy_stock_receive_tree_view">
+        <field name="name">df.energy.stock.receive.tree</field>
+        <field name="model">df.energy.stock.receive</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Receive energy sources">
+            	<field name="stock_move_id" />
+                <field name="number" />
+                <field name="date" />
+                <field name="energy_source_id" />
+                <field name="amount"/>
+                <field name="purchase_form" />
+                
+            </tree>
+        </field>
+    </record>
+    
+    <record id="df_energy_stock_receive_search_view" model="ir.ui.view">
+            <field name="name">df.energy.stock.receive.search</field>
+            <field name="model">df.energy.stock.receive</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Search ">
+                    <separator orientation="vertical"/>
+                    <field name="number" />
+                    <field name="date" />
+                    <field name="energy_source_id" />
+                   
+                    <newline/>                         
+                    <group expand="0" string="Group By...">
+                        
+                       <filter string="Energy" icon="terp-personal"
+                            domain="[]" help="Energy source"
+                            context="{'group_by':'energy_source_id'}" />
+                     </group>
+                </search>
+            </field>
+    </record>
+    
+    <record model="ir.actions.act_window" id="df_action_energy_stock_receive_form">
+        <field name="res_model">df.energy.stock.receive</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>   
+    <!-- Fin objeto de energy stock receive -->    
+	
+
+	<!-- Objeto de energy stock consume-->
+	<record model="ir.ui.view" id="df_energy_stock_consume_form_view">
+        <field name="name">df.energy.stock.consume.form</field>
+        <field name="model">df.energy.stock.consume</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Consume energy source">
+            	<field name="stock_move_id" on_change="onchange_stock_move(stock_move_id)" domain="[('state','=','done')]" options='{"nocreate": true}'/>
+                <field name="product_name"/>
+                <field name="number" />
+                <field name="date" />
+                <field name="energy_source_id" />
+                <field name="consume_type" />
+                <newline/>
+                <newline/>
+				<field colspan="4" name="consume_line_ids" nolabel="1" widget="one2many_list" >
+				</field>
+				<group col="12" colspan="9">
+					<field name="state" widget="statusbar"
+						statusbar_visible="draft,done"
+						statusbar_colors='{"draft":"darkred"}' />
+				</group>
+            </form>
+        </field>
+    </record>
+    
+    <record model="ir.ui.view" id="df_energy_stock_consume_tree_view">
+        <field name="name">df.energy.stock.consume.tree</field>
+        <field name="model">df.energy.stock.consume</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Consume energy sources">
+                <field name="number" />
+                <field name="date" />
+                <field name="energy_source_id" />
+                <field name="consume_type" />
+                <field name="stock_move_id" />
+            </tree>
+        </field>
+    </record>
+    
+    <record id="df_energy_stock_consume_search_view" model="ir.ui.view">
+            <field name="name">df.energy.stock.consume.search</field>
+            <field name="model">df.energy.stock.consume</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Search ">
+                    <separator orientation="vertical"/>
+                    <field name="number" />
+                    <field name="date" />
+                    <field name="energy_source_id" />
+                    <field name="stock_move_id" />
+                   
+                    <newline/>                         
+                    <group expand="0" string="Group By...">
+                        
+                       <filter string="Energy" icon="terp-personal"
+                            domain="[]" help="Energy source"
+                            context="{'group_by':'energy_source_id'}" />
+                     </group>
+                </search>
+            </field>
+    </record>
+    
+    
+    <record model="ir.actions.act_window" id="df_action_energy_stock_consume_form">
+        <field name="res_model">df.energy.stock.consume</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>  
+    
+    <record model="ir.ui.view" id="df_energy_stock_consume_lines_tree_view">
+			<field name="name">df.energy.stock.consume.lines.tree</field>
+			<field name="model">df.energy.stock.consume.lines</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Consume details">
+					<field name="amount"/>
+					<field name="activity_id"/>	
+					<field name="ccost_id"/>					
+				</tree>
+			</field>
+		</record>
+
+		<record model="ir.ui.view" id="df_energy_stock_consume_lines_form_view">
+			<field name="name">df.energy.stock.consume.lines.form</field>
+			<field name="model">df.energy.stock.consume.lines</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Consume details">
+					<group colspan="2" col="4" >
+						<field name="amount" />
+						<field name="activity_id"/>	
+						<field name="ccost_id"/>				
+					</group>
+				</form>
+			</field>
+		</record> 
+    <!-- Fin de energy stock consume -->    
+
+  </data>
+</openerp> 

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+    <data>
+            <record model="ir.ui.view" id="df_internal_control_plan_evaluation_subprocess_tree_view">
+                <field name="name">df.internal.control.plan.evaluation.subprocess.tree</field>
+                <field name="model">df.internal.control.plan.evaluation.subprocess</field>
+                <field name="type">tree</field>
+                <field name="arch" type="xml">
+                    <tree string="Plans Evaluations Subprocesses">
+                        <field name="name"/>
+                        <field name="organizational_unit_id"/>
+                        <field name="date"/>
+                        <field name="control_entity"/>
+                        <field name="subprocess_id"/>
+                    </tree>
+                </field>
+            </record>
+
+            <record model="ir.ui.view" id="df_internal_control_plan_evaluation_subprocess_form_view">
+                <field name="name">df.internal.control.plan.evaluation.subprocess.form</field>
+                <field name="model">df.internal.control.plan.evaluation.subprocess</field>
+                <field name="type">form</field>
+                <field name="arch" type="xml">
+                    <form string="Plan Evaluation Subprocess" options='{"duplicate": false}'>
+                        <group colspan="4">
+                            <field name="name" select="1" colspan="4"/>                        
+                            <field name="organizational_unit_id" 
+                                   on_change="onchange_subprocess_domain(organizational_unit_id)"/>
+                            <field name="subprocess_id" options='{"nocreate":true}'
+                                   domain="[('id', '=', False)]"/>
+                            <field name="date_creation"/>       
+                            <field name="date"/>
+                            <field name="control_entity"/>                            
+                        </group>
+                        <notebook colspan="4">
+                            <page string="Measures Evaluations Subprocesses">
+                                <field name="measurement_process_evaluation_plan_ids" nolabel="1" 
+                                       colspan="4" context="{'form': 'plan_evaluation_subprocess'}">
+                                       <tree>
+                                            <field name="name"/>
+                                            <field name="type_rule_id"/>
+                                            <field name="date_creation"/>
+                                            <field name="date"/>
+                                            <field name="responsible_id"/>
+                                            <field name="executor_id"/>
+                                            <field name="state_measurement_id"/>      
+                                       </tree>
+                                </field>
+                            </page>
+                            <page string="Description">
+                                <field name="description" colspan="4" 
+                                        nolabel="1" widget="text_wiki"/>
+                            </page>
+                        </notebook>    
+                    </form>
+                </field>
+            </record>
+            
+            <!-- Plan Evaluation Subprocess Search -->
+            <record model="ir.ui.view" id="df_internal_control_plan_evaluation_subprocess_search_view">
+                <field name="name">df.internal.control.plan.evaluation.subprocess.search</field>
+                <field name="model">df.internal.control.plan.evaluation.subprocess</field>
+                <field name="type">search</field>
+                <field name="arch" type="xml">
+                    <search>
+                        <group>
+                            <field name="name"/>
+                            <separator orientation="vertical"/>
+                            <field name="organizational_unit_id" widget="selection"/>
+                            <separator orientation="vertical"/>
+                            <field name="date"/>
+                            <separator orientation="vertical"/>
+                            <field name="control_entity"/>
+                            <separator orientation="vertical"/>
+                            <field name="subprocess_id" widget="selection"/>
+                        </group>
+                        <newline/>
+                        <group string="Group by ...">
+                            <filter string="Subprocess" icon="STOCK_EXECUTE" domain="[]" 
+                                    context="{'group_by':'subprocess_id'}" help="Group to the plan evaluation subprocess according the subprocess"/>
+                            <separator orientation="vertical"/>
+                            <filter string="Control Entity" icon="stock_person" domain="[]" 
+                                    context="{'group_by':'control_entity'}" help="Group to the plan evaluation subprocess according the control entity"/>
+                            <separator orientation="vertical"/>                            
+                            <filter string="Organizational Unit" icon="STOCK_HOME" domain="[]" 
+                                    context="{'group_by':'organizational_unit_id'}" help="Group to the plan evaluation subprocess according the organizational unit"/>
+                            <separator orientation="vertical"/>
+                        </group>                                                      
+                    </search>
+                </field>
+            </record>
+
+            <record model="ir.actions.act_window" id="df_action_internal_control_plan_evaluation_subprocess_form">
+                <field name="res_model">df.internal.control.plan.evaluation.subprocess</field>
+                <field name="view_type">form</field>
+                <field name="view_mode">tree,form</field>
+                <field name="search_view_id" ref="df_internal_control_plan_evaluation_subprocess_search_view"/>
+                <field name="limit">20</field>
+            </record>
+
+            <menuitem id="df_internal_control_plan_evaluation_subprocess_item_menu" 
+                      name="Plan Evaluation Subprocess" 
+                      parent="df_internal_control_base.df_internal_control_evaluation_subprocess_measurament_plan_group_menu" 
+                      action="df_action_internal_control_plan_evaluation_subprocess_form"/>
+
+    </data>
+</openerp>
+

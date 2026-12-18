@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+
+	    <!-- ===================== Salary Groups views ===================== -->
+		<record id="df_hr_salarial_group_view_tree" model="ir.ui.view">
+			<field name="name">df.hr.salarial.group.tree</field>
+			<field name="model">df.hr.salarial.group</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Salarial Group List">
+					<field name="name" selection="1"/>
+					<field name="salary" selection="1" />
+					<field name="occupational_cat_names" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_salarial_group_view_form" model="ir.ui.view">
+			<field name="name">df.hr.salarial.group.form</field>
+			<field name="model">df.hr.salarial.group</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Salarial Group">
+				     <field name="id" invisible="1" />
+					 <field name="group" required="1" /> <!-- on_change="onchange_group(id)" -->
+					 <field name="salary" required="1"/>
+					 <newline/>
+					 <separator colspan="4" string="Occupational Categories"/>
+					 <field name="occupational_cat_ids" colspan="4" nolabel="1" options='{"nocreate": true}'>
+					      <tree string="Occupational Category List" options='{"addable":false,"isClarkGable": false,"editable": false}'>
+                              <field name="name" selection="1"/>
+                		  </tree>
+                		  <form string="Occupational Category" options='{"addable":false,"isClarkGable": false,"editable": false}'>
+		                    <group colspan="4" col="4">
+			                    <field name="name" colspan="2"/>
+			                </group>
+                          </form>
+					 </field>
+				</form>
+			</field>
+		</record>
+
+		<record id="df_hr_salarial_group_view_search" model="ir.ui.view">
+			<field name="name">df.hr.salarial.group.search</field>
+			<field name="model">df.hr.salarial.group</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Salarial Group List">
+					<field name="name" />
+				</search>
+			</field>
+		</record>
+
+		<record id="df_hr_salarial_group_action" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.salarial.group</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_hr_salarial_group_view_tree" />
+		</record>
+
+		<!-- =================== Positions =================== -->
+
+		<record id="df_hr_position_view_tree" model="ir.ui.view">
+			<field name="name">df.hr.position.tree</field>
+			<field name="model">df.hr.position</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Position List">
+					<field name="name" selection="1" />
+					<field name="salarial_group_id" selection="1" />
+					<field name="scholarly_level_id" selection="1" />
+					<field name="company_id" invisible="1"/>
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_position_view_form" model="ir.ui.view">
+			<field name="name">df.hr.position.form</field>
+			<field name="model">df.hr.position</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Position">
+				    <field name="id" invisible="1"/>
+					<field name="name" on_change="onchange_name(name)"/>
+					<field name="approval_doc"  attrs="{'invisible':[('is_training','=',True)]}"/>
+					<newline/>
+					<field name="salarial_group_id" required="1" />
+					<field name="scholarly_level_id" required="1" />
+					<newline/>
+					<field name="profile_id" context="{'pos_id':active_id}" />
+					<field name="company_id" groups="base.group_multi_company,base.group_extended"/>
+					<newline/>
+					<group colspan="4" col="8">
+						<field name="is_training" attrs="{'invisible':[('is_by_resolution','=',True)]}" on_change="onchange_is_training(is_training,name,context)"/>
+						<field name="is_by_resolution" attrs="{'invisible':[('is_training','=',True)]}"/>
+				 	    <label colspan="4"/>
+				 	    <newline/>
+				 	</group>
+				 	<newline/>
+				 	<notebook colspan="4">
+						    <page string="General Functions">
+								<field name="general_job_function_ids" colspan="2" nolabel="1">
+									<tree string="General Job Functions" editable="bottom">
+										<field name="name" selection="1" />
+									</tree>
+									<form string="General Job Function">
+										<field name="name" />
+									</form>
+								</field>
+							</page>
+							<page string="Working Conditions">
+							    <field name="working_condition_ids" colspan="4" nolabel="1">
+									<tree string="Working Conditions" editable="bottom">
+										<field name="name" selection="1" />
+									</tree>
+									<form string="Working Condition">
+										<field name="name" />
+									</form>
+								</field>
+							</page>
+							<page string="Working Risks">
+								<field name="working_risk_ids" colspan="4" nolabel="1">
+									<tree string="Working Risks" editable="bottom">
+										<field name="name" selection="1" />
+									</tree>
+									<form string="Working Risk">
+										<field name="name" />
+									</form>
+								</field>
+							</page>
+							<page string="Physical Requirements">
+								<field name="physical_requirement_ids" colspan="4"
+									nolabel="1">
+									<tree string="Physical Requirements" editable="bottom">
+										<field name="name" selection="1" />
+									</tree>
+									<form string="Physical Requirement">
+										<field name="name" />
+									</form>
+								</field>
+							</page>
+							<page string="Responsibility Requirements">
+								<field name="responsibility_req_ids" colspan="4" nolabel="1">
+									<tree string="Resposibility Requirements" editable="bottom">
+										<field name="name" selection="1" />
+									</tree>
+									<form string="Resposibility Requirement">
+										<field name="name" />
+									</form>
+								</field>
+							</page>
+					</notebook>
+				</form>
+			</field>
+		</record>
+
+		<record id="df_hr_position_view_search" model="ir.ui.view">
+			<field name="name">df.hr.position.search</field>
+			<field name="model">df.hr.position</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Positions">
+					<field name="name" />
+					<field name="salarial_group_id" widget="selection" />
+					<field name="scholarly_level_id" widget="selection" />
+					<newline />
+					<group expand="1" string="Extended Filters...">
+						<filter string="Training position" icon="STOCK_NEW"
+								domain="[('is_training','=',True)]" help="Only show training positions"/>
+					</group>
+					<newline />
+					<group expand="1" string="Group By...">
+						<filter string="Salary Group" icon="terp-dolar"
+							context="{'group_by':'salarial_group_id'}"  help="Group by Salary Group"/>
+						<filter string="Scholarly Level" icon="terp-personal+"
+							context="{'group_by':'scholarly_level_id'}" help="Group by Scholarly Level" />
+						<filter string="Company" icon="terp-go-home" context="{'group_by':'company_id'}" help="Group by Company" />
+					</group>
+				</search>
+			</field>
+		</record>
+
+		<record id="df_hr_position_action" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.position</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_hr_position_view_tree" />
+		</record>
+
+		<!-- ================= Jobs ================= -->
+		<record id="df_hr_base_job_view_tree" model="ir.ui.view">
+			<field name="name">df.hr.base.job.tree.inherit</field>
+			<field name="model">hr.job</field>
+			<field name="type">tree</field>
+			<field name="inherit_id" ref="hr.view_hr_job_tree" />
+			<field name="arch" type="xml">
+			    <tree string="Job" position="replace">
+					<tree string="Company's Jobs" colors="red: state =='occupied'; green: state =='vacancy'" >
+						<field name="position_id" selection="1" />
+						<field name="department_id" selection="1" />
+						<field name="salarial_group_id" selection="1" />
+						<field name="occupational_cat_id" selection="1" />
+						<field name="scholarly_level_id" selection="1" />
+						<field name="type_workforce" selection="1"/>
+						<field name="no_approved_job" sum="Total Approved" />
+						<field name="no_occupied_job" sum="Total Occupied" />
+						<field name="no_vacancy_job" sum="Total Vacancy" />
+						<field name="company_id" invisible="1" />
+						<field name="state" invisible="1"/>
+					</tree>
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_base_job_view_form" model="ir.ui.view">
+			<field name="name">df.hr.base.job.form</field>
+			<field name="model">hr.job</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="hr.view_hr_job_form" />
+			<field name="arch" type="xml">
+			  <form string="Job" position="replace">
+				<form string="Company Job">
+				    <group colspan="4" col="8" name="primary_info_group" string="Primary Infomation">
+						<field name="id" invisible="1"/>
+						<field name="fcnt_position_ids" invisible="1" />
+						<field name="fcnt_occupt_cat_ids" invisible="1" />
+						<field name="is_training" invisible="1" />
+						<field name="position_id" colspan="4"  on_change="onchange_position(position_id,department_id,occupational_cat_id)" domain="[('company_id','=',company_id)]"/> <!-- on_change="onchange_position(position_id,department_id,occupational_cat_id)" domain="[('company_id','=',company_id),('id','not in',eval(fcnt_position_ids))]" -->
+						<newline/>
+						<field name="salarial_group_id"/>
+						<field name="occupational_cat_id" options='{"nocreate": true}' domain="[('id','in',eval(fcnt_occupt_cat_ids))]"/>
+						<newline/>
+						<field name="scholarly_level_id"/>
+						<field name="type_workforce" required="1" options='{"nocreate": true}'/>
+						<newline/>
+						<field name="fcnt_dept_ids" invisible="1" />
+						<field name="department_id" selection="1"  /> <!-- on_change="onchange_department(position_id,department_id,occupational_cat_id)" domain="[('company_id','=',company_id),('id','not in',eval(fcnt_dept_ids))]" -->
+						<field name="company_id" widget="selection" groups="base.group_multi_company,base.group_extended" attrs="{'readonly':[('id','!=',False)]}"/>
+					</group>
+					<newline />
+					<field name="work_day_off"/>
+					<newline />
+					<separator colspan="4" string="Jobs"/>
+					<group colspan="4" col="8">
+					    <field name="no_approved_job" colspan="2"  on_change="on_change_no_approved_job(no_approved_job)"/> <!-- attrs="{'invisible':[('is_training','=',True)]}" -->
+						<field name="no_occupied_job" colspan="2" />    <!-- attrs="{'invisible':[('is_training','=',True)]}" -->
+						<field name="no_vacancy_job" colspan="2" attrs="{'invisible':[('is_training','=',True)]}"/>
+					    <newline/>
+					    <notebook colspan="8">
+							<page string="Specific Functions Related to the Jobs">
+								<field name="specific_job_function_ids" nolabel="1">
+									<tree string="Specific Job Functions" editable="bottom">
+										<field name="name" selection="1" />
+									</tree>
+									<form string="Specific Job Function">
+										<field name="name" />
+									</form>
+								</field>
+							</page>
+							<page string="Employees">
+								<field name="employee_ids" nolabel="1" readonly="1">
+									<tree>
+				                        <field name="code"/>
+				                        <field name="full_name"/>
+		                   			</tree>
+								</field>
+							</page>
+						</notebook>
+					</group>
+					<separator colspan="4"/>
+				</form>
+			  </form>
+			</field>
+		</record>
+
+		<record id="df_hr_base_job_filter" model="ir.ui.view">
+			<field name="name">df.hr.base.job.search</field>
+			<field name="model">hr.job</field>
+			<field name="type">search</field>
+			<field name="inherit_id" ref="hr.view_job_filter" />
+			<field name="arch" type="xml">
+			   <search string="Jobs" position="replace">
+					<search string="Company's Jobs">
+					   	<filter icon="STOCK_YES" domain="[('position_id.is_training','=',False)]" context="{'offitial':True}"  name="offitial" string="Offitial jobs"  help="Company's offitial jobs"/>
+						<filter icon="STOCK_NO" domain="[('position_id.is_training','=',True)]"  context="{'training':True}" name="training" string="Training jobs" help="Company's complementary jobs"/>
+						<separator orientation="vertical"/>
+						<filter string="Vacancies" icon="terp-camera_test" domain="[('state','=','vacancy')]"
+							help="Positions with vacancies jobs" />
+						<filter string="Occupied" icon="terp-personal+" domain="[('state','=','occupied')]"
+							help="Positions with all the occupied jobs"/>
+						<newline />
+						<group expand="1" string="Group By...">
+						    <filter string="Position" icon="terp-go-home" help="Position"
+								context="{'group_by':'position_id'}" />
+					        <filter string="Department" icon="terp-personal+" help="Department"
+								context="{'group_by':'department_id'}" />
+					   	    <filter string="Salary Group" icon="terp-stock_symbol-selection"
+								context="{'group_by':'salarial_group_id'}"/>
+							<filter string="Occupational Category" icon="terp-personal"
+								context="{'group_by':'occupational_cat_id'}" />
+							<filter string="Scholarly Level" icon="gtk-about"
+								context="{'group_by':'scholarly_level_id'}" />
+							<filter string="Workforce Type" icon="gtk-unindent"
+								context="{'group_by':'type_workforce'}" />
+						</group>
+					</search>
+				</search>
+			</field>
+		</record>
+
+
+		<record id="df_hr_base_job_position_action" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">hr.job</field>
+			<field name="view_type">form</field>
+			<field name="context">{'search_default_offitial':1}</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_hr_base_job_view_tree" />
+		</record>
+
+		<!-- ============================== Competence Profile ============================== -->
+		<record id="df_hr_skill_profile_view_tree" model="ir.ui.view">
+			<field name="name">df.hr.skill.profile.tree</field>
+			<field name="model">df.hr.skill.profile</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Skill Profiles">
+					<field name="position_id" selection="1" />
+					<field name="academic_degree_id" selection="1" invisible="1" />
+					<field name="educat_category_id" selection="1" invisible="1" />
+					<field name="experience_level_id" selection="1" invisible="1" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="df_hr_skill_profile_view_form" model="ir.ui.view">
+			<field name="name">df.hr.skill.profile.form</field>
+			<field name="model">df.hr.skill.profile</field>
+			<field name="type">form</field>
+			<field name="priority" eval="1" />
+			<field name="arch" type="xml">
+				<form string="Skill Profile">
+					<group colspan="4" col="4">
+						<field name="position_id" colspan="4" />
+						<newline />
+						<field name="academic_degree_id" colspan="2" />
+						<field name="educat_category_id" colspan="2" />
+						<field name="experience_level_id" colspan="2" />
+						<newline />
+						<notebook colspan="4">
+							<page string="Knowledges">
+								<field name="knowledge_ids" colspan="4" nolabel="1"
+									domain="[('profile_id','=',active_id)]" context="{'profile_id':active_id}">
+									<tree string="Knowledge List" editable="bottom">
+										<field name="knowledge_id" selection="1" />
+										<field name="experience_id" selection="1" />
+									</tree>
+									<form string="Knowledge">
+										<field name="knowledge_id" />
+										<field name="experience_id" />
+										<field name="profile_id" />
+									</form>
+								</field>
+							</page>
+						</notebook>
+					</group>
+				</form>
+			</field>
+		</record>
+
+
+		<record id="df_hr_skill_profile_view_search" model="ir.ui.view">
+			<field name="name">df.hr.skill.profile.search</field>
+			<field name="model">df.hr.skill.profile</field>
+			<field name="type">search</field>
+			<field name="priority" eval="1" />
+			<field name="arch" type="xml">
+				<search string="Skill Profiles">
+					<field name="position_id" widget="selection" />
+					<field name="academic_degree_id" widget="selection" />
+					<field name="educat_category_id" widget="selection" />
+					<field name="experience_level_id" widget="selection" />
+					<newline />
+					<group expand="1" string="Group By...">
+						<filter string="Academic Degree" icon="STOCK_UNINDENT"
+							domain="[]" context="{'group_by':'academic_degree_id'}" />
+						<filter string="Educational Category" icon="terp-stock_symbol-selection"
+							domain="[]" context="{'group_by':'educat_category_id'}" />
+						<filter string="Experience Level" icon="stock_log" domain="[]"
+							context="{'group_by':'experience_level_id'}" />
+					</group>
+				</search>
+			</field>
+		</record>
+
+		<record id="df_skill_profile_action" model="ir.actions.act_window">
+			<field name="name">Job Position Profiles</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.skill.profile</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_hr_skill_profile_view_tree" />
+		</record>
+
+
+
+	</data>
+</openerp>

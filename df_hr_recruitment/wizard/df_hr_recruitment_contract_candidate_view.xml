@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+ 		<record id="df_hr_recruitment_contract_applicant_view_form"	model="ir.ui.view">
+			<field name="name">df_hr_recruitment_contract_applicant.view.form1</field>
+			<field name="model">df.hr.recruitment.contract.applicant.wzd</field>
+			<field name="type">form</field>
+			<field name="priority" eval="0" />
+			<field name="arch" type="xml">
+				<form string="Job Contract">
+					<group colspan="4" col="8">
+						<field name="candidate_id" string="Employee" colspan="4"	readonly="1" options='{"nocreate": true}'/>
+						<field name="reference_contract" colspan="2" />
+					</group>
+					<notebook colspan='4'>
+						<page string="General Information">
+							<group colspan="4" col="8">
+								<group colspan="8" col="6">
+									<field name="contract_type" invisible="1" />
+									<field name="job_id" required="1" readonly="1"
+										on_change="on_change_job(job_id,other_payment_ids)" />
+									<field name="type_id" required="1"
+										on_change="on_change_contract_type(type_id,date_start,trial_date_start,job_id)" />
+									<field name="working_hour_id" required="1" />
+									<newline />
+									<field name="position_id" required="1" />
+									<field name="department_id" required="1" />
+									<field name="work_time_daily" digits="(2,1)" widget="float_time"
+										required="1" />
+									<newline />
+									<field name="salarial_group" required="1" />
+									<field name="work_time_month" digits="(3,1)" required="1" />
+									<newline />
+									<field name="occupational_cat_id" required="1" />
+									<field name="work_day_month" digits="(2,0)" required="1" />
+								</group>
+								<newline />
+								<separator string="Other Pays" colspan="4" />
+								<separator string="Duration" colspan="4" />
+								<field name="other_payment_ids" colspan="4" nolabel="1"
+									on_change="on_change_other_payments(job_id,other_payment_ids)" />
+								<group colspan="4">
+										<group colspan="2" col="2">
+											<field name="date_start" required="1" />
+											<field name="date_end" options='{"greaterThan": "date_start"}'
+												attrs="{'invisible':[('contract_type','=','1')],'required':[('contract_type','!=','1')]}" />
+											<field name="has_trial_period" />
+										</group>
+										<newline />
+										<group colspan="2" col="2"
+											attrs="{'invisible':[('has_trial_period','=',False)]}">
+											<separator colspan="2" string="Trial Period" />
+											<field name="trial_date_start"
+												attrs="{'required':[('has_trial_period','=',True)]}" />
+											<field name="trial_date_end" options='{"greaterThan": "trial_date_start"}'
+												attrs="{'required':[('has_trial_period','=',True)]}" />
+										</group>
+									</group>
+								<field name="wage"/>
+								<field name="basic_salary"/>
+								<field name="total_salary"/>
+								<newline />
+								<separator string="Contract Responsible" colspan="8" />
+								<newline />
+								<field name="fcnt_approved_by" invisible="1" />
+								<field name="approved_by" colspan="4"
+									domain="[('id','in',eval(fcnt_approved_by))]" required="1" />
+							</group>
+							<group colspan="4" col="6">
+								<button icon="gtk-cancel" string="Cancel" special="cancel" />
+								<button icon="terp-camera_test" string="Create Contract"
+									name="register_contract" type="object" />
+							</group>
+						</page>
+						<page string="General Functions">
+							<separator colspan="4" />
+							<field colspan="4" name="general_job_function_ids" nolabel="1" />
+						</page>
+						<page string="Specific Functions">
+							<separator colspan="4" />
+							<field colspan="4" name="specific_contract_function_ids"
+								nolabel="1" />
+							<field colspan="4" name="specific_job_function_ids"
+								invisible="1" />
+						</page>
+					</notebook>
+				</form>
+			</field>
+		</record>
+
+		<record id="df_hr_recruitment_contract_applicant_action" model="ir.actions.act_window">
+			<field name="name">Job Contract</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.hr.recruitment.contract.applicant.wzd</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="target">new</field>
+		</record>
+
+	</data>
+</openerp>

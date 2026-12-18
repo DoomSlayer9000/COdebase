@@ -1,0 +1,646 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_document_distribution
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-20120815-233509\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2013-01-29 09:07+0000\n"
+"PO-Revision-Date: 2013-01-29 09:07+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: mail
+#: help:mail.compose.message,email_from:0 help:mail.message,email_from:0
+#: help:mail.message.common,email_from:0
+msgid "Message sender, taken from user preferences. If empty, this is not a mail but a message."
+msgstr "Remitente del mensaje, proveniente de las preferencias del usuario."
+
+#. module: mail
+#: help:mail.compose.message,email_bcc:0 help:mail.message,email_bcc:0
+#: help:mail.message.common,email_bcc:0
+msgid "Blind carbon copy message recipients"
+msgstr "Enviar con copia oculta a "
+
+#. module: mail
+#: help:mail.compose.message,email_cc:0 help:mail.message,email_cc:0
+#: help:mail.message.common,email_cc:0
+msgid "Carbon copy message recipients"
+msgstr "Enviar con copia a "
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Open Related Document"
+msgstr "Abrir documento relacionado"
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Open Attachments"
+msgstr "Abrir datos adjuntos"
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Group By..."
+msgstr "Agrupar por..."
+
+#. module: df_document_distribution
+#: model:ir.ui.menu,name:df_document_distribution.df_document_distribution_incoming_mail_server
+msgid "Incoming Email Server"
+msgstr "Servidores de Entrada"
+
+#. module: df_document_distribution
+#: view:ir.mail_server:0
+msgid "SMTP Encryption"
+msgstr "Encriptar con"
+
+#. module: fetchmail
+#: help:fetchmail.server,priority:0
+msgid "Defines the order of processing, lower values mean higher priority"
+msgstr "Define el orden de procesamiento, los valores más bajos significan mayor prioridad"
+
+#. module: fetchmail
+#: code:addons/fetchmail/fetchmail.py:155
+#, python-format
+msgid "Here is what we got instead:\n %s"
+msgstr "Esto es lo que se tiene:\n %s"
+
+#. module: base
+#: help:ir.mail_server,smtp_host:0
+msgid "Hostname or IP of SMTP server"
+msgstr "Nombre o IP del servidor SMTP"
+
+#. module: base
+#: help:ir.mail_server,smtp_user:0
+msgid "Optional username for SMTP authentication"
+msgstr "Usuario para el servidor SMTP. Es Opcional."
+
+#. module: base
+#: help:ir.mail_server,smtp_pass:0
+msgid "Optional password for SMTP authentication"
+msgstr "Clave del usuario para el servidor SMTP. Es Opcional."
+
+#. module: base
+#: help:ir.mail_server,sequence:0
+msgid ""
+"When no specific mail server is requested for a mail, the highest priority "
+"one is used. Default priority is 10 (smaller number = higher priority)"
+msgstr "Cuando no se solicita un servidor de correo específico para un correo, la más alta prioridad uno es usada. La prioridad por defecto es 10 (mayor prioridad = número menor)"
+
+#. module: base
+#: help:ir.mail_server,smtp_port:0
+msgid "SMTP Port. Usually 465 for SSL, and 25 or 587 for other cases."
+msgstr "Puerto SMTP. Frecuentemente para SSL 465, y 25 o 587 en otros casos."
+
+#. module: base
+#: help:ir.mail_server,smtp_debug:0
+msgid ""
+"If enabled, the full output of SMTP sessions will be written to the server "
+"log at DEBUG level(this is very verbose and may include confidential info!)"
+msgstr "Si está activado, la salida completa de las sesiones SMTP se escriben en el servidor. Registra en el nivel de depuración (esto es muy detallado y puede incluir información confidencial)."
+
+#. module: base
+#: help:ir.mail_server,smtp_encryption:0
+msgid ""
+"Choose the connection encryption scheme:\n"
+"- None: SMTP sessions are done in cleartext.\n"
+"- TLS (STARTTLS): TLS encryption is requested at start of SMTP session "
+"(Recommended)\n"
+"- SSL/TLS: SMTP sessions are encrypted with SSL/TLS through a dedicated port "
+"(default: 465)"
+msgstr ""
+"Elija el esquema de cifrado de conexión: \n" 
+"- Ninguno: Sesiones SMTP se realizan en texto plano \n"
+"- TLS (STARTTLS): el cifrado TLS se solicita al inicio de la sesión de SMTP (Recomendado) \n"
+"- SSL / TLS: sesiones SMTP están cifradas con SSL / TLS a través de un puerto dedicado (Por defecto: 465)"
+
+#. module: fetchmail
+#: help:fetchmail.server,attach:0
+msgid ""
+"Whether attachments should be downloaded. If not enabled, incoming emails "
+"will be stripped of any attachments before being processed"
+msgstr "Si está activada los archivos adjuntos van a ser descargados. Si no está activada, los mensajes de correo electrónico entrantes serán despojados de los archivos adjuntos antes de ser procesados."
+
+#. module: fetchmail
+#: help:fetchmail.server,original:0
+msgid ""
+"Whether a full original copy of each email should be kept for referenceand "
+"attached to each processed message. This will usually double the size of "
+"your message database."
+msgstr "Si está activada se va a mantener una copia original completa de cada correo electrónico para referenciar a cada mensaje procesado. Esto por lo general duplica el tamaño de la base de datos de mensajes."
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Group by outgoing emails"
+msgstr "Agrupar por correos salientes"
+
+#. module: df_document_distribution
+#: view:ir.mail_server:0
+msgid "SMTP Server"
+msgstr "Servidor SMTP"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+msgid "Keep Original"
+msgstr "Mantener el Original"
+
+#. module: df_document_distribution
+#: constraint:res.users:0
+msgid "Home phone number format error"
+msgstr "Error en el formato del número telefónico"
+
+
+#. module: fetchmail
+#: view:fetchmail.server:0
+msgid "If SSL required."
+msgstr "Requiere SSL"
+
+#. module: fetchmail
+#: help:fetchmail.server,is_ssl:0
+msgid "Connections are encrypted with SSL/TLS through a dedicated port (default: IMAPS=993, POP3S=995)"
+msgstr "Las conexiones son cifradas con SSL / TLS a través de un puerto dedicado (por defecto: IMAPS = 993, POP3S = 995)"
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Received"
+msgstr "Recibido"
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Thread"
+msgstr "Hilo"
+
+#. module: df_document_distribution
+#: view:ir.mail_server:0
+msgid "Debug"
+msgstr "Depurar"
+
+#. module: df_document_distribution
+#: field:df.document.distmailthread,message_ids:0
+#: model:ir.actions.act_window,name:df_document_distribution.action_view_mail_message_distribution
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+msgid "Advanced options"
+msgstr "Opciones avanzadas"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+msgid "Fetch Now"
+msgstr "Buscar ahora"
+
+#. module: df_document_distribution
+#: model:ir.ui.menu,name:df_document_distribution.df_document_distribution_inbox_mail
+msgid "Inbox Email"
+msgstr "Mensajes"
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Body (Message)"
+msgstr "Cuerpo (Mensaje)"
+
+#. module: df_document_distribution
+#: field:df.document.distmailthread,name:0
+msgid "name"
+msgstr "Nombre"
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Group by user"
+msgstr "Agrupar por usuarios"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+msgid "Incoming Mail Server "
+msgstr "Servidor de Entrada"
+
+#. module: fetchmail
+#: view:fetchmail.server:0
+msgid "Incoming Mail Server"
+msgstr "Servidor de Entrada"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+msgid "Incoming Mail Servers"
+msgstr "Servidores de Entrada"
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Group by partner"
+msgstr "Agrupar por empresas"
+
+#. module: df_document_distribution
+#: field:df.document.distmailthread,partner_id:0
+#: view:mail.message:0
+msgid "Partner"
+msgstr "Empresa"
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Group by received emails"
+msgstr "Agrupar por correos recibidos"
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Retry"
+msgstr "Volver a Intentar"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+msgid "Is SSL"
+msgstr "Es SSL"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+msgid "Priority"
+msgstr "Prioridad"
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Failed"
+msgstr "Fallido"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+#: view:mail.message:0
+msgid "State"
+msgstr "Estado"
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Reply"
+msgstr "Responder"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+msgid "Type"
+msgstr "Tipo"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+msgid "POP/IMAP Servers"
+msgstr "Servidores Entrada"
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Sent"
+msgstr "Enviado"
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Recipients"
+msgstr "Destinatarios"
+
+#. module: df_document_distribution
+#: model:ir.model,name:df_document_distribution.model_mail_compose_message
+msgid "E-mail composition wizard"
+msgstr "Asistente de composición de e-mail"
+
+#. module: df_document_distribution
+#: view:ir.mail_server:0
+msgid "Outgoing Mail Servers"
+msgstr "Servidores de Salida"
+
+#. module: df_document_distribution
+#: view:ir.mail_server:0
+msgid "Outgoing Mail Server"
+msgstr "Servidor de Salida"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+msgid "Configuration"
+msgstr "Configuración"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+msgid "Advanced"
+msgstr "Avanzado"
+
+#. module: df_document_distribution
+#: view:ir.mail_server:0
+msgid "Connection Information"
+msgstr "Información de la Conexión"
+
+#. module: df_document_distribution
+#: model:ir.ui.menu,name:df_document_distribution.df_document_distribution_config_group_menu
+msgid "Email Server Configuration"
+msgstr "Servidores de Correo"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+msgid "Search Incoming Mail Servers"
+msgstr "Buscar Servidores de entrada"
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Group by thread"
+msgstr "Agrupar por hilos"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+msgid "Server"
+msgstr "Servidor"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+msgid "IMAP"
+msgstr "IMAP"
+
+#. module: df_document_distribution
+#: model:ir.model,name:df_document_distribution.model_fetchmail_server
+msgid "POP/IMAP Server"
+msgstr "Servidor POP/IMAP"
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Group by sent emails"
+msgstr "Agrupar por correos envíados"
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Month"
+msgstr "Mes"
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Email Search"
+msgstr "Buscar email"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+msgid "SSL"
+msgstr "SSL"
+
+#. module: df_document_distribution
+#: constraint:res.users:0
+msgid "The chosen company is not in the allowed companies for this user"
+msgstr "La compañía seleccionada no está en las compañías permitidas para este usuario"
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Outgoing"
+msgstr "Saliente"
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Send Now"
+msgstr "Enviar ahora"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+msgid "script"
+msgstr "script"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+msgid "# of emails"
+msgstr "Número de correos"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+#: view:ir.mail_server:0
+#: view:mail.message:0
+msgid "User"
+msgstr "Usuario"
+
+#. module: df_document_distribution
+#: model:ir.ui.menu,name:df_document_distribution.df_document_distribution_group_menu
+msgid "Documents Distribution"
+msgstr "Distribución Documental"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+msgid "Date"
+msgstr "Fecha"
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Extended Filters..."
+msgstr "Filtros extendidos..."
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+msgid "Active"
+msgstr "Activo"
+
+#. module: df_document_distribution
+#: model:ir.ui.menu,name:df_document_distribution.df_document_distribution_outgoing_mail_server
+msgid "Outgoing Email Server"
+msgstr "Servidores de Salida"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+#: view:mail.compose.message:0
+msgid "Attachments"
+msgstr "Adjuntos"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+msgid "Login Information"
+msgstr "Autenticación"
+
+#. module: df_document_distribution
+#: sql_constraint:res.users:0
+msgid "You can not have two users with the same login !"
+msgstr "¡No puede tener dos usuarios con el mismo identificador de usuario!"
+
+
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+msgid "Server type IMAP."
+msgstr "Servidor tipo IMAP"
+
+#. module: df_document_distribution
+#: field:res.users,mail_folder_id:0
+msgid "Mail Folder id"
+msgstr "Carpeta de Correos"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+msgid "Server Information"
+msgstr "Información servidor"
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: df_document_distribution
+#: model:ir.model,name:df_document_distribution.model_res_users
+msgid "res.users"
+msgstr "res.usuarios"
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Mail Server"
+msgstr "Servidor correo"
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Group by mail server"
+msgstr "Agrupar por servidores de correo"
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Creation Month"
+msgstr "Mes de creación"
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Details"
+msgstr "Detalles"
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Group by state"
+msgstr "Agrupar por estado"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+msgid "Reset Confirmation"
+msgstr "Restaurar Confirmación"
+
+#. module: df_document_distribution
+#: model:ir.model,name:df_document_distribution.model_mail_message
+msgid "Email Message"
+msgstr "Mensajes"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+msgid "POP"
+msgstr "POP"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+#: view:ir.mail_server:0
+msgid "Password"
+msgstr "Contraseña"
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Emails"
+msgstr "Correos"
+
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+msgid "Server & Login"
+msgstr "Servidor y conexión"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+#: view:ir.mail_server:0
+msgid "Name"
+msgstr "Nombre"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+msgid "Test & Confirm"
+msgstr "Probar y confirmar"
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Group by failed emails"
+msgstr "Agrupar por correos fallidos"
+
+#. module: df_document_distribution
+#: view:ir.mail_server:0
+msgid "Test Connection"
+msgstr "Probar Conexión"
+
+#. module: df_document_distribution
+#: view:ir.mail_server:0
+msgid "Security and Authentication"
+msgstr "Seguridad y autenticación"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+msgid "Server type POP."
+msgstr "Servidor tipo POP"
+
+#. module: df_document_distribution
+#: view:ir.mail_server:0
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: df_document_distribution
+#: model:ir.model,name:df_document_distribution.model_ir_mail_server
+msgid "ir.mail_server"
+msgstr "ir.mail_server"
+
+#. module: df_document_distribution
+#: view:mail.message:0
+msgid "Body (Rich)"
+msgstr "Cuerpo (Rico)"
+
+#. module: df_document_distribution
+#: model:ir.model,name:df_document_distribution.model_df_document_distmailthread
+msgid "Email Thread"
+msgstr "Hilo de correo"
+
+#. module: df_document_distribution
+#: view:fetchmail.server:0
+#: view:ir.mail_server:0
+msgid "Port"
+msgstr "Puerto"
+
+#. module: df_document_distribution
+#: constraint:res.users:0
+msgid "Job phone number format error"
+msgstr "El número de teléfono del trabajo presenta errores de formato"
+
+#. module: df_document_distribution
+#: code:df_suite/df_document_distribution/df_document_distribution.py:238
+#, python-format
+msgid "Not create Outgoing Server Mail"
+msgstr "No se ha creado servidor de correo de salida."
+
+#. module: df_document_distribution
+#: code:df_suite/df_document_distribution/df_document_distribution.py:243
+#: code:df_suite/df_document_distribution/df_document_distribution.py:245
+#, python-format
+msgid "Not create Outgoing Server Mail"
+msgstr "No se ha creado servidor de correo de salida."
+
+#. module: df_document_distribution
+#: code:df_suite/df_document_distribution/df_document_distribution.py:508
+#: code:df_suite/df_document_distribution/df_document_distribution.py:512
+#, python-format
+msgid "Not create or configurated Outgoing Server Mail"
+msgstr "No se ha creado o configurado servidor de correo de salida."
+
+#. module: df_document_distribution
+#: code:df_suite/df_document_distribution/df_document_distribution.py:515
+#, python-format
+msgid "Invalid Outgoing Server Mail configuration"
+msgstr "La configuración del servidor de salida está incorrecto."
+
+#. openerp-web
+#: df_suite/df_document_distribution/static/src/js/views_list.js:16
+msgid "Write"
+msgstr "Redactar"
+
+#. module: base
+#: code:addons/base/ir/ir_mail_server.py:199
+#, python-format
+msgid "Connection test succeeded!"
+msgstr "Prueba de conexión satisfactoria"
+
+#. module: base
+#: code:addons/base/ir/ir_mail_server.py:199
+#, python-format
+msgid "Everything seems properly set up!"
+msgstr "Todas las configuraciones están establecidas"
+
+#. module: df_document_distribution
+#: code:df_suite/df_document_distribution/df_document_distribution.py:450
+#, python-format
+msgid "Message attachments"
+msgstr "Adjuntos del mensaje"

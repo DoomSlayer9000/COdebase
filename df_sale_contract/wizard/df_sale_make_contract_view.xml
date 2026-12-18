@@ -1,0 +1,82 @@
+<?xml version="1.0"?>
+<openerp>
+    <data>
+		
+		<record id="view_df_make_contract" model="ir.ui.view">
+	        <field name="name">view.df.make.contract.form</field>
+	        <field name="model">df.sale.make.contract</field>
+	        <field name="type">form</field>
+	        <field name="arch" type="xml">
+		        <form string="Make Contract Document">
+		        <group col="4" colspan="4">
+			        <field name="contract_type" colspan="2" required="1" on_change="onchange_contract_type(contract_type)" />
+			        <field name="contract_parent_id" colspan="2" on_change="onchange_contract_parent_id(contract_parent_id)" attrs="{'required': [('contract_type','=','supplement')], 'invisible':['|',('contract_type','=','fcontract'),('contract_type', '=',' ')]}" domain="[('state', '=', 'active'), ('sales', '=', True), ('type','!=','supplement'), ('pricelist_id','=',pricelist_id)]" /> 
+                       	<field name="supplement_amount" colspan="2" attrs="{'invisible':[('contract_type','!=','supplement')]}" />
+						<field name="supplement_validity" colspan="2" attrs="{'invisible':['|','|',('contract_type','in',['contract','fcontract',' ']),'|',('supplement_amount','=','execution'),('supplement_amount','=','')]}" />
+                       	<newline/>
+                       	<field name="filing_date" readonly="1" colspan="2" attrs="{'readonly':[('supplement_validity','=',False),('contract_parent_id','!=',False)],'invisible':['|',('contract_type','in',['contract','fcontract',' ']),'|',('supplement_amount','=','execution'),('supplement_amount','=',' ')]}" />
+                       	<field name="validity_date" colspan="2" attrs="{'readonly':[('supplement_validity','=',False),('contract_parent_id','!=',False)], 'invisible':['|',('contract_type','in',['contract','fcontract',' ']),'|',('supplement_amount','=','execution'),('supplement_amount','=',' ')]}"/>
+			        <separator colspan="4"/>                     
+			        <group col="4" colspan="4">
+			        	<label string="" colspan="2"/>
+				        <button special="cancel" string="Cancel" icon="gtk-cancel" />
+				        <button name="make_contract" string="Apply" type="object" icon="gtk-apply" context="{'csales': True}"/>
+			        </group>
+		        </group>
+		        </form>
+	        </field>
+		</record> 
+
+		<!-- View to select the details lines from the contract to create the order -->
+		<record model="ir.ui.view" id="view_sale_contract_relation_form">
+			<field name="name">df.sale.make.contract.relation.form</field>
+			<field name="model">df.sale.make.contract.relation</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Create Contract Proform from Offer">
+					<group col="8" colspan="4">
+						<separator  string="Contract Detail lines" colspan="4"/>
+						<field name="contract_lines_ids" colspan="8" nolabel="1" readonly="1">
+							<tree colors="blue:(((dif_line_amount &lt; 0) and (contract_line_quantity != 0)) or ((0 &lt; dif_line_amount) and (alert==0)) or ((0 &lt; dif_line_amount) and (alert &lt; 0)));red:(contract_line_quantity==0) and (contract_line_amount==0)">
+								<field name="product_id" colspan="2"/>
+                                <field name="product_price" />
+								<field name="contract_line_quantity" />
+								<field name="contract_line_amount" />
+								<field name="amount_total" />
+								<field name="dif_line_amount" />
+								<field name="status_message" />
+								<field name="alert" invisible="1" />
+							</tree>
+						</field>
+						<separator string="Offer Detail lines" colspan="4"/>						
+						<field name="order_lines_ids" colspan="8" nolabel="1" >
+							<tree options='{"addable": null}' editable="bottom" colors="blue:(alert &lt; 0);red:(alert == 0)" >
+								<field name="product_id" />
+								<field name="product_price" />
+								<field name="line_quantity" />
+								<field name="sale_line_quantity" on_change="onchange_line_quantity(sale_line_quantity, product_price)" />
+<!--                                 <field name="product_price" /> -->
+								<field name="line_amount" />
+								<field name="sale_line_amount" />
+ 								<field name="alert_message" colspan="2"/>
+ 								<field name="alert" invisible="1" /> 
+							</tree>
+						</field>
+						<newline/>
+						<label string="" colspan="6" />
+						<button name="compute_advance_lines" string="Compute" type="object" icon="gtk-execute" />
+						<label string="" colspan="6" />
+<!-- 				<button type="object" name="action_reset_validate" icon="gtk-execute" string="Reset Detail Lines"/> -->
+                        <field name="inconsistencies" />
+						<button special="cancel" string="Cancel" icon="gtk-cancel" colspan="1"/>
+						<button name="action_validate" string="Apply" 
+						      attrs="{'readonly':[('inconsistencies','=',True)]}"
+						      type="object" icon="gtk-apply" 
+						      colspan="1"/>
+					</group>
+				</form>
+			</field>
+		</record>
+               
+	</data>
+</openerp>

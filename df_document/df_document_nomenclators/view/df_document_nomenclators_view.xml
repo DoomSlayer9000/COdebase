@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+		<!--DOCUMENT SUPPORT -->
+		<!-- Search View -->
+		<record model="ir.ui.view" id="df_document_support_search_view">
+			<field name="name">df.document.support.search.view</field>
+			<field name="model">df.document.support</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Search Documentals Supports">
+					<field name="name" />
+				</search>
+			</field>
+		</record>
+
+		<!-- Form View -->
+		<record model="ir.ui.view" id="df_document_support_form_view">
+			<field name="name">df.document.support.form.view</field>
+			<field name="model">df.document.support</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Documental Support" col="8">
+					<field colspan="4" name="name" required="True" />
+				</form>
+			</field>
+		</record>
+
+		<!-- Tree View -->
+		<record model="ir.ui.view" id="df_document_support_tree_view">
+			<field name="name">df.document.support.tree.view</field>
+			<field name="model">df.document.support</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Documentals Supports">
+					<field name="name" />
+				</tree>
+			</field>
+		</record>
+
+		<!-- Action -->
+		<record model="ir.actions.act_window" id="df_action_document_support_form">
+			<field name="res_model">df.document.support</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="context">{'action':'df_action_document_support_form','df_document_support_search_view':
+				1,'df_document_support_form_view':
+				0,'df_document_support_tree_view': 1}</field>
+			<field name="search_view_id" ref="df_document_support_search_view" />
+		</record>
+
+		<!--Medio Distribucion -->
+		<record model="ir.ui.view" id="df_document_channel_search_view">
+			<field name="name">df.document.channel.search.view</field>
+			<field name="model">df.document.channel</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Search Means of Distribution">
+					<field name="name" string="Name" />
+				</search>
+			</field>
+		</record>
+
+		<record model="ir.ui.view" id="df_document_channel_tree_view">
+			<field name="name">df.document.channel.tree.view</field>
+			<field name="model">df.document.channel</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Means of Distribution">
+					<field name="name" string="Name" select="1" />
+					<field name="active" select="1" />
+				</tree>
+			</field>
+		</record>
+		<record model="ir.ui.view" id="df_document_channel_form_view">
+			<field name="name">df.document.channel.form.view</field>
+			<field name="model">df.document.channel</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Mean of Distribution">
+					<field name="name" string="Name" select="1" />
+					<field name="active" select="1" />
+				</form>
+			</field>
+		</record>
+		<record id="df_action_document_channel_form" model="ir.actions.act_window">
+			<field name="res_model">df.document.channel</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="help">Track from where is coming your leads and
+				opportunities by creating specific channels that will be maintained
+				at the creation of a document in the system. Some examples of
+				channels can be: Website, Phone Call, Reseller, etc.</field>
+		</record>
+
+		<!--Nomenclator Procedence type -->
+		<!-- Search View -->
+		<record model="ir.ui.view" id="df_document_tprocedence_search_view">
+			<field name="name">df.document.tprocedence.search.view</field>
+			<field name="model">df.document.tprocedence</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Search Procedences">
+					<field name="name" />
+				</search>
+			</field>
+		</record>
+
+		<!-- Form View -->
+		<record model="ir.ui.view" id="df_document_tprocedence_form_view">
+			<field name="name">df.document.tprocedence.form.view</field>
+			<field name="model">df.document.tprocedence</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Procedence Type" col="8">
+					<field colspan="4" name="name" required="True" />
+				</form>
+			</field>
+		</record>
+
+		<!-- Tree View -->
+		<record model="ir.ui.view" id="df_document_tprocedence_tree_view">
+			<field name="name">df.document.tprocedence.tree.view</field>
+			<field name="model">df.document.tprocedence</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Procedences Types">
+					<field name="name" />
+				</tree>
+			</field>
+		</record>
+
+		<!-- Action -->
+		<record model="ir.actions.act_window" id="df_action_document_tprocedence_form">
+			<field name="res_model">df.document.tprocedence</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+		</record>
+		<record model="ir.ui.view" id="df_document_procedence_search_view">
+			<field name="name">df.document.procedence.search.view</field>
+			<field name="model">df.document.procedence</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Procedences">
+					<group colspan="4" col="10">
+						<field name="name" string="Name" select="1" colspan="4" />
+						<field name="zip" string="Code" select="1" />
+						<field name="email" string="Email" />
+						<field name="country_id" string="Country" />
+						<field name="state_id" string="Province" />
+						<field name="municipality_id" string="Municipality" />
+						<field name="procedence_type" string="Procedence Type" />
+					</group>
+					<newline />
+					<group expand="0" string="Group By...">
+						<filter string="Procedence Type" icon="STOCK_GO_FORWARD"
+							domain="[]" context="{'group_by':'procedence_type'}" help="Group by Procedence Type" />
+						<filter string="Municipality" icon="gtk-file" domain="[]"
+							context="{'group_by':'municipality_id'}" help="Group by Municipality" />
+						<filter string="Province" icon="terp-personal" domain="[]"
+							context="{'group_by':'state_id'}" help="Group by Province" />
+						<filter string="Country" icon="terp-personal" domain="[]"
+							context="{'group_by':'country_id'}" help="Group by Country" />
+					</group>
+				</search>
+			</field>
+		</record>
+
+		<!-- Form View -->
+		<record model="ir.ui.view" id="df_document_procedence_form_view">
+			<field name="name">df.document.procedence.form.view</field>
+			<field name="model">df.document.procedence</field>
+<!-- 			<field name="inherit_id" ref="df_base.view_partner_address_form1_inherit" /> -->
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+<!-- 				<form string="Address" position="replace"> -->
+					<form string="Procedence" col="5">
+						<field name="name" string="Name" select="1" colspan="4" required="True"/>
+						<field colspan="2" name="zip" string="Code" options='{"regex": "[0-9]"}' required="True" />
+						<field colspan="4" name="fax" string="Fax" required="True" 
+						       options='{"regex": "^[0-9]{2,3}[-|.|/ /]?[0-9]{2}[-|.|/ /]?[0-9]{4}$"}'/>
+						<field colspan="4" name="email" string="Email" required="True" 
+						       options='{"regex": "^[\\w|.]+@\\w+[\\w|.]+\\w{1,3}$"}'/>
+						<field colspan="4" name="phone" options='{"regex": "^[0-9]{2,3}[-|.|/ /]?[0-9]{2}[-|.|/ /]?[0-9]{4}$"}'
+							string="Phone" required="True" />
+						<field name="country_id" string="Country" />
+						<field name="state_id" string="Province" select="1" />
+						<field name="municipality_id" string="Municipality" select="1" />
+						<field name="procedence_type" select="1" />
+						<group colspan="8" col="8">
+							<separator colspan="6" string="Address" />
+							<field colspan="6" name="street" nolabel="1" />
+						</group>
+					</form>
+<!-- 				</form> -->
+			</field>
+		</record>
+
+		<!-- Tree View -->
+		<record model="ir.ui.view" id="df_document_procedence_tree_view">
+			<field name="name">df.document.procedence.tree.view</field>
+			<field name="model">df.document.procedence</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Procedences">
+					<field name="name" string="Name" />
+					<field name="zip" string="Code" />
+					<field name="street" />
+					<field name="fax" string="Fax" />
+					<field name="email" string="Email" />
+					<field name="phone" string="Phone" />
+					<field name="country_id" string="Country" />
+					<field name="state_id" string="Province" />
+					<field name="municipality_id" string="Municipality" />
+					<field name="procedence_type" string="Procedence Type" />
+
+				</tree>
+			</field>
+		</record>
+
+		<!-- Action -->
+		<record model="ir.actions.act_window" id="df_action_document_procedence_form">
+			<field name="res_model">df.document.procedence</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_document_procedence_tree_view" />
+			<field name="search_view_id" ref="df_document_procedence_search_view" />
+		</record>
+		
+		<record model="ir.actions.act_window" id="df_action_document_storage_form">
+			<field name="name">Storage Media</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">document.storage</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="target">new</field>
+			<field name="res_id">4</field>
+		</record>
+
+		<!-- Action client to template editor -->
+		<record model="ir.actions.client" id="df_document_manager_temp_action">
+			<field name="name">Template Editor</field>
+			<field name="tag">df.document.manage.templates.ui</field>
+		</record>
+
+	</data>
+</openerp> 
+

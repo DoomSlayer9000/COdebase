@@ -1,0 +1,172 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_auto_backup
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-20120815-233509\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2012-10-04 14:07+0000\n"
+"PO-Revision-Date: 2012-10-04 10:15-0500\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+
+#. module: df_auto_backup
+#: field:df.auto.backup.path,backup_id:0
+msgid "Backup Config"
+msgstr "Configuración de la copia de seguridad"
+
+#. module: df_auto_backup
+#: help:df.auto.backup,db:0
+msgid "Database you want to schedule backups for"
+msgstr "Base de datos a la que desea programar copias de seguridad"
+
+#. module: df_auto_backup
+#: sql_constraint:df.auto.backup:0
+msgid "You cannot have two backup with the same database!"
+msgstr "¡No se puede tener dos copias de seguridad con la misma base de datos!"
+
+#. module: df_auto_backup
+#: selection:df.auto.backup.restore,state:0
+msgid "done"
+msgstr "hecho"
+
+#. module: df_auto_backup
+#: view:df.auto.backup.restore:0
+msgid "Database Restore"
+msgstr "Restaurar Base de datos"
+
+#. module: df_auto_backup
+#: help:df.auto.backup,backup_dir:0
+msgid "Absolute path for storing the backups"
+msgstr "Ruta absoluta para almacenar las copias de seguridad"
+
+#. module: df_auto_backup
+#: field:df.auto.backup,cron_id:0
+msgid "Scheduled"
+msgstr "Programado"
+
+#. module: df_auto_backup
+#: model:ir.model,name:df_auto_backup.model_df_auto_backup_restore
+msgid "Restore Database Backup"
+msgstr "Restaurar Copia de Seguridad"
+
+#. module: df_auto_backup
+#: view:df.auto.backup.restore:0
+msgid "Please be patient, this operation may take a few minutes (depending on the number of modules installed in the backup)..."
+msgstr "Por favor, sea paciente, esta operación puede tardar unos minutos (dependiendo del número de módulos instalados en la copia de seguridad) ..."
+
+#. module: df_auto_backup
+#: field:df.auto.backup.restore,state:0
+msgid "state"
+msgstr "estado"
+
+#. module: df_auto_backup
+#: field:df.auto.backup.path,restored_db:0
+#: field:df.auto.backup.restore,name:0
+msgid "Restored Database"
+msgstr "Base de Datos Restaurada"
+
+#. module: df_auto_backup
+#: selection:df.auto.backup.restore,state:0
+msgid "init"
+msgstr "init"
+
+#. module: df_auto_backup
+#: model:ir.model,name:df_auto_backup.model_df_auto_backup_path
+msgid "df.auto.backup.path"
+msgstr "df.auto.backup.path"
+
+#. module: df_auto_backup
+#: constraint:ir.cron:0
+msgid "Invalid arguments"
+msgstr "Argumentos no válidos"
+
+#. module: df_auto_backup
+#: field:df.auto.backup,db:0
+msgid "Database"
+msgstr "Base de Datos"
+
+#. module: df_auto_backup
+#: field:df.auto.backup,path_ids:0
+#: field:df.auto.backup.path,file_path:0
+msgid "Backup Path"
+msgstr "Ruta de la copia de seguridad"
+
+#. module: df_auto_backup
+#: view:df.auto.backup.restore:0
+msgid "Restore New Database"
+msgstr "Restaurar en una Nueva Base de Datos"
+
+#. module: df_auto_backup
+#: view:df.auto.backup.restore:0
+msgid "The selected backup has been successfully restored. You must logout and login in the restored database to view the changes."
+msgstr "La copia de seguridad seleccionada se ha restaurado con éxito. Debe iniciar sesión en la base de datos restaurada para ver los cambios."
+
+#. module: df_auto_backup
+#: view:df.auto.backup:0
+msgid "Backup"
+msgstr "Copia de Seguridad"
+
+#. module: df_auto_backup
+#: model:ir.model,name:df_auto_backup.model_ir_cron
+msgid "ir.cron"
+msgstr "ir.cron"
+
+#. module: df_auto_backup
+#: view:df.auto.backup.restore:0
+msgid "Restore"
+msgstr "Restaurar"
+
+#. module: df_auto_backup
+#: view:df.auto.backup:0
+msgid "Are you sure you want to restore the selected backup?"
+msgstr "¿Está seguro que desea restaurar la copia de seguridad seleccionada?"
+
+#. module: df_auto_backup
+#: field:df.auto.backup,backup_dir:0
+msgid "Absolute Path"
+msgstr "Ruta Absoluta"
+
+#. module: df_auto_backup
+#: view:df.auto.backup.restore:0
+msgid "This wizard helps you restore the database auto backup to a new database. After restore the database, this one will be available in the login interface."
+msgstr "Este asistente le ayudará a restaurar la copia de seguridad automática de base de datos a una nueva base de datos. Después de restaurada ésta estará disponible en la interfaz de inicio de sesión."
+
+#. module: df_auto_backup
+#: field:df.auto.backup.restore,config_logo:0
+msgid "Image"
+msgstr "Imagen"
+
+#. module: df_auto_backup
+#: model:ir.model,name:df_auto_backup.model_df_auto_backup
+msgid "df.auto.backup"
+msgstr "df.auto.backup"
+
+#. module: df_auto_backup
+#: view:df.auto.backup.restore:0
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: df_auto_backup
+#: view:df.auto.backup.restore:0
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: df_auto_backup
+#: view:df.auto.backup:0
+#: field:ir.cron,backup_ids:0
+msgid "Backups"
+msgstr "Copias de Seguridad"
+
+#. module: df_auto_backup
+#: view:df.auto.backup:0
+#: model:ir.actions.act_window,name:df_auto_backup.action_backup_conf_form
+#: model:ir.ui.menu,name:df_auto_backup.backup_conf_menu
+msgid "Database Backups"
+msgstr "Copias de Seguridad"
+

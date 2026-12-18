@@ -1,0 +1,31 @@
+<openerp>
+	<data>
+		<!-- Approve Approval Committee Act view -->
+		<record id="df_approval_committee_agreement_detail_view" model="ir.ui.view">
+			<field name="name">df.approval.committee.agreement</field>
+			<field name="model">df.approval.committee.agreement.wizard</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Document Detail">
+					<group colspan="4" col="4">
+						<separator string="Act" colspan="4"/>
+						<field name="act_year" colspan="2"/>
+						<field name="act_number" colspan="2"/>
+						<field name="number_" colspan="2"/>
+						<field name="approved" colspan="2"/>
+						<field name="approved_level" colspan="2"/>
+					</group>
+					<group col="4" colspan="4">
+						<separator string="Dictamen" />	
+						<field name="dictamen" colspan="4" nolabel="1"/>						
+					</group>
+					<separator colspan="4" />
+					<group col="4" colspan="4">
+						<label string="" colspan="2" />
+						<button special="cancel" string="Close" icon="gtk-cancel" />
+					</group>
+				</form>
+			</field>
+		</record>
+	</data>
+</openerp>

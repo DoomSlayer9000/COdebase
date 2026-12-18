@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    	<record id="df_hr_analysis_indicators_configuration_view_form" model="ir.ui.view">
+            <field name="name">df.hr.analysis.indicators.configuration.form</field>
+            <field name="model">df.hr.analysis.indicators.configuration</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Perform analysis of indicators">
+                  	<group colspan="4" col="6">	                  	
+	                  	<field name="year" readonly="True" options='{"regex":"^[1-9]\\d\\d\\d$"}'/>
+	                  	<field name="rank_months"/>
+                  	</group>
+                  	<newline/>
+                  	<field name="start_month"/>
+                  	<field name="end_month" attrs="{'invisible':[('rank_months','!=',True)],'required':[('rank_months','!=',False)]}"/>
+                  	<separator colspan="4"/>
+                    <group colspan="4" col="6">
+                        <button icon="gtk-cancel" special="cancel" string="Cancel"/>
+                        <button icon="terp-camera_test" string="Calculate" name="calculate" type="object"/>                        
+                    </group>
+               </form>
+            </field>
+        </record>
+        
+        <!-- Call for Perform analysis of indicators Action 
+             ========================================== -->
+        <record id="df_hr_analysis_indicators_configuration_action" model="ir.actions.act_window">
+           <field name="name">Perform analysis of indicators</field>
+           <field name="res_model">df.hr.analysis.indicators.configuration</field>
+           <field name="view_type">form</field>
+           <field name="view_mode">tree,form</field>
+           <field name="view_id" ref="df_hr_analysis_indicators_configuration_view_form"/>
+           <field name="target">new</field>
+        </record>
+       
+         <!--  Menu to execute the analysis of indicators 
+	       	============================================= -->       
+        <menuitem name="Perform analysis" action="df_hr_analysis_indicators_configuration_action" id="df_hr_analysis_indicators_configuration_menu_item" parent="df_hr_analysis_indicators_reporting_menu" sequence="1" groups="base.group_hr_user"/>  
+    </data>
+</openerp>

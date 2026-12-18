@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+		<!-- Issue Change Form -->
+		<record id="df_issue_change_form_view" model="ir.ui.view">
+			<field name="name">issue.change.form</field>
+			<field name="model">df.issue.change</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Change Issue">
+					<notebook colspan="4">
+						<page string="General">
+							<group col="2" colspan="2">
+								<field name="name" attrs="{'readonly':[('state','in',['closed'])]}"/>
+								<field name="creation_date" attrs="{'readonly':[('state','in',['closed'])]}"/>
+							</group>
+
+							<group colspan="2" col="2">
+								<field name="partner_id" select="1" attrs="{'readonly':[('state','in',['closed'])]}" />
+							</group>
+							<group colspan="4" col="1">
+								<separator colspan="8" string="Description" />
+								<field name="description" nolabel="1" attrs="{'readonly':[('state','in',['closed'])]}"/>
+							</group>
+							<separator colspan="4" />
+						</page>
+						<page string="Changes">
+							<field name="change_ids" nolabel="1" attrs="{'readonly':[('state','in',['closed'])]}"
+								context="{'form_view_ref' : 'df_issue_change_change_form_view', 'tree_view_ref' : 'df_issue_change_change_tree_view'}" />
+						</page>
+					</notebook>
+					<separator colspan="4" />
+					<field name="state" select="1" widget="statusbar"
+						statusbar_visible="registered,evaluated,rejected,closed" statusbar_colors='{"active":"blue"}' />
+
+				</form>
+			</field>
+		</record>
+
+		<!-- Issue Change Tree -->
+		<record id="df_issue_change_tree_view" model="ir.ui.view">
+			<field name="name">issue.change.tree</field>
+			<field name="model">df.issue.change</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Change Issues" colors="gray:state in ('closed')">
+					<field name="name" />
+					<field name="creation_date" />
+					<field name="partner_id" />
+					<field name="state" />
+					<button name="case_close_button" string="Close" 
+                        type="object" 
+                        icon="gtk-close" states="rejected" />
+					
+				</tree>
+			</field>
+		</record>
+
+		<!-- Open Issue Problem Form Action -->
+		<record id="df_action_issue_change_tree" model="ir.actions.act_window">
+			<field name="res_model">df.issue.change</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form,tree</field>
+			<field name="view_id" ref="df_issue_change_tree_view" />
+		</record>
+
+		<!-- Issue Change Search -->
+		<record id="df_issue_change_search_view" model="ir.ui.view">
+			<field name="name">issue.change.search</field>
+			<field name="model">df.issue.change</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Change Issues">
+					<filter icon="terp-document-new" string="Registered" name="current"
+						domain="[('state','=','registered')]" help="New Issue Change" />
+					<filter icon="terp-check" string="Evaluated"
+						domain="[('state','=','evaluated')]" help="All Evaluated Changes" />
+					<filter icon="gtk-close" string="Closed" domain="[('state','=','closed')]"
+						help="Closed Issue Changed" />
+					<separator orientation="vertical" />
+					<filter icon="terp-go-today" string="Today"
+						domain="[('creation_date','&gt;=',current_date), ('creation_date','&lt;=',current_date)]"
+						help="Todays's Issues Change" />
+					<filter icon="terp-go-week" string="7 Days"
+						help="Issues Change during last 7 days"
+						domain="[('creation_date','&lt;',current_date), ('creation_date','&gt;=',(datetime.date.today()-datetime.timedelta(days=7)).strftime('%%Y-%%m-%%d'))]" />
+					<separator orientation="vertical" />
+					<field name="name" select="1" />
+					<field name="creation_date" select="1" />
+					<field name="partner_id" select="1" widget="selection" />
+					<newline />
+					<group expand="0" string="Group By...">
+						<filter string="Client" icon="terp-personal" domain="[]"
+							help="Group by Client" context="{'group_by':'partner_id'}" />
+						<filter string="State" icon="terp-stock_effects-object-colorize"
+							domain="[]" help="Group by State" context="{'group_by':'state'}" />
+
+						<separator orientation="vertical" />
+						<filter string="Date" icon="terp-go-month" domain="[]"
+							help="Group by Creation Date" context="{'group_by':'creation_date'}" />
+					</group>
+				</search>
+			</field>
+		</record>
+
+		<!--Issue Management Group Menu -->
+		<menuitem name="Issue Change Management" id="df_management_issue_change_item_menu"
+			parent="df_issue.df_issue_top_menu" sequence="4" />
+		<menuitem name="Change" id="df_change_item_menu"
+            parent="df_management_issue_change_item_menu" sequence="0" />	
+		<!-- Change Issue Menu Item -->
+		<menuitem name="Issues Change" id="df_issue_change_item_menu"
+			parent="df_change_item_menu" action="df_action_issue_change_tree"
+			sequence="0" />
+		<menuitem name="Reporting" id="df_issue_change_reporting_item_menu"
+			parent="df_management_issue_change_item_menu" sequence="3" />
+		<menuitem name="Issue Change Resume Report" id="df_issue_change_resume_report_item_menu"
+			parent="df_issue_change_reporting_item_menu" action="df_action_issue_change_resume_report_wizard"
+			sequence="0" />
+		<menuitem name="Changes by State" id="df_issue_change_by_state_report_item_menu" parent="df_issue_change_reporting_item_menu" 
+                    action="df_action_issue_change_by_state_report_wizard" sequence="1" />
+        <menuitem name="Changes by Classification" id="df_issue_change_by_classification_report_item_menu" parent="df_issue_change_reporting_item_menu" 
+                    action="df_action_issue_change_by_classification_report_wizard" sequence="2" />            	
+		<menuitem name="Versions Resume Report" id="df_issue_change_version_resume_report_item_menu"
+                parent="df_issue_change_reporting_item_menu" action="df_action_issue_change_version_resume_report_wizard"
+                sequence="3" />
+        <menuitem name="Versions by State" id="df_issue_version_by_state_report_item_menu" parent="df_issue_change_reporting_item_menu" 
+                    action="df_action_issue_version_by_state_report_wizard" sequence="4" /> 
+        <menuitem name="Versions by Classification" id="df_issue_version_by_classification_report_item_menu" parent="df_issue_change_reporting_item_menu" 
+                    action="df_action_issue_version_by_classification_report_wizard" sequence="5" /> 
+              	
+	</data>
+</openerp>

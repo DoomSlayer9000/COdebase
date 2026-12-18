@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+
+        <record id="wkf_df_task_procurement" model="workflow">
+            <field name="name">df.task.product.basic</field>
+            <field name="osv">df.task.product</field>
+            <field name="on_create">True</field>
+        </record>
+        
+        <record id="act_new" model="workflow.activity">
+            <field name="wkf_id" ref="wkf_df_task_procurement"/>
+            <field name="flow_start">True</field>
+            <field name="name">new</field>
+        </record>
+        <record id="act_wait" model="workflow.activity">
+            <field name="wkf_id" ref="wkf_df_task_procurement"/>
+            <field name="name">wait</field>
+            <field name="kind">function</field>
+            <field name="action">action_wait()</field>
+        </record>
+        <record id="act_done" model="workflow.activity">
+            <field name="wkf_id" ref="wkf_df_task_procurement"/>
+            <field name="name">done</field>
+            <field name="kind">function</field>
+            <field name="action">action_done()</field>
+            <field name="flow_stop">True</field>
+        </record>
+        <record id="act_cancel" model="workflow.activity">
+            <field name="wkf_id" ref="wkf_df_task_procurement"/>
+            <field name="name">cancel</field>
+            <field name="kind">function</field>
+            <field name="action">action_cancel()</field>
+        </record>
+
+        <record id="trans_new_wait" model="workflow.transition">
+            <field name="act_from" ref="act_new"/>
+            <field name="act_to" ref="act_wait"/>
+            <field name="signal">button_wait</field>
+        </record>
+        <record id="trans_new_done" model="workflow.transition">
+            <field name="act_from" ref="act_new"/>
+            <field name="act_to" ref="act_done"/>
+            <field name="signal">button_done</field>
+        </record>
+        <record id="trans_wait_done" model="workflow.transition">
+            <field name="act_from" ref="act_wait"/>
+            <field name="act_to" ref="act_done"/>
+            <field name="signal">button_done</field>
+        </record>
+        <record id="trans_wait_cancel" model="workflow.transition">
+            <field name="act_from" ref="act_wait"/>
+            <field name="act_to" ref="act_cancel"/>
+            <field name="signal">button_cancel</field>
+        </record>
+        <record id="trans_cancel_new" model="workflow.transition">
+            <field name="act_from" ref="act_cancel"/>
+            <field name="act_to" ref="act_new"/>
+            <field name="signal">button_new</field>
+        </record>
+
+    </data>
+</openerp>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data> 
+    
+        <record id="df_maintenance_order_report_inherit1" model="ir.actions.report.xml.transformation">
+            <field name="name">Adicionar las tablas de datos de Imprevisto</field>
+            <field name="xpath">/document/story/section[1]</field>
+            <field name="report_id" ref="df_maintenance.report_maintenance_order" />
+            <field name="position">before</field>
+            <field name="content">
+                <![CDATA[
+	                <section>
+				      <para style="P3">[[(not (order._model._columns.has_key('request_id') and order.request_id.id)) and removeParentNode('section') ]]</para>
+				      <blockTable colWidths="554.0" style="RequestMainHeader">
+				        <tr>
+				          <td>
+				            <para style="P10">Work Request</para>
+				          </td>
+				        </tr>
+				      </blockTable>
+				      <blockTable colWidths="102.0,452.0" style="RequestHeader1">
+				        <tr>
+				          <td>
+				            <para style="P9">Request No.:</para>
+				          </td>
+				          <td>
+				            <para style="P14">
+				              <font face="Helvetica" size="8.0">Request description</font>
+				              <font face="Helvetica" size="8.0">:</font>
+				            </para>
+				          </td>
+				        </tr>
+				      </blockTable>
+				      <blockTable colWidths="102.0,452.0" style="RequestData1">
+				        <tr>
+				          <td>
+				            <para style="P18">[[ order.request_id.request_number ]]</para>
+				          </td>
+				          <td>
+				            <para style="P13">
+				              <font face="Helvetica">[[ order.request_id.description_request ]] </font>
+				            </para>
+				            <para style="P11">space</para>
+				          </td>
+				        </tr>
+				      </blockTable>
+				      <para style="P19">
+				        <font color="white"> </font>
+				      </para>
+				    </section>
+				 ]]>
+            </field>
+        </record>
+        
+        <record id="df_maintenance_order_report_inherit2" model="ir.actions.report.xml.transformation">
+            <field name="name">Adicionar estilo de las tablas de datos de Imprevisto</field>
+            <field name="xpath">/document/stylesheet/blockTableStyle[@id="FailureHeader1"]</field>
+            <field name="report_id" ref="df_maintenance.report_maintenance_order" />
+            <field name="position">before</field>
+            <field name="content">
+                <![CDATA[
+                        <blockTableStyle id="RequestMainHeader">
+					      <blockAlignment value="LEFT"/>
+					      <blockValign value="TOP"/>
+					      <lineStyle kind="LINEBEFORE" colorName="#000000" start="0,0" stop="0,-1"/>
+					      <lineStyle kind="LINEAFTER" colorName="#000000" start="0,0" stop="0,-1"/>
+					      <lineStyle kind="LINEABOVE" colorName="#000000" start="0,0" stop="0,0"/>
+					      <lineStyle kind="LINEBELOW" colorName="#000000" start="0,-1" stop="0,-1"/>
+					    </blockTableStyle>
+					    <blockTableStyle id="RequestHeader1">
+					      <blockAlignment value="LEFT"/>
+					      <blockValign value="TOP"/>
+					      <lineStyle kind="LINEBEFORE" colorName="#000000" start="0,0" stop="0,-1"/>
+					      <lineStyle kind="LINEABOVE" colorName="#000000" start="0,0" stop="0,0"/>
+					      <lineStyle kind="LINEBEFORE" colorName="#000000" start="1,0" stop="1,-1"/>
+					      <lineStyle kind="LINEAFTER" colorName="#000000" start="1,0" stop="1,-1"/>
+					      <lineStyle kind="LINEABOVE" colorName="#000000" start="1,0" stop="1,0"/>
+					    </blockTableStyle>
+					    <blockTableStyle id="RequestData1">
+					      <blockAlignment value="LEFT"/>
+					      <blockValign value="TOP"/>
+					      <lineStyle kind="LINEBEFORE" colorName="#000000" start="0,0" stop="0,-1"/>
+					      <lineStyle kind="LINEBELOW" colorName="#000000" start="0,-1" stop="0,-1"/>
+					      <lineStyle kind="LINEBEFORE" colorName="#000000" start="1,0" stop="1,-1"/>
+					      <lineStyle kind="LINEAFTER" colorName="#000000" start="1,0" stop="1,-1"/>
+					      <lineStyle kind="LINEBELOW" colorName="#000000" start="1,-1" stop="1,-1"/>
+					    </blockTableStyle>
+                ]]>
+            </field>
+        </record>
+        
+    </data>
+</openerp>

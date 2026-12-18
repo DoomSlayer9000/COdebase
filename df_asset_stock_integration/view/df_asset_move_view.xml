@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record model="ir.ui.view" id="view_asset_move_form">
+            <field name="name">df.asset.move.form</field>
+            <field name="model">df.asset.move</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="df_asset.view_asset_move_form"/>
+            <field name="arch" type="xml">
+                <field name="move_confirmed" position="after">
+                	<field name="df_stock_picking_id" invisible="1"/>
+                	<field name="move_piking" invisible="1"/>
+                	<field name="domain_asset" invisible="1"/>
+                </field>
+                <field name="asset_move_category_id" position="attributes">
+                	<attribute name="attrs">{'required': ['|',('account_asset_asset_id','!=',False)],'readonly': [('df_stock_picking_id', '!=', False)]}</attribute>
+                	<attribute name="options">{"rosend": "1"}</attribute>
+                </field>
+                <button name="cancel" position="attributes">
+                	<attribute name="attrs">{'invisible':['|','|','|',('state','in', (False,'canceled')),('revert_move','=',False),('move_confirmed','=',True),('move_piking','!=',False)]}</attribute>
+                </button>
+                <button name="revert" position="attributes">
+                	<attribute name="attrs">{'invisible':['|','|','|','|',('state','in', (False,'draft','canceled','approved')),('revert_move','=',False),('is_linking_module','!=',False),('move_confirmed','!=',True),('move_piking','!=',False)]}</attribute>
+                </button>
+
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_asset_move_tree">
+            <field name="name">df.asset.move.tree</field>
+            <field name="model">df.asset.move</field>
+            <field name="type">tree</field>
+            <field name="inherit_id" ref="df_asset.view_asset_move_tree"/>
+            <field name="arch" type="xml">
+                <field name="move_confirmed" position="after">
+                	<field name="df_stock_picking_id" invisible="1"/>
+                	<field name="move_piking" invisible="1"/>
+                </field>
+                <button name="cancel" position="attributes">
+                	<attribute name="attrs">{'invisible':['|','|','|',('state','in', (False,'canceled')),('revert_move','=',False),('move_confirmed','=',True),('move_piking','!=',False)]}</attribute>
+                </button>
+                <button name="revert" position="attributes">
+                	<attribute name="attrs">{'invisible':['|','|','|','|',('state','in', (False,'draft','canceled','approved')),('revert_move','=',False),('is_linking_module','!=',False),('move_confirmed','!=',True),('move_piking','!=',False)]}</attribute>
+                </button>
+            </field>
+        </record>
+    </data>
+</openerp>

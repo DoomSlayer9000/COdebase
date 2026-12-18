@@ -1,0 +1,49 @@
+<openerp>
+    <data>		
+        <!--
+          Manufacturing Orders
+        -->
+        <record id="view_mrp_production_filter" model="ir.ui.view">
+            <field name="name">mrp.production.select</field>
+            <field name="model">mrp.production</field>
+            <field name="type">search</field>
+            <field name="inherit_id" ref="mrp.view_mrp_production_filter"/>
+            <field name="arch" type="xml">
+				<xpath expr="/search/group[@string='Group By...']" position="attributes">
+					<attribute name="expand">1</attribute>
+				</xpath>
+            </field>
+        </record>
+        <record id="mrp_production_form_view" model="ir.ui.view">
+            <field name="name">mrp.production.form</field>
+            <field name="model">mrp.production</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+            <field name="arch" type="xml">
+				<data>
+					<field name="product_uom" position="replace">
+	            		<field name="product_uom" readonly="True" options='{"rosend":"1"}'/>
+	            	</field>
+	            	<field name="bom_id" position="replace">
+	            		<field name="bom_id" required="1" domain="[('product_id','=',product_id),('bom_id','=',False)]" on_change="bom_id_change(bom_id)"/>
+	            	</field>
+	            	<field name="move_lines" position="attributes">
+						<attribute name="mode">tree</attribute>
+						<attribute name="readonly">True</attribute>
+	            	</field>
+	            	<field name="move_lines2" position="attributes">
+						<attribute name="mode">tree</attribute>
+						<attribute name="readonly">True</attribute>
+	            	</field>
+                    <page string="Scheduled Products" position="replace"/>
+                    <field name="date_finished" position="replace">
+						<field name="date_finished" options='{"greaterThan": "date_start"}'/>
+                    </field>
+                    <xpath expr="/form/notebook/page[@string='Consumed Products']/group/field[@name='state']" position="attributes">
+                    	<attribute name="statusbar_visible">draft, confirmed, ready,in_production,done</attribute>
+                    </xpath>                    
+				</data>
+           	</field>
+       	</record>        
+	</data>
+</openerp>

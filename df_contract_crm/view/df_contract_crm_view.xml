@@ -1,0 +1,21 @@
+<openerp>
+	<data>
+		<record model="ir.ui.view" id="contract_crm_oportunity_view">
+            <field name="name">CRM - Opportunities - Contract Inherit</field>
+            <field name="model">crm.lead</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="crm.crm_case_form_view_oppor"/>
+            <field name="arch" type="xml">
+                <field name="priority" position="after">
+                	<group  colspan="6" ></group>
+                	<field name="id" invisible="1"></field>
+                	
+            		<!--<button string="Convert to Contract" icon="gtk-go-forward"  attrs="{'invisible': ['|', ('state','not in',['open','done']),('contract_ref','=', True)]}" name="%(action_crm_make_contract)d" type="action"
+                    context="{'oportunity_id':id }" />-->
+                    <field name="contract_ref" invisible="1"></field>
+                    <label string="" colspan="6"></label>
+                </field>
+            </field>
+        </record>
+	</data>
+</openerp>

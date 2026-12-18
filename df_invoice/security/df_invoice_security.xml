@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp><data>
+
+	<record model="ir.module.category" id="module_category_invoice_management">
+		<field name="name">Invoice Management</field>
+		<field name="sequence">50</field>
+	</record>
+	
+	<record model="res.groups" id="invoice_sales_user">
+		<field name="name">Invoice Sales User</field>
+		<field name="category_id" ref="module_category_invoice_management"/>
+		<field name="implied_ids" eval="[(4, ref('df_account.account_base_group'))]"/>
+	</record>
+  	<record model="res.groups" id="invoice_purchase_user">
+		<field name="name">Invoice Purchase User</field>
+		<field name="category_id" ref="module_category_invoice_management"/>
+		<field name="implied_ids" eval="[(4, ref('df_account.account_base_group'))]"/>
+	</record>
+	<!-- Menu Access for Invoice Sales User -->
+	<record model="ir.ui.menu" id="base.menu_base_partner">
+		<field name="groups_id" eval="[(4, ref('invoice_sales_user'))]"/>
+	</record>
+	<record model="ir.ui.menu" id="df_invoice.menu_management_invoice">
+		<field name="groups_id" eval="[(4, ref('invoice_sales_user'))]"/>
+	</record>
+	<record model="ir.ui.menu" id="df_invoice.menu_management_invoice_client">
+		<field name="groups_id" eval="[(4, ref('invoice_sales_user'))]"/>
+	</record>
+	<record model="ir.ui.menu" id="df_invoice.menu_management_invoice_corrective">
+		<field name="groups_id" eval="[(4, ref('invoice_sales_user'))]"/>
+	</record>
+	
+	<!-- Menu Access for Invoice Purchase User -->
+	<record model="ir.ui.menu" id="base.menu_purchase_root">
+		<field name="groups_id" eval="[(4, ref('invoice_purchase_user'))]"/>
+	</record>
+	<record model="ir.ui.menu" id="df_invoice.menu_procurement_management_invoice">
+		<field name="groups_id" eval="[(4, ref('invoice_purchase_user'))]"/>
+	</record>
+	<record model="ir.ui.menu" id="df_invoice.menu_action_invoice_tree2">
+		<field name="groups_id" eval="[(4, ref('invoice_purchase_user'))]"/>
+	</record>
+	<record model="ir.ui.menu" id="df_invoice.menu_action_invoice_tree4">
+		<field name="groups_id" eval="[(4, ref('invoice_purchase_user'))]"/>
+	</record>
+</data></openerp>

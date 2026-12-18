@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <!-- Menu Access for Invoice Sales User -->
+        <record model="ir.ui.menu" id="df_account_advance_concilliation_charge_menu">
+            <field name="groups_id" eval="[(4, ref('df_invoice.invoice_sales_user'))]"/>
+        </record>
+
+        <!-- Menu Access for Invoice Purchase User -->
+        <record model="ir.ui.menu" id="df_account_advance_concilliation_payment_menu">
+            <field name="groups_id" eval="[(4, ref('df_invoice.invoice_purchase_user'))]"/>
+        </record>
+    </data>
+</openerp>

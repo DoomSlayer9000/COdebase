@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    	<record id="df_hr_prepayroll_configuration_view_form" model="ir.ui.view">
+            <field name="name">df.hr.prepayroll.configuration.form</field>
+            <field name="model">df.hr.prepayroll.configuration</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Prepayroll Closure">   
+                	<group colspan="2" col="6" string="Code">
+						<field name="name" required="1" colspan="2" nolabel="1"/>
+				   	</group>
+				   	<group colspan="2" col="6" string="Pay period">
+						<field name="pay_period_id" widget="selection" required = "1" colspan="4" nolabel="1" on_change="onchange_period(pay_period_id,department_ids,context)"/>
+						<field name="workable_days" colspan="2" options='{"rosend": "1"}'/>
+				   	</group>
+                    <newline/>
+                    <group colspan="4" col="6">
+                    	<field name="select_adjusted_values" colspan="2" invisible="1"/>
+                    	<field name="unpunctualitys" colspan="2"/>
+                        <field name="include_extra_hours" colspan="2"/>        	
+                    </group>                    	
+                    <newline/>
+                    <group colspan="4" col="4">
+	                    <separator colspan="4" string="Departments"/>
+	                    <field name="department_ids" options='{"nocreate":true}' nolabel="1" colspan="4" on_change="onchange_department(pay_period_id,department_ids,context)">
+	                       <tree string="Departments">
+	                          <field name="name"/>
+	                          <field name="account_id"/>
+	                          <field name="company_id"/>
+	                       </tree>
+	                    </field>
+	                    <separator colspan="4" string="Employees"/>
+	                    <field name="employee_ids" context="{'all':True}" options='{"nocreate":true}' nolabel="1" colspan="4" domain="[('department_id','in',department_ids[0][2]),('active','=',True)]">
+	                    	<tree>
+		                        <field name="code"/> 
+		                        <field name="full_name"/>
+		                        <field name="position_id"/>
+		                        <field name="department_id"/>
+                   			</tree>
+	                    </field>
+	                </group>
+	                <newline/>
+                    <separator colspan="4"/>
+                    <group colspan="4" col="6">
+                        <button icon="gtk-cancel" special="cancel" string="Cancel"/>
+                        <button icon="terp-camera_test" string="Calculate" name="calculate" type="object"/>                                                
+                   </group>
+               </form>
+            </field>
+        </record>
+        
+        <!--  Call for prepayroll closure Action 
+	       	================================================ --> 
+        <record id="df_hr_prepayroll_configuration_action" model="ir.actions.act_window">
+           <field name="name">Prepayroll Closure</field>
+           <field name="res_model">df.hr.prepayroll.configuration</field>
+           <field name="view_type">form</field>
+           <field name="view_mode">tree,form</field>
+           <field name="view_id" ref="df_hr_prepayroll_configuration_view_form"/>
+           <field name="target">new</field>
+        </record>
+       
+        <!--  Menu to execute the closing of the prepayroll 
+	       	================================================ --> 
+        <menuitem name="Perform Close" action="df_hr_prepayroll_configuration_action" id="df_hr_prepayroll_configuration_menu_item" parent="df_hr_prepayroll_top_menu" sequence="50" groups="base.group_hr_user"/>  
+    </data>
+</openerp>

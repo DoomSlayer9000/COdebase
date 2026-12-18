@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+
+		<!--  Activity  -->
+        <record id="purchase.act_done" model="workflow.activity">
+            <field name="wkf_id" ref="purchase.purchase_order"/>
+            <field name="name">done</field>
+            <field name="action">action_done()</field>
+            <field name="kind">function</field>
+            <field name="flow_stop">True</field>
+            <field name="join_mode">AND</field>
+        </record>
+       
+        <record id="act_pending_order" model="workflow.activity">
+            <field name="wkf_id" ref="purchase.purchase_order"/>
+            <field name="name">pending</field>
+            <field name="kind">function</field>
+            <field name="action">action_pending()</field>
+            <field name="split_mode">OR</field>
+        </record>
+        
+        <record id="act_approved_request" model="workflow.activity">
+            <field name="wkf_id" ref="purchase.purchase_order"/>
+            <field name="name">approved_request</field>
+            <field name="kind">function</field>
+            <field name="action">action_approved_request()</field>
+            <field name="split_mode">OR</field>
+        </record>
+               
+        <record id="act_refused" model="workflow.activity">
+            <field name="wkf_id" ref="purchase.purchase_order"/>
+            <field name="name">refused</field>
+            <field name="kind">function</field>
+            <field name="action">action_refused()</field>
+            <field name="split_mode">OR</field>
+        </record>
+        
+        <record id="act_cancel" model="workflow.activity">
+            <field name="wkf_id" ref="purchase.purchase_order"/>
+            <field name="name">cancel</field>
+            <field name="kind">function</field>
+            <field name="flow_stop">True</field>
+            <field name="action">wkf_cancel_order()</field>
+        </record>
+        
+        <record id="purchase.act_picking_done" model="workflow.activity">
+            <field name="wkf_id" ref="purchase.purchase_order"/>
+            <field name="name">picking_done</field>
+            <field name="action">write({'shipped':1,'state':'approved'})</field>
+            <field name="kind">function</field>
+            <field name="signal_send">subflow.delivery_done</field>
+        </record>
+
+        <!-- Transistions -->
+        <record id="trans_draft_pending" model="workflow.transition">
+            <field name="act_from" ref="purchase.act_draft"/>
+            <field name="act_to" ref="act_pending_order"/>
+            <field name="signal">purchase_pending</field>
+        </record>
+        
+        <record id="trans_pending_approved_request" model="workflow.transition">
+            <field name="act_from" ref="act_pending_order"/>
+            <field name="act_to" ref="act_approved_request"/>
+            <field name="signal">purchase_pending_request</field>
+        </record>
+        
+        <record id="trans_pending_refused" model="workflow.transition">
+            <field name="act_from" ref="act_pending_order"/>
+            <field name="act_to" ref="act_refused"/>
+            <field name="signal">purchase_refused</field>
+        </record>
+        
+        <record id="trans_pending_request_approved" model="workflow.transition">
+            <field name="act_from" ref="act_pending_order"/>
+            <field name="act_to" ref="act_approved_request"/>
+            <field name="signal">purchase_approved_request</field>
+        </record>        
+     
+        <record id="trans_refused_pending" model="workflow.transition">
+            <field name="act_from" ref="act_refused"/>
+            <field name="act_to" ref="act_pending_order"/>
+            <field name="signal">purchase_pending</field>
+        </record>
+        
+        <record id="trans_refused_cancelled" model="workflow.transition">
+            <field name="act_from" ref="act_refused"/>
+            <field name="act_to" ref="act_cancel"/>
+            <field name="signal">purchase_cancel</field>
+        </record>
+        
+        <record id="trans_approved_request_confirmed" model="workflow.transition">
+            <field name="act_from" ref="act_approved_request"/>
+            <field name="act_to" ref="purchase.act_confirmed"/>
+            <field name="signal">purchase_confirm</field>
+        </record>
+        
+        <record id="trans_approved_request_cancelled" model="workflow.transition">
+            <field name="act_from" ref="act_approved_request"/>
+            <field name="act_to" ref="act_cancel"/>
+            <field name="signal">purchase_cancel</field>
+        </record>   
+        
+        <record id="purchase.trans_router_invoice_no_order" model="workflow.transition">
+            <field name="act_from" ref="purchase.act_router"/>
+            <field name="act_to" ref="purchase.act_invoice_end"/>
+            <field name="condition">invoice_method&lt;&gt;'order' and invoice_method&lt;&gt;'invoice'</field>
+        </record>
+    </data>
+</openerp>

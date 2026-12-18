@@ -1,0 +1,3653 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+		<!--Plantilla de los Reportes Financieros en el Plan Contable PCU para Unidades Presupuestadas 2013-->
+		<!--Reporte Financiero: Estado de Rendimiento Financiero-->
+		<record id="PPC-UP_Financial_Report_0" model="account.financial.report">
+			<field name="name">Estado de Rendimiento Financiero</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_1" model="account.financial.report">
+			<field name="name">Ventas - Actividad Presupuestada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_0"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_579')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_2" model="account.financial.report">
+			<field name="name">Ingresos por Exportación de Servicios – Actividad Presupuestada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_0"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_581')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_3" model="account.financial.report">
+			<field name="name">Ingresos Financieros - Actividad Presupuestada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_0"/>
+			<field eval="3" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_582')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_4" model="account.financial.report">
+			<field name="name">Ingresos por Sobrantes de Bienes</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_0"/>
+			<field eval="4" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_604'), ref('PPC-UP_611')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_5" model="account.financial.report">
+			<field name="name">Ingresos por Donaciones Recibidas</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_0"/>
+			<field eval="5" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_636')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_6" model="account.financial.report">
+			<field name="name">Ingresos Devengados</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_0"/>
+			<field eval="6" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_637'), ref('PPC-UP_638')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_7" model="account.financial.report">
+			<field name="name">Total de Ingresos Corrientes</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_0"/>
+			<field eval="7" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_8" model="account.financial.report">
+			<field name="name">Ventas - Actividad Presupuestada</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_7"/>
+			<field eval="1" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_1"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_9" model="account.financial.report">
+			<field name="name">Ingresos por Exportación de Servicios – Actividad Presupuestada</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_7"/>
+			<field eval="2" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_2"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_10" model="account.financial.report">
+			<field name="name">Ingresos Financieros - Actividad Presupuestada</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_7"/>
+			<field eval="3" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_3"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_11" model="account.financial.report">
+			<field name="name">Ingresos por Sobrantes de Bienes</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_7"/>
+			<field eval="4" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_4"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_12" model="account.financial.report">
+			<field name="name">Ingresos por Donaciones Recibidas</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_7"/>
+			<field eval="5" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_5"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_13" model="account.financial.report">
+			<field name="name">Ingresos Devengados</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_7"/>
+			<field eval="6" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_6"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_14" model="account.financial.report">
+			<field name="name">De ellos: Plan Turquino</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_0"/>
+			<field eval="8" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_15" model="account.financial.report">
+			<field name="name">Ingresos por Sobrantes de Bienes – Plan Turquino</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_14"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_611')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_16" model="account.financial.report">
+			<field name="name">Ingresos Devengados - Plan Turquino</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_14"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_638')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_17" model="account.financial.report">
+			<field name="name">Devoluciones y Rebajas en Ventas – Actividad Presupuestada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_0"/>
+			<field eval="9" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_486')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_18" model="account.financial.report">
+			<field name="name">Costo de Ventas – Actividad Presupuestada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_0"/>
+			<field eval="10" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_488')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_19" model="account.financial.report">
+			<field name="name">Costos por la Exportación de Servicios</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_0"/>
+			<field eval="11" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_490')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_20" model="account.financial.report">
+			<field name="name">Gastos de Distribución y Ventas – Actividad Presupuestada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_0"/>
+			<field eval="12" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_491')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_21" model="account.financial.report">
+			<field name="name">Gastos Operacionales</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_0"/>
+			<field eval="13" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_493'), ref('PPC-UP_494')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_22" model="account.financial.report">
+			<field name="name">Gastos de Proyectos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_0"/>
+			<field eval="14" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_496'), ref('PPC-UP_497')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_23" model="account.financial.report">
+			<field name="name">Gastos Financieros - Actividad Presupuestada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_0"/>
+			<field eval="15" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_498')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_24" model="account.financial.report">
+			<field name="name">Gastos por Estadía - Otras Entidades - Actividad Presupuestada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_0"/>
+			<field eval="16" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_518')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_25" model="account.financial.report">
+			<field name="name">Gastos por Pérdidas</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_0"/>
+			<field eval="17" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_526'), ref('PPC-UP_533')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_26" model="account.financial.report">
+			<field name="name">Gastos por Pérdidas - Desastres</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_0"/>
+			<field eval="18" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_547')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_27" model="account.financial.report">
+			<field name="name">Gastos por Faltantes</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_0"/>
+			<field eval="19" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_548'), ref('PPC-UP_555')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_28" model="account.financial.report">
+			<field name="name">Otros Impuestos, Tasas y Contribuciones</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_0"/>
+			<field eval="20" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_569'), ref('PPC-UP_570')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_29" model="account.financial.report">
+			<field name="name">Gastos de Recuperación de Desastres</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_0"/>
+			<field eval="21" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_575'), ref('PPC-UP_576')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_30" model="account.financial.report">
+			<field name="name">Gastos Corrientes de la Entidad</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_0"/>
+			<field eval="22" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_577'), ref('PPC-UP_578')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_31" model="account.financial.report">
+			<field name="name">Total de Gastos Corrientes</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_0"/>
+			<field eval="24" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_32" model="account.financial.report">
+			<field name="name">Devoluciones y Rebajas en Ventas – Actividad Presupuestada</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_31"/>
+			<field eval="1" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_17"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_33" model="account.financial.report">
+			<field name="name">Costo de Ventas – Actividad Presupuestada</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_31"/>
+			<field eval="2" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_18"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_34" model="account.financial.report">
+			<field name="name">Costos por la Exportación de Servicios</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_31"/>
+			<field eval="3" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_19"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_35" model="account.financial.report">
+			<field name="name">Gastos de Distribución y Ventas – Actividad Presupuestada</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_31"/>
+			<field eval="4" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_20"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_36" model="account.financial.report">
+			<field name="name">Gastos Operacionales</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_31"/>
+			<field eval="5" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_21"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_37" model="account.financial.report">
+			<field name="name">Gastos de Proyectos</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_31"/>
+			<field eval="6" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_22"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_38" model="account.financial.report">
+			<field name="name">Gastos Financieros - Actividad Presupuestada</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_31"/>
+			<field eval="7" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_23"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_39" model="account.financial.report">
+			<field name="name">Gastos por Estadía - Otras Entidades - Actividad Presupuestada</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_31"/>
+			<field eval="8" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_24"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_40" model="account.financial.report">
+			<field name="name">Gastos por Pérdidas</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_31"/>
+			<field eval="9" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_25"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_41" model="account.financial.report">
+			<field name="name">Gastos por Pérdidas - Desastres</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_31"/>
+			<field eval="10" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_26"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_42" model="account.financial.report">
+			<field name="name">Gastos por Faltantes</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_31"/>
+			<field eval="11" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_27"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_43" model="account.financial.report">
+			<field name="name">Otros Impuestos, Tasas y Contribuciones</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_31"/>
+			<field eval="12" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_28"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_44" model="account.financial.report">
+			<field name="name">Gastos de Recuperación de Desastres</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_31"/>
+			<field eval="13" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_29"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_45" model="account.financial.report">
+			<field name="name">Gastos Corrientes de la Entidad</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_31"/>
+			<field eval="14" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_30"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_46" model="account.financial.report">
+			<field name="name">De ellos: Plan Turquino</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_0"/>
+			<field eval="24" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_47" model="account.financial.report">
+			<field name="name">Gastos de Operaciones - Plan Turquino</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_46"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_494')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_48" model="account.financial.report">
+			<field name="name">Gastos de Proyectos – Plan Turquino</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_46"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_497')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_49" model="account.financial.report">
+			<field name="name">Gastos por Pérdidas – Plan Turquino</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_46"/>
+			<field eval="3" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_533')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_50" model="account.financial.report">
+			<field name="name">Gastos por Faltantes - Plan Turquino</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_46"/>
+			<field eval="4" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_555')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_51" model="account.financial.report">
+			<field name="name">Otros Impuestos, Tasas y Contribuciones</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_46"/>
+			<field eval="5" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_570')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_52" model="account.financial.report">
+			<field name="name">Gastos de Desastres  - Plan Turquino</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_46"/>
+			<field eval="6" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_576')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_53" model="account.financial.report">
+			<field name="name">Gastos Corrientes de la Entidad – Plan Turquino</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_46"/>
+			<field eval="7" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_578')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_54" model="account.financial.report">
+			<field name="name">Resultado de la Actividad Presupuestada</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_0"/>
+			<field eval="25" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_55" model="account.financial.report">
+			<field name="name">Total de Ingresos Corrientes</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_54"/>
+			<field eval="1" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_7"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_56" model="account.financial.report">
+			<field name="name">Total de Gastos Corrientes</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_54"/>
+			<field eval="2" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_31"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_57" model="account.financial.report">
+			<field name="name">ACTIVIDAD AUTOFINANCIADA</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="2" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_0"/>
+			<field eval="26" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_58" model="account.financial.report">
+			<field name="name">Ventas - Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_57"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_580')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_59" model="account.financial.report">
+			<field name="name">Ingresos Financieros - Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_57"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_593')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_60" model="account.financial.report">
+			<field name="name">Ingresos por Sobrantes de Bienes – Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_57"/>
+			<field eval="3" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_618')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_61" model="account.financial.report">
+			<field name="name">Ingresos de Actividades Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_57"/>
+			<field eval="4" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_625'), ref('PPC-UP_630')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_62" model="account.financial.report">
+			<field name="name">Ingresos Devengados por Eventos – Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_57"/>
+			<field eval="5" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_635')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_63" model="account.financial.report">
+			<field name="name">Devoluciones y Rebajas en Ventas – Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_57"/>
+			<field eval="6" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_487')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_64" model="account.financial.report">
+			<field name="name">Costo de Ventas – Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_57"/>
+			<field eval="7" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_489')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_65" model="account.financial.report">
+			<field name="name">Gastos de Distribución y Ventas – Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_57"/>
+			<field eval="8" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_492')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_66" model="account.financial.report">
+			<field name="name">Gastos de Operaciones -  Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_57"/>
+			<field eval="9" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_495')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_67" model="account.financial.report">
+			<field name="name">Gastos Financieros - Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_57"/>
+			<field eval="10" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_508')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_68" model="account.financial.report">
+			<field name="name">Gastos por Pérdidas – Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_57"/>
+			<field eval="11" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_540')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_69" model="account.financial.report">
+			<field name="name">Gastos por Faltantes – Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_57"/>
+			<field eval="12" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_562')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_70" model="account.financial.report">
+			<field name="name">Otros Impuestos, Tasas y Contribuciones – Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_57"/>
+			<field eval="13" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_571')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_71" model="account.financial.report">
+			<field name="name">Gastos de Actividades Autofinanciadas</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_57"/>
+			<field eval="14" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_572'), ref('PPC-UP_573')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_72" model="account.financial.report">
+			<field name="name">Gastos de Eventos Autofinanciados -Actividad Presupuestada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_57"/>
+			<field eval="15" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_574')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_73" model="account.financial.report">
+			<field name="name">Utilidades o Pérdidas en Actividades Autofinanciadas</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="2" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_0"/>
+			<field eval="27" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_74" model="account.financial.report">
+			<field name="name">Ventas - Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_73"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_580')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_75" model="account.financial.report">
+			<field name="name">Ingresos Financieros - Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_73"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_593')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_76" model="account.financial.report">
+			<field name="name">Ingresos por Sobrantes de Bienes – Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_73"/>
+			<field eval="3" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_618')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_77" model="account.financial.report">
+			<field name="name">Ingresos de Actividades Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_73"/>
+			<field eval="4" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_625'), ref('PPC-UP_630')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_78" model="account.financial.report">
+			<field name="name">Ingresos Devengados por Eventos – Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_73"/>
+			<field eval="5" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_635')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_79" model="account.financial.report">
+			<field name="name">Devoluciones y Rebajas en Ventas – Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_73"/>
+			<field eval="6" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_487')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_80" model="account.financial.report">
+			<field name="name">Costo de Ventas – Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_73"/>
+			<field eval="7" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_489')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_81" model="account.financial.report">
+			<field name="name">Gastos de Distribución y Ventas – Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_73"/>
+			<field eval="8" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_492')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_82" model="account.financial.report">
+			<field name="name">Gastos de Operaciones -  Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_73"/>
+			<field eval="9" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_495')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_83" model="account.financial.report">
+			<field name="name">Gastos Financieros - Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_73"/>
+			<field eval="10" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_508')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_84" model="account.financial.report">
+			<field name="name">Gastos por Pérdidas – Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_73"/>
+			<field eval="11" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_540')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_85" model="account.financial.report">
+			<field name="name">Gastos por Faltantes – Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_73"/>
+			<field eval="12" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_562')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_86" model="account.financial.report">
+			<field name="name">Otros Impuestos, Tasas y Contribuciones – Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_73"/>
+			<field eval="13" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_571')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_87" model="account.financial.report">
+			<field name="name">Gastos de Actividades Autofinanciadas</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_73"/>
+			<field eval="14" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_572'), ref('PPC-UP_573')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_88" model="account.financial.report">
+			<field name="name">Gastos de Eventos Autofinanciados -Actividad Presupuestada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_73"/>
+			<field eval="15" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_574')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_89" model="account.financial.report">
+			<field name="name">Utilidades o Pérdidas del Período</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="2" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_0"/>
+			<field eval="28" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_90" model="account.financial.report">
+			<field name="name">Resultado Actividad Presupuestada</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_89"/>
+			<field eval="1" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_54"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_91" model="account.financial.report">
+			<field name="name">Utilidades o Pérdidas en Actividades Autofinanciadas</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_89"/>
+			<field eval="2" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_73"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<!--Reporte Financiero: Estado Situación-->
+		<record id="PPC-UP_Financial_Report_92" model="account.financial.report">
+			<field name="name">Estado Situación</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_93" model="account.financial.report">
+			<field name="name">ACTIVO</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="1" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_92"/>
+			<field eval="1" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_94" model="account.financial.report">
+			<field name="name">Activos Circulantes</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="2" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_93"/>
+			<field eval="1" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_95" model="account.financial.report">
+			<field name="name">Efectivo en Caja - Actividad Presupuestada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_94"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_1')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_96" model="account.financial.report">
+			<field name="name">Efectivo en Caja - Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_94"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_13')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_97" model="account.financial.report">
+			<field name="name">Efectivo en Banco - Actividad Presupuestada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_94"/>
+			<field eval="3" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_22')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_98" model="account.financial.report">
+			<field name="name">Cuenta Distribuidora Pesos Convertibles o Moneda Extranjera</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_94"/>
+			<field eval="4" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_30')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_99" model="account.financial.report">
+			<field name="name">Cuenta de Contravalor en los Órganos y Organismos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_94"/>
+			<field eval="5" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_31')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_100" model="account.financial.report">
+			<field name="name">Efectivo en Banco - Fondos y Proyectos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_94"/>
+			<field eval="6" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_32')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_101" model="account.financial.report">
+			<field name="name">Efectivo en Banco - Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_94"/>
+			<field eval="7" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_42')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_102" model="account.financial.report">
+			<field name="name">Cuentas a Cobrar a Corto Plazo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_94"/>
+			<field eval="8" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_49')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_103" model="account.financial.report">
+			<field name="name">Pagos Anticipados a Suministradores</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_94"/>
+			<field eval="9" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_55')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_104" model="account.financial.report">
+			<field name="name">Pagos Anticipados del Proceso Inversionista</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_94"/>
+			<field eval="10" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_61')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_105" model="account.financial.report">
+			<field name="name">Anticipos a Justificar</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_94"/>
+			<field eval="11" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_67')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_106" model="account.financial.report">
+			<field name="name">Adeudos del Presupuesto del Estado</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_94"/>
+			<field eval="12" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_72')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_107" model="account.financial.report">
+			<field name="name">Adeudos del Organismo Superior</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_94"/>
+			<field eval="13" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_94')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_108" model="account.financial.report">
+			<field name="name">Reparaciones Generales en Proceso - Actividad Presupuestada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_94"/>
+			<field eval="14" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_97')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_109" model="account.financial.report">
+			<field name="name">Reparaciones Generales en Proceso - Plan Turquino</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_94"/>
+			<field eval="15" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_98')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_110" model="account.financial.report">
+			<field name="name">Total de Inventario</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="2" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_93"/>
+			<field eval="2" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_111" model="account.financial.report">
+			<field name="name">Materias Primas y Materiales</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_110"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_99')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_112" model="account.financial.report">
+			<field name="name">Combustibles y Lubricantes</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_110"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_100')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_113" model="account.financial.report">
+			<field name="name">Partes y Piezas de Respuesto</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_110"/>
+			<field eval="3" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_101')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_114" model="account.financial.report">
+			<field name="name">Envases y Embalajes</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_110"/>
+			<field eval="4" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_102')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_115" model="account.financial.report">
+			<field name="name">Ùtiles y Herramientas</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_110"/>
+			<field eval="5" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_103')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_116" model="account.financial.report">
+			<field name="name">Producción Terminada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_110"/>
+			<field eval="6" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_107')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_117" model="account.financial.report">
+			<field name="name">Mercancia para la Venta</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_110"/>
+			<field eval="7" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_108')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_118" model="account.financial.report">
+			<field name="name">Descuentos Comerciales e Impuesto</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_110"/>
+			<field eval="8" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_235')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_119" model="account.financial.report">
+			<field name="name">Medicamento</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_110"/>
+			<field eval="9" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_109')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_120" model="account.financial.report">
+			<field name="name">Base Material de Estudio</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_110"/>
+			<field eval="10" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_110')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_121" model="account.financial.report">
+			<field name="name">Vestuario y Lencería</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_110"/>
+			<field eval="11" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_114')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_122" model="account.financial.report">
+			<field name="name">Alimentos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_110"/>
+			<field eval="12" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_118')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_123" model="account.financial.report">
+			<field name="name">Producción Auxiliar Terminada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_110"/>
+			<field eval="13" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_119')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_124" model="account.financial.report">
+			<field name="name">Otros Inventarios</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_110"/>
+			<field eval="14" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_120')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_125" model="account.financial.report">
+			<field name="name">Inventarios Ociosos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_110"/>
+			<field eval="15" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_121')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_126" model="account.financial.report">
+			<field name="name">Inventarios de Lento Movimiento</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_110"/>
+			<field eval="16" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_122')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_127" model="account.financial.report">
+			<field name="name">Producción en Proceso - Actividad Presupuestada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_110"/>
+			<field eval="17" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_464')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_128" model="account.financial.report">
+			<field name="name">Producción Propia para Insumo - Actividad Presupuestada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_110"/>
+			<field eval="18" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_469')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_129" model="account.financial.report">
+			<field name="name">Producción en Proceso - Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_110"/>
+			<field eval="19" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_474')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_130" model="account.financial.report">
+			<field name="name">Producción Propia para Insumo - Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_110"/>
+			<field eval="20" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_479')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_131" model="account.financial.report">
+			<field name="name">Créditos Documentarios</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_110"/>
+			<field eval="21" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_123')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_132" model="account.financial.report">
+			<field name="name">Activos a Largo Plazo</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="2" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_93"/>
+			<field eval="3" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_133" model="account.financial.report">
+			<field name="name">Inversiones a Largo Plazo o Permanentes</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_132"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_124')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_134" model="account.financial.report">
+			<field name="name">Activos Fijos</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="2" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_93"/>
+			<field eval="4" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_135" model="account.financial.report">
+			<field name="name">Activos Fijos Tangibles</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_134"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_127')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_136" model="account.financial.report">
+			<field name="name">Depreciación de Activos Fijos Tangibles</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_134"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_236')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_137" model="account.financial.report">
+			<field name="name">Activos Fijos Tangibles Netos</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_134"/>
+			<field eval="3" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="False" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_138" model="account.financial.report">
+			<field name="name">Activos Fijos Tangibles</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_137"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_127')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_139" model="account.financial.report">
+			<field name="name">Depreciación de Activos Fijos Tangibles</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_137"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_236')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_140" model="account.financial.report">
+			<field name="name">Fondos Bibliotecarios</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_134"/>
+			<field eval="4" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_139')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_141" model="account.financial.report">
+			<field name="name">Monumentos y Obras de Arte</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_134"/>
+			<field eval="5" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_140')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_142" model="account.financial.report">
+			<field name="name">Activos Fijos Intangibles</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_134"/>
+			<field eval="6" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_141')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_143" model="account.financial.report">
+			<field name="name">Amortización de Activos Fijos Intangibles</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_134"/>
+			<field eval="7" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_248')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_144" model="account.financial.report">
+			<field name="name">Activos Fijos Intangibles Netos</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_134"/>
+			<field eval="8" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="False" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_145" model="account.financial.report">
+			<field name="name">Activos Fijos Intangibles</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_144"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_141')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_146" model="account.financial.report">
+			<field name="name">Amortización de Activos Fijos Intangibles</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_144"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_248')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_147" model="account.financial.report">
+			<field name="name">Inversiones en Proceso - Unidad Presupuestada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_134"/>
+			<field eval="9" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_153')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_148" model="account.financial.report">
+			<field name="name">Inversiones en Proceso - Plan Turquino</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_134"/>
+			<field eval="10" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_166')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_149" model="account.financial.report">
+			<field name="name">Equipos para Instalar y Materiales del Proceso Inversionista</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_134"/>
+			<field eval="11" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_179')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_150" model="account.financial.report">
+			<field name="name">Otros Activos</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="2" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_93"/>
+			<field eval="5" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_151" model="account.financial.report">
+			<field name="name">Pérdidas en Investigación</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_150"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_191')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_152" model="account.financial.report">
+			<field name="name">Faltantes de Bienes en Investigación</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_150"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_198')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_153" model="account.financial.report">
+			<field name="name">Cuentas por Cobrar Diversas - Operaciones Corrientes</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_150"/>
+			<field eval="3" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_205')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_154" model="account.financial.report">
+			<field name="name">Cuentas por Cobrar - Compra de Moneda</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_150"/>
+			<field eval="4" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_213')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_155" model="account.financial.report">
+			<field name="name">Cuentas por Cobrar Diversas del Proceso Inversionista</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_150"/>
+			<field eval="5" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_216')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_156" model="account.financial.report">
+			<field name="name">Cuentas por Cobrar en Litigio</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_150"/>
+			<field eval="6" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_217')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_157" model="account.financial.report">
+			<field name="name">Cuentas por Cobrar en Proceso Judicial</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_150"/>
+			<field eval="7" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_223')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_158" model="account.financial.report">
+			<field name="name">Depósitos y Fianzas</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_150"/>
+			<field eval="8" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_230')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_159" model="account.financial.report">
+			<field name="name">TOTAL DEL ACTIVO</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="1" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_92"/>
+			<field eval="2" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_93"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_160" model="account.financial.report">
+			<field name="name">PASIVO</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="1" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_92"/>
+			<field eval="3" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_161" model="account.financial.report">
+			<field name="name">Pasivo Circulantes</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="2" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_160"/>
+			<field eval="1" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_162" model="account.financial.report">
+			<field name="name">Sobregiro Bancario</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_161"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_260')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_163" model="account.financial.report">
+			<field name="name">Cuentas por Pagar a Corto Plazo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_161"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_261')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_164" model="account.financial.report">
+			<field name="name">Cuentas por Pagar Activos Fijos Tangibles</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_161"/>
+			<field eval="3" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_267')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_165" model="account.financial.report">
+			<field name="name">Cuentas por Pagar del Proceso Inversionista</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_161"/>
+			<field eval="4" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_273')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_166" model="account.financial.report">
+			<field name="name">Cobros Anticipados</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_161"/>
+			<field eval="5" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_279')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_167" model="account.financial.report">
+			<field name="name">Depósitos Recibidos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_161"/>
+			<field eval="6" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_285')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_168" model="account.financial.report">
+			<field name="name">Obligaciones con el Presupuesto del Estado – Actividad Presupuestada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_161"/>
+			<field eval="7" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_286')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_169" model="account.financial.report">
+			<field name="name">Obligaciones con el  Presupuesto del Estado - Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_161"/>
+			<field eval="8" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_308')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_170" model="account.financial.report">
+			<field name="name">Obligaciones con el Órgano u Organismo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_161"/>
+			<field eval="9" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_330')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_171" model="account.financial.report">
+			<field name="name">Nóminas por Pagar - Actividad Presupuestada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_161"/>
+			<field eval="10" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_331')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_172" model="account.financial.report">
+			<field name="name">Nóminas por Pagar - Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_161"/>
+			<field eval="11" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_332')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_173" model="account.financial.report">
+			<field name="name">Retenciones por Pagar – Actividad Presupuestada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_161"/>
+			<field eval="12" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_333')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_174" model="account.financial.report">
+			<field name="name">Retenciones por Pagar – Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_161"/>
+			<field eval="13" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_342')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_175" model="account.financial.report">
+			<field name="name">Préstamos Recibidos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_161"/>
+			<field eval="14" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_351')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_176" model="account.financial.report">
+			<field name="name">Gastos Acumulados por Pagar</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_161"/>
+			<field eval="15" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_352')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_177" model="account.financial.report">
+			<field name="name">Provisión para Vacaciones Actividad Presupuestada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_161"/>
+			<field eval="16" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_353')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_178" model="account.financial.report">
+			<field name="name">Provisión para Vacaciones Actividad Autofinanciada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_161"/>
+			<field eval="17" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_354')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_179" model="account.financial.report">
+			<field name="name">Otras Provisión Operacionales</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_161"/>
+			<field eval="18" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_355')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_180" model="account.financial.report">
+			<field name="name">Provisiones para Pagos de los Subsidios de Seguridad Social a Corto Plazo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_161"/>
+			<field eval="19" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_359')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_181" model="account.financial.report">
+			<field name="name">Pasivos a Largo Plazo</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="2" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_160"/>
+			<field eval="2" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_182" model="account.financial.report">
+			<field name="name">Cuentas por Pagar a Largo Plazo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_181"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_360')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_183" model="account.financial.report">
+			<field name="name">Obligaciones a Largo Plazo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_181"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_361')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_184" model="account.financial.report">
+			<field name="name">Otros Pasivos</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="2" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_160"/>
+			<field eval="3" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_185" model="account.financial.report">
+			<field name="name">Sobrantes en Investigación</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_184"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_362')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_186" model="account.financial.report">
+			<field name="name">Cuentas por Pagar Diversas</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_184"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_370')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_187" model="account.financial.report">
+			<field name="name">Cuentas por Pagar - Compra de Moneda</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_184"/>
+			<field eval="3" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_379')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_188" model="account.financial.report">
+			<field name="name">Ingresos de Períodos Futuros</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_184"/>
+			<field eval="4" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_382')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_189" model="account.financial.report">
+			<field name="name">TOTAL DEL PASIVO</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="1" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_92"/>
+			<field eval="4" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_160"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_190" model="account.financial.report">
+			<field name="name">PATRIMONIO NETO</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="1" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_92"/>
+			<field eval="5" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_191" model="account.financial.report">
+			<field name="name">Inversión Estatal</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_190"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_384')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_192" model="account.financial.report">
+			<field name="name">Revalorización de Activos Fijos Tangibles</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_190"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_385')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_193" model="account.financial.report">
+			<field name="name">Recursos Recibidos - Unidad Presupuestada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_190"/>
+			<field eval="3" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_386')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_194" model="account.financial.report">
+			<field name="name">Donaciones Recibidas - Nacionales</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_190"/>
+			<field eval="4" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_396')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_195" model="account.financial.report">
+			<field name="name">Donaciones Recibidas - Exterior</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_190"/>
+			<field eval="5" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_403')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_196" model="account.financial.report">
+			<field name="name">Utilidades Retenidas</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_190"/>
+			<field eval="6" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_424')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_197" model="account.financial.report">
+			<field name="name">Recursos Recibidos Cuenta Distribuidora Pesos Convertibles o Moneda Extranjera</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_190"/>
+			<field eval="7" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_428')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_198" model="account.financial.report">
+			<field name="name">Recursos Recibidos Cuenta Contravalor</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_190"/>
+			<field eval="8" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_429')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_199" model="account.financial.report">
+			<field name="name">Recursos Recibidos para Fondos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_190"/>
+			<field eval="9" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_435')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_200" model="account.financial.report">
+			<field name="name">Recursos Entregados  - Unidad Presupuestada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_190"/>
+			<field eval="10" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_392')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_201" model="account.financial.report">
+			<field name="name">Donaciones Entregadas - Nacionales</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_190"/>
+			<field eval="11" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_410')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_202" model="account.financial.report">
+			<field name="name">Donaciones Entregadas - Exterior</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_190"/>
+			<field eval="12" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_417')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_203" model="account.financial.report">
+			<field name="name">Efectivo Depositado al Presupuesto del Estado</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_190"/>
+			<field eval="13" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_425')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_204" model="account.financial.report">
+			<field name="name">Recursos Entregados Cuenta Distribuidora Pesos Convertibles o Moneda Extranjera</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_190"/>
+			<field eval="14" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_445')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_205" model="account.financial.report">
+			<field name="name">Recursos Entregados Cuenta Contravalor</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_190"/>
+			<field eval="15" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_446')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_206" model="account.financial.report">
+			<field name="name">Recursos Entregados para Fondos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_190"/>
+			<field eval="16" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_450')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_207" model="account.financial.report">
+			<field name="name">Pago a Cuenta de las Utilidades</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_190"/>
+			<field eval="17" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_460')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_208" model="account.financial.report">
+			<field name="name">Revaluación de Inventarios</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_190"/>
+			<field eval="18" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_461')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_209" model="account.financial.report">
+			<field name="name">Ganancia o Pérdida no Realizada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_190"/>
+			<field eval="19" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_462')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_210" model="account.financial.report">
+			<field name="name">Resultado</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_190"/>
+			<field eval="20" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_89"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_211" model="account.financial.report">
+			<field name="name">TOTAL DEL PATRIMONIO NETO</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="1" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_92"/>
+			<field eval="6" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_190"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_212" model="account.financial.report">
+			<field name="name">TOTAL DEL PASIVO Y PATRIMONIO NETO</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="1" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_92"/>
+			<field eval="7" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_213" model="account.financial.report">
+			<field name="name">TOTAL PASIVO</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="2" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_212"/>
+			<field eval="1" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_160"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_214" model="account.financial.report">
+			<field name="name">TOTAL PATRIMONIO NETO</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="2" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_212"/>
+			<field eval="2" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_190"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<!--Reporte Financiero: Estado de Inversiones-->
+		<record id="PPC-UP_Financial_Report_215" model="account.financial.report">
+			<field name="name">Estado de Inversiones</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_216" model="account.financial.report">
+			<field name="name">SECCIÓN I:INVERSIONES</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="2" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_215"/>
+			<field eval="1" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_217" model="account.financial.report">
+			<field name="name">Reparaciones Generales en Proceso</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_216"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_97'), ref('PPC-UP_98')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_218" model="account.financial.report">
+			<field name="name">Inversiones en Proceso</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_216"/>
+			<field eval="2" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_219" model="account.financial.report">
+			<field name="name">Construcción y Montaje</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_218"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_154'), ref('PPC-UP_167')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_220" model="account.financial.report">
+			<field name="name">Equipos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_218"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_155'), ref('PPC-UP_168')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_221" model="account.financial.report">
+			<field name="name">Otros Gastos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_218"/>
+			<field eval="3" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_156'), ref('PPC-UP_169')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_222" model="account.financial.report">
+			<field name="name">Plan de Preparación de Inversiones</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_218"/>
+			<field eval="4" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_157'), ref('PPC-UP_170')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_223" model="account.financial.report">
+			<field name="name">Fomentos Agrícolas</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_218"/>
+			<field eval="5" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_158'), ref('PPC-UP_171')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_224" model="account.financial.report">
+			<field name="name">Fomentos y Desarrollo Mineros</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_218"/>
+			<field eval="6" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_159'), ref('PPC-UP_172')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_225" model="account.financial.report">
+			<field name="name">Fomentos y Desarrollo Forestales</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_218"/>
+			<field eval="7" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_160'), ref('PPC-UP_173')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_226" model="account.financial.report">
+			<field name="name">Fondos para el Medio Ambiente</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_218"/>
+			<field eval="8" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_161'), ref('PPC-UP_174')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_227" model="account.financial.report">
+			<field name="name">Fondo Nacional de Ciencia e Innovación Tecnológica</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_218"/>
+			<field eval="9" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_162'), ref('PPC-UP_175')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_228" model="account.financial.report">
+			<field name="name">Otros no Especificados Anteriormente</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_218"/>
+			<field eval="10" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_163'), ref('PPC-UP_176')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_229" model="account.financial.report">
+			<field name="name">Fondo de Fomento de Desarrollo Ganadero</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_218"/>
+			<field eval="11" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_164'), ref('PPC-UP_177')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_230" model="account.financial.report">
+			<field name="name">Compra de Activos Fijos Tangibles</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_216"/>
+			<field eval="3" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_183')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_231" model="account.financial.report">
+			<field name="name">Compra de Activos Fijos Intangibles</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_216"/>
+			<field eval="4" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_187')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_232" model="account.financial.report">
+			<field name="name">De ellos: Plan Turquino</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_216"/>
+			<field eval="5" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_233" model="account.financial.report">
+			<field name="name">Reparaciones Generales en Proceso – Plan Turquino</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_232"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_98')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_234" model="account.financial.report">
+			<field name="name">Inversiones en Proceso  – Plan Turquino</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_232"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_166')])]" name="account_template_ids"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_235" model="account.financial.report">
+			<field name="name">SECCIÓN II:INVERSIONES FINANCIERAS</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="1" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_215"/>
+			<field eval="2" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_236" model="account.financial.report">
+			<field name="name">Inversiones a Largo Plazo o Permanentes</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_235"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_124')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<!--Reporte Financiero: Estado de Disponibilidad-->
+		<record id="PPC-UP_Financial_Report_237" model="account.financial.report">
+			<field name="name">Estado de Disponibilidad</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_238" model="account.financial.report">
+			<field name="name">SECCIÓN I:ANÁLISIS DE LA DISPONIBILIDAD SOLO ACTIVIDAD PRESUPUESTADA</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="2" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_237"/>
+			<field eval="1" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_239" model="account.financial.report">
+			<field name="name">Saldo en Banco según Libro en esta fecha</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_238"/>
+			<field eval="1" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_240" model="account.financial.report">
+			<field name="name">Cuenta Corriente</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_239"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_23')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_241" model="account.financial.report">
+			<field name="name">Inversiones</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_239"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_24')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_242" model="account.financial.report">
+			<field name="name">Donaciones</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_239"/>
+			<field eval="3" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_25')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_243" model="account.financial.report">
+			<field name="name">Cuenta de Gastos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_239"/>
+			<field eval="4" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_26')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_244" model="account.financial.report">
+			<field name="name">Obligaciones Corrientes Contraídas</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_238"/>
+			<field eval="2" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_245" model="account.financial.report">
+			<field name="name">Cuentas por Pagar a Corto Plazo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_244"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_261')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_246" model="account.financial.report">
+			<field name="name">Obligaciones con el Presupuesto del Estado – Actividad Presupuestada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_244"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_286')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_247" model="account.financial.report">
+			<field name="name">Obligaciones con el Órgano u Organismo</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_244"/>
+			<field eval="3" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_330')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_248" model="account.financial.report">
+			<field name="name">Nóminas por Pagar - Actividad Presupuestada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_244"/>
+			<field eval="4" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_331')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_249" model="account.financial.report">
+			<field name="name">Retenciones por Pagar – Actividad Presupuestada</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_244"/>
+			<field eval="5" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_333')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_250" model="account.financial.report">
+			<field name="name">Gastos Acumulados por Pagar</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_244"/>
+			<field eval="6" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_352')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_251" model="account.financial.report">
+			<field name="name">Cuentas por Pagar Diversas</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_244"/>
+			<field eval="7" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_370')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_252" model="account.financial.report">
+			<field name="name">Cuentas por Pagar - Compra de Moneda</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_244"/>
+			<field eval="8" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_380')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_253" model="account.financial.report">
+			<field name="name">Otras Obligaciones Autorizadas</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_244"/>
+			<field eval="9" name="sequence"/>
+			<field eval="" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_254" model="account.financial.report">
+			<field name="name">Pagos Anticipados a Suministradores</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_238"/>
+			<field eval="3" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_55')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_255" model="account.financial.report">
+			<field name="name">Adeudos del Presupuesto del Estado</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_238"/>
+			<field eval="4" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_72')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_256" model="account.financial.report">
+			<field name="name">Adeudos del Organismo Superior</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_238"/>
+			<field eval="5" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_94')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_257" model="account.financial.report">
+			<field name="name">Cuentas por Cobrar - Compra de Moneda</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_238"/>
+			<field eval="6" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_214')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_258" model="account.financial.report">
+			<field name="name">Otras Disponibilidades Autorizadas</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_238"/>
+			<field eval="7" name="sequence"/>
+			<field eval="" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_259" model="account.financial.report">
+			<field name="name">Obligaciones de Capital Contraídas</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_238"/>
+			<field eval="8" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_260" model="account.financial.report">
+			<field name="name">Cuentas por Pagar Activos Fijos Tangibles</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_259"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_267')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_261" model="account.financial.report">
+			<field name="name">Cuentas por Pagar del Proceso Inversionista</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_259"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_273')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_262" model="account.financial.report">
+			<field name="name">Pagos Anticipados del Proceso Inversionista</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_238"/>
+			<field eval="9" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_61')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_263" model="account.financial.report">
+			<field name="name">Total de Disponibilidad o Demanda de Recursos por operaciones financieras</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_238"/>
+			<field eval="10" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_264" model="account.financial.report">
+			<field name="name">Saldo en Banco según Libro en esta fecha</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_263"/>
+			<field eval="1" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_239"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_265" model="account.financial.report">
+			<field name="name">Obligaciones Corrientes Contraídas</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_263"/>
+			<field eval="2" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_244"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_266" model="account.financial.report">
+			<field name="name">Pagos Anticipados a Suministradores</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_263"/>
+			<field eval="3" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_254"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_267" model="account.financial.report">
+			<field name="name">Adeudos del Presupuesto del Estado</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_263"/>
+			<field eval="4" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_255"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_268" model="account.financial.report">
+			<field name="name">Adeudos del Organismo Superior</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_263"/>
+			<field eval="5" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_256"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_269" model="account.financial.report">
+			<field name="name">Cuentas por Cobrar - Compra de Moneda</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_263"/>
+			<field eval="6" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_257"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_270" model="account.financial.report">
+			<field name="name">Otras Disponibilidades Autorizadas</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_263"/>
+			<field eval="7" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_258"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_271" model="account.financial.report">
+			<field name="name">Obligaciones de Capital Contraídas</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_263"/>
+			<field eval="8" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_259"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_272" model="account.financial.report">
+			<field name="name">Pagos Anticipados del Proceso Inversionista</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_263"/>
+			<field eval="9" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_262"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_273" model="account.financial.report">
+			<field name="name">SECCIÓN II:DETERMINACIÓN DE RECURSOS APLICADOS EN EL PERÍODO</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="1" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_237"/>
+			<field eval="2" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_274" model="account.financial.report">
+			<field name="name">Saldo en Banco según Libro al inicio de año</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_273"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_23'), ref('PPC-UP_24'), ref('PPC-UP_25'), ref('PPC-UP_26')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_275" model="account.financial.report">
+			<field name="name">Recursos Recibidos</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_274"/>
+			<field eval="1" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_387'), ref('PPC-UP_388'), ref('PPC-UP_617_EXT_0040_002')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_276" model="account.financial.report">
+			<field name="name">Recursos Entregados</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_274"/>
+			<field eval="2" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_393')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_277" model="account.financial.report">
+			<field name="name">Saldo en Banco según Libro en esta fecha</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_273"/>
+			<field eval="2" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_239"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_278" model="account.financial.report">
+			<field name="name">Total Pagado en el período</field>
+			<field name="type">sum</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_273"/>
+			<field eval="3" name="sequence"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_279" model="account.financial.report">
+			<field name="name">Saldo en Banco según Libro al inicio de año</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_278"/>
+			<field eval="1" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_274"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_280" model="account.financial.report">
+			<field name="name">Recursos Recibidos</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_278"/>
+			<field eval="2" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_275"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_281" model="account.financial.report">
+			<field name="name">Recursos Entregados</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_278"/>
+			<field eval="3" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_276"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_282" model="account.financial.report">
+			<field name="name">Saldo en Banco según Libro en esta fecha</field>
+			<field name="type">account_report</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="5" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_278"/>
+			<field eval="4" name="sequence"/>
+			<field name="account_report_id" ref="PPC-UP_Financial_Report_277"/>
+			<field eval="False" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+		<record id="PPC-UP_Financial_Report_283" model="account.financial.report">
+			<field name="name">Datos Informativo: Saldo de la Cuenta 109-0999 Otras Cuentas Bancarias</field>
+			<field name="type">accounts</field>
+			<field eval="1" name="sign"/>
+			<field eval="False" name="change_sign"/>
+			<field eval="False" name="editable"/>
+			<field eval="3" name="style_overwrite"/>
+			<field name="parent_id" ref="PPC-UP_Financial_Report_273"/>
+			<field eval="4" name="sequence"/>
+			<field eval="[(6, 0, [ref('PPC-UP_28')])]" name="account_template_ids"/>
+			<field eval="True" name="show_in_document"/>
+			<field eval="True" name="sumable"/>
+		</record>
+	</data>
+</openerp>

@@ -1,0 +1,864 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_report_admin
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2012-11-20 20:22+0000\n"
+"PO-Revision-Date: 2012-11-20 20:22+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: df_report_admin
+#: constraint:df.users.notify:0
+msgid "Please verify your email address!"
+msgstr "¡Por favor verifique su dirección de correo!"
+
+#. module: df_report_admin
+#: view:df.notify.config:0
+#: view:df.notify.options:0
+#: view:df.report.admin:0
+msgid "Group by"
+msgstr "Agrupar por"
+
+#. module: df_report_admin
+#: model:ir.model,name:df_report_admin.model_df_notify_config
+msgid "Configuration of Mail Server to send the notify. "
+msgstr "Configuracion de servidor de correo para enviar notificación. "
+
+#. module: df_report_admin
+#: selection:df.notify.options,frequence:0
+msgid "Weeks"
+msgstr "Semanas"
+
+#. module: df_report_admin
+#: help:df.report.admin,report_type:0
+msgid "Report Type, e.g. pdf, html, raw, sxw, odt, html2html, mako2html, ..."
+msgstr "Tipo de Informe, Ejemplo: pdf, html, raw, sxw, odt, html2html, mako2html, ..."
+
+#. module: df_report_admin
+#: model:ir.model,name:df_report_admin.model_df_notify_options
+msgid "Options to configure any notify for send report to user"
+msgstr "Opciones para configurar cualquier notificación para enviar informes a usuarios"
+
+#. module: df_report_admin
+#: view:df.notify.config:0
+#: field:df.notify.config,smtp_host:0
+msgid "SMTP Server"
+msgstr "Servidor SMTP"
+
+#. module: df_report_admin
+#: view:df.report.admin:0
+#: field:df.report.admin,model:0
+#: field:df.report.admin,model_id:0
+msgid "Object"
+msgstr "Objeto"
+
+#. module: df_report_admin
+#: view:df.notify.options:0
+msgid "Scheduled sendings"
+msgstr "Envíos programados"
+
+#. module: df_report_admin
+#: view:df.notify.options:0
+msgid "Frequency of execution"
+msgstr "Frecuencia de ejecución"
+
+#. module: df_report_admin
+#: help:df.report.admin,attachment_use:0
+msgid "If you check this, then the second time the user prints with same attachment name, it returns the previous report."
+msgstr "Si marca esto, entonces la segunda vez que el usuario imprime con el mismo nombre de archivo adjunto , devuelve el informe anterior."
+
+#. module: df_report_admin
+#: constraint:df.notify.options:92
+msgid "You must specify a positive number other than 0!"
+msgstr "¡Debe especificar un número positivo distinto de 0!"
+
+#. module: df_report_admin
+#: field:df.report.admin,filename:0
+msgid "File name"
+msgstr "Nombre del fichero"
+
+#. module: df_report_admin
+#: view:df.notify.config:0
+#: model:ir.ui.menu,name:df_report_admin.mail_menu
+msgid "Outgoing mail server"
+msgstr "Servidor de correo saliente"
+
+#. module: df_report_admin
+#: selection:df.notify.options,frequence:0
+msgid "Days"
+msgstr "Días"
+
+#. module: df_report_admin
+#: view:df.notify.config:0
+msgid "This button allow to user check the connection using the before specified values"
+msgstr "Este botón permite al usuario comprobar la conexión usando los valores anteriores especificados"
+
+#. module: df_report_admin
+#: selection:df.notify.options,frequence:0
+msgid "Work Days"
+msgstr "Días laborables"
+
+#. module: df_report_admin
+#: selection:df.notify.options,frequence:0
+msgid "Minutes"
+msgstr "Minutos"
+
+#. module: df_report_admin
+#: view:df.notify.options:0
+msgid "This button allow, group by frequence the scheduled sending. Example: minutes, hours, days, etc."
+msgstr "Este botón permite, agrupar por frecuencia los envíos programados. Ejemplo: minutos, horas, días, etc."
+
+#. module: df_report_admin
+#: field:df.report.admin,multi:0
+msgid "On multiple doc."
+msgstr "En múltiple doc."
+
+#. module: df_report_admin
+#: view:df.report.admin:0
+msgid "Service name"
+msgstr "Nombre del servicio"
+
+#. module: df_report_admin
+#: view:df.notify.config:0
+msgid "Test connection"
+msgstr "Probar conexión"
+
+#. module: df_report_admin
+#: view:df.notify.config:0
+msgid "Security and authentication"
+msgstr "Seguridad y autenticación"
+
+#. module: df_report_admin
+#: view:df.users.notify:0
+msgid "External users"
+msgstr "Usuarios externos"
+
+#. module: df_report_admin
+#: field:df.notify.config,sequence:0
+msgid "Priority"
+msgstr "Prioridad"
+
+#. module: df_report_admin
+#: field:df.report.admin,report_type:0
+msgid "Report Type"
+msgstr "Tipo de Informe"
+
+#. module: df_report_admin
+#: help:df.report.admin,report_file:0
+msgid "The path to the main report file (depending on Report Type) or NULL if the content is in another field."
+msgstr "La ruta de acceso al archivo del informe principal (segun el tipo de informe) o NULL si el contenido esta en otro campo."
+
+#. module: df_report_admin
+#: help:df.notify.config,smtp_port:0
+msgid "SMTP Port. Usually 465 for SSL, and 25 or 587 for other cases."
+msgstr "Puerto SMTP. Usualmente 465 para SSL, y 25 o 587 para otros casos."
+
+#. module: df_report_admin
+#: field:df.users.notify,email_address:0
+#: view:res.users:0
+msgid "Email"
+msgstr "Correo"
+
+#. module: df_report_admin
+#: field:df.notify.config,smtp_user:0
+msgid "Username"
+msgstr "Usuario"
+
+#. module: df_report_admin
+#: field:df.report.admin,server_folder:0
+msgid "To server folder"
+msgstr "Hacia carpeta en el servidor"
+
+#. module: df_report_admin
+#: view:df.users.notify:0
+msgid "Email address"
+msgstr "Dirección de correo"
+
+#. module: df_report_admin
+#: selection:df.report.admin,odt_convert:0
+msgid "Rich Text Format"
+msgstr "Formato Texto Enriquecido"
+
+#. module: df_report_admin
+#: field:df.report.admin,report_rml_content:0
+#: field:df.report.admin,report_rml_content_data:0
+msgid "RML content"
+msgstr "Contenido RML"
+
+#. module: df_report_admin
+#: selection:df.notify.options,frequence:0
+msgid "Hours"
+msgstr "Horas"
+
+#. module: df_report_admin
+#: view:df.notify.options:0
+#: field:df.notify.options,external_user_ids:0
+msgid "External receivers"
+msgstr "Destinatarios externos"
+
+#. module: df_report_admin
+#: selection:df.report.admin,odt_convert:0
+#: selection:df.report.admin,output_format:0
+msgid "HTML"
+msgstr "HTML"
+
+#. module: df_report_admin
+#: view:df.report.admin:0
+msgid "Report"
+msgstr "Informe"
+
+#. module: df_report_admin
+#: view:df.notify.options:0
+msgid "Attachments and receivers"
+msgstr "Adjuntos y destinatarios"
+
+#. module: df_report_admin
+#: model:ir.ui.menu,name:df_report_admin.configuration_menu
+msgid "Configuration"
+msgstr "Configuración"
+
+#. module: df_report_admin
+#: selection:df.notify.config,smtp_encryption:0
+msgid "None"
+msgstr "Ninguno"
+
+#. module: df_report_admin
+#: selection:df.notify.config,smtp_encryption:0
+msgid "TLS (STARTTLS)"
+msgstr "TLS (STARTTLS)"
+
+#. module: df_report_admin
+#: field:df.report.admin,report_odt_path:0
+msgid "ODT path"
+msgstr "Ruta ODT"
+
+#. module: df_report_admin
+#: selection:df.report.admin,odt_convert:0
+msgid "MS Word 97"
+msgstr "MS Word 97"
+
+#. module: df_report_admin
+#: view:df.notify.config:0
+msgid "Security"
+msgstr "Seguridad"
+
+#. module: df_report_admin
+#: view:df.users.notify:0
+msgid "External user"
+msgstr "Usuario externo"
+
+#. module: df_report_admin
+#: view:df.notify.config:0
+msgid "This button allow, group by smtp encryption the outgoing mail servers."
+msgstr "Este botón permite, agrupar por cifrado smtp los servidores de correo saliente."
+
+#. module: df_report_admin
+#: field:df.report.admin,report_xsl:0
+msgid "XSL path"
+msgstr "Ruta XSL"
+
+#. module: df_report_admin
+#: view:df.notify.options:0
+#: field:df.notify.options,init_date:0
+msgid "Init date"
+msgstr "Fecha de inicio"
+
+#. module: df_report_admin
+#: field:df.report.admin,type:0
+msgid "Action Type"
+msgstr "Tipo de Acción"
+
+#. module: df_report_admin
+#: model:ir.ui.menu,name:df_report_admin.scheduler_menu
+msgid "Scheduled reports sending"
+msgstr "Envío de informes programados"
+
+#. module: df_report_admin
+#: field:df.report.admin,report_xml:0
+msgid "XML path"
+msgstr "Ruta XML"
+
+#. module: df_report_admin
+#: model:ir.model,name:df_report_admin.model_df_report_admin
+msgid "Administration of Reports"
+msgstr "Administración de Informes"
+
+#. module: df_report_admin
+#: help:df.notify.config,smtp_debug:0
+msgid "If enabled, the full output of SMTP sessions will be written to the server log at DEBUG level(this is very verbose and may include confidential info!)."
+msgstr "Si está activado, la salida completa de las sesiones SMTP se escriben en el log del servidor a nivel de DEBUG (¡esto es muy detallado y puede incluir información confidencial!)."
+
+#. module: df_report_admin
+#: field:df.notify.config,smtp_port:0
+msgid "SMTP Port"
+msgstr "Puerto SMTP"
+
+#. module: df_report_admin
+#: field:df.notify.config,smtp_encryption:0
+msgid "Connection Security"
+msgstr "Seguridad de Conexión"
+
+#. module: df_report_admin
+#: help:df.report.admin,attachment:0
+msgid "This is the filename of the attachment used to store the printing result. Keep empty to not save the printed reports. You can use a python expression with the object and time variables."
+msgstr "Este es el nombre del fichero adjunto que se utiliza para almacenar el resultado de la impresión. Mantengalo vacío para no guardar los informes impresos. Puede utilizar una expresión python con el objeto y las variables de tiempo."
+
+#. module: df_report_admin
+#: field:df.report.admin,report_name:0
+msgid "Service Name"
+msgstr "Nombre de Servicio"
+
+#. module: df_report_admin
+#: view:df.report.admin:0
+msgid "Search reports"
+msgstr "Buscar informes"
+
+#. module: df_report_admin
+#: field:df.report.admin,output_format:0
+msgid "unknown"
+msgstr "desconocido"
+
+#. module: df_report_admin
+#: view:df.report.admin:0
+msgid "Report type"
+msgstr "Tipo de informe"
+
+#. module: df_report_admin
+#: field:df.report.admin,groups_id:0
+msgid "Groups"
+msgstr "Grupos"
+
+#. module: df_report_admin
+#: field:df.report.admin,report_sxw:0
+msgid "SXW path"
+msgstr "Ruta SXW"
+
+#. module: df_report_admin
+#: help:df.report.admin,report_rml:0
+msgid "The path to the main report file (depending on Report Type) or NULL if the content is in another data field."
+msgstr "La ruta de acceso al archivo del informe principal (según el tipo de informe) o NULL si el contenido está en otro campo de datos."
+
+#. module: df_report_admin
+#: help:df.report.admin,header:0
+msgid "Add or not the corporate RML header."
+msgstr "Agregar o no el encabezado corporativo RML."
+
+#. module: df_report_admin
+#: view:df.report.admin:0
+#: field:df.report.admin,file:0
+msgid "Report template"
+msgstr "Plantilla de Informe"
+
+#. module: df_report_admin
+#: field:df.report.admin,report_sxw_content:0
+#: field:df.report.admin,report_sxw_content_data:0
+msgid "SXW content"
+msgstr "Contenido SXW"
+
+#. module: df_report_admin
+#: model:ir.ui.menu,name:df_report_admin.desoft_report_admin_main_menu
+msgid "Report Admin"
+msgstr "Administración de informes"
+
+#. module: df_report_admin
+#: selection:df.notify.config,smtp_encryption:0
+msgid "SSL/TLS"
+msgstr "SSL/TLS"
+
+#. module: df_report_admin
+#: field:df.report.admin,attachment:0
+msgid "Save As Attachment Prefix"
+msgstr "Guardar como Prefijo Adjunto"
+
+#. module: df_report_admin
+#: view:df.notify.options:0
+#: field:df.notify.options,interval_frequence:0
+msgid "Interval"
+msgstr "Intervalo"
+
+#. module: df_report_admin
+#: view:df.report.admin:0
+msgid "This button allow, group by output format the reports. Example: pdf, odt, etc."
+msgstr "Este botón permite, agrupar por formato de salida los informes. Ejemplo: pdf, odt, etc."
+
+#. module: df_report_admin
+#: help:df.report.admin,multi:0
+msgid "If set to true, the action will not be displayed on the right toolbar of a form view."
+msgstr "Si se establece en true, la acción no se mostrará en la barra de herramientas a la derecha de una vista de formulario."
+
+#. module: df_report_admin
+#: view:df.report.admin:0
+msgid "Action type"
+msgstr "Tipo de acción"
+
+#. module: df_report_admin
+#: sql_constraint:df.notify.options:42
+msgid "The name of the schedule must be unique!"
+msgstr "¡El nombre de la planificación debe ser única!"
+
+#. module: df_report_admin
+#: view:df.notify.options:0
+#: field:df.notify.options,internal_user_ids:0
+msgid "Internal receivers"
+msgstr "Destinatarios internos"
+
+#. module: df_report_admin
+#: selection:df.report.admin,odt_convert:0
+#: selection:df.report.admin,output_format:0
+msgid "PDF"
+msgstr "PDF"
+
+#. module: df_report_admin
+#: view:df.notify.config:0
+msgid "This button allow, group by smtp host the outgoing mail servers."
+msgstr "Este botón permite, agrupar por servidor smtp los servidores de correo saliente"
+
+#. module: df_report_admin
+#: field:df.notify.config,smtp_debug:0
+msgid "Debugging"
+msgstr "Depurando"
+
+#. module: df_report_admin
+#: view:df.notify.options:0
+#: field:df.notify.options,to_use:0
+msgid "In use"
+msgstr "En uso"
+
+#. module: df_report_admin
+#: help:df.notify.config,sequence:0
+msgid "When no specific mail server is requested for a mail, the highest priority one is used. Default priority is 10 (smaller number = higher priority)."
+msgstr "Cuando no hay un servidor de correo específico, la prioridad más alta se utiliza. Prioridad por defecto es 10 (numero menor = prioridad más alta)."
+
+#. module: df_report_admin
+#: view:df.notify.options:0
+#: field:df.notify.options,report_ids:0
+msgid "Reports to send"
+msgstr "Informes para enviar"
+
+#. module: df_report_admin
+#: selection:df.report.admin,odt_convert:0
+msgid "Text"
+msgstr "Texto"
+
+#. module: df_report_admin
+#: view:df.notify.config:0
+msgid "Outgoing mail servers"
+msgstr "Servidores de correo saliente"
+
+#. module: df_report_admin
+#: view:df.notify.options:0
+#: field:df.notify.options,frequence:0
+msgid "Frequence"
+msgstr "Frecuencia"
+
+#. module: df_report_admin
+#: field:df.report.admin,report_file:0
+msgid "Report file"
+msgstr "Fichero de Informe"
+
+#. module: df_report_admin
+#: view:df.notify.options:0
+msgid "This button allow to users show only the scheduled sending that is in use by task programmer."
+msgstr "Este botón permite a los usuarios mostrar sólo el envío programado que está en uso por el programador de tareas."
+
+#. module: df_report_admin
+#: model:ir.ui.menu,name:df_report_admin.manage_report_menu
+msgid "Manage reports"
+msgstr "Administrar informes"
+
+#. module: df_report_admin
+#: model:res.groups,name:df_report_admin.group_report_manager
+msgid "Report Manager"
+msgstr "Gestor de Informes"
+
+#. module: df_report_admin
+#: view:df.notify.options:0
+msgid "Scheduled sending"
+msgstr "Envío programado"
+
+#. module: df_report_admin
+#: selection:df.report.admin,output_format:0
+msgid "TXT"
+msgstr "TXT"
+
+#. module: df_report_admin
+#: field:df.report.admin,usage:0
+msgid "Action Usage"
+msgstr "Acción de Uso"
+
+#. module: df_report_admin
+#: view:df.notify.config:0
+msgid "Connection information"
+msgstr "Información de conexión"
+
+#. module: df_report_admin
+#: field:df.notify.config,name:0
+msgid "Description"
+msgstr "Descripción"
+
+#. module: df_report_admin
+#: view:df.report.admin:0
+msgid "Report type"
+msgstr "Tipo de informe"
+
+#. module: df_report_admin
+#: help:df.notify.config,smtp_host:0
+msgid "Hostname or IP of SMTP server."
+msgstr "Nombre de servidor o IP de servidor SMTP."
+
+#. module: df_report_admin
+#: field:df.report.admin,auto:0
+msgid "Custom python parser"
+msgstr "Parser personalizado de Python"
+
+#. module: df_report_admin
+#: view:df.notify.config:0
+msgid "Search Outgoing mail server"
+msgstr "Buscar Servidor de correo saliente"
+
+#. module: df_report_admin
+#: field:df.notify.config,smtp_pass:0
+msgid "Password"
+msgstr "Clave"
+
+#. module: df_report_admin
+#: model:ir.model,name:df_report_admin.model_df_users_notify
+msgid "Users to send by notification one or more reports"
+msgstr "Usuarios para enviar por notificación uno o mas informes"
+
+#. module: df_report_admin
+#: field:df.notify.options,loop_job_id:0
+msgid "Continuous job"
+msgstr "Trabajo continuo"
+
+#. module: df_report_admin
+#: sql_constraint:df.users.notify:0
+msgid "The Email must be unique!"
+msgstr "¡El correo debe ser único!"
+
+#. module: df_report_admin
+#: selection:df.notify.options,frequence:0
+msgid "Months"
+msgstr "Meses"
+
+#. module: df_report_admin
+#: view:df.notify.options:0
+#: field:df.notify.options,notify_name:0
+#: view:df.report.admin:0
+#: field:df.report.admin,name:0
+#: view:df.users.notify:0
+#: field:df.users.notify,name:0
+#: view:res.users:0
+msgid "Name"
+msgstr "Nombre"
+
+#. module: df_report_admin
+#: view:df.report.admin:0
+msgid "Corporative header"
+msgstr "Cabecera corporativa"
+
+#. module: df_report_admin
+#: field:df.report.admin,report_rml:0
+msgid "Main report file path"
+msgstr "Ruta de archivo de Informe principal"
+
+#. module: df_report_admin
+#: view:df.report.admin:0
+#: model:ir.ui.menu,name:df_report_admin.report_menu
+msgid "Reports"
+msgstr "Informes"
+
+#. module: df_report_admin
+#: field:df.report.admin,attachment_use:0
+msgid "Reload from Attachment"
+msgstr "Recargar desde Adjunto"
+
+#. module: df_report_admin
+#: view:df.notify.options:0
+msgid "Search Scheduled sending"
+msgstr "Buscar Envíos programados"
+
+#. module: df_report_admin
+#: field:df.report.admin,header:0
+msgid "Add RML header"
+msgstr "Agregar encabezado RML"
+
+#. module: df_report_admin
+#: view:df.report.admin:0
+msgid "File"
+msgstr "Fichero"
+
+#. module: df_report_admin
+#: help:df.notify.config,smtp_encryption:0
+msgid "Choose the connection encryption scheme:\n"
+"- None: SMTP sessions are done in cleartext.\n"
+"- TLS (STARTTLS): TLS encryption is requested at start of SMTP session (Recommended).\n"
+"- SSL/TLS: SMTP sessions are encrypted with SSL/TLS through a dedicated port (default: 465)."
+msgstr "Elija el sistema de cifrado de conexión:\n"
+"- None: Sesiones SMTP se realizan en texto plano.\n"
+"- TLS (STARTTLS): Cifrado TLS se solicita al comienzo de la sesión SMTP (recomendado).\n"
+"- SSL/TLS: Sesiones SMTP son encriptados con SSL / TLS a través de un puerto dedicado (por defecto: 465)."
+
+#. module: df_report_admin
+#: view:df.report.admin:0
+msgid "Custom Parser"
+msgstr "Analizador Personalizado"
+
+#. module: df_report_admin
+#: code:df_notify_config.py:91
+#: code:df_notify_config.py:93
+#, python-format
+msgid "Connection test failed!"
+msgstr "¡Ha fallado la prueba de conexión!"
+
+#. module: df_report_admin
+#: code:df_notify_config.py:91
+#, python-format
+msgid ""
+"Here is what we got instead:\n Authentication failed"
+msgstr ""
+"Este es el resultado obtenido:\n Autenticación fallida"
+
+#. module: df_report_admin
+#: code:df_notify_config.py:93
+#, python-format
+msgid ""
+"Here is what we got instead:\n"
+"%s"
+msgstr ""
+"Este es el resultado obtenido:\n"
+"%s"
+
+#. module: df_report_admin
+#: code:df_notify_config.py:100
+#, python-format
+msgid "Connection test succeeded!"
+msgstr "Prueba de conexión satisfactoria"
+
+#. module: df_report_admin
+#: code:df_notify_config.py:100
+#, python-format
+msgid "Everything seems properly set up!"
+msgstr "Todo parece estar configurado correctamente"
+
+#. module: df_report_admin
+#: view:df.notify.config:0
+msgid "Email address"
+msgstr "Dirección de correo"
+
+#. module: base
+#: code:base/orm.py:2682
+#: code:base/orm.py:2692
+#: code:base/orm.py:1466
+#, python-format
+msgid "ValidateError"
+msgstr "Error de validación"
+
+#. module: base
+#: code:addons/orm.py:2682
+#: code:addons/orm.py:2692
+#: code:addons/orm.py:1466
+#, python-format
+msgid "ValidateError"
+msgstr "Error de validación"
+
+#. module: base
+#: code:orm.py:2682
+#: code:orm.py:2692
+#: code:orm.py:1466
+#, python-format
+msgid "ValidateError"
+msgstr "Error de validación"
+
+#. module: base
+#: code:base/orm.py:1461
+#, python-format
+msgid "Error occurred while validating the field(s) %s: %s"
+msgstr "Ha ocurrido un error mientras se validaban los campo(s) %s: %s"
+
+#. module: df_report_admin
+#: code:df_report_admin/df_report_admin.py:112
+#: code:df_report_admin/df_report_admin.py:181
+#, python-format
+msgid "The extension of the file is not RML! \n Please try to select another template file."
+msgstr "¡La extensión del fichero no es RML! \n Por favor trate de seleccionar otra plantilla."
+
+#. module: df_report_admin
+#: code:df_report_admin/df_report_admin.py:229
+#, python-format
+msgid "Error on file extension!"
+msgstr "¡Error en la extensión del fichero!"
+
+#. module: df_report_admin
+#: code:df_report_admin/df_report_admin.py:230
+#, python-format
+msgid "The file extension is not RML!"
+msgstr "¡La extensión del fichero no es RML!"
+
+#. module: df_report_admin
+#: code:df_report_admin/df_report_admin.py:107
+#, python-format
+msgid "You must select one template file!"
+msgstr "¡Debe seleccionar un archivo de plantilla!"
+
+#. module: df_report_admin
+#: code:df.report.admin:79
+#: code:df.report.admin:134
+#, python-format
+msgid "The name just accept letters and numbers!"
+msgstr "¡El nombre solo acepta letras y número!"
+
+#. module: df_report_admin
+#: code:df.report.admin:83
+#: code:df.report.admin:107
+#: code:df.report.admin:112
+#: code:df.report.admin:181
+#: code:df.report.admin:223
+#, python-format
+msgid "Error"
+msgstr "Error"
+
+#. module: df_report_admin
+#: code:df.notify.config:43
+#, python-format
+msgid "The description just accept letters and numbers!"
+msgstr "¡La descripción solo acepta letras y números!"
+
+#. module: df_report_admin
+#: code:df.notify.config:54
+#, python-format
+msgid "The SMTP server just accept letters, numbers and points as part of name! \n Can't begin or end never with point."
+msgstr "¡El servidor SMTP solo acepta letras, números y puntos como parte del nombre! \n No se puede empezar o terminar nunca con el punto."
+
+#. module: df_report_admin
+#: code:df.notify.config:48
+#, python-format
+msgid "The priority just accept a number other than 0 and without decimal part!"
+msgstr "¡La prioridad solo acepta un número distinto de 0 y sin parte decimal!"
+
+#. module: df_report_admin
+#: code:df.notify.config:58
+#, python-format
+msgid "The SMTP port just accept a number without decimal part!"
+msgstr "¡El puerto SMTP solo acepta un número sin parte decimal!"
+
+#. module: df_report_admin
+#: code:df.notify.config:63
+#, python-format
+msgid "Please supply a valid email address!"
+msgstr "¡Por favor, indique una dirección de correo válida!"
+
+#. module: df_report_admin
+#: code:df.report.admin:83
+#, python-format
+msgid "The name just accept letters and numbers! \n Besides no must begin with space."
+msgstr "¡El nombre solo acepta letras y números! \n Además no debe comenzar con espacio."
+
+#. module: df_report_admin
+#: code:df.notify.options:54
+#, python-format
+msgid "The name just accept letters and numbers!"
+msgstr "¡El nombre solo acepta letras y números!"
+
+#. module: df_report_admin
+#: code:df.notify.options:59
+#, python-format
+msgid "Interval must be a positive number other than 0!"
+msgstr "¡El intervalo debe ser un número positivo distinto de 0!"
+
+#. module: df_report_admin
+#: code:df.notify.options:63
+#, python-format
+msgid "You must specify at least one report for this schedule!"
+msgstr "¡Usted debe especificar al menos un informe para esta planificación!"
+
+#. module: df_report_admin
+#: code:df.notify.options:67
+#, python-format
+msgid "You must specify at least one user for this schedule!"
+msgstr "¡Usted debe especificar al menos un usuario para esta planificación!"
+
+#. module: df_report_admin
+#: code:df.notify.options:79
+#, python-format
+msgid "Some system users don´t have email address!"
+msgstr "¡Algunos usuarios del sistema no tienen dirección de correo!"
+
+#. module: df_report_admin
+#: code:df.notify.options:54
+#: code:df.notify.options:59
+#: code:df.notify.options:63
+#: code:df.notify.options:67
+#: code:df.notify.options:79
+#, python-format
+msgid "Error"
+msgstr "Error"
+
+#. module: df_report_admin
+#: code:df.notify.config:43
+#: code:df.notify.config:48
+#: code:df.notify.config:53
+#: code:df.notify.config:58
+#: code:df.notify.config:63
+#, python-format
+msgid "Error"
+msgstr "Error"
+
+#. module: df_report_admin
+#: code:df.report.admin:223
+#, python-format
+msgid "This report is in use! \n Try to delete first this report from scheduled reports sending."
+msgstr "¡Este informe está en uso! \n Trate de eliminar primero a este informe en el envío de los informes programados."
+
+#. module: df_report_admin
+#: code:df.report.options:180
+#, python-format
+msgid "Error"
+msgstr "Error"
+
+#. module: df_report_admin
+#: code:res.users:41
+#, python-format
+msgid "Error"
+msgstr "Error"
+
+#. module: df_report_admin
+#: code:res.users:41
+#, python-format
+msgid "Please verify your email address!"
+msgstr "¡Por favor verifique su dirección de correo!"
+
+#. module: df_report_admin
+#: view:df.notify.options:0
+msgid "Email"
+msgstr "Correo"
+
+#. module: base
+#: view:res.users:0
+msgid "Email Preferences"
+msgstr "Preferencias de correo"
+
+#. module: base
+#: view:res.users:0
+msgid "Usability"
+msgstr "Usabilidad"
+
+#. module: base
+#: view:res.users:0
+msgid "Applications"
+msgstr "Aplicaciones"
+
+#. module: base
+#: code:res.users.py:763
+#: code:res.users.py:901
+#, python-format
+msgid "Other"
+msgstr "Otro"

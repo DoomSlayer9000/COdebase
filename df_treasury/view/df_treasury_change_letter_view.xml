@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+		<!-- Change Letter Customer Action -->
+		<record id="df_action_change_letter_customer_tree" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.treasury.effect</field>
+			<field name="context" eval="{'type':'change_letter','nature':'credit','customer':True}"/>
+			<field name="domain">[('type','=','change_letter'),('nature','=','credit'),('parent_effect_id', '=', None)]</field>
+		</record>
+        <record model="ir.actions.act_window.view" id="df_action_change_letter_cust_tree">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_effect_tree_view"/>
+            <field name="act_window_id" ref="df_action_change_letter_customer_tree"/>
+        </record>
+        <record model="ir.actions.act_window.view" id="df_action_change_letter_cust_form">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="df_effect_form_view"/>
+            <field name="act_window_id" ref="df_action_change_letter_customer_tree"/>
+        </record>
+		<!-- End Change Letter Customer Action -->
+
+		<!-- Change Letter Customer Menu -->
+		<menuitem id="df_change_letter_customer_item_menu" name="Change letter"
+			parent="df_customers_effects_group_menu" action="df_action_change_letter_customer_tree"
+			sequence="1" />
+		<!-- End Change Letter Customer Menu -->
+		
+		<!-- Change Letter Supplier Action -->
+		<record id="df_action_change_letter_supplier_tree" model="ir.actions.act_window">
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.treasury.effect</field>
+			<field name="context" eval="{'type':'change_letter','nature':'debit','supplier':True}"/>
+			<field name="domain">[('type','=','change_letter'),('nature','=','debit'),('parent_effect_id', '=', None)]</field>
+		</record>
+        <record model="ir.actions.act_window.view" id="df_action_change_letter_sup_tree">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_effect_tree_view"/>
+            <field name="act_window_id" ref="df_action_change_letter_supplier_tree"/>
+        </record>
+        <record model="ir.actions.act_window.view" id="df_action_change_letter_sup_form">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="df_effect_form_view"/>
+            <field name="act_window_id" ref="df_action_change_letter_supplier_tree"/>
+		</record>
+		<!-- End Change Letter Supplier Action -->
+
+		<!-- Change Letter Supplier Menu -->
+		<menuitem id="df_change_letter_supplier_item_menu" name="Change letter"
+			parent="df_suppliers_effects_group_menu" action="df_action_change_letter_supplier_tree"
+			sequence="1" />
+		<!-- End Change Letter Supplier Menu -->
+	</data>
+</openerp>

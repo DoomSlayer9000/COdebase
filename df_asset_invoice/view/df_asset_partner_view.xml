@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    	<record id="df_account_view_partner_property_form_inherit_inherit" model="ir.ui.view">
+            <field name="name">df.account.res.partner.property.form.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="type">form</field>
+            <field name="priority">4</field>
+            <field name="inherit_id" ref="df_treasury.df_account_view_partner_property_form_inherit_inherit"/>
+            <field name="arch" type="xml">
+                <field name="property_account_various_receivable" position="attributes">
+                	<attribute name="attrs">{'invisible': [('customer', '=', False),('employee', '=', False)],'required': ['|',('customer', '=', True),('employee', '=', True)]}</attribute>
+                </field>
+            </field>
+        </record>
+    </data>
+</openerp>

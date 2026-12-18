@@ -1,0 +1,918 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+    <data>
+        <record id="estado_rendimiento_financiero" model="account.financial.report">
+            <field name="name">Estado de Rendimiento Financiero</field>
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="ventas_erf" model="account.financial.report">
+            <field name="name">Ventas</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="1" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1751'),ref('PPC-UPTE_1752'),ref('PPC-UPTE_1753'),ref('PPC-UPTE_1754'),ref('PPC-UPTE_1755'),ref('PPC-UPTE_1756'),ref('PPC-UPTE_1757'),ref('PPC-UPTE_1758'),ref('PPC-UPTE_1759'),ref('PPC-UPTE_1760'),ref('PPC-UPTE_1761'),ref('PPC-UPTE_1762'),ref('PPC-UPTE_1763'),ref('PPC-UPTE_1764')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+				        
+        <record id="ingresos_exportacion_bienes_erf" model="account.financial.report">
+            <field name="name">Ingresos por Exportación de Bienes</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="2" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1765')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="ingresos_exportacion_servicios_erf" model="account.financial.report">
+            <field name="name">Ingresos por Exportación de Servicios</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="3" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1766')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="subvenciones_erf" model="account.financial.report">
+            <field name="name">Subvenciones</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="4" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1767'),ref('PPC-UPTE_1768'),ref('PPC-UPTE_1769'),ref('PPC-UPTE_1770')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+				        
+        <record id="devoluciones_rebajas_en_ventas_erf" model="account.financial.report">
+            <field name="name">Devoluciones y Rebajas en Ventas</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="5" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1682'),ref('PPC-UPTE_1683'),ref('PPC-UPTE_1684'),ref('PPC-UPTE_1685'),ref('PPC-UPTE_1686')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="impuestos_por_las_ventas_erf" model="account.financial.report">
+            <field name="name">Impuestos por las Ventas</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="6" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1687'),ref('PPC-UPTE_1688'),ref('PPC-UPTE_1689'),ref('PPC-UPTE_1690'),ref('PPC-UPTE_1691')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="ventas_netas_erf" model="account.financial.report">
+            <field name="name">Ventas Netas</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="7" />
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="ventas_netas_uno" model="account.financial.report">
+            <field name="name">Ventas</field>
+            <field name="parent_id" ref="ventas_netas_erf"/>
+            <field name="sequence" eval="1" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="ventas_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="ventas_netas_dos" model="account.financial.report">
+            <field name="name">Ingresos por Exportación de Bienes</field>
+            <field name="parent_id" ref="ventas_netas_erf"/>
+            <field name="sequence" eval="2" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="ingresos_exportacion_bienes_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="ventas_netas_tres" model="account.financial.report">
+            <field name="name">Ingresos por Exportación de Servicios</field>
+            <field name="parent_id" ref="ventas_netas_erf"/>
+            <field name="sequence" eval="3" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="ingresos_exportacion_servicios_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="ventas_netas_cuatro" model="account.financial.report">
+            <field name="name">Subvenciones</field>
+            <field name="parent_id" ref="ventas_netas_erf"/>
+            <field name="sequence" eval="4" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="subvenciones_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="ventas_netas_cinco" model="account.financial.report">
+            <field name="name">Devoluciones y Rebajas en Ventas</field>
+            <field name="parent_id" ref="ventas_netas_erf"/>
+            <field name="sequence" eval="5" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="devoluciones_rebajas_en_ventas_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="ventas_netas_seis" model="account.financial.report">
+            <field name="name">Impuestos por las Ventas</field>
+            <field name="parent_id" ref="ventas_netas_erf"/>
+            <field name="sequence" eval="6" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="impuestos_por_las_ventas_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        
+        <record id="costo_ventas_erf" model="account.financial.report">
+            <field name="name">Costo de Ventas</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="8" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1692'),ref('PPC-UPTE_1693'),ref('PPC-UPTE_1694'),ref('PPC-UPTE_1695'),ref('PPC-UPTE_1696'),ref('PPC-UPTE_1697'),ref('PPC-UPTE_1698'),ref('PPC-UPTE_1699')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="costo_por_exportacion_de_servicios_erf" model="account.financial.report">
+            <field name="name">Costo por Exportación de Servicios</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="9" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1700')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_bruta_en_ventas_erf" model="account.financial.report">
+            <field name="name">Utilidad o Pérdida Bruta en Ventas</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="10" />
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_bruta_en_ventas_uno" model="account.financial.report">
+            <field name="name">Ventas</field>
+            <field name="parent_id" ref="utilidad_perdida_bruta_en_ventas_erf"/>
+            <field name="sequence" eval="1" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="ventas_netas_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_bruta_en_ventas_dos" model="account.financial.report">
+            <field name="name">Costo de Ventas</field>
+            <field name="parent_id" ref="utilidad_perdida_bruta_en_ventas_erf"/>
+            <field name="sequence" eval="2" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="costo_ventas_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_bruta_en_ventas_tres" model="account.financial.report">
+            <field name="name">Costo por Exportación de Servicios</field>
+            <field name="parent_id" ref="utilidad_perdida_bruta_en_ventas_erf"/>
+            <field name="sequence" eval="3" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="costo_por_exportacion_de_servicios_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="gastos_de_distribucion_y_ventas_erf" model="account.financial.report">
+            <field name="name">Gastos de Distribución y Ventas</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="11" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1701'),ref('PPC-UPTE_1702'),ref('PPC-UPTE_1703')])]"/>
+           <field name="editable" eval="False" />
+        </record>
+       
+       <record id="utilidad_perdida_neta_en_ventas_erf" model="account.financial.report">
+            <field name="name">Utilidad o Pérdida Neta en Ventas</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="12" />
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_neta_en_ventas_uno" model="account.financial.report">
+            <field name="name">Utilidad o Pérdida Bruta en Ventas</field>
+            <field name="parent_id" ref="utilidad_perdida_neta_en_ventas_erf"/>
+            <field name="sequence" eval="1" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="utilidad_perdida_bruta_en_ventas_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_neta_en_ventas_dos" model="account.financial.report">
+            <field name="name">Gastos de Distribución y Ventas</field>
+            <field name="parent_id" ref="utilidad_perdida_neta_en_ventas_erf"/>
+            <field name="sequence" eval="2" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="gastos_de_distribucion_y_ventas_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="gastos_generales_administracion_erf" model="account.financial.report">
+            <field name="name">Gastos Generales y de Administración</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="13" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1704'),ref('PPC-UPTE_1705'),ref('PPC-UPTE_1706')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="gastos_de_operacion_erf" model="account.financial.report">
+             <field name="name">Gastos de Operación</field>
+             <field name="parent_id" ref="estado_rendimiento_financiero"/>
+             <field name="sequence" eval="14" />
+             <field name="type">accounts</field>
+             <field name="sign" eval="1" />
+             <field name="style_overwrite" eval="3" />
+             <field name="change_sign" eval="False" />
+             <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1708'),ref('PPC-UPTE_1709'),ref('PPC-UPTE_1710'),ref('PPC-UPTE_1711'),ref('PPC-UPTE_1712'),ref('PPC-UPTE_1713'),ref('PPC-UPTE_1714'),ref('PPC-UPTE_1715')])]"/>
+             <field name="editable" eval="False" />
+        </record>
+         
+         <record id="gastos_de_administracion_osde_erf" model="account.financial.report">
+             <field name="name">Gastos de Administración de la OSD</field>
+             <field name="parent_id" ref="estado_rendimiento_financiero"/>
+             <field name="sequence" eval="15" />
+             <field name="type">accounts</field>
+             <field name="sign" eval="1" />
+             <field name="style_overwrite" eval="3" />
+             <field name="change_sign" eval="False" />
+             <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1716')])]"/>
+             <field name="editable" eval="False" />
+        </record>
+         
+         <record id="utilidad_perdida_en_operaciones_erf" model="account.financial.report">
+            <field name="name">Utilidad o Pérdida en Operaciones</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="16" />
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_en_operaciones_uno" model="account.financial.report">
+            <field name="name">Utilidad o Pérdida Neta en Ventas</field>
+            <field name="parent_id" ref="utilidad_perdida_en_operaciones_erf"/>
+            <field name="sequence" eval="1" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="utilidad_perdida_neta_en_ventas_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_en_operaciones_dos" model="account.financial.report">
+            <field name="name">Gastos Generales y de Administración</field>
+            <field name="parent_id" ref="utilidad_perdida_en_operaciones_erf"/>
+            <field name="sequence" eval="2" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="gastos_generales_administracion_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_en_operaciones_tres" model="account.financial.report">
+            <field name="name">Gastos de Operación</field>
+            <field name="parent_id" ref="utilidad_perdida_en_operaciones_erf"/>
+            <field name="sequence" eval="3" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="gastos_de_operacion_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_en_operaciones_cuatro" model="account.financial.report">
+            <field name="name">Gastos de Administración de la OSD</field>
+            <field name="parent_id" ref="utilidad_perdida_en_operaciones_erf"/>
+            <field name="sequence" eval="4" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="gastos_de_administracion_osde_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="gastos_de_proyectos_erf" model="account.financial.report">
+            <field name="name">Gastos de Proyectos</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="17" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1707')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="gastos_financieros_erf" model="account.financial.report">
+            <field name="name">Gastos Financieros</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="18" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1717'),ref('PPC-UPTE_1718'),ref('PPC-UPTE_1719'),ref('PPC-UPTE_1720'),ref('PPC-UPTE_1721')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="financiamiento_entregado_a_osde_erf" model="account.financial.report">
+            <field name="name">Financiamiento Entregado a la OSD</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="19" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1722')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="gastos_por_estadia_importadores_erf" model="account.financial.report">
+            <field name="name">Gastos por Estadía - Importadores</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="20" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1723'),ref('PPC-UPTE_1724')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="gastos_por_estadia_otras_entidades_erf" model="account.financial.report">
+            <field name="name">Gastos por Estadía - Otras Entidades</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="21" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1725'),ref('PPC-UPTE_1726')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="gastos_por_perdidas_erf" model="account.financial.report">
+            <field name="name">Gastos por Pérdidas</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="22" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1727'),ref('PPC-UPTE_1728'),ref('PPC-UPTE_1729'),ref('PPC-UPTE_1730')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="gastos_por_perdidas_desastres_erf" model="account.financial.report">
+            <field name="name">Gastos por Pérdidas - Desastres</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="23" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1731')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="gastos_por_faltante_bienes_erf" model="account.financial.report">
+            <field name="name">Gastos por Faltante de Bienes</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="24" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1732'),ref('PPC-UPTE_1733'),ref('PPC-UPTE_1734'),ref('PPC-UPTE_1735'),ref('PPC-UPTE_1736')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="otros_impuestos_tasas_contribuciones_erf" model="account.financial.report">
+            <field name="name">Otros Impuestos, Tasas y Contribuciones</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="25" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1737'),ref('PPC-UPTE_1738'),ref('PPC-UPTE_1739'),ref('PPC-UPTE_1740'),ref('PPC-UPTE_1741'),ref('PPC-UPTE_1742'),ref('PPC-UPTE_1743'),ref('PPC-UPTE_1744'),ref('PPC-UPTE_1745'),ref('PPC-UPTE_1746')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="otros_gastos_erf" model="account.financial.report">
+            <field name="name">Otros Gastos</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="26" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1747'),ref('PPC-UPTE_1748')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="gastos_eventos_erf" model="account.financial.report">
+            <field name="name">Gastos de Eventos</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="27" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1749')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="gastos_recuperacion_de_desastres_erf" model="account.financial.report">
+            <field name="name">Gastos de Recuperación de Desastres</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="28" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1750')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="ingresos_financieros_erf" model="account.financial.report">
+            <field name="name">Ingresos Financieros</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="29" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1771'),ref('PPC-UPTE_1772'),ref('PPC-UPTE_1773'),ref('PPC-UPTE_1774'),ref('PPC-UPTE_1775'),ref('PPC-UPTE_1776')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="ingresos_por_estadia_erf" model="account.financial.report">
+            <field name="name">Ingresos por Estadía (Navieras y Operadores)</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="30" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1777'),ref('PPC-UPTE_1778')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="ingresos_por_recobro_estadia_erf" model="account.financial.report">
+            <field name="name">Ingresos por Recobro de Estadía (Importadores y Otras Entidades)</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="31" />
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1779'),ref('PPC-UPTE_1780')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="ingresos_por_sobrantes_bienes_erf" model="account.financial.report">
+            <field name="name">Ingresos por Sobrantes de Bienes</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="32"/>
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1781'),ref('PPC-UPTE_1782'),ref('PPC-UPTE_1783'),ref('PPC-UPTE_1784'),ref('PPC-UPTE_1785'),ref('PPC-UPTE_1786'),ref('PPC-UPTE_1787'),ref('PPC-UPTE_1788'),ref('PPC-UPTE_1789'),ref('PPC-UPTE_1790')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="otros_ingresos_erf" model="account.financial.report">
+            <field name="name">Otros Ingresos</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="33"/>
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1791'),ref('PPC-UPTE_1792'),ref('PPC-UPTE_1793')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="ingresos_por_donaciones_recibidas_erf" model="account.financial.report">
+            <field name="name">Ingresos por Donaciones Recibidas</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="34"/>
+            <field name="type">accounts</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="account_template_ids" eval="[(6, 0, [ref('PPC-UPTE_1794')])]"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_antes_del_impuesto_erf" model="account.financial.report">
+            <field name="name">Utilidad o Pérdida antes del Impuesto</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="35" />
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_antes_del_impuesto_uno" model="account.financial.report">
+            <field name="name">Utilidad o Pérdida en Operaciones</field>
+            <field name="parent_id" ref="utilidad_perdida_antes_del_impuesto_erf"/>
+            <field name="sequence" eval="1" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="utilidad_perdida_en_operaciones_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_antes_del_impuesto_dos" model="account.financial.report">
+            <field name="name">Gastos de Proyectos</field>
+            <field name="parent_id" ref="utilidad_perdida_antes_del_impuesto_erf"/>
+            <field name="sequence" eval="2" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="gastos_de_proyectos_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_antes_del_impuesto_tres" model="account.financial.report">
+            <field name="name">Gastos Financieros</field>
+            <field name="parent_id" ref="utilidad_perdida_antes_del_impuesto_erf"/>
+            <field name="sequence" eval="3" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="gastos_financieros_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_antes_del_impuesto_cuatro" model="account.financial.report">
+            <field name="name">Financiamiento Entregado a la OSD</field>
+            <field name="parent_id" ref="utilidad_perdida_antes_del_impuesto_erf"/>
+            <field name="sequence" eval="4" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="financiamiento_entregado_a_osde_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_antes_del_impuesto_cinco" model="account.financial.report">
+            <field name="name">Gastos por Estadía - Importadores</field>
+            <field name="parent_id" ref="utilidad_perdida_antes_del_impuesto_erf"/>
+            <field name="sequence" eval="5" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="gastos_por_estadia_importadores_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_antes_del_impuesto_seis" model="account.financial.report">
+            <field name="name">Gastos por Estadía - Otras Entidades</field>
+            <field name="parent_id" ref="utilidad_perdida_antes_del_impuesto_erf"/>
+            <field name="sequence" eval="6" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="gastos_por_estadia_otras_entidades_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_antes_del_impuesto_siete" model="account.financial.report">
+            <field name="name">Gastos por Pérdidas</field>
+            <field name="parent_id" ref="utilidad_perdida_antes_del_impuesto_erf"/>
+            <field name="sequence" eval="7" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="gastos_por_perdidas_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_antes_del_impuesto_ocho" model="account.financial.report">
+            <field name="name">Gastos por Pérdidas - Desastres</field>
+            <field name="parent_id" ref="utilidad_perdida_antes_del_impuesto_erf"/>
+            <field name="sequence" eval="8" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="gastos_por_perdidas_desastres_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_antes_del_impuesto_nueve" model="account.financial.report">
+            <field name="name">Gastos por Faltante de Bienes</field>
+            <field name="parent_id" ref="utilidad_perdida_antes_del_impuesto_erf"/>
+            <field name="sequence" eval="9" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="gastos_por_faltante_bienes_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_antes_del_impuesto_diez" model="account.financial.report">
+            <field name="name">Otros Impuestos, Tasas y Contribuciones</field>
+            <field name="parent_id" ref="utilidad_perdida_antes_del_impuesto_erf"/>
+            <field name="sequence" eval="10" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="otros_impuestos_tasas_contribuciones_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_antes_del_impuesto_once" model="account.financial.report">
+            <field name="name">Otros Gastos</field>
+            <field name="parent_id" ref="utilidad_perdida_antes_del_impuesto_erf"/>
+            <field name="sequence" eval="11" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="otros_gastos_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_antes_del_impuesto_doce" model="account.financial.report">
+            <field name="name">Gastos de Eventos</field>
+            <field name="parent_id" ref="utilidad_perdida_antes_del_impuesto_erf"/>
+            <field name="sequence" eval="12" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="gastos_eventos_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_antes_del_impuesto_trece" model="account.financial.report">
+            <field name="name">Gastos de Recuperación de Desastres</field>
+            <field name="parent_id" ref="utilidad_perdida_antes_del_impuesto_erf"/>
+            <field name="sequence" eval="13" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="gastos_recuperacion_de_desastres_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_antes_del_impuesto_catorce" model="account.financial.report">
+            <field name="name">Ingresos Financieros</field>
+            <field name="parent_id" ref="utilidad_perdida_antes_del_impuesto_erf"/>
+            <field name="sequence" eval="14" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="ingresos_financieros_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_antes_del_impuesto_quince" model="account.financial.report">
+            <field name="name">Ingresos por Estadía (Navieras y Operadores)</field>
+            <field name="parent_id" ref="utilidad_perdida_antes_del_impuesto_erf"/>
+            <field name="sequence" eval="15" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="ingresos_por_estadia_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_antes_del_impuesto_dieciseis" model="account.financial.report">
+            <field name="name">Ingresos por Recobro de Estadía (Importadores y Otras Entidades)</field>
+            <field name="parent_id" ref="utilidad_perdida_antes_del_impuesto_erf"/>
+            <field name="sequence" eval="16" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="ingresos_por_recobro_estadia_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_antes_del_impuesto_diecisiete" model="account.financial.report">
+            <field name="name">Ingresos por Sobrantes de Bienes</field>
+            <field name="parent_id" ref="utilidad_perdida_antes_del_impuesto_erf"/>
+            <field name="sequence" eval="17" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="ingresos_por_sobrantes_bienes_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_antes_del_impuesto_dieciocho" model="account.financial.report">
+            <field name="name">Otros Ingresos</field>
+            <field name="parent_id" ref="utilidad_perdida_antes_del_impuesto_erf"/>
+            <field name="sequence" eval="18" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="otros_ingresos_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_antes_del_impuesto_diecinueve" model="account.financial.report">
+            <field name="name">Ingresos por Donaciones Recibidas</field>
+            <field name="parent_id" ref="utilidad_perdida_antes_del_impuesto_erf"/>
+            <field name="sequence" eval="19" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="ingresos_por_donaciones_recibidas_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="impuestos_sobre_utilidades_erf" model="account.financial.report">
+             <field name="name">Impuestos sobre Utilidades</field>
+             <field name="parent_id" ref="estado_rendimiento_financiero"/>
+             <field name="sequence" eval="36"/>
+             <field name="type">accounts</field>
+             <field name="sign" eval="1" />
+             <field name="style_overwrite" eval="3" />
+             <field name="change_sign" eval="False" />
+             <field name="editable" eval="False" />
+        </record>
+         
+         <record id="utilidad_perdida_despues_del_impuesto_erf" model="account.financial.report">
+            <field name="name">Utilidad o Pérdida después del Impuesto</field>
+            <field name="parent_id" ref="estado_rendimiento_financiero"/>
+            <field name="sequence" eval="37" />
+            <field name="type">sum</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_despues_del_impuesto_uno" model="account.financial.report">
+            <field name="name">Utilidad o Pérdida antes del Impuesto</field>
+            <field name="parent_id" ref="utilidad_perdida_despues_del_impuesto_erf"/>
+            <field name="sequence" eval="1" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="utilidad_perdida_antes_del_impuesto_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+        
+        <record id="utilidad_perdida_despues_del_impuesto_dos" model="account.financial.report">
+            <field name="name">Impuestos sobre Utilidades</field>
+            <field name="parent_id" ref="utilidad_perdida_despues_del_impuesto_erf"/>
+            <field name="sequence" eval="2" />
+            <field name="type">account_report</field>
+            <field name="sign" eval="1" />
+            <field name="style_overwrite" eval="3" />
+            <field name="change_sign" eval="False" />
+            <field name="show_in_document" eval="False" />
+            <field name="account_report_id" ref="impuestos_sobre_utilidades_erf"/>
+            <field name="editable" eval="False" />
+        </record>
+    </data>
+</openerp>

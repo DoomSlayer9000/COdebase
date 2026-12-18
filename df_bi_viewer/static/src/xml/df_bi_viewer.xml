@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+	<t t-name="template_viewer">					
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1"/>
+    
+	<div id="container">
+	<div id="left">
+		<div id="left-header">
+			<div id="scheme-select">
+				<span>Scheme</span>
+				<select id="schemas-select">
+				  <option value="None">None</option>
+				</select>
+			</div>
+			<div id="cube-select">
+				<span>Cube</span>
+				<select id="cubes-select">
+				  <option value="None">None</option>
+				</select>
+			</div>
+		</div>
+		<div id="lc-up"><div >UP</div></div>
+		<div id="left-content">
+			
+		</div>
+		<div id="lc-down"><div>Down</div></div>
+	</div>
+	<div id="right">
+		
+		<div id="right-header">
+			
+			<!--<div id="filter-div">
+				<a href="#"></a>
+			</div>-->
+			
+			<div id="tool-bar">
+				<!--<div id="arrow-div" class="open">arrow</div>
+				<div class="tool-bar-separator"></div>-->
+				<div id="save-icon"></div>
+				<div id="edit_widget_button"></div>
+				<div id="open_widget_button"></div>
+				<div class="tool-bar-separator"></div>
+				<div id="clear-cache-icon" title="Clear cache"></div>
+				<div class="tool-bar-separator"></div>
+				<div id="switch_table_mode"></div>
+				<div id="switch_bar_chart"></div>
+				<div id="switch_line_chart"></div>
+				<div id="switch_pie_chart"></div>
+				<div class="tool-bar-separator"></div>
+			</div>
+			<div id="widget-information">						
+				<ul class="oe-arrow-list">
+					<li id="new" class="">
+						<span>New</span>
+						<span class="oe-arrow-list-after"/>
+					</li>
+					<li id="saved" class="oe-arrow-list-selected">
+						<span class="oe-arrow-list-before"/>
+						<span class="no-first">Saved</span>
+						<span class="oe-arrow-list-after"/>
+					</li>	
+					<li id="unsaved">
+						<span class="oe-arrow-list-before"/>
+						<span class="no-first">Modified</span>
+					</li>						
+				</ul>
+			</div>
+		</div>
+		<div id="filter-header"><p id="filters_in_use" class="number_filter_in_use">0</p><p class="filter_in_use"> Filters in Use</p></div>
+		<div id="droppable-area">
+				<ul>
+					<li>
+						<label for="droppable_rows">Rows</label>
+						<div id="droppable_rows"></div>
+					</li>
+					<li>
+						<label for="droppable_columns">Columns</label>
+						<div id="droppable_columns"></div>
+					</li>
+					<li>
+						<label for="droppable_measures">Measures</label>
+						<div id="droppable_measures"></div>
+					</li>
+				</ul>
+			</div>
+		<div id="bottom-content">
+			<div id="viewer-help">
+				<ul id="slides">
+					<li><img src="/df_bi_viewer/static/src/img/help1.png" alt="Viewer help" /></li>
+					<li><img src="/df_bi_viewer/static/src/img/help2.png" alt="Viewer help" /></li>
+					<li><img src="/df_bi_viewer/static/src/img/help3.png" alt="Viewer help" /></li>
+					<li><img src="/df_bi_viewer/static/src/img/help4.png" alt="Viewer help" /></li>
+					<li><img src="/df_bi_viewer/static/src/img/help5.png" alt="Viewer help" /></li>
+				</ul>
+			</div>	
+		</div>
+	</div>
+</div>
+<div id="dialog-confirm-cache" title="Clear Cache">
+	<p><span class="ui-icon ui-icon-alert" style="float:left; margin:0 7px 20px 0;"></span>Cache flushed successfully</p>
+</div>
+<div id="dialog-graph" title="Warning">
+	<p><span class="ui-icon ui-icon-alert" style="float:left; margin:0 7px 20px 0;"></span>Insufficient data to create a graph</p>
+</div>
+<div id="dialog-graph-pie" title="Warning">
+	<p><span class="ui-icon ui-icon-alert" style="float:left; margin:0 7px 20px 0;"></span>Non-unique dimension list.</p>
+</div>
+<div id="filter_area">
+	<div id="filter_area_top"/>
+	<div id="filter_area_bottom"/>
+</div>
+</t>
+</templates>

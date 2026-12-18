@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data noupdate="1">
+        <!-- Resource: account.analytic.journal -->
+        <record id="stock_analytic_journal" model="account.analytic.journal">
+            <field name="code">ANAINV</field>
+            <field name="name">Analytic Stock Journal</field>
+            <field name="type">stock</field>
+        </record>        
+        <record id="stock.stock_journal" model="account.journal">
+            <field name="type">stock</field>
+            <field name="analytic_journal_id" ref="stock_analytic_journal"/>
+        </record>
+        <!-- Resource: df.stock.move.type -->
+        <record id="mov_1" model="df.stock.move.type">
+        	<!-- <field name="name">Compras a proveedores</field>  -->
+            <field eval="True" name="reversible" />
+            <field name="reverse_move_type_id" ref="mov_11"/>
+        </record>
+        
+        <record id="mov_2" model="df.stock.move.type">
+            <!-- <field name="name">Recepción desde almacén</field> -->
+            <field eval="True" name="reversible" />
+            <field name="reverse_move_type_id" ref="mov_12"/>
+        </record>
+        
+        <record id="mov_3" model="df.stock.move.type">
+        	<!-- <field name="name">Recepción desde unidad</field>  -->
+            <field eval="True" name="reversible" />
+            <field name="reverse_move_type_id" ref="mov_13"/>
+        </record>
+        
+        <record id="mov_12" model="df.stock.move.type">
+        	<!-- <field name="name">Salida para almacén</field>  -->
+            <field eval="True" name="reversible" />
+            <field name="reverse_move_type_id" ref="mov_2"/>
+        </record> 
+         
+        <record id="mov_13" model="df.stock.move.type">
+        	<!-- <field name="name">Salida para unidad</field>  -->
+            <field eval="True" name="reversible" />
+            <field name="reverse_move_type_id" ref="mov_3"/>
+        </record>
+        
+        <record id="mov_14" model="df.stock.move.type">
+        	<!-- <field name="name">Salida para proceso productivo</field> -->
+            <field eval="True" name="reversible" />
+            <field name="reverse_move_type_id" ref="mov_5"/>
+        </record>
+        
+        <record id="mov_15" model="df.stock.move.type">
+        	<!-- <field name="name">Salida para proceso no productivo</field> -->
+            <field eval="True" name="reversible" />
+            <field name="reverse_move_type_id" ref="mov_6"/>
+        </record>
+    </data>
+</openerp>

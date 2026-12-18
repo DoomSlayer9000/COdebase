@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<!-- Bank account category action -->
+		<record id="df_action_banking_commission" model="ir.actions.act_window">
+			<field name="name">Banking Commission</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.finance.document</field>
+			<field name="view_mode">tree</field>
+			<field name="view_id" ref="df_finance.df_finance_document_general_tree_view"/>
+			<field name="context">{}</field>
+			<field name="domain">[('type','=','banking_commission'),('nature','=','debit')]</field>
+
+			
+		</record>
+
+		<!-- Bank account category menu option -->
+		<menuitem id="df_banking_commission_item_menu" 
+					name="Banking commission"
+					parent="df_bank_debit_group_menu" 
+					action="df_action_banking_commission" 
+					sequence="1" />
+	</data>
+</openerp>

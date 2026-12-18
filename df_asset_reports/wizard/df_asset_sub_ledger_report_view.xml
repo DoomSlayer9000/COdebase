@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<openerp>
+	<data>
+		<record id="df_asset_sub_ledger_reports" model="ir.ui.view">
+			<field name="name">Asset Sub-ledger Reports</field>
+			<field name="model">df_asset.sub.ledger.reports</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Report">
+					<!--<field name="reports" attrs="{'required':True}" widget="selection" colspan="2"/>-->
+					<field name="groups" attrs="{'required':True}" colspan="2" on_change="onchange_groups(groups)"/>
+                    <newline/>
+                    <field name="fiscal_year_id" attrs="{'required':True}" widget="selection" colspan="2"/>
+                    <notebook tabpos="up" colspan="4">
+                        <page string="Filters" name="filters">
+                           <field name="filter_cmp" attrs="{'required':True}" on_change="onchange_filter(filter_cmp, fiscal_year_id, area, category_id)" colspan="2"/>
+                           <field name="area" colspan="4" attrs="{'readonly':[('filter_cmp', 'not in', ('filter_area', 'filter_both'))], 'required':[('filter_cmp', 'in', ('filter_area', 'filter_both'))]}" widget="selection"/>
+                           <field name="category_id" colspan="4" attrs="{'readonly':[('filter_cmp', 'not in', ('filter_category', 'filter_both'))], 'required':[('filter_cmp', 'in', ('filter_category', 'filter_both'))]}" widget="selection"/>
+                           <field name="period_start" colspan="4" attrs="{'readonly':[('filter_cmp', 'not in', ('filter_period', 'filter_both'))], 'required':[('filter_cmp', 'in', ('filter_period', 'filter_both'))]}" widget="selection"/>
+                           <field name="period_end" colspan="4" attrs="{'readonly':[('filter_cmp', 'not in', ('filter_period', 'filter_both'))], 'required':[('filter_cmp', 'in', ('filter_period', 'filter_both'))]}" widget="selection"/>
+                        </page>
+                    </notebook>
+					<separator colspan="4" />
+					<group col="4" colspan="4">
+						<button icon="gtk-cancel" special="cancel" string="Cancel"
+							colspan="2" />
+						<button icon="gtk-print" name="print_report" string="Print"
+							type="object" colspan="2" default_focus="1" />
+					</group>
+				</form>
+			</field>
+		</record>
+		<record id="action_df_asset_sub_ledger_reports_act" model="ir.actions.act_window">
+			<field name="name">Asset Sub-ledger Reports</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df_asset.sub.ledger.reports</field>
+			<field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+			<field name="view_id" ref="df_asset_sub_ledger_reports" />
+			<field name="target">new</field>
+		</record>
+
+        <act_window name="Asset Sub-ledger Reports"
+                    res_model="df_asset.sub.ledger.reports"
+                    src_model="df.asset.asset.sub.ledger"
+                    id="action_asset_sub_ledger"
+                    view_mode="form" target="new" view_type="form"/>
+
+
+	</data>
+</openerp>

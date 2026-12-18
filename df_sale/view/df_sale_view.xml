@@ -1,0 +1,687 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+
+        <record id="view_df_sale_order_form_inherit" model="ir.ui.view">
+            <field name="name">Sale Offer</field>
+            <field name="model">sale.order</field>
+            <field name="type">form</field>
+            <field name="priority">1</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+            <!--	<form string="Sales Order" position="attributes">
+                    <attribute name="attrs">{"readonly": [(context.get('document_type','order'), "=", "offer")]}</attribute> 
+            	</form> -->
+            	<field name="name" position="replace" >
+		    		<field name="id" invisible="1"/>
+		    		<field name="name" attrs="{'readonly':['|',('id','=', False),'|',('state','=', 'manual'),'|',('state','=', 'progress'),
+		    		'|',('state','=', 'shipping_except'),'|',('state','=', 'invoice_except'),'|',('state','=', 'done'),'|',('state','=', 'done_my'),
+		    		'|',('state','=', 'cancel_my'),'|',('state','=', 'cancel'),('state','=', 'waiting_date')],'required':[('id','!=', False)]}"/>
+	    		</field>
+                <!-- Changes Shop widget in Order -->
+                <field name="shop_id" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </field>
+                
+                <!-- Quitar boton del tree de facturas en la pestaña Historial -->  
+                <field name="invoice_ids" position="attributes" >
+                    <attribute name="readonly">1</attribute>
+                    <attribute name="sidebar">false</attribute>
+                </field>
+
+                <!-- Hide the followings checkbox when Sale Order has in state 'draft'=(Offer) -->
+                <field name="invoiced" position="attributes">
+                    <attribute name="attrs">{'invisible':[('state','in',['draft','done_my','cancel_my'])]}</attribute>
+                </field>
+                <field name="shipped" position="attributes">
+                    <attribute name="attrs">{'invisible':[('state','in',['draft','done_my','cancel_my'])]}</attribute>
+                </field>
+                
+                <field name="create_date" position="after">
+                    <field name="due_date" />
+                </field>
+                <xpath expr="/form[@string='Sales Order']/notebook/page[@string='Other Information']/group[last()]" position="attributes">
+                    <attribute name="groups">base.group_sale_salesman,base.group_sale_manager</attribute>
+                </xpath>
+                <!-- Hide page History -->  
+                <xpath expr="/form[@string='Sales Order']/notebook/page[@string='History']" position="attributes">
+                    <attribute name="attrs">{'invisible':[('state','in', ('draft', 'done_my', 'cancel_my'))]}</attribute>
+                </xpath>
+                
+                <field name="amount_untaxed" position="replace" />
+                <field name="amount_tax" position="replace" />
+                <field name="amount_total" position="replace" />
+                
+                <!-- Adding new fields to Sale Order--> 
+                <button name="button_dummy" position="before">
+                    <group name="sumary_currency_order" >
+	                    <group name="base_currency_order" col="4" colspan="2">
+	                   <!--     <separator string="Totals" colspan="4"/> -->
+	                        <group colspan="2" col="2" >
+	                        	<separator string="Discount/Surcharge" colspan="2"/>
+	                            <group colspan="2" col="4" >
+	                            	<field name="checked_discount_order" />
+	                                <field name="checked_discount_line" />
+	                                <field name="discount_order" on_change="onchange_discount(discount_order, surcharge_order)" attrs="{'readonly':['|','|',('amount_untaxed','=',False),('state','!=','draft'),'&amp;',('checked_discount_line','=',True),('state','=','draft')]}" />
+	                                <field name="surcharge_order" on_change="onchange_surcharge(surcharge_order, discount_order)" attrs="{'readonly':['|','|',('amount_untaxed','=',False),('state','!=','draft'),'&amp;',('checked_discount_line','=',True),('state','=','draft')]}" />
+	                            </group>
+	                            <field name="percent_order" on_change="onchange_percent(amount_untaxed, amount_tax, amount_percent_order, percent_order)" attrs="{'readonly':['|',('state','!=','draft'),'&amp;',('state','=','draft'),'&amp;',('discount_order','!=',True),('surcharge_order','!=',True)], 'required':['|',('discount_order','=',True),('surcharge_order','=',True)]}"/>
+	                            <field name="amount_percent_order" on_change="onchange_amount(amount_untaxed, amount_tax, amount_percent_order, percent_order)" attrs="{'readonly':['|',('state','!=','draft'),'&amp;',('state','=','draft'),'&amp;',('discount_order','!=',True),('surcharge_order','!=',True)], 'required':['|',('discount_order','=',True),('surcharge_order','=',True)], 'invisible':[('state','!=','draft')]}"/>
+	                            <field name="total_percent_order"/>
+	                        </group>
+	                        <group colspan="2" col="2" >
+	                        	<separator string="Totals" colspan="2"/>
+	                            <field name="amount_untaxed" />
+	                            <field name="amount_tax" />
+	                            <field name="amount_total" />
+	                        </group>
+	                    </group>
+                        <newline/>
+                    </group>
+                </button>
+                
+                <button name="button_dummy" position="replace"/>
+                
+                <xpath expr="/form[@string='Sales Order']/notebook/page[@string='Sales Order']/group[last()]/field[@name='state']" position="before">
+                    <separator string="" colspan="6"/>
+                    <newline/>
+                    <group colspan="3" />
+                    <button name="button_dummy" states="draft" string="Compute" type="object" icon="gtk-execute"/>
+                    <newline/>
+                </xpath>
+                
+                <button name="button_dummy" position="attributes">
+                    <attribute name="colspan">1</attribute>
+                </button>
+                
+                <!-- Change string to button 'Set to Draft' -->
+                <button name="action_cancel_draft" position="attributes">
+                    <attribute name="string">Set to Offer</attribute>
+                    <attribute name="states">cancel_my</attribute>
+                    <attribute name="icon">gtk-yes</attribute>
+                </button>
+                
+                <button name="order_confirm" position="after" >
+                <!-- Adding button "Create Sale Order" to Sale Offer when Sale Order has in state draft=Quotation=Presupuesto or Offer=Oferta (by as) 
+                    Funcionality: create new Sales Orders in state "manual" group by different customers of the lines.
+                                It mentenant the original Order whit all lines -->                          
+                    <button name="order_done" states="draft" string="Create Sale Order" icon="gtk-go-forward" help="Creates a new Sale Orders by different customers containing the detail lines."/>
+                </button>
+                
+                <button name="order_confirm" position="replace" />
+                <button string="Advance Invoice" position="attributes">
+                	<attribute name="states">manual</attribute>
+                    <attribute name="colspan">2</attribute>
+                </button>
+                
+                <field name="client_order_ref" position="replace" />
+                <field name="partner_id" position="after">
+                    <field name="client_order_ref" attrs="{'readonly':[('state','not in',['draft','manual'])]}"/>
+                </field>
+                
+                <!--<field name="partner_id" position="attributes">
+                    <attribute name="on_change">onchange_partner_id(partner_id)</attribute>
+                </field>-->
+                
+                <field name="project_id" position="replace" />
+                <field name="pricelist_id" position="before">
+                	<field name="currency_id" invisible="1"/>
+                    <field name="project_id" on_change="onchange_project_id(project_id, order_line)" context="{'partner_id':partner_id, 'contact_id':partner_order_id, 'pricelist_id':pricelist_id, 'default_name':name}" groups="analytic.group_analytic_accounting" domain="[]"/>
+                    <newline />
+                </field>
+                <field name="pricelist_id" position="attributes">
+                    <attribute name="on_change">onchange_price_list(pricelist_id,order_line,partner_id,date_order,context)</attribute>
+                	<attribute name="required">True</attribute>
+                    <attribute name="context">{"default_type":"sale", "search_default_type":"sale"}</attribute>
+                </field>
+                
+                <field name="user_id" position="attributes">
+                    <attribute name="attrs">{'readonly':[('state','not in',['draft','manual'])]}</attribute>
+                </field>
+                <field name="origin" position="attributes">
+                    <attribute name="attrs">{'readonly':[('state','!=','draft')]}</attribute>
+                </field>
+                <field name="date_confirm" position="attributes">
+                    <attribute name="attrs">{'invisible':[('state','in',['draft','done_my','cancel_my'])]}</attribute>
+                </field>
+                
+                <field name="payment_term" position="attributes">
+                    <attribute name="help">Deadline by which must be paid associated invoices with sales document.</attribute>
+                    <attribute name="attrs">{'readonly':[('state','not in',['draft','manual'])]}</attribute>
+                </field>
+                <field name="fiscal_position" position="attributes">
+                    <attribute name="help">Tax rate applied to the document of sale and associated invoice.</attribute>
+                    <attribute name="attrs">{'readonly':[('state','not in',['draft','manual'])]}</attribute>
+                </field>
+                <field name="company_id" position="attributes" >
+                    <attribute name="attrs">{'readonly':[('state','not in',['draft','manual'])]}</attribute>
+                </field>
+                                
+                <field name="picking_ids" position="attributes">
+                    <attribute name="context">{'out_picking':True}</attribute>
+                </field>
+                
+<!--                 <field name="state" position="replace" > -->
+<!--                     <field name="state_copy" attrs="{'invisible':[('state','not in',['draft','done_my','cancel_my'])]}" widget="statusbar" statusbar_visible="context.get('state',False)" statusbar_colors='{"shipping_except":"red","invoice_except":"red","waiting_date":"blue"}'/> -->
+<!--                     <field name="state" widget="statusbar" statusbar_visible="context.get('state',False)" statusbar_colors='{"shipping_except":"red","invoice_except":"red","waiting_date":"blue"}'/> -->
+<!-- 	            </field> -->
+<!--                 <field name="state" position="attributes"> -->
+<!--                    <attribute name="statusbar_visible">context.get('state',False)</attribute> -->
+<!--                 </field> -->
+                
+                <field name="incoterm" position="attributes">
+                    <attribute name="attrs">{'readonly':[('state','not in',['draft','manual'])]}</attribute>
+                </field>
+                <field name="order_policy" position="attributes">
+<!--                     <attribute name="readonly">('state','!=','draft')</attribute>  -->
+                     <attribute name="on_change">onchange_order_policy(order_policy)</attribute>
+<!--                    <attribute name="help">The 'Pay before delivery' to create the invoice and from this is generated stock output.</attribute> -->
+                </field>
+                <field name="invoice_quantity" position="attributes">
+                     <attribute name="readonly">True</attribute>
+<!--                    <attribute name="help">The 'Ordered Quantities' indicates that the invoice from this is generated will by based to ordered qantities.</attribute> -->
+                </field>
+                
+                <button string="Print Quotation" position="attributes">
+                    <attribute name="string">Print Offer</attribute>
+                </button>
+                <button string="Print Order" position="attributes">
+                    <attribute name="string">Print</attribute>
+                </button>
+                <button name="cancel" position="attributes">
+                    <attribute name="string">Cancel Offer</attribute>
+                </button>
+                <button name="action_cancel_draft" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </button>
+                <field name="partner_order_id" position="attributes">
+                    <attribute name="string">Contact</attribute>
+                    <attribute name="context">{'partner_id':partner_id}</attribute>
+                </field>
+                <page string="Sales Order" position="attributes">
+                    <attribute name="string">Details</attribute>
+                </page>
+                
+                
+                <field name="name" position="attributes">
+                    <attribute name="string">Reference</attribute>
+                </field>
+                <field name="date_order" position="attributes">
+                    <attribute name="string">Date</attribute>
+                    <attribute name="help">Document Expided Date</attribute>
+                </field>
+                <field name="create_date" position="attributes">
+                    <attribute name="help">Date on which this document is created.</attribute>
+                </field>
+                
+				<xpath expr="/form[@string='Sales Order']" position="attributes">
+                    <attribute name="string"></attribute>
+                </xpath>
+                
+                <!-- Changes to form Order Lines -->             
+                <field name="order_line" position="attributes">
+                    <attribute name="context">{ 'line_partner_id': partner_id, 'account_analytic_id': project_id, 'pricelist_id':pricelist_id, 'checked_discount_order': checked_discount_order } </attribute>
+                    <attribute name="on_change">onchange_line(order_line)</attribute>
+                    <attribute name="attrs">{'readonly':['|',('partner_id','=',False), ('state','not in', ('draft'))]}</attribute>
+                </field>
+                <form string="Sales Order Lines" position="replace" />
+                
+                <!-- Changes to tree view Order Lines -->
+                <tree string="Sales Order Lines" position="replace">
+                    <tree string="Lines">
+                        <field name="line_partner_id"/>
+	                    <field colspan="4" name="name"/>
+	                    <field name="product_uom_qty" string="Qty(UoM)"/>
+	                    <field name="product_uom" string="UM"/>
+<!-- 	                    <field groups="product.group_uos" name="product_uos_qty" string="Qty(UoS)"/> -->
+<!-- 	                    <field groups="product.group_uos" name="product_uos" string="UoS"/> -->
+	                    <field name="price_unit"/>
+	                    <field name="percent_line" />
+	                    <field name="price_subtotal"/>
+	                </tree>
+                </tree>
+                
+            </field>
+        </record>
+        
+        <record id="view_df_sale_order_line_form" model="ir.ui.view">
+            <field name="name">df.sale.order.line.form</field>
+            <field name="model">sale.order.line</field>
+            <field name="type">form</field>
+            <field name="priority">1</field>
+            <field name="arch" type="xml">
+                <form string="Sales Order Lines">
+	                <notebook>
+	                    <page string="Line">
+		                    <group colspan="4" col="5">
+		                        <field name="product_id" required="1" colspan="3"
+		                            context="{'partner_id':parent.partner_id, 'quantity':product_uom_qty, 'pricelist':parent.pricelist_id, 'shop':parent.shop_id, 'uom':product_uom}"
+		                            on_change="product_id_change(parent.pricelist_id,product_id,product_uom_qty,product_uom,product_uos_qty,product_uos,name,parent.partner_id, False, True, parent.date_order, product_packaging, parent.fiscal_position, False, context)" />
+		                        <field name="name"/>
+		                        <field name="product_uom_qty"
+		                            context="{'partner_id':parent.partner_id, 'quantity':product_uom_qty, 'pricelist':parent.pricelist_id, 'shop':parent.shop_id, 'uom':product_uom}"
+		                            on_change="product_id_change(parent.pricelist_id,product_id,product_uom_qty,product_uom,product_uos_qty,product_uos,name,parent.partner_id, False, False, parent.date_order, product_packaging, parent.fiscal_position, True, context)"/>
+		                        <field name="product_uom" nolabel="1"
+		                            on_change="product_uom_change(parent.pricelist_id,product_id,product_uom_qty,product_uom,product_uos_qty,product_uos,name,parent.partner_id, False, False, parent.date_order, context)" />
+		                        <field name="product_packaging" domain="[('product_id','=',product_id)]" groups="base.group_extended"
+	                                context="{'partner_id':parent.partner_id, 'quantity':product_uom_qty, 'pricelist':parent.pricelist_id, 'shop':parent.shop_id, 'uom':product_uom}" 
+	                                on_change="product_packaging_change(parent.pricelist_id, product_id, product_uom_qty, product_uom, parent.partner_id, product_packaging, True, context)"/>
+	                            
+                                <field name="product_uos_qty" groups="product.group_uos" invisible="1"/>
+                                <field name="product_uos" groups="product.group_uos" nolabel="1" invisible="1"/>
+                                
+	                            <field name="line_partner_id" colspan="3"/>
+	                            <field name="account_analytic_id" groups="analytic.group_analytic_accounting"/>
+		                        <field name="document_type" invisible="1" />
+			                    <newline/>
+			                    
+			                    <group name="sumary_currency_line" colspan="5" >
+			                       <group name="base_currency_line" col="5" >
+			                           <separator string="Price" colspan="5" />
+			                           <newline/>
+			                           <group colspan="3" >
+			                               <label string="" colspan="3" />
+			                               <label string="" colspan="3" />
+			                               <label string="" colspan="3" />
+			                               <label string="" colspan="3" />
+			                               <field name="price_unit" colspan="3" required="1" on_change="onchange_price(price_unit, product_id,context)"/>
+			                           </group>
+			                           <group colspan="2" col="2" >
+			                               <group colspan="2" col="4" >
+			                                   <field name="discount_line"  on_change="onchange_discount_line(discount_line, surcharge_line,discount)" readonly="context.get('checked_discount_order', False) or not context.get('pricelist_id', False)" /> <!-- attrs="{'readonly':['|',('checked_discount_order','=',True),('price_unit','=',False)]}" -->
+			                                   <field name="surcharge_line"  on_change="onchange_surcharge_line(surcharge_line, discount_line,discount)"  readonly="context.get('checked_discount_order', False) or not context.get('pricelist_id', False)" />
+			                                   <field name="checked_discount_line" />
+			                               </group>
+			                               <field name="discount" colspan="2" attrs="{'invisible':[('discount_line','=',False),('surcharge_line','=',False)], 'required':['|',('discount_line','=',True),('surcharge_line','=',True)]}" on_change="onchange_line_percent(discount,discount_line,surcharge_line)" />
+			                               <field name="discount_ro"  colspan="2" attrs="{'invisible':['|',('discount_line','=',True),('surcharge_line','=',True)]}" />
+			                               <field name="percent_line" invisible="1" />
+			                           </group>
+			                       </group>
+			                    </group>
+			                    <newline/>
+	                            <!-- Replace tax with the same tax inside new group -->
+			                    <group name="sumary_tax_line" colspan="5" >
+			                        <group name="base_tax_line" >
+			                            <separator string="Taxes" colspan="5" />
+			                            <field name="tax_id" colspan="5" nolabel="1" domain="[('parent_id','=',False),('type_tax_use','&lt;&gt;','purchase')]"/>                     
+			                        </group>
+			                    </group>
+		                        
+		                        <group colspan="5" col="5" groups="base.group_extended">
+		                            <separator colspan="5" string="States"/>
+		                            <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,done" statusbar_colors='{"exception":"red","cancel":"red"}'/>
+		                            <field name="invoiced" attrs="{'invisible':[('state','in',['draft','done_my'])]}" />
+		                            <group attrs="{'invisible':['|',('invoiced','=',True),('state','not in',['confirmed'])]}" >
+		                                <button invisible="1" colspan="1" name="%(sale.action_view_sale_order_line_make_invoice)d" states="confirmed" string="Make Invoices" type="action" icon="terp-document-new"/>
+		                            </group>
+		                        </group>
+		                    </group>
+	                    </page>
+	                    <page groups="base.group_extended" string="Extra Info">
+	                        <field name="type"/>
+	                        <field name="delay"/>
+	                        <field name="th_weight"/>
+	                        <field name="address_allotment_id" domain="[('partner_id','=',line_partner_id)]" />
+                            <separator colspan="5" string="Notes"/>
+                            <field colspan="5" name="notes" nolabel="1"/>
+	                    </page>
+	                    <page string="History" attrs="{'invisible':[('document_type','=','offer')]}" groups="base.group_extended" >
+	                        <separator colspan="4" string="Invoice Lines"/>
+	                        <field colspan="4" name="invoice_lines" nolabel="1"/>
+	                        <separator colspan="4" string="Stock Moves"/>
+	                        <field colspan="4" name="move_ids" nolabel="1" widget="many2many"/>
+	                    </page>
+	                </notebook>
+	            </form>
+            </field>
+        </record>
+
+        <record id="view_df_sale_offer_filter" model="ir.ui.view">
+            <field name="name">sale.offer.filter</field>
+            <field name="model">sale.order</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Search Sale Offers">
+                    <filter name="filter_offers" icon="STOCK_PASTE" string="Offer" domain="[('state','=','draft')]" help="Offers that haven't yet been converted to sale order"/>
+                    <filter name="filter_pocessed" icon="gtk-paste-v" string="Processed" domain="[('state','=','done_my')]" help="Offers that became a sales order"/>
+                    <separator orientation="vertical"/>
+                    <field name="name" string="Reference"
+                        filter_domain="['|', ('name','ilike',self),('client_order_ref','ilike',self)]"/>
+                    <field name="partner_id"/>
+                    <field name="user_id">
+                        <filter domain="[('user_id','=',uid)]" help="My Sale Orders" icon="terp-personal"/>
+                    </field>
+                    <newline/>
+                    <group expand="0" string="Group By..." groups="base.group_extended">
+                        <filter string="Date" icon="terp-go-month" domain="[]" context="{'group_by':'date_order'}" help="Date Offer" />
+                        <filter string="Customer" icon="terp-personal" domain="[]" context="{'group_by':'partner_id'}" help="Customer" />
+                        <filter string="Salesman" icon="terp-personal" domain="[]" context="{'group_by':'user_id'}" help="Salesman" />
+                        <separator orientation="vertical"/>
+                        <filter string="State" icon="terp-stock_effects-object-colorize" domain="[]" context="{'group_by':'state'}" help="Sale Offer state"/>
+                        <separator orientation="vertical"/>
+                        
+                    </group>
+               </search>
+            </field>
+        </record>
+        
+        <record id="view_df_sale_order_filter" model="ir.ui.view">
+            <field name="name">sale.order.filter</field>
+            <field name="model">sale.order</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Search Sale Orders">
+                    <filter name="filter_manual" icon="terp-dolar_ok!" string="To Invoice" domain="[('state','=','manual')]" help="Orders ready to be invoiced"/>
+                <!--    <separator orientation="vertical"/> -->
+                    <filter icon="terp-check" string="Sales" domain="[('state','=','progress')]" help="Orders in invoicing process"/>
+                    <separator orientation="vertical"/>
+                    <field name="name" string="Reference"
+                        filter_domain="['|', ('name','ilike',self),('client_order_ref','ilike',self)]"/>
+                    <field name="partner_id"/>
+                    <field name="user_id">
+                        <filter domain="[('user_id','=',uid)]" help="My Sale Orders" icon="terp-personal"/>
+                    </field>
+                    <newline/>
+                    <group expand="0" string="Group By..." groups="base.group_extended">
+                        <filter string="Date" icon="terp-go-month" domain="[]" context="{'group_by':'date_order'}" help="Date Order" />
+                        <filter string="Customer" icon="terp-personal" domain="[]" context="{'group_by':'partner_id'}" help="Customer" />
+                        <filter string="Salesman" icon="terp-personal" domain="[]" context="{'group_by':'user_id'}" help="Salesman" />
+                        <separator orientation="vertical"/>
+                        <filter string="State" icon="terp-stock_effects-object-colorize" domain="[]" context="{'group_by':'state'}" help="Sale Order state"/>
+                        <separator orientation="vertical"/>
+                        
+                    </group>
+               </search>
+            </field>
+        </record>
+        
+        <record id="view_df_sale_offer_tree" model="ir.ui.view">
+            <field name="name">df.sale.offer.tree</field>
+            <field name="model">sale.order</field>
+            <field name="type">tree</field>
+            <field name="priority">2</field>
+            <field name="arch" type="xml">
+                <tree string="Sales Offers" colors="grey:state=='cancel_my';blue:state=='draft');red:expired_date" >          
+                    <field name="name" string="Reference"/>
+                    <field name="date_order" string="Date"/>
+                    <field name="partner_id"/>
+                    <field name="user_id"/>
+                    <field name="amount_untaxed" sum="Total Tax Excluded"/>
+                    <field name="amount_total" sum="Total Tax Included"/>
+                    <field name="state" string="State"/>
+<!--  <button name="action_cancel_draft" states="cancel_my" string="Set to Offer" type="object" icon="gtk-yes"/> -->
+                    <button name="cancel" states="draft" string="Cancel Offer" icon="gtk-cancel"/>
+                    <button name="order_done" states="draft" string="Create Sale Order" icon="gtk-go-forward"/>
+                    <field name="expired_date" invisible="1"/>
+                </tree>
+            </field>
+        </record>
+
+		<record id="df_sale_offer_view_calendar" model="ir.ui.view">
+            <field name="name">sale.offer.calendar</field>
+            <field name="model">sale.order</field>
+            <field name="type">calendar</field>
+            <field name="arch" type="xml">
+                <calendar string="Sales Offers" color="state" date_start="date_order">
+                    <field name="partner_id"/>
+                    <field name="amount_total"/>
+                </calendar>
+            </field>
+        </record>
+        
+        <record model="ir.ui.view" id="df_sale_offer_view_graph">
+            <field name="name">sale.offer.graph</field>
+            <field name="model">sale.order</field>
+            <field name="type">graph</field>
+            <field name="arch" type="xml">
+                <graph string="Sales Offers" type="bar">
+                    <field name="partner_id"/>
+                    <field name="amount_total" operator="+"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="view_df_sale_order_tree_inherit" model="ir.ui.view">
+            <field name="name">df.sale.order.tree2</field>
+            <field name="model">sale.order</field>
+            <field name="type">tree</field>
+            <field name="inherit_id" ref="sale.view_order_tree"/>
+            <field name="arch" type="xml">
+                <tree string="Sales Orders" position="attributes">
+                    <attribute name="options">{ "addable": null }</attribute>
+                </tree>
+                <field name="user_id" position="after">
+                	<field name="origin" />
+                </field>
+                <field name="invoiced_rate" position="after">
+                    <field name="invoiced_amount"/>
+                    <field name="expired_date" invisible="1"/>
+                </field>
+                <field name="name" position="attributes">
+                    <attribute name="string">Reference</attribute>
+                </field>
+                <tree string="Sales Orders" position="attributes">
+                    <attribute name="colors">red:expired_date;grey:state=='cancel';blue:state in ('waiting_date','manual');green:state in ('invoice_except','shipping_except')</attribute>
+                </tree>
+                <field name="date_order" position="attributes">
+                    <attribute name="string">Date</attribute>
+                </field>
+                <field name="state" position="attributes">
+                    <attribute name="string">State</attribute>
+                </field>
+                <field name="state" position="after">
+                    <button name="action_cancel" type="object" states="manual,progress" string="Cancel Order" icon="gtk-cancel"/>
+                </field>
+            </field>
+        </record>
+        
+<!-- Changes to openERP menu Sales - entry Sales Orders  -->
+
+        <record id="action_df_sale_offer_form" model="ir.actions.act_window">
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">sale.order</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form,calendar,graph</field>
+            <field name="view_id" ref="view_df_sale_offer_tree" />
+            <field name="search_view_id" ref="view_df_sale_offer_filter"/>
+            <field name="context">{"search_default_filter_offers":1, "document_type":'offer', "state":'draft,done_my'}</field>
+            <field name="domain">['|',('state','=','draft'),('document_type','=','offer')]</field>
+        </record>
+        
+	    <record model="ir.actions.act_window.view" id="action_df_sale_offer_form_tree_view">
+	    	<field name="sequence" eval="1"/>
+	        <field name="view_mode">tree</field>
+	        <field name="view_id" ref="view_df_sale_offer_tree"/>
+	        <field name="act_window_id" ref="action_df_sale_offer_form"/>
+		</record>
+		
+	    <record model="ir.actions.act_window.view" id="action_df_sale_offer_form_form_view">
+	    	<field name="sequence" eval="2"/>
+	        <field name="view_mode">form</field>
+	        <field name="act_window_id" ref="action_df_sale_offer_form"/>
+		</record>		        
+
+	    <record model="ir.actions.act_window.view" id="action_df_sale_offer_form_calendar_view">
+	    	<field name="sequence" eval="3"/>
+	        <field name="view_mode">calendar</field>
+	        <field name="view_id" ref="df_sale_offer_view_calendar"/>
+	        <field name="act_window_id" ref="action_df_sale_offer_form"/>
+		</record>
+	     
+		<record model="ir.actions.act_window.view" id="action_df_sale_offer_form_graph_view">
+		   <field name="sequence" eval="4"/>
+		   <field name="view_mode">graph</field>
+		   <field name="view_id" ref="df_sale_offer_view_graph"/>
+		   <field name="act_window_id" ref="action_df_sale_offer_form"/>
+		</record>     
+         
+        <record id="action_df_sale_order_form" model="ir.actions.act_window">
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">sale.order</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form,calendar,graph</field>
+            <field name="search_view_id" ref="view_df_sale_order_filter"/>
+            <field name="context">{"search_default_filter_manual":1, "document_type":'order', "state":'manual,progress,done'}</field>
+            <field name="domain">['&amp;',('state','!=','draft'),('document_type','=','order')]</field>
+        </record>
+        
+        <record model="ir.actions.act_window.view" id="action_df_sale_order_form_tree_view">
+	    	<field name="sequence" eval="1"/>
+	        <field name="view_mode">tree</field>
+            <field name="view_id" ref="view_df_sale_order_tree_inherit"/>
+	        <field name="act_window_id" ref="action_df_sale_order_form"/>
+		</record>
+		
+	    <record model="ir.actions.act_window.view" id="action_df_sale_order_form_form_view">
+	    	<field name="sequence" eval="2"/>
+	        <field name="view_mode">form</field>
+	        <field name="act_window_id" ref="action_df_sale_order_form"/>
+		</record>
+        
+	    <record model="ir.actions.act_window.view" id="action_df_sale_order_form_calendar_view">
+	    	<field name="sequence" eval="3"/>
+	        <field name="view_mode">calendar</field>
+	        <field name="view_id" ref="sale.view_sale_order_calendar"/>
+	        <field name="act_window_id" ref="action_df_sale_order_form"/>
+		</record>
+	     
+		<record model="ir.actions.act_window.view" id="action_df_sale_order_form_graph_view">
+		   <field name="sequence" eval="4"/>
+		   <field name="view_mode">graph</field>
+		   <field name="view_id" ref="sale.view_sale_order_graph"/>
+		   <field name="act_window_id" ref="action_df_sale_order_form"/>
+		</record>        
+
+		<record id="menu_sale_hide" model="ir.ui.menu.hider">
+			<field name="hidden_items"
+				eval="[(6, 0, [ref('sale.menu_sale_order')])]" />
+		</record>
+
+		<menuitem icon="terp-partner"
+            id="base.menu_base_partner" name="Sales"
+            sequence="5" groups="base.group_sale_salesman,base.group_sale_manager"/>
+		
+		<menuitem id="df_sale_offer_menu" action="action_df_sale_offer_form"
+			name="Offers" parent="base.menu_sales" sequence="3"
+			groups="base.group_sale_salesman,base.group_sale_manager" />
+	
+		<menuitem action="action_df_sale_order_form" id="df_sale_order_menu"
+			name="Orders" parent="base.menu_sales" sequence="4"
+			groups="base.group_sale_salesman,base.group_sale_manager" />        
+
+		<delete model="ir.actions.act_window" search="[('name','=','Make Invoices'),('res_model','=','sale.make.invoice')]"/>
+		
+        <!-- Quitando menu Shop del la entrada Configuracion del modulo Venta-->
+        <delete model="ir.ui.menu" search="[('name','=','Shop')]" />
+        <!-- Quitando menu Miscellaneous -->
+<!--        <delete model="ir.model.data" search="[('name','=','menu_sales_configuration_misc')]" /> -->
+<!--        <delete model="ir.ui.menu" search="[('name','=','Miscellaneous')]" /> -->
+        <!-- Quitando menu Email Templates -->
+<!--        <delete model="ir.model.data" search="[('name','=','menu_email_templates')]" /> -->
+<!--        <delete model="ir.ui.menu" search="[('name','=','Email Templates')]" /> -->
+        <!-- Quitando menu Purchases -->
+<!--        <delete model="ir.model.data" search="[('name','=','menu_purchase_root')]" /> -->
+<!--        <delete model="ir.ui.menu" search="[('name','=','Purchases')]" /> -->
+        
+        <record id="view_df_sale_order_line_tree_inherit" model="ir.ui.view">
+            <field name="name">Sale</field>
+            <field name="model">sale.order.line</field>
+            <field name="inherit_id" ref="sale.view_order_line_tree"/>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <field name="order_id" position="attributes">
+                    <attribute name="string">Reference</attribute>
+                </field>
+            </field>
+        </record>
+        
+        <record id="view_df_sale_report_search_inherit" model="ir.ui.view">
+            <field name="name">sale.report.search</field>
+            <field name="model">sale.report</field>
+            <field name="type">search</field>
+            <field name="inherit_id" ref="sale.view_order_product_search"/>
+            <field name="arch" type="xml">
+                <filter string="Quotations" position="attributes">
+                    <attribute name="domain">[('state','in', ('draft'))]</attribute>
+                    <attribute name="icon">STOCK_PASTE</attribute>
+                    <attribute name="help">Sale Offers</attribute>
+                </filter>
+<!--                 <filter string="Quotations" position="after" > -->
+<!--                     <filter icon="gtk-paste-v" string="Orders"  -->
+<!--                         domain="[('state','in', ('manual', 'progress'))]"  -->
+<!--                         help="Sale Orders"/> -->
+<!--                     <separator orientation="vertical"/> -->
+<!--                 </filter> -->
+                <filter string="Sales" position="attributes">
+                    <attribute name="domain">[('state','not in',('draft','done','cancel', 'done_my', 'cancel_my'))]</attribute>
+                    <attribute name="help">Sale Orders</attribute>
+                </filter>
+                <filter string="Salesman" position="attributes">
+                    <attribute name="help">Salesman</attribute>
+                </filter>
+                <filter string="Partner" position="attributes">
+                    <attribute name="help">Partner</attribute>
+                </filter>
+                <filter string="Product" position="attributes">
+                    <attribute name="help">Product</attribute>
+                </filter>
+                <filter string="Reference UoM" position="attributes">
+                    <attribute name="help">Reference UM</attribute>
+                </filter>
+                <filter string="Category of Product" position="attributes">
+                    <attribute name="help">Category of Product</attribute>
+                </filter>
+                <filter string="Analytic Account" position="attributes">
+                    <attribute name="help">Analytic Account</attribute>
+                </filter>
+                <filter string="State" position="attributes">
+                    <attribute name="help">State</attribute>
+                </filter>
+                <filter string="Shop" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </filter>
+                <filter string="Company" position="attributes">
+                    <attribute name="help">Company</attribute>
+                </filter>
+                <filter string="Day" position="attributes">
+                    <attribute name="help">Ordered date of the document</attribute>
+                </filter>
+                <filter string="Month" position="attributes">
+                    <attribute name="help">Ordered month of the document</attribute>
+                </filter>
+                <filter string="Year" position="attributes">
+                    <attribute name="help">Ordered Year of the document</attribute>
+                </filter>
+            </field>
+        </record>
+        
+         <record id="view_product_pricelist_inherit" model="ir.ui.view">
+            <field name="name">product.pricelist.form</field>
+            <field name="model">product.pricelist</field>
+            <field name="inherit_id" ref="product.product_pricelist_view"/>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <field name="type" position="attributes" >
+                    <attribute name="readonly">True</attribute>
+                </field>
+            </field>
+        </record>
+        
+        
+       <!-- Ocultando menu Payment Term de Contabilidad y agregándolo a la entrada Configuracion del modulo Venta-->
+<!--
+        <record id="menu_payment_term_hide" model="ir.ui.menu.hider">
+			<field name="hidden_items"
+				eval="[(6, 0, [ref('account.menu_action_payment_term_form')])]" />
+
+		</record>
+
+        <menuitem action="account.action_payment_term_form"
+            id="account.menu_action_payment_term_form" parent="base.menu_sale_config_sales"/>
+              
+        
+        
+        -->
+        
+    </data>
+</openerp>

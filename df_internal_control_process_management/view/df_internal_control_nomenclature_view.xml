@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+    <data>
+    
+            <record model="ir.ui.view" id="df_internal_control_unit_process_responsible_tree_view">
+                <field name="name">df.internal.control.unit.process.responsible.tree</field>
+                <field name="model">df.internal.control.unit.process.responsible</field>
+                <field name="type">tree</field>
+                <field name="arch" type="xml">
+                    <tree editable="bottom">
+                        <field name="organizational_unit_id"
+                            on_change="onchange_responsible(organizational_unit_id, context)"
+                            options='{"nocreate": true, "noopen": true}'/>
+                        <field name="responsible_id"
+                            options='{"nocreate":true, "noopen":true}'
+                            attrs="{'readonly':[('organizational_unit_id', '=', '0')]}"
+                            domain="[('company_id', '=', company_id)]"/>
+                        <field name="company_id" invisible="1"/>
+                    </tree>
+                </field>
+            </record>  
+            
+            <record model="ir.ui.view" id="df_internal_control_unit_subprocess_responsible_tree_view">
+                <field name="name">df.internal.control.unit.subprocess.responsible.tree</field>
+                <field name="model">df.internal.control.unit.subprocess.responsible</field>
+                <field name="type">tree</field>
+                <field name="arch" type="xml">
+                    <tree editable="bottom">
+                        <field name="organizational_unit_id"
+                            on_change="onchange_responsible(organizational_unit_id, context)"
+                            options='{"nocreate": true, "noopen": true}'/>
+                        <field name="responsible_id"
+                            options='{"nocreate":true, "noopen":true}'
+                            attrs="{'readonly':[('organizational_unit_id', '=', '0')]}"
+                            domain="[('company_id', '=', company_id)]"/>
+                        <field name="company_id" invisible="1"/>
+                    </tree>
+                </field>
+            </record>    
+            
+    </data>
+</openerp>

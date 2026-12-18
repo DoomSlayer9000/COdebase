@@ -1,0 +1,57 @@
+<?xml version="1.0" ?>
+<openerp>
+<data>
+
+    <!-- Workflow definition -->
+
+    <record model="workflow" id="wkf_analysis">
+     	<field name="name">df.hr.analysis.indicators.wkf</field>
+        <field name="osv">df.hr.analysis.indicators</field>
+        <field name="on_create">True</field>
+    </record>
+
+    <record model="workflow.activity" id="act_draft">
+        <field name="wkf_id" ref="wkf_analysis" />
+        <field name="flow_start">True</field>
+        <field name="name">draft</field>
+        <field name="kind">function</field>
+        <field name="action">analysis_draft()</field>
+        <field name="split_mode">OR</field>                
+    </record>
+
+    <record model="workflow.activity" id="act_validate">
+        <field name="wkf_id" ref="wkf_analysis" />
+        <field name="name">validate</field>
+        <field name="kind">function</field>
+        <field name="action">analysis_validate()</field>
+    </record>
+
+    <record model="workflow.activity" id="act_refuse">
+        <field name="wkf_id" ref="wkf_analysis" />
+        <field name="name">refuse</field>
+        <field name="flow_stop">True</field>
+        <field name="kind">stopall</field>
+    </record>   
+
+    <!--
+        workflow transition
+    -->
+
+    <record model="workflow.transition" id="t1">
+        <field name="act_from" ref="act_draft" />
+        <field name="act_to" ref="act_validate"/>
+        <field name="signal">validate</field>
+        <field name="condition">True</field>
+        <field name="group_id" ref="base.group_hr_manager"/> 
+    </record>
+   
+
+    <record model="workflow.transition" id="t2">
+        <field name="act_from" ref="act_draft" />
+        <field name="act_to" ref="act_refuse" />
+        <field name="signal">refuse</field>
+        <field name="condition">analysis_refuse()</field>
+        <field name="group_id" ref="base.group_hr_manager"/> 
+    </record> 
+</data>
+</openerp>

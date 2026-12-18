@@ -1,0 +1,445 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_treasury_approval
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2013-07-23 14:58+0000\n"
+"PO-Revision-Date: 2013-07-23 14:58+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: df_treasury_approval
+#: help:df.approval.member.wizard,note:0
+msgid "Note of the document"
+msgstr "Nota del documento financiero."
+
+#. module: df_treasury_approval
+#: field:df.finance.document,approval_ids:0
+#: field:df.treasury.credit.letter,approval_ids:0
+#: field:df.treasury.effect,approval_ids:0
+msgid "Approval Member"
+msgstr "Persona que aprueba"
+
+#. module: df_treasury_approval
+#: model:ir.actions.act_window,help:df_treasury_approval.doc_to_approve_action
+msgid "Approve and/or review pending Documents."
+msgstr "Aprobar y/o revisar documentos pendientes."
+
+#. module: df_treasury_approval
+#: view:df.finance.document:0
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.effect:0
+msgid "Approval Members"
+msgstr "Personas que aprueban"
+
+#. module: df_treasury_approval
+#: constraint:df.treasury.effect:0
+msgid "Error: All payment order´s suppliers                     must be equals than effect document´s partner."
+msgstr "Error: El proveedor de la órden de pago y de los documentos de efecto deben coincidir."
+
+#. module: df_treasury_approval
+#: field:df.approval.member,emission_date:0
+msgid "Emission Date"
+msgstr "Fecha de emisión"
+
+#. module: df_treasury_approval
+#: help:df.treasury.credit.letter,approval_ids:0
+msgid "People who pass the credit letter"
+msgstr "People who pass the credit letter"
+
+#. module: df_treasury_approval
+#: help:df.approval.member,member_id:0
+#: help:df.approval.member.config,member_id:0
+msgid "Person who approves"
+msgstr "Persona que aprueba"
+
+#. module: df_treasury_approval
+#: view:df.approval.member:0
+msgid "Un approved Document that are not viewed or reviewed yet"
+msgstr "Documentos aprobados que no han sido vistos o revisado."
+
+#. module: df_treasury_approval
+#: code:addons/df_treasury_approval/df_treasury_approval.py:594
+#: model:ir.model,name:df_treasury_approval.model_df_approval_member_wizard
+#, python-format
+msgid "Approve Document"
+msgstr "Aprobar documento"
+
+#. module: df_treasury_approval
+#: constraint:df.finance.document:0
+msgid "Error! The delevery date cannot be before the emission date and after due date."
+msgstr "¡Error! La fecha de entrega no debe ser anterior a la fecha de emisión, ni posterior a la fecha de vencimiento."
+
+#. module: df_treasury_approval
+#: field:df.approval.member,member_id:0
+#: field:df.approval.member.config,member_id:0
+msgid "Member"
+msgstr "Miembro"
+
+#. module: df_treasury_approval
+#: view:df.approval.member.config:0
+msgid "search: Approvals"
+msgstr "Buscar: Aprobadores"
+
+#. module: df_treasury_approval
+#: model:ir.model,name:df_treasury_approval.model_df_approval_member
+msgid "df.approval.member"
+msgstr "df.aprobador.miembro"
+
+#. module: df_treasury_approval
+#: constraint:df.finance.document:0
+msgid "Error! The sum of the amount of detail lines can not be greater than the amount of the financial document."
+msgstr "¡Error! La suma del importe de las líneas de detalle no debe ser mayor al importe del documento financiero."
+
+#. module: df_treasury_approval
+#: view:df.approval.member:0
+msgid "search: Documents to Approve"
+msgstr "Buscar: Documentos para aprobar"
+
+#. module: df_treasury_approval
+#: field:df.approval.member.wizard,document:0
+msgid "Document"
+msgstr "Documento"
+
+#. module: df_treasury_approval
+#: constraint:df.treasury.effect:0
+msgid "Error! The liquidity date can not be before the emission date."
+msgstr "¡Error! La fecha de liquidez no puede ser anterior a la fecha de emisión."
+
+#. module: df_treasury_approval
+#: view:df.approval.member:0
+msgid "Review & Approve"
+msgstr "Revisar & Aprobar"
+
+#. module: df_treasury_approval
+#: view:df.approval.member:0
+msgid "Documents to Approve"
+msgstr "Documentos para aprobar"
+
+#. module: df_treasury_approval
+#: view:df.approval.member.wizard:0
+msgid "Save"
+msgstr "Guardar"
+
+#. module: df_treasury_approval
+#: field:df.approval.member,cl_approval_id:0
+#: model:ir.model,name:df_treasury_approval.model_df_treasury_credit_letter
+msgid "Credit letter"
+msgstr "Carta de crédito"
+
+#. module: df_treasury_approval
+#: constraint:df.finance.document:0
+#: constraint:df.treasury.credit.letter:0
+#: constraint:df.treasury.effect:0
+msgid "Error! The code must be unique."
+msgstr "¡Error! El código debe ser único."
+
+#. module: df_treasury_approval
+#: constraint:df.treasury.effect:0
+msgid "Error! A document cannot be referenced to the same or a document with terms"
+msgstr "¡Error! Un documento no puede referenciar un documento con plazos, ni a sí mismo."
+
+#. module: df_treasury_approval
+#: constraint:df.treasury.credit.letter:0
+msgid "Error: All payment order´s suppliers                     must be equals than credit letter document´s partner."
+msgstr "Error: Los proveedores de las órdenes de pago y de las cartas de crédito deben coincidir."
+
+#. module: df_treasury_approval
+#: view:df.approval.member.config:0
+#: model:ir.ui.menu,name:df_treasury_approval.configuration_lateral_menu_approve
+msgid "Approvals"
+msgstr "Aprobadores"
+
+#. module: df_treasury_approval
+#: field:df.approval.member,company_bank_account:0
+msgid "Bank account"
+msgstr "Cuenta bancaria"
+
+#. module: df_treasury_approval
+#: constraint:df.finance.document:0
+msgid "Error: All payment order´s suppliers                     must be equals than financial document´s partner."
+msgstr "Error: Todas las órdenes de pago tienen que tener el mismo proveedor que el documento financiero."
+
+#. module: df_treasury_approval
+#: model:ir.model,name:df_treasury_approval.model_df_treasury_effect
+msgid "Effect"
+msgstr "Efecto"
+
+#. module: df_treasury_approval
+#: constraint:df.treasury.effect:0
+msgid "Error: All payment order´s company bank accounts                     must be equals than effect document´s company bank                          account."
+msgstr "Error: Las cuentas bancarias de la compañía de las órdenes de pago y las cuentas bancarias de la compañía de los efectos deben coincidir."
+
+#. module: df_treasury_approval
+#: constraint:df.finance.document:0
+msgid "Error: Have to exist at least one valid                     payment order detail line in the document."
+msgstr "Error: Tiene que existir al menos una línea de detalle de órden de pago válida en el documento."
+
+#. module: df_treasury_approval
+#: constraint:df.treasury.credit.letter:0
+msgid "Error! The principal can not be less than or equal to zero."
+msgstr "¡Error! El principal no puede ser menor o igual a 0."
+
+#. module: df_treasury_approval
+#: constraint:df.treasury.effect:0
+msgid "Error: Have to exist at least one valid                     payment order detail line in the effect document."
+msgstr "Error: Debe existir al menos una línea de detalle de orden de pago válida en el efecto."
+
+#. module: df_treasury_approval
+#: constraint:df.finance.document:0
+msgid "Error! The bank accounts of the document and the cross_references have to be of different currencies."
+msgstr "¡Error! La cuenta bancaria de la compañía del documento y las de los documentos de referencias cruzadas deben tener diferentes monedas."
+
+#. module: df_treasury_approval
+#: field:df.approval.member,ef_approval_id:0
+msgid "Effects"
+msgstr "Efectos"
+
+#. module: df_treasury_approval
+#: field:df.approval.member,member_job_id:0
+#: view:df.approval.member.config:0
+#: field:df.approval.member.config,member_job_id:0
+msgid "Job"
+msgstr "Departamento"
+
+#. module: df_treasury_approval
+#: constraint:df.finance.document:0
+msgid "Error! The bank accounts of the document and the cross_references have to be of different currencies."
+msgstr "¡Error! La cuenta bancaria de la compañía del documento y la de los documentos de referencias cruzadas deben tener diferentes monedas."
+
+#. module: df_treasury_approval
+#: model:res.groups,name:df_treasury_approval.df_group_approval_user
+msgid "Approval"
+msgstr "Aprobador"
+
+#. module: df_treasury_approval
+#: constraint:df.finance.document:0
+#: constraint:df.treasury.credit.letter:0
+msgid "Error! Must be at least one detail line item in the financial document."
+msgstr "¡Error! Debe haber al menos una línea de detalle en el documento financiero."
+
+#. module: df_treasury_approval
+#: constraint:df.treasury.credit.letter:0
+msgid "Error: All payment order´s supplier bank accounts                     must be equals than credit letter document´s partner bank                      accounts."
+msgstr "Error: Las cuentas bancarias del proveedor de las órdenes de pago y las cuentas bancarias del proveedor de las cartas de crédito deben coincidir."
+
+#. module: df_treasury_approval
+#: field:df.approval.member,approved:0
+#: field:df.approval.member.wizard,approved:0
+#: field:df.finance.document,approved:0
+#: field:df.treasury.credit.letter,approved:0
+#: field:df.treasury.effect,approved:0
+msgid "Approved"
+msgstr "Aprobado"
+
+#. module: df_treasury_approval
+#: constraint:df.treasury.effect:0
+msgid "Error: All payment order´s supplier bank accounts                     must be equals than effect document´s partner bank                         accounts."
+msgstr "Error: Las cuentas bancarias del proveedor de las órdenes de pago y las cuentas bancarias del proveedor de los efectos deben coincidir."
+
+#. module: df_treasury_approval
+#: constraint:df.finance.document:0
+msgid "Error! The due date cannot be before the emission date."
+msgstr "¡Error! La fecha de vencimiento no debe ser anterior a la fecha de emisión."
+
+#. module: df_treasury_approval
+#: constraint:df.finance.document:0
+msgid "Error: All reception date´s payment order´s lines                     must be bigger than emmission date´s financial document."
+msgstr "Error: Todas las fechas de recepción de las órdenes de pagos deben ser mayor a la fecha de emisi{on del documento financiero."
+
+#. module: df_treasury_approval
+#: constraint:df.finance.document:0
+msgid "Error! The emission date cannot be after today and before the open date of company bank account."
+msgstr "¡Error! La fecha de emisión no debe ser posterior a la fecha actual, ni anterior a la fecha de apertura de la cuenta bancaria de su compañía."
+
+#. module: df_treasury_approval
+#: view:df.approval.member:0
+msgid "Un approved Document that are viewed or reviewed"
+msgstr "Documento que es visto o revisado."
+
+#. module: df_treasury_approval
+#: constraint:df.treasury.credit.letter:0
+msgid "Error: All reception date´s payment order´s lines                     must be bigger than emmission date´s credit letter                      document."
+msgstr "Error: La fecha de recepción de las líneas de detalle de orden de pago deben ser posteriores a las fechas de emisión de las cartas de crédito."
+
+#. module: df_treasury_approval
+#: constraint:df.finance.document:0
+msgid "Error! The cross-reference document must have the same partner that the base document"
+msgstr "¡Error! El cliente/proveedor del documento referenciado debe ser el mismo que el del documento que lo referencia."
+
+#. module: df_treasury_approval
+#: constraint:df.treasury.credit.letter:0
+msgid "Error: All payment order´s company bank accounts                     must be equals than credit letter document´s company bank                      account."
+msgstr "Error: Las cuentas bancarias de la compañía de la órden de pago y las cuantas bancaria de la compañía de la carta de crédito deben coincidir."
+
+#. module: df_treasury_approval
+#: help:df.treasury.effect,approval_ids:0
+msgid "People who pass the effect"
+msgstr "Persona que aprueba el efecto"
+
+#. module: df_treasury_approval
+#: constraint:df.treasury.credit.letter:0
+#: constraint:df.treasury.effect:0
+msgid "Error! A  payment order detail line only must belong to a term."
+msgstr "Error: Una línea de detalle de órden de pago solamente puede estar asociada a un plazo."
+
+#. module: df_treasury_approval
+#: field:df.approval.member,amount:0
+msgid "Amount"
+msgstr "Importe"
+
+#. module: df_treasury_approval
+#: view:df.finance.document:0
+#: view:df.treasury.credit.letter:0
+#: view:df.treasury.effect:0
+msgid "Approvers"
+msgstr "Aprobadores"
+
+#. module: df_treasury_approval
+#: field:df.approval.member.wizard,note:0
+msgid "Notes"
+msgstr "Notas"
+
+#. module: df_treasury_approval
+#: constraint:df.approval.member:0
+msgid "The member must be unique per document."
+msgstr "El miembro debe ser único por documento."
+
+#. module: df_treasury_approval
+#: constraint:df.treasury.effect:0
+msgid "Error! Liquidity dates of terms can not be equal."
+msgstr "¡Error! Las fechas de liquidez de los plazos no pueden ser iguales."
+
+#. module: df_treasury_approval
+#: help:df.finance.document,approval_ids:0
+msgid "People who pass the document"
+msgstr "Persona que aprueba el documento."
+
+#. module: df_treasury_approval
+#: model:ir.ui.menu,name:df_treasury_approval.configuration_lateral_menu_approve
+msgid "Financial Approvals"
+msgstr "Aprobar documentos financieros"
+
+#. module: df_treasury_approval
+#: field:df.approval.member,member_approve_level:0
+#: field:df.approval.member.config,member_approve_level:0
+msgid "Approve Level"
+msgstr "Nivel de aprobación"
+
+#. module: df_treasury_approval
+#: field:df.approval.member,document:0
+msgid "document"
+msgstr "Documento"
+
+#. module: df_treasury_approval
+#: constraint:df.treasury.effect:0
+msgid "Error: All reception date´s payment order´s lines                     must be bigger than emmission date´s effect document."
+msgstr "Error: Las fechas de recepción de las órdenes de pago deben ser posteriores a las fechas de emisión de los efectos."
+
+#. module: df_treasury_approval
+#: help:df.approval.member,member_job_id:0
+#: help:df.approval.member.config,member_job_id:0
+msgid "Department of person"
+msgstr "Departamento de la persona."
+
+#. module: df_treasury_approval
+#: constraint:df.treasury.credit.letter:0
+msgid "Error! The interest percent can not be less than or equal to zero."
+msgstr "¡Error! El porciento de interés no puede ser menor o igual a 0."
+
+#. module: df_treasury_approval
+#: constraint:df.finance.document:0
+msgid "Error! The bank accounts of the document and their children have to be in the same currency."
+msgstr "¡Error! Las cuentas bancarias de un documento y las subcuentas de estas deben tener la misma moneda."
+
+#. module: df_treasury_approval
+#: model:ir.model,name:df_treasury_approval.model_df_finance_document
+msgid "Base Document"
+msgstr "Documento base"
+
+#. module: df_treasury_approval
+#: field:df.approval.member,df_approval_id:0
+msgid "Finance Document"
+msgstr "Documento financiero"
+
+#. module: df_treasury_approval
+#: constraint:df.finance.document:0
+msgid "Error! The person who receives the document must be different from the person who deliver."
+msgstr "¡Error! La persona que recibe el documento tiene que ser diferente a la persona que lo entrega."
+
+#. module: df_treasury_approval
+#: model:ir.model,name:df_treasury_approval.model_df_approval_member_config
+msgid "df.approval.member.config"
+msgstr "Configuración"
+
+#. module: df_treasury_approval
+#: constraint:df.finance.document:0
+msgid "Error: All payment order´s company bank accounts                     must be equals than financial document´s company                          bank account."
+msgstr "Error: Todas las cuentas bancarias de la empresa de la órden de pago deben ser igual a la cuenta bancaria de la compañía del documento financiero."
+
+#. module: df_treasury_approval
+#: constraint:df.approval.member.config:0
+msgid "The member must be unique per job!"
+msgstr "El miembro tiene que ser único por departamento."
+
+#. module: df_treasury_approval
+#: view:df.approval.member:0
+#: field:df.approval.member,reviewed:0
+#: field:df.approval.member.wizard,reviewed:0
+msgid "Reviewed"
+msgstr "Revisado"
+
+#. module: df_treasury_approval
+#: constraint:df.finance.document:0
+msgid "Error! A document cannot be referenced to the same"
+msgstr "¡Error! Un documento no se debe referenciar a sí mismo."
+
+#. module: df_treasury_approval
+#: constraint:df.finance.document:0
+msgid "Error: All payment order´s supplier bank accounts                     must be equals than financial document´s partner                          bank accounts."
+msgstr "Error: Todas las cuentas bancarias de proveedores de órden de pago deben ser iguales a las cuentas bancarias asociadas de documentos financieros."
+
+#. module: df_treasury_approval
+#: constraint:df.finance.document:0
+msgid "Error! The receipt date cannot be before the emission date and delivery date and after due date."
+msgstr "¡Error! La fecha de recepción no debe ser menor que la fecha de emisión y la fecha de entrega, ni mayor que la fecha de vencimiento."
+
+#. module: df_treasury_approval
+#: view:df.approval.member.wizard:0
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: df_treasury_approval
+#: field:df.approval.member,partner:0
+msgid "Partner"
+msgstr "Empresa"
+
+#. module: df_treasury_approval
+#: view:df.approval.member.wizard:0
+#: help:df.approval.member.wizard,document:0
+#: model:ir.ui.menu,name:df_treasury_approval.configuration_lateral_menu_approve_member
+msgid "Document to approve"
+msgstr "Documento a aprobar"
+
+#. module: df_treasury_approval
+#: view:df.approval.member.config:0
+msgid "Approve"
+msgstr "Aprobador"
+
+#. module: df_treasury_approval
+#: constraint:df.finance.document:0
+msgid "Error! The cross-reference document exists"
+msgstr "¡Error! La referencia cruzada del documento ya ha sido asignada."
+
+#. module: df_treasury_approval
+#: view:df.approval.member:0
+msgid "Un Reviewed"
+msgstr "Sin revisar"
+

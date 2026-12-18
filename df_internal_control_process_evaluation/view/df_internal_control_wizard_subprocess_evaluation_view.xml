@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+    <data>
+        <!-- Subprocess Evaluation -->
+                      
+            <record model="ir.ui.view" id="df_internal_control_wizard_subprocess_evaluation_tree">
+                <field name="name">df.internal.control.wizard.subprocess.evaluation.tree</field>
+                <field name="model">df.internal.control.wizard.subprocess.evaluation</field>
+                <field name="type">tree</field>
+                <field name="arch" type="xml">
+                    <tree string="Evaluations By Subprocess" 
+                        options='{"deletable": false, "addable": false, "selectable": true, "isClarkGable": false}'
+                        colors="black:type_evaluation_index == 1;
+                            blue:type_evaluation_index == 2;
+                            green:type_evaluation_index == 3;
+                            red:type_evaluation_index == 4;">
+                        <field name="subprocess_id"/>
+                        <field name="evaluation_plan_id"/>
+                        <field name="date"/>
+                        <field name="responsible_id"/>
+                        <field name="type_evaluation_id"/>
+                        <field name="result"/>
+                        <field name="type_evaluation_index" invisible="1"/>
+                    </tree>
+                </field>
+            </record>
+            
+            <record model="ir.ui.view" id="df_internal_control_wizard_subprocess_evaluation_search">
+                <field name="name">df.internal.control.wizard.subprocess.evaluation.search</field>
+                <field name="model">df.internal.control.wizard.subprocess.evaluation</field>
+                <field name="type">search</field>
+                <field name="arch" type="xml">
+                    <search>                        
+                        <field name="evaluation_plan_id"/>
+                        <field name="date"/>
+                        <field name="responsible_id"/>
+                        <field name="type_evaluation_id"/>
+                    </search>
+                </field>
+         </record>       
+    </data>
+</openerp>

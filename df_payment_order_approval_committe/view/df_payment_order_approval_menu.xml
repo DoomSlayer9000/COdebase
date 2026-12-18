@@ -1,0 +1,47 @@
+<openerp>
+    <data>
+
+    <!-- Payment Order Approval Committe Main Menu -->
+    <menuitem name="Approval Committee" id="payment_order_approval_committee_menu"
+        parent="df_payment_order.df_payment_order_general_menu"
+        sequence="10" 
+        groups="df_payment_order.group_po_admin,df_payment_order.group_po_committee_approval"/>
+
+    <!-- Payment Order Pendant Lateral Menu -->
+    <menuitem name="Approval Pendant" id="payment_order_pendant_lateral_menu"
+        parent="payment_order_approval_committee_menu" 
+        sequence="20" />
+    <!-- Payment Order Pendant Lateral Submenu Aggrements to Approve -->
+    <menuitem name="Agreements to Approve" id="payment_order_pendant_aggr_apprv"
+        parent="payment_order_pendant_lateral_menu" 
+        sequence="21"
+        action="df_approval_committee.act_agreement_to_approve_action" />
+    <!-- Payment Order Pendant Lateral Submenu Acts to Approve -->
+    <menuitem name="Acts to Approve" id="payment_order_pendant_acts_apprv"
+        parent="payment_order_pendant_lateral_menu" 
+        sequence="22" 
+        action="df_approval_committee.act_to_approve_action" />
+
+    <!-- Acts lateral menu -->
+    <menuitem name="Approval Committee" id="payment_order_approval_committee_acts_menu"
+        parent="payment_order_approval_committee_menu" 
+        sequence="30" />
+    <!-- Actas lateral submenu -->
+    <menuitem name="Acts" id="payment_order_approval_committee_acts_act_menu"
+        parent="payment_order_approval_committee_acts_menu" 
+        sequence="31"
+        action="df_approval_committee.action_approval_committee_act" />
+
+    <!-- Configuration lateral menu -->
+   <!--  <menuitem name="Approval Committee" id="payment_order_configuration_approval_menu"
+        parent="df_payment_order.df_payment_order_configuration_menu" 
+        sequence="40" 
+        groups="df_payment_order.group_po_admin,df_payment_order.group_po_committee_approval"/> -->
+    <!-- Approvers configuration lateral submenu -->
+    <menuitem name="Approvals" id="payment_order_configuration_approve_menu"  
+        parent="df_payment_order.df_payment_order_configuration_menu" 
+        action="df_approval_committee.action_approve_form" 
+        sequence="41"/>
+
+    </data>
+</openerp>

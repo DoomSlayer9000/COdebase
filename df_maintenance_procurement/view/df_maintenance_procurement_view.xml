@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+       
+		<record id="df_maintenance_work_order_procurement_form_view_inherit" model="ir.ui.view">
+		    <field name="name">df.maintenance.work.order.procurement.form.inherit</field>
+            <field name="model">df.maintenance.work.order</field>
+			<field name="inherit_id" ref="df_maintenance.df_maintenance_work_order_form_view" />
+			<field name="arch" type="xml">
+				 <data>				 	
+					<xpath expr="//field[@name='product_ids']/tree" position="replace">					    
+					    <tree string="Products" options='{"modifiers": {"deletable": [["state", "=", "new"]], "isClarkGable": [["state", "=", "new"]]}}'>
+							<field name="product_id"/>
+							<field name="product_req"/>
+							<field name="product_qty"/>
+							<field name="product_uom"/>
+							<field name="price_unit"/>
+							<field name="amount"/>
+						</tree>
+					</xpath>				    				 	
+					<field name='product_ids' position="before">
+					  						
+                        <button name="%(df_work_order_procurement.df_action_work_order_procurement_wizard_form)d" type="action" 
+                                context="{'work_order_id': work_order_id}" string="Request" icon="gtk-media-forward" 
+                                attrs="{'readonly': ['|', ('product_ids','=',False), ('state', '!=', 'open')]}" 
+                                groups="df_maintenance.group_maintenance_planner"/>	
+                         	                        
+					</field>		    
+					<xpath expr="//field[@name='product_ids']/tree/field[@name='amount']" position="before">											    
+					    <field name="type" invisible="1"/>					    
+					    <field name="state" />					    
+                        <button name="make_procurement" type="object" 
+                                context="{'product_id': id}" string="Make Procurement" icon="gtk-media-forward"
+                                attrs="{'invisible': ['|', ('type','!=','product'), ('state','!=','new')]}" 
+                                groups="df_maintenance.group_maintenance_planner"/>
+                        <button name="button_new" string="New" icon="gtk-media-play" 
+                                attrs="{'invisible': [('state','!=','canceled')]}" 
+                                groups="df_maintenance.group_maintenance_planner"/>		                        
+                        <button name="button_done" string="Done" icon="gtk-redo" 
+                                attrs="{'invisible': ['|', ('type','=','product'), ('state','!=','new')]}" 
+                                groups="df_maintenance.group_maintenance_planner"/>
+					</xpath>
+					<xpath expr="//field[@name='product_ids']/form/group[@name='quantity']" position="replace">
+						<group colspan="2" col="4" name="quantity" >													
+							<field name="product_req" 
+								   attrs="{'readonly': [('state','!=','new')]}" />
+							<field name="product_qty"  
+								   attrs="{'readonly': [('type','!=','consu')]}" />
+                        </group>
+					</xpath>
+					<xpath expr="//field[@name='product_ids']/form/group[@name='product']/field[@name='product_id']" position="replace">
+						<field name="product_id" colspan="4" on_change="onchange_product_id(product_id)" attrs="{'readonly': [('state','!=','new')]}"/>                        
+					</xpath>					
+					<xpath expr="//field[@name='product_ids']/form/group[@name='quantity']/field[@name='product_qty']" position="after">					    
+					    <field name="state"/>					    
+					    <field name="type" invisible="1"/>					    
+					</xpath>
+					
+	            </data>
+	        </field>
+	    </record>
+	   
+       
+    </data>
+</openerp>

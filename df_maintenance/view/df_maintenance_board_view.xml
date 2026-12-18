@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+
+        <!-- This board view will be complete by other maintenance_* modules-->
+	    <record id="df_maintenance_board_form_view" model="ir.ui.view">
+	        <field name="name">df.maintenance.board.view</field>
+	        <field name="model">board.board</field>
+	        <field name="type">form</field>
+	        <field name="arch" type="xml">
+	            <form string="Maintenance Board">
+	                <board style="1-1">
+	                    <column/>
+	                    <column/>
+	                </board>
+	            </form>
+	        </field>
+	    </record>
+	    <record id="df_action_maintenance_form" model="ir.actions.act_window">
+	        <field name="name">Maintenance Dashboard</field>
+	        <field name="res_model">board.board</field>
+	        <field name="view_type">form</field>
+	        <field name="view_mode">form</field>
+	        <field name="usage">menu</field>
+	        <field name="view_id" ref="df_maintenance_board_form_view"/>
+	    </record>
+	    <record id="df_maintenance_work_orders_board_form_view" model="ir.ui.view">
+            <field name="name">df.maintenance.work.orders.board</field>
+            <field name="model">board.board</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="df_maintenance_board_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="/form/board/column[1]" position="inside">
+                 <action name="%(df_action_maintenance_work_order_tree)d" string="Current Maintenance Work Orders" domain="[('state','=','open')]"/>
+                </xpath>
+                <xpath expr="/form/board/column[2]" position="inside">
+                 <action name="%(df_action_maintenance_work_order_graph)d" string="Current Maintenance Work Orders by Work Type"/>
+                </xpath>
+                <xpath expr="/form/board/column[1]" position="inside">
+                 <action name="%(df_action_maintenance_work_order_by_responsible_tree)d" string="Current Maintenance Work Orders by Responsible"/>
+                </xpath>
+            </field>
+        </record> 
+    </data>
+</openerp>
+

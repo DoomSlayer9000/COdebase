@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<openerp>
+    <data>
+    	<!-- Finance Operation Search -->
+		<record id="df_finance_operation_search_view" model="ir.ui.view">
+			<field name="name">df.finance.operation.search</field>
+			<field name="model">df.concept</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Search: Finance Operations">
+					<group>
+						<field name="indicator_id" widget="selection"/>
+	                    <!-- <field name="property_account_id" widget="selection"/> -->
+	                    <field name="description"/>
+					</group>
+				</search>
+			</field>
+		</record>
+		<!-- End Finance Operation Search -->
+		
+    	<!-- Finance Operation Form View -->
+        <record model="ir.ui.view" id="df_finance_operation_form_view">
+            <field name="name">df.finance.operation.form</field>
+            <field name="model">df.concept</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Financial operation">
+                	<field name="company_id" groups="base.group_multi_company"/>
+                    <field name="indicator_id" on_change="onchange_desc(indicator_id,context)" />
+                    <field name="property_account_id"/>
+                    <field name="description"/>
+                </form>
+            </field>
+        </record>
+        <!-- End Finance Operation Form View -->
+
+        <!-- Finance Operation Tree View -->
+        <record model="ir.ui.view" id="df_finance_operation_tree_view">
+            <field name="name">df.finance.operation.tree</field>
+            <field name="model">df.concept</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Financial operations">
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="indicator_id"/>
+                    <field name="property_account_id"/>
+                    <field name="description"/>
+                </tree>
+            </field>
+        </record>
+        <!-- Finance Operation Tree View -->
+
+        <!-- Finance Operation Action -->
+	    <record model="ir.actions.act_window" id="df_action_finance_operation_tree">
+			<field name="type">ir.actions.act_window</field>
+        	<field name="res_model">df.concept</field>
+	        <field name="view_type">form</field>
+			<field name="view_id" ref="df_finance_operation_tree_view"/>
+    	    <field name="view_mode">tree,form</field>
+	    </record>
+	    <!-- End Finance Operation Action -->
+
+		<!-- Finance Operation Menu -->
+	    <menuitem name="Financial operations" 
+	    			parent="df_general_configuration_group_menu" 
+	    			id="df_finance_operation_item_menu"
+	    			action="df_action_finance_operation_tree" 
+	    			sequence="1"/>
+	    <!-- End Finance Operation Menu -->
+    </data>
+</openerp>

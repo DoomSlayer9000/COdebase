@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+	
+	       <!-- Cash check Tree -->
+        <record id="df_cash_check_tree_view" model="ir.ui.view">
+            <field name="name">cash.check.tree</field>
+            <field name="model">df.finance.document</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Check">
+                    <field name="company_bank_account_id" />
+                    <field name="type_id" />
+                    <field name="code" />
+                    <field name="parent_id" />
+                    <field name="emission_date" />
+                    <field name="due_date" />
+                    <field name="amount" />
+                    <field name="state" />
+                    
+                </tree>
+            </field>
+        </record>
+        <!-- End Finance Document Tree -->
+        
+	  <!-- Cash check Search Form -->
+      <!-- <record id="df_cash_check_search1" model="ir.ui.view" >
+            <field name="name">df.cash.check.search1</field>
+            <field name="model">df.finance.document</field>
+            <field name="type">search</field>
+             <field name="priority">1</field>
+            <field name="arch" type="xml">
+                <search string="Check">
+                        <filter icon="terp-check"
+                            string="Vinculated"
+                            name="vinculated" help="Draft and Open Acts"
+                            domain="[('parent_id','!=',False)]"
+                        />
+                        <filter icon="terp-gnome-cpu-frequency-applet+"
+                            string="Not vinculated"
+                            name="not_vinculated" help="Open Acts"
+                            domain="[('parent_id','=',False)]"
+                        />
+                        
+                </search>
+            </field>
+        </record-->
+
+		<!--Cash Check Action-->
+		<record id="df_action_C_Check_tree" model="ir.actions.act_window">
+			<field name="name">Check </field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.finance.document</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="context">{'type':'check','nature':'credit','cc_i':True,'pc_i':True,'cbaid_r':True,'paid_r':True,'pad_r':True,'cids_i':True,'dom_t':['check','transfer'],'dom_s':['deposited','processed','confirmed'],'customer':True,'adv_i':1,'pi_i':0}</field>
+			<field name="domain">[('type','=','check'),('nature','=','credit')]</field>
+		</record>
+		<!--End Cash Check Action -->
+		
+		 <record id="df_action_cashchk_tree" model="ir.actions.act_window.view" >
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="df_cash_check_tree_view"/>
+            <field name="act_window_id" ref="df_action_C_Check_tree"/>
+        </record>
+
+		<!-- Cash Check Menu -->
+		<menuitem id="df_cash_check_item_menu" name="Checks"
+			parent="df_cash_group_menu" action="df_action_C_Check_tree"
+            sequence="1" />
+	   <!-- End Cash Check Menu -->
+	</data>
+</openerp>

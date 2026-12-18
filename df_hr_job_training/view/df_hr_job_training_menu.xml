@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>    
+    	<menuitem id="df_hr_job_training_top_menu" parent="hr.menu_hr_root" name="Job training" sequence="30" groups="base.group_hr_manager,base.group_hr_user,group_training_tutor,df_hr_base.group_hr_my_user,base.group_user"/>
+        <menuitem id="df_hr_trained_evaluation_item_menu" parent="df_hr_job_training_top_menu" action="df_hr_trained_evaluation_action" name="Job training evaluation" sequence="2" groups="base.group_hr_manager,base.group_hr_user,group_training_tutor,df_hr_base.group_hr_my_user,base.group_user"/>
+        <menuitem id="df_hr_trained_plan_item_menu" parent="df_hr_job_training_top_menu" action="df_hr_trained_plan_action" name="Job training plan" sequence="1" groups="base.group_hr_manager,base.group_hr_user,group_training_tutor,df_hr_base.group_hr_my_user,base.group_user"/>
+    
+        <menuitem name="Job Training" id="df_hr_classifier_job_training_group_menu" parent="df_hr_base.df_hr_classifier_top_menu" sequence="6" groups="base.group_hr_manager,base.group_hr_user,group_training_tutor"/>
+        <menuitem id="df_hr_training_stage_item_menu"  parent="df_hr_classifier_job_training_group_menu" action="df_hr_training_stage_action" name="Training stages" sequence="19" groups="base.group_hr_manager,base.group_hr_user,group_training_tutor"/>
+        <menuitem id="df_hr_trained_evaluation_domain_item_menu"  parent="df_hr_classifier_job_training_group_menu" action="df_hr_trained_evaluation_domain_action" name="Domains evaluation" sequence="21" groups="base.group_hr_manager,base.group_hr_user,group_training_tutor"/>
+        <menuitem id="df_hr_trained_objective_item_menu"  parent="df_hr_classifier_job_training_group_menu" action="df_hr_trained_objective_action" name="Training objectives" sequence="20" groups="base.group_hr_manager,base.group_hr_user,group_training_tutor"/>
+        
+    </data>
+</openerp> 

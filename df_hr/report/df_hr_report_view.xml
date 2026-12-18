@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>	
+        <!-- Employees with overpassed medical card -->
+        <record model="ir.ui.view" id="df_hr_employee_overpassed_medic_card_date_rpt_view_kanban">
+            <field name="name">df.hr.employee.overpassed.medic.card.date.rpt.view.kanban</field> 
+            <field name="model">df.hr.employee.overpassed.medic.card.date.rpt</field>
+            <field name="type">kanban</field>
+            <field name="arch" type="xml">
+               <kanban>
+               	   <templates>
+		                    <t t-name="kanban-box">
+		                        <div class="oe_employee_vignette">
+		                            <div class="oe_employee_details">
+		                                <h4>
+		                                 <a name="view_employee_details" string="View details" type="object"><b><field name="name"/></b></a>
+                 						</h4>
+		                                <ul>
+		                                    <li t-if="record.code.raw_value">
+		                                    	<span t-if="record.lang.raw_value == 'es'">Código:<field t-if="record.lang.raw_value == 'en'" name="lang"/></span>
+                                            	<span t-if="record.lang.raw_value == 'en'">Code:<field t-if="record.lang.raw_value == 'es'" name="lang"/></span>
+                                            	<field name="code"/>
+                                            </li>
+		                                    <li t-if="record.position_id.raw_value">
+		                                    	<span t-if="record.lang.raw_value == 'es'">Cargo:<field t-if="record.lang.raw_value == 'en'" name="lang"/></span>
+                                            	<span t-if="record.lang.raw_value == 'en'">Position:<field t-if="record.lang.raw_value == 'es'" name="lang"/></span>
+                                            	<field name="position_id"/>
+                                            </li>
+		                                    <li t-if="record.department_id.raw_value">Dep: <field name="department_id"/></li> 
+		                                </ul>
+		                            </div>
+		                        </div>
+		                        <script>
+		                            $('.oe_employee_picture').load(function() { if($(this).width() > $(this).height()) { $(this).addClass('oe_employee_picture_wide') } });
+		                        </script>
+		                    </t>
+		              </templates>
+               </kanban>                 
+            </field>
+        </record> 
+		
+		<record id="df_hr_employee_overpassed_medic_card_date_rpt_action" model="ir.actions.act_window">
+			<field name="name">Employees with medical card overpassed</field>
+			<field name="res_model">df.hr.employee.overpassed.medic.card.date.rpt</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">kanban</field>
+			<field name="limit">10</field>
+			<field name="view_id" ref="df_hr_employee_overpassed_medic_card_date_rpt_view_kanban" />
+		</record>
+				
+	</data>
+</openerp>

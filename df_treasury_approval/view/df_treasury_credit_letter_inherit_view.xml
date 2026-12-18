@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+    
+    <!-- Finance document inherit-->
+    	<!-- Form -->
+    	<record id="df_treasury_credit_letter_inherit_from_view" model="ir.ui.view">
+            <field name="name">treasury.credit.letter.form</field>
+            <field name="model">df.treasury.credit.letter</field>
+            <field name="inherit_id" ref="df_treasury.df_credit_letter_form_view"/>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <data>
+                	<xpath expr="//field[@name='letter_amount']" position="after">
+                		<field name="approved"/>
+	                </xpath>
+	                <xpath expr="///field[@name='credit_letter_ids']" position="attributes">
+                		<attribute name="on_change">onchange_terms_ext(credit_letter_ids,approval_ids,context)</attribute>
+	                </xpath>
+		            <xpath expr="///page[@string='Reference documents']" position="after">
+		                <page string="Approval Members" attrs="{'invisible':['|',('state','not in',['pend_signature']),('parent_id','!=',False)]}">
+                            <field name="approval_ids" widget="one2many" colspan="3" nolabel="1" on_change="onchange_pending_button(credit_letter_ids,approval_ids,context)">
+                                <tree string="Approvers" editable="bottom">
+                                    <field name="member_approve_level" />
+                                    <field name="member_id" on_change="onchange_member_user(member_id, member_job_id,context)"  />
+                                    <field name="member_job_id" on_change="onchange_member_job(member_id, member_job_id,context)" /> 
+                                    <field name="reviewed" readonly="1"/>
+                                    <field name="approved" readonly="1"/>
+                                </tree>
+                                <form string="Approvers">
+                                    <field name="member_approve_level" />
+                                    <field name="member_id" on_change="onchange_member_user(member_id, member_job_id,context)"  />
+                                    <field name="member_job_id" on_change="onchange_member_job(member_id, member_job_id,context)" /> 
+                                    <field name="reviewed" readonly="1"/>
+                                    <field name="approved" readonly="1"/>
+                                </form>
+                            </field>
+                        </page>
+	                </xpath>
+            	</data>   
+            </field>
+        </record>
+    	<!-- End Form -->
+    	
+    	<!-- End Finance document inherit -->
+    
+                
+    </data>
+</openerp>

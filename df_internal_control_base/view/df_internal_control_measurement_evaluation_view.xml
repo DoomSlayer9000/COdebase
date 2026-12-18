@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>   
+            <record model="ir.ui.view" id="df_internal_control_measurement_evaluation_search_view">
+                <field name="name">df.internal.control.evaluation.measurement.search</field>
+                <field name="model">df.internal.control.evaluation.measurement</field>
+                <field name="type">search</field>
+                <field name="arch" type="xml">
+                    <search string="Evaluations measurements">
+                    	<group>	                        
+                    		<filter icon="terp-gtk-go-back-rtl" string="In process" 
+                                    domain="[('state','=','open')]" help="Filter evaluations measures by status in process"/>
+                    		<separator orientation="vertical"/>
+                    		<filter icon="gtk-jump-to" string="Complete" 
+                                    domain="[('state','=','close')]" help="Filter evaluations measures by status complete"/>
+                    		<separator orientation="vertical"/>
+                    		<filter icon="gtk-cancel" string="Failed" 
+                                    domain="[('state','=','cancel')]" help="Filter evaluations measures by status failed"/>
+                    		<separator orientation="vertical"/>
+                    		<filter icon="gtk-go-forward" string="In revision" 
+                                    domain="[('state','=','back_to')]" help="Filter evaluations measures by status in revision"/>
+                    		<separator orientation="vertical"/>
+                    		<field name="measurement_name"/>                    		
+                        </group>
+                    	<newline/>
+                        <group string="Group by..." expand="1">                        
+                            <filter string="Status evaluation measure" icon="gtk-justify-fill" 
+                                    domain="[]" context="{'group_by':'state'}" help="Group by status of evaluation measure"/>
+                        </group>
+                    </search>                        
+                </field>
+            </record>         
+            
+            <record model="ir.ui.view" id="df_internal_control_measurement_evaluation_tree_view">
+                <field name="name">df.internal.control.evaluation.measurement.tree</field>
+                <field name="model">df.internal.control.evaluation.measurement</field>
+                <field name="type">tree</field>                
+                <field name="arch" type="xml">
+                    <tree string="Evaluations measurements" 
+                          colors="blue:(state == 'draft');red:(state == 'cancel');gray:(state == 'close')" 
+                          options='{"deletable": false, "addable": null, "selectable": true}'>
+                        <field name="measurement_name"/>                                                
+                        <field name="type_rule_evaluation_id"/>
+                        <field name="state" select="1"/>        
+                        <button name="evaluation_measurement_open" string="In process" 
+                                    states="draft,back_to" icon="gtk-go-forward" type="function"
+                                    groups="df_internal_control_base.group_internal_control_user,df_internal_control_base.group_internal_control_manager"/>
+                        <button name="evaluation_measurement_back_to" 
+                                    string="Forward to revision" states="open" 
+                                    icon="gtk-go-back" type="function"
+                                    groups="df_internal_control_base.group_internal_control_manager"/>
+                        <button name="evaluation_measurement_close" string="Complete" states="open" 
+                                icon="gtk-jump-to" type="function"
+                                groups="df_internal_control_base.group_internal_control_user,df_internal_control_base.group_internal_control_manager"/>
+                        <button name="evaluation_measurement_cancel" string="Failed" states="open" 
+                                icon="gtk-cancel" type="function"
+                                groups="df_internal_control_base.group_internal_control_user,df_internal_control_base.group_internal_control_manager"/>
+						<button name="evaluation_measurement_hang" string="Hanging" states="open" 
+                                icon="gtk-jump-to" type="function"
+                                groups="df_internal_control_base.group_internal_control_user,df_internal_control_base.group_internal_control_manager"/>                             
+                    </tree>
+                </field>   
+            </record>
+
+           <record model="ir.ui.view" id="df_internal_control_measurement_evaluation_form_view">
+                <field name="name">df.internal.control.evaluation.measurement.form</field>
+                <field name="model">df.internal.control.evaluation.measurement</field>
+                <field name="type">form</field>
+                <field name="arch" type="xml">
+                    <form string="Evaluation measurement" 
+                          options='{"deletable": false, "addable": false, "duplicate": false}'>
+                        <field name="measurement_name" colspan="4"/>                      
+                        <field name="type_rule_evaluation_id" widget="selection" colspan="4"/>
+                        <field name="revision_comment_ids" nolabel="1" colspan="4"/>
+                        <newline/>                          
+                        <group colspan="4" col="6">
+                            <field name="state" widget="statusbar" 
+                                   statusbar_visible="draft,open,close,hang" 
+                                   statusbar_colors='{"back_to":"red", "close":"green", "cancel":"red", "hang":"red"}'/>
+                            <button name="evaluation_measurement_open" string="In process" 
+                                    states="draft,back_to" icon="gtk-go-forward" type="function"
+                                    groups="df_internal_control_base.group_internal_control_manager"/>
+                            <button name="evaluation_measurement_back_to" 
+                                    string="Forward to revision" states="open" 
+                                    icon="gtk-go-back" type="function" 
+                                    groups="df_internal_control_base.group_internal_control_corrector"/>
+                            <button name="evaluation_measurement_close" string="Complete" states="open" 
+                                    icon="gtk-jump-to" type="function"
+                                    groups="df_internal_control_base.group_internal_control_manager"/>
+                            <button name="evaluation_measurement_cancel" string="Failed" states="open"  
+                                    icon="gtk-cancel" type="function"
+                                    groups="df_internal_control_base.group_internal_control_manager"/>
+							<button name="evaluation_measurement_hang" string="Hanging" states="open" 
+                                icon="gtk-jump-to" type="function"/>                                    
+                        </group>                                                                                        
+                    </form>
+                </field>
+            </record>         
+    </data>
+</openerp>

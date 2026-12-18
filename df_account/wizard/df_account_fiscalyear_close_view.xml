@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="df_view_account_fiscalyear_close" model="ir.ui.view">
+			<field name="name">Fiscal Year Close</field>
+            <field name="model">account.fiscalyear.close</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="account.view_account_fiscalyear_close"/>
+			<field name="arch" type="xml">
+				<xpath expr="//field[@name='period_id']" position="after">
+                    <field name="fy3_id" domain="[('fiscalyear_id','=',fy_id),('special','=', True)]"/>
+                </xpath>
+                <xpath expr="//field[@name='report_name']" position="after">
+                    <separator name="df_account_separator" colspan="4" invisible="False"/>
+                    	<field name="black_list"/>
+                    	<field name="black_list_close"/>
+						<field name="df_account_preview" on_change="onchange_account_preview(df_account_preview)" context="{'list_account': black_list, 'list_account_close': black_list_close}" colspan="4">
+							<tree editable="top">
+								<field name="f_account_to_close" invisible="1"/>
+								<field name="f_close_account" invisible="1"/>
+								<field name="detail_account"/>
+								<field name="close_account" options='{"nocreate": true}'/>
+								<field name="account_to_close" options='{"nocreate": true}' on_change="onchange_account_to_close(account_to_close)"/>
+								<field name="currency_id" options='{"rosend": "1"}'/>
+								<field name="df_account_adjust_value"/>
+						   </tree>
+						</field>
+                </xpath>
+           </field>
+        </record>
+        
+        <record id="action_account_fiscalyear_close_nominal" model="ir.actions.act_window">
+            <field name="name">Generate nominal close</field>
+            <field name="res_model">account.fiscalyear.close</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="account.view_account_fiscalyear_close"/>
+            <field name="context">{'nature':'nominal'}</field>
+            <field name="target">new</field>
+        </record>
+        
+        <menuitem action="action_account_fiscalyear_close_nominal"
+            id="menu_wizard_fy_close_nominal"
+            parent="account.menu_account_end_year_treatments" sequence="1"/>
+            
+        <record id="action_account_fiscalyear_close_adjust" model="ir.actions.act_window">
+            <field name="name">Generate account adjust</field>
+            <field name="res_model">account.fiscalyear.close</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="account.view_account_fiscalyear_close"/>
+            <field name="context">{'nature':'adjust'}</field>
+            <field name="target">new</field>
+        </record>
+        
+        <menuitem action="action_account_fiscalyear_close_adjust"
+            id="menu_wizard_fy_close_adjust"
+            parent="account.menu_account_end_year_treatments" sequence="2"/>
+
+    </data>
+</openerp>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+		<record id="view_purchase_payment_order" model="ir.ui.view">
+			<field name="name">Create Payment Order</field>
+			<field name="model">df.payment.order.document.base.wzd</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Create Payment Order">
+					<group colspan="4" col="4">
+						<field name="has_account" invisible="True" />
+						<field name="partner_id" options='{ "nocreate":true }'/>
+						<field name="supplier_bank_account_id" 
+						on_change="onchange_account(supplier_bank_account_id, partner_id, context)"
+						attrs="{'readonly':[('has_account','=',True)]}"/>
+						<newline />
+						<separator string="Documents to Pay/Revovery" colspan="4" />
+						<field name="lines_ids" nolabel="1" colspan="4">
+							<tree options='{"addable": null, "isClarkGable": false}'>
+								<field name="name" />
+								<field name="date" />
+								<field name="partner_bank_id" />
+								<field name="total" />
+							</tree>
+                            <form string="Documents to Pay/Revovery" >
+								<field name="name" />
+								<field name="date" />
+								<field name="partner_bank_id" />
+								<field name="total" />
+                                <field name="payment_term_id" />
+							</form>
+						</field>
+					</group>
+					<group col="6">
+						<label string=" " colspan="4" />
+						<button special="cancel" string="Cancel" icon="gtk-cancel" />
+						<button name="create_order" string="Create"
+							type="object" icon="gtk-convert" />
+					</group>
+
+				</form>
+			</field>
+		</record>
+
+	</data>
+</openerp>
+

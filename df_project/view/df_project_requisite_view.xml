@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+		<!-- Search View -->
+		<record model="ir.ui.view" id="df_requisite_search_view">
+			<field name="name">df.requisite.search</field>
+			<field name="model">df.project.requisite</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Requisite">
+					<field name="name" />
+					<field name="description" />
+					<field name="requisite_type" />
+					<field name="date" />
+					<newline />
+					<group expand="0" string="Group By...">
+						<filter string="Type" domain="[]"
+							context="{'group_by':'requisite_type'}" help="Group by type" />
+					</group>
+				</search>
+			</field>
+		</record>
+
+		<!-- Form View -->
+		<record model="ir.ui.view" id="df_requisite_form_view">
+			<field name="name">df.requisite.search</field>
+			<field name="model">df.project.requisite</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Requisite">
+					<group colspan="6" col="4">
+						<field name="name" />
+						<field name="requisite_type" />
+						<field name="date" />
+						<field colspan="4" name="description" />
+					</group>
+
+				</form>
+			</field>
+		</record>
+
+		<!-- Tree View -->
+		<record model="ir.ui.view" id="df_requisite_tree_view">
+			<field name="name">df.requisite.tree</field>
+			<field name="model">df.project.requisite</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Requisites">
+					<field name="name" />
+					<field name="description" />
+					<field name="requisite_type" />
+					<field name="date" />
+				</tree>
+			</field>
+		</record>
+
+		<!-- Action -->
+		<record model="ir.actions.act_window" id="df_action_desoft_requisite_view">
+			<field name="res_model">df.project.requisite</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="help">The requirements are all the functionality that the
+				product should have. This section allows you to manage all product
+				requirements.</field>
+		</record>
+		<!--Requisite -->
+		<!--Complexity -->
+		<!-- Search View -->
+		<record model="ir.ui.view" id="df_complexity_requisite_search_view">
+			<field name="name">df.complexity.requisite.search</field>
+			<field name="model">df.project.complexity.requisite</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Complexity of requisite">
+					<field name="name" />
+				</search>
+			</field>
+		</record>
+
+		<!-- Form View -->
+<!-- 		<record model="ir.ui.view" id="df_complexity_requisite_form_view"> -->
+<!-- 			<field name="name">df.complexity.requisite.form</field> -->
+<!-- 			<field name="model">df.project.complexity.requisite</field> -->
+<!-- 			<field name="type">form</field> -->
+<!-- 			<field name="arch" type="xml"> -->
+<!-- 				<form string="Complexity of requisite" col="8"> -->
+<!-- 					<field colspan="4" name="name" -->
+<!-- 						options='{"regex": "^[A-Z a-z áéíóúÁÉÍÓÚ]+$", "msgRegex": "It should only contain strings"}' -->
+<!-- 						required="True" /> -->
+<!-- 				</form> -->
+<!-- 			</field> -->
+<!-- 		</record> -->
+
+		<!-- Tree View -->
+		<record model="ir.ui.view" id="df_complexity_requisite_tree_view">
+			<field name="name">df.complexity.requisite.tree</field>
+			<field name="model">df.project.complexity.requisite</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Complexity of requisites" editable="top">
+					<field name="name" options='{"regex": "^[A-Z a-z áéíóúÁÉÍÓÚ]+$", "msgRegex": "It should only contain strings"}'
+						required="True"  />
+				</tree>
+			</field>
+		</record>
+
+		<!-- Action -->
+		<record model="ir.actions.act_window" id="df_action_complexity_requisite_risk_view">
+			<field name="res_model">df.project.complexity.requisite</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="help">A complexity nomenclator must be used to register
+				requisite.</field>
+		</record>
+
+		<!--Priority -->
+		<!-- Search View -->
+		<record model="ir.ui.view" id="df_requisite_priority_search_view">
+			<field name="name">df.requisite.priority.search</field>
+			<field name="model">df.project.requisite.priority</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Priority">
+					<field name="name" />
+				</search>
+			</field>
+		</record>
+
+		<!-- Form View -->
+<!-- 		<record model="ir.ui.view" id="view_desoft_requisite_priority_form_view"> -->
+<!-- 			<field name="name">df.requisite.priority.form</field> -->
+<!-- 			<field name="model">df.project.requisite.priority</field> -->
+<!-- 			<field name="type">form</field> -->
+<!-- 			<field name="arch" type="xml"> -->
+<!-- 				<form string="Priority" col="8"> -->
+<!-- 					<field colspan="4" name="name" -->
+<!-- 						options='{"regex": "^[A-Z a-z áéíóúÁÉÍÓÚ]+$", "msgRegex": "It should only contain strings"}' -->
+<!-- 						required="True" /> -->
+<!-- 				</form> -->
+<!-- 			</field> -->
+<!-- 		</record> -->
+
+		<!-- Tree View -->
+		<record model="ir.ui.view" id="view_desoft_requisite_priority_tree_view">
+			<field name="name">df.requisite.priority.tree</field>
+			<field name="model">df.project.requisite.priority</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Priorities" editable="top">
+					<field name="name" options='{"regex": "^[A-Z a-z áéíóúÁÉÍÓÚ]+$", "msgRegex": "It should only contain strings"}'
+						required="True" />
+				</tree>
+			</field>
+		</record>
+
+		<!-- Action -->
+		<record model="ir.actions.act_window" id="df_action_requisite_priority_view">
+			<field name="res_model">df.project.requisite.priority</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="help">Nomenclator that define requisite's priority in the
+				project.</field>
+		</record>
+
+
+
+		<!--State -->
+		<!-- Search View -->
+		<record model="ir.ui.view" id="df_requisite_state_search_view">
+			<field name="name">df.requisite.state.search</field>
+			<field name="model">df.project.requisite.state</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="State">
+					<field name="name" />
+				</search>
+			</field>
+		</record>
+
+		<!-- Form View -->
+		<record model="ir.ui.view" id="df_requisite_state_form_view">
+			<field name="name">df.requisite.state.form</field>
+			<field name="model">df.project.requisite.state</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="State" col="8">
+					<field colspan="4" name="name" select="1" required="True" />
+				</form>
+			</field>
+		</record>
+
+		<!-- Tree View -->
+		<record model="ir.ui.view" id="df_requisite_state_tree_view">
+			<field name="name">df.requisite.state.tree</field>
+			<field name="model">df.project.requisite.state</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="States" editable="top">
+					<field name="name" select="1" required="True" />
+				</tree>
+			</field>
+		</record>
+
+		<!-- Action -->
+		<record model="ir.actions.act_window" id="df_action_requisite_state_view">
+			<field name="res_model">df.project.requisite.state</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="help">Nomenclator that define the requisite's state.
+			</field>
+		</record>
+
+		<!--Type of requisite -->
+		<!-- Search View -->
+		<record model="ir.ui.view" id="df_requisite_type_search_view">
+			<field name="name">df.requisite.type.search</field>
+			<field name="model">df.project.requisite.type</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Type of Requisite">
+					<field name="name" string="Type of Requisite" />
+					<field name="description" string="Description" />
+
+				</search>
+			</field>
+		</record>
+
+		<!-- Form View -->
+		<record model="ir.ui.view" id="df_requisite_type_form_view">
+			<field name="name">df.requisite.type.form</field>
+			<field name="model">df.project.requisite.type</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Type of Requisite" col="8">
+					<field colspan="8" name="name" string="Type of Requisite"
+						required="True" />
+					<field colspan="8" name="description" string="Description" />
+
+
+				</form>
+			</field>
+		</record>
+
+		<!-- Tree View -->
+		<record model="ir.ui.view" id="df_requisite_type_tree_view">
+			<field name="name">df.requisite.type.tree</field>
+			<field name="model">df.project.requisite.type</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Types of Requisites">
+					<field name="name" string="Type of Requisite" />
+					<field name="description" string="Description" />
+
+				</tree>
+			</field>
+		</record>
+
+		<!-- Action -->
+		<record model="ir.actions.act_window" id="df_actions_requisite_type_view">
+			<field name="res_model">df.project.requisite.type</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+			<field name="help"></field>
+		</record>
+
+
+		<!--Main Menu -->
+		<menuitem id="df_requisites_top_menu" parent="project.menu_definitions"
+			sequence="1" name="Requisites" />
+
+		<!--Type of requisite -->
+		<menuitem id="df_requisites_type_item_menu" parent="df_requisites_top_menu"
+			sequence="1" action="df_actions_requisite_type_view" name="Types of Requisites" />
+
+		<!--Requisite -->
+		<menuitem id="df_requisite_item_menu" parent="df_requisites_top_menu"
+			sequence="2" action="df_action_desoft_requisite_view" name="Requisites" />
+
+		<!--Complexity -->
+		<menuitem id="df_complexity_item_menu" parent="df_requisites_top_menu"
+			sequence="3" action="df_action_complexity_requisite_risk_view" name="Complexities" />
+
+		<!--Priority -->
+		<menuitem id="df_priorities_item_menu" parent="df_requisites_top_menu"
+			sequence="4" action="df_action_requisite_priority_view" name="Priorities" />
+
+		<!--State -->
+		<menuitem id="df_states_item_menu" parent="df_requisites_top_menu"
+			sequence="5" action="df_action_requisite_state_view" name="States" />
+
+	</data>
+</openerp>
+

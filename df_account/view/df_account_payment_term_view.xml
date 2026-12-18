@@ -1,0 +1,19 @@
+<openerp>
+    <data>
+	
+    =====================================
+    Account payment term line redefitinition
+    =====================================
+        <record id="df_account_payment_term_line_form_view_inherit" model="ir.ui.view">
+            <field name="name">df.account.payment.term.line.form.inherit</field>
+            <field name="model">account.payment.term.line</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="account.view_payment_term_line_form"/>
+            <field name="arch" type="xml">
+                <field name="sequence" position="replace">
+                    <field name="sequence" on_change="onchange_sequence(sequence)"/>
+                </field>
+            </field>
+        </record>
+  	</data>
+</openerp>

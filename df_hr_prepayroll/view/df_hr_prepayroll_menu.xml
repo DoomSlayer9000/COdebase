@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data>
+	
+	    <!-- Deleting menus from hr_holidays -->
+	    <delete model="ir.ui.menu" search="[('name','=','Leave Requests'),('parent_id','=','Leaves')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Leave Requests to Approve'),('parent_id','=','Leaves')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Allocation Requests'),('parent_id','=','Leaves')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Leaves Summary'),('parent_id','=','Leaves')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Leave Type'),('parent_id','=','Leaves')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Leaves'),('parent_id','=','Configuration')]"/>
+        <delete model="ir.ui.menu" search="[('name','=','Leaves by Department'),('parent_id','=','Leaves')]"/>
+        <delete model="ir.ui.menu" search="[('name','=','Leaves Analysis'),('parent_id','=','Leaves')]"/>
+        <delete model="ir.ui.menu" search="[('name','=','Leaves'),('parent_id','=','Reporting')]"/>
+        
+        <delete model="ir.ui.view" search="[('name','=','hr.employee.leave.form.inherit')]" />
+	    <delete model="ir.ui.view" search="[('name','=','HR - Employees Kanban with leave status')]" />
+	    <delete model="ir.ui.view" search="[('name','=','board.hr.holidays.leave.month.form')]" />
+	    <delete model="ir.ui.view" search="[('name','=','board.hr.holidays.manager.form')]" />
+	    <delete model="ir.ui.view" search="[('name','=','hr.employee.leave.tree')]" />
+	    
+	    <delete model="ir.actions.todo" search="[('action_id','=',ref('hr_holidays.hr_holidays_leaves_assign_legal'))]" /> 		    
+	    <delete model="ir.actions.act_window" search="[('name','=','Employee\'s Holidays'),('res_model','=','hr.holidays.summary.employee')]"/>
+	    <delete model="ir.actions.act_window" search="[('name','=','Leaves'),('res_model','=','hr.holidays')]"/>
+	  
+        
+	    <!-- Deleting menus from hr_payroll --> 
+	    <delete model="ir.ui.menu" search="[('name','=','Salary Structures Hierarchy'),('parent_id','=','Payroll')]" />
+        <delete model="ir.ui.menu" search="[('name','=','Salary Rule Categories Hierarchy'),('parent_id','=','Payroll')]" />
+        <delete model="ir.ui.menu" search="[('name','=','Contribution Registers'),('parent_id','=','Payroll')]" />
+        <delete model="ir.ui.menu" search="[('name','=','Salary Rule Categories'),('parent_id','=','Payroll')]" />
+		
+		<delete model="ir.ui.menu" search="[('name','=','Employee Payslips'),('parent_id','=','Payroll')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Payslips Batches'),('parent_id','=','Payroll')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Salary Rules'),('parent_id','=','Payroll')]" />
+		<delete model="ir.ui.menu" search="[('name','=','Salary Structures'),('parent_id','=','Payroll')]" />
+		
+		<delete model="ir.actions.act_window" search="[('name','=','Payslips'),('res_model','=','hr.payslip')]"/>
+		
+ 	    <!-- Parent menu on a prepayroll 
+	       	=============================== -->
+ 	    <menuitem id="df_hr_prepayroll_top_menu" parent="hr.menu_hr_root" name="Prepayroll" sequence="70" groups="base.group_hr_user"/>
+ 	    
+ 	    <!-- Menu of the register of closing of prepayroll
+	       	============================================== -->
+ 	    <menuitem id="df_hr_prepayroll_item_menu" parent="df_hr_prepayroll_top_menu" name="Prepayroll" sequence="60" action="df_hr_prepayroll_action" groups="base.group_hr_user"/>
+ 	    
+ 	    <!-- Menu of the periods of payment
+	       	=============================== -->
+ 	    <menuitem id="df_hr_prepayroll_pay_period" parent="df_hr_prepayroll_top_menu" name="Pay periods" sequence="10" action="df_hr_pay_period_action" groups="base.group_hr_user"/>
+ 	    
+ 	    <!-- Menu huge of the elements of configuration of the prepayroll
+	       	============================================================= -->
+ 	    <menuitem id="df_hr_prepayroll_configure_menu" parent="hr.menu_hr_configuration" name="Prepayroll" sequence="1" groups="base.group_hr_user"/>
+ 	    
+ 	    <!--Menu huge of the reports of the prepayroll
+	       	========================================== -->
+ 	    <menuitem id="df_hr_prepayroll_report_menu" parent="hr.menu_hr_reporting" name="Prepayroll" sequence="2" groups="base.group_hr_user"/>
+ 	     
+ 	</data>
+</openerp> 

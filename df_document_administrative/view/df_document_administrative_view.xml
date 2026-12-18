@@ -1,0 +1,295 @@
+<openerp>
+	<data>
+		
+		<record id="view_list_documents_version" model="ir.ui.view">
+			<field name="name">Document Versions</field>
+			<field name="model">df.change.document.administrative.version</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="">
+					<group colspan="2" col="1">
+						<separator string="This wizard will change the document version" />
+						<newline />
+						<field name="domain_condition" invisible="1" select="1" />
+						<field name="version_id" select="1" nolabel="1" width="300"
+							options='{"nocreate": true}' domain="[('id','in',eval(domain_condition))]" />
+					</group>
+					<newline />
+					<group colspan="2" col="2">
+						<button special="cancel" string="Cancel" icon="gtk-cancel" />
+						<button name="change_version" string="Change Version"
+							attrs="{'readonly':[('version_id','=', False)]}" type="object"
+							icon="terp-stock_effects-object-colorize" />
+					</group>
+				</form>
+			</field>
+		</record>
+		
+		<record id="document_administrative_versions" model="ir.actions.act_window">
+			<field name="name">Change Version</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">df.change.document.administrative.version</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form</field>
+			<field name="view_id" ref="view_list_documents_version" />
+			<field name="context">False</field>
+			<field name="target">new</field>
+		</record>
+		
+		<!-- Search View -->
+		<record model="ir.ui.view" id="df_document_administrative_search_view">
+			<field name="name">df.document.administrative.search.view</field>
+			<field name="model">df.document.administrative</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Administratives Documents">
+					<group colspan="2" col="4">
+						<field name="name" string="Name" colspan="4" />
+						<field name="number" string="Number" />
+						<field name="document_type_id" string="Documentary" />	
+						<field name="create_date" string="Create Date" />
+					</group>
+					<newline/>
+					<group colspan="2" col="4">
+						<field name="responsible_id" string="Responsible" />
+						<field name="state" string="State" />
+						<field name="index_content" string="Index Content" />
+						<field name="parent_id" string="Parent Element"/>
+					</group>
+					<newline/>
+					<group expand="0" string="Group By...">
+						<filter string="State" icon="STOCK_GO_FORWARD" domain="[]" context="{'group_by':'state'}"
+							help="Group by State" />
+						<filter string="Documentary" icon="gtk-file" domain="[]" context="{'group_by':'document_type_id'}"
+							help="Group by Documentary" />
+						<filter string="Responsible" icon="terp-personal" domain="[]" context="{'group_by':'responsible_id'}"
+							help="Group by Responsible" />
+					</group>
+				</search>
+			</field>
+		</record>
+
+		<!-- Form View mod -->
+		<!--
+			Vista form de los documentos que van a estar en el archivo de gestion
+			y su informacion es administrativa. No se pudo utilizar la herencia de
+			vistas ya al usarse esta vista que debe heredar de la vista de formulario
+			de los documentos de infomarcion de apoyo y esta a su vez hereda de la
+			vista de ir.attachment los resultados no fueron los esperados.
+			-->
+		<record model="ir.ui.view" id="df_document_administrative_form_view">
+			<field name="name">df.document.administrative.form.view</field>
+			<field name="model">df.document.administrative</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Document file">
+					<group col="4">
+						<notebook colspan="4">
+							<page string="General Information">
+								<group col="2" colspan="2">
+									<group col="2" colspan="1">
+										<field name="datas" filename="datas_fname"
+											attrs="{'invisible':[('means_of_production','=','template')]}" />
+										<field name="datas_fname" string="Name" 
+											required="True"
+											attrs="{'invisible':[('means_of_production','=','template')]}" />
+										<field colspan="4" name="create_uid" invisible='1' />
+										<field name="parent_id" string="Parent Dossier" required="True" 
+										       domain="[('classification_type','in',('0','5','6'))]"/>
+										<field colspan="2" name="classification" string="Classification"
+											required="1" />
+										<field colspan="2" name="state" string="Document State"
+											required="True" invisible="1"/>
+										<field name="support_id" string="Support" required="True" />
+									</group>
+									<group col="2" colspan="1">
+										<field name="means_of_production" string="Means of Production"
+											required="True" />
+										<field colspan="2" name="document_type_id" options='{"nocreate": true}'
+											string="Documentary" select="1"
+											attrs="{'invisible':[('means_of_production','!=','template')],
+											'required':[('means_of_production','==','template')]}" />
+										<field colspan="2" name="dynamic_model_id" string="Register"
+											select="1"
+											attrs="{'invisible':[('means_of_production','!=','template')],
+											'required':[('means_of_production','==','template')]}" />
+										<field colspan="2" name="procedence_id" string="Procedence"
+											select="1" required="True" />
+										<field colspan="2" name="issue" string="Issue"
+											required="True" />
+									</group>
+									<separator string="Document Attachment" colspan="4" />
+									<field colspan="4" name="associated_doc_ids" string="Associated documents" nolabel="1"
+										domain="[('id', '!=', active_id)]" >
+										<tree string="Documents files">
+											<field name="name" string="Name" colspan="4" />
+											<field name="number" string="Number" />
+											<field name="document_type_id" string="Documentary" />
+											<field name="create_date" string="Create Date" />
+											<field name="responsible_id" string="Responsible" />
+											<field name="active_version" invisible="1" />
+											<button name="%(document_administrative_versions)d" string="Change document version"
+												type="action" icon="gtk-ok" />
+											<button name="change_version" string="Version"
+												type="object" icon="STOCK_SORT_ASCENDING" />											
+										</tree>
+										</field>
+									<separator string="Key Words Document" colspan="4" />
+									<field colspan="4" name="keywords_ids" string="Key Words Document" nolabel="1"/>									
+								</group>
+
+							</page>
+
+							<page string="Label">
+								<field colspan="2" name="number" string="Number"
+									required="False" />
+								<field colspan="1" name="create_date" string="Input date"
+									readonly="True" />
+								
+								<field colspan="1" name="pending_date" string="Pending date" />
+								
+								<field colspan="2" name="responsible_id" 
+									attrs="{'required':[('pending_date','!=','')]}" />
+								
+								<field colspan="2" name="location" string="Location" />
+							</page>
+							<page string="Response Document" attrs="{'invisible':[('state','in',('created'))]}" >
+								<field name="response_doc" filename="response_doc_fname" attrs="{'readonly':[('state','in',('processed','supervised'))]}"/>
+								<field name="response_doc_fname"  attrs="{'readonly':[('state','in',('processed','supervised'))]}"/>
+							</page>
+							<page string="Notes" attrs="{'invisible':[('state','in',('created'))]}">
+								<field name="notes_ids"  />
+							</page>
+						</notebook>
+						<field name="state" readonly="1" widget="statusbar" />
+						<button name="to_in_process" type="workflow" string="To In Process" icon="gtk-go-forward" attrs="{'invisible':[('state','!=','created')]}"  />
+						<button name="to_processed" string="To Processed" type="workflow" icon="gtk-go-forward" attrs="{'invisible':[('state','!=','inprocess')]}"/>
+						<button name="to_revised" string="Accept" type="workflow" icon="gtk-jump-to" attrs="{'invisible':[('state','!=','processed')]}"/>
+						<button name="to_refuse" string="Refuse" type="workflow"  icon="gtk-cancel" attrs="{'invisible':[('state','!=','processed')]}"/>
+											
+					</group>
+					
+				</form>
+			</field>
+		</record>
+
+		<!-- Tree View -->
+		<record model="ir.ui.view" id="df_document_file_versions_tree_view">
+			<field name="name">df.document.file.versions.tree.view</field>
+			<field name="model">df.document.administrative</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Documents files">					
+					<field name="name" string="Name" colspan="4" />
+					<field name="number" string="Number" />
+					<field name="create_uid" string="Creator" />
+					<field name="create_date" string="Create Date" />					
+					<field name="responsible_id" string="Responsible" />
+					<field name="state" string="State" />
+				</tree>				
+			</field>
+		</record>
+		
+		<record model="ir.ui.view" id="df_document_administrative_tree_view">
+			<field name="name">df.document.administrative.tree.view</field>
+			<field name="model">df.document.administrative</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml" >
+				<tree string="Documents files">
+					<field name="datas_fname" string="Name" colspan="4" />
+					<field name="number" string="Number" />
+					<field name="document_type_id" string="Documentary" />
+					<field name="create_date" string="Create Date" />
+					<field name="responsible_id" string="Responsible" />
+					<field name="state" string="State" />
+					<field name="active_version" invisible="1" />
+					<button name="%(document_administrative_versions)d" string="Change document version"
+						type="action" icon="terp-stock_effects-object-colorize" />
+					<button name="change_version" string="Version"
+						type="object" icon="gtk-copy" />
+					<button name="df_action_document_admin_version" string="View document version"
+						type="object" icon="STOCK_OPEN" />
+					<button name="persist" string="Persist"
+						type="object" icon="STOCK_APPLY" />
+				</tree>
+			</field>
+		</record>
+		
+		<record model="ir.actions.act_window" id="df_action_search_document_file_tree">
+			<field name="name">Documents</field>
+			<field name="res_model">df.document.administrative</field>
+			<field name="view_type">form</field>
+			<field name="view_id" ref="df_document_administrative_tree_view" />			
+			<field name="view_mode">tree,form</field>
+			<field name="domain">[('create_uid', '=', uid),('active_version','=',True)]</field>
+		</record>
+		
+		
+		<!-- Tree View -->
+		<record model="ir.ui.view" id="df_document_processed_administrative_tree_view">
+			<field name="name">df.document.administrative.processed.tree.view</field>
+			<field name="model">df.document.administrative</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Processed Documents" options='{"deletable": false, "addable": null}'>
+					<field name="name" string="Name" colspan="4" />
+					<field name="number" string="Number" />
+					<field name="document_type_id" string="Documentary" />
+					<field name="create_date" string="Create Date" />
+					<field name="responsible_id" string="Responsible" />
+					<field name="state" string="State" />
+				</tree>
+			</field>
+		</record>
+		
+		<!-- Action para mostrar los documentos relacionados de un usuario-->
+		<record model="ir.actions.act_window" id="df_action_related_document_file_tree">
+			<field name="name">Processed Documents</field>
+			<field name="res_model">df.document.administrative</field>
+			<field name="view_type">form</field>
+			<field name="view_id"
+				ref="df_document_processed_administrative_tree_view" />
+			<field name="search_view_id"
+				ref="df_document_administrative_search_view" />
+			<field name="view_mode">tree,form</field>
+			<field name="domain">[('state','=','inprocess'),('responsible_id','=',context.get('uid',False))]</field>
+			
+		</record>
+		
+		<act_window 
+			domain="[('parent_id', '=', context.get('active_id', False)),('active_version','=',True)]"
+			context="{'parent_id': context.get('active_id', False), 'res_model': context.get('res_model'), 'res_id': context.get('res_id', False)}" 
+			id="df_action_document_administrative_form1" 
+			view_id="df_document_administrative_tree_view"
+			name="Related Documents"
+			res_model="df.document.administrative" 
+			src_model="df.document.classification"/>
+
+		
+		
+		
+
+		
+		
+		<!-- Action transsaction -->
+		<!--				<record id="action_transferir" model="ir.actions.server">
+				<field name="name">Transaction</field>
+				<field name="model_id" ref="model_df_document_administrative" />
+				<field name="state">code</field>
+				<field name="code">df.document.central.transactionDoc(cr, uid, context=context)</field>
+			</record>
+			<record id="ir_open_partial_move_wizard_central" model="ir.values">
+				<field eval="'client_action_multi'" name="key2" />
+				<field eval="'df.document.administrative'" name="model" />
+				<field name="name">Transaction</field>
+				<field eval="'ir.actions.server,%d'%action_transferir" name="value" />
+			</record>
+-->
+		<!-- ejemplo de accion en el panel lateral derecho <act_window id="action_documents_related" 
+			multi="True" key2="client_action_multi" name="Related Documents" res_model="ir.attachment" 
+			src_model="document.directory" view_mode="form" target="new" view_type="form" 
+			/> -->
+
+	</data>
+</openerp>
+

@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+         <record id="df_failure_report_tree_view" model="ir.ui.view">
+            <field name="name">df.failure.report.tree.view</field>
+            <field name="model">df.failure.report</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Failure Analysis">
+                    <field name="day" invisible="1"/>
+                    <field name="name" invisible="1"/>
+                    <field name="month" invisible="1"/>
+                    <field name="object_id" invisible="1"/>
+                    <field name="object_category_id" invisible="1"/>
+                    <field name="failure_type_id" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name="qty" sum="Total"/>
+                    <field name="perc" sum="Total"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="df_failure_report_search_view" model="ir.ui.view">
+        <field name="name">df.failure.report.search.view</field>
+        <field name="model">df.failure.report</field>
+        <field name="type">search</field>
+        <field name="arch" type="xml">
+            <search string="Failure Analysis">
+                <group>
+	                <filter icon="terp-go-year" string="Year"
+	                name="year"
+	                domain="[('name','=', time.strftime('%%Y'))]"
+	                help="Search in current year"/>
+	                <separator orientation="vertical"/>
+	                <filter icon="terp-go-month" string="Month"
+	                        name="month"
+	                        domain="[('month','=', datetime.date.today().strftime('%%m')), ('name','=', time.strftime('%%Y'))]"
+	                        help="Search in  current month"/>
+	                <filter icon="terp-go-month"
+	                         string="Month-1"
+	                         domain="[('date','&lt;', (datetime.date.today() - relativedelta(day=31, months=1)).strftime('%%Y-%%m-%%d')),('date','&gt;=',(datetime.date.today() - relativedelta(day=1,months=1)).strftime('%%Y-%%m-%%d'))]"
+	                         help="Search in last month"/>
+                    <field name="object_id"/>
+                    <field name="object_category_id"/>
+                    <separator orientation="vertical"/>
+                    <field name="failure_type_id"/>
+                    <separator orientation="vertical"/>
+	           </group>
+	           <newline/>
+                <group expand="0" col="12" colspan="12" string="Extended Filters..." groups="base.group_extended">
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <separator orientation="vertical"/>
+                    <field name="responsible_employee_id"/>   
+                    <separator orientation="vertical"/>
+                    <field name="date" string="From" filter_domain="[('date','&gt;=',self)]"/>
+                    <field name="date" string="Until" filter_domain="[('date','&lt;=', (datetime.datetime.strptime(self,'%%Y-%%m-%%d') + datetime.timedelta(1)).strftime('%%Y-%%m-%%d'))]"/>      
+                </group>
+                <newline/>
+                <group expand="1" string="Group By...">
+                    <filter string="Company" icon="terp-go-home" context="{'group_by':'company_id'}" groups="base.group_multi_company" help="Group by company"/>
+                    <filter string="Object Category" name="group_object_category_id" icon="terp-personal" context="{'groups_on': context['groups_on']+['object_category_id'],'group_by':'object_category_id'}" help="Group by object category"/>
+                    <filter string="Maintenance Object" name="group_object_id" icon="terp-personal" context="{'groups_on': context['groups_on']+['object_id'],'group_by':'object_id'}" help="Group by object"/>
+                    <filter string="Failure Type" name="group_failure_type_id" icon="terp-personal" context="{'groups_on': context['groups_on']+['failure_type_id'], 'group_by':'failure_type_id'}" help="Group by failure type"/>
+                    <separator orientation="vertical"/>
+                    <filter string="Day" icon="terp-go-today" context="{'group_by':'day'}" help="Group by day"/>
+                    <filter string="Month" icon="terp-go-month" context="{'group_by':'month'}" help="Group by month"/>
+                    <filter string="Year" icon="terp-go-year" context="{'group_by':'name'}" help="Group by year"/>
+                    <separator orientation="vertical"/>
+                    <separator orientation="vertical"/>
+                    <separator orientation="vertical"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="df_action_failure_report_tree" model="ir.actions.act_window">
+        <field name="name">Failure Analysis</field>
+        <field name="res_model">df.failure.report</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="df_failure_report_tree_view"></field>
+        <field name="context">{'search_default_month':1,'search_default_year':1,'search_default_group_object_category_id':1,'group_by_no_leaf':1,'group_by':[], 'groups_on':[]}</field>
+        <field name="help">Failure Analysis allows you to easily check and analyse the failures that caused maintenance jobs to be done.</field>
+    </record>  
+    
+    
+    
+     <record id="df_failure_cause_report_tree_view" model="ir.ui.view">
+            <field name="name">df.failure.cause.report.tree.view</field>
+            <field name="model">df.failure.cause.report</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Failure Causes Analysis">
+                    <field name="day" invisible="1"/>
+                    <field name="name" invisible="1"/>
+                    <field name="month" invisible="1"/>
+                    <field name="object_id" invisible="1"/>
+                    <field name="object_category_id" invisible="1"/>
+                    <field name="failure_cause_id" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name="qty" sum="Total"/>
+                    <field name="perc" sum="Total"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="df_failure_cause_report_search_view" model="ir.ui.view">
+        <field name="name">df.failure.cause.report.search.view</field>
+        <field name="model">df.failure.cause.report</field>
+        <field name="type">search</field>
+        <field name="arch" type="xml">
+            <search string="Failure Causes Analysis">
+                <group>
+                    <filter icon="terp-go-year" string="Year"
+                    name="year"
+                    domain="[('name','=', time.strftime('%%Y'))]"
+                    help="Search in current year"/>
+                    <separator orientation="vertical"/>
+                    <filter icon="terp-go-month" string="Month"
+                            name="month"
+                            domain="[('month','=', datetime.date.today().strftime('%%m')), ('name','=', time.strftime('%%Y'))]"
+                            help="Search in  current month"/>
+                    <filter icon="terp-go-month"
+                             string="Month-1"
+                             domain="[('date','&lt;', (datetime.date.today() - relativedelta(day=31, months=1)).strftime('%%Y-%%m-%%d')),('date','&gt;=',(datetime.date.today() - relativedelta(day=1,months=1)).strftime('%%Y-%%m-%%d'))]"
+                             help="Search in last month"/>
+                    <field name="object_id"/>
+                    <field name="object_category_id"/>
+                    <separator orientation="vertical"/>
+                    <field name="failure_cause_id"/>
+                    <separator orientation="vertical"/>
+               </group>
+               <newline/>
+                <group expand="0" col="12" colspan="12" string="Extended Filters..." groups="base.group_extended">
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <separator orientation="vertical"/>
+                    <field name="date" string="From" filter_domain="[('date','&gt;=',self)]"/>
+                    <field name="date" string="Until" filter_domain="[('date','&lt;=', (datetime.datetime.strptime(self,'%%Y-%%m-%%d') + datetime.timedelta(1)).strftime('%%Y-%%m-%%d'))]"/>      
+                </group>
+                <newline/>
+                <group expand="1" string="Group By...">
+                    <filter string="Company" icon="terp-go-home" context="{'group_by':'company_id'}" groups="base.group_multi_company" help="Group by company"/>
+                    <filter string="Object Category" name="group_object_category_id" icon="terp-personal" context="{'groups_on': context['groups_on']+['object_category_id'],'group_by':'object_category_id'}" help="Group by object category"/>
+                    <filter string="Maintenance Object" name="group_object_id" icon="terp-personal" context="{'groups_on': context['groups_on']+['object_id'],'group_by':'object_id'}" help="Group by object"/>
+                    <filter string="Failure Cause" name="group_failure_cause_id" icon="terp-personal" context="{'groups_on': context['groups_on']+['failure_cause_id'], 'group_by':'failure_cause_id'}" help="Group by failure cause"/>
+                    <separator orientation="vertical"/>
+                    <filter string="Day" icon="terp-go-today" context="{'group_by':'day'}" help="Group by day"/>
+                    <filter string="Month" icon="terp-go-month" context="{'group_by':'month'}" help="Group by month"/>
+                    <filter string="Year" icon="terp-go-year" context="{'group_by':'name'}" help="Group by year"/>
+                    <separator orientation="vertical"/>
+                    <separator orientation="vertical"/>
+                    <separator orientation="vertical"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    
+    <record id="df_failure_cause_report_graph_view" model="ir.ui.view">
+            <field name="name">report.failure.cause.graph</field>
+            <field name="model">df.failure.cause.report</field>
+            <field name="type">graph</field>
+            <field name="arch" type="xml">
+                <graph string="Failure Causes Graph" type="pie">
+                    <field name="failure_cause_id"/>
+                    <field name="qty" operator="+"/>
+                </graph>
+            </field>
+        </record>
+
+    <record id="df_action_failure_cause_report_tree" model="ir.actions.act_window">
+        <field name="name">Failure Causes Analysis</field>
+        <field name="res_model">df.failure.cause.report</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,graph</field>
+        <field name="view_id" ref="df_failure_cause_report_tree_view"></field>
+        <field name="context">{'search_default_month':1,'search_default_year':1,'search_default_group_failure_cause_id':1,'group_by_no_leaf':1,'group_by':[], 'groups_on':[]}</field>
+        <field name="help">Failure Cause Analysis allows you to easily check and analyse the causes of the failures that caused maintenance jobs to be done.</field>
+    </record>    
+
+   </data>
+</openerp>

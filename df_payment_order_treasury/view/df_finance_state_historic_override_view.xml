@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+	
+		<record model="ir.ui.view" id="df_change_state_step_override_view">
+			<field name="name">df.change.state.step.override.form</field>
+			<field name="model">df.change.state.step</field>
+			<field name="type">form</field>
+			<field name="inherit_id" ref="df_finance.df_change_state_step_view" />
+			<field name="arch" type="xml">
+				<xpath expr="//field[@name='observations']" position="after">
+					<field name="hide_btn" invisible="1" />
+					<separator orientation="horizontal" string="Orders detail lines decision" colspan="6" attrs="{'invisible':[('hide_btn', '=', True)]}"/>
+						<label string="" colspan="6" attrs="{'invisible':[('hide_btn', '=', True)]}"/>
+						<label string="You can decide the actions to be carried out with the detail lines of the orders associated with this document. The following describes the possible variants:" colspan="6" attrs="{'invisible':[('hide_btn', '=', True)]}"/>
+						<label string="" colspan="6" attrs="{'invisible':[('hide_btn', '=', True)]}"/>
+						<label string="- Approved: No need to create a new order to go through the whole process, but may be included in new financial documents." colspan="6" attrs="{'invisible':[('hide_btn', '=', True)]}"/>
+						<label string="- Canceled: The amount of detail line should be taken into account in a future order will happen again throughout the process." colspan="6" attrs="{'invisible':[('hide_btn', '=', True)]}"/>
+						<label string="- Discarded: The amount of detail lines will not be taken into account in future orders." colspan="6" attrs="{'invisible':[('hide_btn', '=', True)]}"/>
+						<label string="" colspan="6" attrs="{'invisible':[('hide_btn', '=', True)]}"/>
+						<button string="Approved" name="save_state_information_approved" type="object" icon="gtk-jump-to" confirm="This action will change the orders details line status to state approved. Do you want to proceed?" attrs="{'invisible':[('hide_btn', '=', True)]}"/>
+						<button string="Canceled" name="save_state_information_canceled" type="object" icon="gtk-cancel" confirm="This action will change the orders details line status to state canceled. Do you want to proceed?" attrs="{'invisible':[('hide_btn', '=', True)]}"/>
+						<button string="Discarded" name="save_state_information_discarded" type="object" icon="gtk-disconnect" confirm="This action will change the orders details line status to state discarded. Do you want to proceed?" attrs="{'invisible':[('hide_btn', '=', True)]}"/>
+				</xpath>
+				<xpath expr="//button[@name='save_state_information']" position="attributes" >
+					<attribute name="attrs">{'invisible':[('hide_btn', '=', False)]}</attribute>
+                </xpath>
+                <xpath expr="//button[@name='action_cancel']" position="attributes" >
+					<attribute name="attrs">{'invisible':[('hide_btn', '=', False)]}</attribute>
+                </xpath>
+			</field>
+		</record>
+
+	</data>
+</openerp>

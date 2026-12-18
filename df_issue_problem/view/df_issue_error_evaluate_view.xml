@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+		<!-- Issue Evaluate Error Form -->
+		<record id="df_issue_error_evaluate_form_view" model="ir.ui.view">
+			<field name="name">issue.error.evaluate.form</field>
+			<field name="model">df.issue.error.evaluate</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="Evaluate Error">
+					<group col="2" colspan="4">
+						<field name="error_id" options='{"nocreate": true}' />
+            <field name="evaluation" />
+            <field name="cost" />
+            <field name="impact" />
+					</group>
+				</form>
+			</field>
+		</record>
+		
+		<!-- Issue Evaluate Error Tree -->
+		<record id="df_issue_error_evaluate_tree_view" model="ir.ui.view">
+			<field name="name">issue.error.evaluate.tree</field>
+			<field name="model">df.issue.error.evaluate</field>
+			<field name="type">tree</field>
+			<field name="arch" type="xml">
+				<tree string="Evaluate Errors">
+          <field name="error_id" />  
+          <field name="cost" />
+          <field name="impact" />
+				</tree>
+			</field>
+		</record>
+		
+		<!-- Open Issue Evaluate Error Form Action -->
+		<record id="df_action_issue_error_evaluate_tree" model="ir.actions.act_window">
+			<!-- <field name="name">Evaluate Error</field> -->
+			<field name="res_model">df.issue.error.evaluate</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">form,tree</field>
+			<field name="view_id" ref="df_issue_error_evaluate_tree_view" />
+		</record>
+		
+		<!-- Issue Evaluate Error Search -->
+		<record id="df_issue_error_evaluate_search_view" model="ir.ui.view">
+			<field name="name">issue.error.evaluate.search</field>
+			<field name="model">df.issue.error.evaluate</field>
+			<field name="type">search</field>
+			<field name="arch" type="xml">
+				<search string="Evaluate Error">
+					        
+          
+          <filter icon="STOCK_ABOUT" string="Low" 
+                        name="low"
+                        domain="[('impact','=','low')]"
+                        help="Low Impact" />
+                    <filter icon="STOCK_YES"
+                        string="medium"
+                        domain="[('impact','=','medium')]"
+                        help="Medium Impact"/>
+                    <filter icon="STOCK_MEDIA_RECORD"
+                        string="high"
+                        domain="[('impact','=','high')]"
+                        help="High Impact"    /> 
+                    
+                    <separator orientation="vertical"/>
+                    <field name="error_id" select="1" />
+                    <field name="evaluation" />
+                    <field name="cost" select="1" />
+                    <field name="impact" select="1" /> 
+                     <newline/>
+                                           
+					<group expand="0" string="Group By...">
+                        <filter string="Cost" icon="terp-dolar"
+                            domain="[]" help="Group by Cost of evaluation"
+                            context="{'group_by':'cost'}" /> 
+                                         
+                      <!-- NC #15 -->
+                      <!--   <filter string="Error" icon="terp-tools"
+                            domain="[]" help="Error asociated" context="{'group_by':'error_id'}" />  --> 
+                      
+                        <filter string="Impacto" icon="terp-rating-rated" domain="[]"
+                            context="{'group_by':'impact'}" help="Group by Impact" />
+                        <separator orientation="vertical"/>
+                     </group>  
+          
+          
+				</search>
+			</field>
+		</record>
+         
+    <!-- Issue Evaluate Error Menu Item -->
+    <menuitem name="Evaluate Error" id="df_issue_error_evaluate_item_menu" parent="df_issue_problem_group_menu" 
+              action="df_action_issue_error_evaluate_tree" sequence="2"  />
+	</data>  
+</openerp>

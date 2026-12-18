@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+################################################################################
+#
+# Computerized maintenance management system (CMMS) module,
+# Copyright (C) 
+#    Nextma (http://www.nextma.com). All Right Reserved
+#    2005 - 2011 Héonium (http://heonium.com). All Right Reserved
+#
+# CMMS module is free software: you can redistribute
+# it and/or modify it under the terms of the Affero GNU General Public License
+# as published by the Free Software Foundation, either version 3 of the
+# License, or (at your option) any later version.
+#
+# CMMS module is distributed in the hope that it will
+# be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the Affero GNU
+# General Public License for more details.
+#
+# You should have received a copy of the Affero GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+################################################################################
+-->
+<openerp>
+    <data>
+       <!-- 
+           ========== 
+           Work Order 
+           ========== 
+       -->
+        <record id="view_maintenance_unexpected_work_order_form_view" model="ir.ui.view">
+            <field name="name">df.maintenance.order.form</field>
+            <field name="model">df.maintenance.work.order</field>
+            <field name="inherit_id" ref="df_maintenance.df_maintenance_work_order_form_view" />
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+				<xpath expr="//notebook/page[@string='General information']" position="after">
+					<page string="Work request" attrs="{'invisible': [('request_id', '=', '')]}">
+						<group colspan="4" col="8">
+	                        <field name="request_id" colspan="2"/>
+    	                    <field name="request_date" colspan="2"/>
+        	                <field name="solicited_by" colspan="4"/>
+                        </group>
+                        <newline/>
+						<separator colspan="4" string="Request description"/>
+                        <field name="description_request" nolabel="1" colspan="4"/>
+					</page>
+				</xpath>
+            </field>
+        </record>       
+               
+    </data>
+</openerp>

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+	<data noupdate="1">
+		<record model="audittrail.rule" id="account_account_rule">
+			<field name="name">Account Account Rule</field>
+			<field name="log_read">True</field>
+			<field name="log_unlink">True</field>
+			<field name="log_write">True</field>
+			<field name="log_create">True</field>
+			<field name="state">draft</field>
+			<field name="object_id" search="[('model','=','account.account')]"/>
+			<field name="user_id" search="[]"/>
+		</record>
+		
+		<record model="audittrail.rule" id="account_move_rule">
+            <field name="name">Account Move Rule</field>
+            <field name="log_read">True</field>
+            <field name="log_unlink">True</field>
+            <field name="log_write">True</field>
+            <field name="log_create">True</field>
+            <field name="state">draft</field>
+            <field name="object_id" search="[('model','=','account.move')]"/>
+            <field name="user_id" search="[]"/>
+        </record>
+        
+        <record model="audittrail.rule" id="account_move_line_rule">
+            <field name="name">Account Move Line Rule</field>
+            <field name="log_read">True</field>
+            <field name="log_unlink">True</field>
+            <field name="log_write">True</field>
+            <field name="log_create">True</field>
+            <field name="state">draft</field>
+            <field name="object_id" search="[('model','=','account.move.line')]"/>
+            <field name="user_id" search="[]"/>
+        </record>
+        
+        <record model="audittrail.rule" id="account_journal_rule">
+            <field name="name">Account Journal Rule</field>
+            <field name="log_read">True</field>
+            <field name="log_unlink">True</field>
+            <field name="log_write">True</field>
+            <field name="log_create">True</field>
+            <field name="state">draft</field>
+            <field name="object_id" search="[('model','=','account.journal')]"/>
+            <field name="user_id" search="[]"/>
+        </record>
+        
+        <record model="audittrail.rule" id="account_fiscalyear_rule">
+            <field name="name">Account Fiscalyear Rule</field>
+            <field name="log_read">True</field>
+            <field name="log_unlink">True</field>
+            <field name="log_write">True</field>
+            <field name="log_create">True</field>
+            <field name="state">draft</field>
+            <field name="object_id" search="[('model','=','account.fiscalyear')]"/>
+            <field name="user_id" search="[]"/>
+        </record>
+        
+        <record model="audittrail.rule" id="account_period_rule">
+            <field name="name">Account Period Rule</field>
+            <field name="log_read">True</field>
+            <field name="log_unlink">True</field>
+            <field name="log_write">True</field>
+            <field name="log_create">True</field>
+            <field name="state">draft</field>
+            <field name="object_id" search="[('model','=','account.period')]"/>
+            <field name="user_id" search="[]"/>
+        </record>
+        
+        <record model="audittrail.rule" id="account_financial_report'_rule">
+            <field name="name">Account Financial Report' Rule</field>
+            <field name="log_read">False</field>
+            <field name="log_unlink">True</field>
+            <field name="log_write">True</field>
+            <field name="log_create">True</field>
+            <field name="state">draft</field>
+            <field name="object_id" search="[('model','=','account.financial.report')]"/>
+            <field name="user_id" search="[]"/>
+        </record>
+        
+        <record model="audittrail.rule" id="account_model_rule">
+            <field name="name">Account Model Rule</field>
+            <field name="log_read">True</field>
+            <field name="log_unlink">True</field>
+            <field name="log_write">True</field>
+            <field name="log_create">True</field>
+            <field name="state">draft</field>
+            <field name="object_id" search="[('model','=','account.model')]"/>
+            <field name="user_id" search="[]"/>
+        </record>
+        
+        <record model="audittrail.rule" id="account_model_line_rule">
+            <field name="name">Account Model Line Rule</field>
+            <field name="log_read">True</field>
+            <field name="log_unlink">True</field>
+            <field name="log_write">True</field>
+            <field name="log_create">True</field>
+            <field name="state">draft</field>
+            <field name="object_id" search="[('model','=','account.model.line')]"/>
+            <field name="user_id" search="[]"/>
+        </record>
+        
+        <record model="audittrail.rule" id="account_currency_rule">
+            <field name="name">Account Currency Rule</field>
+            <field name="log_read">True</field>
+            <field name="log_unlink">True</field>
+            <field name="log_write">True</field>
+            <field name="log_create">True</field>
+            <field name="state">draft</field>
+            <field name="object_id" search="[('model','=','res.currency')]"/>
+            <field name="user_id" search="[]"/>
+        </record>
+	</data>
+</openerp>

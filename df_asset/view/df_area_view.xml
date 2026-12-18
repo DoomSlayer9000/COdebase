@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record model="ir.ui.view" id="area_search_view">
+            <field name="name">area.search</field>
+            <field name="model">df.resp.area</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="Area of responsibility">
+                    <field name="name"/>
+                    <field name="code"/>
+                </search>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="area_tree_view">
+            <field name="name">area.tree</field>
+            <field name="model">df.resp.area</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Area of responsibility">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="description"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="area_form_view">
+            <field name="name">area.form</field>
+            <field name="model">df.resp.area</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Area of responsibility">
+                    <field name="name" />
+                    <field name="code" />
+                    <field name="company_id" required="1" groups="base.group_multi_company"/>
+                    <field name="local_id" required="1" options='{"nocreate": true}' domain="[('department_ids','!=',False)]" on_change="onchange_local(local_id)"/>
+                    <!--<separator string="Responsibles" colspan="4" />-->
+                    <field name="responsible" required="1" options='{"nocreate": 1,"rosend": "1"}' attrs="{'readonly':['|',('local_id','=',False),('responsible','!=',False)]}" />
+                    <!--<field name="sub_responsible" required="1"/>-->
+                    <notebook colspan="4">
+                        <page string="List of employees">
+                            <field name="employee_ids" colspan="4" nolabel="1" widget="many2many" options='{"nocreate": true, "nosearch": true, "noopen": true}' attrs="{'readonly':[('local_id','=',False)]}">
+                                 <tree string="List of employees" options='{"addable": false}'>
+                                    <field name="code" />
+                                    <field name="full_name" />
+                                    <field name="position_id"/>
+                                    <field name="department_id"/>
+                                    <field name="company_id" groups="base.group_multi_company,base.group_extended"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Analytic information">
+                            <field name="account_analytic_id" required="1"/>
+                        </page>
+                        <page string="Notes">
+                            <field name="description" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="df_action_area_form">
+            <field name="name">Area of responsibility</field>
+            <field name="res_model">df.resp.area</field>
+            <field name="limit">18</field>
+        </record>
+    </data>
+</openerp>

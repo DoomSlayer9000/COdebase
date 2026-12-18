@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<openerp><!-- 28 noviembre 4:45pm -->
+	<data>
+   		<!-- bank select document memory document Form -->
+        <record id="df_bank_see_document_memory_expenses_form_view" model="ir.ui.view">
+            <field name="name">df.bank.see.document.memory.expenses.form</field>
+            <field name="model">df.bank.see.document.memory.expenses</field>
+            <field name="type">form</field>
+            <field eval="1" name="priority"/>
+            <field name="arch" type="xml">
+               <form string = "Documents">
+	               	<separator  string="In transit expenses" colspan="4"/>
+	               	<field name="document_id_see" widget="one2many" nolabel="1" colspan="4"/>
+	            	<separator  string="Canceled expenses" colspan="4"/> 
+	            	<field name="document_id_canceled" widget="one2many"  nolabel="1" colspan="4"/>
+               </form>
+            </field>
+        </record>
+        <!-- End bank select document memory Document  Form -->
+	</data>
+</openerp>

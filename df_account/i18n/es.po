@@ -1,0 +1,5073 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* df_account
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1-1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2013-05-24 17:48+0000\n"
+"PO-Revision-Date: 2013-05-24 17:48+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+
+#. module: base
+#: model:ir.actions.act_window,name:base.action_res_company_tree
+#: model:ir.ui.menu,name:base.menu_action_res_company_tree
+msgid "Company's Structure"
+msgstr "Árbol de la compañía"
+
+#. module: base
+#: help:multi_company.default,company_dest_id:0
+msgid "Company to store the current record"
+msgstr "Compañía donde se guardará el registro actual."
+
+#. module: base
+#: sql_constraint:res.company:0
+msgid "The company name must be unique !"
+msgstr "¡El nombre de la compañía debe ser único!"
+
+#. module: base
+#: help:multi_company.default,company_id:0
+msgid "Company where the user is connected"
+msgstr "Compañía en la que pertenece el usuario."
+
+#. module: base
+#: constraint:res.company:0
+msgid "Error! You can not create recursive companies."
+msgstr "¡Error! No se pueden crear compañías recursivas."
+
+#. module: base
+#: field:res.company,name:0
+msgid "Company Name"
+msgstr "Nombre de la compañía"
+
+#. module: base
+#: code:addons/base/res/res_users.py:271
+#, python-format
+msgid ""
+"Please keep in mind that documents currently displayed may not be relevant "
+"after switching to another company. If you have unsaved changes, please make "
+"sure to save and close all forms before switching to a different company. "
+"(You can click on Cancel in the User Preferences now)"
+msgstr ""
+"Tenga en cuenta que los documentos que se muestran actualmente pueden no ser "
+"relevantes después de cambiar a otra compañía. Asegúrese de guardar y cerrar "
+"todas los formularios modificados antes de cambiar a una compañía diferente "
+"(ahora puede hacer clic en Cancelar en las preferencias del usuario)"
+
+#. module: base
+#: field:res.company,child_ids:0
+msgid "Child Companies"
+msgstr "Compañías hijas"
+
+#. module: base
+#: help:res.users,company_id:0
+msgid "The company this user is currently working for."
+msgstr "La compañía para la cual trabaja este usuario actualmente."
+
+#. module: base
+#: field:multi_company.default,company_dest_id:0
+msgid "Default Company"
+msgstr "Compañía por defecto"
+
+#. module: base
+#: model:ir.actions.act_window,name:base.action_res_company_form
+#: model:ir.model,name:base.model_res_company
+#: model:ir.ui.menu,name:base.menu_action_res_company_form
+#: model:ir.ui.menu,name:base.menu_res_company_global
+#: view:res.company:0
+#: field:res.users,company_ids:0
+msgid "Companies"
+msgstr "Compañías"
+
+#. module: base
+#: constraint:res.users:0
+msgid "The chosen company is not in the allowed companies for this user"
+msgstr ""
+"La compañía seleccionada no está en las compañías permitidas para este "
+"usuario"
+
+#. module: base
+#: model:ir.actions.act_window,help:base.action_partner_title_partner
+msgid ""
+"Manage the partner titles you want to have available in your system. The "
+"partner titles is the legal status of the company: Private Limited, SA, etc."
+msgstr ""
+"Gestione los títulos de empresa que quiere disponer en su sistema. Los "
+"títulos de empresa es el estatuto legal de la compañía: Sociedad Limitada, "
+"Sociedad Anónima, ..."
+
+#. module: base
+#: field:res.company,parent_id:0
+msgid "Parent Company"
+msgstr "Compañía matriz"
+
+#. module: base
+#: model:ir.actions.act_window,help:base.action_res_company_form
+msgid ""
+"Create and manage the companies that will be managed by OpenERP from here. "
+"Shops or subsidiaries can be created and maintained from here."
+msgstr ""
+"Cree o modifique las compañías que se gestionarán mediante OpenERP. Tiendas "
+"o delegaciones también pueden ser creadas y gestionadas desde aquí."
+
+#. module: base
+#: model:ir.model,name:base.model_multi_company_default
+msgid "Default multi company"
+msgstr "Multi compañía por defecto"
+
+#. module: base
+#: view:ir.attachment:0
+#: field:ir.attachment,company_id:0
+#: field:ir.default,company_id:0
+#: field:ir.property,company_id:0
+#: field:ir.sequence,company_id:0
+#: field:ir.values,company_id:0
+#: view:res.company:0
+#: field:res.currency,company_id:0
+#: field:res.partner,company_id:0
+#: field:res.partner.address,company_id:0
+#: field:res.partner.bank,company_id:0
+#: view:res.users:0
+#: field:res.users,company_id:0
+msgid "Company"
+msgstr "Compañía"
+
+
+#. module: account
+#: help:account.installer,charts:0
+msgid ""
+"Installs localized accounting charts to match as closely as possible the "
+"accounting needs of your company based on your country."
+msgstr ""
+"Instala el plan contable de la localización que satisface las necesidades "
+"contables de su compañía basadas en su país."
+
+#. module: account
+#: code:addons/account/wizard/account_move_journal.py:63
+#, python-format
+msgid ""
+"Can't find any account journal of %s type for this company.\n"
+"\n"
+"You can create one in the menu: \n"
+"Configuration/Financial Accounting/Accounts/Journals."
+msgstr ""
+"No se encuentra ningún diario contable del tipo %s para esta compañía.\n"
+"\n"
+"Puede crear un diario en el menú: \n"
+"Configuración/Información Contable/Diarios."
+
+#. module: account
+#: sql_constraint:res.company:0
+msgid "The company name must be unique !"
+msgstr "¡El nombre de la compañía debe ser único!"
+
+#. module: account
+#: code:addons/account/account_move_line.py:750
+#: code:addons/account/account_move_line.py:803
+#, python-format
+msgid "To reconcile the entries company should be the same for all entries"
+msgstr ""
+"Para conciliar los asientos, la compañía debería ser la misma para todos los "
+"asientos"
+
+#. module: account
+#: model:ir.actions.act_window,help:account.action_account_chart
+msgid ""
+"Display your company chart of accounts per fiscal year and filter by period. "
+"Have a complete tree view of all journal items per account code by clicking "
+"on an account."
+msgstr ""
+"Muestra el plan de cuentas de su compañía por ejercicio fiscal y filtrado "
+"por periodo. Obtiene una vista en árbol completa de todos los asientos por "
+"código de cuenta que puede expandir haciendo clic sobre una cuenta."
+
+#. module: account
+#: constraint:res.company:0
+msgid "Error! You can not create recursive companies."
+msgstr "¡Error! No puede crear compañías recursivas."
+
+#. module: account
+#: help:account.partner.ledger,amount_currency:0
+#: help:account.report.general.ledger,amount_currency:0
+msgid ""
+"It adds the currency column if the currency is different then the company "
+"currency"
+msgstr ""
+"Añade la columna de moneda si la moneda es distinta de la moneda de la "
+"compañía."
+
+#. module: account
+#: code:addons/account/account.py:787
+#, python-format
+msgid ""
+"You can not modify the company of this journal as its related record exist "
+"in journal items"
+msgstr ""
+"No puede modificar la compañía de este diario, ya que contiene apuntes "
+"contables"
+
+#. module: account
+#: model:ir.actions.server,name:account.ir_actions_server_action_wizard_multi_chart
+#: model:ir.ui.menu,name:account.menu_act_ir_actions_bleble
+msgid "New Company Financial Setting"
+msgstr "Configurar nueva compañía"
+
+#. module: account
+#: help:account.analytic.line,amount_currency:0
+msgid ""
+"The amount expressed in the related account currency if not equal to the "
+"company one."
+msgstr ""
+"El importe expresado en la moneda contable relacionada no es igual al de la "
+"compañía."
+
+#. module: account
+#: sql_constraint:res.currency:0
+msgid "The currency code must be unique per company!"
+msgstr "¡El código de moneda debe ser único por compañía!"
+
+#. module: account
+#: constraint:account.aged.trial.balance:0
+#: constraint:account.balance.report:0
+#: constraint:account.central.journal:0
+#: constraint:account.common.account.report:0
+#: constraint:account.common.journal.report:0
+#: constraint:account.common.partner.report:0
+#: constraint:account.common.report:0
+#: constraint:account.general.journal:0
+#: constraint:account.partner.balance:0
+#: constraint:account.partner.ledger:0
+#: constraint:account.print.journal:0
+#: constraint:account.report.general.ledger:0
+#: constraint:account.vat.declaration:0
+#: constraint:accounting.report:0
+msgid ""
+"The fiscalyear, periods or chart of account chosen have to belong to the "
+"same company."
+msgstr ""
+"El año fiscal, periodos y árbol de cuentas escogido deben pertenecer a la "
+"misma compañía."
+
+#. module: account
+#: help:account.central.journal,amount_currency:0
+#: help:account.common.journal.report,amount_currency:0
+#: help:account.general.journal,amount_currency:0
+#: help:account.print.journal,amount_currency:0
+msgid ""
+"Print Report with the currency column if the currency is different then the "
+"company currency"
+msgstr ""
+"Imprime informe con la columna de la moneda si la moneda es distinta de la "
+"moneda de la compañía."
+
+#. module: account
+#: code:addons/account/account.py:1077
+#, python-format
+msgid ""
+"You can not modify company of this period as some journal items exists."
+msgstr ""
+"No puede modificar la compañía de este periodo porque existen asientos "
+"asociados"
+
+#. module: account
+#: help:account.invoice,partner_bank_id:0
+msgid ""
+"Bank Account Number to which the invoice will be paid. A Company bank "
+"account if this is a Customer Invoice or Supplier Refund, otherwise a "
+"Partner bank account number."
+msgstr ""
+"Numero de cuenta bancaria contra el que será pagada la factura. Una cuenta "
+"bancaria de la compañía si esta es una factura de cliente o devolución de "
+"proveedor, en otro caso una cuenta bancaria del cliente/proveedor."
+
+#. module: account
+#: sql_constraint:account.invoice:0
+msgid "Invoice Number must be unique per Company!"
+msgstr "¡El número de factura debe ser único por compañía!"
+
+#. module: account
+#: help:account.journal,company_id:0
+msgid "Company related to this journal"
+msgstr "Compañía relacionada con este diario"
+
+#. module: account
+#: model:ir.model,name:account.model_res_company
+msgid "Companies"
+msgstr "Compañías"
+
+#. module: account
+#: constraint:account.move.line:0
+msgid "Company must be the same for its related account and period."
+msgstr "La Compañía debe ser la misma para su cuenta y periodos relacionados"
+
+#. module: account
+#: help:account.analytic.line,currency_id:0
+msgid "The related account currency if not equal to the company one."
+msgstr "La moneda contable relacionada si no es igual a la de la compañía."
+
+#. module: account
+#: sql_constraint:account.journal:0
+msgid "The name of the journal must be unique per company !"
+msgstr "¡El nombre del diario debe ser único por compañía!"
+
+#. module: account
+#: code:addons/account/account.py:664
+#, python-format
+msgid ""
+"You cannot change the owner company of an account that already contains "
+"journal items."
+msgstr ""
+"No puede cambiar al propietario de la compañía en una cuenta que ya contiene "
+"asientos"
+
+#. module: account
+#: field:account.installer,has_default_company:0
+msgid "Has Default Company"
+msgstr "Tiene compañía por defecto"
+
+#. module: account
+#: code:addons/account/account.py:1563
+#, python-format
+msgid "Couldn't create move between different companies"
+msgstr "No se ha podido crear movimiento entre diferentes compañías"
+
+#. module: account
+#: model:ir.actions.act_window,help:account.action_account_type_form
+msgid ""
+"An account type is used to determine how an account is used in each journal. "
+"The deferral method of an account type determines the process for the annual "
+"closing. Reports such as the Balance Sheet and the Profit and Loss report "
+"use the category (profit/loss or balance sheet). For example, the account "
+"type could be linked to an asset account, expense account or payable "
+"account. From this view, you can create and manage the account types you "
+"need for your company."
+msgstr ""
+"Un tipo de cuenta es usado para determinar cómo se utiliza una cuenta en "
+"cada diario. El método por defecto de un tipo de cuenta determina el proceso "
+"para el cierre anual. Informes como el informe de balance y el de pérdidas y "
+"ganancias usan la categoría (perdidas/ganancias o balance). Por ejemplo, el "
+"tipo de cuenta puede ser asociado a una cuenta de activos, gastos o pagos. "
+"Desde esta vista, puede crear y gestionar los tipos de cuenta necesarios "
+"para su compañía."
+
+#. module: account
+#: model:ir.actions.act_window,help:account.action_bank_tree
+msgid ""
+"Configure your company's bank account and select those that must appear on "
+"the report footer. You can reorder banks in the list view. If you use the "
+"accounting application of OpenERP, journals and accounts will be created "
+"automatically based on these data."
+msgstr ""
+"Configure el número de cuenta de su compañía y seleccione aquel que debe "
+"aparecer en el pie del informe. Puede reorganizar los bancos en la vista de "
+"lista. Si utiliza la aplicación de contabilidad de OpeneRP, los diarios y "
+"periodos serán creados automáticamente basados en estos datos."
+
+#. module: account
+#: view:account.aged.trial.balance:0
+msgid ""
+"Aged Partner Balance is a more detailed report of your receivables by "
+"intervals. When opening that report, OpenERP asks for the name of the "
+"company, the fiscal period and the size of the interval to be analyzed (in "
+"days). OpenERP then calculates a table of credit balance by period. So if "
+"you request an interval of 30 days OpenERP generates an analysis of "
+"creditors for the past month, past two months, and so on. "
+msgstr ""
+"Saldos vencidos de empresa es un informe más detallado de sus efectos a "
+"cobrar por intervalos. Al abrir el informe, OpenERP pregunta por el nombre "
+"de la compañía, el periodo fiscal, y el tamaño del intervalo a analizar (en "
+"días). Luego OpenERP calcula una tabla del saldo deudor por periodo. Así que "
+"si solicita un intervalo de 30 días, OpenERP genera un análisis de todos los "
+"deudores para el mes pasado, últimos dos meses, etc. "
+
+#. module: account
+#: code:addons/account/account.py:1088
+#, python-format
+msgid "You should have chosen periods that belongs to the same company"
+msgstr ""
+"Debería haber seleccionado periodos que pertenezcan a la misma compañía"
+
+#. module: account
+#: code:addons/account/account_invoice.py:428
+#, python-format
+msgid ""
+"Can not find a chart of accounts for this company, you should create one."
+msgstr ""
+"No puede encontrar un árbol de cuentas para esta compañía, debería crear una."
+
+#. module: account
+#: field:account.account,adjusted_balance:0
+msgid "Adjusted Balance"
+msgstr "Saldo ajustado"
+
+#. module: account
+#: help:account.account,adjusted_balance:0
+msgid ""
+"Total amount (in Company currency) for transactions held in secondary "
+"currency for this account."
+msgstr ""
+"Importe total (en la moneda de la compañía) para transacciones realizadas en "
+"una moneda secundaria para esta cuenta"
+
+#. module: account
+#: field:account.account,company_currency_id:0
+msgid "Company Currency"
+msgstr "Moneda de la compañía"
+
+#. module: account
+#: view:account.entries.report:0
+#: view:board.board:0
+#: model:ir.actions.act_window,name:account.action_company_analysis_tree
+msgid "Company Analysis"
+msgstr "Análisis de la compañía"
+
+#. module: account
+#: help:account.move.line,amount_residual:0
+msgid ""
+"The residual amount on a receivable or payable of a journal entry expressed "
+"in the company currency."
+msgstr ""
+"El importe residual de un apunte a cobrar o a pagar expresado en la moneda "
+"de la compañía."
+
+#. module: account
+#: sql_constraint:account.account:0
+msgid "The code of the account must be unique per company !"
+msgstr "¡El código de la cuenta debe ser único por compañía!"
+
+#. module: account
+#: model:ir.actions.act_window,help:account.action_account_fiscalyear_form
+msgid ""
+"Define your company's financial year according to your needs. A financial "
+"year is a period at the end of which a company's accounts are made up "
+"(usually 12 months). The financial year is usually referred to by the date "
+"in which it ends. For example, if a company's financial year ends November "
+"30, 2011, then everything between December 1, 2010 and November 30, 2011  "
+"would be referred to as FY 2011. You are not obliged to follow the actual "
+"calendar year."
+msgstr ""
+"Defina el ejercicio fiscal de su compañía de acuerdo a sus necesidades. Un "
+"ejercicio fiscal es un periodo al final del cual se cierran las cuentas "
+"(usualmente 12 meses). El ejercicio fiscal usualmente se referencia por el "
+"año en el que acaba. Por ejemplo, si el ejercicio fiscal de una compañía "
+"termina el 30 de noviembre de 2011, entonces todo lo que haya entre el 1 de "
+"diciembre de 2010 y el 30 de noviembre de 2011 se referencia como EF2011. No "
+"está obligado a seguir el año de calendario real."
+
+#. module: account
+#: field:res.partner,ref_companies:0
+msgid "Companies that refers to partner"
+msgstr "Compañías que se refieren a la empresa"
+
+#. module: account
+#: model:ir.actions.act_window,help:account.action_account_period_form
+msgid ""
+"Here you can define a financial period, an interval of time in your "
+"company's financial year. An accounting period typically is a month or a "
+"quarter. It usually corresponds to the periods of the tax declaration. "
+"Create and manage periods from here and decide whether a period should be "
+"closed or left open depending on your company's activities over a specific "
+"period."
+msgstr ""
+"Aquí puede definir un periodo fiscal, un intervalo de tiempo dentro del "
+"ejercicio fiscal de su compañía. Un periodo contable típicamente es un mes o "
+"un trimestre. Usualmente corresponde a los periodos de la declaración de "
+"impuestos. Cree y gestione periodos aquí y decida qué periodo se debería "
+"cerrar o dejar abierto dependiendo de las actividades de su compañía en un "
+"periodo específico."
+
+#. module: account
+#: model:ir.actions.act_window,help:account.action_account_period_tree
+msgid ""
+"A period is a fiscal period of time during which accounting entries should "
+"be recorded for accounting related activities. Monthly period is the norm "
+"but depending on your countries or company needs, you could also have "
+"quarterly periods. Closing a period will make it impossible to record new "
+"accounting entries, all new entries should then be made on the following "
+"open period. Close a period when you do not want to record new entries and "
+"want to lock this period for tax related calculation."
+msgstr ""
+"Un periodo es una plazo de tiempo fiscal durante la cual se deben registrar "
+"en asientos las actividades relacionadas con la contabilidad. Lo normal es "
+"un periodo mensual pero, dependiendo del país y las necesidades de su "
+"compañía, podría usar también periodos trimestrales (por ejemplo en España "
+"las PYMES habitualmente usan periodos trimestrales). Cerrar un periodo "
+"impide registrar nuevos asientos, cualquier nuevo asiento deberá anotarse en "
+"el siguiente periodo abierto. Cierre un periodo cuando no vaya a escribir "
+"nuevos asientos y desee bloquear este periodo por motivos relacionados con "
+"el cálculo de impuestos."
+
+#. module: account
+#: field:account.account,company_id:0
+#: field:account.aged.trial.balance,company_id:0
+#: field:account.analytic.journal,company_id:0
+#: field:account.balance.report,company_id:0
+#: field:account.bank.statement,company_id:0
+#: field:account.bank.statement.line,company_id:0
+#: field:account.central.journal,company_id:0
+#: field:account.common.account.report,company_id:0
+#: field:account.common.journal.report,company_id:0
+#: field:account.common.partner.report,company_id:0
+#: field:account.common.report,company_id:0
+#: view:account.entries.report:0
+#: field:account.entries.report,company_id:0
+#: field:account.fiscal.position,company_id:0
+#: field:account.fiscalyear,company_id:0
+#: field:account.general.journal,company_id:0
+#: field:account.installer,company_id:0
+#: field:account.invoice,company_id:0
+#: field:account.invoice.line,company_id:0
+#: view:account.invoice.report:0
+#: field:account.invoice.report,company_id:0
+#: field:account.invoice.tax,company_id:0
+#: view:account.journal:0
+#: field:account.journal,company_id:0
+#: field:account.journal.period,company_id:0
+#: field:account.model,company_id:0
+#: field:account.move,company_id:0
+#: field:account.move.line,company_id:0
+#: field:account.partner.balance,company_id:0
+#: field:account.partner.ledger,company_id:0
+#: field:account.period,company_id:0
+#: field:account.print.journal,company_id:0
+#: field:account.report.general.ledger,company_id:0
+#: field:account.tax,company_id:0
+#: field:account.tax.code,company_id:0
+#: field:account.treasury.report,company_id:0
+#: field:account.vat.declaration,company_id:0
+#: field:accounting.report,company_id:0
+#: view:analytic.entries.report:0
+#: field:analytic.entries.report,company_id:0
+#: field:wizard.multi.charts.accounts,company_id:0
+msgid "Company"
+msgstr "Compañía"
+
+#. module: account
+#: constraint:account.bank.statement:0
+msgid "The journal and period chosen have to belong to the same company."
+msgstr ""
+"El diario y periodo seleccionados tienen que pertenecer a la misma compañía"
+
+#. module: account
+#: sql_constraint:account.journal:0
+msgid "The code of the journal must be unique per company !"
+msgstr "¡El código del diario debe ser único por compañía!"
+
+#. module: account
+#: help:account.account,type:0
+msgid ""
+"The 'Internal Type' is used for features available on different types of "
+"accounts: view can not have journal items, consolidation are accounts that "
+"can have children accounts for multi-company consolidations, "
+"payable/receivable are for partners accounts (for debit/credit "
+"computations), closed for depreciated accounts."
+msgstr ""
+"El 'tipo interno' se usa para funcionalidad disponible en distintos tipos de "
+"cuentas: las vistas no pueden contener asientos, consolicaciones son cuentas "
+"que pueden tener cuentas hijas para consolidaciones multi-compañía, a "
+"cobrar/a pagar son para cuentas de clientes (para cálculos de "
+"débito/crédito), cerradas para cuentas depreciadas."
+
+#. module: account
+#: model:ir.actions.act_window,help:account.action_account_journal_form
+msgid ""
+"Create and manage your company's journals from this menu. A journal is used "
+"to record transactions of all accounting data related to the day-to-day "
+"business of your company using double-entry bookkeeping system. Depending on "
+"the nature of its activities and the number of daily transactions, a company "
+"may keep several types of specialized journals such as a cash journal, "
+"purchase journal, sales journal..."
+msgstr ""
+"Cree y gestione los periodos de su compañía desde este menú. Se utiliza un "
+"diario para registrar transacciones de todos los datos contables relativos "
+"al día a día del negocio de su compañía utilizando el sistema contable de "
+"doble entrada. Dependiendo de la naturaleza de sus actividades y el número "
+"de transacciones diarias, una compañía puede mantener diversos tipos de "
+"diarios especializados como un diario de caja, un diario de compra, un "
+"diario de venta, ..."
+
+#. module: account
+#: model:ir.actions.act_window,help:account.action_account_form
+msgid ""
+"Create and manage the accounts you need to record journal entries. An "
+"account is part of a ledger allowing your company to register all kinds of "
+"debit and credit transactions. Companies present their annual accounts in "
+"two main parts: the balance sheet and the income statement (profit and loss "
+"account). The annual accounts of a company are required by law to disclose a "
+"certain amount of information. They have to be certified by an external "
+"auditor annually."
+msgstr ""
+"Cree y gestione las cuentas que necesite para codificar asientos en los "
+"diarios. Una cuenta es parte de un plan de cuentas que permite a su compañía "
+"registrar todo tipo de transacciones de crédito y débito. Las compañías "
+"presentan sus cuentas anuales en dos partes principales: El balance y la "
+"cuenta de pérdidas y ganancias. Las cuentas anuales de una compañía son "
+"requeridas por ley para que contengan cierta cantidad de información. Tienen "
+"que ser certificadas por un auditor externo anualmente."
+
+#. module: account
+#: help:account.move.line,amount_residual_currency:0
+msgid ""
+"The residual amount on a receivable or payable of a journal entry expressed "
+"in its currency (maybe different of the company currency)."
+msgstr ""
+"El importe residual de un apunte a cobrar o a pagar expresado en su moneda "
+"(puede ser diferente de la moneda de la compañía)."
+
+
+#. module: df_account
+#: view:account.move:0
+msgid "Reconciliation"
+msgstr "Conciliación"
+
+#. module: df_account
+#: sql_constraint:res.partner.bank:0
+msgid "The holder must be unique!."
+msgstr "¡El propietario debe ser único!"
+
+#. module: df_account
+#: model:ir.ui.menu,name:df_account.df_bank_account_item_menu
+msgid "Bank accounts"
+msgstr "Cuentas bancarias"
+
+#. module: df_account
+#: selection:df.format,separator:0
+msgid "without separator"
+msgstr "sin separador"
+
+#. module: df_account
+#: model:ir.ui.menu,name:df_account.df_bank_account_category_item_menu
+msgid "Bank account category"
+msgstr "Categorías de cuenta bancaria"
+
+#. module: df_account
+#: constraint:res.partner.bank:0
+msgid "Error! The open date can not be later than due date."
+msgstr "¡Error! La fecha de apertura no puede ser mayor que la fecha de cierre."
+
+#. module: df_account
+#: model:ir.model,name:df_account.model_account_account_template
+msgid "Templates for Accounts"
+msgstr "Plantillas para cuentas"
+
+#. module: df_account
+#: view:new.chart.account.wizard:0
+msgid "Choose a Chart of Accounts"
+msgstr "Seleccione un Plan de Cuentas"
+
+#. module: df_account
+#: model:ir.model,name:df_account.model_account_fiscalyear_close_state
+msgid "Fiscalyear Close state"
+msgstr "Estado de cierre del ejercicio fiscal"
+
+#. module: df_account
+#: constraint:res.partner.bank:0
+msgid "Error! Unable to save the cause of closure because you have not set a due date."
+msgstr "¡Error! Imposible salvar la causa del cierre porque no se ha seleccionado fecha de cierre."
+
+#. module: df_account
+#: view:new.chart.account.wizard:0
+msgid "Choose a Chart of Accounts"
+msgstr "Seleccione un Plan de Cuentas"
+
+#. module: df_account
+#: help:df.format.line,code:0
+msgid "Reference for account format line."
+msgstr "Referencia para la cuenta de la línea formato."
+
+#. module: df_account
+#: help:df_account.operational.voucher,amount_currency:0
+msgid "Print Report with the currency column if the currency is different then the company currency"
+msgstr "Impresión del Informe con la columna divisa, si la moneda es diferente de la moneda de la compañía."
+
+#. module: df_account
+#: model:ir.model,name:df_account.model_res_partner_bank
+msgid "Bank Accounts"
+msgstr "Cuentas bancarias"
+
+#. module: df_account
+#: sql_constraint:res.partner.bank:0
+msgid "The account number must be unique!."
+msgstr "¡El número de cuenta debe ser único!"
+
+#. module: df_account
+#: constraint:res.partner.bank:0
+#: sql_constraint:res.partner.bank:0
+msgid "The IBAN code must be unique!."
+msgstr "¡El código IBAN debe ser único!"
+
+#. module: df_account
+#: constraint:res.partner.bank:0
+msgid "The code can only be formed by numbers."
+msgstr "El código solo puede ser formado por número."
+
+#. module: df_account
+#: model:ir.ui.menu,name:df_account.df_banking_configuration_menu
+msgid "Banking"
+msgstr "Banca"
+
+#. module: df_account
+#: model:ir.ui.menu,name:df_account.df_banking_agency_item_menu
+msgid "Bank Agency"
+msgstr "Agencia Bancaria"
+
+#. module: df_account
+#: model:ir.ui.menu,name:df_account.menu_general_ledger2
+#: report:df_account_general_ledger_report:0
+msgid "General Ledger"
+msgstr "Libro Mayor"
+
+#. module: df_account
+#: sql_constraint:res.partner.bank:0
+msgid "The short denomination must be unique!."
+msgstr "¡La denominación corta debe ser única!"
+
+#. module: df_account
+#: constraint:res.partner.bank:0
+msgid "Error! You have not set an opening date."
+msgstr "¡Error! Usted no ha definido una fecha de apertura."
+
+#. module: df_account
+#: model:ir.ui.view,name:df_account. df_account_general_ledger
+msgid "General Ledger"
+msgstr "Libro Mayor"
+
+#. module: df_account
+#: report:df_account.df_account_general_ledger_report:0
+#: view:df_account_general_ledger:0
+#: model:ir.actions.act_window,name:df_account.action_df_general_ledger_menu
+#: model:ir.ui.menu,name:account.menu_general_ledger
+msgid "General Ledger"
+msgstr "Libro Mayor"
+
+#. module: df_account
+#: view:account.account:0
+#: report:df_account_general_ledger_report:0
+#: report:df_account_cost_analysis_report:0
+msgid "Currency"
+msgstr "Divisa"
+
+#. module: df_account
+#: report:df_account_general_ledger_report:0
+#: report:df_account_operational_voucher_report:0
+#: field:df_account.report.general.ledger,target_move:0
+#: field:df_account.operational.voucher,target_move:0
+#: field:df_account.financial.accounting.report,target_move:0
+#: field:df_account.report.account.balance,target_move:0
+#: report:df_account_balance_report:0
+#: report:df_account_partner_balance:0
+#: report:df_account_aged_partner_balance:0
+#: report:df_account_partner_ledger:0
+msgid "Target Moves"
+msgstr "Movimientos Destino"
+
+#. module: df_account
+#: field:df_account.report.general.ledger,fiscalyear_id:0
+#: field:df_account.operational.voucher,fiscalyear_id:0
+#: field:df_account.report.cost.analysis,fiscalyear_id:0
+#: field:df_account.financial.accounting.report,fiscalyear_id:0
+#: report:df_account_general_ledger_report:0
+#: report:df_account_operational_voucher_report:0
+#: field:df_account.report.account.balance,fiscalyear_id:0
+#: report:df_account_cost_analysis_report:0
+#: report:df_account_financial_accounting_report:0
+#: report:df_account_balance_report:0
+#: report:df_account_partner_balance:0
+#: report:df_account_aged_partner_balance:0
+#: report:df_account_partner_ledger:0
+#: report:df_account_tax_report:0
+msgid "Fiscal Year"
+msgstr "Ejercicio Fiscal"
+
+#. module: df_account
+#: report:df_account_aged_partner_balance:0
+msgid "Account Total"
+msgstr "Cuenta Total"
+
+#. module: df_account
+#: field:df_account.report.general.ledger,chart_account_id:0
+#: field:df_account.operational.voucher,chart_account_id:0
+#: field:df_account.report.cost.analysis,chart_account_id:0
+#: field:df_account.financial.accounting.report,chart_account_id:0
+#: field:df_account.report.account.balance,chart_account_id:0
+#: report:df_account_general_ledger_report:0
+#: report:df_account_operational_voucher_report:0
+#: report:df_account_cost_analysis_report:0
+#: report:df_account_financial_accounting_report:0
+#: report:df_account_balance_report:0
+#: report:df_account_partner_balance:0
+#: report:df_account_aged_partner_balance:0
+#: report:df_account_partner_ledger:0
+#: report:df_account_journal_sale_purchase:0
+msgid "Chart of Account"
+msgstr "Plan Contable"
+
+#. module: df_account
+#: report:df_account_aged_partner_balance:0
+msgid "Aged Trial Balance"
+msgstr "Saldos Vencidos de Empresas"
+
+
+#. module: df_account
+#: field:df_account.report.general.ledger,sortby:0
+#: field:df_account.operational.voucher,sortby:0
+#: report:df_account_general_ledger_report:0
+#: report:df_account_operational_voucher_report:0
+msgid "Sort By"
+msgstr "Ordenar Por"
+
+#. module: df_account
+#: view:df_account.report.general.ledger:0
+#: view:df_account.operational.voucher:0
+msgid "Filters"
+msgstr "Filtros"
+
+#. module: df_account
+#: view:df_account.report.general.ledger:0
+#: view:df_account.operational.voucher:0
+#: report:df_account_partner_balance:0
+#: report:df_account_partner_ledger:0
+msgid "Journals"
+msgstr "Diarios"
+
+#. module: df_account
+#: report:df_account_general_ledger_report:0
+#: field:df_account.report.general.ledger,filter:0
+#: field:df_account.operational.voucher,filter:0
+#: field:df_account.financial.accounting.report,filter:0
+#: field:df_account.report.account.balance,filter:0
+#: report:df_account_operational_voucher_report:0
+#: report:df_account_financial_accounting_report:0
+#: report:df_account_balance_report:0
+#: report:df_account_partner_balance:0
+#: report:df_account_partner_ledger:0
+msgid "Filter By"
+msgstr "Filtrar Por"
+
+#. module: df_account
+#: report:df_account_partner_balance:0
+#: report:df_account_aged_partner_balance:0
+#: report:df_account_partner_ledger:0
+msgid "Partner's"
+msgstr "De empresas"
+
+#. module: df_account
+#: report:df_account_aged_partner_balance:0
+msgid "Partners"
+msgstr "Empresas"
+
+#. module: df_account
+#: report:df_account_aged_partner_balance:0
+msgid "Not due"
+msgstr "No Efectuado"
+
+#. module: df_account
+#: report:df_account_aged_partner_balance:0
+msgid "Analysis Direction"
+msgstr "Dirección Análisis"
+
+#. module: df_account
+#: report:df_account_aged_partner_balance:0
+msgid "Period Length(days)"
+msgstr "Longitud del Periodo (días)"
+
+#. module: df_account
+#: view:df_account.report.general.ledger:0
+#: view:df_account.operational.voucher:0
+msgid "Dates"
+msgstr "Fechas"
+
+#. module: df_account
+#: field:df_account.report.general.ledger,date_from:0
+#: field:df_account.operational.voucher,date_from:0
+#: field:df_account.financial.accounting.report,date_from:0
+#: report:df_account_general_ledger_report:0
+#: report:df_account_operational_voucher_report:0
+#: report:df_account_financial_accounting_report:0d
+#: field:df_account.report.account.balance,date_from:0
+#: report:df_account_balance_report:0
+#: report:df_account_aged_partner_balance:0
+msgid "Start Date"
+msgstr "Fecha Inicial"
+
+#. module: df_account
+#: field:df_account.report.general.ledger,date_to:0
+#: field:df_account.operational.voucher,date_to:0
+#: field:df_account.financial.accounting.report,date_to:0
+#: report:df_account_general_ledger_report:0
+#: report:df_account_operational_voucher_report:0
+#: field:df_account.report.account.balance,date_to:0
+#: report:df_account_financial_accounting_report:0
+#: report:df_account_balance_report:0
+msgid "End Date"
+msgstr "Fecha Final"
+
+#. module: df_account
+#: view:df_account.report.general.ledger:0
+#: view:df_account.operational.voucher:0
+#: selection:df_account.report.general.ledger,filter:0
+#: selection:df_account.operational.voucher,filter:0
+#: selection:df_account.financial.accounting.report,filter:0
+#: selection:df_account.report.account.balance,filter:0
+#: code:df_account/df_account_operational_voucher_report.py:138
+#: code:df_account/df_account_financial_accounting_report:59
+#: code:df_account/df_account_balance_report:109
+#: report:df_account_tax_report:0
+msgid "Periods"
+msgstr "Periodos"
+
+#. module: df_account
+#: field:df_account.report.general.ledger,period_from:0
+#: field:df_account.operational.voucher,period_from:0
+#: field:df_account.financial.accounting.report,period_from:0
+#: report:df_account_general_ledger_report:0
+#: report:df_account_operational_voucher_report:0
+#: field:df_account.report.account.balance,period_from:0
+#: report:df_account_financial_accounting_report:0
+#: report:df_account_balance_report:0
+#: report:df_account_tax_report:0
+msgid "Start Period"
+msgstr "Periodo Inicial"
+
+#. module: df_account
+#: field:df_account.report.general.ledger,period_to:0
+#: field:df_account.operational.voucher,period_to:0
+#: field:df_account.financial.accounting.report,period_to:0
+#: report:df_account_general_ledger_report:0
+#: report:df_account_operational_voucher_report:0
+#: field:df_account.report.account.balance,period_to:0
+#: report:df_account_financial_accounting_report:0
+#: report:df_account_balance_report:0
+#: report:df_account_tax_report:0
+msgid "End Period"
+msgstr "Periodo Final"
+
+#. module: df_account
+#: selection:df_account.report.general.ledger,sortby:0
+#: selection:df_account.operational.voucher,sortby:0
+#: selection:df_account.report.general.ledger,filter:0
+#: selection:df_account.operational.voucher,filter:0
+#: selection:df_account.financial.accounting.report,filter:0
+#: report:df_account_general_ledger_report:0
+#: report:df_account_operational_voucher_report:0
+#: selection:df_account.report.account.balance,filter:0
+#: code:df_account/df_account_operational_voucher_report.py:134
+#: code:df_account/df_account_financial_accounting_report:57
+#: code:df_account/df_account_balance_report:107
+#: report:df_account_cost_analysis_report:0
+#: report:df_account_partner_ledger:0
+#: report:df_account_partner_ledger_split:0
+#: report:df_account_financial_accounting_report:0
+msgid "Date"
+msgstr "Fecha"
+
+#. module: df_account
+#: selection:df_account.report.general.ledger,sortby:0
+#: selection:df_account.operational.voucher,sortby:0
+msgid "Journal & Partner"
+msgstr "Diario y Empresa"
+
+#. module: df_account
+#: selection:df_account.report.general.ledger,target_move:0
+#: selection:df_account.operational.voucher,target_move:0
+#: selection:df_account.financial.accounting.report,target_move:0
+#: selection:df_account.report.account.balance,target_move:0
+#: report:df_account_operational_voucher_report:0
+#: report:df_account_aged_partner_balance:0
+msgid "All Posted Entries"
+msgstr "Todos los Asientos Asentados"
+
+#. module: df_account
+#: report:df_account_aged_partner_balance:0
+msgid "Past"
+msgstr "Anterior"
+
+#. module: df_account
+#: selection:account.aged.trial.balance,direction_selection:0
+#: code:df_account_aged_partner_balance.py:62
+msgid "Past"
+msgstr "Anterior"
+
+#. module: df_account
+#: code:df_account_aged_partner_balance.py:62
+msgid "Future"
+msgstr "Futuro"
+
+#. module: df_account
+#: code:df_account_aged_partner_balance.py:62
+#: code:df_account_partner_ledger.py:0
+#: code:df_account_partner_ledger_split.py:0
+msgid "Receivable Accounts"
+msgstr "Cuentas a cobrar"
+
+#. module: df_account
+#: selection:df_account.report.general.ledger,target_move:0
+#: selection:df_account.operational.voucher,target_move:0
+#: selection:df_account.financial.accounting.report,target_move:0
+#: report:df_account_operational_voucher_report:0
+#: selection:df_account.report.account.balance,target_move:0
+msgid "All Entries"
+msgstr "Todos los Asientos"
+
+#. module: df_account
+#: selection:df_account.report.general.ledger,filter:0
+#: selection:df_account.operational.voucher,filter:0
+#: selection:df_account.financial.accounting.report,filter:0
+#: selection:df_account.report.account.balance,filter:0
+#: report:df_account_operational_voucher_report:0
+#: code:df_account_partner_ledger.py:62
+#: code:df_account_partner_ledger_split.py:0
+msgid "No Filters"
+msgstr "Sin Filtros"
+
+#. module: df_account
+#: help:df_account.report.general.ledger,chart_account_id:0
+#: help:df_account.operational.voucher,chart_account_id:0
+msgid "Select Charts of Accounts"
+msgstr "Seleccionar Plan Contable."
+
+#. module: df_account
+#: help:df_account.report.general.ledger,fiscalyear_id:0
+#: help:df_account.operational.voucher,fiscalyear_id:0
+msgid "Keep empty for all open fiscal year"
+msgstr "Dejarlo Vacío Para Todos los Ejercicios Fiscales Abiertos."
+
+#. module: df_account
+#: report:df_account_general_ledger_report:0
+#: report:df_account_operational_voucher_report:0
+#: report:df_account_cost_analysis_report:0
+#: report:df_account_financial_accounting_report:0
+#: report:df_account_balance_report:0
+#: report:df_account_partner_balance:0
+msgid "Code:"
+msgstr "Código:"
+
+#. module: df_account
+#: report:df_account_general_ledger_report:0
+#: report:df_account_operational_voucher_report:0
+#: report:df_account_financial_accounting_report:0
+#: report:df_account_balance_report:0
+#: report:df_account_partner_balance:0
+#: report:df_account_aged_partner_balance:0
+msgid "Entity:"
+msgstr "Entidad:"
+
+#. module: df_account
+#: report:df_account_partner_balance:0
+msgid "Partner Balance"
+msgstr "Balance de empresa"
+
+#. module: df_account
+#: report:df_account_general_ledger_report:0
+#: report:df_account_operational_voucher_report:0
+#: report:df_account_cost_analysis_report:0
+#: report:df_account_balance_report:0
+#: report:df_account_partner_balance:0
+#: report:df_account_tax_report:0
+msgid "Credit"
+msgstr "Haber"
+
+#. module: df_account
+#: report:df_account_general_ledger_report:0
+#: report:df_account_operational_voucher_report:0
+#: report:df_account_cost_analysis_report:0
+#: report:df_account_balance_report:0
+#: report:df_account_partner_balance:0
+#: report:df_account_tax_report:0
+msgid "Debit"
+msgstr "Debe"
+
+#. module: df_account
+#: report:df_account_general_ledger_report:0
+#: report:df_account_operational_voucher_report:0
+#: report:df_account_cost_analysis_report:0
+#: report:df_account_financial_accounting_report:0
+#: report:df_account_balance_report:0
+#: report:df_account_partner_balance:0
+msgid "Balance"
+msgstr "Saldo"
+
+#. module: df_account
+#: report:df_account_partner_balance:0
+msgid "(Account/Partner) Name"
+msgstr "Nombre de Cuenta/Empresa"
+
+#. module: df_account
+#: report:df_account_partner_balance:0
+msgid "In dispute"
+msgstr "A cuadrar"
+
+#. module: df_account
+#: report:df_account_general_ledger_report:0
+#: report:df_account_operational_voucher_report:0
+#: report:df_account_balance_report:0
+msgid "Accounting Boss"
+msgstr "Jefe de Contabilidad"
+
+#. module: df_account
+#: report:df_account_general_ledger_report:0
+#: report:df_account_cost_analysis_report:0
+msgid "Move"
+msgstr "Movimiento"
+
+#. module: df_account
+#: report:df_account_general_ledger_report:0
+#: report:df_account_cost_analysis_report:0
+#: field:df.account.fiscal.year.preview,detail_account:0
+msgid "Detail"
+msgstr "Detalle"
+
+#. module: df_account
+#: report:df_account_operational_voucher_report:0
+msgid "Account Name"
+msgstr "Nombre de la Cuenta"
+
+#. module: df_account
+#: report:df_account_operational_voucher_report:0
+msgid "A/C No."
+msgstr "No. Cta."
+
+#. module: df_account
+#: report:df_account_operational_voucher_report:0
+msgid "Journal"
+msgstr "Diario"
+
+#. module: df_account
+#: report:df_account_operational_voucher_report:0
+msgid "Page"
+msgstr "Página"
+
+#. module: df_account
+#: report:df_account_operational_voucher_report:0
+#: report:df_account_cost_analysis_report:0
+#: report:df_account_financial_accounting_report:0
+msgid "Name:"
+msgstr "Nombre:"
+
+#. module: df_account
+#: report:df_account_financial_accounting_report:0
+msgid "Name"
+msgstr "Nombre"
+
+#. module: df_account
+#: report:df_account_general_ledger_report:0
+#: report:df_account_operational_voucher_report:0
+#: code:df_account/df_account_operational_voucher_report.py:139
+#: code:df_account/df_account_financial_accounting_report:60
+#: code:df_account/df_account_balance_report:110
+msgid "No Filter"
+msgstr "Sin Filtro"
+
+#. module: df_account
+#: code:df_account/df_account_report_general_ledger_wizard.py:102
+#, python-format
+msgid "All Entries"
+msgstr "Todos los Asientos"
+
+#. module: df_account
+#: model:ir.ui.menu,name:df_account.menu_cost_analysis
+#: report:df_account_cost_analysis_report:0
+#: model:ir.actions.act_window,name:action_df_cost_analysis_menu
+#: view:df_account_cost_analysis:0
+msgid "Analysis Report"
+msgstr "Reporte de Análisis"
+
+
+#. module: df_account
+#: model:ir.actions.act_window,name:df_account.action_df_cost_analysis_menu
+#: view:df_account.report.cost.analysis:0
+msgid "Analysis Report"
+msgstr "Reporte de Análisis"
+
+#. module: df_account
+#: field:df_account.report.cost.analysis,period_from:0
+msgid "Period"
+msgstr "Periodo"
+
+#. module: df_account
+#: view:df_account.report.cost.analysis:0
+#: view:df_account.report.general.ledger:0
+#: view:df_account.operational.voucher:0
+msgid "Print"
+msgstr "Imprimir"
+
+#. module: df_account
+#: view:df_account.report.cost.analysis:0
+#: view:df_account.report.general.ledger:0
+#: view:df_account.operational.voucher:0
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: df_account
+#: view:df_account.operational.voucher:0
+#: model:ir.ui.menu,name:df_account.menu_operational_voucher
+#: report:df_account_operational_voucher_report:0
+msgid "Operational Voucher"
+msgstr "Comprobante de Operaciones"
+
+#. module: df_account
+#: view:df_account.operational.voucher:0
+#: model:ir.actions.act_window,name:df_account.action_account_operational_voucher
+msgid "Operational Voucher Report"
+msgstr "Reporte Comprobante de Operaciones"
+
+#. module: df_account
+#: field:df_account.report.general.ledger,levels_count:0
+#: view: df_account_general_ledger:0
+msgid "Detail Levels"
+msgstr "Nivel de Detalle"
+
+#. module: df_account
+#: field:df_account.report.general.ledger,display_account:0
+#: field:df_account.report.account.balance,display_account:0
+#: report:df_account_balance_report:0
+msgid "Display Accounts"
+msgstr "Mostrar Cuentas"
+
+#. module: df_account
+#: selection:df_account.report.general.ledger,display_account:0
+#: selection:df_account.report.account.balance,display_account:0
+#: code:df_account/df_account_balance_report:119
+msgid "With balance is not equal to 0"
+msgstr "Con balance si no es igual a 0"
+
+#. module: df_account
+#: selection:df_account.report.general.ledger,display_account:0
+#: selection:df_account.report.account.balance,display_account:0
+#: code:df_account/df_account_balance_report:114
+msgid "All"
+msgstr "Todas"
+
+#. module: df_account
+#: selection:df_account.report.general.ledger,display_account:0
+#: selection:df_account.report.account.balance,display_account:0
+#: report:df_account_balance_report:0
+#: code:df_account/df_account_balance_report:117
+msgid "With movements"
+msgstr "Con Movimientos"
+
+#. module: df_account
+#: model:ir.ui.menu,name:df_account.menu_account_report
+#: report:df_account_general_ledger_report:0
+#: model:ir.actions.act_window,name:df_account.action_financial_accounting_report
+msgid "Financial Report"
+msgstr "Reporte Financiero"
+
+#. module: df_account
+#: field:df_account.financial.accounting.report,enable_filter:0
+msgid "Enable Comparison"
+msgstr "Habilitar Comparación"
+
+#. module: df_account
+#: field:df_account.financial.accounting.report,account_report_id:0
+msgid "Account Reports"
+msgstr "Reportes Contables"
+
+#. module: df_account
+#: field:df_account.financial.accounting.report,debit_credit:0
+msgid "Display Debit/Credit Columns"
+msgstr "Mostrar Columnas Débito/Crédito"
+
+#. module: df_account
+#: report:account.account.balance:0
+#: view:account.balance.report:0
+#: model:ir.actions.act_window,name:account.action_account_balance_menu
+#: model:ir.actions.report.xml,name:account.account_account_balance
+#: model:ir.actions.act_window,name:df_account.df_account_action_account_balance_menu
+#: model:ir.ui.view,name:df_account.df_account_report_balance_view
+#: model:ir.ui.menu,name:df_account.df_account_menu_general_Balance_report
+#: view:df_account.report.account.balance:0
+#: report:df_account_balance_report:0
+msgid "Trial Balance"
+msgstr "Balance de Suma y Saldo"
+
+#. module: df_account
+#: view:df_account.report.account.balance:0
+msgid ""
+"This report allows you to print or generate a pdf of your trial balance "
+"allowing you to quickly check the balance of each of your accounts in a "
+"single report"
+msgstr ""
+"Este informe le permite imprimir o generar un pdf de su balance de sumas y "
+"saldos permitiendo comprobar con rapidez el saldo de cada una de sus cuentas "
+"en un único informe."
+
+#. module: df_account
+#: report:df_account_cost_analysis_report:0
+msgid "Month"
+msgstr "Mes"
+
+#. module: df_account
+#: report:df_account_cost_analysis_report:0
+msgid "Expense Element"
+msgstr "Elemento del Gasto"
+
+#. module: df_account
+#: code:df_account/df_account_cost_analysis_report.py:210
+msgid "January"
+msgstr "Enero"
+
+#. module: df_account
+#: code:df_account/df_account_cost_analysis_report.py:212
+msgid "February"
+msgstr "Febrero"
+
+#. module: df_account
+#: code:df_account/df_account_cost_analysis_report.py:214
+msgid "March"
+msgstr "Marzo"
+
+#. module: df_account
+#: code:df_account/df_account_cost_analysis_report.py:216
+msgid "April"
+msgstr "Abril"
+
+#. module: df_account
+#: code:df_account/df_account_cost_analysis_report.py:218
+msgid "May"
+msgstr "Mayo"
+
+#. module: df_account
+#: code:df_account/df_account_cost_analysis_report.py:220
+msgid "June"
+msgstr "Junio"
+
+#. module: df_account
+#: code:df_account/df_account_cost_analysis_report.py:222
+msgid "July"
+msgstr "Julio"
+
+#. module: df_account
+#: code:df_account/df_account_cost_analysis_report.py:224
+msgid "August"
+msgstr "Agosto"
+
+#. module: df_account
+#: code:df_account/df_account_cost_analysis_report.py:226
+msgid "September"
+msgstr "Septiembre"
+
+#. module: df_account
+#: code:df_account/df_account_cost_analysis_report.py:228
+msgid "October"
+msgstr "Octubre"
+
+#. module: df_account
+#: code:df_account/df_account_cost_analysis_report.py:230
+msgid "November"
+msgstr "Noviembre"
+
+#. module: df_account
+#: code:df_account/df_account_cost_analysis_report.py:232
+msgid "December"
+msgstr "Diciembre"
+
+#. module: df_account
+#: report:df_account_general_ledger_report:0
+msgid "Page"
+msgstr "Página"
+
+#. module: df_account
+#: report:df_account_balance_report:0
+#: report:df_account_partner_balance:0
+#: field:df.format,code:0
+#: field:df.format.line,code:0
+msgid "Code"
+msgstr "Código"
+
+#. module: df_account
+#: report:df_account_balance_report:0
+#: report:df_account_partner_ledger:0
+#: report:df_account_partner_ledger_split:0
+msgid "Account"
+msgstr "Cuenta"
+
+#. module: df_account
+#: field:account.move.line,indicator_id:0
+#: field:account.analytic.line,indicator_id:0
+#: report:df_account_cost_analysis_report:0
+msgid "Expense Element"
+msgstr "Indicador"
+
+#. module: df_account
+#: field:account.move.line,original_currency:0
+#: field:account.analytic.line,original_currency:0
+msgid "Original Currency"
+msgstr "Moneda Original"
+
+#. module: df_account
+#: field:account.tax,indicator_id:0
+msgid "Indicator"
+msgstr "Indicador"
+
+#. module: df_account
+#: field:account.move.line,amount_original_currency:0
+#: field:account.analytic.line,amount_original_currency:0
+msgid "Amount Original Currency"
+msgstr "Importe Moneda Original"
+
+#. module: account
+#: model:ir.ui.menu,name:account.menu_finance_accounting
+msgid "Accounting Information"
+msgstr "Información Contable"
+
+#. module: df_account
+#: field:df.account.fiscal.year.preview,close_account:0
+msgid "Close Account"
+msgstr "Cuenta de Cierre"
+
+#. module: df_account
+#: field:account.fiscalyear.close,df_account_preview:0
+msgid "Account Adjusts Operations."
+msgstr "Operaciones de Ajuste de Cuentas."
+
+#. module: df_account
+#: field:account.fiscalyear.close,fy3_id:0
+msgid "Close Entries Period."
+msgstr "Período asientos de cierre."
+
+#. module: df_account
+#: field:df.account.fiscal.year.preview,account_to_close:0
+msgid "Account to Close"
+msgstr "Cuenta a Cerrar"
+
+#. module: df_account
+#: help:account.fiscalyear.close,df_account_preview:0
+msgid "Operations before close real account."
+msgstr "Operaciones antes de hacer el cierre real."
+
+#. module: df_account
+#: help:account.fiscalyear.close,fy3_id:0
+msgid "The period that you want to close."
+msgstr "Período que se desea cerrar."
+
+#. module: df_account
+#: help:account.account.type,close_method:0
+msgid "Set here the method that will be used to generate the end of year journal entries for all "
+      "the accounts of this type. The methods are:\n"
+      " 'None' means that nothing will be done.\n"
+      "'Cierre Nominal': When this types of accounts are closed, means that its will "
+      "came to have the ammount in cero .\n"
+      "'Cierre Real': When this types of accounts are closed, means that the ammount "
+      "is cero but in the new fiscal exercise the ammount its reintegrated."
+msgstr "Seleccione el método que será usado para generar el cierre de las cuentas de este tipo. Los métodos son:\n"
+       "'Ninguno': Significa que no se hará nada.\n"
+       "'Cierre Nominal': Cuando este tipo de cuentas son cerradas, significará que todas ellas "
+       "volverán a tener un saldo igual a cero.\n"
+      "'Cierre Real': Cuando este tipo de cuentas son cerradas, significa que se hacen cero, "
+      "pero en el nuevo ejercicio fiscal se le reintegra el dinero antes de cerrar."
+
+#. module: df_account
+#: field:df.format,format_lines_id:0
+#: model:ir.ui.menu,name:df_account.menu_action_format_line
+msgid "Format Lines"
+msgstr "Estructura del Formato"
+
+#. module: df_account
+#: help:df.format,company_id:0
+msgid "Company belonging to the format of the accounts."
+msgstr "Empresa perteneciente al formato de las cuentas."
+
+#. module: df_account
+#: field:df.format.line,level:0
+msgid "Level"
+msgstr "Nivel"
+
+#. module: df_account
+#: help:df.format.line,format_id:0
+msgid "Format belonging to the accounts format line."
+msgstr "Formato perteneciente a la estructura de cuentas de formato"
+
+#. module: df_account
+#: selection:df.format,state:0
+msgid "Incomplete"
+msgstr "Incompleto"
+
+#. module: df_account
+#: help:df.format.line,parent_id:0
+msgid "Parent identifier."
+msgstr "Identificador del Padre"
+
+#. module: df_account
+#: field:df.format,state:0
+msgid "State"
+msgstr "Estado"
+
+#. module: df_account
+#: field:df.format.line,type:0
+msgid "Type"
+msgstr "Type"
+
+#. module: df_account
+#: field:df.format,account_id:0
+msgid "Format Account"
+msgstr "Formato de Cuenta"
+
+#. module: df_account
+#: help:df.format.line,length_level:0
+msgid "Longitude format level."
+msgstr "Longitud del nivel de formato."
+
+#. module: df_account
+#: field:df.format,separator:0
+msgid "Separator"
+msgstr "Separador"
+
+#. module: df_account
+#: help:df.format,separator:0
+msgid "Character that separates the levels of accounts."
+msgstr "Carácter que separa el nivel de las cuentas"
+
+#. module: df_account
+#: view:df.format.line:0
+msgid "Format Items"
+msgstr "Elemento de Formato"
+
+#. module: df_account
+#: help:df.format.line,type:0
+msgid "Internal Type format. \n"
+"view: Nodes that support more levels.\n"
+"normal: End node format.\n"
+"example:\n"
+" name: Control     code: 01 type: view \n"
+"name: SubControl  code: 02 type: view \n"
+"name: Analysis    code: 01 type: normal \n"
+""
+msgstr "Tipo interno \n"
+"vista: Nodos que soportan más elementos.\n"
+"normal: Nodo final del formato.\n"
+"Ejemplo:\n"
+" nombre: Control     code: 01 tipo: vista \n"
+"nombre: SubControl  code: 02 tipo: vista \n"
+"nombre: Análisis    code: 01 tipo: normal \n"
+""
+
+#. module: df_account
+#: help:df.format,name:0
+msgid "Name of the account format."
+msgstr "Nombre del formato de cuenta"
+
+#. module: df_account
+#: selection:df.format.line,type:0
+msgid "Normal"
+msgstr "Normal"
+
+#. module: df_account
+#: field:df.format,active:0
+msgid "Active"
+msgstr "Activo"
+
+#. module: df_account
+#: selection:df.format.line,type:0
+msgid "View"
+msgstr "Vista"
+
+#. module: df_account
+#: help:df.format,state:0
+msgid "Internal Type format. \n"
+"Incomplete: Format no ready for use.\n"
+"Complete: Format ready for use."
+msgstr "Tipo interno de formato \n"
+"Incompleto: Formato sin definición completa.\n"
+"Completo: Formato listo para usar."
+
+#. module: df_account
+#: view:df.format:0
+msgid "Accounts format"
+msgstr "Formato de Cuentas"
+
+#. module: df_account
+#: field:df.format,code:0
+#: field:df.format.line,code:0
+msgid "Code"
+msgstr "Código"
+
+#. module: df_account
+#: field:df.format.line,child_parent_ids:0
+msgid "Children"
+msgstr "Hijo"
+
+#. module: df_account
+#: selection:df.format,state:0
+msgid "Complete"
+msgstr "Completo"
+
+#. module: df_account
+#: help:df.format.line,level:0
+msgid "Level of account format."
+msgstr "Nivel del formato de cuenta."
+
+#. module: df_account
+#: help:df.format,active:0
+msgid "If the active field is set to False, it will allow you to hide the account format without removing it."
+msgstr "Si el campo activo es Falso, permitirá ocultar el formato de la cuenta sin eliminarlo."
+
+#. module: df_account
+#: field:df.format,name:0
+#: field:df.format.line,name:0
+msgid "Name"
+msgstr "Nombre"
+
+#. module: df_account
+#: help:df.format,code:0
+msgid "Reference for account format."
+msgstr "Referencia para el formato de la cuenta."
+
+#. module: df_account
+#: field:account.account,format_id:0
+#: view:df.format:0
+#: view:df.format.line:0
+#: field:df.format.line,account_id:0
+#: model:ir.actions.act_window,name:df_account.action_account_format
+#: model:ir.ui.menu,name:df_account.menu_action_account_format
+msgid "Account Format"
+msgstr "Formato de Cuenta"
+
+#. module: df_account
+#: help:df.format.line,name:0
+msgid "Level name of the account format."
+msgstr "Nombre del Nivel del formato de cuenta."
+
+#. module: df_account
+#: sql_constraint:df.format:0
+msgid "Company must have format unique!"
+msgstr "La Compañía debe tener un único formato!"
+
+#. module: df_account
+#: field:df.format.line,format_id:0
+#: model:ir.ui.menu,name:df_account.menu_action_format
+msgid "Format"
+msgstr "Formato"
+
+#. module: df_account
+#: field:df.format.line,length_level:0
+msgid "Length level"
+msgstr "Longitud del nivel"
+
+#. module: df_account
+#: field:df.format.line,parent_id:0
+msgid "Parent"
+msgstr "Padre"
+
+#. module: df_account
+#: field:df.format.line,type:0
+msgid "Type"
+msgstr "Tipo"
+
+#. module: df_account
+#: field:account.account,nature:0
+#: field:account.account.template,nature:0
+msgid "Nature Type"
+msgstr "Tipo de Naturaleza"
+
+#. module: df_account
+#: help:account.account,user_code:0
+#: help:account.account.template,user_code:0
+msgid "Account Code by level, for example:\n"
+"Level 1: xxx  --> control account\n"
+"level 2: xx   --> currency type\n"
+"level 3: xxxx --> subaccount\n"
+"level 4: xxxx --> analysis\n"
+"level 5: xxxx --> subanalysis\n"
+"level n: xxxx --> others\n"
+""
+msgstr "Código de cuenta por nivel, por ejemplo:\n"
+"nivel 1: xxx  --> cuenta de control\n"
+"nivel 2: xx   --> tipo de moneda\n"
+"nivel 3: xxxx --> sub-cuenta\n"
+"nivel 4: xxxx --> análisis\n"
+"nivel 5: xxxx --> sub-análisis\n"
+"nivel n: xxxx --> otros\n"
+""
+
+#. module: df_account
+#: help:account.account,nature:0
+msgid "\n"
+"              This attribute is reflected as such natures can have accounts.\n"
+"\n"
+"        'Creditor': Represents the credit obtained by the entity sales of their\n"
+"        products or services.\n"
+"\n"
+"        'Debitor': Represents the debit incurred by the entity in the course\n"
+"        of its business.\n"
+"\n"
+"        'Mixed': In certain periods or operations may behave in different\n"
+"         ways depending on their balance. "
+msgstr "\n"
+"        Este atributo refleja el tipo de naturaleza pueden tener las cuentas.\n"
+"\n"
+"        'Acreedora': Representa los ingresos obtenidos por las ventas de la \n"
+"        compañía de sus productos o servicios.\n"
+"\n"
+"        'Deudora': Representa los débitos incurridos por la compañía en el curso\n"
+"        de los negocios.\n"
+"\n"
+"        'Mixta': En ciertos periodos u operaciones que pueden comportarse de diferentes\n"
+"          maneras dependiendo de su balance. "
+
+#. module: df_account
+#: selection:account.account,nature:0
+#: selection:account.account.template,nature:0
+msgid "Mixed"
+msgstr "Mixta"
+
+#. module: df_account
+#: selection:account.account,nature:0
+#: selection:account.account.template,nature:0
+msgid "Debitor"
+msgstr "Deudora"
+
+#. module: df_account
+#: selection:account.account,nature:0
+#: selection:account.account.template,nature:0
+msgid "Creditor"
+msgstr "Acreedora"
+
+#. module: df_account
+#: field:account.account,user_code:0
+#: field:account.account.template,user_code:0
+#: view:res.partner:0
+msgid "Account Code"
+msgstr "Código de Cuenta"
+
+#. module: df_account
+#: view:account.account:0
+#: view:account.move:0
+#: model:ir.model,name:df_account.model_account_move_line
+msgid "Journal Items"
+msgstr "Operaciones Contables"
+
+#. module: df_account
+#: code:df_account/df_account.py:0
+#, python-format
+msgid "Mixed"
+msgstr "Mixta"
+
+#. module: df_account
+#: code:df_account/df_account.py:0
+#, python-format
+msgid "Creditor"
+msgstr "Acreedora"
+
+#. module: df_account
+#: code:df_account/df_account.py:0
+#, python-format
+msgid "Debitor"
+msgstr "Deudora"
+
+#. module: df_account
+#: code:df_account/df_account.py:0
+#, python-format
+msgid "Code View"
+msgstr "Código General"
+
+#. module: df_account
+#: code:df_account/df_account.py:0
+#, python-format
+msgid "Income"
+msgstr "Ingreso"
+
+#. module: df_account
+#: code:df_account/df_account.py:0
+#, python-format
+msgid "Receivable"
+msgstr "A cobrar"
+
+#. module: df_account
+#: code:df_account/df_account.py:0
+#, python-format
+msgid "Closed"
+msgstr "Cerrada"
+
+#. module: df_account
+#: code:df_account/df_account.py:0
+#, python-format
+msgid "View"
+msgstr "Vista"
+
+#. module: df_account
+#: code:df_account/df_account.py:0
+#, python-format
+msgid "Regular"
+msgstr "Regular"
+
+#. module: df_account
+#: code:df_account/df_account.py:0
+#, python-format
+msgid "Consolidation"
+msgstr "Consolidación"
+
+#. module: df_account
+#: code:df_account/df_account.py:0
+#, python-format
+msgid "Expense"
+msgstr "Gasto"
+
+#. module: df_account
+#: code:df_account/df_account.py:0
+#, python-format
+msgid "Payable"
+msgstr "A pagar"
+
+#. module: df_account
+#: code:df_account/df_account.py:0
+#, python-format
+msgid "Liquidity"
+msgstr "Liquidez"
+
+#. module: df_account
+#: code:df_account/df_account.py:0
+#, python-format
+msgid "Result"
+msgstr "Resultado"
+
+#. module: df_account
+#: view:df.format.line:0
+msgid "Account Format Line"
+msgstr "Estructura de Formatos"
+
+#. module: df_account
+#: view:df.format.line:0
+#: model:ir.actions.act_window,name:df_account.action_account_format_line
+#: model:ir.ui.menu,name:df_account.action_account_format_line
+msgid "Account Format Line"
+msgstr "Estructura de Formatos"
+
+#. module: df_account
+#: help:df.format,format_lines_id:0
+msgid "Definition of the internal structure that conforms "
+      "the formats of accounts. For example longitude of the "
+      "code of the accounts according to their level, and "
+      "quantity of available levels for their use."
+msgstr "Definición de la estructura interna que conforma "
+		"los formatos de cuentas.  Por ejemplo longitud del "
+		"código de las cuentas según su nivel, y "
+		"cantidad de niveles disponibles para su uso."
+
+#. module: df_account
+#: view:account.account:0
+msgid "Chart of accounts"
+msgstr "Cuentas"
+
+#. module: df_account
+#: view:account.account:0
+#: report:df_account_partner_balance:0
+#: report:df_account_aged_partner_balance:0
+#: report:df_account_partner_ledger:0
+#: report:df_account_partner_ledger_split:0
+#: report:df_account_journal_print:0
+msgid "Chart of Accounts"
+msgstr "Plan de Cuentas"
+
+#. module: df_account
+#: code:df_account/df_account.py:0
+#, python-format
+msgid "The code format is invalid, "
+       "please try again."
+msgstr "El formato del código es incorrecto, por favor intente de nuevo."
+
+#. module: df_account
+#: code:df_account/df_account.py:0
+#, python-format
+msgid "You cannot change the type of account from '%s' to '%s'"
+      " type as it contains journal items!"
+msgstr "¡No puede cambiar el tipo de cuenta de '%s' a '%s', ya que contiene apuntes contables!"
+
+#. module: df_account
+#: code:df_account/df_account.py:0
+#, python-format
+msgid "You cannot change the type of account from "
+      "'%s' to '%s' type because this associate "
+      "the same at least by concept '%s' and following"
+      " elements: \n '%s'"
+msgstr "¡No puede cambiar el tipo de cuenta de '%s' a '%s', porque está siendo asociada al menos una vez por el concepto '%s' y los siguientes elementos: '%s'!"
+
+#. module: df_account
+#: code:df_account/df_account.py:0
+#, python-format
+msgid "You cannot change the type of account from 'Closed' o "
+       "any other type which contains journal items!"
+msgstr "¡No puede cambiar el tipo de cuenta desde 'cerrado' a cualquier otro tipo que contenga asientos!"
+
+#. module: df_account
+#: code:df_account/df_account.py:0
+#, python-format
+msgid "income"
+msgstr "Ingreso"
+
+#. module: df_account
+#: code:df_account/df_account.py:0
+#, python-format
+msgid "receivable"
+msgstr "A cobrar"
+
+#. module: df_account
+#: code:df_account/df_account.py:0
+#, python-format
+msgid "closed"
+msgstr "Cerrada"
+
+#. module: df_account
+#: code:df_account/df_account.py:0
+#, python-format
+msgid "view"
+msgstr "Vista"
+
+#. module: df_account
+#: code:df_account/df_account.py:0
+#, python-format
+msgid "other"
+msgstr "Regular"
+
+#. module: df_account
+#: code:df_account/df_account.py:0
+#, python-format
+msgid "consolidation"
+msgstr "Consolidación"
+
+#. module: df_account
+#: code:df_account/df_account.py:0
+#, python-format
+msgid "expense"
+msgstr "Gasto"
+
+#. module: df_account
+#: code:df_account/df_account.py:0
+#, python-format
+msgid "payable"
+msgstr "A pagar"
+
+#. module: df_account
+#: code:df_account/df_account.py:0
+#, python-format
+msgid "liquidity"
+msgstr "Liquidez"
+
+#. module: df_account
+#: code:df_account/df_account.py:0
+#, python-format
+msgid "result"
+msgstr "Resultado"
+
+#. module: df_account
+#: code:df_account/df_account_fiscalyear.py:0
+#: model:account.fiscalyear
+#, python-format
+msgid "Close Period"
+msgstr "Período de Cierre"
+
+#. module: df_account
+#: code:df_account/df_account_fiscalyear.py:0
+#, python-format
+msgid "Opening Period"
+msgstr "Período de Apertura"
+
+#. module: df_account
+#: code:df_account/df_account_fiscalyear.py:0
+#, python-format
+msgid "Initial Period"
+msgstr "Período Inicial"
+
+#. module: df_account
+#: code:df_account/df_account_period_close.py:0
+#, python-format
+msgid "In order to close period, "
+     "you must close period with name: %s"
+msgstr "Para cerrar el período, usted debe cerrar el período con nombre: %s"
+
+#. module: df_account
+#: code:df_account/df_account_period_close.py:0
+#, python-format
+msgid "In order to close a period, "
+     "you must first post related "
+     "journal entries."
+msgstr "Para cerrar un período, usted debe asentar las entradas del diario relacionadas primero."
+
+#. module: df_account
+#: code:df_account/df_account_period_close.py:0
+#, python-format
+msgid "Period '%s' is closed, "
+    "no more modification "
+    "allowed for this period."
+msgstr "El período '% s' está cerrado, no más modificaciones permitidas para este período."
+
+#. module: df_account
+#: code:df_account/df_account_period_close.py:0
+#, python-format
+msgid "In order to close a "
+     "period, you must first post "
+     "related journal entries."
+msgstr "Para cerrar un período, usted debe asentar las entradas del diario relacionadas primero."
+
+#. module: df_account
+#: code:df_account/df_account_period_close.py:0
+#, python-format
+msgid "Period '%s' is closed, no more "
+    "modification allowed for this "
+    "period."
+msgstr "El período '% s' está cerrado, no más modificaciones permitidas para este período."
+
+#. module: df_account
+#: help:account.installer,charts:0
+msgid "Installs localized accounting charts, to match as closely as "
+     "possible the accounting needs of your company based on your "
+     "country."
+msgstr "Instala los planes contables de la localización, lo más cercano posible a las necesidades contables de la empresas del país."
+
+#. module: df_account
+#: help:account.chart.template,dual_curr:0
+msgid "This boolean helps you to choose if you want to use dual "
+   	"currency mode or not."
+msgstr "Este campo posibilita le selección de instalar la doble moneda o no."
+
+#. module: df_account
+#: help:new.chart.account.wizard.installer,installed_accounts:0
+msgid "Group of installed accounts."
+msgstr "Grupo de cuentas instaladas."
+
+#. module: df_account
+#: help:new.chart.account.wizard.installer,new_accounts:0
+msgid "Group of new accounts to associate to the old ones that are "
+    "installed already."
+msgstr "Grupo de nuevas cuentas para asociar las cuentas instaladas anteriormente."
+
+#. module: df_account
+#: help:new.chart.account.wizard,charts:0
+msgid "Installs localized accounting charts, to match as closely as "
+     "possible the accounting needs of your company based on your "
+     "country."
+msgstr "Instala los planes contables de la localización, lo más cercano posible a las necesidades contables de la empresas del país."
+
+#. module: df_account
+#: view:wizard.multi.charts.accounts:0
+msgid "Chart Account Description"
+msgstr "Descripción del Plan Contable"
+
+#. module: df_account
+#: code:df_account/df_account_move_line.py:0
+msgid ""
+"Can not create the accounting entry!\n The operation to "
+"carry out goes against the nature of the accounts."
+"The accounts are: "
+msgstr ""
+"¡No puede crear la entrada en la contabilidad!\n La operación a realizar va en contra de la naturaleza de las cuentas, las cuales son: "
+
+#. module: df_account
+#: code:df_account/df_account_move_line.py:0
+msgid ""
+"please check of operation."
+msgstr ""
+"por favor revise la operación."
+
+#. module: df_account
+#: field:res.partner,property_account_long_term_payable:0
+msgid "Account Long Term Payable"
+msgstr "Cuenta a pagar a largo plazo"
+
+#. module: df_account
+#: field:res.partner,property_account_long_term_receivable:0
+msgid "Account Long Term Receivable"
+msgstr "Cuenta a cobrar a largo plazo"
+
+#. module: df_account
+#: field:res.partner,property_account_payable_effects:0
+msgid "Account Payable Effects"
+msgstr "Cuenta efectos a pagar"
+
+#. module: df_account
+#: field:res.partner,property_account_receivable_effects:0
+msgid "Account Receivable Effects"
+msgstr "Cuenta efectos a cobrar"
+
+#. module: df_account
+#: field:res.partner,property_account_long_term_payable_effects:0
+msgid "Account Long Term Payable Effects"
+msgstr "Cuenta efectos a pagar a largo plazo"
+
+#. module: df_account
+#: field:res.partner,property_account_long_term_receivable_effects:0
+msgid "Account Long Term Receivable Effects"
+msgstr "Cuenta efectos a cobrar a largo plazo"
+
+#. module: df_account
+#: field:res.partner,property_account_anticipate_payable:0
+msgid "Account Anticipate Payable"
+msgstr "Cuenta pagos anticipado"
+
+#. module: df_account
+#: field:res.partner,property_account_anticipate_receivable:0
+msgid "Account Anticipate Receivable"
+msgstr "Cuenta cobro anticipado"
+
+#. module: df_account
+#: field:res.partner,property_account_third_party_payable:0
+msgid "Account Third Party Payable"
+msgstr "Cuenta a pagar por terceros"
+
+#. module: df_account
+#: field:res.partner,property_account_third_party_receivable:0
+msgid "Account Third Party Receivable"
+msgstr "Cuenta a cobrar por terceros"
+
+#. module: df_account
+#: sql_constraint:account.analytic.journal:0
+msgid "The code of the journal must be unique per company !"
+msgstr "¡El código del diario debe ser único por compañía!"
+
+#. module: df_account
+#: sql_constraint:account.analytic.journal:0
+msgid "The name of the journal must be unique per company !"
+msgstr "¡El nombre del diario debe ser único por compañía!"
+
+#. module: account
+#: constraint:account.move.line:0
+msgid ""
+"The selected account of your Journal Entry forces to provide a secondary "
+"currency. You should remove the secondary currency on the account or select "
+"a multi-currency view on the journal."
+msgstr ""
+"La cuenta seleccionada de su diario obliga a tener una moneda secundaria. "
+"Usted debería eliminar la moneda secundaria de la cuenta o asignar una vista "
+"de multi-moneda al diario o puede insertar los valores de la moneda original de la operación contable."
+
+#. module: df_account
+#: view:wizard.multi.charts.accounts:0
+msgid "Apply"
+msgstr "Aplicar"
+
+#. module: df_account
+#: field:wizard.multi.charts.accounts,purchase_tax_rate:0
+msgid "Purchase Tax(%)"
+msgstr "Impuesto de compra (%)"
+
+#. module: df_account
+#: constraint:account.period:0
+msgid ""
+"Error ! The duration of the Period(s) is/are invalid. "
+msgstr ""
+"¡Error! La duración del periodo es inválida."
+
+#. module: df_account
+#: constraint:account.period:0
+#: code:df_account/df_account_period.py:0
+#, python-format
+msgid "Invalid period ! Some periods overlap or the date period is not in the scope of the fiscal year. "
+msgstr "¡Periodo inválido! Algunos periodos se superponen o la fecha del periodo no está dentro del intervalo del ejercicio fiscal. "
+
+#. module: account
+#: constraint:account.period:0
+#: code:addons/account/account.py:0
+msgid "Invalid period ! Some periods overlap or the date period is not in the scope of the fiscal year. "
+msgstr "¡Periodo inválido! Algunos periodos se superponen o la fecha del periodo no está dentro del intervalo del ejercicio fiscal. "
+
+#. modules: df_account, account
+#: constraint:account.period:0
+#: constraint:account.period:0
+#: code:addons/df_account/df_account_period.py:67
+#, python-format
+msgid "Invalid period ! Some periods overlap or the date period is not in the scope of the fiscal year. "
+msgstr "¡Periodo inválido! Algunos periodos se superponen o la fecha del periodo no está dentro del intervalo del ejercicio fiscal. "
+
+#. module: account
+#: code:addons/account/installer.py:0
+#, python-format
+msgid "No unconfigured company !"
+msgstr "¡No hay ninguna compañía sin configurar!"
+
+#. module: account
+#: code:addons/account/installer.py:0
+#, python-format
+msgid "There are currently no company without chart of account. The wizard will therefore not be executed."
+msgstr "No hay ninguna compañía actualmente sin el plan de cuenta. El asistente no se ejecutará por consiguiente."
+
+#. module: base
+#: field:ir.sequence,implementation:0
+msgid "Implementation"
+msgstr "Aplicación"
+
+#. module: base
+#: help:ir.sequence,implementation:0
+msgid "Two sequence object implementations are offered: Standard "
+        "and 'No gap'. The later is slower than the former but forbids any"
+        " gap in the sequence (while they are possible in the former)."
+msgstr "Se ofrecen "dos aplicaciones de objeto de sucesión ('secuencia'): Normal y 'Ningún hueco'. El último es más lento que el anterior pero prohibe cualquier hueco en la sucesión (mientras ellos son posibles en el anterior). "
+
+#. module: base
+#: selection:ir.sequence,implementation:0
+msgid "standard"
+msgstr "Normal"
+
+
+#. module: base
+#: selection:ir.sequence,implementation:0
+msgid "Standard"
+msgstr "Normal"
+
+#. module: base
+#: selection:ir.sequence,implementation:0
+msgid "no_gap"
+msgstr "Sin huecos"
+
+#. module: base
+#: selection:ir.sequence,implementation:0
+msgid "No gap"
+msgstr "Sin huecos"
+
+#. module: account
+#: help:account.tax,active:0
+msgid ""
+"If the active field is set to False, it will allow you to hide the tax "
+"without removing it."
+msgstr ""
+"Si el campo activo está desmarcado, le permitirá ocultar el impuesto sin "
+"eliminarlo."
+
+#. module: account
+#: help:account.tax,amount:0
+msgid "For taxes of type percentage, enter % ratio between 0-1."
+msgstr "Para impuestos de tipo porcentaje, introduzca valor % entre 0-1."
+
+#. module: account
+#: help:account.account,currency_id:0
+#: help:account.account.template,currency_id:0
+#: help:account.bank.accounts.wizard,currency_id:0
+msgid "Forces all moves for this account to have this secondary currency."
+msgstr ""
+"Fuerza todos los movimientos de esta cuenta a tener esta moneda secundaria."
+
+#. module: account
+#: help:account.journal,default_credit_account_id:0
+msgid "It acts as a default account for credit amount"
+msgstr "Actúa como una cuenta por defecto para los importes en el Haber."
+
+#. module: account
+#: help:account.journal,default_debit_account_id:0
+msgid "It acts as a default account for debit amount"
+msgstr "Actúa como una cuenta por defecto para importes en el Debe."
+
+#. module: df_account
+#: help:account.journal,type:0
+msgid ""
+"Select 'Sale' for customer invoices journals. Select 'Purchase' for supplier "
+"invoices journals. Select 'Cash' or 'Bank' for journals that are used in "
+"customer or supplier payments. Select 'General' for miscellaneous operations "
+"journals. Select 'Opening/Closing Situation' for entries generated for new "
+"fiscal years."
+" Select 'Payroll' for Payroll operations journals."
+" Select 'Fixed Asset' for asset operations journals."
+" Select 'Stock' for stock operations journals."
+msgstr ""
+"Seleccione 'Ventas' para diarios de facturas de cliente. Seleccione "
+"'Compras' para diarios de facturas de proveedor. Seleccione 'Caja' (Efectivo) o 'Banco y Cheques' "
+"para diarios que se usan para pagos de clientes y proveedores. Seleccione "
+"'General' para diarios que contienen operaciones varias. Seleccione 'Balance "
+"apertura/cierre' para diarios que contendrán asientos creados en el nuevo y viejo "
+"año fiscal."
+" Seleccione 'Nómina' para diarios que contengan operaciones de pago a empleados."
+" Seleccione 'Activo Fijo' para diarios que registren las operaciones asociada a los activos de la compañía."
+" Seleccione 'Almacén' para diarios que trabajen con movimientos de productos."
+
+#. module: df_account
+#: selection:account.journal,type:0
+#: selection:account.analytic.journal,type:0
+msgid "Payroll"
+msgstr "Nómina"
+
+#. module: df_account
+#: selection:account.journal,type:0
+msgid "Fixed Asset"
+msgstr "Activo Fijo"
+
+#. module: df_account
+#: selection:account.journal,type:0
+msgid "Stock"
+msgstr "Almacén"
+
+#. module: account
+#: field:account.model.line,indicator_id:0
+msgid "Expense Element"
+msgstr "Indicador"
+
+#. module: account
+#: help:account.account,reconcile:0
+msgid ""
+"Check this box if this account allows reconciliation of journal items."
+msgstr ""
+"Marcar la casilla si la cuenta permite conciliación de asientos."
+
+#. module: account
+#: model:ir.actions.act_window,help:account.action_account_vat_declaration
+msgid ""
+"This menu print a VAT declaration based on invoices or payments. You can "
+"select one or several periods of the fiscal year. Information required for a "
+"tax declaration is automatically generated by OpenERP from invoices (or "
+"payments, in some countries). This data is updated in real time. That’s very "
+"useful because it enables you to preview at any time the tax that you owe at "
+"the start and end of the month or quarter."
+msgstr ""
+"Este menú imprime una declaración de impuesto basada en facturas o pagos. Puede "
+"seleccionar uno o varios periodos del ejercicio fiscal. La información "
+"necesaria para la declaración de impuestos es generada por OpenERP a partir "
+"de las facturas (o pagos, en algunos países). Esta información se actualiza "
+"en tiempo real; lo cual es muy útil porque le permite previsualizar en "
+"cualquier momento los impuestos a pagar al principio y al final del mes o "
+"trimestre."
+
+#. module: account
+#: model:ir.actions.act_window,name:account.action_account_vat_declaration
+#: model:ir.model,name:account.model_account_vat_declaration
+msgid "Account Vat Declaration"
+msgstr "Contabilidad. Declaración de Impuestos"
+
+
+#. module: account
+#: field:analytic.entries.report,indicator_id:0
+msgid "Expense Element"
+msgstr "Indicador"
+
+#. module: account
+#: view:analytic.entries.report:0
+msgid "Expense Element"
+msgstr "Elemento de gasto"
+
+#. module: account
+#: model:ir.actions.server,name:account.ir_actions_server_action_wizard_multi_chart
+#: model:ir.ui.menu,name:account.menu_act_ir_actions_bleble
+msgid "New Company Financial Setting"
+msgstr "Configurar nueva compañía"
+
+#. module: account
+#: code:addons/account/account.py:1351
+#, python-format
+msgid ""
+"You can not modify a posted entry of this journal !\nYou should set the journal to allow cancelling entries if you want to do that."
+msgstr ""
+"¡No se puede modificar un asiento asentado de este diario!\n"
+"Debe configurar el diario para permitir la cancelación de los asientos si "
+"quiere hacerlo."
+
+#. module: account
+#: view:account.fiscal.position.template:0
+msgid "Normal Taxes"
+msgstr "Impuestos Normal"
+
+#. module: account
+#: view:account.fiscal.position.template:0
+msgid "Tax Exempt"
+msgstr "Impuesto Exento"
+
+#. module: base
+#: model:ir.module.module,shortdesc:base.module_l10n_cu_PPC-UPTE_dc
+msgid "Cuban-Accounting for Budgeted Units Special Treatment with Dual Currency (2012)"
+msgstr "Plan Contable para Empresas Presupuestadas de Tratamiento Especial con doble moneda"
+
+#. module: base
+#: model:ir.module.module,shortdesc:base.module_l10n_cu_PPC-UPTE-S
+msgid "Cuban-Accounting for Insurance Enterprises (2012)"
+msgstr "Plan Contable para Empresas de Seguro"
+
+#. module: base
+#: model:ir.module.module,shortdesc:base.module_l10n_cu_PPC-COO-S_dc
+msgid "Cuban-Accounting for Insurance Cooperatives with Dual Currency (2012)"
+msgstr "Plan Contable para Cooperativas de Seguro con doble moneda"
+
+#. module: base
+#: model:ir.module.module,shortdesc:base.module_l10n_cu_PPC-COO-S
+msgid "Cuban-Accounting for Insurance Cooperatives (2012)"
+msgstr "Plan Contable para Cooperativas de Seguro"
+
+#. module: base
+#: model:ir.module.module,shortdesc:base.module_l10n_cu_PPC-UP
+msgid "Cuban-Accounting for Budgeted Units (2012)"
+msgstr "Plan Contable para Empresas Presupuestadas"
+
+#. module: base
+#: model:ir.module.module,shortdesc:base.module_l10n_cu_PPC-COO
+msgid "Cuban-Accounting for Cooperatives (2012)"
+msgstr "Plan Contable para Cooperativas"
+
+#. module: base
+#: model:ir.module.module,shortdesc:base.module_l10n_cu_PPC-UPTE
+msgid "Cuban-Accounting for Budgeted Units Special Treatment (2012)"
+msgstr "Plan Contable para Empresas Presupuestadas de Tratamiento Especial"
+
+#. module: base
+#: model:ir.module.module,shortdesc:base.module_l10n_cu_PPC-COO_dc
+msgid "Cuban-Accounting for Cooperatives with Dual Currency (2012)"
+msgstr "Plan Contable para Cooperativas con doble moneda"
+
+#. module: base
+#: model:ir.module.module,shortdesc:base.module_l10n_cu_PPC-UPTE-S_dc
+msgid "Cuban-Accounting for Insurance Enterprises with Dual Currency (2012)"
+msgstr "Plan Contable para Empresas de Seguro con doble moneda"
+
+#. module: base
+#: model:ir.module.module,shortdesc:base.module_l10n_cu_PPC-UP_dc
+msgid "Cuban-Accounting for Budgeted Units with Dual Currency (2012)"
+msgstr "Plan Contable para Empresas Presupuestadas con doble moneda"
+
+#. module: base
+#: model:ir.module.module,description:base.module_l10n_cu_PPC-UPTE_dc
+msgid ""
+"\n"
+"Cuban Charts of Accounts RES-426.\n"
+"=======================================\n"
+"\n"
+"* Defines the following chart of account templates:\n"
+"    * Cuban General Chart of Accounts.\n"
+"* Defines templates for format accounts.\n"
+"\n"
+msgstr ""
+"\n"
+"Plan de Cuentas Cubano RES-426.\n"
+"=======================================\n"
+"\n"
+"* Define la siguiente plantilla de plan de cuentas:\n"
+"    * Plan Contable de Cuentas General de Cuba.\n"
+"* Define la plantilla de formatos de las cuentas.\n"
+"\n"
+
+#. module: base
+#: model:ir.module.module,description:base.module_l10n_cu_PPC-UPTE-S
+msgid ""
+"\n"
+"Cuban Charts of Accounts RES-426.\n"
+"=======================================\n"
+"\n"
+"* Defines the following chart of account templates:\n"
+"    * Cuban General Chart of Accounts.\n"
+"* Defines templates for format accounts.\n"
+"\n"
+msgstr ""
+"\n"
+"Plan de Cuentas Cubano RES-426.\n"
+"=======================================\n"
+"\n"
+"* Define la siguiente plantilla de plan de cuentas:\n"
+"    * Plan Contable de Cuentas General de Cuba.\n"
+"* Define la plantilla de formatos de las cuentas.\n"
+"\n"
+
+#. module: base
+#: model:ir.module.module,description:base.module_l10n_cu_PPC-COO-S_dc
+msgid ""
+"\n"
+"Cuban Charts of Accounts RES-426.\n"
+"=======================================\n"
+"\n"
+"* Defines the following chart of account templates:\n"
+"    * Cuban General Chart of Accounts.\n"
+"* Defines templates for format accounts.\n"
+"\n"
+msgstr ""
+"\n"
+"Plan de Cuentas Cubano RES-426.\n"
+"=======================================\n"
+"\n"
+"* Define la siguiente plantilla de plan de cuentas:\n"
+"    * Plan Contable de Cuentas General de Cuba.\n"
+"* Define la plantilla de formatos de las cuentas.\n"
+"\n"
+
+#. module: base
+#: model:ir.module.module,description:base.module_l10n_cu_PPC-COO-S
+msgid ""
+"\n"
+"Cuban Charts of Accounts RES-426.\n"
+"=======================================\n"
+"\n"
+"* Defines the following chart of account templates:\n"
+"    * Cuban General Chart of Accounts.\n"
+"* Defines templates for format accounts.\n"
+"\n"
+msgstr ""
+"\n"
+"Plan de Cuentas Cubano RES-426.\n"
+"=======================================\n"
+"\n"
+"* Define la siguiente plantilla de plan de cuentas:\n"
+"    * Plan Contable de Cuentas General de Cuba.\n"
+"* Define la plantilla de formatos de las cuentas.\n"
+"\n"
+
+#. module: base
+#: model:ir.module.module,description:base.module_l10n_cu_PPC-UP
+msgid ""
+"\n"
+"Cuban Charts of Accounts RES-402.\n"
+"=======================================\n"
+"\n"
+"* Defines the following chart of account templates:\n"
+"    * Cuban General Chart of Accounts.\n"
+"* Defines templates for format accounts.\n"
+"\n"
+msgstr ""
+"\n"
+"Plan de Cuentas Cubano RES-402.\n"
+"=======================================\n"
+"\n"
+"* Define la siguiente plantilla de plan de cuentas:\n"
+"    * Plan Contable de Cuentas General de Cuba.\n"
+"* Define la plantilla de formatos de las cuentas.\n"
+"\n"
+
+#. module: base
+#: model:ir.module.module,description:base.module_l10n_cu_PPC-COO
+msgid ""
+"\n"
+"Cuban Charts of Accounts RES-426.\n"
+"=======================================\n"
+"\n"
+"* Defines the following chart of account templates:\n"
+"    * Cuban General Chart of Accounts.\n"
+"* Defines templates for format accounts.\n"
+"\n"
+msgstr ""
+"\n"
+"Plan de Cuentas Cubano RES-426.\n"
+"=======================================\n"
+"\n"
+"* Define la siguiente plantilla de plan de cuentas:\n"
+"    * Plan Contable de Cuentas General de Cuba.\n"
+"* Define la plantilla de formatos de las cuentas.\n"
+"\n"
+
+#. module: base
+#: model:ir.module.module,description:base.module_l10n_cu_PPC-UPTE
+msgid ""
+"\n"
+"Cuban Charts of Accounts RES-426.\n"
+"=======================================\n"
+"\n"
+"* Defines the following chart of account templates:\n"
+"    * Cuban General Chart of Accounts.\n"
+"* Defines templates for format accounts.\n"
+"\n"
+msgstr ""
+"\n"
+"Plan de Cuentas Cubano RES-426.\n"
+"=======================================\n"
+"\n"
+"* Define la siguiente plantilla de plan de cuentas:\n"
+"    * Plan Contable de Cuentas General de Cuba.\n"
+"* Define la plantilla de formatos de las cuentas.\n"
+"\n"
+
+#. module: base
+#: model:ir.module.module,description:base.module_l10n_cu_PPC-COO_dc
+msgid ""
+"\n"
+"Cuban Charts of Accounts RES-426.\n"
+"=======================================\n"
+"\n"
+"* Defines the following chart of account templates:\n"
+"    * Cuban General Chart of Accounts.\n"
+"* Defines templates for format accounts.\n"
+"\n"
+msgstr ""
+"\n"
+"Plan de Cuentas Cubano RES-426.\n"
+"=======================================\n"
+"\n"
+"* Define la siguiente plantilla de plan de cuentas:\n"
+"    * Plan Contable de Cuentas General de Cuba.\n"
+"* Define la plantilla de formatos de las cuentas.\n"
+"\n"
+
+#. module: base
+#: model:ir.module.module,description:base.module_l10n_cu_PPC-UPTE-S_dc
+msgid ""
+"\n"
+"Cuban Charts of Accounts RES-426.\n"
+"=======================================\n"
+"\n"
+"* Defines the following chart of account templates:\n"
+"    * Cuban General Chart of Accounts.\n"
+"* Defines templates for format accounts.\n"
+"\n"
+msgstr ""
+"\n"
+"Plan de Cuentas Cubano RES-426.\n"
+"=======================================\n"
+"\n"
+"* Define la siguiente plantilla de plan de cuentas:\n"
+"    * Plan Contable de Cuentas General de Cuba.\n"
+"* Define la plantilla de formatos de las cuentas.\n"
+"\n"
+
+#. module: base
+#: model:ir.module.module,description:base.module_l10n_cu_PPC-UP_dc
+msgid ""
+"\n"
+"Cuban Charts of Accounts RES-402.\n"
+"=======================================\n"
+"\n"
+"* Defines the following chart of account templates:\n"
+"    * Cuban General Chart of Accounts.\n"
+"* Defines templates for format accounts.\n"
+"\n"
+msgstr ""
+"\n"
+"Plan de Cuentas Cubano RES-402.\n"
+"=======================================\n"
+"\n"
+"* Define la siguiente plantilla de plan de cuentas:\n"
+"    * Plan Contable de Cuentas General de Cuba.\n"
+"* Define la plantilla de formatos de las cuentas.\n"
+"\n"
+
+#. module: df_account
+#: field:res.company,property_profit_account:0
+msgid "Profit Account"
+msgstr "Cuenta de ganancias"
+
+#. module: df_account
+#: help:res.company,property_profit_account:0
+msgid "It acts as a default account where it registers the "
+    "utilities obtained in the countable period for their "
+    "distribution."
+msgstr "Actúa como una cuenta predefinida dónde registra las "
+		"utilidades obtenida en el período contable para su "
+		"distribución."
+
+#. module: df_account
+#: field:res.company,property_loss_account:0
+msgid "Loss Account"
+msgstr "Cuenta de pérdidas"
+
+#. module: df_account
+#: help:res.company,property_loss_account:0
+msgid "It acts as a default account where it registers the "
+    "negative results obtained in every pending countable period of "
+    "financing. Their balances represent the losses."
+msgstr "Actúa como una cuenta predefinida dónde registra "
+	"los resultados negativos obtenido en cada período contable "
+	"pendiente de financiar. Su balance representan las pérdidas."
+
+#. module: df_account
+#: field:res.company,property_excess_account:0
+msgid "Excess Account"
+msgstr "Cuenta de sobrante"
+
+#. module: df_account
+#: help:res.company,property_excess_account:0
+msgid "It acts as a default account for excess amount of assets "
+    "in investigation."
+msgstr "Actúa como una cuenta predefinida dónde registra "
+	"los importes de los activos sobrantes en investigación."
+
+#. module: df_account
+#: field:res.company,property_missing_account:0
+msgid "Missing Account"
+msgstr "Cuenta de faltantes"
+
+#. module: df_account
+#: help:res.company,property_missing_account:0
+msgid "It acts as a default account for missing amount of assets "
+        "in investigation."
+msgstr "Actúa como una cuenta predefinida dónde registra "
+	"los importes de activos faltantes en investigación."
+
+#. module: df_account
+#: view:res.company:0
+msgid "Accounting Information"
+msgstr "Información Contable"
+
+#. module: account
+#: help:account.account,type:0
+msgid ""
+"The 'Internal Type' is used for features available on "
+"different types of accounts.\n"
+"View: Can not have journal items.\n"
+"Consolidation: Are accounts that can have children accounts for "
+"multi-company consolidations.\n "
+"Payable/Receivable: Are for partners accounts (for debit/credit "
+"computations).\n "
+"Income: Represents the income obtained by the entity sales of "
+"their products or services. \n"
+"Expense: Represents costs incurred by the entity in the course "
+"of its business. \n"
+"Result: Closing accounts nominal accounts. \n"
+"Closed: For depreciated accounts. \n"
+"Regular: Other type. \n"
+msgstr ""
+"El 'tipo interno' se usa para funcionalidad disponible en distintos tipos de "
+"cuentas:\n"
+"Vista: no pueden contener asientos.\n"
+"Consolidación: son cuentas que pueden tener cuentas hijas para consolidaciones multi-compañía.\n "
+"A pagar/A cobrar: son para cuentas de clientes o proveedores (para cálculos de "
+"débito/crédito).\n "
+"Ingreso: Representa los ingresos obtenidos por las ventas de productos.\n"
+"Gasto: Representa los gastos incurridos en las transcurso de los negocios. \n"
+"Resultado: Son para obtener el resultado de las cuentas nominales al cierre. \n"
+"Cerrada: Para cuentas depreciadas. \n"
+"Regular: Otro tipo. \n"
+
+#. module: df_account
+#: code:df_account/df_account_analytic.py:0
+#, python-format
+msgid ""
+"The date end is invalid, "
+"the date end must greater than start date. "
+"Please try again"
+msgstr "La fecha final es inválida, la fecha final debe ser mayor que la fecha inicial."
+"Por favor pruebe de nuevo."
+
+#. module: df_account
+#: constraint:res.partner:0
+msgid ""
+"Error ! The credit limit is invalid. The top is 1000000000."
+msgstr ""
+"¡Error! El límite para el crédito es inválido. El tope es de 1000000000"
+
+#. module: account
+#: model:ir.sequence,name:account.sequence_sale_journal
+msgid "Account Default Sales Journal"
+msgstr "Por defecto para Diario de Ventas Contables"
+
+#. module: account
+#: model:ir.sequence,name:account.sequence_refund_sales_journal
+msgid "Account Default Sales Credit Note Journal"
+msgstr "Por defecto para diario de nota de crédito de ventas"
+
+#. module: account
+#: model:ir.sequence,name:account.sequence_purchase_journal
+msgid "Account Default Expenses Journal"
+msgstr "Por defecto para diario de gastos"
+
+#. module: account
+#: model:ir.sequence,name:account.sequence_refund_purchase_journal
+msgid "Account Default Expenses Credit Notes Journal"
+msgstr "Por defecto para diario de notas de crédito de gastos"
+
+#. module: account
+#: model:ir.sequence,name:account.sequence_bank_journal
+msgid "Account Default Bank Journal"
+msgstr "Por defecto para diario de banco"
+
+#. module: account
+#: model:ir.sequence,name:account.sequence_check_journal
+msgid "Account Default Checks Journal"
+msgstr "Por defecto para diario de cheques"
+
+#. module: account
+#: model:ir.sequence,name:account.sequence_cash_journal
+msgid "Account Default Cash Journal"
+msgstr "Por defecto para diario de efectivo"
+
+#. module: account
+#: model:ir.sequence,name:account.sequence_opening_journal
+msgid "Account Default Opening Entries Journal"
+msgstr "Por defecto para diario de apertura"
+
+#. module: account
+#: model:ir.sequence,name:account.sequence_miscellaneous_journal
+msgid "Account Default Miscellaneous Journal"
+msgstr "Por defecto para diario general"
+
+#. module: account
+#: model:ir.sequence.type,name:account.sequence_reconcile
+msgid "Account Reconcile"
+msgstr "Cuenta de conciliación"
+
+#. module: account
+#: model:ir.sequence,name:account.sequence_reconcile_seq
+msgid "Account reconcile sequence"
+msgstr "Secuencia de cuenta de conciliación"
+
+#. module: account
+#: model:ir.sequence.type,name:account.sequence_statement_type
+msgid "Account Bank Statement"
+msgstr "Declaración de Cuenta Bancaria"
+
+#. module: account
+#: model:ir.sequence,name:account.sequence_statement
+msgid "Account Bank Statement"
+msgstr "Declaración de Cuenta Bancaria"
+
+#. module: account
+#: model:ir.sequence.type,name:account.cash_sequence_statement_type
+msgid "Account Cash Statement"
+msgstr "Declaración de Cuenta de Efectivo"
+
+#. module: account
+#: model:ir.sequence,name:account.cash_sequence_statement
+msgid "Account Cash Statement"
+msgstr "Declaración de Cuenta de Efectivo"
+
+#. module: account
+#: model:ir.sequence.type,name:account.seq_type_analytic_account
+msgid "Analytic account"
+msgstr "Cuenta analítica"
+
+#. module: account
+#: model:ir.sequence,name:account.seq_analytic_account
+msgid "Analytic account sequence"
+msgstr "Secuencia de cuenta analítica"
+
+#. module: account
+#: code:addons/account/account.py:0
+#, python-format
+msgid "Sales Journal"
+msgstr "Diario de Venta"
+
+#. module: account
+#: code:addons/account/account.py:0
+#, python-format
+msgid "Purchase Journal"
+msgstr "Diario de Compras"
+
+#. module: account
+#: code:addons/account/account.py:0
+#, python-format
+msgid "Sales Refund Journal"
+msgstr "Diario de Devoluciones de Venta"
+
+#. module: account
+#: code:addons/account/account.py:0
+#, python-format
+msgid "Purchase Refund Journal"
+msgstr "Diario de Devoluciones de Compra"
+
+#. module: account
+#: code:addons/account/account.py:0
+#, python-format
+msgid "Miscellaneous Journal"
+msgstr "Diario General"
+
+#. module: account
+#: code:addons/account/account.py:0
+#, python-format
+msgid "Opening Entries Journal"
+msgstr "Diario de Apertura"
+
+#. module: df_account
+#: code:df_account_tax_report.py:0
+#, python-format
+msgid "Invoices"
+msgstr "Facturas"
+
+#. module: df_account
+#: code:df_account/df_account_fiscalyear.py:0
+#, python-format
+msgid "Opening Period"
+msgstr "Periodo de Apertura"
+
+#. module: df_account
+#: code:df_account/df_account_fiscalyear.py:0
+#: model:account.fiscalyear
+#, python-format
+msgid "Close Period"
+msgstr "Periodo de Cierre"
+
+#. module: df_account
+#: code:df_account/df_account_fiscalyear_close_state.py:65
+#, python-format
+msgid "You can not to make the operation because this Fiscal Year have opening period like:%s."
+msgstr "No se puede hacer la operación porque este año fiscal tiene una apertura como:%s"
+
+#. module: df_account
+#: code:df_account/df_account_fiscalyear_close_state.py:87
+#, python-format
+msgid "You can not to make the operation because the move not balanced"
+msgstr "No se puede hacer la operación porque el movimiento no está balanceado"
+
+#. module: df_account
+#: code:df_account/df_account_fiscalyear_close_state.py:90
+#, python-format
+msgid "You can not to make the operation, the state may be 'posted' and / or movements should be in the same fiscal year"
+msgstr "No se puede realizar la operación, el estado de los movimientos debe ser 'Asentado' y / o los movimientos deben estar en el mismo año fiscal."
+
+#. module: email_template
+#: field:email.template,lang:0
+#: field:email_template.preview,lang:0
+msgid "Language Selection"
+msgstr "Selección Lenguaje"
+
+#. module: email_template
+#: field:email.template,model_id:0
+#: field:email_template.preview,model_id:0
+msgid "Related document model"
+msgstr "Modelo de Documento Relacionado"
+
+#. module: email_template
+#: help:email.template,email_to:0
+#: help:email_template.preview,email_to:0
+msgid "Comma-separated recipient addresses (placeholders may be used here)"
+msgstr "Direcciones de los destinatarios separados por comas (marcadores de posición pueden ser utilizados aquí)"
+
+#. module: email_template
+#: help:email.template,lang:0
+#: help:email_template.preview,lang:0
+msgid "Optional translation language (ISO code) to select when sending out an email. If not set, the english version will be used. This should usually be a placeholder expression that provides the appropriate language code, e.g. ${object.partner_id.lang.code}."
+msgstr "Traducción opcional (código ISO) para seleccionar la hora de enviar un correo electrónico. Si no se configura, se usará la versión Inglés. Esto tiene que ser una expresión de marcador de posición que proporciona el código de idioma adecuado, por ejemplo, $ {Object.partner_id.lang.code}."
+
+#. module: email_template
+#: help:email.template,report_name:0
+#: help:email_template.preview,report_name:0
+msgid "Name to use for the generated report file (may contain placeholders)\n"
+"The extension can be omitted and will then come from the report type."
+msgstr "Nombre que se utilizará para el archivo de informe generado (puede contener marcadores de posición)\n"
+"La extensión puede ser omitida y entonces vendrá el tipo de informe."
+
+#. module: email_template
+#: help:email.template,subject:0
+#: help:email_template.preview,subject:0
+msgid "Subject (placeholders may be used here)"
+msgstr "Asunto (marcadores de posición de se pueden usar aquí)"
+
+#. module: df_account
+#: code:df_account/df_account_period.py:89
+#, python-format
+msgid "Start period should be smaller then End period"
+msgstr "Periodo inicial debería ser más pequeño que el periodo final"
+
+#. module: account
+#: model:ir.ui.menu,name:account.menu_finance_reporting
+msgid "Reporting"
+msgstr "Informes"
+
+#. module: df_account
+#: model:ir.ui.menu,name:account.menu_finance_reporting
+msgid "Reporting"
+msgstr "Informes"
+
+#: help:account.invoice,partner_bank_id:0
+msgid ""
+"Bank Account Number to which the invoice will be paid. A Company bank "
+"account if this is a Customer Invoice or Supplier Refund, otherwise a "
+"Partner bank account number."
+msgstr ""
+"Número de cuenta bancaria contra el que será pagada la factura. Una cuenta "
+"bancaria de la compañía si esta es una factura de cliente o devolución de "
+"proveedor, en otro caso una cuenta bancaria del cliente/proveedor."
+
+#. module: df_account
+#: help:account.account,code:0
+#: help:account.account.template,code:0
+msgid "Code concatenated with parents."
+msgstr "Código concatenado con los padres"
+
+#. module: df_account
+#: field:account.financial.report,change_sign:0
+msgid "Change Operation"
+msgstr "Cambiar Operación"
+
+#. module: account
+#: view:account.payment.term.line:0
+msgid "Amount Computation"
+msgstr "Cálculo de importe"
+
+#. module: account
+#: view:account.model:0
+msgid "Journal Entry Model"
+msgstr "Modelo recurrente"
+
+#. module: account
+#: help:account.period,state:0
+msgid ""
+"When monthly periods are created. The state is 'Draft'. At the end of "
+"monthly period it is in 'Done' state."
+msgstr ""
+"Cuando se crean los periodos mensuales el estado es 'Abierto'. Al final del "
+"periodo mensual está en estado 'Cerrado'."
+
+#. module: account
+#: model:ir.ui.menu,name:account.menu_account_financial_reports_tree
+msgid "Account Reports"
+msgstr "Informe financiero"
+
+#. module: account
+#: help:account.move.line,state:0
+msgid ""
+"When new move line is created the state will be 'Draft'.\n"
+"* When all the payments are done it will be in 'Valid' state."
+msgstr ""
+"Cuando se crea un nuevo apunte, el estado será 'Borrador'.\n"
+"Cuando se realicen todos los pagos, el estado será 'Válido'"
+
+#. module: account
+#: model:account.analytic.journal,name:account.analytic_journal_sale
+msgid "Sales"
+msgstr "Ventas"
+
+#. module: df_account
+#: constraint:res.currency.rate:0
+msgid "Error! The rate can not be less or equal than 0"
+msgstr "Error! La tasa de cambio no puede ser menor o igual que 0"
+
+#. module: df_account
+#: constraint:res.currency:0
+msgid "Error! The accuracy can not be less than 0"
+msgstr "Error! La precisión de cálculo no puede ser menor que 0"
+
+#. module: df_account
+#: constraint:res.currency:0
+msgid "Error! Two or more rates with the same date"
+msgstr "Error! No pueden existir tasas de cambio con la misma fecha"
+
+
+#: model:account.journal.view,name:account.account_sp_journal_view
+msgid "Sale/Purchase Journal View"
+msgstr "Vista de diario de Venta/Compra"
+
+#. module: account
+#: model:account.journal.view,name:account.account_sp_refund_journal_view
+msgid "Sale/Purchase Refund Journal View"
+msgstr "Vista de diario de abono de Venta/Compra"
+
+#. module: account
+#: model:account.journal.view,name:account.account_journal_bank_view
+msgid "Bank/Cash Journal View"
+msgstr "Vista de diario de Banco/Caja"
+
+#. module: account
+#: model:account.journal.view,name:account.account_journal_bank_view_multi
+msgid "Bank/Cash Journal (Multi-Currency) View"
+msgstr "Vista de diario (Multi-moneda) de Banco/Caja"
+
+#. module: account
+#: model:account.journal.view,name:account.account_journal_view
+msgid "Journal View"
+msgstr "Vista de diario"
+
+#. module: df_account
+#: model:ir.model,name:df_account.model_account_journal_view
+msgid "Journal View"
+msgstr "Vista de diario"
+
+#. module: account
+#: model:account.analytic.journal,name:account.analytic_journal_sale
+msgid "Sales"
+msgstr "Ventas"
+
+#. module: account
+#: field:account.financial.report,change_sign:0
+msgid "Change Operation"
+msgstr "Cambiar operación"
+
+#. module: account
+#: selection:account.aged.trial.balance,filter:0
+#: selection:account.balance.report,filter:0
+#: selection:account.bs.report,filter:0
+#: selection:account.central.journal,filter:0
+#: selection:account.common.account.report,filter:0
+#: selection:account.common.journal.report,filter:0
+#: selection:account.common.partner.report,filter:0
+#: selection:account.common.report,filter:0
+#: selection:account.general.journal,filter:0
+#: selection:account.partner.balance,filter:0
+#: selection:account.partner.ledger,filter:0
+#: selection:account.pl.report,filter:0
+#: selection:account.print.journal,filter:0
+#: selection:account.report.general.ledger,filter:0
+#: selection:account.vat.declaration,filter:0
+msgid "No Filters"
+msgstr "Sin Filtros"
+
+#. module: account
+#: help:account.account,code:0
+msgid "Code concatenated with parents."
+msgstr "Código concatenado con el código de la cuenta padre."
+
+#. module: account
+#: view:account.automatic.reconcile:0
+msgid ""
+"For an invoice to be considered as paid, the invoice entries must be "
+"reconciled with counterparts, usually payments. With the automatic "
+"reconciliation functionality, OpenERP makes its own search for entries to "
+"reconcile in a series of accounts. It finds entries for each partner where "
+"the amounts correspond."
+msgstr ""
+"Para que una factura se considere pagada, los apuntes contables de la "
+"factura deben estar conciliados con sus contrapartidas, normalmente pagos. "
+"Con la funcionalidad de reconciliación automática, el módulo de contabilidad "
+"realiza su propia búsqueda de apuntes a conciliar en una serie de cuentas. "
+"Encuentra los apuntes, para cada empresa, cuando las cantidades se correspondan."
+
+#. module: account
+#: help:account.journal,view_id:0
+msgid ""
+"Gives the view used when writing or browsing entries in this journal. The "
+"view tells OpenERP which fields should be visible, required or readonly and "
+"in which order. You can create your own view for a faster encoding in each "
+"journal."
+msgstr ""
+"Establece la vista usada cuando se escriben o consultan asientos en este "
+"diario. La vista le indica al módulo de contabilidad qué campos deben ser visibles, "
+"requeridos o de sólo lectura, y en qué orden. Puede crear su propia vista en "
+"cada diario para introducir apuntes más rápido."
+
+#. module: account
+#: help:account.journal,allow_date:0
+msgid ""
+"If set to True then do not accept the entry if the entry date is not into "
+"the period dates"
+msgstr ""
+"Si se marca esta opción no acepta asientos cuya fecha del asiento no esté "
+"dentro de las fechas del periodo."
+
+#. module: account
+#: help:account.journal,centralisation:0
+msgid ""
+"Check this box to determine that each entry of this journal won't create a "
+"new counterpart but will share the same counterpart. This is used in fiscal "
+"year closing."
+msgstr ""
+"Marque esta opción para que cada asiento de este diario no cree una nueva "
+"contrapartida, sino que comparta la misma contrapartida. Se usa en el cierre "
+"del ejercicio fiscal."
+
+#. module: account
+#: view:account.payment.term.line:0
+msgid "  Day of the Month= -1"
+msgstr "  Día del mes = -1"
+
+#. module: account
+#: view:account.payment.term.line:0
+msgid "  Valuation: Balance"
+msgstr "  Valoración: Balance"
+
+#. module: account
+#: view:account.payment.term.line:0
+msgid "  Value amount: n.a"
+msgstr "  Importe: 0.02"
+
+#. module: account
+#: view:account.payment.term.line:0
+msgid "  Number of Days: 14"
+msgstr "  Número de días: 14"
+
+#. module: df_account
+#: constraint:account.financial.report:0
+msgid "Can not create the financial \n" 
+"report because the sequence is negative."
+msgstr "No se puede crear el informe \n"
+"financiero porque el valor de la secuencia es negativo. "
+
+#. module: df_account
+#: constraint:account.tax:0
+msgid "Can not create the tax" 
+"account because the amount is negative or zero."
+msgstr "No se puede crear la cuenta "
+"de impuestos porque el valor del importe es negativo o cero. "
+
+#. module: df_account
+#: constraint:account.model.line:0
+msgid "Can not create the account model" 
+" because there are model lines sequences with negative values."
+msgstr "No se puede crear el modelo de asiento"
+" porque existen valores de secuencia negativos en las líneas de modelo de asiento."
+
+#. module: account
+#: help:account.move.line,quantity:0
+msgid ""
+"The optional quantity expressed by this line, eg: number of product sold. "
+"The quantity is not a legal requirement but is very useful for some reports."
+msgstr ""
+"La cantidad opcional expresada por esta línea, por ejemplo: el número de "
+"productos vendidos. La cantidad no es un requisito legal, pero es muy útil "
+"para algunos informes."
+
+#. module: account
+#: code:addons/account/account.py:2229
+#, python-format
+msgid ""
+"You can specify year, month and date in the name of the model using the "
+"following labels:\n"
+"\n"
+"%(year)s: To Specify Year \n"
+"%(month)s: To Specify Month \n"
+"%(date)s: Current Date\n"
+"\n"
+"e.g. My model on %(date)s"
+msgstr ""
+"Puede indicar el año, mes y fecha en el nombre del modelo usando las "
+"siguientes etiquetas :  \n"
+"\n"
+"%(año)s: Para especificar el año \n"
+"%(mes)es: Para especificar el mes \n"
+"%(fecha)s: Fecha actual\n"
+"Ejemplo: Mi modelo del %(fecha)s"
+
+#. module: df_account
+#: report:df_account_voucher_for_move:0
+msgid "Number:"
+msgstr "Número:"
+
+#. module: df_account
+#: report:df_account_voucher_for_move:0
+msgid "Journal:"
+msgstr "Diario:"
+
+#. module: df_account
+#: report:df_account_voucher_for_move:0
+msgid "Date:"
+msgstr "Fecha:"
+
+#. module: df_account
+#: report:df_account_voucher_for_move:0
+msgid "Reference:"
+msgstr "Referencia:"
+
+#. module: df_account
+#: report:df_account_voucher_for_move:0
+msgid "Period:"
+msgstr "Periodo:"
+
+#. module: df_account
+#: report:df_account_voucher_for_move:0
+#: report:df_account_partner_balance:0
+#: report:df_account_partner_ledger:0
+#: report:df_account_partner_ledger_split:0
+#: report:df_account_tax_report:0
+msgid "Entity:"
+msgstr "Entidad:"
+
+#. module: df_account
+#: report:df_account_voucher_for_move:0
+msgid "REEUP:"
+msgstr "Código REEUP:"
+
+#. module: df_account
+#: report:df_account_voucher_for_move:0
+msgid "NAE:"
+msgstr "Código NAE:"
+
+#. module: df_account
+#: report:df_account_voucher_for_move:0
+msgid "Reference"
+msgstr "Referencia"
+
+#. module: df_account
+#: report:df_account_voucher_for_move:0
+msgid "Name"
+msgstr "Nombre"
+
+#. module: df_account
+#: report:df_account_voucher_for_move:0
+msgid "Account"
+msgstr "Cuenta"
+
+#. module: df_account
+#: report:df_account_voucher_for_move:0
+msgid "Parcial"
+msgstr "Parcial"
+
+#. module: df_account
+#: report:df_account_voucher_for_move:0
+#: report:df_account_partner_ledger:0
+#: report:df_account_partner_ledger_split:0
+#: report:df_account_tax_report:0
+msgid "Debit"
+msgstr "Débito"
+
+#. module: df_account
+#: report:df_account_voucher_for_move:0
+#: report:df_account_partner_ledger_split:0
+#: report:df_account_partner_ledger:0
+#: report:df_account_tax_report:0
+msgid "Credit"
+msgstr "Crédito"
+
+#. module: df_account
+#: report:df_account_voucher_for_move:0
+msgid "Description"
+msgstr "Descripción"
+
+#. module: df_account
+#: report:df_account_voucher_for_move:0
+msgid "Made by:"
+msgstr "Hecho por:"
+
+#. module: df_account
+#: report:df_account_voucher_for_move:0
+msgid "Checked by:"
+msgstr "Revisado por:"
+
+#. module: df_account
+#: report:df_account_voucher_for_move:0
+msgid "Approved by:"
+msgstr "Aprobado por:"
+
+#. module: df_account
+#: report:df_account_voucher_for_move:0
+msgid "Annotated by:"
+msgstr "Anotado por:"
+
+#. module: df_account
+#: report:df_account_voucher_for_move:0
+msgid "Nr. Voucher:"
+msgstr "No. Comprobante:"
+
+#. module: df_account
+#: report:df_account_voucher_for_move:0
+msgid "Page"
+msgstr "Página"
+
+#. module: df_account
+#: report:df_account_voucher_for_move:0
+msgid "Operational Voucher"
+msgstr "Comprobante de Operación"
+
+#. module: df_account
+#: report:df_account_partner_ledger:0
+#: report:df_account_partner_ledger_split:0
+msgid "Partner Ledger"
+msgstr "Libro Mayor de Empresa"
+
+#. module: df_account
+#: report:df_account_partner_ledger:0
+#: report:df_account_partner_ledger_split:0
+msgid "Entry Label"
+msgstr "Etiqueta Asiento"
+
+#. module: df_account
+#: report:df_account_partner_ledger:0
+#: report:df_account_partner_ledger_split:0
+msgid "JRNL"
+msgstr "Libro"
+
+#. module: df_account
+#: report:df_account_tax_report:0
+msgid "Tax Statement"
+msgstr "Declaración de Impuestos"
+
+#. module: df_account
+#: report:df_account_tax_report:0
+msgid "Chart of Tax"
+msgstr "Plan de Impuestos"
+
+#. module: df_account
+#: report:df_account_tax_report:0
+msgid "Based On"
+msgstr "Basado en"
+
+#. module: df_account
+#: report:df_account_tax_report:0
+msgid "Tax Name"
+msgstr "Nombre Impuesto"
+
+#. module: df_account
+#: report:df_account_tax_report:0
+msgid "Tax Amount"
+msgstr "Importe Impuesto"
+
+#. module: account
+#: field:account.account,balance:0
+#: report:account.account.balance:0
+#: selection:account.account.type,close_method:0
+#: report:account.analytic.account.balance:0
+#: report:account.analytic.account.cost_ledger:0
+#: report:account.analytic.account.inverted.balance:0
+#: report:account.central.journal:0
+#: field:account.entries.report,balance:0
+#: report:account.general.journal:0
+#: report:account.general.ledger:0
+#: report:account.general.ledger_landscape:0
+#: field:account.invoice,residual:0
+#: field:account.move.line,balance:0
+#: report:account.partner.balance:0
+#: selection:account.payment.term.line,value:0
+#: selection:account.tax,type:0
+#: selection:account.tax.template,type:0
+#: report:account.third_party_ledger:0
+#: report:account.third_party_ledger_other:0
+#: field:account.treasury.report,balance:0
+#: field:report.account.receivable,balance:0
+#: field:report.aged.receivable,balance:0
+msgid "Balance"
+msgstr "Saldo"
+
+#. module: df_account
+#: constraint:account.fiscalyear:0
+msgid "Error! You must add at least one period."
+msgstr "¡Error! Tiene que adicionar al menos un período."
+
+#. module: account
+#: field:account.journal,default_debit_account_id:0
+msgid "Default Debit Account"
+msgstr "Cuenta al debe por defecto"
+
+#. module: account
+#: field:account.journal,default_credit_account_id:0
+msgid "Default Credit Account"
+msgstr "Cuenta al haber por defecto"
+
+#. module: df_account
+#: report:df_account_common_report.py:0
+msgid "No Filter"
+msgstr "Sin filtros"
+
+
+#. module: account
+#: model:account.analytic.journal,code:account.analytic_journal_sale
+msgid "SALA"
+msgstr "VENA"
+
+#: code:addons/account/account.py:1351
+#, python-format
+msgid ""
+"You can not modify a posted entry of this journal !\nYou should set the journal to allow cancelling entries if you want to do that."
+msgstr ""
+"¡No se puede modificar un asiento asentado de este diario!\n"
+"Debe configurar el diario para permitir la cancelación de los asientos si "
+"quiere hacerlo."
+
+#. module: df_account
+#: constraint:account.journal.view:0
+msgid "Configuration error! You must add at least one column."
+msgstr "¡Error de Configuración! Tiene que adicionar al menos una columna."
+
+#. module: df_account
+#: code:addons/df_account/df_account_fiscal_year_close.py:96
+#, python-format
+msgid "The entries to reconcile should belong to the same company"
+msgstr "Las entradas para reconciliarse deben pertenecer a la misma compañía"
+
+#. module: df_account
+#: field:account.move,module:0
+#: model:ir.model,name:df_account.model_ir_module_module
+msgid "Module"
+msgstr "Módulo"
+
+
+#. module: account
+#: model:account.journal.column,name:account.bank_col1
+msgid "Date"
+msgstr "Fecha"
+
+#. module: account
+#: model:account.journal.column,name:account.bank_col2
+msgid "Journal Entry"
+msgstr "Entrada Contable"
+
+#. module: account
+#: model:account.journal.column,name:account.bank_col7
+msgid "Name"
+msgstr "Nombre"
+
+#. module: account
+#: model:account.journal.column,name:account.bank_col4
+msgid "Statement"
+msgstr "Declaración"
+
+#. module: account
+#: model:account.journal.column,name:account.bank_col6
+msgid "Partner"
+msgstr "Socio"
+
+#. module: account
+#: model:account.journal.column,name:account.bank_col5
+msgid "Account"
+msgstr "Cuenta"
+
+#. module: account
+#: model:account.journal.column,name:account.bank_col9
+msgid "Debit"
+msgstr "Débito"
+
+#. module: account
+#: model:account.journal.column,name:account.bank_col10
+msgid "Credit"
+msgstr "Crédito"
+
+#. module: account
+#: model:account.journal.column,name:account.bank_col3
+msgid "Ref"
+msgstr "Referencia"
+
+#. module: account
+#: model:account.journal.column,name:account.bank_col23
+msgid "State"
+msgstr "Estado"
+
+#. module: account
+#: model:account.journal.column,name:account.bank_col20
+msgid "Reconcile"
+msgstr "Reconciliación"
+
+#. module: account
+#: model:account.journal.column,name:account.bank_col1_multi
+msgid "Date"
+msgstr "Fecha"
+
+#. module: account
+#: model:account.journal.column,name:account.bank_col2_multi
+msgid "Journal Entry"
+msgstr "Entrada Contable"
+
+#. module: account
+#: model:account.journal.column,name:account.bank_col7_multi
+msgid "Name"
+msgstr "Nombre"
+
+#. module: account
+#: model:account.journal.column,name:account.bank_col4_multi
+msgid "Statement"
+msgstr "Declaración"
+
+#. module: account
+#: model:account.journal.column,name:account.bank_col6_multi
+msgid "Partner"
+msgstr "Socio"
+
+#. module: account
+#: model:account.journal.column,name:account.bank_col5_multi
+msgid "Account"
+msgstr "Cuenta"
+
+#. module: account
+#: model:account.journal.column,name:account.bank_col17_multi
+msgid "Currency Amt."
+msgstr "Importe de Moneda"
+
+#. module: account
+#: model:account.journal.column,name:account.bank_col18_multi
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: account
+#: model:account.journal.column,name:account.bank_col9_multi
+msgid "Debit"
+msgstr "Débito"
+
+#. module: account
+#: model:account.journal.column,name:account.bank_col10_multi
+msgid "Credit"
+msgstr "Crédito"
+
+#. module: account
+#: model:account.journal.column,name:account.bank_col3_multi
+msgid "Ref"
+msgstr "Referencia"
+
+#. module: account
+#: model:account.journal.column,name:account.bank_col23_multi
+msgid "State"
+msgstr "Estado"
+
+#. module: account
+#: model:account.journal.column,name:account.bank_col20_multi
+msgid "Reconcile"
+msgstr "Reconciliación"
+
+#. module: account
+#: model:account.journal.column,name:account.journal_col1
+msgid "Date"
+msgstr "Fecha"
+
+#. module: account
+#: model:account.journal.column,name:account.journal_col2
+msgid "Journal Entry"
+msgstr "Entrada Contable"
+
+#. module: account
+#: model:account.journal.column,name:account.journal_col3
+msgid "Ref"
+msgstr "Referencia"
+
+#. module: account
+#: model:account.journal.column,name:account.journal_col5
+msgid "Partner"
+msgstr "Socio"
+
+#. module: account
+#: model:account.journal.column,name:account.journal_col4
+msgid "Account"
+msgstr "Cuenta"
+
+#. module: account
+#: model:account.journal.column,name:account.journal_col6
+msgid "Name"
+msgstr "Nombre"
+
+#. module: account
+#: model:account.journal.column,name:account.journal_col8
+msgid "Debit"
+msgstr "Débito"
+
+#. module: account
+#: model:account.journal.column,name:account.journal_col9
+msgid "Credit"
+msgstr "Crédito"
+
+#. module: account
+#: model:account.journal.column,name:account.journal_col11
+msgid "Analytic Account"
+msgstr "Cuenta Analítica"
+
+#. module: account
+#: model:account.journal.column,name:account.journal_col24
+msgid "State"
+msgstr "Estado"
+
+#. module: account
+#: model:account.journal.column,name:account.sp_journal_col1
+msgid "Date"
+msgstr "Fecha"
+
+#. module: account
+#: model:account.journal.column,name:account.sp_journal_col2
+msgid "Journal Entry"
+msgstr "Entrada Contable"
+
+#. module: account
+#: model:account.journal.column,name:account.sp_journal_col3
+msgid "Ref"
+msgstr "Referencia"
+
+#. module: account
+#: model:account.journal.column,name:account.sp_journal_col4
+msgid "Account"
+msgstr "Cuenta"
+
+#. module: account
+#: model:account.journal.column,name:account.sp_journal_col5
+msgid "Partner"
+msgstr "Socio"
+
+#. module: account
+#: model:account.journal.column,name:account.sp_journal_col6
+msgid "Name"
+msgstr "Nombre"
+
+#. module: account
+#: model:account.journal.column,name:account.sp_journal_col7
+msgid "Due Date"
+msgstr "Fecha de Vencimiento"
+
+#. module: account
+#: model:account.journal.column,name:account.sp_journal_col8
+msgid "Debit"
+msgstr "Débito"
+
+#. module: account
+#: model:account.journal.column,name:account.sp_journal_col9
+msgid "Credit"
+msgstr "Crédito"
+
+#. module: account
+#: model:account.journal.column,name:account.sp_journal_col10
+msgid "Tax"
+msgstr "Impuesto"
+
+#. module: account
+#: model:account.journal.column,name:account.sp_journal_col11
+msgid "Analytic Account"
+msgstr "Cuenta Analítica"
+
+#. module: account
+#: model:account.journal.column,name:account.sp_journal_col24
+msgid "State"
+msgstr "Estado"
+
+#. module: account
+#: model:account.journal.column,name:account.sp_journal_col20
+msgid "Reconcile"
+msgstr "Reconciliación"
+
+#. module: account
+#: model:account.journal.column,name:account.sp_refund_journal_col1
+msgid "Date"
+msgstr "Fecha"
+
+#. module: account
+#: model:account.journal.column,name:account.sp_refund_journal_col2
+msgid "Journal Entry"
+msgstr "Entrada Contable"
+
+#. module: account
+#: model:account.journal.column,name:account.sp_refund_journal_col3
+msgid "Ref"
+msgstr "Referencia"
+
+#. module: account
+#: model:account.journal.column,name:account.sp_refund_journal_col4
+msgid "Account"
+msgstr "Cuenta"
+
+#. module: account
+#: model:account.journal.column,name:account.sp_refund_journal_col5
+msgid "Partner"
+msgstr "Socio"
+
+#. module: account
+#: model:account.journal.column,name:account.sp_refund_journal_col6
+msgid "Name"
+msgstr "Nombre"
+
+#. module: account
+#: model:account.journal.column,name:account.sp_refund_journal_col7
+msgid "Due Date"
+msgstr "Fecha de Vencimiento"
+
+#. module: account
+#: model:account.journal.column,name:account.sp_refund_journal_col8
+msgid "Debit"
+msgstr "Débito"
+
+#. module: account
+#: model:account.journal.column,name:account.sp_refund_journal_col9
+msgid "Credit"
+msgstr "Crédito"
+
+#. module: account
+#: model:account.journal.column,name:account.sp_refund_journal_col10
+msgid "Tax"
+msgstr "Impuesto"
+
+#. module: account
+#: model:account.journal.column,name:account.sp_refund_journal_col11
+msgid "Analytic Account"
+msgstr "Cuenta Analítica"
+
+#. module: account
+#: model:account.journal.column,name:account.sp_refund_journal_col24
+msgid "State"
+msgstr "Estado"
+
+#. module: account
+#: model:account.journal.column,name:account.sp_refund_journal_col20
+msgid "Reconcile"
+msgstr "Reconciliación"
+
+#. module: df_account
+#: model:account.journal.column,name:account.journal_col12
+msgid "Expense Elements"
+msgstr "Elemento de Gasto"
+
+#. module: df_account
+#: model:account.journal.column,name:account.sp_journal_col12
+msgid "Expense Elements"
+msgstr "Elemento de Gasto"
+
+#. module: df_account
+#: model:account.journal.column,name:account.sp_refund_journal_col12
+msgid "Expense Elements"
+msgstr "Elemento de Gasto"
+
+#. module: analytic
+#: help:account.analytic.account,quantity_max:0
+msgid "Sets the higher limit of time to work on the contract."
+msgstr "Introduzca el límite mayor de tiempo de Trabajo en el contrato"
+
+#. module: df_account
+#: view:account.move:0
+msgid "Post"
+msgstr "Asentar"
+
+#. module: account
+#: code:addons/account/account.py:1351
+#, python-format
+msgid ""
+"You can not modify a posted entry of this journal !\nYou should set the journal to allow cancelling entries if you want to do that."
+msgstr ""
+"¡No se puede modificar un asiento asentado de este diario!\nDebe configurar el diario para permitir la cancelación de los asientos si quiere hacerlo."
+
+#. module: account
+#: field:account.fiscal.position.tax,tax_src_id:0
+#: field:account.fiscal.position.tax.template,tax_src_id:0
+msgid "Tax Source"
+msgstr "Impuesto Origen"
+
+#. module: account
+#: field:account.fiscal.position.account,account_src_id:0
+#: field:account.fiscal.position.account.template,account_src_id:0
+msgid "Account Source"
+msgstr "Cuenta Origen"
+
+#. module: df_account
+#: report:df.account.journal.period.print.sale.purchase:0
+msgid "VAT Declaration"
+msgstr "Declaración de Impuestos"
+
+#. module: df_account
+#: report:df.account.journal.period.print.sale.purchase:0
+msgid "VAT"
+msgstr "Impuesto"
+
+#. module: account
+#: code:addons/account/account.py:963
+#, python-format
+msgid "No fiscal year defined for this date !\nPlease create one from the configuration of the accounting menu."
+msgstr "¡No hay año fiscal definido para esta fecha!"
+
+
+#. module: account
+#: model:account.move.line,name:account.move.line.form
+#, python-format
+msgid "Journal Items"
+msgstr "Apunte Contable"
+
+#. module: df_account
+#: model:ir.ui.menu,name:df_account.menu_cost_analysis
+#: report:df_account_cost_analysis_report:0
+#: model:ir.actions.act_window,name:action_df_cost_analysis_menu
+#: view:df_account_cost_analysis:0
+msgid "Analysis Report"
+msgstr "Informe de Análisis"
+
+#. module: df_account
+#: model:ir.ui.menu
+#: report:df_account_cost_analysis_report:0
+#: view:df_account_cost_analysis:0
+msgid "Incomes Report"
+msgstr "Análisis de Ingresos"
+
+#. module: df_account
+#: report:df_account_cost_analysis_report:0
+#: model:ir.actions.act_window
+#: view:df_account_cost_analysis:0
+msgid "Expenses Report"
+msgstr "Análisis de Gastos"
+
+#. module: df_account
+#: view:df_account_cost_analysis:0
+#: field:df_account.report.cost.analysis,account_type:0
+msgid "Account Types"
+msgstr "Tipos de Cuenta"
+
+#. module: account
+#: code:addons/account/account.py:1307
+#, python-format
+msgid ""
+"You can not validate a non-balanced entry !\n"
+"Make sure you have configured payment terms properly !\n"
+"The latest payment term line should be of the type \"Balance\" !"
+msgstr "¡No puede validar un asiento sin cuadrar!"
+
+#. module: df_account
+#: field:df.subsystem,name:0
+msgid "Name"
+msgstr "Nombre"
+
+#. module: df_account
+#: field:df.subsystem,period:0
+msgid "Period"
+msgstr "Período"
+
+#. module: df_account
+#: field:df.subsystem,state1:0
+msgid "State"
+msgstr "Estado"
+
+#. module: df_account
+#: code:df_account/df_account_period_close.py:0
+#, python-format
+msgid ""
+"%s- move_date_%s"
+msgstr "%s- asiento_día_%s"
+
+#. module: df_account
+#: field:df.subsystem,problems_message:0
+msgid "Problems Message"
+msgstr "Problemas"
+
+#. module: account
+#: model:ir.actions.act_window,name:account.action_account_period_close
+#: model:ir.actions.act_window,name:account.action_account_period_tree
+#: model:ir.ui.menu,name:account.menu_action_account_period_close_tree
+msgid "Close a Period"
+msgstr "Cerrar un período"
+
+#. module: df_account
+#: view:account.period.close:0
+msgid "List of Subsystem State"
+msgstr "Lista de Estado de Subsitemas"
+
+#. module: df_account
+#: view:account.period.close:0
+msgid "Subsystems List"
+msgstr "Lista de Subsitemas"
+
+#. module: df_account
+#: view:account.period.close:0
+msgid "Moves to user approve"
+msgstr "Movimientos a ser aprobados por el usuario"
+
+#. module: df_account
+#: code:df_account/df_account_period_close.py:0
+#, python-format
+msgid "Ready to close"
+msgstr "Listo para Cerrar"
+
+#. module: df_account
+#: code:df_account/df_account_period_close.py:0
+#, python-format
+msgid "Do not proceed"
+msgstr "No procede"
+
+#. module: df_account
+#: code:df_account/df_account_period_close.py:0
+#, python-format
+msgid "Accounting %s"
+msgstr "Contabilidad %s"
+
+#. module: df_account
+#: code:df_account/df_account_period_close.py:0
+#, python-format
+msgid "Accounting"
+msgstr "Contabilidad"
+
+#. module: df_account
+#: code:df_account/df_account_period_close.py:0
+#, python-format
+msgid "In order to close a period, you must first post related journal entries: "
+msgstr "Para cerrar un período, debe primero postear los asientos registrados en el mismo: "
+
+#. module: df_account
+#: field:account.period.close,sure2:0
+msgid "Check this box"
+msgstr "Marque esta opción"
+
+#. module: df_account
+#: field:account.period.close,sure3:0
+msgid "Check this box"
+msgstr "Marque esta opción"
+
+#. module: df_account
+#: code:df_account/df_account_move_line.py:0
+#: model:account.move.line
+#, python-format
+msgid "The selected date does not belong to selected period!"
+msgstr "La fecha seleccionada no pertenece a ningún período"
+
+#. module: account
+#: selection:account.period,state:0
+msgid "Closed"
+msgstr "Cerrado"
+
+#. module: account
+#: help:account.journal.period,state:0
+msgid ""
+"When journal period is created. The state is 'Draft'. If a report is printed "
+"it comes to 'Printed' state. When all transactions are done, it comes in "
+"'Done' state."
+msgstr ""
+"Cuando se crea el periodo de diario. El estado es 'Abierto'. Si se imprime "
+"un informe, se cambiará el estado a 'Impreso'. Cuando todas las "
+"transacciones se completen, se cambiará el estado a \"Cerrado\"."
+
+#. module: account
+#: selection:account.journal.period,state:0
+msgid "Draft"
+msgstr "Abierto"
+
+#. module: account
+#: view:account.period:0
+msgid "Set to Draft"
+msgstr "Cambiar a Abierto"
+
+#. module: account
+#: selection:account.journal.period,state:0
+msgid "Done"
+msgstr "Cerrado"
+
+#. module: df_account
+#: code:df_account/df_account_move.py:0
+#, python-format
+msgid "In order to create a move with an special period all other normal periods of the same fiscal year must be closed!"
+msgstr "Para realizar la creación de un comprobante contable relacionado con un período especial \n"
+"tienen que estar cerrados el resto de los periodos normales correspondientes al mismo año fiscal."
+
+#. module: df_account
+#: code:df_account/df_account_period.py:0
+#, python-format
+msgid "You must close first the normal period(s) opened to proceed with this operation!"
+msgstr "Debe cerrar primero el(los) período(s) normal(es) abierto(s) para proseguir con la operación!"
+
+#. module: df_account
+#: code:df_account/df_account_period.py:0
+#, python-format
+msgid "You must close first the special period opened to proceed with this operation!"
+msgstr "Debe cerrar primero el período especial abierto para proseguir con la operación!"
+
+#. module: df_account
+#: view:account.move:0
+msgid "Print Operational Voucher"
+msgstr "Imprimir Comprobante de Operaciones"
+
+#. module: df_account
+#: code:df_account/df_account_period.py:0
+msgid "You can not open more than 3 periods or can not open"
+" a period that not be consecutive to the open period!"
+msgstr "¡No puede abrir mas de 3 periodos o no puede abrir"
+" un periodo que no es consecutivo de uno abierto!"
+
+#. module: df_account
+#: code:df_account/df_account_period.py:0
+msgid "You can not open more than 3 periods!"
+msgstr "¡No puede abrir mas de 3 periodos!"
+
+#. module: df_account
+#: model:ir.actions.act_window,name:action_account_fiscalyear_close_adjust
+#: model:ir.ui.menu,name:menu_wizard_fy_close_adjust
+#: view:account.fiscalyear.close:0
+msgid "Generate account adjust"
+msgstr "Generar ajuste de cuenta"
+
+#. module: df_account
+#: model:ir.actions.act_window,name:action_account_fiscalyear_close_nominal
+#: model:ir.ui.menu,name:menu_wizard_fy_close_nominal
+#: view:account.fiscalyear.close:0
+msgid "Generate nominal close"
+msgstr "Generar cierre nominal"
+
+#. module: df_account
+#: field:account.fiscalyear.close,journal_id:0
+#: view: action_account_fiscalyear_close_nominal:0
+#: view: action_account_fiscalyear_close_adjust:0
+msgid "Close Diary"
+msgstr "Diario de cierre"
+
+#. module: df_account
+#: field:account.fiscalyear.close,journal_id:0
+#: view: action_account_fiscalyear_close_adjust:0
+msgid "Close Journal"
+msgstr "Diario de cierre"
+
+#. module: df_account
+#: view:account.move:0
+msgid "Revert"
+msgstr "Revertir"
+
+#. module: df_account
+#: code:df_account/df_account_move_line.py:0
+#: model:account.move.line
+#, python-format
+msgid "Reverted by move: "
+msgstr "Revertido por el asiento: "
+
+#. module: df_account
+#: code:df_account/df_account_move_line.py:0
+#: model:account.move.line
+#, python-format
+msgid "It reverts the move: "
+msgstr "Revierte el asiento: "
+
+#. module: df_account
+#: code:df_account/df_account_fiscalyear.py:0
+#: model:account.fiscalyear
+#, python-format
+msgid "Close period for nominal accounts"
+msgstr "Periodo de Cierre para cuentas nominales"
+
+#. module: df_account
+#: code:df_account/df_account_fiscalyear.py:0
+#: model:account.fiscalyear
+#, python-format
+msgid "Close period for adjustment of real accounts"
+msgstr "Periodo de Cierre para ajustes de cuentas reales"
+
+#. module: df_account
+#: model:account.fiscalyear.close
+#: code:df_account/df_account_fiscalyear.py:0
+msgid ""
+"This wizard will generate the end of year journal entries of selected "
+"fiscal year. Note that you can run this wizard many times for the same "
+"fiscal year: simply on the information search will change the result."
+msgstr ""
+"Este asistente generará el asiento de cierre de las cuentas nominales "
+"determinando el resultado de la empresa en el ejercicio fiscal seleccionado. "
+"Tenga en cuenta que puede ejecutar este asistente varias veces para el mismo "
+"ejercicio fiscal: simplemente en la búsqueda de la información variará el "
+"resultado."
+
+#. module: df_account
+#: model:account.fiscalyear.close
+#: code:df_account/df_account_fiscalyear.py:0
+msgid ""
+"This wizard will generate the end of year journal entries of selected fiscal "
+"year for all real accounts, once determining the enterprise result in the "
+"closing nominal account in the selected fiscal year."
+msgstr ""
+"Este asistente generará el asiento con todas las operaciones contables para "
+"el ajuste de las cuentas reales, una vez determinado el resultado de la "
+"empresa en el cierre nominal para el ejercicio fiscal seleccionado."
+
+#. module: df_account
+#: model:account.fiscalyear.close
+#: code:df_account/df_account_fiscal_year_close.py:0
+msgid "End of Fiscal Year Entry"
+msgstr "Asiento fin de ejercicio fiscal"
+
+#. module: account
+#: model:account.fiscalyear.close
+#: code:account/wizard/account_fiscalyear_close.py:0
+msgid "End of Fiscal Year Entry"
+msgstr "Asiento fin de ejercicio fiscal"
+
+#. module: df_account
+#: field:account.fiscalyear.close,period_id:0
+msgid "Opening/Close Entries Journal"
+msgstr "Diario de Apertura/Cierre"
+
+#. module: df_account
+#: field:df.account.fiscal.year.preview,df_account_adjust_value:0
+msgid "Amount"
+msgstr "Importe"
+
+#. module: account
+#: field:account.move.line,name:0
+msgid "Name"
+msgstr "Detalle"
+
+#. module: df_account
+#: code:df_account/df_account_period.py:0
+msgid "Invalid period ! Some periods overlap or the date period is not in the scope of the fiscal year."
+msgstr "Periodo Inválido ! Alguna de las fechas seleccionadas pertenece a otro periodo o no pertenece al ejercicio fiscal."
+
+
+#. module: df_account
+#: model:account.financial.report
+#: code:df_account/df_account_financial_report.py:0
+msgid "is not a valid number of sequence! It will be reseted to the default value. Please define a valid one."
+msgstr "no es un número válido de la secuencia. Se actualizará con el valor por defecto. Por favor, defina un valor válido."
+
+#. module: df_account
+#: model:account.payment.term.line
+#: code:df_account/df_account_payment_term.py:0
+msgid "is not a valid number of sequence! It will be reseted to the default value. Please define a valid one."
+msgstr "no es un número válido de la secuencia. Se actualizará con el valor por defecto. Por favor, defina un valor válido."
+
+#. module: df_account
+#: model:account.payment.term
+#: code:df_account/df_account_payment_term.py:0
+msgid "Error! The name of lines must be unique by payment term!"
+msgstr "!Error! El nombre de las líneas de plazos de pago debe ser único."
+
+#. module: df_account
+#: model:account.model.line
+#: code:df_account/df_account_model.py:0
+msgid "Error! Both, credit and debit fields can't be equal to zero. Just one of them."
+msgstr "!Error! Ambos campos: crédito y débito, no pueden ser iguales a cero. Sólo uno de ellos."
+
+#. module: df_account
+#: model:account.journal
+#: code:df_account/df_account_journal.py:0
+msgid "Error! Can not create the journal because the account"
+msgstr "!Error! No se puede crear el diario debido que la cuenta"
+
+#. module: df_account
+#: model:account.journal
+#: code:df_account/df_account_journal.py:0
+msgid "exists for the Bank and Cheques type."
+msgstr "ya existe para el diario de tipo Banco y Chaque."
+
+#. module: account
+#: view:account.move:0
+#: view:account.move.line:0
+#: code:addons/account/wizard/account_move_journal.py:153
+#: model:ir.actions.act_window,name:account.act_account_journal_2_account_move_line
+#: model:ir.actions.act_window,name:account.act_account_move_to_account_move_line_open
+#: model:ir.actions.act_window,name:account.act_account_partner_account_move
+#: model:ir.actions.act_window,name:account.action_account_manual_reconcile
+#: model:ir.actions.act_window,name:account.action_account_moves_all_a
+#: model:ir.actions.act_window,name:account.action_account_moves_bank
+#: model:ir.actions.act_window,name:account.action_account_moves_purchase
+#: model:ir.actions.act_window,name:account.action_account_moves_sale
+#: model:ir.actions.act_window,name:account.action_move_line_search
+#: model:ir.actions.act_window,name:account.action_move_line_select
+#: model:ir.actions.act_window,name:account.action_move_line_tree1
+#: model:ir.actions.act_window,name:account.action_tax_code_line_open
+#: model:ir.model,name:account.model_account_move_line
+#: model:ir.ui.menu,name:account.menu_action_account_moves_all
+#: model:ir.ui.menu,name:account.menu_action_account_moves_bank
+#: model:ir.ui.menu,name:account.menu_eaction_account_moves_purchase
+#: model:ir.ui.menu,name:account.menu_eaction_account_moves_sale
+#, python-format
+msgid "Journal Itemss"
+msgstr "Operaciones Contables"
+
+#. module: df_account
+#: model:account.model.line
+#: code:df_account/df_account_model.py:0
+msgid "Error! In the model line:"
+msgstr "!Error! En la línea del modelo:"
+
+#. module: df_account
+#: model:account.model.line
+#: code:df_account/df_account_model.py:0
+msgid "Error! The sum of debits must be equal to the sum of credits and both greater than zero!"
+msgstr "!Error! La suma de los débitos debe ser igual a la suma de créditos y mayor que cero!"
+
+#. module: df_account
+#: field:account.partner.reconcile.process,actual_partner_id:0
+msgid "Actual Partner to Reconcile"
+msgstr "Empresa Actual a Conciliar"
+
+#. module: df_account
+#: model:account.model.line
+#: code:df_account/df_account_model.py:0
+msgid "must have both, 'credit' and 'debit' fields can't be equal to zero. Just one of them."
+msgstr "ambos campos: 'crédito' y 'débito', no pueden ser iguales a cero. Sólo uno de ellos."
+
+#. module: df_account
+#: view:account.partner.reconcile.process:0
+msgid "Journal Items asscociated to Actual Partner"
+msgstr "Operaciones Contables ascociadas a la Empresa Actual"
+
+#. module: df_account
+#: code:df_account/df_reconcile_partner_process.py:0
+msgid "There are not partners to reconcile."
+msgstr "No existen Compañías para reconciliar"
+
+#. module: df_account
+#: model:ir.ui.menu,name:Reconciliation: Go to Next Partner
+msgid "Reconciliation: Go to Next Partner"
+msgstr "Conciliación: Ir a siguiente empresa"
+
+#. module: df_account
+#: code:df_account/df_account_fiscalyear.py:0
+msgid "In order to create periods for this fiscalyear the year of it should be older than 1900 or equal."
+msgstr "Para la creación de períodos para el año fiscal, el año debe ser mayor o igual a 1900."
+
+#. module: df_account
+#: model:account.move.line
+#: code:df_account/df_account_move_line.py:0
+msgid "Error! In the move line:"
+msgstr "!Error! En la línea de movimiento:"
+
+#. module: df_account
+#: model:account.move.line
+#: code:df_account/df_account_move_line.py:0
+msgid "must have both, 'credit' and 'debit' fields can't be equal to zero. Just one of them."
+msgstr "ambos campos: 'crédito' y 'débito', no pueden ser iguales a cero. Sólo uno de ellos."
+
+#. module: df_account
+#: model:account.move.line
+#: code:df_account/df_account_move_line.py:0
+msgid "Error! Both, credit and debit fields can't be equal to zero. Just one of them."
+msgstr "!Error! Ambos campos: crédito y débito, no pueden ser iguales a cero. Sólo uno de ellos."
+
+#. module: df_account
+#: model:account.period.close
+#: code:df_account/df_account_period_close.py:0
+msgid "To close a period you must check the previous option."
+msgstr "Para cerrar un período usted debe marcar la opción anterior."
+
+#. module: df_account
+#: model:account.move
+#: code:df_account/df_account_move.py:0
+msgid 'You can not '
+'delete the following account move: "%s" because '
+'it belongs to others subsystems.'
+msgstr 'No se puede eliminar el asiento contable: "%s" porque '
+'pertenece a otro módulo.'
+
+#. module: df_account
+#: model:account.move
+#: code:df_account/df_account_move.py:0
+msgid 'You can not '
+'delete the following account move: "%s" because '
+'it belongs to subsystem: "%s".'
+msgstr 'No se puede eliminar el asiento contable: "%s" porque '
+'pertenece al módulo: "%s".'
+
+#. module: df_account
+#: model:account.move
+#: code:df_account/df_account_move.py:0
+msgid 'You can not '
+'update the following account move: "%s" because '
+'it belongs to others subsystems.'
+msgstr 'No se puede editar el asiento contable: "%s" porque '
+'pertenece a otro módulo.'
+
+#. module: df_account
+#: model:account.move
+#: code:df_account/df_account_move.py:0
+msgid 'You can not '
+'update the following account move: "%s" because '
+'it belongs to subsystem: "%s".'
+msgstr 'No se puede editar el asiento contable: "%s" porque '
+'pertenece al módulo: "%s".'
+
+#. module: df_account
+#: model:account.move
+#: code:df_account/df_account_move.py:0
+msgid 'Invalid action !'
+msgstr 'Acción Inválida'
+
+#. module: df_account
+#: model:account.move
+#: code:df_account/df_account_move.py:0
+msgid 'Stock'
+msgstr 'Almacén'
+
+#. module: df_account
+#: model:account.move
+#: code:df_account/df_account_move.py:0
+msgid 'Asset'
+msgstr 'Activo Fijo'
+
+#. module: df_account
+#: model:account.move
+#: code:df_account/df_account_move.py:0
+msgid 'Bank'
+msgstr 'Banco'
+
+#. module: df_account
+#: model:account.move
+#: code:df_account/df_account_move.py:0
+msgid 'Cash'
+msgstr 'Caja'
+
+#. module: df_account
+#: model:account.move
+#: code:df_account/df_account_move.py:0
+msgid 'Payroll'
+msgstr 'Nómina'
+
+#. module: df_account
+#: model:account.move
+#: code:df_account/df_account_move.py:0
+msgid 'Sale'
+msgstr 'Ventas'
+
+#. module: df_account
+#: model:account.move
+#: code:df_account/df_account_move.py:0
+msgid 'Purchase'
+msgstr 'Compras'
+
+#. module: df_account
+#: model:account.move
+#: code:df_account/df_account_move.py:0
+msgid 'Purchase'
+msgstr 'Compras'
+
+#. module: df_account
+#: model:account.move
+#: code:df_account/df_account_move.py:0
+msgid 'Asset Sale'
+msgstr 'Ventas de Acivo Fijo'
+
+#. module: df_account
+#: model:account.move.line
+#: code:df_account/df_account_move_line.py:0
+msgid "You have to define an analytic journal on the '%s' journal!"
+msgstr "¡Debe definir un diario analítico en el diario '%s'!"
+
+#. module: df_account
+#: selection:df_account.report.general.ledger,display_account:0
+msgid "Specifics"
+msgstr "Específicas"
+
+#. module: df_account
+#: field:account.general.journal,display_account:0
+#: field:account.print.journal,display_account:0
+#: field:account.central.journal,display_account:0
+msgid "Filter By Accounts"
+msgstr "Filtrar Por Cuentas"
+
+#. module: df_account
+#: code:df_account/wizard/df_account_report_central_journal.py:0
+#: code:df_account/wizard/df_account_report_print_journal.py:0
+#: code:df_account/wizard/df_account_report_general_journal.py:0
+#: code:df_account/wizard/df_account_report_general_ledger_wizard.py:0
+msgid 'You must select one or more accounts'
+msgstr 'Debe seleccionar una o varias cuentas para filtar por Cuentas'
+
+#. module: df_account
+#: field:account.journal,require_analysis:0
+msgid "Enabling Restrictions"
+msgstr "Habilitar Restricciones"
+
+#. module: df_account
+#: view:account.journal:0
+msgid "Restrictions"
+msgstr "Restricciones"
+
+#. module: df_account
+#: view:account.journal:0
+msgid "Require Account Analysis"
+msgstr "Requiere Análisis de Cuentas"
+
+#. module: df_account
+#: field:account.journal,analysis:0
+msgid "Require Account Analysis"
+msgstr "Requiere Análisis de Cuentas"
+
+#. module: df_account
+#: field:account.journal.analysis,require_indicator:0
+msgid "Require Indicator"
+msgstr "Requiere Indicador"
+
+#. module: df_account
+#: field:account.journal.analysis,require_analytic_account:0
+msgid "Require Analytic Account"
+msgstr "Requiere Cuenta Analítica"
+
+#. module: df_account
+#: field:account.journal.analysis,require_parent:0
+msgid "Require Partner"
+msgstr "Requiere Empresa"
+
+#. module: df_account
+#: field:account.journal.analysis,internal_type:0
+msgid "Internal Type"
+msgstr "Tipo de Cuenta Interno"
+
+#. module: df_account
+#: code:df_account/df_account_journal.py:0
+msgid "There are more than one Analysis Line with the same Internal Type Account"
+msgstr "Existen más de una línea de análisis con el mismo Tipo de Cuenta Interno."
+
+#. module: df_account
+#: code:df_account/df_account_journal.py:0
+msgid "You must select one or more Analysis Line for this Journal"
+msgstr "Debe seleccionar una o más líneas de análisis para este diario."
+
+#. module: df_account
+#: code:df_account/df_account_journal_analysis.py:0
+msgid "You must select one type analysis for the internal type: '%s'."
+msgstr "Debe seleccionar un tipo de análisis para el tipo de cuenta interno: '%s'."
+
+
+#. module: df_account
+#: model:account.move.line
+#: code:df_account/df_account_move_line.py:0
+msgid "The account move line:"
+msgstr "La línea de movimiento:"
+
+#. module: df_account
+#: model:account.move.line
+#: code:df_account/df_account_move_line.py:0
+msgid 'the type account selected is the type: "%s", the field "Partner" is required in the associate journal. Please check it before approve!'
+msgstr 'el tipo de cuenta seleccionada es de tipo: "%s", el campo "Empresa" es requerido en el diario asociado. Por favor revise antes de aprobar!'
+
+#. module: df_account
+#: model:account.move.line
+#: code:df_account/df_account_move_line.py:0
+msgid 'the type account selected is the type: "%s", the field "Analytic Account" is required in the associate journal. Please check it before approve!'
+msgstr 'el tipo de cuenta seleccionada es de tipo: "%s", el campo "Cuenta Analítica" es requerido en el diario asociado. Por favor revise antes de aprobar!'
+
+#. module: df_account
+#: model:account.move.line
+#: code:df_account/df_account_move_line.py:0
+msgid 'the type account selected is the type: "%s", the field "Indicator" is required in the associate journal. Please check it before approve!'
+msgstr 'el tipo de cuenta seleccionada es de tipo: "%s", el campo "Indicador" es requerido en el diario asociado. Por favor revise antes de aprobar!'
+
+#. module: df_account
+#: model:account.move.line
+#: code:df_account/df_account_move_line.py:0
+msgid 'In the account move lines, the type account selected require analysis. Please check it before approve!'
+msgstr 'En las líneas de movimiento, el tipo de cuenta seleccionada requiere análisis. Por favor revise antes de aprobar!'
+
+#. module: account
+#: model:account.analytic.journal,name:account.analytic_journal_open_close
+msgid "Opening/Closing"
+msgstr "Apertura/Cierre"
+
+#. module: df_account
+#: model: journal.analysis.type.internal,name:analysis_type_internal_other
+msgid "Regular"
+msgstr "Regular"
+
+#. module: df_account
+#. openerp-web
+#: code:df_account/data/df_account_data.xml:0
+#, python-format
+msgid "Regular"
+msgstr "Regular"
+
+#. module: df_account
+#: model: journal.analysis.type.internal,name:analysis_type_internal_income
+msgid "Income"
+msgstr "Ingreso"
+
+#. module: df_account
+#. openerp-web
+#: code:df_account/data/df_account_data.xml:0
+#, python-format
+msgid "Income"
+msgstr "Ingreso"
+
+#. module: df_account
+#: model: journal.analysis.type.internal,name:analysis_type_internal_expense
+msgid "Expense"
+msgstr "Gasto"
+
+#. module: df_account
+#. openerp-web
+#: code:df_account/data/df_account_data.xml:0
+#, python-format
+msgid "Expense"
+msgstr "Gasto"
+
+#. module: df_account
+#: model: journal.analysis.type.internal,name:analysis_type_internal_receivable
+msgid "Receivable"
+msgstr "A cobrar"
+
+#. module: df_account
+#. openerp-web
+#: code:df_account/data/df_account_data.xml:0
+#, python-format
+msgid "Receivable"
+msgstr "A cobrar"
+
+#. module: df_account
+#: model: journal.analysis.type.internal,name:analysis_type_internal_payable
+msgid "Payable"
+msgstr "A pagar"
+
+#. module: df_account
+#. openerp-web
+#: code:df_account/data/df_account_data.xml:0
+#, python-format
+msgid "Payable"
+msgstr "A pagar"
+
+#. module: df_account
+#: model: journal.analysis.type.internal,name:analysis_type_internal_liquidity
+msgid "Liquidity"
+msgstr "Liquidez"
+
+#. module: df_account
+#. openerp-web
+#: code:df_account/data/df_account_data.xml:0
+#, python-format
+msgid "Liquidity"
+msgstr "Liquidez"
+
+#. module: df_account
+#: model: journal.analysis.type.internal,name:analysis_type_internal_result
+msgid "Result"
+msgstr "Resultado"
+
+#. module: df_account
+#. openerp-web
+#: code:df_account/data/df_account_data.xml:0
+#, python-format
+msgid "Result"
+msgstr "Resultado"
+
+#. module: df_account
+#: field:account.analysis.type.internal,name:0
+msgid "Internal Type"
+msgstr "Tipo de Cuenta Interno"
+
+#. module: df_account
+#: view:account.journal:0
+msgid "Require Analytic Account Analysis"
+msgstr "Requiere Análisis de las Cuentas Analíticas"
+
+#. module: df_account
+#: field:account.journal,analysis_analytic_account:0
+msgid "Require Analytic Account Analysis"
+msgstr "Requiere Análisis de las Cuentas Analíticas"
+
+#. module: df_account
+#: field:account.journal.analysis.analytic.account,analytic_account_id:0
+msgid "Analytic Account"
+msgstr "Cuenta Analítica"
+
+#. module: df_account
+#: field:account.journal.analysis.analytic.account,nature:0
+msgid "Nature Type"
+msgstr "Tipo de Naturaleza"
+
+#. module: df_account
+#: code:df_account/df_account_move_line.py:0
+msgid 'Can not create the accounting entry!\n The operation to '
+      'carry out goes against the nature of the analytic account: "%s", defined in the journal.\n'
+      'Please check of operation.'
+msgstr '¡No puede crear la entrada en la contabilidad!\n La '
+'operación a realizar va en contra de la naturaleza de la cuenta analítica: "%s", definida en el diario.'
+'Por favor revise la operación.'
+
+#. module: df_account
+#: help:account.journal,require_analysis:0
+msgid ""
+"Activate 'Enabling Restrictions' to "
+"execute the restrictions in movements in his "
+"lines or of accounting transactions in dependence "
+"of the established configuration."
+msgstr ""
+"Active 'Habilitar Restricciones' para ejecutar las "
+"restricciones en los movimientos o en sus líneas de "
+"las operaciones contables en dependencia de la "
+"configuración establecida."
+
+#. module: df_account
+#: help:account.journal,analysis:0
+msgid ""
+"Create the restrictions through the types of beadings which are: \n"
+"1- Select 'Require Indicator' if the entry require the 'Indicator' field.\n"
+"2- Select 'Require Analytic Account' if the entry require the 'Analytic Account' field.\n"
+"3- Select 'Require Partner' if the entry require the 'Partner' field."
+msgstr ""
+"Cree las restricciones a través de los tipos de cuentas las cuales son: \n"
+"1- Seleccione 'Requiere Indicador' si el apunte contable requiere el campo ‘Indicador’.\n"
+"2- Seleccione 'Requiere Cuenta de Analítica si el apunte contable requiere el campo 'Cuenta Analítica'.\n"
+"3- Seleccione 'Requiere Empresa' si el apunte contable requiere el campo 'Empresa'."
+
+#. module: df_account
+#: help:account.journal,analysis_analytic_account:0
+msgid ""
+"Create the restrictions through the Analytic Account beadings in which his nature is  defined:\n"
+"Creditor: Represents the credit obtained by the entity sales of their products or services.\n"
+"Debitor: Represents the debit incurred by the entity in the course of its business.\n"
+"Mixed: In certain periods or operations may behave in different ways depending on their balance."
+msgstr ""
+"Cree las restricciones a través de las Cuentas Analíticas en el cual se le define su naturaleza:\n"
+"Acreedor: Representa el crédito obtenido por las ventas de entidad de sus productos o los servicios.\n"
+"Deudor: Representa que el débito obtenido por la entidad.\n"
+"Mixta: En ciertos períodos o ciertas operaciones puede comportarse de diferentes maneras con respecto a su balance."
+
+#. module: df_account
+#: help:account.journal.analysis.analytic.account,nature:0
+msgid "This attribute is reflected as such natures can have analytic accounts.\n"
+"'Creditor': Represents the credit obtained by the entity sales of their\n"
+"products or services.\n"
+"'Debitor': Represents the debit incurred by the entity in the course\n"
+"of its business.\n"
+"'Mixed': In certain periods or operations may behave in different\n"
+"ways depending on their balance. "
+msgstr "Este atributo refleja el tipo de naturaleza pueden tener las cuentas analíticas.\n"
+"'Acreedora': Representa los ingresos obtenidos por las ventas de la \n"
+"compañía de sus productos o servicios.\n"
+"'Deudora': Representa los débitos incurridos por la compañía en el curso\n"
+"de los negocios.\n"
+"'Mixta': En ciertos periodos u operaciones que pueden comportarse de diferentes\n"
+"maneras dependiendo de su balance. "
+
+#. module: df_account
+#: field:account.journal,post_analysis:0
+msgid "Enabling Post Restrictions"
+msgstr "Habilitar Restricciones cuando se Asienta"
+
+#. module: df_account
+#: help:account.journal,post_analysis:0
+msgid "Activate 'Enabling Post Restrictions' to enable "\
+"the restrictions when an accounting entry settle down in dependence "\
+"of the established configuration."
+msgstr "Active 'Habilitar Restricciones cuando se Asienta' para "\
+"habilitar las restricciones en el momento que se asienta un "\
+"asiento contable en dependencia de lo establecido en la configuración."
+
+#. module: df_account
+#: view:account.journal:0
+msgid "Restrictions Control"
+msgstr "Control de las Restricciones"
+
+#. module: df_account
+#: code:df_account/df_account_move.py:0
+msgid ""
+"Can not post the accounting entry!\n The operation to "
+"carry out goes against the nature of the account."
+"The account is: "
+msgstr ""
+"¡No puede asentar la entrada en la contabilidad!\n La operación a realizar va en contra de la naturaleza de la cuenta, la cual es: "
+
+#. module: df_account
+#: code:df_account/df_account_move.py:0
+msgid ""
+"Can not create the accounting entry!\n "
+"The selected journal needs to be "
+"restrained in an especial period.\nPlease "
+"check it before approve!"
+msgstr ""
+"¡No puede crear la entrada en la contabilidad!\n "
+"El diario seleccionado necesita estar contenido en un período especial.\n"
+"Por favor revise antes de aprobar!"
+
+#. module: df_account
+#: code:df_account/df_account_move.py:0
+msgid ""
+"Can not create the accounting entry!\n "
+"The selected period needs to be restrained "
+"in a journal special.\nPlease "
+"check it before approve!"
+msgstr ""
+"¡No puede crear la entrada en la contabilidad!\n "
+"El período seleccionado necesita estar contenido en un diario especial.\n"
+"Por favor revise antes de aprobar!"
+
+#. module: df_account
+#: code:df_account/df_account_move_line.py:0
+msgid 'Can not post the accounting entry!\n The operation to '
+      'carry out goes against the nature of the analytic account: "%s", defined in the journal.\n'
+      'Please check of operation.'
+msgstr '¡No puede asentar la entrada en la contabilidad!\n La '
+'operación a realizar va en contra de la naturaleza de la cuenta analítica: "%s", definida en el diario.'
+'Por favor revise la operación.'
+
+#. module: df_account
+#: code:df_account/report/df_account_operational_voucher_report.py:0
+msgid "There are not available data for this report"
+msgstr "No existe información disponible para este informe"
+
+#. module: df_account
+#: view:res.company:0
+msgid "Accounting Entries Restrictions Control"
+msgstr "Control de las Restricciones de los Asientos Contables"
+
+#. module: df_account
+#: field:res.company,has_account_move_all_control:0
+msgid "Enabling restrictions in the Accounting Entries"
+msgstr "Habilitar restricciones en los Asientos Contables"
+
+#. module: df_account
+#: help:res.company,has_account_move_all_control:0
+msgid "Mark 'Enabling restrictions in the Accounting Entries' "
+"to enable the control of accounting entries for the journal."
+msgstr "Marque 'Habilitar restricciones en los Asientos Contables' para "
+"habilitar el control de los asientos contables por diarios."
+
+#. module: df_account
+#: field:wizard.multi.charts.accounts,has_account_move_all_control:0
+msgid "Restrictions in the Accounting Entries"
+msgstr "Restrincciones en los Asientos Contables"
+
+#. module: df_account
+#: help:wizard.multi.charts.accounts,has_account_move_all_control:0
+msgid "Mark 'Enabling restrictions in the Accounting Entries' "
+"to enable the control of accounting entries for the journal."
+msgstr "Marque 'Habilitar restricciones en los Asientos Contables' para "
+"habilitar el control de los asientos contables por diarios."
+
+#. module: df_account
+#: model: account.journal.analysis.analytic.account,nature
+msgid "Mixed"
+msgstr "Mixta"
+
+#. module: df_account
+#: code:df_account/df_account_journal.py:0
+msgid ""
+"Can not modified the journal!\n "
+"The journal finds associated accounting entries: %s.\n"
+msgstr ""
+"¡No se puede modificar el diario!\n"
+"El diario se encuentra asociado a los asientos contables: %s.\n"
+
+#. module: df_account
+#: code:df_account/df_account_journal.py:0
+msgid ""
+"Can not modified the journal!\n "
+"The journal finds associated the accounting entry: %s.\n"
+msgstr ""
+"¡No se puede modificar el diario!\n"
+"El diario se encuentra asociado al asiento contable: %s.\n"
+
+#. module: df_account
+#: code:df_account/df_account_journal.py:0
+msgid ""
+"Can not modified the journal!\n "
+"The journal finds associated with accounting entries without post.\n"
+msgstr ""
+"¡No se puede modificar el diario!\n"
+"El diario se encuentra asociado con asientos contables sin asentar.\n"
+
+#. module: df_account
+#: field:account.account,without_balance:0
+msgid "Without balance at periods close"
+msgstr "Sin saldo cierre período"
+
+#. module: df_account
+#: code:df_account/df_account_period.py:0
+msgid "This is an initial period. When a period like this have been closed it can not be open again!"
+msgstr "Este es un período inicial. Cuando un período como este es cerrado no puede abrirse nuevamente!"
+
+#. module: df_account
+#: code:df_account/df_account_fiscalyear.py:0
+msgid "You can not create more that 2 fiscal years per company."
+msgstr "No puede crear más de 2 ejercicios fiscales por compañía."
+
+#. module: df_account
+#: code:df_account/df_account_period.py:0
+msgid "You can not modify the period with code: %s to special cause it is linked to some accounting moves."
+msgstr "No puede modificar el período con código: %s a especial ya que esta relacionado con asientos contables."
+
+#. module: df_account
+#: code:df_account/df_account_period.py:0
+msgid "You can not modify the period with code: %s to normal cause it is linked to some accounting moves."
+msgstr "No puede modificar el período con código: %s a normal ya que esta relacionado con asientos contables."
+
+#. module: df_account
+#: code:df_account/df_account_period.py:0
+msgid "You must close first the initial period for this company to proceed with this operation!"
+msgstr "Usted debe cerrar primero el período inicial de esta empresa para proseguir con la operación !"
+
+#. module: df_account
+#: code:df_account/df_account.py:0
+msgid "You can not change the without balance at periods close field due to the account it is linked to some account move lines!"
+msgstr "Usted no puede modificar el campo: sin saldo cierre de período, debido a que la cuenta esta relacionada con algunas líneas de movimiento!"
+
+#. module: df_account
+#: code:df_account/df_account_period_close.py:0
+msgid "In order to close a period, you must leave the following account without balance: %s !"
+msgstr "Para cerrar el período debe primero dejar sin saldo la cuenta siguiente: %s !"
+
+#. module: df_account
+#: code:df_account/df_account_period_close.py:0
+msgid "In order to close a period, you must have the following account with balance: %s !"
+msgstr "Para cerrar el período debe primero tener con saldo la cuenta siguiente: %s !"
+
+#. module: df_account
+#: code:df_account/df_account_period_close.py:0
+msgid "In order to close a period, you must: "
+msgstr "Para cerrar el período debe: "
+
+#. module: df_account
+#: code:df_account/df_account_period_close.py:0
+msgid "%s- Post related journal entries: "
+msgstr "%s- Postear los asientos registrados en el mismo: "
+
+#. module: df_account
+#: code:df_account/df_account_period_close.py:0
+msgid ", move_date_%s"
+msgstr ", asiento_día_%s"
+
+#. module: df_account
+#: code:df_account/df_account_period_close.py:0
+msgid "move_date_%s"
+msgstr "asiento_día_%s"
+
+#. module: df_account
+#: code:df_account/df_account_period_close.py:0
+msgid "%s- Leave the following account without balance: %s"
+msgstr "%s- Dejar sin saldo la cuenta: %s"
+
+#. module: df_account
+#: code:df_account/df_account_period_close.py:0
+msgid "%s- Leave the following account with balance: %s"
+msgstr "%s- Dejar con saldo la cuenta: %s"
+
+#. module: df_account
+#: code:df_account/report/df_account_financial_accounting_report.py:0
+#, python-format
+msgid "The financial report can not be printed because the follow accounts has balance: %s."
+msgstr "El informe financiero seleccionado no puede ser impreso pues las siguientes cuentas transitorias poseen saldo en el periodo seleccionado: %s."
+
+#. module: df_account
+#: help:account.financial.report,show_in_document:0
+msgid "Check this field to show this report on document."
+msgstr "Marque este campo para que el informe sea mostrado en el documento .pdf."
+
+#. module: df_account
+#: field:account.financial.report,show_in_document:0
+msgid "Show in Document"
+msgstr "Mostrar en documento"
+
+#: field:account.account,balance_post:0
+msgid "Post Balance"
+msgstr "Saldo Asentado"
+
+#. module: df_account
+#: code:df_account/df_account_move_line.py:0
+#, python-format
+msgid "You can not add/modify entries in a journal for a closed period."
+msgstr "No puede añadir/modificar asientos en un diario para un periodo cerrado."
+
+#. module: df_account
+#: field:df.account.fiscal.year.preview,currency_id:0
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: df_account
+#: code:df_account/df_account_fiscal_year_close.py:0
+#, python-format
+msgid 'Error in Operation Adjustment Account: "% s". '
+      'If the account does not have to close then the secondary currency '
+      'Closing account must also have a secondary currency.\n'
+      'Please check of operation.'
+msgstr 'Error en la Operación de Ajuste de Cuenta: "%s". '
+       'Si la Cuenta a Cerrar no tiene divisa secundaria entonces la '
+       'Cuenta de Cierre tampoco debe tener una divisa secundaria.\n'
+       'Por favor revise la operación.'
+
+#. module: df_account
+#: code:df_account/df_account_fiscal_year_close.py:0
+#, python-format
+msgid 'Error in Operation Adjustment Account: "% s". '
+      'If the account is closed then a secondary currency, '
+      'secondary currency to Close Account Closing Account and must be the same.\n'
+      'Please check of operation.'
+msgstr 'Error en la Operacion de Ajuste de Cuenta: "%s". '
+       'Si la cuenta a cerrar tiene una divisa secundaria entonces, '
+       'la divisa secundaria de la Cuenta a Cerrar y la Cuenta de Cierre debe ser la misma.\n'
+       'Por favor revise la operación.'
+
+#. module: df_account
+#: code:df_account/df_account_fiscal_year_close.py:0
+#, python-format
+msgid 'The company must have default '
+      'profit and loss account.\n'
+      'Please check of operation.'
+msgstr 'La compañía debe tener configurado '
+       'la cuenta de ganancia y pérdica.\n'
+       'Por favor revise la operación.'
+       
+#. module: df_account
+#: code:df_account/df_account_company.py:0
+#, python-format
+msgid "You can not change the accounting currency "
+      "of the company because there are accounting "
+      "transactions associated with the company.\n"
+      "Please check of operation!"
+msgstr "No se puede cambiar la moneda contable de la compañía "
+       "debido que existen operaciones contable asociados a "
+       "la compañía. \nPor favor revise la operación!"
+       
+#. module: df_account
+#: code:df_account/df_account_fiscal_year_close.py.py:0
+#, python-format
+msgid 'To "Generate Nominal Close", '
+      'the Fiscal Year "% s" can not '
+      'have any tax associated closure.\n'
+      'Please check of operation.'
+msgstr 'Para "Generar un Cierre Nominal", '
+       'el año fiscal "%s" no puede '
+       'tener asociado ningún tipo de cierre fiscal.\n'
+       'Por favor revise la operación.'
+       
+#. module: df_account
+#: code:df_account/df_account_fiscal_year_close.py.py:0
+#, python-format
+msgid 'To "Generate Account Adjusts", '
+      'the Fiscal Year "% s" can not '
+      'have an associated process "Opening Entries".\n'
+      'Please check of operation.'
+msgstr 'Para "Generar un Ajuste de Cuenta", '
+       'el año fiscal "%s" no puede '
+       'tener asociado un proceso de "Asientos de Apertura".\n'
+       'Por favor revise la operación.'
+       
+#. module: df_account
+#: code:df_account/df_account_fiscal_year_close.py.py:0
+#, python-format
+msgid 'To "Generate Account Adjusts", '
+      'the Fiscal Year "% s" '
+      'must be associated with a process "Closing Nominal".\n'
+      'Please check of operation.'
+msgstr 'Para "Generar un Ajuste de Cuenta", '
+       'el año fiscal "%s" '
+       'tiene que estar asociado a un proceso de "Cierre Nominal".\n'
+       'Por favor revise la operación.'
+       
+#. module: df_account
+#: code:df_account/df_account_fiscal_year_close.py.py:0
+#, python-format
+msgid 'To "Generate Opening Entries", '
+      'the Fiscal Year "% s" can not '
+      'have an associated procreso "Closing Nominal".\n'
+      'Please check of operation.'
+msgstr 'Para "Generar Asientos de Apertura", '
+       'el año fiscal "%s" no puede '
+       'tener asociado un procreso de "Cierre Nominal".\n'
+       'Por favor revise la operación.'
+       
+
+#. module: df_account
+#: code:df_account/df_account_fiscal_year_close.py.py:0
+#, python-format
+msgid 'To "Generate Opening Entries", '
+      'the Fiscal Year "% s" '
+      'must be associated with a process "Closing Nominal".\n'
+      'Please check of operation.'
+msgstr 'Para "Generar Asientos de Apertura", '
+       'el año fiscal "%s" '
+       'tiene que estar asociado a un proceso de "Cierre Nominal".\n'
+       'Por favor revise la operación.'
+       
+#. module: df_account
+#: field:account.tax,currency_id:0
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: df_account
+#: help:account.tax,currency_id:0
+msgid "Forces all moves for this tax to have this currency."
+msgstr ""
+"Fuerza a todos los movimientos de este impuesto tener esta moneda."
+
+#. module: df_account
+#: constraint:account.move.line:0
+msgid "The selected tax forces to provide a "
+      "currency. You should remove the currency on the tax or select "
+      "a multi-currency view on the journal."
+msgstr "El impuesto selecionado obliga a tener una moneda. "
+       "Usted debería eliminar la moneda del impuesto o asignar una vista "
+       "de multi-moneda al diario."
+
+#. module: df_account
+#: code:df_account/df_account_tax.py.py:0
+#, python-format
+msgid 'Can not create the tax!\n'
+      "The currency of the tax doesn't equals "
+      'with the currency configured in the invoice tax account: "%s".\n'
+      'Please check of operation.'
+msgstr 'No se puede crear el impuesto.\n'
+       "La moneda del impuesto no coincide "
+       'con la moneda configurada en la cuenta de impuesto para la factura: "%s".\n'
+       'Por favor revise la operación.'
+
+#. module: df_account
+#: code:df_account/df_account_tax.py.py:0
+#, python-format
+msgid 'Can not create the tax!\n'
+      "The currency of the tax doesn't equals "
+      'with the currency configured in the refund tax account: "%s".\n'
+      'Please check of operation.'
+msgstr 'No se puede crear el impuesto.\n'
+       "La secundaria del impuesto no coincide "
+       'con la moneda configurada en la cuenta de impuestos de reintegros: "%s".\n'
+       'Por favor revise la operación.'
+
+#. module: df_account
+#: code:df_account/df_chart_account.py:0
+#, python-format
+msgid "Miscellaneous Journal"
+msgstr "Diario General"
+
+#. module: df_account
+#: code:df_account/df_chart_account.py:0
+#, python-format
+msgid "Opening Entries Journal"
+msgstr "Diario de Apertura"
+
+#. module: df_account
+#: code:df_account/df_chart_account.py:0
+#, python-format
+msgid "Sales Journal"
+msgstr "Diario de Venta"
+
+#. module: df_account
+#: code:df_account/df_chart_account.py:0
+#, python-format
+msgid "Purchase Journal"
+msgstr "Diario de Compras"
+
+#. module: df_account
+#: code:df_account/df_chart_account.py:0
+#, python-format
+msgid "Sales Refund Journal"
+msgstr "Diario de Devoluciones de Venta"
+
+#. module: df_account
+#: code:df_account/df_chart_account.py:0
+#, python-format
+msgid "Purchase Refund Journal"
+msgstr "Diario de Devoluciones de Compra"
+
+#. module: df_account
+#: help:account.partner.balance,result_selection:0
+msgid "Partner's:\n"
+      "Select Receivable Accounts: --> For all receivable accounts including account advance charges.\n"
+      "Select Payable Accounts: --> For all payable accounts including account advance payments.\n"
+      "Select Receivable and Payable Accounts: --> For all accounts receivable and payable including account advance charges and payments.\n"
+msgstr "Empresas:\n"
+       "Seleccione Cuentas a Cobrar: --> Para obtener todas las cuentas a cobrar incluidos los cobros anticipados.\n"
+       "Seleccione Cuentas a Pagar: --> Para obtener todas las cuentas a pagar incluidos los pagos anticipados.\n"
+       "Seleccione Cuentas a Cobrar y Pagar: --> Para obtener todas las cuentas a cobrar y pagar incluidos los cobros y pagos anticipados.\n"
+       
